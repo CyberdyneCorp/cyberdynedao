@@ -272,6 +272,34 @@ class Settings(BaseSettings):
     media_root: str = "./uploads"
     media_url_prefix: str = "/media"
 
+    # ── Error monitoring (Sentry) ─────────────────────────────────────
+    # The DSN is the on/off switch: unset → ``init_sentry`` is a no-op and
+    # every SDK call is inert. That is how local dev, CI and the test suite
+    # stay off Sentry without any ``if production`` branching. A DSN is
+    # write-only (it cannot read issues), so it belongs in config next to
+    # the rest of these — unlike SENTRY_AUTH_TOKEN, which is read/write and
+    # is not used by this service at all.
+    #
+    # NOTE on residency: the project DSN's ingest host fixes the region
+    # (``ingest.de.…`` = EU). It cannot be changed after project creation.
+    sentry_dsn: str | None = None
+    # Ties an event to the code that produced it and powers regression
+    # detection. Convention: ``backend@<git-sha>``. Unset is fine.
+    sentry_release: str | None = None
+    # Performance tracing. Errors are NEVER sampled — only transactions.
+    # ``observability.traces_sampler`` zeroes infrastructure probes and
+    # applies this rate to everything else.
+    sentry_traces_sample_rate: float = Field(0.1, ge=0.0, le=1.0)
+    # Fraction OF SAMPLED TRACES that are profiled, so it compounds with the
+    # rate above.
+    sentry_profiles_sample_rate: float = Field(0.1, ge=0.0, le=1.0)
+    # Forward stdlib log records to Sentry Logs. Volume is controlled by
+    # LOG_LEVEL and by the logger-level floor in ``observability``.
+    sentry_enable_logs: bool = True
+    # Attach request headers, cookies, body and client IP to events. OFF by
+    # default; turning it on engages the header-redaction ``before_send``.
+    sentry_send_pii: bool = False
+
     @field_validator("log_level")
     @classmethod
     def _upper_log_level(cls, value: str) -> str:

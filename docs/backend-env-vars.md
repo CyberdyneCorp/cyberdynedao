@@ -141,6 +141,40 @@ emails always go to the buyer's address; new-ask notifications go to
 | `MEDIA_ROOT` | `./uploads` | Point at the Coolify persistent volume in prod. |
 | `MEDIA_URL_PREFIX` | `/media` | Read-only static mount prefix. |
 
+## Error monitoring (Sentry)
+
+Wired in `infrastructure/observability.py`, initialised from `create_app()`
+**before** the `FastAPI()` object exists (the integrations patch at init
+time — later is too late).
+
+| Env var | Default | Notes |
+|---------|---------|-------|
+| `SENTRY_DSN` | _(unset)_ | **The on/off switch.** Unset or empty → the SDK never starts and every Sentry call is inert. That's how local dev, CI and tests stay off it; there is no `if production` branch anywhere. |
+| `SENTRY_RELEASE` | _(unset)_ | Ties an event to the code that produced it and enables regression detection. Convention: `backend@<git-sha>`. |
+| `SENTRY_TRACES_SAMPLE_RATE` | `0.1` | Fraction of **transactions** traced. Errors are never sampled. Must be `0.0`–`1.0`. |
+| `SENTRY_PROFILES_SAMPLE_RATE` | `0.1` | Fraction **of traced transactions** that are profiled — it compounds with the rate above. |
+| `SENTRY_ENABLE_LOGS` | `true` | Forward stdlib log records to Sentry Logs. The floor is WARNING (set in `observability.py`) regardless of `LOG_LEVEL`, so INFO chatter from the translation workers isn't streamed. |
+| `SENTRY_SEND_PII` | `false` | Attach request headers, cookies, body and client IP. Off by default. When on, the `before_send` hook redacts `authorization`, `proxy-authorization`, `cookie`, `set-cookie`, `x-api-key` and `x-csrf-token`. |
+
+Behaviour worth knowing before you touch it:
+
+- **A DSN is write-only** — it can send events but cannot read issues, so it
+  is ordinary config, not a secret. `SENTRY_AUTH_TOKEN` (`sntrys_…`) *is*
+  read/write; this service never uses one, and it must never be committed or
+  put in an image.
+- **Never traced**: `/healthz`, `/readyz`, `/metrics`, anything under
+  `MEDIA_URL_PREFIX`, and `OPTIONS` preflights. The container healthcheck
+  alone hits `/healthz` every 30s per worker.
+- **Client disconnects are dropped** before send — a browser navigating away
+  mid-response is traffic, not a fault.
+- **One issue per failure.** The FastAPI integration already reports
+  unhandled exceptions; do not add `capture_exception` in a global handler.
+- **Data residency is fixed by the DSN's ingest host** (`ingest.de.…` = EU)
+  and cannot be changed after the Sentry project is created.
+- `logger.error(...)` becomes a Sentry issue (`LoggingIntegration`
+  `event_level` default). Use `logger.warning` for expected-degradation
+  paths, as `_startup_prewarm` does.
+
 ## Production checklist
 
 Defaults marked ⚠️ above are dev-only mocks. Before flipping
@@ -155,8 +189,13 @@ each is resolved), provision:
 Also recommended for prod regardless of the guardrail: `CERT_SIGNING_KEY`
 (stable certificate verification), `EMAIL_PROVIDER=smtp` + the SMTP relay
 vars (so lead notifications + license keys actually get delivered instead
-of only logged), real `CORS_ORIGINS` / `PUBLIC_SITE_URL`, and a
-`MEDIA_ROOT` on a persistent volume.
+of only logged), real `CORS_ORIGINS` / `PUBLIC_SITE_URL`, a
+`MEDIA_ROOT` on a persistent volume, and `SENTRY_DSN` (otherwise unhandled
+exceptions exist only in container stdout and die with the container).
+
+`SENTRY_DSN` is deliberately **not** part of the
+`ENFORCE_PRODUCTION_ADAPTERS` guardrail: running without error monitoring is
+a valid mode, whereas the mocks above silently fake business behaviour.
 
 ### Local dev
 
