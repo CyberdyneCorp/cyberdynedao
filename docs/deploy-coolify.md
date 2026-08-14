@@ -91,6 +91,30 @@ Set these in **Application → Environment Variables**. The compose references e
 | `OPENAI_MODEL` | Default `gpt-4o-mini`. |
 | `CYBERRAG_MCP_URL` | Optional. CyberRAG MCP endpoint; stub runs when unset. |
 
+### Error monitoring — Sentry (backend)
+
+Runtime vars on the `backend` service. **Leave "Is build variable?" off** —
+these are read by `Settings` at process start, not baked into anything.
+
+| Key | Notes |
+| --- | --- |
+| `SENTRY_DSN` | The on/off switch. Unset/empty → the SDK never starts. Write-only (it cannot read issues), so **"Is secret?" is not required**. The `ingest.de.…` host means events are stored in the EU. |
+| `SENTRY_RELEASE` | Optional. `backend@<git-sha>`; enables regression detection. |
+| `SENTRY_TRACES_SAMPLE_RATE` | Optional, default `0.1`. Transactions only — errors are never sampled. |
+| `SENTRY_PROFILES_SAMPLE_RATE` | Optional, default `0.1`, applied **to traced transactions**. |
+| `SENTRY_ENABLE_LOGS` | Optional, default `true` (WARNING+ only). |
+| `SENTRY_SEND_PII` | Optional, default `false`. On → request headers/cookies/body/IP are attached, with credential headers redacted by `before_send`. |
+
+The frontend is a **separate deployable** and is not instrumented by this
+config. When it is, it needs its **own** Sentry project and DSN, exposed as a
+`VITE_SENTRY_DSN` **build** variable (see below) — a browser DSN has to be
+baked into the bundle. Do not reuse the backend DSN: browser and server
+issues would land in one stream.
+
+Never put a `SENTRY_AUTH_TOKEN` (`sntrys_…`) here. It is read/write on the
+whole org and is only ever needed at build time for source-map upload, which
+this deployment does not do.
+
 ### Frontend (build-time, Vite)
 
 `VITE_*` vars are baked into the bundle at `npm run build` time. Each one **must** have **Is build variable?** toggled on in Coolify — otherwise the value is empty in the built JS even though it's set at runtime.
@@ -134,6 +158,29 @@ python -m cyberdyne_backend.cli.seed_academy   # no --on-boot → always seeds
 
 The seed is idempotent and non-destructive, so it is safe to run on every
 deploy. Boot then only runs `alembic upgrade head` before `uvicorn`.
+
+## 3c · Verify Sentry after setting the DSN
+
+The DSN can be proven reachable without touching the app at all:
+
+```bash
+python3 ~/.claude/skills/sentry/scripts/send_test_event.py \
+  --dsn "$SENTRY_DSN" --message "connectivity check" --environment production
+```
+
+A `200` plus nothing in the Sentry UI means the project is inbound-filtering
+or rate-limiting, not that the network is broken.
+
+To prove the *app* is wired, confirm the boot line in the container log —
+`sentry initialised (environment=… release=… traces_rate=… pii=…)`:
+
+```bash
+python3 ~/.claude/skills/coolify/coolify_cli.py --server cyberdyne \
+  logs <app-uuid> --lines 200 | grep -i sentry
+```
+
+Absence of that line with a DSN set means `Settings` didn't see the variable
+(wrong service, or it was set as a build variable).
 
 ## 4 · Sanity checks after deploy
 

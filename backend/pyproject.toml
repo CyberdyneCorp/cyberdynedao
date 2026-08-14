@@ -33,6 +33,9 @@ dependencies = [
     # these libraries track them).
     "youtube-transcript-api>=1.0.0",
     "yt-dlp>=2025.1.26",
+    # Error monitoring. Major-pinned: a 3.x bump renames options, and this is a
+    # main (not dev) dependency because the production image installs --no-dev.
+    "sentry-sdk[fastapi]>=2,<3",
 ]
 
 [project.optional-dependencies]

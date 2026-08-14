@@ -107,6 +107,19 @@ services:
       # survive redeploys.
       MEDIA_ROOT: ${MEDIA_ROOT:-/data/uploads}
       MEDIA_URL_PREFIX: ${MEDIA_URL_PREFIX:-/media}
+
+      # ---- Error monitoring (Sentry) ----
+      # SENTRY_DSN is the on/off switch: unset → the SDK never starts. It is
+      # write-only (cannot read issues), so it is ordinary config — unlike
+      # SENTRY_AUTH_TOKEN, which this service does not use at all.
+      SENTRY_DSN: ${SENTRY_DSN}
+      SENTRY_RELEASE: ${SENTRY_RELEASE}
+      SENTRY_TRACES_SAMPLE_RATE: ${SENTRY_TRACES_SAMPLE_RATE:-0.1}
+      SENTRY_PROFILES_SAMPLE_RATE: ${SENTRY_PROFILES_SAMPLE_RATE:-0.1}
+      SENTRY_ENABLE_LOGS: ${SENTRY_ENABLE_LOGS:-true}
+      # Request headers/cookies/body/IP. Leave off unless you need them; on,
+      # the before_send hook redacts credential headers.
+      SENTRY_SEND_PII: ${SENTRY_SEND_PII:-false}
     expose:
       - "8000"
     volumes:

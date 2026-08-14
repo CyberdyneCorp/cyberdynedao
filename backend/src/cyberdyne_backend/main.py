@@ -649,6 +649,7 @@ from cyberdyne_backend.infrastructure.database.engine import (
     session_scope,
 )
 from cyberdyne_backend.infrastructure.logging import configure_logging
+from cyberdyne_backend.infrastructure.observability import init_sentry
 from cyberdyne_backend.infrastructure.settings import get_settings
 
 logger = logging.getLogger("cyberdyne_backend.main")
@@ -677,6 +678,12 @@ async def _startup_prewarm(container: Container) -> None:
 def create_app() -> FastAPI:
     settings = get_settings()
     configure_logging(settings.log_level)
+    # Error monitoring. Deliberately here, at the top of the factory and well
+    # before the FastAPI() call below: the Starlette/SQLAlchemy/asyncpg/httpx
+    # integrations patch their targets at init time, so initialising any later
+    # (a router, the lifespan) reports errors with no transactions attached.
+    # A no-op without SENTRY_DSN, which is how local/CI/tests stay off it.
+    init_sentry(settings)
     # Production guardrail (issue #7): warn — or hard-fail when
     # ENFORCE_PRODUCTION_ADAPTERS=true — if dev-default mocks are still
     # active in staging/production. Runs only when the serving app is
