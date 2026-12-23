@@ -1,0 +1,25 @@
+# Copy to backend-rs/content/tracks/add-<course>.toml and delete these comments.
+extends = "<track-slug>" # such as computer-engineering
+
+[[modules]]
+slug = "<module-slug>"
+title = "<Module Title>"
+category = "<Category>"
+level = "Beginner" # Beginner | Intermediate | Advanced
+duration = "<N hr>"
+icon = "<one emoji>"
+description = "<One sentence for the track page.>"
+topics = ["<Topic 1>", "<Topic 2>", "<Topic 3>"]
+courseSlugs = ["<course-slug>"]
+
+[modules.translations.pt-BR]
+title = "<Título>"
+description = "<Descrição>"
+
+[modules.translations.es]
+title = "<Título>"
+description = "<Descripción>"
+
+[modules.translations.fr]
+title = "<Titre>"
+description = "<Description>"

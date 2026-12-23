@@ -2,6 +2,9 @@
 
 > **Status:** Draft v1 · 2026-05-25
 > **Owner:** Leo
+> **Historical:** this plan describes the Python service in `backend/`. Production runs its Rust
+> port, `backend-rs/`; see [its CONTRIBUTING.md](../backend-rs/CONTRIBUTING.md).
+>
 > **Repo:** new `cyberdynedao/backend/` sibling to `frontend/`
 > **Audience:** Leo coming back cold in 3 weeks, plus contributors who already know the Cyberdyne stack (CyberdyneAuth, CyberRAG, OrgPilot)
 

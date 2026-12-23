@@ -44,7 +44,7 @@ services:
   # ── Application ─────────────────────────────────────────────────────
   backend:
     build:
-      context: ./backend
+      context: ./backend-rs
       target: production
     restart: unless-stopped
     environment:
@@ -54,19 +54,15 @@ services:
       PORT: "8000"
       CORS_ORIGINS: ${CORS_ORIGINS:-https://cyberdyne.coolify.cyberdynecorp.ai}
       PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://cyberdyne.coolify.cyberdynecorp.ai}
-      # uvicorn worker processes (fallback for --workers). Default >=2 so one
-      # slow request can't head-of-line-block the launch burst (issue #259).
-      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
       # Take the client address from X-Forwarded-For when the request comes
       # from the proxy's private network. Without it every visitor shares the
       # proxy's address, and so one per-address rate limit.
       FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,127.0.0.1}
-      # Per-worker translation-worker pool. Effective LLM concurrency is
-      # WEB_CONCURRENCY × this; lower it to cap upstream load.
-      TRANSLATION_WORKER_COUNT: ${TRANSLATION_WORKER_COUNT:-4}
+      # Translation jobs that run at once. Lower it to cap upstream load.
+      TRANSLATION_WORKER_COUNT: ${TRANSLATION_WORKER_COUNT:-8}
       # Full-catalog Academy seed on boot. Default true reconciles content on
-      # every start (blocks uvicorn briefly). Set false + run the seed as a
-      # release step to take it off the boot path (issue #259).
+      # every start, before serving. Set false + run the seed as a release
+      # step to take it off the boot path (issue #259).
       SEED_ACADEMY_ON_BOOT: ${SEED_ACADEMY_ON_BOOT:-true}
 
       # ---- Database ----
@@ -119,10 +115,9 @@ services:
       SENTRY_DSN: ${SENTRY_DSN}
       SENTRY_RELEASE: ${SENTRY_RELEASE}
       SENTRY_TRACES_SAMPLE_RATE: ${SENTRY_TRACES_SAMPLE_RATE:-0.1}
-      SENTRY_PROFILES_SAMPLE_RATE: ${SENTRY_PROFILES_SAMPLE_RATE:-0.1}
       SENTRY_ENABLE_LOGS: ${SENTRY_ENABLE_LOGS:-true}
       # Request headers/cookies/body/IP. Leave off unless you need them; on,
-      # the before_send hook redacts credential headers.
+      # credential headers are redacted.
       SENTRY_SEND_PII: ${SENTRY_SEND_PII:-false}
     expose:
       - "8000"
@@ -132,12 +127,8 @@ services:
       postgres:
         condition: service_healthy
     healthcheck:
-      # GET-based probe against 127.0.0.1 (not `localhost`, not HEAD).
-      test:
-        - "CMD"
-        - "python"
-        - "-c"
-        - "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=5).status == 200 else 1)"
+      # The image has no shell tools for HTTP; the binary probes /healthz itself.
+      test: ["CMD", "cyberdyne-server", "healthcheck"]
       interval: 30s
       timeout: 10s
       start_period: 20s

@@ -30,5 +30,5 @@ None. Every existing capability spec stays valid as written.
 
 ## Impact
 
-`backend/` stays the deployed service until parity is proven, then is removed at cutover
-together with its CI job, Dockerfile and the seed-authoring skill instructions.
+`backend/` stays in the repository after the switch, so that a rollback only needs the old Compose
+file, and is removed later together with its CI job and Dockerfile.

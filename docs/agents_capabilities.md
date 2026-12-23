@@ -5,9 +5,8 @@ is an OpenAI-backed assistant whose tools call Cyberdyne's own backend
 use cases — there is no shadow data path; every tool resolves through
 the same application services the REST API uses.
 
-- **Source of truth:** `backend/src/cyberdyne_backend/application/ai_chat/tools.py`
-  (`CYBERDYNE_TOOLS` + `ToolDispatcher`).
-- **System prompt / behavior:** `backend/src/cyberdyne_backend/application/ai_chat/use_cases.py`.
+- **Source of truth:** `backend-rs/crates/application/src/ai_chat/tools/`.
+- **System prompt / behavior:** `backend-rs/crates/application/src/ai_chat/`.
 - **Model:** `gpt-4o-mini` (configurable via `OPENAI_MODEL`).
 - **Turn shape:** one POST runs the full tool loop (max 4 tool rounds).
   Two transports: `POST .../messages` returns the final assistant message

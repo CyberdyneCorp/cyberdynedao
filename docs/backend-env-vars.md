@@ -1,8 +1,6 @@
 # Backend env-var cheat sheet
 
-> Source of truth: `backend/src/cyberdyne_backend/infrastructure/settings.py`
-> (pydantic-settings, `case_sensitive=false` — the env var is the
-> UPPER_SNAKE of each field). This page is the Coolify-config companion;
+> Source of truth: `backend-rs/crates/adapters/src/settings.rs`. This page is the Coolify-config companion;
 > when you add a setting, add a row here. Issue #7.
 
 Settings load from process env first, then a local `.env` file. Anything
@@ -18,30 +16,29 @@ dev-only adapters** that must be replaced before a real go-live (see
 | `LOG_LEVEL` | `INFO` | DEBUG / INFO / WARNING / ERROR (upper-cased). |
 | `PORT` | `8000` | |
 | `ENFORCE_PRODUCTION_ADAPTERS` | `false` | When `true`, app startup **hard-fails** in staging/production if any dev-default mock adapter is still active. Default warns + boots. Flip on once everything below is provisioned. |
-| `FORWARDED_ALLOW_IPS` | private ranges (Compose) | Peers whose `X-Forwarded-For` uvicorn believes. It must cover the reverse proxy, or all visitors share one address and one rate limit. Never `*`: callers could then choose their address. |
-| `WEB_CONCURRENCY` | `2` (Docker) | uvicorn worker processes (uvicorn reads it as the `--workers` fallback). Default >=2 so one slow request can't head-of-line-block the launch burst (issue #259). The FastAPI lifespan runs in **each** worker — background tasks are safe at N× (see below). |
-| `SEED_ACADEMY_ON_BOOT` | `true` | Whether the container-boot seed (`seed_academy --on-boot`) reconciles the full catalogue on start. Set `false` and run the seed as a release step to take it off the blocking boot path. A manual `python -m cyberdyne_backend.cli.seed_academy` (no `--on-boot`) always seeds. |
-| `TRANSLATION_WORKER_COUNT` | `4` | Per-worker translation-worker pool size. Effective LLM concurrency is `WEB_CONCURRENCY × TRANSLATION_WORKER_COUNT`; lower it to cap upstream load. |
+| `FORWARDED_ALLOW_IPS` | private ranges (Compose) | Peers whose `X-Forwarded-For` is believed: addresses and networks, comma-separated. A malformed value stops the start. It must cover the reverse proxy, or all visitors share one address and one rate limit. Never `*`: callers could then choose their address. |
+| `SEED_ACADEMY_ON_BOOT` | `true` | Whether the container-boot seed (`cyberdyne-server seed --on-boot`) reconciles the full catalogue on start. Set `false` and run the seed as a release step to take it off the blocking boot path. A manual `cyberdyne-server seed` (no `--on-boot`) always seeds. |
+| `TRANSLATION_WORKER_COUNT` | `4` (Compose: `8`) | Translation jobs that run at once, in total; lower it to cap upstream load. |
 | `CORS_ORIGINS` | `http://localhost:5173` | Comma-separated allowed origins; set to the frontend FQDN(s) in prod. |
 | `PUBLIC_SITE_URL` | `http://localhost:5173` | Used for absolute URLs (RSS, certificate verify links). |
 
 ### Boot & workers (cold start — issue #259)
 
-- The container CMD runs `alembic upgrade head`, then `seed_academy --on-boot`, then `uvicorn`. The seed is honoured by `SEED_ACADEMY_ON_BOOT`; move it to a release step (below) to keep the boot path fast.
-- On startup each worker **prewarms** the JWKS key set and opens/validates one DB connection before it is marked healthy, so the first authenticated request doesn't pay the cold JWKS fetch or the first asyncpg connect. Prewarm is best-effort: a cold auth server or not-yet-ready DB logs a warning and boot proceeds.
-- The FastAPI lifespan runs in **each** uvicorn worker. This is deliberate: translation workers claim jobs with `FOR UPDATE SKIP LOCKED` (no double-processing — effective LLM concurrency is `WEB_CONCURRENCY × TRANSLATION_WORKER_COUNT`), and the treasury snapshot prewarmer runs per worker because each worker has its own in-process chain-reader cache (N× RPC reads per TTL — accepted, not a bug).
+- The container runs `cyberdyne-server migrate`, then `seed --on-boot`, then `serve`. The seed is honoured by `SEED_ACADEMY_ON_BOOT`; move it to a release step (below) to keep the boot path fast.
+- On startup the service **prewarms** the JWKS key set and opens/validates one DB connection before it is marked healthy, so the first authenticated request doesn't pay the cold JWKS fetch or the first database connect. Prewarm is best-effort: a cold auth server or not-yet-ready DB logs a warning and boot proceeds.
+- One process serves every request on all cores, so `WEB_CONCURRENCY` has no effect, and in-process caches and rate limits are service-wide. Translation jobs are claimed with `FOR UPDATE SKIP LOCKED`, so several replicas never process one twice.
 
 **Move the seed off the boot path (recommended for prod):** set `SEED_ACADEMY_ON_BOOT=false` and run the seed once per deploy as a release step:
 
 ```bash
-python -m cyberdyne_backend.cli.seed_academy   # no --on-boot → always seeds
+cyberdyne-server seed   # no --on-boot → always seeds
 ```
 
 ## Database
 
 | Env var | Default | Notes |
 |---------|---------|-------|
-| `DATABASE_URL` | `postgresql+asyncpg://cyberdyne:cyberdyne@localhost:5433/cyberdyne` | Async SQLAlchemy DSN. Coolify injects the sidecar DSN in prod. |
+| `DATABASE_URL` | `postgresql+asyncpg://cyberdyne:cyberdyne@localhost:5433/cyberdyne` | `postgresql://`, or `postgresql+asyncpg://` as before. Coolify injects the sidecar DSN in prod. |
 | `DATABASE_ECHO` | `false` | SQL echo (debug). |
 | `DATABASE_POOL_SIZE` | `10` | |
 | `DATABASE_MAX_OVERFLOW` | `20` | |
@@ -144,17 +141,16 @@ emails always go to the buyer's address; new-ask notifications go to
 
 ## Error monitoring (Sentry)
 
-Wired in `infrastructure/observability.py`, initialised from `create_app()`
-**before** the `FastAPI()` object exists (the integrations patch at init
-time — later is too late).
+Wired in `backend-rs/crates/server/src/observability.rs`, started before the
+async runtime so that every thread inherits the client.
 
 | Env var | Default | Notes |
 |---------|---------|-------|
 | `SENTRY_DSN` | _(unset)_ | **The on/off switch.** Unset or empty → the SDK never starts and every Sentry call is inert. That's how local dev, CI and tests stay off it; there is no `if production` branch anywhere. |
 | `SENTRY_RELEASE` | _(unset)_ | Ties an event to the code that produced it and enables regression detection. Convention: `backend@<git-sha>`. |
 | `SENTRY_TRACES_SAMPLE_RATE` | `0.1` | Fraction of **transactions** traced. Errors are never sampled. Must be `0.0`–`1.0`. |
-| `SENTRY_PROFILES_SAMPLE_RATE` | `0.1` | Fraction **of traced transactions** that are profiled — it compounds with the rate above. |
-| `SENTRY_ENABLE_LOGS` | `true` | Forward stdlib log records to Sentry Logs. The floor is WARNING (set in `observability.py`) regardless of `LOG_LEVEL`, so INFO chatter from the translation workers isn't streamed. |
+| `SENTRY_PROFILES_SAMPLE_RATE` | `0.1` | Accepted, without effect: the Rust SDK does not profile. |
+| `SENTRY_ENABLE_LOGS` | `true` | Forward log records to Sentry Logs. The floor is WARNING (set in `observability.rs`) regardless of `LOG_LEVEL`, so INFO chatter from the translation workers isn't streamed. |
 | `SENTRY_SEND_PII` | `false` | Attach request headers, cookies, body and client IP. Off by default. When on, the `before_send` hook redacts `authorization`, `proxy-authorization`, `cookie`, `set-cookie`, `x-api-key` and `x-csrf-token`. |
 
 Behaviour worth knowing before you touch it:
@@ -165,16 +161,15 @@ Behaviour worth knowing before you touch it:
   put in an image.
 - **Never traced**: `/healthz`, `/readyz`, `/metrics`, anything under
   `MEDIA_URL_PREFIX`, and `OPTIONS` preflights. The container healthcheck
-  alone hits `/healthz` every 30s per worker.
+  alone hits `/healthz` every 30s.
 - **Client disconnects are dropped** before send — a browser navigating away
   mid-response is traffic, not a fault.
-- **One issue per failure.** The FastAPI integration already reports
-  unhandled exceptions; do not add `capture_exception` in a global handler.
+- **One issue per failure.** Error-level log records are reported, and the 500 handler logs
+  one; do not capture the error again elsewhere.
 - **Data residency is fixed by the DSN's ingest host** (`ingest.de.…` = EU)
   and cannot be changed after the Sentry project is created.
-- `logger.error(...)` becomes a Sentry issue (`LoggingIntegration`
-  `event_level` default). Use `logger.warning` for expected-degradation
-  paths, as `_startup_prewarm` does.
+- `tracing::error!` becomes a Sentry issue. Use `tracing::warn!` for expected
+  degradation.
 
 ## Production checklist
 

@@ -90,5 +90,5 @@ Alembic then finds tables it has no record of.
   but must be compared again from the production network, and will need upkeep.
 - **PDF output** cannot be byte-identical to ReportLab. Text and layout are compared instead.
 - **PDF text extraction** may space words differently from `pypdf`.
-- **New courses added to Python during the port** must be re-exported with
-  `backend-rs/tools/export_seed.py`; `--check` detects drift.
+- **Courses are authored in `backend-rs/content/` from the switch on.** The Python seed lacks later
+  ones, so a rollback keeps them in the database but stops updating them.
