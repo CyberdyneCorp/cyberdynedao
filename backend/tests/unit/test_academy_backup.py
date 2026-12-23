@@ -4,6 +4,7 @@ guarantee that no course content is lost on a backup -> restore round-trip."""
 from __future__ import annotations
 
 from cyberdyne_backend.cli.academy_backup import (
+    _create_course,
     course_create_body,
     lesson_content_count,
     lesson_create_body,
@@ -103,3 +104,28 @@ def test_restore_bodies_round_trip_the_backup() -> None:
 def test_content_count_matches_source() -> None:
     course = serialize_course(_DETAIL, {"Q1": _QUIZ})
     assert lesson_content_count(course) == (3, 1)
+
+
+def test_restore_gives_each_quiz_to_its_own_lesson() -> None:
+    # Regression: a quiz lesson without a quiz shifted every later quiz up one lesson.
+    def lesson(title: str, prompt: str | None) -> dict[str, object]:
+        quiz = {"passingScore": 70, "questions": [{"prompt": prompt}]} if prompt else None
+        return {"title": title, "lessonType": "quiz", "quiz": quiz}
+
+    class _Client:
+        def __init__(self) -> None:
+            self.quizzes: dict[str, str] = {}
+
+        def post(self, path: str, body: object = None) -> None: ...
+
+        def get(self, path: str) -> dict[str, object]:
+            return {"lessons": [{"id": i, "lessonType": "quiz"} for i in ("l0", "l1", "l2")]}
+
+        def put(self, path: str, body: dict[str, list[dict[str, str]]]) -> None:
+            self.quizzes[path.split("/")[-2]] = body["questions"][0]["prompt"]
+
+    client = _Client()
+    lessons = [lesson("empty", None), lesson("one", "first"), lesson("two", "second")]
+    course = {"slug": "c", "title": "C", "level": "Basic", "lessons": lessons}
+    _create_course(client, course)  # type: ignore[arg-type]
+    assert client.quizzes == {"l1": "first", "l2": "second"}
