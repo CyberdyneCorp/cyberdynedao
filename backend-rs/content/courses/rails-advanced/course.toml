@@ -1,0 +1,314 @@
+title = "Ruby on Rails — Advanced"
+description = "Ship production Rails 7: build a JSON API (API-only mode, jbuilder), run work off-request with Active Job and Sidekiq, add realtime with Hotwire (Turbo & Stimulus) over Action Cable, kill N+1s and cache with Russian-doll fragments, test with Minitest and RSpec, and deploy securely with Puma, encrypted credentials, and CSRF protection."
+level = "Advanced"
+
+[[lessons]]
+title = "Building a JSON API"
+type = "text"
+duration = "12 min"
+body = "00-building-a-json-api.md"
+
+[[lessons]]
+title = "Quiz: Building a JSON API"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does `rails new storefront --api` produce?"
+explanation = "`--api` builds an API-only app whose `ApplicationController` inherits from `ActionController::API` - no view layer, cookies, or flash."
+options = [
+  { text = "A static site with no controllers" },
+  { text = "A slim API-only app without views and browser middleware", correct = true },
+  { text = "An app that can only read, never write" },
+  { text = "A frontend SPA in React" },
+]
+
+[[lessons.quiz]]
+prompt = "Why namespace API routes under `/api/v1`?"
+explanation = "Versioning under `/api/v1` lets you ship breaking changes as a new version without affecting current clients."
+options = [
+  { text = "It is required for JSON to work" },
+  { text = "To version the API so a later v2 won't break existing clients", correct = true },
+  { text = "To enable Hotwire" },
+  { text = "To skip strong parameters" },
+]
+
+[[lessons.quiz]]
+prompt = "What is jbuilder used for?"
+explanation = "jbuilder is a template language for building JSON, giving precise control over the response structure."
+options = [
+  { text = "Running background jobs" },
+  { text = "Controlling the exact shape of a JSON response", correct = true },
+  { text = "Compiling JavaScript assets" },
+  { text = "Encrypting credentials" },
+]
+
+[[lessons]]
+title = "Active Job & background processing"
+type = "text"
+duration = "11 min"
+body = "02-active-job-background-processing.md"
+
+[[lessons]]
+title = "Quiz: Active Job & background processing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is Active Job?"
+explanation = "Active Job is a queuing abstraction; you write a job once and run it on a backend such as Sidekiq, GoodJob, or Solid Queue."
+options = [
+  { text = "A database adapter" },
+  { text = "Rails' queuing abstraction over backends like Sidekiq", correct = true },
+  { text = "A templating engine" },
+  { text = "A testing framework" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should you pass record ids (not objects) to a background job?"
+explanation = "Jobs are serialised onto the queue; passing an id keeps the payload small and lets the worker fetch the current record."
+options = [
+  { text = "Objects cannot be serialised at all" },
+  { text = "Jobs are serialised to the queue; an id lets the worker load fresh data", correct = true },
+  { text = "Ids run faster in Ruby" },
+  { text = "Objects bypass the queue entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "What method enqueues a job to run later?"
+explanation = "`Job.perform_later(args)` enqueues the job and returns immediately; the work runs in a worker process."
+options = [
+  { text = "`perform_now`" },
+  { text = "`perform_later`", correct = true },
+  { text = "`deliver`" },
+  { text = "`call`" },
+]
+
+[[lessons]]
+title = "Hotwire: Turbo & Stimulus for realtime"
+type = "text"
+duration = "12 min"
+body = "04-hotwire-turbo-stimulus-for-realtime.md"
+
+[[lessons]]
+title = "Quiz: Hotwire: Turbo & Stimulus for realtime"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Hotwire send over the wire instead of JSON?"
+explanation = "Hotwire ships HTML over the wire (Turbo Frames/Streams), avoiding a heavy client-side JSON framework."
+options = [
+  { text = "HTML", correct = true },
+  { text = "Raw SQL" },
+  { text = "Protocol buffers" },
+  { text = "CSV" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Turbo Stream broadcast let you do?"
+explanation = "Turbo Streams push server-rendered DOM actions over Action Cable so all subscribed browsers update without a reload."
+options = [
+  { text = "Cache an entire page in Redis" },
+  { text = "Push DOM updates (append/replace/remove) to subscribers in realtime", correct = true },
+  { text = "Run a migration on every client" },
+  { text = "Encrypt the session cookie" },
+]
+
+[[lessons.quiz]]
+prompt = "What is Stimulus used for in a Hotwire app?"
+explanation = "Stimulus wires modest JS behaviour to markup using `data-controller`, `data-action`, and target attributes."
+options = [
+  { text = "Serialising JSON responses" },
+  { text = "Connecting small JavaScript controllers to HTML via data attributes", correct = true },
+  { text = "Defining database migrations" },
+  { text = "Running tests in CI" },
+]
+
+[[lessons]]
+title = "Performance: N+1, includes & caching"
+type = "text"
+duration = "11 min"
+body = "06-performance-n-1-includes-caching.md"
+
+[[lessons]]
+title = "Quiz: Performance: N+1, includes & caching"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which method preloads associations to eliminate N+1 queries?"
+explanation = "`includes(:author, :comments)` preloads associations, replacing one-query-per-record with a couple of queries."
+options = [
+  { text = "`pluck`" },
+  { text = "`includes`", correct = true },
+  { text = "`group`" },
+  { text = "`select`" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Russian-doll caching avoid re-rendering unchanged inner fragments?"
+explanation = "Nested `cache` blocks keyed on each record (with `touch: true`) re-render only the fragment that changed and its wrapper."
+options = [
+  { text = "By disabling caching on the inner fragments" },
+  { text = "By keying caches on records so only changed fragments (and wrappers) re-render", correct = true },
+  { text = "By caching only the database, never the views" },
+  { text = "By rendering everything on every request" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `belongs_to :post, touch: true` do for caching?"
+explanation = "`touch: true` bumps the parent's `updated_at` on a child change, busting the parent's cache key for Russian-doll caching."
+options = [
+  { text = "Deletes the post when a child changes" },
+  { text = "Updates the post's `updated_at` when the child changes", correct = true },
+  { text = "Disables validations on the post" },
+  { text = "Eager-loads the post automatically" },
+]
+
+[[lessons]]
+title = "Testing: Minitest & RSpec"
+type = "text"
+duration = "12 min"
+body = "08-testing-minitest-rspec.md"
+
+[[lessons]]
+title = "Quiz: Testing: Minitest & RSpec"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which testing framework ships built into Rails?"
+explanation = "Rails ships with Minitest by default; RSpec is a popular add-on many teams prefer."
+options = [
+  { text = "RSpec" },
+  { text = "Minitest", correct = true },
+  { text = "Cucumber" },
+  { text = "Jest" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between FactoryBot's `build` and `create`?"
+explanation = "`build` makes an in-memory object (no DB write); `create` persists it - use `build` when you don't need a saved record."
+options = [
+  { text = "`build` hits the database; `create` does not" },
+  { text = "`build` instantiates in memory; `create` saves to the database", correct = true },
+  { text = "They are identical" },
+  { text = "`create` only works in system specs" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a request spec exercise?"
+explanation = "Request specs hit the app through its routes and controllers, asserting on the real HTTP response."
+options = [
+  { text = "Only the model in isolation" },
+  { text = "The full controller stack through routes", correct = true },
+  { text = "Only the JavaScript layer" },
+  { text = "The database schema file" },
+]
+
+[[lessons]]
+title = "Deployment & security"
+type = "text"
+duration = "11 min"
+body = "10-deployment-security.md"
+
+[[lessons]]
+title = "Quiz: Deployment & security"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is Puma in a Rails deployment?"
+explanation = "Puma is the threaded (optionally multi-process) application server Rails runs on, configured in `config/puma.rb`."
+options = [
+  { text = "The database" },
+  { text = "The multi-threaded application server", correct = true },
+  { text = "The asset compiler" },
+  { text = "The background job queue" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must `config/master.key` never be committed to the repository?"
+explanation = "The master key decrypts the encrypted credentials file; it is gitignored and supplied in production via `RAILS_MASTER_KEY`."
+options = [
+  { text = "It is too large for git" },
+  { text = "It decrypts `credentials.yml.enc`; leaking it exposes every secret", correct = true },
+  { text = "It changes on every deploy" },
+  { text = "It only works in development" },
+]
+
+[[lessons.quiz]]
+prompt = "Which Rails default protects HTML forms against forged cross-site requests?"
+explanation = "CSRF protection is on by default; `form_with` injects an authenticity token that Rails verifies on each non-GET request."
+options = [
+  { text = "Strong parameters" },
+  { text = "CSRF protection (the authenticity token)", correct = true },
+  { text = "Eager loading" },
+  { text = "Fragment caching" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In an API-only app, what does `ApplicationController` inherit from?"
+explanation = "API-only apps inherit from `ActionController::API`, dropping the view layer, cookies, and flash."
+options = [
+  { text = "`ActionController::Base`" },
+  { text = "`ActionController::API`", correct = true },
+  { text = "`ActiveRecord::Base`" },
+  { text = "`ApplicationRecord`" },
+]
+
+[[lessons.quiz]]
+prompt = "Which call runs work off the web request via a queue?"
+explanation = "`perform_later` enqueues the job so a worker handles the slow work, letting the request respond immediately."
+options = [
+  { text = "`Job.perform_now`" },
+  { text = "`Job.perform_later`", correct = true },
+  { text = "`render json:`" },
+  { text = "`Model.find`" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Hotwire push realtime updates to multiple browsers?"
+explanation = "Turbo Stream broadcasts send DOM-update actions over Action Cable so every subscribed browser updates live."
+options = [
+  { text = "By polling the server every second" },
+  { text = "Turbo Stream broadcasts over Action Cable (WebSockets)", correct = true },
+  { text = "By reloading the whole page" },
+  { text = "Through background jobs only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the most common cause of slow Rails pages, fixed with `includes`?"
+explanation = "N+1 queries are the typical bottleneck; eager loading with `includes` collapses them into a couple of queries."
+options = [
+  { text = "Too many partials" },
+  { text = "N+1 queries", correct = true },
+  { text = "Missing CSRF tokens" },
+  { text = "Excessive callbacks" },
+]
+
+[[lessons.quiz]]
+prompt = "Which gem-backed factories help set up test data flexibly?"
+explanation = "FactoryBot defines factories whose `build`/`create` make intent-revealing test data, an alternative to fixtures."
+options = [
+  { text = "Brakeman" },
+  { text = "FactoryBot", correct = true },
+  { text = "Puma" },
+  { text = "Sidekiq" },
+]
+
+[[lessons.quiz]]
+prompt = "Where do production secrets like the secret key base belong?"
+explanation = "Secrets live in `config/credentials.yml.enc`, encrypted by `master.key` (supplied via `RAILS_MASTER_KEY` in production)."
+options = [
+  { text = "Hard-coded in the controller" },
+  { text = "In encrypted credentials, decrypted with the master key", correct = true },
+  { text = "In `db/schema.rb`" },
+  { text = "In the public assets folder" },
+]

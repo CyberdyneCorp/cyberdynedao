@@ -1,0 +1,314 @@
+title = "Filter Design — Basics"
+description = "What a filter is and the four response types, reading decibels and Bode plots, passive first-order RC/RL filters, second-order RLC resonance and Q, reading a frequency-response specification, and the transfer function H(s). The vocabulary and intuition behind every filter, with interactive magnitude plots."
+level = "Beginner"
+
+[[lessons]]
+title = "What a filter is & the four response types"
+type = "text"
+duration = "10 min"
+body = "00-what-a-filter-is-the-four-response-types.md"
+
+[[lessons]]
+title = "Quiz: What a filter is & the four response types"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which filter type passes a band of frequencies around a centre frequency and attenuates both below and above it?"
+explanation = "A band-pass passes a band around a centre frequency and attenuates frequencies on both sides."
+options = [
+  { text = "Low-pass" },
+  { text = "High-pass" },
+  { text = "Band-pass", correct = true },
+  { text = "All-pass" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a band-stop (notch) filter do?"
+explanation = "A band-stop / notch filter rejects a narrow band, such as mains hum, while passing the rest."
+options = [
+  { text = "Passes only the lowest frequencies" },
+  { text = "Rejects a narrow band of frequencies, e.g. 50/60 Hz hum", correct = true },
+  { text = "Passes every frequency equally" },
+  { text = "Passes only the highest frequencies" },
+]
+
+[[lessons.quiz]]
+prompt = "A high-pass filter is best described as which of the following?"
+explanation = "A high-pass passes high frequencies and blocks low ones, used for DC blocking and rumble removal."
+options = [
+  { text = "It passes low frequencies and blocks high ones" },
+  { text = "It passes high frequencies and blocks low ones, useful for DC blocking", correct = true },
+  { text = "It rejects a band around a centre frequency" },
+  { text = "It has no effect on the spectrum" },
+]
+
+[[lessons]]
+title = "Decibels, cutoff & roll-off: reading a Bode plot"
+type = "text"
+duration = "11 min"
+body = "02-decibels-cutoff-roll-off-reading-a-bode-plot.md"
+
+[[lessons]]
+title = "Quiz: Decibels, cutoff & roll-off: reading a Bode plot"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "At the cutoff frequency, the magnitude has fallen to what level relative to the passband?"
+explanation = "Cutoff is the −3 dB point, where the magnitude is 1/√2 ≈ 0.707 of its passband value (half power)."
+options = [
+  { text = "0 dB (no change)" },
+  { text = "−3 dB, i.e. about 0.707 of the passband value (half power)", correct = true },
+  { text = "−20 dB" },
+  { text = "−6 dB, i.e. 0.5 of the passband value" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the roll-off of a first-order filter?"
+explanation = "A first-order filter rolls off at −20 dB/decade, equivalently −6 dB/octave; each extra order adds another −20."
+options = [
+  { text = "−20 dB/decade (−6 dB/octave)", correct = true },
+  { text = "−40 dB/decade" },
+  { text = "0 dB/decade" },
+  { text = "−60 dB/octave" },
+]
+
+[[lessons.quiz]]
+prompt = "The decibel value of a voltage ratio is given by which expression?"
+explanation = "For a voltage ratio, |H| in dB = 20 log10 |H|; a gain of 0.707 is −3 dB."
+options = [
+  { text = "10 log10 of the ratio" },
+  { text = "20 log10 of the ratio", correct = true },
+  { text = "the ratio squared" },
+  { text = "the natural log of the ratio" },
+]
+
+[[lessons]]
+title = "Passive first-order filters: RC & RL"
+type = "text"
+duration = "11 min"
+body = "04-passive-first-order-filters-rc-rl.md"
+
+[[lessons]]
+title = "Quiz: Passive first-order filters: RC & RL"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For an RC low-pass with output across the capacitor, what is the cutoff frequency?"
+explanation = "The RC low-pass has ωc = 1/RC; for the RL version it is ωc = R/L."
+options = [
+  { text = "ωc = RC" },
+  { text = "ωc = 1/RC", correct = true },
+  { text = "ωc = R/C" },
+  { text = "ωc = 1/(R + C)" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the phase of a first-order RC low-pass exactly at its cutoff frequency?"
+explanation = "The phase lags from 0° toward −90° and passes through exactly −45° at the cutoff."
+options = [
+  { text = "0°" },
+  { text = "−45°", correct = true },
+  { text = "−90°" },
+  { text = "+45°" },
+]
+
+[[lessons.quiz]]
+prompt = "How can the same RC network be turned from a low-pass into a high-pass?"
+explanation = "Swapping which element you take the output across turns a low-pass into a high-pass."
+options = [
+  { text = "By increasing the resistor value tenfold" },
+  { text = "By tapping the output across the other element (the resistor instead of the capacitor)", correct = true },
+  { text = "By adding a second capacitor in parallel" },
+  { text = "It cannot be turned into a high-pass" },
+]
+
+[[lessons]]
+title = "Second-order RLC filters: resonance & Q"
+type = "text"
+duration = "11 min"
+body = "06-second-order-rlc-filters-resonance-q.md"
+
+[[lessons]]
+title = "Quiz: Second-order RLC filters: resonance & Q"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the quality factor Q control in a second-order RLC filter?"
+explanation = "Q sets how peaked the response is near ω₀: high Q gives a tall resonant bump, low Q a smooth curve."
+options = [
+  { text = "The DC gain only" },
+  { text = "How peaked the response is near the natural frequency", correct = true },
+  { text = "The sign of the output" },
+  { text = "The number of poles" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the natural frequency ω₀ of a series RLC circuit?"
+explanation = "The natural frequency is ω₀ = 1/√(LC)."
+options = [
+  { text = "ω₀ = 1/(RC)" },
+  { text = "ω₀ = 1/√(LC)", correct = true },
+  { text = "ω₀ = R/L" },
+  { text = "ω₀ = √(LC)" },
+]
+
+[[lessons.quiz]]
+prompt = "A second-order low-pass with Q = 0.707 is described as which of the following?"
+explanation = "Q = 0.707 gives the maximally flat (Butterworth) response with the flattest passband and no peak."
+options = [
+  { text = "Maximally flat (Butterworth), with no peak", correct = true },
+  { text = "Overdamped with two real poles" },
+  { text = "A sharp, narrow band-pass" },
+  { text = "Unstable" },
+]
+
+[[lessons]]
+title = "Reading a frequency-response specification"
+type = "text"
+duration = "10 min"
+body = "08-reading-a-frequency-response-specification.md"
+
+[[lessons]]
+title = "Quiz: Reading a frequency-response specification"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which four numbers define a basic filter specification template?"
+explanation = "A spec is set by the passband edge and max ripple plus the stopband edge and min attenuation."
+options = [
+  { text = "Gain, phase, slew rate and offset" },
+  { text = "Passband edge and ripple, stopband edge and attenuation", correct = true },
+  { text = "Resistance, capacitance, inductance and frequency" },
+  { text = "Order, topology, family and tolerance" },
+]
+
+[[lessons.quiz]]
+prompt = "The transition band sits between which two frequencies?"
+explanation = "The transition band lies between the passband edge ωp and the stopband edge ωs."
+options = [
+  { text = "Between DC and the passband edge" },
+  { text = "Between the passband edge ωp and the stopband edge ωs", correct = true },
+  { text = "Between the stopband edge and infinity" },
+  { text = "Between two passbands" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to the required filter order as you demand a narrower transition band?"
+explanation = "The narrower the transition band you demand, the higher the filter order required."
+options = [
+  { text = "The order can be lowered" },
+  { text = "The order stays the same" },
+  { text = "A higher order is needed", correct = true },
+  { text = "Order is unrelated to the transition band" },
+]
+
+[[lessons]]
+title = "The transfer function H(s) of a filter"
+type = "text"
+duration = "12 min"
+body = "10-the-transfer-function-h-s-of-a-filter.md"
+
+[[lessons]]
+title = "Quiz: The transfer function H(s) of a filter"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a transfer function H(s) = N(s)/D(s), what are the roots of the denominator D(s)?"
+explanation = "The denominator roots are the poles; they set the resonances and must lie in the left half-plane for stability."
+options = [
+  { text = "The zeros, which the filter kills" },
+  { text = "The poles, which set resonances and must be in the left half-plane for stability", correct = true },
+  { text = "The cutoff frequencies only" },
+  { text = "The passband gain" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the steady-state frequency response read from H(s)?"
+explanation = "The frequency response H(jω) is obtained by evaluating H(s) on the imaginary axis, s = jω."
+options = [
+  { text = "Set s = 0" },
+  { text = "Evaluate H on the imaginary axis, s = jω", correct = true },
+  { text = "Take the derivative of H" },
+  { text = "Set s to infinity" },
+]
+
+[[lessons.quiz]]
+prompt = "The order n of a filter (the number of poles) fixes which property?"
+explanation = "The order n is the number of poles and fixes the ultimate roll-off at −20n dB/decade."
+options = [
+  { text = "The DC gain" },
+  { text = "The ultimate roll-off, −20n dB/decade", correct = true },
+  { text = "The passband ripple" },
+  { text = "The input impedance" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which response type passes high frequencies while blocking low ones?"
+explanation = "A high-pass passes high frequencies and blocks low ones."
+options = [
+  { text = "Low-pass" },
+  { text = "High-pass", correct = true },
+  { text = "Band-pass" },
+  { text = "Band-stop" },
+]
+
+[[lessons.quiz]]
+prompt = "A gain of 0.707 corresponds to how many decibels, and what point is that on a response?"
+explanation = "A ratio of 0.707 is −3 dB, which marks the cutoff (half-power) frequency."
+options = [
+  { text = "−6 dB; the half-amplitude point" },
+  { text = "−3 dB; the cutoff (half-power) point", correct = true },
+  { text = "0 dB; the passband" },
+  { text = "−20 dB; the stopband" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the cutoff frequency of a passive RC low-pass filter?"
+explanation = "The RC low-pass cutoff is ωc = 1/RC."
+options = [
+  { text = "ωc = RC" },
+  { text = "ωc = 1/RC", correct = true },
+  { text = "ωc = R/C" },
+  { text = "ωc = C/R" },
+]
+
+[[lessons.quiz]]
+prompt = "In a second-order RLC filter, which statement about Q is correct?"
+explanation = "Higher Q yields a more peaked response near the natural frequency and a sharper filter."
+options = [
+  { text = "Higher Q gives a flatter, less peaked response" },
+  { text = "Higher Q gives a more peaked response near ω₀ and a sharper filter", correct = true },
+  { text = "Q has no effect on the shape of the response" },
+  { text = "Q sets the DC gain" },
+]
+
+[[lessons.quiz]]
+prompt = "In a filter specification, what does the stopband attenuation As describe?"
+explanation = "As is the minimum stopband attenuation: how far down unwanted frequencies must be pushed."
+options = [
+  { text = "How much the passband gain may wobble" },
+  { text = "The minimum amount unwanted frequencies must be pushed down", correct = true },
+  { text = "The width of the passband" },
+  { text = "The cutoff frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "For a transfer function H(s), where must the poles lie for the filter to be stable?"
+explanation = "Poles must lie in the left half-plane (negative real part) for the filter to be stable."
+options = [
+  { text = "On the imaginary axis" },
+  { text = "In the left half of the s-plane (negative real part)", correct = true },
+  { text = "In the right half of the s-plane" },
+  { text = "At the origin" },
+]

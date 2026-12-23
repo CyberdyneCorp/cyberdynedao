@@ -1,0 +1,314 @@
+title = "QSAR & Pharmacophore Modeling — Intermediate"
+description = "The core quantitative methods of QSAR: the Hansch and Free-Wilson approaches, taming collinear descriptors with PLS regression, regularization and feature selection, nonlinear and machine-learning models (random forests, SVMs, neural nets), and rigorous internal and external validation. Interactive plots and method diagrams throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Hansch and Free-Wilson analysis"
+type = "text"
+duration = "13 min"
+body = "00-hansch-and-free-wilson-analysis.md"
+
+[[lessons]]
+title = "Quiz: Hansch and Free-Wilson analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Hansch approach uses which kind of descriptors?"
+explanation = "Hansch is the linear free-energy approach using logP, sigma, Es, etc."
+options = [
+  { text = "continuous physicochemical descriptors", correct = true },
+  { text = "only integer atom counts" },
+  { text = "additive substituent indicator variables" },
+  { text = "3D field grids" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the Hansch equation often include a (logP)^2 term?"
+explanation = "The optimum logP* = a/2b reflects the parabolic membrane-penetration trade-off."
+options = [
+  { text = "activity rises then falls with lipophilicity, giving a parabola", correct = true },
+  { text = "to make the equation longer" },
+  { text = "because logP is always negative" },
+  { text = "to remove all electronic effects" },
+]
+
+[[lessons.quiz]]
+prompt = "A limitation of the Free-Wilson approach is that it:"
+explanation = "Free-Wilson sums learned substituent constants, so novel substituents have no value."
+options = [
+  { text = "cannot predict substituents it has never seen", correct = true },
+  { text = "requires quantum calculations" },
+  { text = "ignores the scaffold entirely" },
+  { text = "only works for proteins" },
+]
+
+[[lessons]]
+title = "Collinearity and PLS regression"
+type = "text"
+duration = "13 min"
+body = "02-collinearity-and-pls-regression.md"
+
+[[lessons]]
+title = "Quiz: Collinearity and PLS regression"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What problem arises when descriptors are collinear and p > n?"
+explanation = "(X^T X) is ill-conditioned or singular, so OLS coefficients are unreliable."
+options = [
+  { text = "ordinary least squares becomes unstable or undefined", correct = true },
+  { text = "the assay fails" },
+  { text = "the molecules become insoluble" },
+  { text = "R^2 is always zero" },
+]
+
+[[lessons.quiz]]
+prompt = "What does PLS regression do?"
+explanation = "PLS regresses on a few orthogonal components, sidestepping collinearity and p>n."
+options = [
+  { text = "extracts latent components that maximize covariance with activity", correct = true },
+  { text = "deletes all descriptors" },
+  { text = "randomizes the activities" },
+  { text = "fits a separate model per molecule" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the number of PLS components typically chosen?"
+explanation = "Too few underfit, too many refit noise; q^2 peaks at the right count."
+options = [
+  { text = "by maximizing cross-validated q^2", correct = true },
+  { text = "always exactly equal to the number of compounds" },
+  { text = "by minimizing molecular weight" },
+  { text = "by using all available components" },
+]
+
+[[lessons]]
+title = "Regularization and feature selection"
+type = "text"
+duration = "12 min"
+body = "04-regularization-and-feature-selection.md"
+
+[[lessons]]
+title = "Quiz: Regularization and feature selection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which penalty drives coefficients exactly to zero, performing feature selection?"
+explanation = "Lasso's L1 penalty zeroes out coefficients; ridge's L2 only shrinks them."
+options = [
+  { text = "L1 (lasso)", correct = true },
+  { text = "L2 (ridge)" },
+  { text = "no penalty" },
+  { text = "L0 only" },
+]
+
+[[lessons.quiz]]
+prompt = "As the regularization strength lambda increases, the model gains:"
+explanation = "Lambda controls the bias-variance trade-off; tune it by cross-validation."
+options = [
+  { text = "more bias but often better generalization up to a point", correct = true },
+  { text = "zero bias and zero variance" },
+  { text = "infinite variance" },
+  { text = "guaranteed perfect prediction" },
+]
+
+[[lessons.quiz]]
+prompt = "A common rule of thumb for a parsimonious QSAR model is:"
+explanation = "Keeping the compounds-to-descriptors ratio high guards against overfitting."
+options = [
+  { text = "at least about 5 compounds per descriptor", correct = true },
+  { text = "at least 5 descriptors per compound" },
+  { text = "exactly one descriptor total" },
+  { text = "more descriptors than compounds is ideal" },
+]
+
+[[lessons]]
+title = "Nonlinear and machine-learning QSAR"
+type = "text"
+duration = "13 min"
+body = "06-nonlinear-and-machine-learning-qsar.md"
+
+[[lessons]]
+title = "Quiz: Nonlinear and machine-learning QSAR"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Random forests build predictions by:"
+explanation = "Bagging plus feature randomness makes them robust and good at interactions."
+options = [
+  { text = "averaging many decision trees on bootstrap samples and random feature subsets", correct = true },
+  { text = "fitting a single straight line" },
+  { text = "taking the median molecular weight" },
+  { text = "using one deep tree only" },
+]
+
+[[lessons.quiz]]
+prompt = "A graph neural network for QSAR primarily:"
+explanation = "GNNs do message passing over atoms and bonds to learn task-specific features."
+options = [
+  { text = "learns descriptors directly from the molecular graph", correct = true },
+  { text = "requires no data at all" },
+  { text = "ignores bonds and atoms" },
+  { text = "only works on 1D spectra" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main risk of very flexible nonlinear models?"
+explanation = "Flexibility must be matched to dataset size via the bias-variance trade-off."
+options = [
+  { text = "they can fit noise (overfit) if data are limited", correct = true },
+  { text = "they cannot fit any pattern" },
+  { text = "they always underfit" },
+  { text = "they require no validation" },
+]
+
+[[lessons]]
+title = "Internal validation and cross-validation"
+type = "text"
+duration = "12 min"
+body = "08-internal-validation-and-cross-validation.md"
+
+[[lessons]]
+title = "Quiz: Internal validation and cross-validation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does k-fold cross-validation estimate?"
+explanation = "It rotates held-out folds to estimate generalization internally."
+options = [
+  { text = "predictive performance using only the training data", correct = true },
+  { text = "the synthesis yield" },
+  { text = "the assay pH" },
+  { text = "the patent expiry date" },
+]
+
+[[lessons.quiz]]
+prompt = "A model is generally considered acceptable when its q^2 is:"
+explanation = "q^2 > 0.5 is the common threshold; a large R^2 minus q^2 gap signals overfitting."
+options = [
+  { text = "greater than about 0.5", correct = true },
+  { text = "less than 0" },
+  { text = "exactly equal to R^2 always" },
+  { text = "greater than 2.0" },
+]
+
+[[lessons.quiz]]
+prompt = "What does y-randomization (Y-scrambling) check?"
+explanation = "Permuting activities should ruin the model; if not, the original fit was luck."
+options = [
+  { text = "that the model is not a chance correlation", correct = true },
+  { text = "the solubility of the compounds" },
+  { text = "the number of descriptors" },
+  { text = "the assay temperature" },
+]
+
+[[lessons]]
+title = "External validation and statistics"
+type = "text"
+duration = "12 min"
+body = "10-external-validation-and-statistics.md"
+
+[[lessons]]
+title = "Quiz: External validation and statistics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The gold standard for assessing a QSAR's predictivity is:"
+explanation = "The test set must never touch training, selection or tuning."
+options = [
+  { text = "external validation on a held-out test set", correct = true },
+  { text = "a high training R^2" },
+  { text = "counting descriptors" },
+  { text = "the molecular weight range" },
+]
+
+[[lessons.quiz]]
+prompt = "Tropsha's criteria require external R^2 to exceed roughly:"
+explanation = "Common thresholds: q^2 > 0.5 and external R^2 > 0.6 with slope near 1."
+options = [
+  { text = "0.6", correct = true },
+  { text = "0.1" },
+  { text = "2.0" },
+  { text = "-0.5" },
+]
+
+[[lessons.quiz]]
+prompt = "RMSE reports prediction error in:"
+explanation = "RMSE is the root mean square error in the response's own units."
+options = [
+  { text = "the original activity units (e.g. pIC50)", correct = true },
+  { text = "percent of descriptors used" },
+  { text = "degrees Celsius" },
+  { text = "arbitrary units only" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The Free-Wilson approach models activity as:"
+explanation = "Each substituent at each position adds a fixed increment to a base scaffold."
+options = [
+  { text = "an additive sum of substituent contributions", correct = true },
+  { text = "a parabola in logP" },
+  { text = "a 3D field grid" },
+  { text = "a random forest" },
+]
+
+[[lessons.quiz]]
+prompt = "PLS regression is especially useful when:"
+explanation = "PLS latent components handle collinearity and p>n."
+options = [
+  { text = "descriptors are collinear and outnumber compounds", correct = true },
+  { text = "there is only one descriptor" },
+  { text = "activities are unknown" },
+  { text = "the data are perfectly orthogonal already" },
+]
+
+[[lessons.quiz]]
+prompt = "Lasso differs from ridge regression because lasso:"
+explanation = "L1 yields sparse models; L2 only shrinks."
+options = [
+  { text = "can set coefficients exactly to zero (feature selection)", correct = true },
+  { text = "never changes coefficients" },
+  { text = "uses an L2 penalty" },
+  { text = "increases all coefficients" },
+]
+
+[[lessons.quiz]]
+prompt = "Which model learns its own descriptors from the bonded structure?"
+explanation = "GNNs do message passing over the molecular graph."
+options = [
+  { text = "a graph neural network", correct = true },
+  { text = "multiple linear regression" },
+  { text = "Free-Wilson analysis" },
+  { text = "ridge regression" },
+]
+
+[[lessons.quiz]]
+prompt = "A large gap between R^2 and q^2 indicates:"
+explanation = "Fit far exceeding cross-validated prediction is a red flag."
+options = [
+  { text = "overfitting", correct = true },
+  { text = "a perfectly predictive model" },
+  { text = "low molecular weight" },
+  { text = "a successful external validation" },
+]
+
+[[lessons.quiz]]
+prompt = "External validation requires the test set to be:"
+explanation = "Only a truly unseen test set gives an honest predictivity estimate."
+options = [
+  { text = "untouched during training, feature selection and tuning", correct = true },
+  { text = "the same as the training set" },
+  { text = "used to pick hyperparameters" },
+  { text = "larger than the entire dataset" },
+]

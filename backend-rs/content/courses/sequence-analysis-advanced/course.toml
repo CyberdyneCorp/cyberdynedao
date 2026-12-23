@@ -1,0 +1,314 @@
+title = "Sequence Analysis & Alignment — Advanced"
+description = "State-of-the-art and applied sequence analysis: position-specific scoring matrices and PSI-BLAST, profile hidden Markov models with HMMER, sequence logos and information content, motif discovery, protein-domain databases (Pfam, InterPro) and structure-based alignment, and modern protein language models and AlphaFold. Includes interactive plots of information content, HMM likelihood and neural performance."
+level = "Advanced"
+
+[[lessons]]
+title = "Position-specific scoring and PSI-BLAST"
+type = "text"
+duration = "13 min"
+body = "00-position-specific-scoring-and-psi-blast.md"
+
+[[lessons]]
+title = "Quiz: Position-specific scoring and PSI-BLAST"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a position-specific scoring matrix (PSSM) store?"
+explanation = "A PSSM captures per-column conservation, unlike a flat matrix."
+options = [
+  { text = "A separate log-odds score for each residue at each column", correct = true },
+  { text = "One score per residue pair, shared across all columns" },
+  { text = "Only gap penalties" },
+  { text = "3D coordinates" },
+]
+
+[[lessons.quiz]]
+prompt = "How does PSI-BLAST build its profile?"
+explanation = "Iterated searches refine a PSSM toward remote homologs."
+options = [
+  { text = "It runs blastp, builds a PSSM from significant hits, then re-searches, iterating", correct = true },
+  { text = "It uses a fixed BLOSUM62 matrix only" },
+  { text = "It aligns 3D structures" },
+  { text = "It samples motifs with Gibbs sampling" },
+]
+
+[[lessons.quiz]]
+prompt = "A risk of iterated profile search is:"
+explanation = "Unrelated hits can corrupt the profile across iterations."
+options = [
+  { text = "Profile drift from contaminating unrelated hits", correct = true },
+  { text = "Running too fast to converge" },
+  { text = "Finding only identical sequences" },
+  { text = "Ignoring all conserved columns" },
+]
+
+[[lessons]]
+title = "Profile hidden Markov models and HMMER"
+type = "text"
+duration = "13 min"
+body = "02-profile-hidden-markov-models-and-hmmer.md"
+
+[[lessons]]
+title = "Quiz: Profile hidden Markov models and HMMER"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A profile HMM models indels using which states?"
+explanation = "Match, insert and delete states give position-specific gap behaviour."
+options = [
+  { text = "Insert and delete states with their own transitions", correct = true },
+  { text = "Only match states" },
+  { text = "A single fixed gap penalty" },
+  { text = "Reverse-complement states" },
+]
+
+[[lessons.quiz]]
+prompt = "Which algorithm finds the single most likely state path through an HMM?"
+explanation = "Viterbi decodes the most probable path; forward sums over all paths."
+options = [
+  { text = "Viterbi", correct = true },
+  { text = "Forward" },
+  { text = "Baum-Welch" },
+  { text = "Neighbor-joining" },
+]
+
+[[lessons.quiz]]
+prompt = "Which software builds and searches profile HMMs and underpins Pfam?"
+explanation = "HMMER's hmmbuild/hmmsearch power the Pfam database."
+options = [
+  { text = "HMMER", correct = true },
+  { text = "BWA" },
+  { text = "DESeq2" },
+  { text = "STAR" },
+]
+
+[[lessons]]
+title = "Sequence logos and information content"
+type = "text"
+duration = "12 min"
+body = "04-sequence-logos-and-information-content.md"
+
+[[lessons]]
+title = "Quiz: Sequence logos and information content"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a sequence logo, the total height of a column represents:"
+explanation = "Column height is information content; letter heights show residue mix."
+options = [
+  { text = "Information content (conservation) in bits", correct = true },
+  { text = "The number of sequences" },
+  { text = "The gap penalty" },
+  { text = "The molecular weight" },
+]
+
+[[lessons.quiz]]
+prompt = "A fully conserved DNA column carries how much information?"
+explanation = "log2(4) = 2 bits for a perfectly conserved DNA position."
+options = [
+  { text = "2 bits (log2 of 4)", correct = true },
+  { text = "0 bits" },
+  { text = "4 bits" },
+  { text = "20 bits" },
+]
+
+[[lessons.quiz]]
+prompt = "Information content is computed as log2(N) minus what?"
+explanation = "R = log2(N) - H, where H is the column's entropy."
+options = [
+  { text = "The Shannon entropy of the column", correct = true },
+  { text = "The gap count" },
+  { text = "The E-value" },
+  { text = "The sequence length" },
+]
+
+[[lessons]]
+title = "Motif discovery in sequences"
+type = "text"
+duration = "12 min"
+body = "06-motif-discovery-in-sequences.md"
+
+[[lessons]]
+title = "Quiz: Motif discovery in sequences"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a sequence motif?"
+explanation = "Motifs include binding sites, splice signals and target sequences."
+options = [
+  { text = "A short recurring pattern with biological meaning", correct = true },
+  { text = "A whole chromosome" },
+  { text = "A 3D fold" },
+  { text = "A sequencing error" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool uses expectation-maximisation for de novo motif discovery?"
+explanation = "MEME fits a position-weight matrix via EM; Gibbs sampling is an alternative."
+options = [
+  { text = "MEME", correct = true },
+  { text = "BWA" },
+  { text = "Bowtie2" },
+  { text = "RAxML" },
+]
+
+[[lessons.quiz]]
+prompt = "The main difficulty in motif discovery is:"
+explanation = "Spurious matches rise with background size, masking real motifs."
+options = [
+  { text = "Finding a faint signal against a large random background", correct = true },
+  { text = "Sequences being too short to store" },
+  { text = "Too few possible patterns" },
+  { text = "Lack of any background noise" },
+]
+
+[[lessons]]
+title = "Protein domains and structure-based alignment"
+type = "text"
+duration = "13 min"
+body = "08-protein-domains-and-structure-based-alignment.md"
+
+[[lessons]]
+title = "Quiz: Protein domains and structure-based alignment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A protein domain is best described as:"
+explanation = "Domains are modular folding units reused across proteins."
+options = [
+  { text = "An independently folding, reusable evolutionary unit", correct = true },
+  { text = "A single amino acid" },
+  { text = "A whole genome" },
+  { text = "A sequencing read" },
+]
+
+[[lessons.quiz]]
+prompt = "Which database stores profile-HMM models of protein domain families?"
+explanation = "Pfam holds HMM models; InterPro integrates several such resources."
+options = [
+  { text = "Pfam", correct = true },
+  { text = "SRA" },
+  { text = "FASTQ" },
+  { text = "dbSNP" },
+]
+
+[[lessons.quiz]]
+prompt = "As sequences diverge far past the twilight zone, what tends to persist?"
+explanation = "Structure is conserved far longer than sequence; TM-align detects shared folds."
+options = [
+  { text = "Structural similarity (the fold)", correct = true },
+  { text = "Percent sequence identity" },
+  { text = "Exact nucleotide matches" },
+  { text = "Identical gap patterns" },
+]
+
+[[lessons]]
+title = "Protein language models and AlphaFold"
+type = "text"
+duration = "13 min"
+body = "10-protein-language-models-and-alphafold.md"
+
+[[lessons]]
+title = "Quiz: Protein language models and AlphaFold"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Protein language models such as ESM are trained how?"
+explanation = "Masked-residue prediction yields embeddings capturing structure and function."
+options = [
+  { text = "As transformers predicting masked residues over huge sequence sets", correct = true },
+  { text = "By hand-coding every rule" },
+  { text = "By aligning only two sequences" },
+  { text = "By measuring melting temperatures" },
+]
+
+[[lessons.quiz]]
+prompt = "AlphaFold predicts what, and from what input?"
+explanation = "It maps sequence plus MSA features to atomic coordinates."
+options = [
+  { text = "3D protein structure from sequence (using MSAs and the Evoformer)", correct = true },
+  { text = "Gene expression from RNA-seq" },
+  { text = "Variants from BAM files" },
+  { text = "Phylogenetic trees from distances" },
+]
+
+[[lessons.quiz]]
+prompt = "What does AlphaFold's pLDDT score report?"
+explanation = "pLDDT flags which regions of the prediction are reliable."
+options = [
+  { text = "Per-residue confidence in the predicted structure", correct = true },
+  { text = "The E-value of a BLAST hit" },
+  { text = "The number of training sequences" },
+  { text = "The gap penalty used" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A PSSM improves on a single substitution matrix by being:"
+explanation = "Per-column log-odds capture position-specific conservation."
+options = [
+  { text = "Position-specific (per-column scores)", correct = true },
+  { text = "Faster but less sensitive" },
+  { text = "Free of any scoring" },
+  { text = "Limited to DNA only" },
+]
+
+[[lessons.quiz]]
+prompt = "Profile HMMs detect distant homologs better than pairwise BLAST because they:"
+explanation = "Family-wide statistics reveal remote relationships."
+options = [
+  { text = "Pool evidence across an entire family", correct = true },
+  { text = "Ignore conservation" },
+  { text = "Use no probabilities" },
+  { text = "Only compare two sequences" },
+]
+
+[[lessons.quiz]]
+prompt = "The height of a sequence-logo column measures:"
+explanation = "Taller columns are more conserved (higher information content)."
+options = [
+  { text = "Information content in bits", correct = true },
+  { text = "The number of gaps" },
+  { text = "The molecular weight" },
+  { text = "The E-value" },
+]
+
+[[lessons.quiz]]
+prompt = "MEME and Gibbs sampling are methods for:"
+explanation = "Both fit motif models from sets of sequences."
+options = [
+  { text = "De novo motif discovery", correct = true },
+  { text = "Read mapping" },
+  { text = "Tree building" },
+  { text = "Variant calling" },
+]
+
+[[lessons.quiz]]
+prompt = "Which database stores HMM models of protein domain families?"
+explanation = "Pfam profiles classify domains; InterPro integrates them."
+options = [
+  { text = "Pfam", correct = true },
+  { text = "GenBank" },
+  { text = "SRA" },
+  { text = "PDB raw reads" },
+]
+
+[[lessons.quiz]]
+prompt = "AlphaFold's main achievement is:"
+explanation = "It learns structure from MSAs via the Evoformer and a structure module."
+options = [
+  { text = "Predicting 3D protein structure from sequence at near-experimental accuracy", correct = true },
+  { text = "Sequencing genomes faster" },
+  { text = "Replacing all alignment forever" },
+  { text = "Measuring gene expression" },
+]

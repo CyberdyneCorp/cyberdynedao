@@ -1,0 +1,314 @@
+title = "Molecular Modeling & Visualization — Intermediate"
+description = "The core quantitative methods of molecular modeling. We cover energy minimization algorithms and convergence, conformational search and the Boltzmann weighting of conformers, partial-charge assignment and protonation states, solvation models, and the geometry checks that tell a good model from a bad one. Interactive plots and method diagrams throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Energy minimization algorithms"
+type = "text"
+duration = "12 min"
+body = "00-energy-minimization-algorithms.md"
+
+[[lessons]]
+title = "Quiz: Energy minimization algorithms"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Energy minimization finds:"
+explanation = "Minimization moves downhill without crossing barriers, so it lands in a local minimum."
+options = [
+  { text = "the nearest local minimum, not necessarily the global one", correct = true },
+  { text = "always the global minimum" },
+  { text = "a transition state" },
+  { text = "the highest-energy structure" },
+]
+
+[[lessons.quiz]]
+prompt = "Steepest descent is best described as:"
+explanation = "Steepest descent follows the negative gradient: robust but zig-zags slowly near a minimum."
+options = [
+  { text = "robust far from a minimum but slow near it", correct = true },
+  { text = "fast near a minimum but unstable far away" },
+  { text = "a method that uses the full Hessian" },
+  { text = "a conformational search method" },
+]
+
+[[lessons.quiz]]
+prompt = "Which quasi-Newton method uses curvature for fast convergence?"
+explanation = "L-BFGS approximates the Hessian for fast convergence near a minimum."
+options = [
+  { text = "L-BFGS", correct = true },
+  { text = "Gasteiger" },
+  { text = "ETKDG" },
+  { text = "Monte Carlo" },
+]
+
+[[lessons]]
+title = "Conformational search and sampling"
+type = "text"
+duration = "12 min"
+body = "02-conformational-search-and-sampling.md"
+
+[[lessons]]
+title = "Quiz: Conformational search and sampling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is exhaustive systematic conformer search often infeasible?"
+explanation = "With m rotatable bonds and k states each there are about k^m candidates."
+options = [
+  { text = "the count grows exponentially with rotatable bonds", correct = true },
+  { text = "conformers all have the same energy" },
+  { text = "torsions cannot rotate" },
+  { text = "RMSD cannot be computed" },
+]
+
+[[lessons.quiz]]
+prompt = "RDKit's ETKDG generates 3D conformers using:"
+explanation = "ETKDG is a distance-geometry embedding method with experimental torsion knowledge."
+options = [
+  { text = "distance geometry from connectivity", correct = true },
+  { text = "X-ray diffraction" },
+  { text = "the Henderson-Hasselbalch equation" },
+  { text = "Particle Mesh Ewald" },
+]
+
+[[lessons.quiz]]
+prompt = "After generating candidates, duplicates are removed by:"
+explanation = "Conformers are minimized and clustered by RMSD to discard duplicates."
+options = [
+  { text = "clustering by RMSD", correct = true },
+  { text = "sorting by atom name" },
+  { text = "counting hydrogen bonds only" },
+  { text = "checking the file format" },
+]
+
+[[lessons]]
+title = "Boltzmann populations of conformers"
+type = "text"
+duration = "11 min"
+body = "04-boltzmann-populations-of-conformers.md"
+
+[[lessons]]
+title = "Quiz: Boltzmann populations of conformers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Boltzmann probability of a conformer is proportional to:"
+explanation = "p_i is proportional to exp(-E_i/kT), normalized by the partition function."
+options = [
+  { text = "exp(-E / kT)", correct = true },
+  { text = "E / kT" },
+  { text = "exp(+E / kT)" },
+  { text = "1 / E" },
+]
+
+[[lessons.quiz]]
+prompt = "At room temperature, kT is approximately:"
+explanation = "kT at ~298 K is about 0.59 kcal/mol (about 2.5 kJ/mol)."
+options = [
+  { text = "0.59 kcal/mol", correct = true },
+  { text = "59 kcal/mol" },
+  { text = "0 kcal/mol" },
+  { text = "1000 kcal/mol" },
+]
+
+[[lessons.quiz]]
+prompt = "Strictly, conformer populations are governed by:"
+explanation = "Populations depend on free energy G, which adds an entropic term to the energy."
+options = [
+  { text = "free energy, which includes entropy", correct = true },
+  { text = "potential energy alone, always" },
+  { text = "bond length only" },
+  { text = "the number of atoms only" },
+]
+
+[[lessons]]
+title = "Partial charges and protonation states"
+type = "text"
+duration = "11 min"
+body = "06-partial-charges-and-protonation-states.md"
+
+[[lessons]]
+title = "Quiz: Partial charges and protonation states"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which partial-charge scheme fits charges to a QM electrostatic potential?"
+explanation = "RESP fits charges to a quantum ESP and is considered the gold standard."
+options = [
+  { text = "RESP", correct = true },
+  { text = "Gasteiger" },
+  { text = "Lennard-Jones" },
+  { text = "Ramachandran" },
+]
+
+[[lessons.quiz]]
+prompt = "A residue is half-ionized when:"
+explanation = "Henderson-Hasselbalch gives 50% ionization when pH = pKa."
+options = [
+  { text = "the pH equals its pKa", correct = true },
+  { text = "the pH is far below its pKa" },
+  { text = "the temperature is zero" },
+  { text = "it has no charge at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Which residue's protonation state is most often ambiguous near physiological pH?"
+explanation = "Histidine's pKa near 6 makes its charge/tautomer state ambiguous at pH ~7.4."
+options = [
+  { text = "Histidine (pKa ~ 6)", correct = true },
+  { text = "Alanine" },
+  { text = "Glycine" },
+  { text = "Leucine" },
+]
+
+[[lessons]]
+title = "Solvation models"
+type = "text"
+duration = "11 min"
+body = "08-solvation-models.md"
+
+[[lessons]]
+title = "Quiz: Solvation models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Explicit solvent models such as TIP3P represent water as:"
+explanation = "Explicit models place real water molecules (TIP3P, SPC/E, etc.) around the solute."
+options = [
+  { text = "actual water molecules in a periodic box", correct = true },
+  { text = "a uniform continuum dielectric" },
+  { text = "a single point charge on the solute" },
+  { text = "no water at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Generalized Born (GB) is best described as:"
+explanation = "GB approximates the rigorous Poisson-Boltzmann continuum electrostatics at lower cost."
+options = [
+  { text = "a cheap approximation to Poisson-Boltzmann implicit solvation", correct = true },
+  { text = "an explicit-water model" },
+  { text = "a docking program" },
+  { text = "a partial-charge scheme" },
+]
+
+[[lessons.quiz]]
+prompt = "In water (dielectric ~80), charge-charge interactions are:"
+explanation = "A high dielectric screens electrostatics roughly as 1/(epsilon r)."
+options = [
+  { text = "strongly screened compared with vacuum", correct = true },
+  { text = "stronger than in vacuum" },
+  { text = "completely unchanged" },
+  { text = "repulsive only" },
+]
+
+[[lessons]]
+title = "Model quality and geometry validation"
+type = "text"
+duration = "10 min"
+body = "10-model-quality-and-geometry-validation.md"
+
+[[lessons]]
+title = "Quiz: Model quality and geometry validation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Clashscore measures:"
+explanation = "Clashscore counts steric clashes (bad vdW overlaps) per atoms."
+options = [
+  { text = "severe van der Waals overlaps between atoms", correct = true },
+  { text = "the number of hydrogen bonds" },
+  { text = "sequence identity to a template" },
+  { text = "the partition function" },
+]
+
+[[lessons.quiz]]
+prompt = "A Ramachandran plot in validation checks whether:"
+explanation = "It flags backbone conformations that are sterically improbable."
+options = [
+  { text = "backbone phi/psi angles fall in favoured regions", correct = true },
+  { text = "partial charges sum to zero" },
+  { text = "the box is large enough" },
+  { text = "the MSA is deep enough" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool is commonly used for model geometry validation?"
+explanation = "MolProbity (and PROCHECK, WHAT_CHECK) validate geometry against known statistics."
+options = [
+  { text = "MolProbity", correct = true },
+  { text = "AutoDock Vina" },
+  { text = "BLAST" },
+  { text = "GROMACS production run" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Energy minimization stops when:"
+explanation = "Convergence is judged by the gradient norm and energy change reaching set tolerances."
+options = [
+  { text = "the RMS gradient and energy change fall below tolerances", correct = true },
+  { text = "the global minimum is provably reached" },
+  { text = "all barriers have been crossed" },
+  { text = "the temperature reaches zero" },
+]
+
+[[lessons.quiz]]
+prompt = "The number of candidate conformers grows ___ with rotatable bonds."
+explanation = "About k^m candidates for m rotatable bonds with k states each."
+options = [
+  { text = "exponentially", correct = true },
+  { text = "linearly" },
+  { text = "inversely" },
+  { text = "not at all" },
+]
+
+[[lessons.quiz]]
+prompt = "A conformer about 1.4 kcal/mol above the minimum is roughly:"
+explanation = "exp(-1.4/0.59) is about 0.1, so roughly ten-fold less populated."
+options = [
+  { text = "ten-fold less populated at room temperature", correct = true },
+  { text = "equally populated" },
+  { text = "ten-fold more populated" },
+  { text = "the global minimum" },
+]
+
+[[lessons.quiz]]
+prompt = "AM1-BCC charges are commonly used because they:"
+explanation = "AM1-BCC is the GAFF/AMBER default partial-charge scheme for small-molecule ligands."
+options = [
+  { text = "are a fast standard for ligands in AMBER/GAFF", correct = true },
+  { text = "require no structure at all" },
+  { text = "are the most expensive QM method" },
+  { text = "only work for water" },
+]
+
+[[lessons.quiz]]
+prompt = "MM/GBSA is used to estimate:"
+explanation = "MM/GBSA (and MM/PBSA) combine MM energies with implicit solvation to estimate binding."
+options = [
+  { text = "binding free energies", correct = true },
+  { text = "sequence identity" },
+  { text = "X-ray resolution" },
+  { text = "the number of rotatable bonds" },
+]
+
+[[lessons.quiz]]
+prompt = "A model can minimize to low energy yet still be wrong because:"
+explanation = "Geometry validation (Ramachandran, clashscore, rotamers) is needed beyond low energy."
+options = [
+  { text = "low energy does not guarantee correct geometry/validation", correct = true },
+  { text = "low energy always means correct geometry" },
+  { text = "validation is unnecessary" },
+  { text = "force fields are exact" },
+]

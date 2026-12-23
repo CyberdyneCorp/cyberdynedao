@@ -1,0 +1,467 @@
+title = "Spatial Databases with PostGIS"
+description = "Storing and querying geospatial data at scale with PostGIS: the geometry and geography types, spatial SQL for measurements and relationships, spatial joins and aggregation, GiST spatial indexing, and performance tuning for large datasets - with real SQL and Python examples and a diagram in every lesson."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a spatial database like PostGIS let you do that a plain table of latitudes and longitudes does not?"
+explanation = "PostGIS adds spatial types, functions and indexes so 'what is near or inside what' becomes a query, not application code."
+options = [
+  { text = "Store numbers in columns" },
+  { text = "Ask spatial questions directly in SQL - distance, containment, intersection - over indexed geometry", correct = true },
+  { text = "Render maps in the browser by itself" },
+  { text = "Replace the need for coordinate systems" },
+]
+
+[[lessons.quiz]]
+prompt = "What is PostGIS in relation to PostgreSQL?"
+explanation = "PostGIS is loaded with CREATE EXTENSION postgis; it builds on PostgreSQL rather than replacing it."
+options = [
+  { text = "A separate database that replaces PostgreSQL" },
+  { text = "An extension that adds spatial types, functions and indexing to PostgreSQL", correct = true },
+  { text = "A web map server" },
+  { text = "A file format for storing maps" },
+]
+
+[[lessons]]
+title = "Spatial databases and the PostGIS extension"
+type = "text"
+duration = "9 min"
+body = "02-spatial-databases-and-the-postgis-extension.md"
+
+[[lessons]]
+title = "Quiz: Spatial databases and the PostGIS extension"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do you enable PostGIS in a PostgreSQL database?"
+explanation = "PostGIS is a loadable extension; one CREATE EXTENSION per database adds the types, functions and index support."
+options = [
+  { text = "Install a separate PostGIS server process" },
+  { text = "CREATE EXTENSION postgis in that database", correct = true },
+  { text = "Rename the database to postgis" },
+  { text = "Import a CSV of geometries" },
+]
+
+[[lessons.quiz]]
+prompt = "What standard governs the ST_ function names and geometry model in PostGIS?"
+explanation = "OGC Simple Features standardizes the geometry types and the ST_ prefixed functions, making behaviour portable."
+options = [
+  { text = "The JPEG image standard" },
+  { text = "The OGC Simple Features standard (and SQL/MM), which defines the ST_ spatial-type function naming", correct = true },
+  { text = "The HTTP protocol" },
+  { text = "The POSIX file standard" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the SRID stored with a geometry record?"
+explanation = "Every geometry carries an SRID identifying its CRS; 4326 is WGS84 geographic coordinates."
+options = [
+  { text = "The row's primary key" },
+  { text = "The colour to draw it on a map" },
+  { text = "The coordinate reference system the coordinates are in - for example 4326 for WGS84 lon/lat", correct = true },
+  { text = "The number of vertices" },
+]
+
+[[lessons]]
+title = "Geometry and geography types"
+type = "text"
+duration = "10 min"
+body = "04-geometry-and-geography-types.md"
+
+[[lessons]]
+title = "Quiz: Geometry and geography types"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the core difference between the geometry and geography types?"
+explanation = "geometry = planar/projected and fast; geography = spheroidal and accurate over long lon/lat distances."
+options = [
+  { text = "geometry is for points, geography is for polygons" },
+  { text = "geometry uses flat Cartesian math; geography computes on the curved spheroid so distances come back in metres for lon/lat", correct = true },
+  { text = "geometry cannot be indexed" },
+  { text = "They are two names for the same type" },
+]
+
+[[lessons.quiz]]
+prompt = "In PostGIS, what is the coordinate order for a point?"
+explanation = "Geometry is X, Y = longitude, latitude; swapping them silently puts points in the wrong place."
+options = [
+  { text = "Latitude then longitude" },
+  { text = "Longitude then latitude - ST_MakePoint(lon, lat)", correct = true },
+  { text = "Whatever order you like; it is ignored" },
+  { text = "Altitude then latitude" },
+]
+
+[[lessons.quiz]]
+prompt = "Which function reprojects a geometry from one CRS to another?"
+explanation = "ST_Transform(geom, target_srid) converts coordinates between spatial reference systems, e.g. 4326 -> 32723."
+options = [
+  { text = "ST_Buffer" },
+  { text = "ST_Area" },
+  { text = "ST_Transform", correct = true },
+  { text = "ST_AsText" },
+]
+
+[[lessons]]
+title = "Spatial SQL: measurements and relationships"
+type = "text"
+duration = "11 min"
+body = "06-spatial-sql-measurements-and-relationships.md"
+
+[[lessons]]
+title = "Quiz: Spatial SQL: measurements and relationships"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does ST_Intersects(a, b) return?"
+explanation = "ST_Intersects is a relationship predicate returning true/false; it is the most common spatial filter."
+options = [
+  { text = "The distance between a and b" },
+  { text = "A new geometry of the overlap" },
+  { text = "A boolean - true if the two geometries share at least one point", correct = true },
+  { text = "The area of a" },
+]
+
+[[lessons.quiz]]
+prompt = "Why prefer ST_DWithin(a, b, 500) over ST_Distance(a, b) < 500?"
+explanation = "ST_DWithin can exploit the GiST index; a comparison on ST_Distance forces a full computation on every row."
+options = [
+  { text = "ST_DWithin is more precise" },
+  { text = "ST_DWithin is index-assisted - it uses the bounding-box index to reject far candidates cheaply; ST_Distance < x cannot", correct = true },
+  { text = "ST_Distance does not exist in PostGIS" },
+  { text = "They behave identically in every way" },
+]
+
+[[lessons.quiz]]
+prompt = "Which function measures the shortest distance between two geometries?"
+explanation = "ST_Distance returns the minimum distance; units are CRS units for geometry and metres for geography."
+options = [
+  { text = "ST_Contains" },
+  { text = "ST_Distance", correct = true },
+  { text = "ST_Intersects" },
+  { text = "ST_AsGeoJSON" },
+]
+
+[[lessons]]
+title = "Spatial joins and aggregation"
+type = "text"
+duration = "11 min"
+body = "08-spatial-joins-and-aggregation.md"
+
+[[lessons]]
+title = "Quiz: Spatial joins and aggregation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What makes a join a 'spatial join'?"
+explanation = "A spatial join relates rows by geometry - e.g. each point to the polygon that contains it - not by matching column values."
+options = [
+  { text = "It joins more than two tables" },
+  { text = "The join condition is a spatial relationship predicate (such as ST_Contains or ST_Intersects) rather than a shared key", correct = true },
+  { text = "It always uses a full table scan" },
+  { text = "It can only join a table to itself" },
+]
+
+[[lessons.quiz]]
+prompt = "What does ST_Union do as an aggregate?"
+explanation = "ST_Union merges geometries, dissolving shared boundaries; ST_Collect gathers them without dissolving."
+options = [
+  { text = "Counts the rows" },
+  { text = "Dissolves many input geometries into a single merged geometry", correct = true },
+  { text = "Splits a geometry into pieces" },
+  { text = "Returns the distance between geometries" },
+]
+
+[[lessons.quiz]]
+prompt = "In the crimes-per-precinct query, why use LEFT JOIN instead of an inner join?"
+explanation = "An inner join would drop precincts that contain no crimes; LEFT JOIN keeps them with a zero count."
+options = [
+  { text = "It runs faster in all cases" },
+  { text = "So precincts with zero crimes still appear in the result with a count of 0", correct = true },
+  { text = "Inner joins cannot use spatial predicates" },
+  { text = "It avoids the need for GROUP BY" },
+]
+
+[[lessons]]
+title = "Spatial indexing with GiST"
+type = "text"
+duration = "11 min"
+body = "10-spatial-indexing-with-gist.md"
+
+[[lessons]]
+title = "Quiz: Spatial indexing with GiST"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why can't a normal B-tree index a geometry column usefully?"
+explanation = "Spatial data has no single sort order, so PostGIS uses a GiST (R-tree-like) index over bounding boxes."
+options = [
+  { text = "Geometries are too large to store" },
+  { text = "There is no meaningful linear ordering of 2D shapes; GiST instead indexes bounding boxes in an R-tree-like structure", correct = true },
+  { text = "B-trees only work on text" },
+  { text = "PostGIS forbids B-trees entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the two phases of an index-assisted spatial query?"
+explanation = "Phase one uses the GiST box index to prune; phase two runs the precise ST_ test on the survivors."
+options = [
+  { text = "Sort then merge" },
+  { text = "A cheap bounding-box index filter to get candidates, then the exact predicate run only on those candidates", correct = true },
+  { text = "Encrypt then decrypt" },
+  { text = "Backup then restore" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you create a spatial index on crimes.geom?"
+explanation = "USING GIST builds the spatial index; remember to ANALYZE afterward so the planner has fresh statistics."
+options = [
+  { text = "CREATE INDEX ON crimes (geom)  -- default B-tree" },
+  { text = "CREATE INDEX idx ON crimes USING GIST (geom)", correct = true },
+  { text = "CREATE SPATIAL TABLE crimes" },
+  { text = "ALTER TABLE crimes ADD INDEX geom" },
+]
+
+[[lessons]]
+title = "Query performance and EXPLAIN ANALYZE"
+type = "text"
+duration = "11 min"
+body = "12-query-performance-and-explain-analyze.md"
+
+[[lessons]]
+title = "Quiz: Query performance and EXPLAIN ANALYZE"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does EXPLAIN ANALYZE give you that plain EXPLAIN does not?"
+explanation = "EXPLAIN estimates; EXPLAIN ANALYZE executes and shows actual time, rows and loops so you can compare with the estimates."
+options = [
+  { text = "Nothing; they are identical" },
+  { text = "It actually runs the query and reports real timings and row counts alongside the plan", correct = true },
+  { text = "It rewrites the query for you" },
+  { text = "It creates the missing index automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "You see a Seq Scan on a large table inside a spatial filter. What is likely wrong?"
+explanation = "A sequential scan on a big spatial table signals the index is absent or defeated (e.g. ST_Distance(...) < x instead of ST_DWithin)."
+options = [
+  { text = "The query is optimal; Seq Scan is always best" },
+  { text = "The GiST index is missing or not being used - add one, or rewrite a predicate that wraps the indexed column", correct = true },
+  { text = "PostGIS is not installed" },
+  { text = "The table has too few rows to matter" },
+]
+
+[[lessons.quiz]]
+prompt = "The planner estimates 5 rows but the query actually returns millions. What should you do first?"
+explanation = "Wildly wrong estimates mean stale statistics, common after a bulk load; ANALYZE updates them so the planner chooses well."
+options = [
+  { text = "Drop the index" },
+  { text = "Restart the database" },
+  { text = "Run ANALYZE to refresh the table statistics the planner relies on", correct = true },
+  { text = "Rewrite the app in another language" },
+]
+
+[[lessons]]
+title = "Raster in the database and tiling"
+type = "text"
+duration = "10 min"
+body = "14-raster-in-the-database-and-tiling.md"
+
+[[lessons]]
+title = "Quiz: Raster in the database and tiling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is a large raster stored as many small tiles rather than one big row?"
+explanation = "Tiling plus a spatial index on the footprints means queries touch only relevant tiles - the same box-pruning as vector data."
+options = [
+  { text = "Because PostGIS cannot store large values" },
+  { text = "So a GiST index on tile footprints lets a query read only the tiles overlapping the area of interest", correct = true },
+  { text = "Tiles use less coordinate precision" },
+  { text = "It is required by the SQL standard" },
+]
+
+[[lessons.quiz]]
+prompt = "What are raster 'overviews'?"
+explanation = "Overviews are a resolution pyramid; coarse copies serve zoomed-out views cheaply, like image pyramids."
+options = [
+  { text = "Text descriptions of each tile" },
+  { text = "Pre-computed lower-resolution copies read when zoomed out, to avoid processing full-resolution tiles", correct = true },
+  { text = "Backups of the original file" },
+  { text = "The list of SRIDs in use" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool tiles and loads a GeoTIFF into a PostGIS raster table?"
+explanation = "raster2pgsql cuts the raster into tiles, can build overviews and a GiST index, and pipes the SQL into psql."
+options = [
+  { text = "pg_dump" },
+  { text = "raster2pgsql", correct = true },
+  { text = "ST_Union" },
+  { text = "EXPLAIN ANALYZE" },
+]
+
+[[lessons]]
+title = "Serving spatial data with pg_tileserv and vector tiles"
+type = "text"
+duration = "10 min"
+body = "16-serving-spatial-data-with-pg-tileserv-and-vector-tiles.md"
+
+[[lessons]]
+title = "Quiz: Serving spatial data with pg_tileserv and vector tiles"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why serve a large layer as vector tiles instead of one big GeoJSON response?"
+explanation = "Vector tiles partition data by zoom/x/y so the client transfers only what is visible, unlike shipping the whole layer at once."
+options = [
+  { text = "GeoJSON cannot store polygons" },
+  { text = "Tiles let the client fetch only the features in its current view at its zoom, in a compact encoding - scaling to huge layers", correct = true },
+  { text = "Vector tiles are required by SQL" },
+  { text = "GeoJSON only works offline" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the ST_AsMVT function do?"
+explanation = "ST_AsMVT (with ST_AsMVTGeom to clip into tile space) produces the protobuf MVT the map client consumes."
+options = [
+  { text = "Creates a GiST index" },
+  { text = "Reprojects a raster" },
+  { text = "Encodes a set of features into a Mapbox Vector Tile (MVT) inside PostGIS", correct = true },
+  { text = "Deletes a table" },
+]
+
+[[lessons.quiz]]
+prompt = "What does pg_tileserv do?"
+explanation = "pg_tileserv is a thin, stateless tile server over PostGIS; pg_featureserv is its OGC API - Features (GeoJSON) sibling."
+options = [
+  { text = "Edits geometries in place" },
+  { text = "Inspects PostGIS tables and automatically publishes each as a vector-tile endpoint, calling ST_AsMVT for you", correct = true },
+  { text = "Replaces PostgreSQL" },
+  { text = "Stores rasters as tiles" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What is PostGIS?"
+explanation = "PostGIS turns PostgreSQL into a spatial database, following the OGC Simple Features standard."
+options = [
+  { text = "A standalone GIS desktop application" },
+  { text = "An extension that adds spatial types, ST_ functions and GiST indexing to PostgreSQL", correct = true },
+  { text = "A file format for satellite imagery" },
+  { text = "A JavaScript mapping library" },
+]
+
+[[lessons.quiz]]
+prompt = "When should you use the geography type instead of geometry?"
+explanation = "geography computes on the spheroid so lon/lat distances are correct in metres; geometry is fast planar math for projected data."
+options = [
+  { text = "Never; geometry is always better" },
+  { text = "For global lon/lat data where you need accurate distances and areas on the curved Earth (results in metres)", correct = true },
+  { text = "Only for storing text labels" },
+  { text = "When you have no coordinate system" },
+]
+
+[[lessons.quiz]]
+prompt = "In PostGIS geometry, which coordinate comes first?"
+explanation = "ST_MakePoint(lon, lat) - longitude before latitude; swapping them misplaces every point."
+options = [
+  { text = "Latitude" },
+  { text = "Longitude (X, Y = lon, lat)", correct = true },
+  { text = "Elevation" },
+  { text = "It is random" },
+]
+
+[[lessons.quiz]]
+prompt = "Which query correctly finds features within 500 metres and can use the index?"
+explanation = "ST_DWithin is index-assisted and expresses 'within a distance'; a comparison on ST_Distance defeats the index."
+options = [
+  { text = "WHERE ST_Distance(geom, p) < 500" },
+  { text = "WHERE ST_DWithin(geom::geography, p::geography, 500)", correct = true },
+  { text = "WHERE ST_Area(geom) < 500" },
+  { text = "WHERE geom = p" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a spatial join?"
+explanation = "Spatial joins relate rows by geometry - e.g. each point to its containing polygon - not by matching keys."
+options = [
+  { text = "A join on a shared primary key" },
+  { text = "A join whose condition is a spatial relationship predicate, like ST_Contains, used to overlay layers", correct = true },
+  { text = "A join that always produces a Cartesian product" },
+  { text = "A way to merge two databases" },
+]
+
+[[lessons.quiz]]
+prompt = "What kind of index accelerates spatial queries in PostGIS?"
+explanation = "GiST indexes bounding boxes and drives the cheap box-overlap first phase of spatial filtering."
+options = [
+  { text = "A B-tree on the geometry" },
+  { text = "A hash index" },
+  { text = "A GiST index over the geometries' bounding boxes (R-tree-like)", correct = true },
+  { text = "No index is possible" },
+]
+
+[[lessons.quiz]]
+prompt = "In an index-assisted spatial query, what happens in the two phases?"
+explanation = "Box overlap via the GiST index prunes almost everything; the precise ST_ test runs on the few survivors."
+options = [
+  { text = "Compile then run" },
+  { text = "A cheap bounding-box index filter returns candidates, then the exact predicate runs only on those candidates", correct = true },
+  { text = "Encrypt then transmit" },
+  { text = "Sort then deduplicate" },
+]
+
+[[lessons.quiz]]
+prompt = "You run EXPLAIN ANALYZE and see a Seq Scan on a huge spatial table. What is the usual fix?"
+explanation = "A sequential scan inside a spatial filter means the index is missing or defeated; add it and keep predicates index-friendly."
+options = [
+  { text = "Add more RAM only" },
+  { text = "Create a GiST index on the geometry, and/or rewrite a predicate that wraps the indexed column so the index applies", correct = true },
+  { text = "Delete half the rows" },
+  { text = "Nothing - Seq Scan is optimal for spatial data" },
+]
+
+[[lessons.quiz]]
+prompt = "How are large rasters stored efficiently in PostGIS?"
+explanation = "postgis_raster stores tiled, indexed rasters; raster2pgsql loads them with overviews so queries touch only relevant tiles."
+options = [
+  { text = "As one enormous row" },
+  { text = "As many small tiles (one per row) with a GiST index on their footprints and overviews for zoomed-out views", correct = true },
+  { text = "As plain text" },
+  { text = "They cannot be stored at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of ST_AsMVT and pg_tileserv when serving data to a web map?"
+explanation = "Vector tiles (MVT) let the client request only what it can see; pg_tileserv automates the ST_AsMVT calls over your tables."
+options = [
+  { text = "They reproject rasters to WGS84" },
+  { text = "ST_AsMVT encodes features as vector tiles in SQL; pg_tileserv publishes tables as tile endpoints so clients fetch only visible tiles", correct = true },
+  { text = "They compress the whole database into one file" },
+  { text = "They replace the need for PostgreSQL" },
+]

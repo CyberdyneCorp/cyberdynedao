@@ -1,0 +1,345 @@
+title = "Electric Machines & Drives — Advanced: Motor Drives & Control"
+description = "Driving and controlling AC machines: the inverter power stage and PWM, scalar V/f control, field-oriented control (FOC) in depth, sensorless observers, regenerative braking and four-quadrant operation, plus a runnable d-q current-control lab and a real-applications throughline - dual MATLAB/Python with interactive plots and diagrams."
+level = "Advanced"
+
+[[lessons]]
+title = "The motor-drive power stage: inverter, machine & PWM"
+type = "text"
+duration = "13 min"
+body = "00-the-motor-drive-power-stage-inverter-machine-pwm.md"
+
+[[lessons]]
+title = "Quiz: The motor-drive power stage: inverter, machine & PWM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the heart of a modern motor drive that synthesizes AC from a DC bus?"
+explanation = "The drive uses a three-phase voltage-source inverter: six transistors in three half-bridge legs."
+options = [
+  { text = "a single full-bridge with two switches" },
+  { text = "a three-phase voltage-source inverter with six switches in three legs", correct = true },
+  { text = "a passive diode rectifier" },
+  { text = "a linear class-AB amplifier" },
+]
+
+[[lessons.quiz]]
+prompt = "In sinusoidal PWM, when is a leg switched on?"
+explanation = "Sine PWM compares a sine reference to a triangle carrier; the switch is on while reference exceeds carrier."
+options = [
+  { text = "while the sine reference is greater than the triangle carrier", correct = true },
+  { text = "only at the peak of the sine reference" },
+  { text = "whenever the carrier crosses zero" },
+  { text = "at a fixed 50 percent duty cycle always" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the central trade-off when choosing a higher switching frequency?"
+explanation = "Higher switching frequency gives smoother current but increases switching losses, which is why SiC/GaN devices help."
+options = [
+  { text = "smoother current but more switching losses", correct = true },
+  { text = "lower current ripple and lower losses with no downside" },
+  { text = "higher torque but lower bus voltage" },
+  { text = "more harmonics but cooler devices" },
+]
+
+[[lessons]]
+title = "Scalar V/f control"
+type = "text"
+duration = "11 min"
+body = "02-scalar-v-f-control.md"
+
+[[lessons]]
+title = "Quiz: Scalar V/f control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In scalar V/f control, why must voltage track frequency?"
+explanation = "Stator flux is roughly proportional to V/f, so holding V/f constant keeps flux constant and avoids saturation."
+options = [
+  { text = "to keep the stator flux roughly constant since flux is proportional to V over f", correct = true },
+  { text = "to keep the switching frequency constant" },
+  { text = "to increase the slip at high speed" },
+  { text = "to reduce the number of inverter switches needed" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does practical V/f control add a small voltage boost at low frequency?"
+explanation = "At very low frequency the stator resistance drop is significant and flux collapses, so a voltage boost keeps low-speed torque."
+options = [
+  { text = "because the stator resistance drop becomes significant and flux collapses", correct = true },
+  { text = "to raise the switching frequency at low speed" },
+  { text = "to weaken the field above base speed" },
+  { text = "to eliminate the need for a position sensor" },
+]
+
+[[lessons.quiz]]
+prompt = "For which loads is open-loop V/f control especially well suited?"
+explanation = "V/f is open-loop on torque and ideal for pumps and fans where the cube law makes modest speed cuts save large energy."
+options = [
+  { text = "pumps and fans, where slowing the motor cuts power dramatically", correct = true },
+  { text = "robot joints needing precise torque at zero speed" },
+  { text = "EV traction drives needing instant torque" },
+  { text = "servos requiring fast dynamic response" },
+]
+
+[[lessons]]
+title = "Field-oriented control (FOC) in depth"
+type = "text"
+duration = "14 min"
+body = "04-field-oriented-control-foc-in-depth.md"
+
+[[lessons]]
+title = "Quiz: Field-oriented control (FOC) in depth"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does field-oriented control make an AC machine behave like?"
+explanation = "FOC gives two independent knobs, one for flux and one for torque, just like the ideal DC motor."
+options = [
+  { text = "the ideal DC motor with independent flux and torque knobs", correct = true },
+  { text = "a fixed-speed synchronous generator" },
+  { text = "a passive transformer" },
+  { text = "an uncontrolled induction motor" },
+]
+
+[[lessons.quiz]]
+prompt = "In the d-q frame for a PMSM below base speed, what is the role of i_d and i_q?"
+explanation = "i_d controls flux and is set to zero below base speed for a PMSM, while i_q controls torque with T about k times i_q."
+options = [
+  { text = "i_d controls flux and is set to zero; i_q controls torque", correct = true },
+  { text = "i_d controls torque; i_q controls flux" },
+  { text = "both control torque equally" },
+  { text = "i_q is always set to zero below base speed" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does FOC add decoupling feedforward terms?"
+explanation = "A rotating motor cross-couples d and q through speed EMF terms, so decoupling feedforward lets the two PI loops act independently."
+options = [
+  { text = "because the d and q axes cross-couple through the speed EMF terms omega L i", correct = true },
+  { text = "to increase the switching frequency" },
+  { text = "to remove the need for Clarke and Park transforms" },
+  { text = "to add slip compensation for induction motors only" },
+]
+
+[[lessons]]
+title = "Sensorless control & observers"
+type = "text"
+duration = "13 min"
+body = "06-sensorless-control-observers.md"
+
+[[lessons]]
+title = "Quiz: Sensorless control & observers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does sensorless control estimate instead of measuring directly?"
+explanation = "Sensorless control estimates rotor position and speed from the currents and voltages the drive already measures."
+options = [
+  { text = "the rotor position and speed from currents and voltages already measured", correct = true },
+  { text = "the DC bus voltage from the switching frequency" },
+  { text = "the stator resistance from the torque command" },
+  { text = "the load inertia from the encoder count" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method is used at low or zero speed where back-EMF vanishes?"
+explanation = "Near standstill the back-EMF vanishes, so a high-frequency probe is injected to detect the rotor saliency."
+options = [
+  { text = "high-frequency signal injection that detects rotor saliency", correct = true },
+  { text = "back-EMF phase detection" },
+  { text = "an encoder reading" },
+  { text = "V/f open-loop control" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an observer in this context?"
+explanation = "An observer runs a real-time model of the motor and corrects it with the measurement error, a feedback loop on the estimate."
+options = [
+  { text = "a real-time motor model that continuously corrects itself with the measurement error", correct = true },
+  { text = "a hardware encoder mounted on the shaft" },
+  { text = "a fixed lookup table of rotor angles" },
+  { text = "a passive low-pass filter on the bus voltage" },
+]
+
+[[lessons]]
+title = "Regenerative braking & four-quadrant operation"
+type = "text"
+duration = "12 min"
+body = "08-regenerative-braking-four-quadrant-operation.md"
+
+[[lessons]]
+title = "Quiz: Regenerative braking & four-quadrant operation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In which quadrants is the machine acting as a generator?"
+explanation = "In quadrants II and IV the machine is a generator: braking torque opposes motion and power flows back to the DC bus."
+options = [
+  { text = "quadrants II and IV, where braking torque opposes motion", correct = true },
+  { text = "quadrants I and III, where power flows to the motor" },
+  { text = "only quadrant I" },
+  { text = "only quadrant III" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the controller command the machine to brake regeneratively?"
+explanation = "To brake, the controller commands negative i_q (negative torque); the machine generates and charges the DC bus."
+options = [
+  { text = "it commands negative i_q so the machine generates negative torque", correct = true },
+  { text = "it raises the switching frequency" },
+  { text = "it commands maximum positive i_d" },
+  { text = "it disconnects the inverter from the bus" },
+]
+
+[[lessons.quiz]]
+prompt = "What is used when a simple diode-rectifier drive cannot send power back to the source?"
+explanation = "A diode-rectifier drive cannot send power back, so a braking chopper and resistor dump the excess as heat to limit bus voltage."
+options = [
+  { text = "a braking chopper plus resistor that dumps the excess energy as heat", correct = true },
+  { text = "an active front end that feeds the grid" },
+  { text = "a larger DC bus capacitor only" },
+  { text = "a second inverter in parallel" },
+]
+
+[[lessons]]
+title = "Lab: d-q (FOC) current control"
+type = "code"
+duration = "14 min"
+body = "10-lab-d-q-foc-current-control.md"
+
+[[lessons]]
+title = "Quiz: Lab: d-q (FOC) current control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what does the iq* reference do during the simulation?"
+explanation = "The references set id* = 0 and iq* steps from 0 to 30 A at t = 2 ms so the loop tracks a torque step."
+options = [
+  { text = "it steps from 0 to 30 A at t = 2 ms", correct = true },
+  { text = "it ramps linearly from 0 to 100 A" },
+  { text = "it stays at 30 A the whole time" },
+  { text = "it follows a sine wave at 50 Hz" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of the decoupling feedforward terms in the lab code?"
+explanation = "The decoupling feedforward cancels the speed cross-coupling terms; removing them lets id get disturbed by iq steps."
+options = [
+  { text = "to cancel the speed cross-coupling so id stays near zero when iq steps", correct = true },
+  { text = "to increase the magnet flux psi" },
+  { text = "to raise the sample rate above 50 kHz" },
+  { text = "to convert from the d-q frame to three phases" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the Try it yourself notes, what happens if you raise Kp and Ki?"
+explanation = "Raising Kp/Ki gives faster tracking but you must watch for overshoot and oscillation."
+options = [
+  { text = "faster tracking but risk of overshoot or oscillation", correct = true },
+  { text = "slower tracking with no overshoot" },
+  { text = "the id loop is removed entirely" },
+  { text = "the simulation step dt automatically shrinks" },
+]
+
+[[lessons]]
+title = "Applications & the throughline: EV, robotics, industrial & HVAC"
+type = "text"
+duration = "12 min"
+body = "12-applications-the-throughline-ev-robotics-industrial-hvac.md"
+
+[[lessons]]
+title = "Quiz: Applications & the throughline: EV, robotics, industrial & HVAC"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the classic EV traction torque-speed envelope?"
+explanation = "Below base speed torque is flat (current-limited); above it torque falls as 1/speed to hold constant power (voltage-limited)."
+options = [
+  { text = "flat torque to base speed, then torque falls as 1/speed to hold constant power", correct = true },
+  { text = "torque rises linearly with speed without limit" },
+  { text = "constant power from zero speed upward" },
+  { text = "zero torque until base speed, then constant torque" },
+]
+
+[[lessons.quiz]]
+prompt = "Which drive type increasingly powers modern inverter HVAC and appliance compressors?"
+explanation = "HVAC and appliance compressors increasingly use sensorless FOC PMSM drives for quiet, efficient, variable-capacity operation."
+options = [
+  { text = "sensorless FOC PMSM drives for quiet, efficient variable-capacity operation", correct = true },
+  { text = "fixed-speed on/off induction motors" },
+  { text = "open-loop stepper drives" },
+  { text = "brushed DC motors with mechanical commutators" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly what share of the world's electricity do electric machines and their drives consume?"
+explanation = "Electric machines and their drives consume roughly 45 percent of the world's electricity, so efficiency gains scale globally."
+options = [
+  { text = "about 45 percent", correct = true },
+  { text = "about 5 percent" },
+  { text = "about 90 percent" },
+  { text = "about 20 percent" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What sets the line voltage limit advantage of space-vector PWM over plain sine PWM?"
+explanation = "SVPWM and third-harmonic injection squeeze out about 15 percent more, reaching V_line_max = Vdc / sqrt(2)."
+options = [
+  { text = "SVPWM and third-harmonic injection reach about 15 percent more line voltage", correct = true },
+  { text = "SVPWM halves the DC bus requirement" },
+  { text = "sine PWM always reaches a higher line voltage" },
+  { text = "both reach exactly the same line voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with V/f, what is the key advantage of FOC?"
+explanation = "FOC gives fast, precise response and excellent torque at zero speed, at the cost of needing position and a DSP/MCU."
+options = [
+  { text = "fast, precise dynamic torque control including excellent torque at zero speed", correct = true },
+  { text = "it needs no DSP or MCU and has tiny compute cost" },
+  { text = "it works open-loop on torque for pumps and fans" },
+  { text = "it never requires rotor angle information" },
+]
+
+[[lessons.quiz]]
+prompt = "In FOC, how is high speed beyond base speed reached when there is no voltage headroom left?"
+explanation = "Above base speed there is no voltage headroom, so negative i_d weakens the magnet flux to extend speed at constant power."
+options = [
+  { text = "by driving negative i_d to weaken the magnet flux", correct = true },
+  { text = "by driving negative i_q to add torque" },
+  { text = "by raising the DC bus to infinity" },
+  { text = "by switching to V/f control" },
+]
+
+[[lessons.quiz]]
+prompt = "Which estimation regime relies on back-EMF for the rotor angle?"
+explanation = "At medium and high speed the back-EMF is strong and its phase reveals the rotor angle; low/zero speed uses saliency injection."
+options = [
+  { text = "medium to high speed, where back-EMF is strong", correct = true },
+  { text = "low or zero speed, where back-EMF vanishes" },
+  { text = "only when an encoder is present" },
+  { text = "only during regenerative braking" },
+]
+
+[[lessons.quiz]]
+prompt = "What common chain underlies EV, robotics, industrial, and HVAC drives?"
+explanation = "The same chain of machine, inverter, and control powers all of them by changing only the machine type, ratings, and control tuning."
+options = [
+  { text = "machine plus inverter plus control, changing only machine type, ratings, and tuning", correct = true },
+  { text = "a different control algorithm unique to each application" },
+  { text = "a passive rectifier with no control" },
+  { text = "a mechanical gearbox replacing electronic control" },
+]

@@ -1,0 +1,314 @@
+title = "Computational Fluid Dynamics — Intermediate"
+description = "The quantitative core of CFD methods: convection-diffusion discretisation and scheme accuracy, stability and the CFL condition, the pressure-velocity coupling problem and SIMPLE, turbulence modelling with RANS (k-epsilon, k-omega SST) and wall treatment via y+, and transient time integration. Worked equations, plots and code throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Convection-diffusion discretisation schemes"
+type = "text"
+duration = "13 min"
+body = "00-convection-diffusion-discretisation-schemes.md"
+
+[[lessons]]
+title = "Quiz: Convection-diffusion discretisation schemes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The local Peclet number compares:"
+explanation = "Pe = rho u dx / Gamma measures the strength of convection relative to diffusion."
+options = [
+  { text = "convection to diffusion", correct = true },
+  { text = "pressure to velocity" },
+  { text = "inertia to gravity" },
+  { text = "time step to cell size" },
+]
+
+[[lessons.quiz]]
+prompt = "Central differencing for convection becomes unbounded (oscillates) when:"
+explanation = "CDS is second order but unstable for |Pe| > 2, producing wiggles."
+options = [
+  { text = "the cell Peclet number exceeds 2", correct = true },
+  { text = "the mesh is structured" },
+  { text = "the flow is laminar" },
+  { text = "the time step is small" },
+]
+
+[[lessons.quiz]]
+prompt = "First-order upwind is stable but introduces:"
+explanation = "Upwind is bounded but smears steep gradients with artificial diffusion."
+options = [
+  { text = "numerical (false) diffusion that smears gradients", correct = true },
+  { text = "negative density" },
+  { text = "perfect accuracy" },
+  { text = "zero error" },
+]
+
+[[lessons]]
+title = "Stability and the CFL condition"
+type = "text"
+duration = "12 min"
+body = "02-stability-and-the-cfl-condition.md"
+
+[[lessons]]
+title = "Quiz: Stability and the CFL condition"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The CFL (Courant) number is defined as:"
+explanation = "CFL = u dt / dx; it measures cells crossed per time step."
+options = [
+  { text = "u dt / dx", correct = true },
+  { text = "dx / (u dt)" },
+  { text = "rho u dx / mu" },
+  { text = "u / sqrt(g dx)" },
+]
+
+[[lessons.quiz]]
+prompt = "For an explicit advection scheme, stability requires:"
+explanation = "Information must not cross more than one cell per step (CFL <= 1)."
+options = [
+  { text = "CFL <= 1", correct = true },
+  { text = "CFL >= 10" },
+  { text = "CFL = 0" },
+  { text = "CFL < -1" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with explicit schemes, implicit schemes are:"
+explanation = "Implicit methods allow large dt at the cost of a linear solve per step."
+options = [
+  { text = "unconditionally stable but solve a system each step", correct = true },
+  { text = "always cheaper per step" },
+  { text = "limited to CFL < 1" },
+  { text = "unable to handle diffusion" },
+]
+
+[[lessons]]
+title = "Pressure-velocity coupling and SIMPLE"
+type = "text"
+duration = "14 min"
+body = "04-pressure-velocity-coupling-and-simple.md"
+
+[[lessons]]
+title = "Quiz: Pressure-velocity coupling and SIMPLE"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In incompressible flow, continuity acts as:"
+explanation = "Pressure is the field that enforces div(u) = 0; there is no standalone pressure PDE."
+options = [
+  { text = "a constraint with no explicit pressure equation", correct = true },
+  { text = "an evolution equation for pressure" },
+  { text = "the energy equation" },
+  { text = "a turbulence model" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the SIMPLE algorithm compute and apply each outer iteration?"
+explanation = "SIMPLE: guess p*, solve momentum, derive p', correct u and p, repeat."
+options = [
+  { text = "a pressure correction that drives velocity toward continuity", correct = true },
+  { text = "the mesh size" },
+  { text = "the turbulence intensity" },
+  { text = "the CFL number" },
+]
+
+[[lessons.quiz]]
+prompt = "PISO differs from SIMPLE mainly by:"
+explanation = "PISO adds neighbour/skewness correctors and is common for transient simulation."
+options = [
+  { text = "using extra pressure correctors, suiting transient runs", correct = true },
+  { text = "ignoring continuity" },
+  { text = "being explicit only" },
+  { text = "requiring no momentum solve" },
+]
+
+[[lessons]]
+title = "Turbulence modelling: RANS and two-equation models"
+type = "text"
+duration = "14 min"
+body = "06-turbulence-modelling-rans-and-two-equation-models.md"
+
+[[lessons]]
+title = "Quiz: Turbulence modelling: RANS and two-equation models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Reynolds-averaging the Navier-Stokes equations introduces:"
+explanation = "Averaging the nonlinear term yields -rho <u'_i u'_j>, which must be modelled."
+options = [
+  { text = "the Reynolds stress tensor (closure problem)", correct = true },
+  { text = "an extra pressure equation" },
+  { text = "zero new unknowns" },
+  { text = "a gravitational term" },
+]
+
+[[lessons.quiz]]
+prompt = "The Boussinesq hypothesis models the Reynolds stress using:"
+explanation = "It relates Reynolds stress to the mean strain rate via mu_t."
+options = [
+  { text = "an eddy (turbulent) viscosity", correct = true },
+  { text = "the speed of sound" },
+  { text = "surface tension" },
+  { text = "the CFL number" },
+]
+
+[[lessons.quiz]]
+prompt = "Which model blends near-wall and free-stream behaviour and is a default for aerodynamics?"
+explanation = "k-omega SST uses k-omega near walls and k-epsilon away, handling separation well."
+options = [
+  { text = "k-omega SST", correct = true },
+  { text = "pure k-epsilon" },
+  { text = "inviscid Euler" },
+  { text = "potential flow" },
+]
+
+[[lessons]]
+title = "Near-wall treatment and the y-plus criterion"
+type = "text"
+duration = "12 min"
+body = "08-near-wall-treatment-and-the-y-plus-criterion.md"
+
+[[lessons]]
+title = "Quiz: Near-wall treatment and the y-plus criterion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The dimensionless wall distance y+ is defined using:"
+explanation = "y+ = u_tau * y / nu, with u_tau = sqrt(tau_w/rho)."
+options = [
+  { text = "the friction velocity u_tau and first-cell distance", correct = true },
+  { text = "the free-stream Mach number" },
+  { text = "the domain length" },
+  { text = "the time step" },
+]
+
+[[lessons.quiz]]
+prompt = "For a wall-resolved approach, the first cell should sit at about:"
+explanation = "Wall-resolved meshing needs y+ around 1; wall functions target 30-300."
+options = [
+  { text = "y+ ~ 1 (viscous sublayer)", correct = true },
+  { text = "y+ ~ 1000" },
+  { text = "y+ ~ 15 (buffer layer)" },
+  { text = "y+ ~ 500" },
+]
+
+[[lessons.quiz]]
+prompt = "Landing the first cell in the buffer layer (5 < y+ < 30) is undesirable because:"
+explanation = "The buffer layer is a transition zone poorly captured by either model."
+options = [
+  { text = "neither the sublayer law nor the log law applies well", correct = true },
+  { text = "it is the most accurate region" },
+  { text = "it removes the boundary layer" },
+  { text = "it guarantees convergence" },
+]
+
+[[lessons]]
+title = "Transient simulation and time integration"
+type = "text"
+duration = "12 min"
+body = "10-transient-simulation-and-time-integration.md"
+
+[[lessons]]
+title = "Quiz: Transient simulation and time integration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which time scheme is second order, stable, and a common production default?"
+explanation = "BDF2 balances stability and second-order accuracy for transient CFD."
+options = [
+  { text = "second-order backward (BDF2)", correct = true },
+  { text = "explicit Euler" },
+  { text = "implicit Euler (first order)" },
+  { text = "no time scheme" },
+]
+
+[[lessons.quiz]]
+prompt = "Implicit Euler is unconditionally stable but:"
+explanation = "Backward Euler is robust but first order and numerically dissipative."
+options = [
+  { text = "only first order and can over-damp oscillations", correct = true },
+  { text = "third order accurate" },
+  { text = "limited to CFL < 0.1" },
+  { text = "cannot be used for unsteady flow" },
+]
+
+[[lessons.quiz]]
+prompt = "The Strouhal number St = fD/U helps set the time step by:"
+explanation = "St ~ 0.2 gives the vortex-shedding frequency; aim for ~20-40 steps per cycle."
+options = [
+  { text = "fixing the shedding frequency so you resolve enough steps per cycle", correct = true },
+  { text = "giving the mesh size" },
+  { text = "setting the pressure outlet" },
+  { text = "defining the turbulence model" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "First-order upwind differencing is chosen for its:"
+explanation = "Upwind is robust but smears gradients with false diffusion."
+options = [
+  { text = "boundedness/stability, at the cost of numerical diffusion", correct = true },
+  { text = "second-order accuracy" },
+  { text = "zero truncation error" },
+  { text = "ability to ignore convection" },
+]
+
+[[lessons.quiz]]
+prompt = "An explicit solver diverges when:"
+explanation = "Exceeding CFL ~ 1 makes an explicit advection scheme unstable."
+options = [
+  { text = "the CFL number exceeds its stability limit", correct = true },
+  { text = "the mesh is too fine" },
+  { text = "residuals are too low" },
+  { text = "pressure is fixed at the outlet" },
+]
+
+[[lessons.quiz]]
+prompt = "The SIMPLE algorithm exists to:"
+explanation = "It iterates momentum and a pressure correction until mass is conserved."
+options = [
+  { text = "couple pressure and velocity to satisfy continuity", correct = true },
+  { text = "generate the mesh" },
+  { text = "model turbulence" },
+  { text = "set boundary conditions" },
+]
+
+[[lessons.quiz]]
+prompt = "RANS turbulence modelling solves for:"
+explanation = "RANS resolves the averaged fields and closes the Reynolds stress."
+options = [
+  { text = "the mean flow with modelled Reynolds stresses", correct = true },
+  { text = "every turbulent eddy directly" },
+  { text = "only the pressure field" },
+  { text = "an inviscid flow" },
+]
+
+[[lessons.quiz]]
+prompt = "A y+ near 1 is required when you want to:"
+explanation = "Wall-resolved heat transfer and separation need first cells in the sublayer."
+options = [
+  { text = "resolve the viscous sublayer (wall-resolved)", correct = true },
+  { text = "use wall functions" },
+  { text = "coarsen the mesh" },
+  { text = "ignore the boundary layer" },
+]
+
+[[lessons.quiz]]
+prompt = "For transient CFD, the time step is typically chosen to:"
+explanation = "Even with implicit schemes, CFL ~ 1 resolves the relevant time scales."
+options = [
+  { text = "keep CFL near 1 and resolve the unsteady physics", correct = true },
+  { text = "be as large as possible regardless of physics" },
+  { text = "equal the mesh skewness" },
+  { text = "match the Reynolds number" },
+]

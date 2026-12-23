@@ -1,0 +1,467 @@
+title = "Solid Waste Management & Landfills"
+description = "Managing society's discards, end to end: classification and gravimetric characterization, collection and transport, recycling and composting, sanitary landfill design, leachate and biogas control, hazardous and healthcare waste, and the circular economy - grounded in ABNT NBR, CONAMA and PNRS practice with a worked calculation and a diagram in every lesson."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the scope of solid waste management as this course frames it?"
+explanation = "It is a whole system - generation, collection, recovery, treatment and disposal - not any single stage."
+options = [
+  { text = "Only the design of landfills" },
+  { text = "Only household recycling programs" },
+  { text = "Moving discards from the point of generation to a safe final destination while recovering as much value as possible", correct = true },
+  { text = "Only the collection trucks" },
+]
+
+[[lessons.quiz]]
+prompt = "Which framework of national law grounds much of this course in Brazil?"
+explanation = "The Politica Nacional de Residuos Solidos sets the shared-responsibility and waste-hierarchy framework used throughout."
+options = [
+  { text = "The PNRS - National Solid Waste Policy (Lei 12.305/2010)", correct = true },
+  { text = "The Kyoto Protocol" },
+  { text = "The Basel Convention alone" },
+  { text = "The building code" },
+]
+
+[[lessons]]
+title = "Waste classification and gravimetric characterization"
+type = "text"
+duration = "10 min"
+body = "02-waste-classification-and-gravimetric-characterization.md"
+
+[[lessons]]
+title = "Quiz: Waste classification and gravimetric characterization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Under ABNT NBR 10004, what is a Class I waste?"
+explanation = "Class I is hazardous; Class II A is non-inert, Class II B is inert."
+options = [
+  { text = "Inert waste that does not leach contaminants" },
+  { text = "Hazardous waste - flammable, corrosive, reactive, toxic or pathogenic", correct = true },
+  { text = "Any household organic waste" },
+  { text = "Clean construction rubble" },
+]
+
+[[lessons.quiz]]
+prompt = "What does gravimetric characterization measure?"
+explanation = "It is a percent-by-mass profile of a representative sample."
+options = [
+  { text = "The hazard class only" },
+  { text = "The chemical formula of each item" },
+  { text = "The composition of the waste by weight, sorting a sample into categories and weighing each", correct = true },
+  { text = "The truck routing schedule" },
+]
+
+[[lessons.quiz]]
+prompt = "A city of 300000 people generates 0.9 kg per person per day. What is the daily MSW mass?"
+explanation = "300000 x 0.9 = 270000 kg per day = 270 tonnes per day."
+options = [
+  { text = "270 tonnes per day", correct = true },
+  { text = "27 tonnes per day" },
+  { text = "2700 tonnes per day" },
+  { text = "90 tonnes per day" },
+]
+
+[[lessons]]
+title = "Collection and transport"
+type = "text"
+duration = "10 min"
+body = "04-collection-and-transport.md"
+
+[[lessons]]
+title = "Quiz: Collection and transport"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is a transfer station used?"
+explanation = "Transfer stations cut long-haul cost and emissions when disposal is far from collection."
+options = [
+  { text = "To burn the waste" },
+  { text = "To consolidate small collection loads into large trailers so the long haul to a distant site moves more mass per trip", correct = true },
+  { text = "To classify waste by hazard" },
+  { text = "To generate biogas" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a compactor truck's roughly 3:1 compaction ratio achieve?"
+explanation = "Higher density means more tonnes per trip and fewer trips."
+options = [
+  { text = "It shreds the waste into powder" },
+  { text = "It raises the payload density, so each trip carries far more mass", correct = true },
+  { text = "It removes hazardous waste automatically" },
+  { text = "It composts the organic fraction en route" },
+]
+
+[[lessons.quiz]]
+prompt = "A city collects 270 t/day; each truck manages 30 t/day. Ignoring spares, how many trucks are needed?"
+explanation = "270 / 30 = 9 trucks; a spare margin then rounds the fleet up."
+options = [
+  { text = "3" },
+  { text = "9", correct = true },
+  { text = "27" },
+  { text = "90" },
+]
+
+[[lessons]]
+title = "Recycling and material recovery"
+type = "text"
+duration = "10 min"
+body = "06-recycling-and-material-recovery.md"
+
+[[lessons]]
+title = "Quiz: Recycling and material recovery"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a MRF (Materials Recovery Facility) do?"
+explanation = "A MRF uses trommels, magnets, eddy-current and optical sorters plus manual picking."
+options = [
+  { text = "Buries waste in engineered cells" },
+  { text = "Sorts a mixed recyclable stream by physical property - size, magnetism, resin type - into marketable materials", correct = true },
+  { text = "Produces compost from organics" },
+  { text = "Incinerates hazardous waste" },
+]
+
+[[lessons.quiz]]
+prompt = "Which device separates aluminium (a non-ferrous metal) in a MRF?"
+explanation = "Magnets grab ferrous metal; eddy-current separators repel non-ferrous metals like aluminium."
+options = [
+  { text = "A magnetic separator" },
+  { text = "An eddy-current separator", correct = true },
+  { text = "A trommel screen" },
+  { text = "An anaerobic digester" },
+]
+
+[[lessons.quiz]]
+prompt = "A MRF receives 34000 kg of plastic and bales 27200 kg. What is the recovery rate?"
+explanation = "27200 / 34000 x 100 = 80 percent; the rest is residue and contamination."
+options = [
+  { text = "80 percent", correct = true },
+  { text = "20 percent" },
+  { text = "68 percent" },
+  { text = "120 percent" },
+]
+
+[[lessons]]
+title = "Composting and anaerobic digestion"
+type = "text"
+duration = "10 min"
+body = "08-composting-and-anaerobic-digestion.md"
+
+[[lessons]]
+title = "Quiz: Composting and anaerobic digestion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the key difference between composting and anaerobic digestion?"
+explanation = "Oxygen present -> compost; oxygen absent -> biogas and digestate."
+options = [
+  { text = "Composting uses machines, digestion uses hands" },
+  { text = "Composting is aerobic (with oxygen) and yields a soil amendment; anaerobic digestion is without oxygen and yields biogas plus digestate", correct = true },
+  { text = "Composting produces methane, digestion produces CO2 only" },
+  { text = "They are the same process" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the C/N ratio (about 25:1 to 30:1) important in composting?"
+explanation = "Carbon-to-nitrogen balance drives microbial activity and odour."
+options = [
+  { text = "It sets the truck routing" },
+  { text = "It balances the microbial diet - too much nitrogen smells of ammonia, too much carbon composts slowly", correct = true },
+  { text = "It determines the hazard class" },
+  { text = "It has no effect on compost quality" },
+]
+
+[[lessons.quiz]]
+prompt = "Blending 60 kg of food waste (C/N 15) with 40 kg of leaves (C/N 50) gives an approximate mix C/N of:"
+explanation = "(15 x 60 + 50 x 40) / 100 = 2900 / 100 = 29, inside the ideal band."
+options = [
+  { text = "15" },
+  { text = "29", correct = true },
+  { text = "50" },
+  { text = "65" },
+]
+
+[[lessons]]
+title = "Sanitary landfill design"
+type = "text"
+duration = "11 min"
+body = "10-sanitary-landfill-design.md"
+
+[[lessons]]
+title = "Quiz: Sanitary landfill design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes a sanitary landfill from an open dump (lixao)?"
+explanation = "Containment engineering - liner, leachate collection, gas wells, cover - is the whole difference; the PNRS banned open dumps."
+options = [
+  { text = "Nothing, they are the same" },
+  { text = "A sanitary landfill is engineered with a liner, leachate and gas collection and daily cover to isolate waste from the environment", correct = true },
+  { text = "A dump is more expensive to build" },
+  { text = "A sanitary landfill has no cover soil" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of the liner system at the base of a landfill?"
+explanation = "Clay below ~10^-9 m/s permeability plus an HDPE geomembrane isolates leachate from the aquifer."
+options = [
+  { text = "To generate electricity" },
+  { text = "To speed up decomposition" },
+  { text = "A low-permeability barrier (compacted clay plus geomembrane) that stops leachate from reaching groundwater", correct = true },
+  { text = "To compact the waste" },
+]
+
+[[lessons.quiz]]
+prompt = "A landfill has 1280000 tonnes of usable capacity and receives about 98550 tonnes per year. Its lifespan is roughly:"
+explanation = "1280000 / 98550 is about 13 years; diverting waste upstream extends it."
+options = [
+  { text = "1 year" },
+  { text = "13 years", correct = true },
+  { text = "50 years" },
+  { text = "130 years" },
+]
+
+[[lessons]]
+title = "Leachate and biogas management"
+type = "text"
+duration = "11 min"
+body = "12-leachate-and-biogas-management.md"
+
+[[lessons]]
+title = "Quiz: Leachate and biogas management"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is leachate (chorume) and why is it hard to treat?"
+explanation = "High organic load plus ammonia and metals - and its character shifts as the landfill ages - so treatment combines several steps."
+options = [
+  { text = "Clean rainwater runoff, easily discharged" },
+  { text = "Contaminated liquid from rain percolating through waste, with very high BOD/COD, ammonia and heavy metals", correct = true },
+  { text = "The gas produced by decomposition" },
+  { text = "Compost tea sold as fertiliser" },
+]
+
+[[lessons.quiz]]
+prompt = "Landfill gas is about half methane. Why must it be captured and burned rather than vented?"
+explanation = "Burning CH4 to CO2 reduces warming potential dramatically; energy recovery is best, flaring second, venting worst."
+options = [
+  { text = "Methane smells bad but is otherwise harmless" },
+  { text = "Methane is a potent greenhouse gas (about 28x CO2 over 100 years); flaring or energy recovery cuts its climate impact", correct = true },
+  { text = "Venting is illegal only for CO2" },
+  { text = "It has no environmental effect either way" },
+]
+
+[[lessons.quiz]]
+prompt = "With C = 0.30, I = 1.2 m/year and A = 50000 m2, the estimated leachate generation P = C x I x A is:"
+explanation = "0.30 x 1.2 x 50000 = 18000 m3/year, about 49 m3/day."
+options = [
+  { text = "1800 m3/year" },
+  { text = "18000 m3/year", correct = true },
+  { text = "180000 m3/year" },
+  { text = "50000 m3/year" },
+]
+
+[[lessons]]
+title = "Hazardous and healthcare waste"
+type = "text"
+duration = "10 min"
+body = "14-hazardous-and-healthcare-waste.md"
+
+[[lessons]]
+title = "Quiz: Hazardous and healthcare waste"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a waste manifest used for?"
+explanation = "Cradle-to-grave tracking is core to hazardous-waste control (and to the Basel Convention for transboundary movement)."
+options = [
+  { text = "Advertising recycling services" },
+  { text = "Tracking hazardous waste with documentation from generator to final destination so it cannot be lost into the environment", correct = true },
+  { text = "Measuring the C/N ratio of compost" },
+  { text = "Routing collection trucks" },
+]
+
+[[lessons.quiz]]
+prompt = "How is Group A (infectious) healthcare waste typically treated before disposal?"
+explanation = "Autoclaving sterilises infectious waste; sharps go in rigid containers, chemicals follow the hazardous route."
+options = [
+  { text = "Composted with food waste" },
+  { text = "Recycled into new plastic" },
+  { text = "Sterilised, typically by autoclaving with steam, to destroy pathogens", correct = true },
+  { text = "Sent straight to an ordinary landfill untreated" },
+]
+
+[[lessons.quiz]]
+prompt = "If 50 kg of infectious waste is mistakenly mixed into 950 kg of common waste, how much must now be treated as infectious?"
+explanation = "Contamination spreads to the whole load; this is why source segregation is the golden rule."
+options = [
+  { text = "50 kg" },
+  { text = "500 kg" },
+  { text = "1000 kg - the entire mixed load", correct = true },
+  { text = "950 kg" },
+]
+
+[[lessons]]
+title = "The circular economy and reverse logistics"
+type = "text"
+duration = "10 min"
+body = "16-the-circular-economy-and-reverse-logistics.md"
+
+[[lessons]]
+title = "Quiz: The circular economy and reverse logistics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the correct order of the waste hierarchy, most preferred first?"
+explanation = "Preventing waste is best; landfill disposal is the last resort."
+options = [
+  { text = "Dispose, recover, recycle, reuse, prevent" },
+  { text = "Prevent/reduce, reuse, recycle, recover, dispose", correct = true },
+  { text = "Recycle, prevent, dispose, reuse, recover" },
+  { text = "Reuse, dispose, recycle, prevent, recover" },
+]
+
+[[lessons.quiz]]
+prompt = "What does reverse logistics (logistica reversa) implement under the PNRS?"
+explanation = "Reverse logistics puts post-use responsibility on producers, sharing the burden via sectoral agreements."
+options = [
+  { text = "Faster collection routes for MSW" },
+  { text = "Extended Producer Responsibility - obligatory take-back of products like batteries, tyres and electronics back into the productive chain", correct = true },
+  { text = "A new landfill liner standard" },
+  { text = "A method for composting" },
+]
+
+[[lessons.quiz]]
+prompt = "A city landfills 175 t of its 270 t daily MSW and diverts the rest. Its diversion rate is about:"
+explanation = "(270 - 175) / 270 = 95 / 270 = 35.2 percent diverted; the rest is landfill dependence."
+options = [
+  { text = "64.8 percent" },
+  { text = "35.2 percent", correct = true },
+  { text = "100 percent" },
+  { text = "17.5 percent" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "Under ABNT NBR 10004, which class is hazardous waste?"
+explanation = "Class I is hazardous; II A is non-inert, II B is inert."
+options = [
+  { text = "Class II B - inert" },
+  { text = "Class II A - non-inert" },
+  { text = "Class I - hazardous", correct = true },
+  { text = "Class III" },
+]
+
+[[lessons.quiz]]
+prompt = "Gravimetric characterization of MSW mainly tells you what?"
+explanation = "It is a percent-by-mass profile; Brazilian MSW is organic-dominated."
+options = [
+  { text = "The hazard class of each item" },
+  { text = "The composition of the waste by weight, which fractions dominate and feed design decisions", correct = true },
+  { text = "The truck routing schedule" },
+  { text = "The landfill liner permeability" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is collection often 50 to 70 percent of total system cost?"
+explanation = "It is labour- and fuel-intensive, so route and transfer efficiency drive the economics."
+options = [
+  { text = "Because landfills are free to build" },
+  { text = "Moving waste from many generation points needs many trucks, kilometres and labour hours", correct = true },
+  { text = "Because recycling is banned" },
+  { text = "Because leachate treatment dominates" },
+]
+
+[[lessons.quiz]]
+prompt = "Which MRF device separates non-ferrous metals such as aluminium?"
+explanation = "Magnets grab ferrous metal; eddy-current repels aluminium."
+options = [
+  { text = "Magnetic separator" },
+  { text = "Eddy-current separator", correct = true },
+  { text = "Trommel screen" },
+  { text = "Optical sorter" },
+]
+
+[[lessons.quiz]]
+prompt = "Composting is aerobic; anaerobic digestion differs because it…"
+explanation = "No oxygen -> biogas and digestate; the energy a compost pile loses as heat is captured."
+options = [
+  { text = "uses oxygen and makes only compost" },
+  { text = "runs without oxygen and produces biogas (mostly methane) plus digestate", correct = true },
+  { text = "is only for hazardous waste" },
+  { text = "requires no organic feedstock" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes a sanitary landfill different from an open dump?"
+explanation = "The PNRS banned open dumps; engineered containment is the whole difference."
+options = [
+  { text = "It has no cover soil" },
+  { text = "Engineered containment - liner, leachate collection, gas wells and daily cover isolate the waste", correct = true },
+  { text = "It accepts only recyclables" },
+  { text = "It is cheaper to operate" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the primary job of a landfill's clay-plus-geomembrane liner?"
+explanation = "A low-permeability barrier below the leachate collection layer protects the aquifer."
+options = [
+  { text = "To generate biogas" },
+  { text = "To stop leachate from percolating into groundwater", correct = true },
+  { text = "To compact the waste" },
+  { text = "To collect rainwater for reuse" },
+]
+
+[[lessons.quiz]]
+prompt = "Landfill gas is about half methane. The preferred way to handle it is:"
+explanation = "Methane is ~28x CO2 over 100 years; energy recovery is best, flaring second, venting worst."
+options = [
+  { text = "Vent it directly to the atmosphere" },
+  { text = "Capture it for energy recovery, or flare it if energy use is not viable", correct = true },
+  { text = "Dissolve it in the leachate" },
+  { text = "Bury it deeper" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is source segregation the golden rule for healthcare waste?"
+explanation = "A little contamination spoils a lot; segregate, track, treat, secure."
+options = [
+  { text = "It makes trucks faster" },
+  { text = "Mixing a small infectious fraction into general waste forces the whole load through costly infectious treatment", correct = true },
+  { text = "It increases the recycling rate of glass" },
+  { text = "It is required only for radioactive waste" },
+]
+
+[[lessons.quiz]]
+prompt = "In the waste hierarchy and circular economy, which option is most preferred?"
+explanation = "Prevent is best, dispose is last; the circular economy designs waste out and uses reverse logistics and EPR to close the loop."
+options = [
+  { text = "Landfill disposal" },
+  { text = "Energy recovery" },
+  { text = "Preventing or reducing the waste in the first place", correct = true },
+  { text = "Recycling" },
+]

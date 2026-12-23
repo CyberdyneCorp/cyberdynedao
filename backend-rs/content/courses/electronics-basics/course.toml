@@ -1,0 +1,304 @@
+title = "Electronics & Circuits — Basics"
+description = "DC circuits from the ground up: charge, current, voltage and power, Ohm's law and resistor networks, Kirchhoff's laws, nodal/mesh/Thevenin analysis, and power - with side-by-side MATLAB and Python, interactive plots, and a runnable circuit-solver lab."
+level = "Beginner"
+
+[[lessons]]
+title = "Charge, current, voltage & power"
+type = "text"
+duration = "10 min"
+body = "00-charge-current-voltage-power.md"
+
+[[lessons]]
+title = "Quiz: Charge, current, voltage & power"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Current I is best described as the rate of flow of charge, I = dQ/dt. What is its unit?"
+explanation = "Current is charge flow rate, measured in amperes; coulomb is charge, volt is voltage, watt is power."
+options = [
+  { text = "coulomb (C)" },
+  { text = "volt (V)" },
+  { text = "ampere (A)", correct = true },
+  { text = "watt (W)" },
+]
+
+[[lessons.quiz]]
+prompt = "Voltage represents which physical quantity?"
+explanation = "Voltage is energy per charge, the push; energy per time is power and charge per time is current."
+options = [
+  { text = "energy per unit charge", correct = true },
+  { text = "charge per unit time" },
+  { text = "energy per unit time" },
+  { text = "charge per unit volume" },
+]
+
+[[lessons.quiz]]
+prompt = "Using P = VI, a 5 V source pushing 0.0227 A through a resistor delivers about how much power?"
+explanation = "P = VI = 5 times 0.0227 = 0.114 W, matching the lesson example with V=5 and R=220."
+options = [
+  { text = "about 0.114 W", correct = true },
+  { text = "about 5 W" },
+  { text = "about 0.0227 W" },
+  { text = "about 1.14 W" },
+]
+
+[[lessons]]
+title = "Ohm's law & resistor networks"
+type = "text"
+duration = "11 min"
+body = "02-ohm-s-law-resistor-networks.md"
+
+[[lessons]]
+title = "Quiz: Ohm's law & resistor networks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For resistors in series, how do you find the equivalent resistance?"
+explanation = "Series resistors share the same current and simply add; the reciprocal rule is for parallel."
+options = [
+  { text = "add them: Req = R1 + R2 + ...", correct = true },
+  { text = "add reciprocals: 1/Req = 1/R1 + 1/R2 + ..." },
+  { text = "multiply them: Req = R1 times R2" },
+  { text = "take the smallest of the resistors" },
+]
+
+[[lessons.quiz]]
+prompt = "A voltage divider has Vin = 10 V, R1 = 1 kohm and R2 = 2 kohm. What is Vout = Vin R2/(R1+R2)?"
+explanation = "Vout = 10 times 2000/3000 = 6.67 V; the larger R2 takes the larger share of the voltage."
+options = [
+  { text = "about 6.67 V", correct = true },
+  { text = "about 3.33 V" },
+  { text = "about 5.0 V" },
+  { text = "about 10 V" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should a voltage divider not be used to power a load directly?"
+explanation = "A divider has output impedance R1 parallel R2, so connecting a load pulls the output down; use it for references and signals."
+options = [
+  { text = "its output sags under load because of its output impedance R1 parallel R2", correct = true },
+  { text = "it can only divide voltages above 10 V" },
+  { text = "it adds the two resistances in parallel instead of series" },
+  { text = "it converts the DC voltage into AC" },
+]
+
+[[lessons]]
+title = "Kirchhoff's laws: KCL & KVL"
+type = "text"
+duration = "11 min"
+body = "04-kirchhoff-s-laws-kcl-kvl.md"
+
+[[lessons]]
+title = "Quiz: Kirchhoff's laws: KCL & KVL"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Kirchhoff's Current Law (KCL) at a node states that:"
+explanation = "KCL is conservation of charge: current in equals current out, so the signed sum of node currents is zero."
+options = [
+  { text = "the currents into the node sum to zero (charge is conserved)", correct = true },
+  { text = "the voltages around the node sum to zero" },
+  { text = "the resistances at the node add in series" },
+  { text = "the power into the node equals zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Kirchhoff's Voltage Law (KVL) is a statement of which conservation principle?"
+explanation = "KVL says voltages around any closed loop sum to zero, which is conservation of energy."
+options = [
+  { text = "conservation of energy around a closed loop", correct = true },
+  { text = "conservation of charge at a node" },
+  { text = "conservation of momentum in the wire" },
+  { text = "conservation of current through a resistor" },
+]
+
+[[lessons.quiz]]
+prompt = "A 12 V source drives R1 = 1 kohm and R2 = 2 kohm in series. By KVL, what current flows?"
+explanation = "KVL gives 12 = I(R1+R2), so I = 12/3000 = 4 mA, and the drops 4 V and 8 V sum back to 12 V."
+options = [
+  { text = "4 mA", correct = true },
+  { text = "12 mA" },
+  { text = "6 mA" },
+  { text = "2 mA" },
+]
+
+[[lessons]]
+title = "Circuit analysis: nodal, mesh & Thevenin"
+type = "text"
+duration = "12 min"
+body = "06-circuit-analysis-nodal-mesh-thevenin.md"
+
+[[lessons]]
+title = "Quiz: Circuit analysis: nodal, mesh & Thevenin"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Nodal analysis turns a circuit into the linear system G v = i by writing which law at each node?"
+explanation = "Nodal analysis writes KCL at every non-reference node and expresses branch currents with Ohm's law, giving G v = i."
+options = [
+  { text = "KCL (current law)", correct = true },
+  { text = "KVL (voltage law)" },
+  { text = "the maximum power transfer rule" },
+  { text = "the voltage divider rule" },
+]
+
+[[lessons.quiz]]
+prompt = "A Thevenin equivalent reduces any linear two-terminal network to:"
+explanation = "Thevenin gives one source Vth in series with Rth; its Norton dual is a current source in parallel with Rn = Rth."
+options = [
+  { text = "a voltage source Vth in series with a resistor Rth", correct = true },
+  { text = "a current source in parallel with a capacitor" },
+  { text = "two resistors in a voltage divider" },
+  { text = "an ideal voltage source with no resistance" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the Thevenin resistance Rth found for a linear network?"
+explanation = "Rth is the resistance seen at the terminals with independent sources zeroed; Vth is the open-circuit voltage."
+options = [
+  { text = "the resistance looking into the terminals with sources zeroed", correct = true },
+  { text = "the open-circuit voltage at the terminals" },
+  { text = "the sum of all branch resistances in the network" },
+  { text = "the load resistance that draws maximum current" },
+]
+
+[[lessons]]
+title = "Power, energy & sources"
+type = "text"
+duration = "10 min"
+body = "08-power-energy-sources.md"
+
+[[lessons]]
+title = "Quiz: Power, energy & sources"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which expression is NOT a valid form of the power dissipated by a resistor?"
+explanation = "The valid forms are P = VI = I^2 R = V^2/R; P = I/V is not one of them."
+options = [
+  { text = "P = I/V", correct = true },
+  { text = "P = VI" },
+  { text = "P = I^2 R" },
+  { text = "P = V^2/R" },
+]
+
+[[lessons.quiz]]
+prompt = "A real battery with internal resistance Rs has terminal voltage that, under load current I:"
+explanation = "A real source drops I Rs across its internal resistance, so the terminal voltage sags to V - I Rs under load."
+options = [
+  { text = "sags to V - I Rs", correct = true },
+  { text = "rises to V + I Rs" },
+  { text = "stays exactly at V regardless of load" },
+  { text = "drops to zero immediately" },
+]
+
+[[lessons.quiz]]
+prompt = "Maximum power is transferred to a load when its resistance equals Rth. What efficiency results at that point?"
+explanation = "At the matched condition RL = Rth, efficiency is only 50% because equal power is dissipated in the source."
+options = [
+  { text = "50%, since half the power heats the source", correct = true },
+  { text = "100%, all power reaches the load" },
+  { text = "90%, typical of power systems" },
+  { text = "0%, no power reaches the load" },
+]
+
+[[lessons]]
+title = "Lab: solve a resistor network"
+type = "code"
+duration = "12 min"
+body = "10-lab-solve-a-resistor-network.md"
+
+[[lessons]]
+title = "Quiz: Lab: solve a resistor network"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, the conductance matrix G is built and then solved for node voltages. Which equation is solved?"
+explanation = "Nodal analysis forms G v = i, then v = np.linalg.solve(G, i) gives the node voltages, just as SPICE does."
+options = [
+  { text = "G v = i", correct = true },
+  { text = "v = G i" },
+  { text = "i = R v" },
+  { text = "G = v i" },
+]
+
+[[lessons.quiz]]
+prompt = "A diagonal entry of G for a node is built from which combination of the branch resistors at that node?"
+explanation = "Each diagonal entry sums the conductances 1/R of all resistors connected to that node, e.g. 1/R1 + 1/R2 + 1/R4."
+options = [
+  { text = "the sum of the conductances 1/R of the resistors touching the node", correct = true },
+  { text = "the sum of the resistances R of the resistors touching the node" },
+  { text = "the product of the resistances at the node" },
+  { text = "the single largest resistance at the node" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab the current through R2 is computed as (v[0] - v[1])/R2. Which law justifies this?"
+explanation = "The branch current is the node-voltage difference across R2 divided by R2, which is Ohm's law I = V/R."
+options = [
+  { text = "Ohm's law applied to the voltage across R2", correct = true },
+  { text = "Kirchhoff's voltage law around the supply loop" },
+  { text = "the maximum power transfer theorem" },
+  { text = "the voltage divider rule" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Ohm's law relates voltage, current and resistance as:"
+explanation = "Ohm's law is V = I R; from it the power forms P = VI = I^2 R = V^2/R follow."
+options = [
+  { text = "V = I R", correct = true },
+  { text = "V = I/R" },
+  { text = "V = R/I" },
+  { text = "V = I^2 R" },
+]
+
+[[lessons.quiz]]
+prompt = "Three resistors of 1 kohm, 1 kohm and 1 kohm are placed in parallel. The equivalent resistance is:"
+explanation = "Parallel resistors give 1/Req = 3/1000, so Req = 333 ohm, always smaller than the smallest resistor."
+options = [
+  { text = "about 333 ohm", correct = true },
+  { text = "3 kohm" },
+  { text = "1 kohm" },
+  { text = "about 667 ohm" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pair of laws together with Ohm's law can solve any lumped circuit?"
+explanation = "KCL, KVL and Ohm's law are complete; nodal, mesh and Thevenin methods are just efficient bookkeeping of these."
+options = [
+  { text = "KCL and KVL", correct = true },
+  { text = "KCL and the voltage divider rule" },
+  { text = "the maximum power transfer and Thevenin rules" },
+  { text = "the series and parallel reduction rules only" },
+]
+
+[[lessons.quiz]]
+prompt = "A 9 V source has internal resistance 1 ohm and drives a 2 ohm load. What is the load current?"
+explanation = "The total resistance is 1 + 2 = 3 ohm, so I = 9/3 = 3 A and the terminal voltage sags to 9 - 3 times 1 = 6 V."
+options = [
+  { text = "3 A", correct = true },
+  { text = "4.5 A" },
+  { text = "9 A" },
+  { text = "1.5 A" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must resistors be sized by their power rating, not just resistance?"
+explanation = "A 1/4 W resistor with 1 W across it burns up; P = V^2/R tells you the rating you need for the heat."
+options = [
+  { text = "dissipated power P = V^2/R heats the part, and exceeding the rating destroys it", correct = true },
+  { text = "higher resistance always means higher cost" },
+  { text = "power rating changes the resistance value" },
+  { text = "a higher rating reduces the current through the resistor" },
+]

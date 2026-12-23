@@ -1,0 +1,467 @@
+title = "GNSS & Navigation"
+description = "Positioning anywhere on Earth: how GNSS (GPS, Galileo, GLONASS, BeiDou) works, how pseudoranges and trilateration produce a fix, where the errors come from and how geometry (DOP) shapes accuracy, the precise techniques (differential GNSS, RTK, PPP), and how GNSS is fused with inertial navigation (INS) through a Kalman filter - with real formulas, coordinates and Python snippets and a diagram in every lesson."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is GNSS, broadly?"
+explanation = "GNSS = Global Navigation Satellite Systems - GPS is one of several; Galileo, GLONASS and BeiDou are the others."
+options = [
+  { text = "A single satellite operated by the United States" },
+  { text = "The general term for satellite navigation systems (GPS, Galileo, GLONASS, BeiDou) that let a receiver compute its position on Earth", correct = true },
+  { text = "A type of inertial sensor" },
+  { text = "A map projection standard" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly what accuracy can precise techniques like RTK reach?"
+explanation = "A basic fix is metre-level; RTK and PPP push it to centimetres."
+options = [
+  { text = "Hundreds of metres" },
+  { text = "Kilometres" },
+  { text = "A few centimetres", correct = true },
+  { text = "Only whole degrees of latitude" },
+]
+
+[[lessons]]
+title = "GNSS constellations and signals"
+type = "text"
+duration = "10 min"
+body = "02-gnss-constellations-and-signals.md"
+
+[[lessons]]
+title = "Quiz: GNSS constellations and signals"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which four systems make up the global GNSS constellations?"
+explanation = "GPS (US), GLONASS (Russia), Galileo (EU), BeiDou (China) are the four global systems. WAAS/EGNOS are augmentation systems, not constellations."
+options = [
+  { text = "GPS, Galileo, GLONASS, BeiDou", correct = true },
+  { text = "GPS, WAAS, EGNOS, MSAS" },
+  { text = "GPS, Iridium, Starlink, OneWeb" },
+  { text = "GPS, WGS84, UTM, ITRF" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the navigation message broadcast by each satellite contain?"
+explanation = "To range off a satellite you must know exactly where it was and how its clock stood - that is the ephemeris and clock correction."
+options = [
+  { text = "A photo of the ground below" },
+  { text = "The satellite's clock correction and ephemeris (its precise orbit), so the receiver knows where and when the signal was sent", correct = true },
+  { text = "The receiver's position" },
+  { text = "The weather forecast" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a multi-constellation receiver an advantage?"
+explanation = "More satellites from multiple systems improves availability and geometry, especially where the sky is partly blocked."
+options = [
+  { text = "It uses less battery" },
+  { text = "Tracking more systems at once means more satellites in view, better geometry and a fix even in urban canyons", correct = true },
+  { text = "It removes the need for the navigation message" },
+  { text = "It makes the carrier wavelength longer" },
+]
+
+[[lessons]]
+title = "Trilateration and pseudoranges"
+type = "text"
+duration = "11 min"
+body = "04-trilateration-and-pseudoranges.md"
+
+[[lessons]]
+title = "Quiz: Trilateration and pseudoranges"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is the measured range called a 'pseudorange' rather than a true range?"
+explanation = "The receiver clock bias times the speed of light corrupts every range identically - so it is a pseudorange, not the true distance."
+options = [
+  { text = "Because satellites move too fast to measure" },
+  { text = "Because the receiver's cheap clock is offset from GNSS time, adding an unknown bias to every measured range", correct = true },
+  { text = "Because it is measured in the wrong units" },
+  { text = "Because the Earth is not a perfect sphere" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do you need at least four satellites for a 3D fix?"
+explanation = "Position is three unknowns, plus the common clock bias makes four; four pseudoranges give four equations."
+options = [
+  { text = "Three fail too often, four is just for safety" },
+  { text = "There are four unknowns - x, y, z and the receiver clock bias - so you need four equations", correct = true },
+  { text = "Because there are four constellations" },
+  { text = "To average out the speed of light" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the receiver actually measure to get a range?"
+explanation = "GNSS ranging is fundamentally a timing measurement: range = c times travel time."
+options = [
+  { text = "The angle to each satellite with a camera" },
+  { text = "The Doppler shift only" },
+  { text = "The signal travel time (arrival minus transmit), multiplied by the speed of light", correct = true },
+  { text = "The satellite's altitude" },
+]
+
+[[lessons]]
+title = "Position solution and dilution of precision (DOP)"
+type = "text"
+duration = "11 min"
+body = "06-position-solution-and-dilution-of-precision-dop.md"
+
+[[lessons]]
+title = "Quiz: Position solution and dilution of precision (DOP)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Dilution of Precision (DOP) describe?"
+explanation = "DOP is a pure geometry factor: position error is roughly DOP times ranging error."
+options = [
+  { text = "The number of satellites in orbit" },
+  { text = "How the satellite geometry amplifies ranging errors into position error - lower DOP is better", correct = true },
+  { text = "The strength of the radio signal" },
+  { text = "The receiver's battery drain" },
+]
+
+[[lessons.quiz]]
+prompt = "Which satellite arrangement gives the best (lowest) DOP?"
+explanation = "Wide angular spread gives well-conditioned geometry and low DOP; bunched satellites give high DOP."
+options = [
+  { text = "All satellites bunched together in one part of the sky" },
+  { text = "All satellites near the horizon in a line" },
+  { text = "Satellites well spread across the sky, giving strong geometry", correct = true },
+  { text = "A single satellite directly overhead" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a GNSS position solved iteratively with least squares?"
+explanation = "Distance is non-linear; linearize, correct, repeat - and with extra satellites least squares finds the best over-determined fit."
+options = [
+  { text = "Because the receiver clock is perfect" },
+  { text = "The pseudorange equations are non-linear, so the receiver linearizes around a guess and iterates to the best fit", correct = true },
+  { text = "Because there are always exactly four satellites" },
+  { text = "To make the DOP larger" },
+]
+
+[[lessons]]
+title = "Error sources (ionosphere, troposphere, multipath)"
+type = "text"
+duration = "11 min"
+body = "08-error-sources-ionosphere-troposphere-multipath.md"
+
+[[lessons]]
+title = "Quiz: Error sources (ionosphere, troposphere, multipath)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why can a dual-frequency receiver largely remove the ionospheric delay but not the tropospheric delay?"
+explanation = "Iono delay scales with 1/f^2, so an iono-free combination cancels it; tropo delay is the same at all frequencies and must be modelled."
+options = [
+  { text = "The troposphere is farther away" },
+  { text = "The ionospheric delay is dispersive (frequency-dependent) so two frequencies can cancel it; the tropospheric delay is not frequency-dependent", correct = true },
+  { text = "The troposphere only affects the carrier" },
+  { text = "Dual frequency removes both equally" },
+]
+
+[[lessons.quiz]]
+prompt = "What characterizes multipath error?"
+explanation = "Multipath is a local reflection effect - hard to model, suppressed with good antennas, choke rings and careful siting."
+options = [
+  { text = "It is identical for every receiver on Earth" },
+  { text = "It comes from the signal reflecting off nearby surfaces, is highly local, and is worst in built-up areas", correct = true },
+  { text = "It is removed by dual frequency" },
+  { text = "It only affects the satellite clock" },
+]
+
+[[lessons.quiz]]
+prompt = "Position error is roughly which product?"
+explanation = "The combined ranging error (UERE) is amplified by the geometry factor DOP to give position error."
+options = [
+  { text = "Number of satellites times signal strength" },
+  { text = "DOP times the User Equivalent Range Error (UERE)", correct = true },
+  { text = "Carrier frequency times wavelength" },
+  { text = "Receiver clock bias times the speed of light" },
+]
+
+[[lessons]]
+title = "Differential GNSS and RTK"
+type = "text"
+duration = "12 min"
+body = "10-differential-gnss-and-rtk.md"
+
+[[lessons]]
+title = "Quiz: Differential GNSS and RTK"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does differential GNSS improve a rover's accuracy?"
+explanation = "Nearby receivers see nearly identical atmospheric and orbit errors; the base measures and broadcasts them so the rover can subtract them."
+options = [
+  { text = "It gives the rover a faster clock" },
+  { text = "A base on a known point measures the shared errors (atmosphere, orbit, clock) and sends corrections the nearby rover applies to cancel them", correct = true },
+  { text = "It adds more satellites to the sky" },
+  { text = "It removes the need for the carrier signal" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the 'integer ambiguity' that RTK must resolve?"
+explanation = "Carrier phase is precise but ambiguous by an integer number of wavelengths; resolving N is what unlocks centimetre RTK."
+options = [
+  { text = "The satellite's identity" },
+  { text = "The receiver's battery level" },
+  { text = "The unknown whole number of carrier cycles in the range - the receiver measures fractional phase but not the integer count", correct = true },
+  { text = "The number of satellites in view" },
+]
+
+[[lessons.quiz]]
+prompt = "What mainly limits differential GNSS and RTK accuracy?"
+explanation = "The shared-error assumption weakens as the baseline grows; RTK also needs a continuous correction stream."
+options = [
+  { text = "The colour of the antenna" },
+  { text = "The baseline length - errors are only shared while the rover stays reasonably close to the base - plus needing a live correction link", correct = true },
+  { text = "The time of day only" },
+  { text = "The number of constellations disabled" },
+]
+
+[[lessons]]
+title = "Precise Point Positioning (PPP)"
+type = "text"
+duration = "11 min"
+body = "12-precise-point-positioning-ppp.md"
+
+[[lessons]]
+title = "Quiz: Precise Point Positioning (PPP)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does PPP differ fundamentally from RTK?"
+explanation = "PPP replaces a local base with precise global products (e.g. from IGS), so one receiver can position anywhere on Earth."
+options = [
+  { text = "PPP needs two nearby base stations" },
+  { text = "PPP uses precise global orbit and clock products with a single receiver anywhere, instead of differencing against a nearby base station", correct = true },
+  { text = "PPP does not use the carrier phase" },
+  { text = "PPP only works indoors" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the classic drawback of PPP?"
+explanation = "With no base to difference against, PPP estimates clock, tropo and ambiguities itself, which takes time to settle. PPP-AR shortens it."
+options = [
+  { text = "It only works at the equator" },
+  { text = "A convergence period of tens of minutes before it reaches centimetre accuracy, because it must estimate many unknowns itself", correct = true },
+  { text = "It requires disabling all but one constellation" },
+  { text = "It cannot use dual-frequency signals" },
+]
+
+[[lessons.quiz]]
+prompt = "Which products let PPP remove satellite clock and orbit errors?"
+explanation = "Precise orbit and clock products computed globally replace the less accurate broadcast ephemeris."
+options = [
+  { text = "The broadcast navigation message alone" },
+  { text = "Local base station corrections" },
+  { text = "Precise global orbit and clock products, such as those from the IGS", correct = true },
+  { text = "A barometric altimeter" },
+]
+
+[[lessons]]
+title = "Inertial navigation (INS) and integration"
+type = "text"
+duration = "11 min"
+body = "14-inertial-navigation-ins-and-integration.md"
+
+[[lessons]]
+title = "Quiz: Inertial navigation (INS) and integration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an Inertial Measurement Unit (IMU) directly measure?"
+explanation = "Accelerometers measure specific force, gyros measure angular rate; an INS integrates these into position, velocity and attitude."
+options = [
+  { text = "Absolute latitude and longitude" },
+  { text = "Specific force (accelerometers) and angular rate (gyroscopes) on three axes", correct = true },
+  { text = "Distance to satellites" },
+  { text = "The Earth's magnetic declination" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a standalone INS drift so badly over time?"
+explanation = "Dead reckoning integrates errors; the double integration for position makes a constant accelerometer bias grow as t^2."
+options = [
+  { text = "It loses satellite lock" },
+  { text = "Sensor errors like bias accumulate through integration - and position comes from double-integrating acceleration, so a constant bias grows with time squared", correct = true },
+  { text = "The gyroscopes run out of power" },
+  { text = "The troposphere delays the IMU" },
+]
+
+[[lessons.quiz]]
+prompt = "How do INS and GNSS complement each other?"
+explanation = "GNSS bounds the INS drift with absolute fixes; INS bridges GNSS outages and provides high-rate smooth motion."
+options = [
+  { text = "Both are low-rate and sky-dependent" },
+  { text = "GNSS is drift-free but low-rate and needs sky view; INS is high-rate and self-contained but drifts - each covers the other's weakness", correct = true },
+  { text = "They measure the same quantity, so one is redundant" },
+  { text = "INS provides the satellite ephemeris to GNSS" },
+]
+
+[[lessons]]
+title = "GNSS/INS sensor fusion (Kalman filter)"
+type = "text"
+duration = "12 min"
+body = "16-gnss-ins-sensor-fusion-kalman-filter.md"
+
+[[lessons]]
+title = "Quiz: GNSS/INS sensor fusion (Kalman filter)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a GNSS/INS Kalman filter, what do the predict and update steps do?"
+explanation = "The fast INS drives prediction between fixes; each GNSS fix updates and re-anchors the estimate."
+options = [
+  { text = "Both simply average the last ten GNSS fixes" },
+  { text = "Predict propagates the state forward using the high-rate INS; update corrects it toward each GNSS measurement, weighted by the Kalman gain", correct = true },
+  { text = "Predict uses GNSS, update uses a map" },
+  { text = "Neither step uses the INS" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is it valuable that the filter's state includes the IMU biases?"
+explanation = "Estimating the biases online is what keeps INS drift small, especially while coasting through GNSS outages."
+options = [
+  { text = "It makes the filter run faster" },
+  { text = "Each GNSS update estimates and removes the accelerometer and gyro biases, actively calibrating the INS so drift stays bounded", correct = true },
+  { text = "It replaces the need for gyroscopes" },
+  { text = "It lets the receiver skip the ephemeris" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the advantage of tight coupling over loose coupling?"
+explanation = "Loose coupling needs a full GNSS fix (4+ satellites); tight coupling uses raw measurements and benefits from even a few satellites."
+options = [
+  { text = "It never needs an IMU" },
+  { text = "It only works with a single constellation" },
+  { text = "It fuses the raw pseudoranges, so even one or two satellites still help - more robust in urban canyons", correct = true },
+  { text = "It requires more satellites than loose coupling" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What does GNSS stand for and include?"
+explanation = "GNSS covers all four global constellations; GPS is just one of them."
+options = [
+  { text = "A single US satellite called GPS" },
+  { text = "Global Navigation Satellite Systems - the umbrella for GPS, Galileo, GLONASS and BeiDou", correct = true },
+  { text = "A ground-based radio beacon network" },
+  { text = "A map projection like UTM" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a 3D GNSS fix need at least four satellites?"
+explanation = "The common receiver clock bias adds a fourth unknown to the three position coordinates."
+options = [
+  { text = "Because there are four constellations" },
+  { text = "There are four unknowns - x, y, z and the receiver clock bias - so four pseudorange equations are needed", correct = true },
+  { text = "To average the speed of light" },
+  { text = "Three satellites give no distance" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a pseudorange?"
+explanation = "Receiver clock bias times c corrupts every measured range, making it a pseudorange rather than the true distance."
+options = [
+  { text = "The exact geometric distance to a satellite" },
+  { text = "The measured range corrupted by the unknown receiver clock bias (and other errors)", correct = true },
+  { text = "The distance between two satellites" },
+  { text = "The carrier wavelength" },
+]
+
+[[lessons.quiz]]
+prompt = "What does DOP (Dilution of Precision) tell you?"
+explanation = "Position error is roughly DOP times ranging error; wide sky spread gives low DOP."
+options = [
+  { text = "The signal strength" },
+  { text = "How satellite geometry amplifies ranging error into position error - lower is better", correct = true },
+  { text = "The number of visible constellations" },
+  { text = "The receiver clock drift rate" },
+]
+
+[[lessons.quiz]]
+prompt = "Which error can a dual-frequency receiver largely cancel on its own?"
+explanation = "The ionosphere is frequency-dependent, so an iono-free combination of two frequencies removes most of it; the troposphere is not."
+options = [
+  { text = "Multipath" },
+  { text = "Tropospheric delay" },
+  { text = "Ionospheric delay (it is dispersive)", correct = true },
+  { text = "Receiver thermal noise" },
+]
+
+[[lessons.quiz]]
+prompt = "How does RTK reach centimetre accuracy?"
+explanation = "Carrier phase is precise to millimetres once the integer ambiguity is fixed, and base corrections cancel the shared errors."
+options = [
+  { text = "By using only the broadcast ephemeris" },
+  { text = "By using precise carrier-phase measurements and resolving the integer ambiguity, with base-station corrections", correct = true },
+  { text = "By adding more receiver noise" },
+  { text = "By disabling all but one satellite" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes PPP from RTK?"
+explanation = "PPP trades RTK's local base for precise global products, working worldwide but needing tens of minutes to converge."
+options = [
+  { text = "PPP needs a nearby base station; RTK does not" },
+  { text = "PPP uses precise global orbit and clock products with a single receiver anywhere, at the cost of a convergence time", correct = true },
+  { text = "PPP is always faster to converge than RTK" },
+  { text = "PPP ignores the carrier phase" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a standalone INS drift over time?"
+explanation = "Dead reckoning integrates small sensor errors without bound - the reason an INS must be aided."
+options = [
+  { text = "It loses radio contact with satellites" },
+  { text = "Sensor biases accumulate through integration; position double-integrates acceleration, so a constant bias grows as time squared", correct = true },
+  { text = "The gyroscopes overheat" },
+  { text = "The ionosphere delays its signal" },
+]
+
+[[lessons.quiz]]
+prompt = "In GNSS/INS fusion, what role does the Kalman filter's predict step play?"
+explanation = "The fast INS drives prediction; GNSS fixes then update and re-anchor the estimate."
+options = [
+  { text = "It downloads new ephemeris" },
+  { text = "It propagates the state forward at high rate using the INS between GNSS fixes", correct = true },
+  { text = "It resolves the RTK integer ambiguity" },
+  { text = "It computes the map projection" },
+]
+
+[[lessons.quiz]]
+prompt = "What keeps INS drift bounded during a GNSS outage in a fused system?"
+explanation = "Online bias estimation calibrates the INS so it coasts accurately through short outages, then GNSS snaps the estimate back."
+options = [
+  { text = "The receiver simply turns off" },
+  { text = "The filter has already estimated and removed the IMU biases, so it can coast on the calibrated INS until GNSS returns", correct = true },
+  { text = "The troposphere stops delaying the signal" },
+  { text = "DOP drops to zero automatically" },
+]

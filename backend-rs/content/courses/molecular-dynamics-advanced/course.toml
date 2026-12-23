@@ -1,0 +1,314 @@
+title = "Molecular Dynamics Simulations — Advanced"
+description = "State-of-the-art and applied molecular dynamics: free energy from thermodynamic integration and FEP, enhanced sampling with umbrella sampling, metadynamics and replica exchange, trajectory analysis (RMSD/RMSF, PCA, Markov state models), machine-learned interatomic potentials, and ab initio / QM-MM dynamics."
+level = "Advanced"
+
+[[lessons]]
+title = "Free energy: thermodynamic integration & FEP"
+type = "text"
+duration = "12 min"
+body = "00-free-energy-thermodynamic-integration-fep.md"
+
+[[lessons]]
+title = "Quiz: Free energy: thermodynamic integration & FEP"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Thermodynamic integration obtains Delta G by:"
+explanation = "TI integrates the ensemble-averaged dH/dlambda along the path."
+options = [
+  { text = "integrating <dH/dlambda> over the coupling parameter lambda from 0 to 1", correct = true },
+  { text = "reading the potential energy of one frame" },
+  { text = "averaging the temperature" },
+  { text = "counting atoms" },
+]
+
+[[lessons.quiz]]
+prompt = "Free energy perturbation (Zwanzig) computes Delta G from:"
+explanation = "FEP uses -k_B T ln <exp(-(H_B-H_A)/k_B T)>."
+options = [
+  { text = "an exponential average of the energy difference between states", correct = true },
+  { text = "a linear average of positions" },
+  { text = "the kinetic energy alone" },
+  { text = "the box volume" },
+]
+
+[[lessons.quiz]]
+prompt = "BAR and MBAR are used to:"
+explanation = "BAR/MBAR are statistically optimal free-energy estimators."
+options = [
+  { text = "combine information from all lambda windows optimally", correct = true },
+  { text = "set the simulation temperature" },
+  { text = "build the starting structure" },
+  { text = "remove periodic boundaries" },
+]
+
+[[lessons]]
+title = "Enhanced sampling: umbrella sampling & metadynamics"
+type = "text"
+duration = "12 min"
+body = "02-enhanced-sampling-umbrella-sampling-metadynamics.md"
+
+[[lessons]]
+title = "Quiz: Enhanced sampling: umbrella sampling & metadynamics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Enhanced-sampling methods add a bias along chosen:"
+explanation = "CVs (distances, dihedrals, etc.) are biased to flatten barriers."
+options = [
+  { text = "collective variables (CVs)", correct = true },
+  { text = "random atoms only" },
+  { text = "time steps" },
+  { text = "force-field parameters" },
+]
+
+[[lessons.quiz]]
+prompt = "Umbrella sampling reconstructs the free-energy profile (PMF) using:"
+explanation = "WHAM/MBAR unbias and stitch the windows into a PMF."
+options = [
+  { text = "WHAM or MBAR to combine the biased windows", correct = true },
+  { text = "a single unbiased run" },
+  { text = "the Verlet integrator" },
+  { text = "Particle-Mesh Ewald" },
+]
+
+[[lessons.quiz]]
+prompt = "Metadynamics escapes free-energy wells by:"
+explanation = "Metadynamics fills wells with history-dependent Gaussian bias."
+options = [
+  { text = "depositing Gaussian hills of bias into visited regions", correct = true },
+  { text = "lowering the temperature to zero" },
+  { text = "removing all atoms" },
+  { text = "increasing the time step" },
+]
+
+[[lessons]]
+title = "Replica exchange molecular dynamics"
+type = "text"
+duration = "11 min"
+body = "04-replica-exchange-molecular-dynamics.md"
+
+[[lessons]]
+title = "Quiz: Replica exchange molecular dynamics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In replica exchange MD, the multiple replicas typically differ in:"
+explanation = "Standard REMD runs replicas across a temperature ladder."
+options = [
+  { text = "temperature (a temperature ladder)", correct = true },
+  { text = "the number of atoms" },
+  { text = "the force-field type only" },
+  { text = "the file format" },
+]
+
+[[lessons.quiz]]
+prompt = "Swaps between neighbouring replicas are accepted using a:"
+explanation = "A Metropolis acceptance keeps each replica in its correct ensemble."
+options = [
+  { text = "Metropolis criterion that preserves each ensemble", correct = true },
+  { text = "rule that always accepts every swap" },
+  { text = "rule that never accepts any swap" },
+  { text = "random coin flip with no energy dependence" },
+]
+
+[[lessons.quiz]]
+prompt = "Efficient REMD requires neighbouring replicas to have:"
+explanation = "Energy-distribution overlap is needed for a reasonable swap rate."
+options = [
+  { text = "overlapping potential energy distributions", correct = true },
+  { text = "identical temperatures" },
+  { text = "zero energy" },
+  { text = "no interactions at all" },
+]
+
+[[lessons]]
+title = "Trajectory analysis: RMSD, PCA & Markov models"
+type = "text"
+duration = "12 min"
+body = "06-trajectory-analysis-rmsd-pca-markov-models.md"
+
+[[lessons]]
+title = "Quiz: Trajectory analysis: RMSD, PCA & Markov models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "RMSF (root-mean-square fluctuation) measures:"
+explanation = "RMSF reports how much each residue fluctuates."
+options = [
+  { text = "per-residue flexibility around the average position", correct = true },
+  { text = "the total simulation time" },
+  { text = "the box pressure" },
+  { text = "the number of water molecules" },
+]
+
+[[lessons.quiz]]
+prompt = "Principal component analysis of a trajectory identifies:"
+explanation = "PCA diagonalises the covariance to find dominant collective motions."
+options = [
+  { text = "large-amplitude collective motions (essential dynamics)", correct = true },
+  { text = "the exact bond lengths" },
+  { text = "the simulation temperature" },
+  { text = "the disk format" },
+]
+
+[[lessons.quiz]]
+prompt = "A Markov state model estimates kinetics by building a:"
+explanation = "MSMs estimate T(tau); its slow eigenvectors reveal kinetics."
+options = [
+  { text = "transition matrix between discretised conformational states", correct = true },
+  { text = "single average structure" },
+  { text = "force field from scratch" },
+  { text = "list of file names" },
+]
+
+[[lessons]]
+title = "Machine-learned interatomic potentials"
+type = "text"
+duration = "12 min"
+body = "08-machine-learned-interatomic-potentials.md"
+
+[[lessons]]
+title = "Quiz: Machine-learned interatomic potentials"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Machine-learned interatomic potentials are typically trained on:"
+explanation = "MLIPs learn from quantum-chemistry energies and forces."
+options = [
+  { text = "ab initio (DFT) energies and forces", correct = true },
+  { text = "experimental photographs" },
+  { text = "random labels" },
+  { text = "only bond connectivity" },
+]
+
+[[lessons.quiz]]
+prompt = "Modern equivariant graph neural network potentials include:"
+explanation = "NequIP, Allegro and MACE are equivariant GNN potentials."
+options = [
+  { text = "NequIP, Allegro and MACE", correct = true },
+  { text = "GROMACS, NAMD and LAMMPS" },
+  { text = "WHAM, MBAR and BAR" },
+  { text = "TIP3P, TIP4P and SPC/E" },
+]
+
+[[lessons.quiz]]
+prompt = "A major advantage of ML potentials over classical force fields is that they can:"
+explanation = "MLIPs reach near-DFT accuracy and can describe bond breaking."
+options = [
+  { text = "model reactive chemistry such as bond breaking at near-quantum accuracy", correct = true },
+  { text = "run without any training data" },
+  { text = "avoid all symmetry constraints" },
+  { text = "eliminate the need for a time step" },
+]
+
+[[lessons]]
+title = "Ab initio & QM/MM molecular dynamics"
+type = "text"
+duration = "11 min"
+body = "10-ab-initio-qm-mm-molecular-dynamics.md"
+
+[[lessons]]
+title = "Quiz: Ab initio & QM/MM molecular dynamics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Ab initio molecular dynamics differs from classical MD because it:"
+explanation = "AIMD evaluates forces from quantum electronic structure on the fly."
+options = [
+  { text = "computes forces directly from electronic structure each step", correct = true },
+  { text = "uses a fixed empirical force field" },
+  { text = "ignores the nuclei" },
+  { text = "never integrates in time" },
+]
+
+[[lessons.quiz]]
+prompt = "In QM/MM, the quantum region is usually chosen to be:"
+explanation = "QM treats a small reactive region; MM handles the surroundings."
+options = [
+  { text = "a small reactive area such as an enzyme active site", correct = true },
+  { text = "the entire solvent box" },
+  { text = "a region with no atoms" },
+  { text = "randomly selected each step" },
+]
+
+[[lessons.quiz]]
+prompt = "Car-Parrinello MD avoids a full SCF each step by:"
+explanation = "CPMD treats electronic variables dynamically to skip per-step SCF."
+options = [
+  { text = "propagating fictitious electronic degrees of freedom with the nuclei", correct = true },
+  { text = "ignoring the electrons completely" },
+  { text = "freezing the nuclei" },
+  { text = "using a classical force field" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The quantity that determines binding, folding and solubility is the:"
+explanation = "Delta G, which includes entropy, governs these thermodynamic outcomes."
+options = [
+  { text = "free energy difference Delta G", correct = true },
+  { text = "instantaneous potential energy of one frame" },
+  { text = "number of atoms" },
+  { text = "integration time step" },
+]
+
+[[lessons.quiz]]
+prompt = "A potential of mean force (PMF) is the free energy as a function of:"
+explanation = "A PMF is the free energy profile along a chosen collective variable."
+options = [
+  { text = "a collective variable", correct = true },
+  { text = "simulation wall-clock time" },
+  { text = "the number of CPU cores" },
+  { text = "the file size" },
+]
+
+[[lessons.quiz]]
+prompt = "Replica exchange improves sampling because high-temperature replicas:"
+explanation = "Hot replicas overcome barriers; accepted swaps share these moves."
+options = [
+  { text = "cross barriers easily and pass moves down to cooler replicas via swaps", correct = true },
+  { text = "freeze the system in place" },
+  { text = "remove all interactions" },
+  { text = "delete the trajectory" },
+]
+
+[[lessons.quiz]]
+prompt = "Markov state models let many short trajectories be combined into:"
+explanation = "MSMs stitch short runs into long-timescale kinetics via T(tau)."
+options = [
+  { text = "long-timescale kinetics and metastable states", correct = true },
+  { text = "a single energy-minimised structure" },
+  { text = "a new force field" },
+  { text = "a faster integrator" },
+]
+
+[[lessons.quiz]]
+prompt = "Active learning in ML interatomic potentials works by:"
+explanation = "Active learning queries DFT for high-uncertainty configurations."
+options = [
+  { text = "adding new DFT reference points where the model is uncertain", correct = true },
+  { text = "deleting the training data" },
+  { text = "lowering the temperature" },
+  { text = "removing symmetry constraints" },
+]
+
+[[lessons.quiz]]
+prompt = "QM/MM combined with umbrella sampling is the standard approach for:"
+explanation = "QM/MM plus enhanced sampling yields reaction mechanisms and barriers."
+options = [
+  { text = "computing enzyme reaction free-energy barriers", correct = true },
+  { text = "storing trajectory files" },
+  { text = "rescaling the box volume" },
+  { text = "drawing molecular cartoons" },
+]

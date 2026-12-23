@@ -1,0 +1,222 @@
+title = "Mathematics — Intermediate"
+description = "The working toolkit: vectors and linear algebra, matrices as transformations and linear systems, derivatives in depth (chain rule, partials, gradients) and integrals as accumulated area — the math behind graphics, robotics, signals and machine learning."
+level = "Intermediate"
+
+[[lessons]]
+title = "Vectors & linear algebra"
+type = "text"
+duration = "12 min"
+body = "00-vectors-linear-algebra.md"
+
+[[lessons]]
+title = "Quiz: Vectors & linear algebra"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the lesson say a vector is?"
+explanation = "The lesson defines a vector as a list of numbers with direction and magnitude."
+options = [
+  { text = "A grid of numbers that transforms other vectors" },
+  { text = "A list of numbers with direction and magnitude", correct = true },
+  { text = "A single scalar rate of change" },
+  { text = "The area accumulated under a curve" },
+]
+
+[[lessons.quiz]]
+prompt = "How do vectors add according to the lesson?"
+explanation = "The lesson states vectors add tip-to-tail so that u + v closes the triangle."
+options = [
+  { text = "Component by component only after normalizing them" },
+  { text = "By multiplying matching components together" },
+  { text = "Tip-to-tail, closing the triangle", correct = true },
+  { text = "By taking the cosine of the angle between them" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the dot product measure?"
+explanation = "The lesson says the dot product measures alignment and powers similarity and projections."
+options = [
+  { text = "Alignment between two vectors", correct = true },
+  { text = "The total area under a curve" },
+  { text = "The rotation angle of a basis vector" },
+  { text = "The number of components in a vector" },
+]
+
+[[lessons]]
+title = "Matrices, systems & transformations"
+type = "text"
+duration = "13 min"
+body = "02-matrices-systems-transformations.md"
+
+[[lessons]]
+title = "Quiz: Matrices, systems & transformations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a matrix described as in the lesson?"
+explanation = "The lesson defines a matrix as a grid of numbers that transforms vectors via y = A x."
+options = [
+  { text = "A list of numbers with direction and magnitude" },
+  { text = "A grid of numbers that transforms vectors", correct = true },
+  { text = "The running area under a curve" },
+  { text = "A single partial derivative" },
+]
+
+[[lessons.quiz]]
+prompt = "What do the columns of a rotation matrix represent?"
+explanation = "The lesson notes that a matrix's columns are where the basis vectors land."
+options = [
+  { text = "The eigenvalues of the transformation" },
+  { text = "Where the basis vectors land", correct = true },
+  { text = "The area under the rotated curve" },
+  { text = "The dot product of the inputs" },
+]
+
+[[lessons.quiz]]
+prompt = "What question does solving A x = b answer?"
+explanation = "The lesson frames A x = b as asking what input produces the given output."
+options = [
+  { text = "What input produces this output?", correct = true },
+  { text = "How aligned are two vectors?" },
+  { text = "Which direction is steepest uphill?" },
+  { text = "What is the total accumulated area?" },
+]
+
+[[lessons]]
+title = "Derivatives, gradients & optimization"
+type = "text"
+duration = "13 min"
+body = "04-derivatives-gradients-optimization.md"
+
+[[lessons]]
+title = "Quiz: Derivatives, gradients & optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In which direction does the gradient point?"
+explanation = "The lesson says the gradient points uphill, in the direction of steepest increase."
+options = [
+  { text = "Uphill, the direction of steepest increase", correct = true },
+  { text = "Downhill, toward the minimum" },
+  { text = "Tip-to-tail along the input axis" },
+  { text = "Perpendicular to every basis vector" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the chain rule enable in deep networks?"
+explanation = "The lesson states the chain rule is what lets backpropagation push gradients through a deep network."
+options = [
+  { text = "Solving linear systems by elimination" },
+  { text = "Backpropagation to push gradients through the network", correct = true },
+  { text = "Rotating the basis vectors of an image" },
+  { text = "Computing the area under a loss curve" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the gradient descent update rule given in the lesson?"
+explanation = "The lesson minimizes by stepping downhill: x is updated to x minus eta times the derivative."
+options = [
+  { text = "Step uphill by adding the gradient" },
+  { text = "Step downhill: x becomes x minus eta times f prime of x", correct = true },
+  { text = "Replace x with the matrix inverse times b" },
+  { text = "Set x to the dot product of the inputs" },
+]
+
+[[lessons]]
+title = "Integrals: accumulation & area"
+type = "text"
+duration = "12 min"
+body = "06-integrals-accumulation-area.md"
+
+[[lessons]]
+title = "Quiz: Integrals: accumulation & area"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the integral represent if the derivative is a rate?"
+explanation = "The lesson says if the derivative is a rate, the integral is the total accumulated area under a curve."
+options = [
+  { text = "The total accumulated, the area under a curve", correct = true },
+  { text = "The direction of steepest increase" },
+  { text = "The alignment between two vectors" },
+  { text = "The eigenvalues of a transformation" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Fundamental Theorem of Calculus tie together?"
+explanation = "The lesson states the Fundamental Theorem of Calculus shows integrating a rate recovers the quantity."
+options = [
+  { text = "Vectors and their dot products" },
+  { text = "Integrating a rate recovers the quantity", correct = true },
+  { text = "Matrices and their eigenvalues" },
+  { text = "Gradients and basis vectors" },
+]
+
+[[lessons.quiz]]
+prompt = "How is integration usually done in code per the lesson?"
+explanation = "The lesson explains that in code you sum many thin slices, a Riemann sum, as numpy.trapz does."
+options = [
+  { text = "By inverting a matrix" },
+  { text = "By summing many thin slices, a Riemann sum", correct = true },
+  { text = "By taking partial derivatives" },
+  { text = "By computing a single dot product" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which quantity measures the alignment between two vectors?"
+explanation = "The dot product measures alignment between two vectors."
+options = [
+  { text = "The dot product", correct = true },
+  { text = "The gradient" },
+  { text = "The Riemann sum" },
+  { text = "The rotation matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "A matrix in this course is best described as what?"
+explanation = "A matrix is a grid of numbers that transforms vectors via y = A x."
+options = [
+  { text = "A list of numbers with direction and magnitude" },
+  { text = "A grid of numbers that transforms vectors", correct = true },
+  { text = "The area under a curve" },
+  { text = "A single rate of change" },
+]
+
+[[lessons.quiz]]
+prompt = "To minimize a loss with gradient descent, which way do you step?"
+explanation = "Gradient descent steps downhill, updating x to x minus eta times the derivative."
+options = [
+  { text = "Uphill, by adding the gradient" },
+  { text = "Downhill, against the derivative", correct = true },
+  { text = "Tip-to-tail along the basis" },
+  { text = "Toward the largest eigenvalue" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the integral of a rate give you?"
+explanation = "The integral accumulates a rate into a total, the area under the curve."
+options = [
+  { text = "The accumulated total, the area under the curve", correct = true },
+  { text = "The direction of steepest increase" },
+  { text = "The alignment of two vectors" },
+  { text = "The columns of a rotation matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "Which equation asks what input produces a given output?"
+explanation = "Solving A x = b asks what input produces the given output b."
+options = [
+  { text = "A x = b", correct = true },
+  { text = "The dot product of u and v" },
+  { text = "The gradient of f" },
+  { text = "The integral from a to b" },
+]

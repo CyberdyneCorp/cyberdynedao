@@ -1,0 +1,314 @@
+title = "Medicinal Chemistry — Advanced"
+description = "State-of-the-art design strategies and modalities: prodrugs and soft-drug design, fragment-based and structure-based drug design, scaffold strategy and macrocycles, covalent inhibitors and targeted protein degradation (PROTACs), beyond-Rule-of-Five modalities (peptides, oligonucleotides, antibody-drug conjugates), and computational and AI/ML methods for generative design. Free-energy, kinetics and pipeline diagrams throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "Prodrugs and soft drugs"
+type = "text"
+duration = "13 min"
+body = "00-prodrugs-and-soft-drugs.md"
+
+[[lessons]]
+title = "Quiz: Prodrugs and soft drugs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A prodrug is:"
+explanation = "Prodrugs are activated in the body to solve a delivery problem."
+options = [
+  { text = "an inactive derivative converted in vivo to the active drug", correct = true },
+  { text = "a drug that never metabolizes" },
+  { text = "a placebo" },
+  { text = "a drug given only intravenously" },
+]
+
+[[lessons.quiz]]
+prompt = "Esterifying a polar carboxylic acid as a prodrug commonly improves:"
+explanation = "The neutral ester crosses membranes, then esterases unmask the acid (e.g. enalapril)."
+options = [
+  { text = "membrane permeability", correct = true },
+  { text = "radioactivity" },
+  { text = "molecular weight only" },
+  { text = "color" },
+]
+
+[[lessons.quiz]]
+prompt = "A soft drug is designed to be:"
+explanation = "Soft drugs include a labile group for short, controllable duration (e.g. esmolol)."
+options = [
+  { text = "rapidly deactivated after it acts", correct = true },
+  { text = "permanently bound to its target" },
+  { text = "impossible to metabolize" },
+  { text = "active only after years" },
+]
+
+[[lessons]]
+title = "Fragment-based and structure-based design"
+type = "text"
+duration = "14 min"
+body = "02-fragment-based-and-structure-based-design.md"
+
+[[lessons]]
+title = "Quiz: Fragment-based and structure-based design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Structure-based drug design relies on:"
+explanation = "SBDD uses X-ray, cryo-EM or NMR structures to design complementary ligands."
+options = [
+  { text = "an experimental 3D structure of the target", correct = true },
+  { text = "only the drug's price" },
+  { text = "random number generation alone" },
+  { text = "the boiling point of water" },
+]
+
+[[lessons.quiz]]
+prompt = "Fragment hits typically bind:"
+explanation = "Fragments bind mM-uM but efficiently per atom, then are grown into leads."
+options = [
+  { text = "weakly but with high ligand efficiency", correct = true },
+  { text = "with nanomolar affinity immediately" },
+  { text = "covalently in every case" },
+  { text = "only to lipids" },
+]
+
+[[lessons.quiz]]
+prompt = "The fragment 'Rule of Three' includes approximately:"
+explanation = "Fragments stay small: MW <= 300, <= 3 donors/acceptors, cLogP <= 3."
+options = [
+  { text = "MW <= 300 and cLogP <= 3", correct = true },
+  { text = "MW <= 500 and cLogP <= 5" },
+  { text = "MW <= 1000 and cLogP <= 10" },
+  { text = "MW <= 50 and cLogP <= 1" },
+]
+
+[[lessons]]
+title = "Scaffolds, privileged structures and macrocycles"
+type = "text"
+duration = "13 min"
+body = "04-scaffolds-privileged-structures-and-macrocycles.md"
+
+[[lessons]]
+title = "Quiz: Scaffolds, privileged structures and macrocycles"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A privileged structure is a scaffold that:"
+explanation = "Examples include benzodiazepine, indole and biphenyl cores."
+options = [
+  { text = "recurs across many drug classes binding diverse targets", correct = true },
+  { text = "can never be patented" },
+  { text = "contains only carbon" },
+  { text = "is always toxic" },
+]
+
+[[lessons.quiz]]
+prompt = "Rigidifying a flexible ligand into a ring tends to improve affinity by:"
+explanation = "Conformational restriction reduces the entropy penalty on binding."
+options = [
+  { text = "paying back the entropic cost of binding", correct = true },
+  { text = "increasing molecular flexibility" },
+  { text = "removing all functional groups" },
+  { text = "lowering molecular complementarity" },
+]
+
+[[lessons.quiz]]
+prompt = "Increasing fraction sp3 (Fsp3) generally helps with:"
+explanation = "More sp3 character ('escape from flatland') improves solubility and success rates."
+options = [
+  { text = "solubility and three-dimensionality", correct = true },
+  { text = "making molecules perfectly flat" },
+  { text = "removing all stereochemistry" },
+  { text = "eliminating hydrogen bonds" },
+]
+
+[[lessons]]
+title = "Covalent inhibitors and targeted protein degradation"
+type = "text"
+duration = "14 min"
+body = "06-covalent-inhibitors-and-targeted-protein-degradation.md"
+
+[[lessons]]
+title = "Quiz: Covalent inhibitors and targeted protein degradation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Covalent inhibitors typically react with which residue via a mild warhead?"
+explanation = "Acrylamide and chloroacetamide warheads commonly target active-site cysteines."
+options = [
+  { text = "a pocket cysteine", correct = true },
+  { text = "a backbone carbonyl only" },
+  { text = "a phosphate group" },
+  { text = "a metal ion exclusively" },
+]
+
+[[lessons.quiz]]
+prompt = "A PROTAC works by:"
+explanation = "PROTACs form a ternary complex tagging the target for proteasomal destruction."
+options = [
+  { text = "recruiting an E3 ligase to ubiquitinate and degrade the target", correct = true },
+  { text = "permanently blocking the active site" },
+  { text = "dissolving the cell membrane" },
+  { text = "oxidizing the target irreversibly" },
+]
+
+[[lessons.quiz]]
+prompt = "The PROTAC 'hook effect' means that at very high concentration:"
+explanation = "Saturating each end separately blocks the productive ternary complex (bell-shaped curve)."
+options = [
+  { text = "ternary complex formation and degradation decrease", correct = true },
+  { text = "degradation increases without limit" },
+  { text = "the target becomes covalently bound" },
+  { text = "the E3 ligase is destroyed" },
+]
+
+[[lessons]]
+title = "Beyond small molecules: peptides, oligonucleotides and conjugates"
+type = "text"
+duration = "13 min"
+body = "08-beyond-small-molecules-peptides-oligonucleotides-and-conjuga.md"
+
+[[lessons]]
+title = "Quiz: Beyond small molecules: peptides, oligonucleotides and conjugates"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which strategy helps therapeutic peptides resist protease degradation?"
+explanation = "These modifications stabilize peptides against proteases and aid conformation."
+options = [
+  { text = "D-amino acids, N-methylation and stapling/cyclization", correct = true },
+  { text = "adding many free thiols" },
+  { text = "maximizing molecular flexibility" },
+  { text = "removing all amide bonds" },
+]
+
+[[lessons.quiz]]
+prompt = "siRNA and antisense oligonucleotides act by:"
+explanation = "Oligonucleotides target the genetic message rather than a protein pocket."
+options = [
+  { text = "silencing a target mRNA", correct = true },
+  { text = "blocking an ion channel" },
+  { text = "acetylating a cysteine" },
+  { text = "partitioning into membranes" },
+]
+
+[[lessons.quiz]]
+prompt = "An antibody-drug conjugate (ADC) combines an antibody with:"
+explanation = "ADCs use the antibody's targeting to deliver a cytotoxic payload through a linker."
+options = [
+  { text = "a potent cytotoxic payload via a linker", correct = true },
+  { text = "a second antibody only" },
+  { text = "a sugar coating only" },
+  { text = "a radio antenna" },
+]
+
+[[lessons]]
+title = "Computational and AI methods in drug design"
+type = "text"
+duration = "14 min"
+body = "10-computational-and-ai-methods-in-drug-design.md"
+
+[[lessons]]
+title = "Quiz: Computational and AI methods in drug design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Free-energy perturbation (FEP) is used to:"
+explanation = "FEP ranks designs by predicted relative binding free energy to ~1 kcal/mol."
+options = [
+  { text = "predict relative binding affinities of analogues before synthesis", correct = true },
+  { text = "measure the boiling point of a solvent" },
+  { text = "count the atoms in a crystal" },
+  { text = "set the price of a drug" },
+]
+
+[[lessons.quiz]]
+prompt = "How are molecules commonly encoded for cheminformatics and ML?"
+explanation = "SMILES, graphs and fingerprints feed descriptors and machine-learning models."
+options = [
+  { text = "as SMILES strings or molecular graphs/fingerprints", correct = true },
+  { text = "as audio waveforms" },
+  { text = "as JPEG images only" },
+  { text = "as spreadsheet rows of prices" },
+]
+
+[[lessons.quiz]]
+prompt = "Generative AI methods such as REINVENT are used to:"
+explanation = "Reinforcement-learning generators design new, synthesizable candidates for MPO goals."
+options = [
+  { text = "invent novel molecules optimized for a scoring function", correct = true },
+  { text = "only store existing molecules" },
+  { text = "manufacture tablets physically" },
+  { text = "replace all assays permanently" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Capecitabine, activated preferentially in tumour tissue, is an example of a:"
+explanation = "It is converted to 5-FU more in tumour tissue, a targeting prodrug strategy."
+options = [
+  { text = "targeting prodrug", correct = true },
+  { text = "soft drug" },
+  { text = "covalent inhibitor" },
+  { text = "macrocycle" },
+]
+
+[[lessons.quiz]]
+prompt = "Fragment hits are advanced to leads chiefly by:"
+explanation = "Fragments are elaborated into potent leads without ruining LE."
+options = [
+  { text = "growing, linking or merging while defending ligand efficiency", correct = true },
+  { text = "immediately discarding them" },
+  { text = "adding maximum lipophilic bulk" },
+  { text = "converting them to peptides" },
+]
+
+[[lessons.quiz]]
+prompt = "Macrocycles are notable because they can:"
+explanation = "Large rings can engage PPIs and shield polarity via intramolecular H-bonds."
+options = [
+  { text = "address flat protein-protein interfaces in beyond-Rule-of-Five space", correct = true },
+  { text = "only bind small enzyme active sites" },
+  { text = "never be orally active" },
+  { text = "avoid all hydrogen bonding" },
+]
+
+[[lessons.quiz]]
+prompt = "Targeted protein degradation is described as event-driven because the degrader:"
+explanation = "PROTACs release and act again, so sub-stoichiometric molecules clear the protein."
+options = [
+  { text = "acts catalytically, recycling after tagging each target", correct = true },
+  { text = "must occupy the target continuously" },
+  { text = "binds covalently forever" },
+  { text = "works only at one fixed concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "GalNAc conjugation of oligonucleotides is used mainly to:"
+explanation = "GalNAc targets hepatocyte receptors for efficient liver delivery."
+options = [
+  { text = "deliver them to the liver", correct = true },
+  { text = "make them fluorescent" },
+  { text = "increase their molecular charge to zero" },
+  { text = "convert them to peptides" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does ML prediction error fall with larger training sets?"
+explanation = "More high-quality bioactivity data predictably lowers model error."
+options = [
+  { text = "error decays roughly as 1/sqrt(N), an empirical scaling law", correct = true },
+  { text = "error increases with more data" },
+  { text = "data has no effect on error" },
+  { text = "models stop working above 100 examples" },
+]

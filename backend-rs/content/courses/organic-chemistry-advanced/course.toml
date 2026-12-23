@@ -1,0 +1,314 @@
+title = "Organic Chemistry — Advanced"
+description = "Strategy and frontier methods: retrosynthetic analysis and protecting groups, modern C–C bond formation by organometallic catalysis (cross-coupling, metathesis), pericyclic reactions through frontier molecular orbital theory, the chemistry of biomolecules (amino acids, carbohydrates, nucleic acids and enzyme catalysis), spectroscopic structure determination, and computational/AI methods for prediction and design. Energy profiles, kinetics and pathway diagrams throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "Retrosynthetic analysis and protecting groups"
+type = "text"
+duration = "14 min"
+body = "00-retrosynthetic-analysis-and-protecting-groups.md"
+
+[[lessons]]
+title = "Quiz: Retrosynthetic analysis and protecting groups"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In retrosynthesis, the open arrow (double-line) denotes a:"
+explanation = "The open arrow indicates a retrosynthetic disconnection into synthons."
+options = [
+  { text = "disconnection", correct = true },
+  { text = "forward reaction" },
+  { text = "resonance step" },
+  { text = "oxidation" },
+]
+
+[[lessons.quiz]]
+prompt = "A protecting group is used to:"
+explanation = "Protect, react, then deprotect; e.g. TBS silyl ethers for alcohols."
+options = [
+  { text = "temporarily mask a functional group so a reaction can occur elsewhere", correct = true },
+  { text = "permanently destroy a functional group" },
+  { text = "increase the molecular weight" },
+  { text = "act as a catalyst" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with a long linear route, a convergent synthesis generally gives:"
+explanation = "Overall yield multiplies per step (y^n); convergence shortens the longest path."
+options = [
+  { text = "higher overall yield", correct = true },
+  { text = "lower overall yield" },
+  { text = "the same yield always" },
+  { text = "no product" },
+]
+
+[[lessons]]
+title = "Organometallic catalysis and cross-coupling"
+type = "text"
+duration = "14 min"
+body = "02-organometallic-catalysis-and-cross-coupling.md"
+
+[[lessons]]
+title = "Quiz: Organometallic catalysis and cross-coupling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Suzuki-Miyaura coupling joins an organohalide with which partner?"
+explanation = "Suzuki couples aryl/vinyl halides with boronic acids/boronates."
+options = [
+  { text = "an organoboron compound", correct = true },
+  { text = "an organozinc" },
+  { text = "an organotin" },
+  { text = "an alkene" },
+]
+
+[[lessons.quiz]]
+prompt = "Order the steps of a Pd cross-coupling cycle:"
+explanation = "Pd(0) oxidatively adds Ar-X, transmetalates R, then reductively eliminates Ar-R."
+options = [
+  { text = "oxidative addition, transmetalation, reductive elimination", correct = true },
+  { text = "reductive elimination, transmetalation, oxidative addition" },
+  { text = "transmetalation, oxidative addition, reductive elimination" },
+  { text = "oxidative addition, reductive elimination, transmetalation" },
+]
+
+[[lessons.quiz]]
+prompt = "Olefin metathesis (Grubbs catalysts) is used to:"
+explanation = "Metathesis swaps alkene fragments for ring closing and cross metathesis."
+options = [
+  { text = "reshuffle carbon-carbon double bonds", correct = true },
+  { text = "form C-N bonds only" },
+  { text = "reduce ketones" },
+  { text = "hydrogenate aromatics" },
+]
+
+[[lessons]]
+title = "Pericyclic reactions and frontier orbitals"
+type = "text"
+duration = "13 min"
+body = "04-pericyclic-reactions-and-frontier-orbitals.md"
+
+[[lessons]]
+title = "Quiz: Pericyclic reactions and frontier orbitals"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Diels-Alder reaction is a:"
+explanation = "A diene (4 pi) plus a dienophile (2 pi) give a cyclohexene."
+options = [
+  { text = "[4+2] cycloaddition", correct = true },
+  { text = "[2+2] cycloaddition" },
+  { text = "radical chain reaction" },
+  { text = "nucleophilic substitution" },
+]
+
+[[lessons.quiz]]
+prompt = "Pericyclic selectivity is governed by orbital symmetry, codified in the:"
+explanation = "Woodward-Hoffmann rules use orbital symmetry (FMO theory)."
+options = [
+  { text = "Woodward-Hoffmann rules", correct = true },
+  { text = "Markovnikov rule" },
+  { text = "Hund rule" },
+  { text = "Zaitsev rule" },
+]
+
+[[lessons.quiz]]
+prompt = "Diels-Alder rate increases as the HOMO-LUMO energy gap:"
+explanation = "A smaller gap means stronger frontier-orbital interaction and faster reaction."
+options = [
+  { text = "decreases", correct = true },
+  { text = "increases" },
+  { text = "stays fixed" },
+  { text = "becomes infinite" },
+]
+
+[[lessons]]
+title = "Chemistry of biomolecules"
+type = "text"
+duration = "14 min"
+body = "06-chemistry-of-biomolecules.md"
+
+[[lessons]]
+title = "Quiz: Chemistry of biomolecules"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "At physiological pH, an amino acid predominantly exists as a:"
+explanation = "The amine is protonated and the carboxyl deprotonated, giving a zwitterion."
+options = [
+  { text = "zwitterion", correct = true },
+  { text = "neutral molecule" },
+  { text = "dication" },
+  { text = "dianion" },
+]
+
+[[lessons.quiz]]
+prompt = "In Michaelis-Menten kinetics, Km is the substrate concentration at which:"
+explanation = "Km is the [S] giving v = Vmax/2."
+options = [
+  { text = "the rate is half of Vmax", correct = true },
+  { text = "the rate equals Vmax" },
+  { text = "the enzyme denatures" },
+  { text = "no reaction occurs" },
+]
+
+[[lessons.quiz]]
+prompt = "Which base pairing is correct in DNA?"
+explanation = "Complementary pairing: adenine-thymine and guanine-cytosine."
+options = [
+  { text = "A with T, G with C", correct = true },
+  { text = "A with G, T with C" },
+  { text = "A with C, G with T" },
+  { text = "A with A, G with G" },
+]
+
+[[lessons]]
+title = "Spectroscopy and structure determination"
+type = "text"
+duration = "13 min"
+body = "08-spectroscopy-and-structure-determination.md"
+
+[[lessons]]
+title = "Quiz: Spectroscopy and structure determination"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which technique most directly gives a compound's molecular mass and formula?"
+explanation = "MS gives the molecular ion; high-resolution MS gives the formula."
+options = [
+  { text = "mass spectrometry", correct = true },
+  { text = "infrared" },
+  { text = "UV-Vis" },
+  { text = "polarimetry" },
+]
+
+[[lessons.quiz]]
+prompt = "In 1H NMR, the n+1 multiplicity rule reports the number of:"
+explanation = "Splitting into n+1 lines reveals n equivalent neighboring protons."
+options = [
+  { text = "neighboring equivalent protons", correct = true },
+  { text = "carbon atoms in the molecule" },
+  { text = "oxygen atoms" },
+  { text = "rings" },
+]
+
+[[lessons.quiz]]
+prompt = "The Beer-Lambert law states that absorbance is proportional to:"
+explanation = "A = epsilon * path length * concentration, linear in c."
+options = [
+  { text = "concentration (A = epsilon * l * c)", correct = true },
+  { text = "the square of concentration" },
+  { text = "temperature" },
+  { text = "molecular weight" },
+]
+
+[[lessons]]
+title = "Computational and AI methods in organic chemistry"
+type = "text"
+duration = "14 min"
+body = "10-computational-and-ai-methods-in-organic-chemistry.md"
+
+[[lessons]]
+title = "Quiz: Computational and AI methods in organic chemistry"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "DFT (Density Functional Theory) is most commonly used to predict:"
+explanation = "DFT computes electronic-structure properties including TS energies."
+options = [
+  { text = "geometries, transition-state energies and spectra", correct = true },
+  { text = "market prices" },
+  { text = "boiling points only" },
+  { text = "DNA sequences" },
+]
+
+[[lessons.quiz]]
+prompt = "SMILES is a way to represent a molecule as a:"
+explanation = "SMILES encodes molecular structure as a line of text."
+options = [
+  { text = "text string", correct = true },
+  { text = "3D printed model" },
+  { text = "photograph" },
+  { text = "mass spectrum" },
+]
+
+[[lessons.quiz]]
+prompt = "A transformer model like the Molecular Transformer is used in organic chemistry to:"
+explanation = "Sequence models predict products and propose retrosynthetic routes."
+options = [
+  { text = "predict reaction products and plan retrosynthesis", correct = true },
+  { text = "weigh reagents on a balance" },
+  { text = "distill solvents" },
+  { text = "measure pH" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A good retrosynthetic disconnection should:"
+explanation = "Disconnections map onto real, dependable reactions and favor convergence."
+options = [
+  { text = "correspond to a known, reliable forward reaction", correct = true },
+  { text = "always be at the center of the molecule" },
+  { text = "ignore functional groups" },
+  { text = "maximize the number of steps" },
+]
+
+[[lessons.quiz]]
+prompt = "The 2010 Nobel Prize in Chemistry recognized which class of reactions?"
+explanation = "Heck, Negishi and Suzuki shared it for Pd cross-coupling."
+options = [
+  { text = "palladium-catalyzed cross-couplings", correct = true },
+  { text = "aldol condensations" },
+  { text = "Grignard additions" },
+  { text = "Fischer esterifications" },
+]
+
+[[lessons.quiz]]
+prompt = "Frontier molecular orbital theory analyzes the interaction between the:"
+explanation = "Bonding requires phase-matched HOMO-LUMO overlap."
+options = [
+  { text = "HOMO of one reactant and the LUMO of the other", correct = true },
+  { text = "two LUMOs" },
+  { text = "nucleus and the electrons" },
+  { text = "solvent and the catalyst" },
+]
+
+[[lessons.quiz]]
+prompt = "The isoelectric point (pI) of an amino acid is the pH at which it has:"
+explanation = "At pI the positive and negative charges cancel to a net zero."
+options = [
+  { text = "zero net charge", correct = true },
+  { text = "maximum positive charge" },
+  { text = "maximum negative charge" },
+  { text = "no protons at all" },
+]
+
+[[lessons.quiz]]
+prompt = "A strong, sharp IR band near 1700 cm-1 most likely indicates a:"
+explanation = "Carbonyl C=O stretches appear strongly near 1700 cm-1."
+options = [
+  { text = "C=O (carbonyl) stretch", correct = true },
+  { text = "C-H bend" },
+  { text = "O-H stretch" },
+  { text = "aromatic ring breathing" },
+]
+
+[[lessons.quiz]]
+prompt = "Empirically, machine-learning prediction error tends to decrease as training-set size:"
+explanation = "More data lowers error following an approximate power law, motivating large datasets."
+options = [
+  { text = "increases (a power-law scaling)", correct = true },
+  { text = "decreases" },
+  { text = "stays constant" },
+  { text = "reaches exactly 10 examples" },
+]

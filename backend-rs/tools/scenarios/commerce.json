@@ -1,0 +1,127 @@
+{
+  "catalogue": [
+    {"get": "/api/v1/marketplace/products"},
+    {"get": "/api/v1/marketplace/products?type_=license"},
+    {"get": "/api/v1/marketplace/products?category=Training%20Material"},
+    {"get": "/api/v1/marketplace/products?category=&type_="},
+    {"get": "/api/v1/marketplace/products?type_=nope"},
+    {"get": "/api/v1/marketplace/products?category=Licenses&type_=service"},
+    {"get": "/api/v1/marketplace/products?type=license"}
+  ],
+  "checkout is refused": [
+    {"post": "/api/v1/marketplace/checkout", "json": {"productSlug": "license-trade4me"}},
+    {"post": "/api/v1/marketplace/checkout", "as": "service", "json": {"productSlug": "license-trade4me"}},
+    {"post": "/api/v1/marketplace/checkout", "as": "service", "json": {}},
+    {"post": "/api/v1/marketplace/checkout", "as": "user", "json": {"productSlug": "it's missing"}},
+    {"post": "/api/v1/marketplace/checkout", "as": "user", "json": {"productSlug": "backend-api"}},
+    {"post": "/api/v1/marketplace/checkout", "as": "user", "json": {"productSlug": "license-surf4me"}},
+    {"post": "/api/v1/marketplace/checkout", "as": "user", "json": {"productSlug": "license-trade4me", "amount": 1}},
+    {"post": "/api/v1/marketplace/checkout", "as": "user", "json": {"productSlug": 5}},
+    {"post": "/api/v1/marketplace/checkout", "as": "user", "json": {}},
+    {"get": "/api/v1/me/orders", "as": "user"}
+  ],
+  "a license is bought, repeated and refunded": [
+    {"post": "/api/v1/marketplace/checkout", "as": "user", "json": {"productSlug": "license-trade4me"}, "save": {"session": "/sessionId"}},
+    {"get": "/api/v1/me/orders", "as": "user"},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_l1", "type": "checkout.session.completed", "data": {"object": {"id": "{session}", "payment_intent": "pi_evt_l1", "amount_total": 1, "customer_details": {"email": "buyer@example.com", "name": "Ada"}}}}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_l1", "type": "checkout.session.completed", "data": {"object": {"id": "{session}", "payment_intent": "pi_evt_l1", "amount_total": 1, "customer_details": {"email": "buyer@example.com", "name": "Ada"}}}}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_l2", "type": "checkout.session.completed", "data": {"object": {"id": "{session}", "payment_intent": "pi_evt_l2", "amount_total": 1, "customer_details": {"email": "buyer@example.com", "name": "Ada"}}}}},
+    {"get": "/api/v1/me/orders", "as": "user"},
+    {"get": "/api/v1/me/licenses", "as": "user"},
+    {"get": "/api/v1/me/licenses", "as": "user2"},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_l3", "type": "charge.refunded", "data": {"object": {"id": "ch_1", "payment_intent": "pi_evt_l1"}}}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_l4", "type": "charge.refunded", "data": {"object": {"id": "ch_1", "payment_intent": "pi_evt_l1"}}}},
+    {"get": "/api/v1/me/orders", "as": "user"},
+    {"get": "/api/v1/me/licenses", "as": "user"}
+  ],
+  "a training is bought twice": [
+    {"post": "/api/v1/marketplace/checkout", "as": "user2", "json": {"product_slug": "training-web3-basics"}, "save": {"first": "/sessionId"}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_t1", "type": "checkout.session.completed", "data": {"object": {"id": "{first}", "payment_intent": "pi_evt_t1", "amount_total": 1, "customer_details": {"email": "buyer@example.com", "name": "Ada"}}}}},
+    {"post": "/api/v1/marketplace/checkout", "as": "user2", "json": {"productSlug": "training-web3-basics"}, "save": {"second": "/sessionId"}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_t2", "type": "checkout.session.completed", "data": {"object": {"id": "{second}", "payment_intent": null, "amount_total": 1, "customer_details": {"email": "buyer@example.com", "name": "Ada"}}}}},
+    {"post": "/api/v1/marketplace/checkout", "as": "user2", "json": {"productSlug": "training-defi-protocols"}, "save": {"third": "/sessionId"}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_t3", "type": "checkout.session.completed", "data": {"object": {"id": "{third}", "payment_intent": "pi_evt_t3", "amount_total": 1, "customer_details": {"email": "buyer@example.com", "name": "Ada"}}}}},
+    {"get": "/api/v1/me/orders", "as": "user2"},
+    {"get": "/api/v1/learning/me", "as": "user2"}
+  ],
+  "other payment events": [
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_o1", "type": "checkout.session.completed", "data": {"object": {"id": "cs_unknown", "payment_intent": "pi_evt_o1", "amount_total": 1, "customer_details": {"email": "buyer@example.com", "name": "Ada"}}}}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_o2", "type": "checkout.session.completed", "data": {"object": {}}}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_o3", "type": "checkout.session.completed"}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_o4", "type": "charge.refunded", "data": {"object": {"payment_intent": "pi_unknown"}}}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_o5", "type": "charge.refunded", "data": {"object": {}}}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_o6", "type": "checkout.session.async_payment_failed", "data": {"object": {"id": "cs_x"}}}},
+    {"post": "/api/v1/marketplace/checkout", "as": "pro", "json": {"productSlug": "license-study4me"}, "save": {"session": "/sessionId"}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_o7", "type": "checkout.session.completed", "data": {"object": {"id": "{session}", "payment_intent": "pi_evt_o7", "amount_total": 1, "customer_details": {"email": "buyer@example.com", "name": "Ada"}}}}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_o8", "type": "checkout.session.async_payment_failed", "data": {"object": {"payment_intent": "pi_evt_o7"}}}},
+    {"get": "/api/v1/me/orders", "as": "pro"},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_o9", "type": "customer.created", "data": {"object": {"id": "cus_1"}}}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_o9", "type": "customer.created", "data": {"object": {"id": "cus_1"}}}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_o10", "type": "checkout.session.completed", "data": {"object": {"id": 5, "payment_intent": "pi_evt_o10", "amount_total": 1, "customer_details": {"email": "buyer@example.com", "name": "Ada"}}}}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_o11", "type": "checkout.session.completed", "data": {"object": "text"}}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "type": "customer.created", "data": {"object": {}}}}
+  ],
+  "the webhook refuses": [
+    {"post": "/api/v1/stripe/webhook"},
+    {"post": "/api/v1/stripe/webhook", "text": "{}"},
+    {"post": "/api/v1/stripe/webhook", "text": "{}", "headers": {"Stripe-Signature": ""}},
+    {"post": "/api/v1/stripe/webhook", "text": "{}", "headers": {"Stripe-Signature": "nonsense"}},
+    {"post": "/api/v1/stripe/webhook", "text": "{}", "headers": {"Stripe-Signature": "t=soon,v1=00"}},
+    {"post": "/api/v1/stripe/webhook", "text": "{}", "headers": {"Stripe-Signature": "t=1,v1=00"}},
+    {"post": "/api/v1/stripe/webhook", "text": "{}", "headers": {"Stripe-Signature": "t=99999999999,v1=00"}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_r1", "type": "t"}, "age": 290},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_r2", "type": "t"}, "age": 310},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_r2", "type": "t"}, "age": -310},
+    {"post": "/api/v1/stripe/webhook", "stripe": {}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "", "type": "t"}},
+    {"post": "/api/v1/stripe/webhook", "stripe": "{bad"},
+    {"post": "/api/v1/stripe/webhook", "stripe": "[]"},
+    {"post": "/api/v1/stripe/webhook", "text": "x", "repeat": 262144, "headers": {"Stripe-Signature": "t=1,v1=00"}},
+    {"post": "/api/v1/stripe/webhook", "text": "x", "repeat": 262145, "headers": {"Stripe-Signature": "t=1,v1=00"}}
+  ],
+  "licenses are revoked by editors": [
+    {"post": "/api/v1/marketplace/checkout", "as": "editor", "json": {"productSlug": "license-liquidity4me"}, "save": {"session": "/sessionId"}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_v1", "type": "checkout.session.completed", "data": {"object": {"id": "{session}", "payment_intent": "pi_evt_v1", "amount_total": 1, "customer_details": {"email": "buyer@example.com", "name": "Ada"}}}}},
+    {"get": "/api/v1/me/licenses", "as": "editor", "save": {"license": "/0/id"}},
+    {"post": "/api/v1/admin/marketplace/licenses/{license}/revoke"},
+    {"post": "/api/v1/admin/marketplace/licenses/{license}/revoke", "as": "user"},
+    {"post": "/api/v1/admin/marketplace/licenses/{license}/revoke", "as": "service"},
+    {"post": "/api/v1/admin/marketplace/licenses/{license}/revoke", "as": "editor"},
+    {"post": "/api/v1/admin/marketplace/licenses/{license}/revoke", "as": "editor"},
+    {"post": "/api/v1/admin/marketplace/licenses/33333333-3333-3333-3333-333333333333/revoke", "as": "editor"},
+    {"post": "/api/v1/admin/marketplace/licenses/nope/revoke", "as": "editor"},
+    {"get": "/api/v1/me/licenses", "as": "editor"}
+  ],
+  "own purchases need a person": [
+    {"get": "/api/v1/me/orders"},
+    {"get": "/api/v1/me/orders", "as": "service"},
+    {"get": "/api/v1/me/licenses"},
+    {"get": "/api/v1/me/licenses", "as": "service"}
+  ],
+  "treasury": [
+    {"get": "/api/v1/dao/overview"},
+    {"get": "/api/v1/dao/overview", "as": "user"}
+  ],
+  "wallet access": [
+    {"get": "/api/v1/wallet/0x1111111111111111111111111111111111111111/access-tier"},
+    {"get": "/api/v1/wallet/0xABCDEF0000000000000000000000000000000000/access-tier"},
+    {"get": "/api/v1/wallet/%200xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa%20/access-tier"},
+    {"get": "/api/v1/wallet/not-an-address/access-tier"},
+    {"get": "/api/v1/wallet/it's/access-tier"},
+    {"get": "/api/v1/wallet/0x111111111111111111111111111111111111111/access-tier"},
+    {"get": "/api/v1/wallet/0xgggggggggggggggggggggggggggggggggggggggg/access-tier"},
+    {"get": "/api/v1/wallet/%C3%A9%0A/access-tier"}
+  ],
+  "quota reset": [
+    {"post": "/api/v1/admin/quota/reset", "json": {"userId": "33333333-3333-3333-3333-333333333333"}},
+    {"post": "/api/v1/admin/quota/reset", "as": "user", "json": {"userId": "33333333-3333-3333-3333-333333333333"}},
+    {"post": "/api/v1/admin/quota/reset", "as": "service", "json": {"userId": "33333333-3333-3333-3333-333333333333"}},
+    {"post": "/api/v1/admin/quota/reset", "as": "editor", "json": {"userId": "33333333-3333-3333-3333-333333333333"}},
+    {"post": "/api/v1/admin/quota/reset", "as": "editor", "json": {"user_id": "33333333-3333-3333-3333-333333333333", "meter": null}},
+    {"post": "/api/v1/admin/quota/reset", "as": "editor", "json": {"userId": "33333333-3333-3333-3333-333333333333", "meter": "scans"}},
+    {"post": "/api/v1/admin/quota/reset", "as": "editor", "json": {"userId": "33333333-3333-3333-3333-333333333333", "meter": "bogus"}},
+    {"post": "/api/v1/admin/quota/reset", "as": "editor", "json": {"userId": "33333333-3333-3333-3333-333333333333", "meter": ""}},
+    {"post": "/api/v1/admin/quota/reset", "as": "editor", "json": {"userId": "x", "meter": 1}},
+    {"post": "/api/v1/admin/quota/reset", "as": "editor", "json": {}}
+  ]
+}

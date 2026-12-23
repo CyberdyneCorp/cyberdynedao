@@ -1,0 +1,273 @@
+title = "Human Physiology — Basics"
+description = "The foundations of physiology: homeostasis and negative feedback, the cell membrane and resting potential, body fluid compartments and osmosis, how cells communicate, and the organisation of the body from cells to systems. Built on real molecular and quantitative detail with interactive plots and control-loop diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "Homeostasis and feedback control"
+type = "text"
+duration = "10 min"
+body = "00-homeostasis-and-feedback-control.md"
+
+[[lessons]]
+title = "Quiz: Homeostasis and feedback control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does homeostasis describe?"
+explanation = "Homeostasis keeps regulated variables within narrow bands despite external change."
+options = [
+  { text = "Active maintenance of a roughly constant internal environment", correct = true },
+  { text = "The permanent freezing of all body variables" },
+  { text = "Random fluctuation of body temperature" },
+  { text = "The death of cells under stress" },
+]
+
+[[lessons.quiz]]
+prompt = "How does negative feedback respond to a deviation from the set point?"
+explanation = "Negative feedback returns the variable toward target by opposing the change."
+options = [
+  { text = "It triggers a response that opposes the deviation", correct = true },
+  { text = "It amplifies the deviation further" },
+  { text = "It ignores the deviation" },
+  { text = "It permanently resets the set point" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is an example of positive feedback in physiology?"
+explanation = "Positive feedback amplifies and must be ended by an external event, as in labour."
+options = [
+  { text = "Oxytocin release during labour", correct = true },
+  { text = "Baroreceptor control of blood pressure" },
+  { text = "Thermoregulatory sweating" },
+  { text = "Insulin lowering blood glucose" },
+]
+
+[[lessons]]
+title = "The cell membrane and resting potential"
+type = "text"
+duration = "11 min"
+body = "02-the-cell-membrane-and-resting-potential.md"
+
+[[lessons]]
+title = "Quiz: The cell membrane and resting potential"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Na+/K+-ATPase move per ATP hydrolysed?"
+explanation = "The pump exports 3 Na+ and imports 2 K+ per ATP, building the gradients."
+options = [
+  { text = "3 Na+ out and 2 K+ in", correct = true },
+  { text = "2 Na+ in and 3 K+ out" },
+  { text = "1 Na+ out and 1 K+ in" },
+  { text = "Only glucose, no ions" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the resting potential sit close to E_K?"
+explanation = "K+ leak channels dominate resting permeability, so V_m approaches E_K."
+options = [
+  { text = "The resting membrane is most permeable to K+", correct = true },
+  { text = "There are no K+ channels at rest" },
+  { text = "The membrane is most permeable to Ca2+" },
+  { text = "Na+ leak dominates at rest" },
+]
+
+[[lessons.quiz]]
+prompt = "Which equation gives the equilibrium potential of a single ion?"
+explanation = "The Nernst equation relates an ion's equilibrium potential to its concentration ratio."
+options = [
+  { text = "The Nernst equation", correct = true },
+  { text = "The Starling equation" },
+  { text = "The Michaelis-Menten equation" },
+  { text = "Poiseuille's law" },
+]
+
+[[lessons]]
+title = "Body fluids, osmosis and tonicity"
+type = "text"
+duration = "10 min"
+body = "04-body-fluids-osmosis-and-tonicity.md"
+
+[[lessons]]
+title = "Quiz: Body fluids, osmosis and tonicity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Roughly what fraction of total body water is intracellular?"
+explanation = "Of total body water (~60% of mass), about two thirds is intracellular."
+options = [
+  { text = "About two thirds", correct = true },
+  { text = "About one tenth" },
+  { text = "Essentially none" },
+  { text = "All of it" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to a cell placed in a hypotonic solution?"
+explanation = "Hypotonic surroundings drive water in, so the cell swells."
+options = [
+  { text = "It swells as water enters", correct = true },
+  { text = "It shrinks as water leaves" },
+  { text = "Its volume stays exactly constant" },
+  { text = "It immediately stops all metabolism" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes tonicity from osmolarity?"
+explanation = "Only non-penetrating solutes drive net water movement, so they set tonicity."
+options = [
+  { text = "Tonicity counts only solutes that cannot cross the membrane", correct = true },
+  { text = "Tonicity counts every solute particle present" },
+  { text = "They are exactly the same quantity" },
+  { text = "Tonicity ignores water entirely" },
+]
+
+[[lessons]]
+title = "Cell signalling and communication"
+type = "text"
+duration = "11 min"
+body = "06-cell-signalling-and-communication.md"
+
+[[lessons]]
+title = "Quiz: Cell signalling and communication"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which signalling mode uses hormones carried in the blood?"
+explanation = "Endocrine messengers travel through the bloodstream to distant targets."
+options = [
+  { text = "Endocrine signalling", correct = true },
+  { text = "Synaptic signalling" },
+  { text = "Autocrine signalling" },
+  { text = "Paracrine signalling" },
+]
+
+[[lessons.quiz]]
+prompt = "How do lipid-soluble signals such as steroid hormones act?"
+explanation = "Steroids and thyroid hormone bind intracellular transcription-factor receptors."
+options = [
+  { text = "They cross the membrane and bind intracellular receptors that alter transcription", correct = true },
+  { text = "They open voltage-gated Na+ channels" },
+  { text = "They cannot enter any cell" },
+  { text = "They act only on extracellular matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "What second messenger do many GPCRs generate via adenylyl cyclase?"
+explanation = "Adenylyl cyclase converts ATP to cAMP, which activates protein kinase A."
+options = [
+  { text = "cAMP", correct = true },
+  { text = "DNA" },
+  { text = "Oxygen" },
+  { text = "Glucose" },
+]
+
+[[lessons]]
+title = "From cells to systems"
+type = "text"
+duration = "10 min"
+body = "08-from-cells-to-systems.md"
+
+[[lessons]]
+title = "Quiz: From cells to systems"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which ordering of the structural hierarchy is correct?"
+explanation = "Cells build tissues, tissues build organs, organs form systems."
+options = [
+  { text = "Cells -> tissues -> organs -> organ systems", correct = true },
+  { text = "Organs -> cells -> tissues -> systems" },
+  { text = "Tissues -> cells -> systems -> organs" },
+  { text = "Systems -> organs -> cells -> tissues" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of the following is one of the four basic tissue types?"
+explanation = "The four basic tissues are epithelial, connective, muscle and nervous."
+options = [
+  { text = "Epithelial tissue", correct = true },
+  { text = "Plasma membrane" },
+  { text = "Mitochondrion" },
+  { text = "Nucleotide" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two systems are the body's main fast and slow control systems?"
+explanation = "The nervous system signals fast and electrically; the endocrine system slow and chemically."
+options = [
+  { text = "Nervous (fast) and endocrine (slow)", correct = true },
+  { text = "Skeletal and integumentary" },
+  { text = "Respiratory and digestive" },
+  { text = "Lymphatic and reproductive" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The chief role of negative feedback is to do what?"
+explanation = "Negative feedback stabilises regulated variables around their set points."
+options = [
+  { text = "Oppose deviations and restore the set point", correct = true },
+  { text = "Amplify every disturbance" },
+  { text = "Eliminate all sensors" },
+  { text = "Permanently change the regulated variable" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pump establishes the Na+ and K+ gradients across the membrane?"
+explanation = "The Na+/K+-ATPase actively builds the ion gradients underlying excitability."
+options = [
+  { text = "The Na+/K+-ATPase", correct = true },
+  { text = "ATP synthase" },
+  { text = "The ryanodine receptor" },
+  { text = "Aquaporin" },
+]
+
+[[lessons.quiz]]
+prompt = "Approximately what fraction of adult body mass is water?"
+explanation = "Roughly 60% of an adult's mass is water, split into ICF and ECF."
+options = [
+  { text = "About 60%", correct = true },
+  { text = "About 5%" },
+  { text = "About 95%" },
+  { text = "About 30%" },
+]
+
+[[lessons.quiz]]
+prompt = "Which receptor family signals through cAMP, IP3 and Ca2+ second messengers?"
+explanation = "GPCRs activate enzymes that generate second messengers like cAMP and IP3."
+options = [
+  { text = "G-protein-coupled receptors (GPCRs)", correct = true },
+  { text = "Voltage-gated Na+ channels" },
+  { text = "Aquaporins" },
+  { text = "Histone octamers" },
+]
+
+[[lessons.quiz]]
+prompt = "Resting membrane potential is closest to the equilibrium potential of which ion?"
+explanation = "High resting K+ permeability pulls V_m near E_K, about -70 mV in neurons."
+options = [
+  { text = "K+", correct = true },
+  { text = "Ca2+" },
+  { text = "Cl- only" },
+  { text = "H+" },
+]
+
+[[lessons.quiz]]
+prompt = "Which level of organisation sits directly above the organ?"
+explanation = "Organs cooperate as organ systems, the level just below the whole organism."
+options = [
+  { text = "The organ system", correct = true },
+  { text = "The cell" },
+  { text = "The molecule" },
+  { text = "The tissue" },
+]

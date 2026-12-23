@@ -1,0 +1,487 @@
+title = "Highways, Pavement & Mobility"
+description = "Designing roads and moving people - geometric design, earthworks, flexible and rigid pavements, traffic engineering and sustainable smart mobility. Every lesson pairs a direct explanation with a mermaid diagram and a worked design calculation grounded in AASHTO, DNIT and modern ITS practice."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is a highway best understood in this course?"
+explanation = "The course follows the whole chain from traffic study to smart mobility, treating the road as an integrated system."
+options = [
+  { text = "Only as a ribbon of asphalt" },
+  { text = "As a system - an alignment across the land, earthworks, pavement layers and a traffic stream that must move safely and efficiently", correct = true },
+  { text = "As a single concrete slab" },
+  { text = "As a purely aesthetic object" },
+]
+
+[[lessons.quiz]]
+prompt = "What does each content lesson contain?"
+explanation = "Explanation + diagram + worked example + checkpoint quiz is the pattern in every lesson."
+options = [
+  { text = "Only a long list of standards to memorize" },
+  { text = "A direct explanation, a mermaid diagram, and a worked design example, followed by a short quiz", correct = true },
+  { text = "Just a video with no text" },
+  { text = "A single multiple-choice question and nothing else" },
+]
+
+[[lessons]]
+title = "Highway planning and traffic studies"
+type = "text"
+duration = "10 min"
+body = "02-highway-planning-and-traffic-studies.md"
+
+[[lessons]]
+title = "Quiz: Highway planning and traffic studies"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is AADT?"
+explanation = "AADT is the yearly average daily volume; the design hour is derived from it with the K factor."
+options = [
+  { text = "The traffic in the single busiest hour of the year" },
+  { text = "Annual Average Daily Traffic - total yearly traffic divided by 365", correct = true },
+  { text = "The number of trucks per lane" },
+  { text = "The average speed of vehicles" },
+]
+
+[[lessons.quiz]]
+prompt = "The Design Hourly Volume is conventionally taken as which hour?"
+explanation = "The 30th-highest hour is high enough to matter but not so extreme that serving it is uneconomic."
+options = [
+  { text = "The single highest hour of the year" },
+  { text = "The average hour" },
+  { text = "The 30th highest hourly volume of the year", correct = true },
+  { text = "The quietest hour at night" },
+]
+
+[[lessons.quiz]]
+prompt = "How is present traffic grown to a design year n years ahead at rate i?"
+explanation = "Traffic forecasting uses compound growth over the design period."
+options = [
+  { text = "Add i vehicles each year" },
+  { text = "Compound growth: future = present x (1 + i) ^ n", correct = true },
+  { text = "Multiply by n only" },
+  { text = "Divide by the growth rate" },
+]
+
+[[lessons]]
+title = "Geometric design - curves and superelevation"
+type = "text"
+duration = "12 min"
+body = "04-geometric-design-curves-and-superelevation.md"
+
+[[lessons]]
+title = "Quiz: Geometric design - curves and superelevation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What two effects let a vehicle hold a horizontal curve?"
+explanation = "R_min = V^2 / (127 x (e + f)) combines superelevation e and side friction f."
+options = [
+  { text = "Braking and acceleration" },
+  { text = "Side friction between tyre and road plus superelevation (banking) of the road", correct = true },
+  { text = "Wind resistance and gravity alone" },
+  { text = "Only the width of the lane" },
+]
+
+[[lessons.quiz]]
+prompt = "If design speed increases, what happens to the minimum curve radius?"
+explanation = "Because V is squared in R_min = V^2 / (127 (e+f)), faster roads need much larger radii."
+options = [
+  { text = "It decreases" },
+  { text = "It stays the same" },
+  { text = "It increases - radius grows with the square of the speed", correct = true },
+  { text = "Radius does not depend on speed" },
+]
+
+[[lessons.quiz]]
+prompt = "What primarily controls the length of a crest vertical curve?"
+explanation = "On crest curves, length L = K x A is set so the driver can see and stop for an object ahead."
+options = [
+  { text = "The colour of the pavement" },
+  { text = "Stopping sight distance - the driver must see far enough to stop", correct = true },
+  { text = "The number of lanes" },
+  { text = "The asphalt binder grade" },
+]
+
+[[lessons]]
+title = "Earthworks and mass-haul diagrams"
+type = "text"
+duration = "11 min"
+body = "06-earthworks-and-mass-haul-diagrams.md"
+
+[[lessons]]
+title = "Quiz: Earthworks and mass-haul diagrams"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the economic goal of earthworks design?"
+explanation = "Balancing cut and fill and keeping haul short is what controls earthwork cost."
+options = [
+  { text = "Maximize the amount of imported material" },
+  { text = "Balance cut and fill so excavated material is reused nearby, minimizing haul, borrow and waste", correct = true },
+  { text = "Always dump all excavated soil off site" },
+  { text = "Keep the road exactly at natural ground everywhere" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a shrinkage factor applied when moving cut into fill?"
+explanation = "Shrinkage converts in-place (bank) cut volume to compacted fill volume so the balance is realistic."
+options = [
+  { text = "Because soil never changes volume" },
+  { text = "Compacted fill occupies less volume than the in-place bank material it came from, so bank volume must be adjusted", correct = true },
+  { text = "To make the diagram look better" },
+  { text = "Because water is always added" },
+]
+
+[[lessons.quiz]]
+prompt = "On a mass-haul diagram, what does the curve dipping below the balance line indicate?"
+explanation = "Below the balance line means fill is not covered by cut, requiring borrow; above it means surplus cut to waste."
+options = [
+  { text = "A surplus of cut to be wasted" },
+  { text = "A perfectly balanced section" },
+  { text = "A shortfall - fill exceeds available cut, so material must be imported from a borrow pit", correct = true },
+  { text = "The end of the project" },
+]
+
+[[lessons]]
+title = "Pavement materials and asphalt binders"
+type = "text"
+duration = "11 min"
+body = "08-pavement-materials-and-asphalt-binders.md"
+
+[[lessons]]
+title = "Quiz: Pavement materials and asphalt binders"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is a pavement built as a layered structure?"
+explanation = "Each layer spreads the load so the natural subgrade sees a manageable stress."
+options = [
+  { text = "To use more material" },
+  { text = "So wheel loads spread downward through progressively cheaper layers, leaving only a small stress on the weak subgrade", correct = true },
+  { text = "Only for appearance" },
+  { text = "Because a single thick layer is impossible to build" },
+]
+
+[[lessons.quiz]]
+prompt = "What does 'viscoelastic' mean for asphalt binder?"
+explanation = "This dual behaviour is why binder grade must be matched to the climate and traffic speed."
+options = [
+  { text = "It is always a rigid solid" },
+  { text = "It is always a liquid" },
+  { text = "It behaves like a stiff solid when cold or under fast load and like a viscous liquid when hot or under slow load", correct = true },
+  { text = "It never changes with temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Superpave grade PG 64-22, what does the -22 represent?"
+explanation = "The first number is the high-temperature limit (rutting), the second is the low-temperature limit (cracking)."
+options = [
+  { text = "The percentage of binder in the mix" },
+  { text = "The lowest pavement temperature (-22 C) the binder must resist, guarding against thermal cracking", correct = true },
+  { text = "The number of layers" },
+  { text = "The design speed" },
+]
+
+[[lessons]]
+title = "Flexible pavement design"
+type = "text"
+duration = "12 min"
+body = "10-flexible-pavement-design.md"
+
+[[lessons]]
+title = "Quiz: Flexible pavement design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is traffic converted to ESALs for pavement design?"
+explanation = "The fourth-power law means one heavy axle can equal thousands of cars in damage; ESALs capture that."
+options = [
+  { text = "Because all vehicles damage the pavement equally" },
+  { text = "Because damage rises steeply with axle load (about the fourth power), so heavy axles must be weighted far more than cars", correct = true },
+  { text = "To count the number of lanes" },
+  { text = "To measure the pavement colour" },
+]
+
+[[lessons.quiz]]
+prompt = "By the fourth-power law, a 160 kN axle is worth about how many 80 kN standard ESALs?"
+explanation = "(160/80)^4 = 2^4 = 16 - one heavy axle equals sixteen standard ones."
+options = [
+  { text = "2" },
+  { text = "4" },
+  { text = "16", correct = true },
+  { text = "160" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the AASHTO Structural Number (SN) represent?"
+explanation = "SN = sum of ai*Di*mi; you thicken layers until the provided SN meets the required SN."
+options = [
+  { text = "The number of vehicles per day" },
+  { text = "The combined strength of the layered structure - a weighted sum of each layer's coefficient times its thickness", correct = true },
+  { text = "The pavement's colour grade" },
+  { text = "The design speed of the road" },
+]
+
+[[lessons]]
+title = "Rigid pavement design"
+type = "text"
+duration = "12 min"
+body = "12-rigid-pavement-design.md"
+
+[[lessons]]
+title = "Quiz: Rigid pavement design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a rigid concrete pavement carry wheel loads?"
+explanation = "The stiff slab does the structural work; the layers below mainly give uniform support (modulus of subgrade reaction k)."
+options = [
+  { text = "By spreading load flexibly through many granular layers" },
+  { text = "By bending as a stiff plate whose flexural strength spreads the load over a wide area, leaving low stress on the subgrade", correct = true },
+  { text = "By transferring load only to the asphalt above it" },
+  { text = "It cannot carry loads at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Which loading position is most critical for a concrete slab?"
+explanation = "Corner is most critical, then edge, then interior - a key reason dowels are placed at joints."
+options = [
+  { text = "Interior loading" },
+  { text = "Edge loading" },
+  { text = "Corner loading - the slab is least supported there", correct = true },
+  { text = "All positions are identical" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are contraction joints and dowel bars used in rigid pavements?"
+explanation = "Joints manage the inevitable movement; dowels keep load transfer smooth across them."
+options = [
+  { text = "Purely for decoration" },
+  { text = "Concrete shrinks and expands; joints control where cracks form and dowels transfer load across the joint", correct = true },
+  { text = "To make the slab thinner" },
+  { text = "To increase the design speed" },
+]
+
+[[lessons]]
+title = "Pavement evaluation and maintenance"
+type = "text"
+duration = "11 min"
+body = "14-pavement-evaluation-and-maintenance.md"
+
+[[lessons]]
+title = "Quiz: Pavement evaluation and maintenance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the IRI measure?"
+explanation = "IRI is a functional (ride-quality) index; structural capacity is measured separately (e.g. by FWD)."
+options = [
+  { text = "The structural load capacity of the base" },
+  { text = "Roughness - the functional ride quality of the pavement surface, in m/km", correct = true },
+  { text = "The asphalt binder grade" },
+  { text = "The traffic volume" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Falling Weight Deflectometer evaluate?"
+explanation = "The FWD is a non-destructive structural test; the deflection bowl reveals how stiff each layer is."
+options = [
+  { text = "The colour of the pavement" },
+  { text = "Structural capacity - it drops a known load and reads the deflection bowl to back-calculate layer stiffness, without destroying the pavement", correct = true },
+  { text = "The number of vehicles per hour" },
+  { text = "The design speed" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the deterioration curve argue for early preventive maintenance?"
+explanation = "Keeping a good road good costs a fraction of rebuilding a failed one - timing on the curve is everything."
+options = [
+  { text = "Because condition improves over time on its own" },
+  { text = "Because condition falls slowly then steeply; a small preventive spend while the road is still good saves much larger later rehabilitation or reconstruction cost", correct = true },
+  { text = "Because reconstruction is always the cheapest option" },
+  { text = "Because roads never need repair" },
+]
+
+[[lessons]]
+title = "Traffic engineering, capacity and smart mobility"
+type = "text"
+duration = "12 min"
+body = "16-traffic-engineering-capacity-and-smart-mobility.md"
+
+[[lessons]]
+title = "Quiz: Traffic engineering, capacity and smart mobility"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the fundamental relationship of traffic flow?"
+explanation = "q = k v ties the three variables; capacity is the peak flow between free-flow and jam conditions."
+options = [
+  { text = "Flow = speed / density" },
+  { text = "Flow = density + speed" },
+  { text = "Flow = density x speed (q = k x v)", correct = true },
+  { text = "Flow is independent of density and speed" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to flow when density rises beyond the critical density?"
+explanation = "Past critical density, speed drops fast enough that q = k v falls - that is congestion."
+options = [
+  { text = "Flow keeps rising without limit" },
+  { text = "Flow decreases - the road enters the congested regime even as more cars are added", correct = true },
+  { text = "Flow stays exactly at capacity forever" },
+  { text = "Speed increases" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a defining capability of an ITS / smart-mobility system?"
+explanation = "ITS instruments the corridor and closes the loop with adaptive control and prediction, often supported by a digital twin."
+options = [
+  { text = "Repaving the road automatically" },
+  { text = "Sensing traffic in real time (loops, radar, computer vision) and adapting control - e.g. adaptive signals, ramp metering and ML prediction", correct = true },
+  { text = "Removing all traffic signals permanently" },
+  { text = "Setting the asphalt binder grade" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "The Design Hourly Volume used to size a road is conventionally which hour?"
+explanation = "The 30th-highest hour balances adequacy against economy; DHV = AADT x K."
+options = [
+  { text = "The average hour of the year" },
+  { text = "The single highest hour of the year" },
+  { text = "The 30th highest hourly volume of the year", correct = true },
+  { text = "A random midnight hour" },
+]
+
+[[lessons.quiz]]
+prompt = "For a horizontal curve, R_min = V^2 / (127 (e + f)). If design speed doubles, the minimum radius roughly…"
+explanation = "V is squared, so doubling speed multiplies the required radius by about four."
+options = [
+  { text = "halves" },
+  { text = "stays the same" },
+  { text = "quadruples, because radius grows with the square of speed", correct = true },
+  { text = "drops to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "What controls the length of a crest vertical curve?"
+explanation = "Crest curves are sized so drivers can see and stop for an object ahead; length = K times the grade change A."
+options = [
+  { text = "The asphalt colour" },
+  { text = "Stopping sight distance, via L = K x A", correct = true },
+  { text = "The number of joints" },
+  { text = "The subgrade reaction k" },
+]
+
+[[lessons.quiz]]
+prompt = "On a mass-haul diagram, the curve ending below the balance line means…"
+explanation = "Below the balance line, fill exceeds available cut, so material must be imported from a borrow pit."
+options = [
+  { text = "surplus cut to be wasted" },
+  { text = "a perfectly balanced project" },
+  { text = "a fill shortfall requiring borrow material", correct = true },
+  { text = "the road is complete" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Superpave grade PG 70-16, what does the 70 mean?"
+explanation = "The first number is the high-temperature (rutting) limit; the second is the low-temperature (cracking) limit."
+options = [
+  { text = "The percentage of aggregate" },
+  { text = "The highest pavement temperature (70 C) the binder must resist, guarding against rutting", correct = true },
+  { text = "The number of load repetitions" },
+  { text = "The slab thickness in mm" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is traffic converted to ESALs in flexible pavement design?"
+explanation = "The AASHTO fourth-power law: a 160 kN axle = (2)^4 = 16 standard ESALs."
+options = [
+  { text = "Because every vehicle causes equal damage" },
+  { text = "Because damage rises with about the fourth power of axle load, so heavy axles must be weighted far above cars", correct = true },
+  { text = "To count the lanes" },
+  { text = "To measure roughness" },
+]
+
+[[lessons.quiz]]
+prompt = "The AASHTO Structural Number (SN) is…"
+explanation = "SN = sum of ai*Di*mi; layers are thickened until provided SN meets the required SN from traffic and subgrade."
+options = [
+  { text = "the daily vehicle count" },
+  { text = "a weighted sum of each layer's coefficient, thickness and drainage - the combined strength of the flexible structure", correct = true },
+  { text = "the concrete flexural strength" },
+  { text = "the design speed" },
+]
+
+[[lessons.quiz]]
+prompt = "For a rigid concrete pavement, which wheel position is most critical?"
+explanation = "Corner is most critical, then edge, then interior - a reason dowels transfer load across joints."
+options = [
+  { text = "Interior loading" },
+  { text = "Edge loading" },
+  { text = "Corner loading, where the slab is least supported", correct = true },
+  { text = "They are all equal" },
+]
+
+[[lessons.quiz]]
+prompt = "Doubling nothing else, increasing a rigid slab from 200 mm to 250 mm cuts critical stress because stress varies with…"
+explanation = "Edge stress ~ P/h^2, so more thickness sharply reduces stress - (200/250)^2 = 0.64, a 36% cut."
+options = [
+  { text = "the cube of thickness" },
+  { text = "the inverse square of slab thickness (1/h^2)", correct = true },
+  { text = "thickness linearly" },
+  { text = "the traffic volume only" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pair correctly matches the measurement to what it evaluates?"
+explanation = "IRI is functional roughness; the non-destructive FWD gives structural capacity."
+options = [
+  { text = "IRI measures structural capacity; FWD measures colour" },
+  { text = "IRI measures functional roughness (ride quality); FWD measures structural capacity via the deflection bowl", correct = true },
+  { text = "Both measure traffic volume" },
+  { text = "Both measure the binder grade" },
+]
+
+[[lessons.quiz]]
+prompt = "Why favour early preventive maintenance over waiting?"
+explanation = "Keeping a good road good costs a fraction of rebuilding a failed one."
+options = [
+  { text = "Because roads improve on their own over time" },
+  { text = "Because condition falls slowly then steeply; a small early spend saves much larger later rehabilitation or reconstruction cost", correct = true },
+  { text = "Because reconstruction is the cheapest option" },
+  { text = "Because maintenance is never needed" },
+]
+
+[[lessons.quiz]]
+prompt = "In the fundamental traffic relation q = k x v, what is 'capacity'?"
+explanation = "Flow peaks at capacity; beyond the critical density, adding vehicles reduces flow (congestion). ITS helps hold flow near capacity."
+options = [
+  { text = "The speed limit sign value" },
+  { text = "The maximum flow, reached at the critical density between free-flow and jammed conditions", correct = true },
+  { text = "The total number of lanes" },
+  { text = "The density when the road is empty" },
+]

@@ -1,0 +1,304 @@
+title = "VLSI & IC Design -- Intermediate: Timing, Power & Datapath"
+description = "What makes chips fast and efficient: RC delay and logical effort, the critical path and setup/hold, dynamic/short-circuit/leakage power, interconnect and repeaters, arithmetic datapath (adders, multipliers), and memory (SRAM/DRAM/ROM) - with dual SystemVerilog/Python, interactive plots, and a runnable delay/power lab."
+level = "Intermediate"
+
+[[lessons]]
+title = "Delay & timing: RC model, logical effort & setup/hold"
+type = "text"
+duration = "13 min"
+body = "00-delay-timing-rc-model-logical-effort-setup-hold.md"
+
+[[lessons]]
+title = "Quiz: Delay & timing: RC model, logical effort & setup/hold"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the RC delay model, the propagation delay is approximately t_pd = 0.69 R C. What happens to delay if the load capacitance C increases?"
+explanation = "Since t_pd = 0.69 R C, delay grows linearly with the load capacitance C."
+options = [
+  { text = "Delay decreases linearly" },
+  { text = "Delay increases linearly", correct = true },
+  { text = "Delay stays constant" },
+  { text = "Delay increases quadratically" },
+]
+
+[[lessons.quiz]]
+prompt = "In the logical-effort stage delay d = g h + p, what does g represent?"
+explanation = "g is the logical effort: INV=1, NAND2=4/3, NOR2=5/3. h is electrical effort and p is parasitic delay."
+options = [
+  { text = "The parasitic delay of the gate" },
+  { text = "The electrical effort or fanout" },
+  { text = "The logical effort, how much harder a gate is to drive than an inverter", correct = true },
+  { text = "The supply voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "A hold-time violation is caused by a path that is too fast. How is it best fixed?"
+explanation = "Hold violations come from short paths and do not go away by slowing the clock; you add delay to the fast path."
+options = [
+  { text = "Slow the clock down" },
+  { text = "Add delay to the short path", correct = true },
+  { text = "Raise the clock period" },
+  { text = "Speed up the logic" },
+]
+
+[[lessons]]
+title = "Power in CMOS: dynamic, short-circuit & leakage"
+type = "text"
+duration = "12 min"
+body = "02-power-in-cmos-dynamic-short-circuit-leakage.md"
+
+[[lessons]]
+title = "Quiz: Power in CMOS: dynamic, short-circuit & leakage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Dynamic power follows P_dyn = alpha C VDD^2 f. If the supply voltage VDD is halved, what happens to dynamic power?"
+explanation = "Because of the VDD^2 dependence, halving the voltage quarters the dynamic power, the single most important low-power lever."
+options = [
+  { text = "It is halved" },
+  { text = "It is quartered", correct = true },
+  { text = "It is unchanged" },
+  { text = "It doubles" },
+]
+
+[[lessons.quiz]]
+prompt = "Which power component dominates when a chip is idle?"
+explanation = "Subthreshold leakage rises exponentially as Vth drops and dominates when a chip is idle."
+options = [
+  { text = "Dynamic switching power" },
+  { text = "Short-circuit power" },
+  { text = "Leakage (static) power", correct = true },
+  { text = "Clock power" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of power gating?"
+explanation = "Power gating inserts a big sleep transistor that disconnects an unused block from the supply, cutting its leakage to nearly zero."
+options = [
+  { text = "To increase clock frequency" },
+  { text = "To insert a sleep transistor that disconnects an idle block from the supply, cutting leakage", correct = true },
+  { text = "To reduce short-circuit current during transitions" },
+  { text = "To balance the clock tree" },
+]
+
+[[lessons]]
+title = "Interconnect & wire delay"
+type = "text"
+duration = "12 min"
+body = "04-interconnect-wire-delay.md"
+
+[[lessons]]
+title = "Quiz: Interconnect & wire delay"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An unbuffered wire of length L has R proportional to L and C proportional to L. How does its intrinsic delay scale with length?"
+explanation = "Since R and C each grow with L, t_wire is proportional to R C, which scales as L squared."
+options = [
+  { text = "Linearly with L" },
+  { text = "Quadratically with L", correct = true },
+  { text = "Logarithmically with L" },
+  { text = "Independent of L" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the effect of inserting buffers (repeaters) along a long wire?"
+explanation = "Repeaters chop the wire into shorter segments, making the overall delay roughly linear in L instead of quadratic."
+options = [
+  { text = "It makes the delay quadratic in length" },
+  { text = "It makes the delay roughly linear in length instead of quadratic", correct = true },
+  { text = "It removes all delay" },
+  { text = "It increases capacitance per length" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do advanced chips use many metal layers?"
+explanation = "Chips use many metal layers: thick low-resistance layers on top for global routing and power grid, thin dense layers below for local connections."
+options = [
+  { text = "To reduce the number of transistors" },
+  { text = "Thick low-resistance layers up top handle global routing and the power grid, thin dense layers below handle local connections", correct = true },
+  { text = "To eliminate the need for repeaters" },
+  { text = "To make gates faster" },
+]
+
+[[lessons]]
+title = "Arithmetic & datapath in VLSI"
+type = "text"
+duration = "12 min"
+body = "06-arithmetic-datapath-in-vlsi.md"
+
+[[lessons]]
+title = "Quiz: Arithmetic & datapath in VLSI"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does the delay of a ripple-carry adder scale with word width n?"
+explanation = "A ripple-carry adder chains full adders and the carry ripples from bit 0 to bit n-1, so delay grows linearly with width."
+options = [
+  { text = "Logarithmically" },
+  { text = "Linearly with n", correct = true },
+  { text = "Quadratically with n" },
+  { text = "Constant regardless of n" },
+]
+
+[[lessons.quiz]]
+prompt = "What advantage does a carry-lookahead adder have over a ripple-carry adder?"
+explanation = "A carry-lookahead adder computes carries in parallel, reducing delay to roughly logarithmic in n at the cost of more area."
+options = [
+  { text = "It uses less area" },
+  { text = "It computes carries in parallel, cutting delay to roughly logarithmic in n", correct = true },
+  { text = "It removes the need for full adders" },
+  { text = "It consumes no power" },
+]
+
+[[lessons.quiz]]
+prompt = "Which multiplier structure reduces partial products in O(log n) using carry-save adders?"
+explanation = "A Wallace/Dadda tree reduces partial products in O(log n) using carry-save adders, then a final fast adder."
+options = [
+  { text = "An array multiplier" },
+  { text = "A ripple-carry multiplier" },
+  { text = "A Wallace/Dadda tree", correct = true },
+  { text = "A carry-select multiplier" },
+]
+
+[[lessons]]
+title = "Memory design: SRAM, DRAM, ROM & sense amplifiers"
+type = "text"
+duration = "12 min"
+body = "08-memory-design-sram-dram-rom-sense-amplifiers.md"
+
+[[lessons]]
+title = "Quiz: Memory design: SRAM, DRAM, ROM & sense amplifiers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many transistors does a standard 6T SRAM cell use, and how does it store a bit?"
+explanation = "A 6T SRAM cell stores a bit in cross-coupled inverters (a latch) plus two access transistors, six transistors total."
+options = [
+  { text = "One transistor and a capacitor" },
+  { text = "Six transistors: cross-coupled inverters plus two access transistors", correct = true },
+  { text = "Four transistors forming a single inverter" },
+  { text = "Six transistors all forming a sense amplifier" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must DRAM be refreshed every few milliseconds?"
+explanation = "DRAM stores a bit as charge on a tiny capacitor (1T1C); the charge leaks, so it must be refreshed periodically, and reads are destructive."
+options = [
+  { text = "Because it uses six transistors per bit" },
+  { text = "Because the charge on its tiny capacitor leaks away", correct = true },
+  { text = "Because its contents are baked into the layout" },
+  { text = "Because reads are nondestructive" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a sense amplifier do during a memory read?"
+explanation = "Bit lines develop only a tiny delta-V on a read; the sense amplifier is a fast differential comparator that amplifies it to a full logic level quickly."
+options = [
+  { text = "It refreshes the stored charge" },
+  { text = "It is a fast differential comparator that amplifies the small bit-line delta-V into a full logic level", correct = true },
+  { text = "It bakes contents into the layout" },
+  { text = "It increases the bit-line capacitance" },
+]
+
+[[lessons]]
+title = "Lab: delay & power vs supply voltage"
+type = "code"
+duration = "14 min"
+body = "10-lab-delay-power-vs-supply-voltage.md"
+
+[[lessons]]
+title = "Quiz: Lab: delay & power vs supply voltage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what metric is minimized to find the supply-voltage sweet spot?"
+explanation = "The lab computes energy_per_op = p_total * delay and finds the VDD that minimizes it with np.argmin."
+options = [
+  { text = "Gate delay alone" },
+  { text = "Energy per operation (power times delay)", correct = true },
+  { text = "Leakage current alone" },
+  { text = "Activity factor" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab model, what happens to gate delay as VDD drops toward Vth?"
+explanation = "Delay is C*VDD/drive where drive ~ (VDD - Vth)^2, so as VDD approaches Vth the delay rises sharply."
+options = [
+  { text = "Delay falls toward zero" },
+  { text = "Delay rises sharply", correct = true },
+  { text = "Delay stays constant" },
+  { text = "Delay becomes negative" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lab notes, raising Ileak0 to 0.5 (a leaky process) has what effect on the energy minimum?"
+explanation = "The lab notes state that with a leaky process (higher Ileak0) the energy minimum moves higher."
+options = [
+  { text = "It moves the energy minimum to a lower VDD" },
+  { text = "It moves the energy minimum higher", correct = true },
+  { text = "It eliminates the energy minimum" },
+  { text = "It has no effect on the energy minimum" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which design technique helps a setup-time violation but does NOT fix a hold-time violation?"
+explanation = "Raising the clock period gives slow paths more time (fixes setup), but hold violations come from fast paths and are unaffected by a slower clock."
+options = [
+  { text = "Adding delay to the short path" },
+  { text = "Raising the clock period", correct = true },
+  { text = "Inserting a sense amplifier" },
+  { text = "Power gating" },
+]
+
+[[lessons.quiz]]
+prompt = "Which expression captures the dominant lever in dynamic power?"
+explanation = "The VDD^2 term means halving the voltage quarters dynamic power, the single most important low-power lever."
+options = [
+  { text = "The linear dependence on frequency f" },
+  { text = "The VDD^2 dependence in alpha C VDD^2 f", correct = true },
+  { text = "The activity factor alpha only" },
+  { text = "The load capacitance C only" },
+]
+
+[[lessons.quiz]]
+prompt = "Both unbuffered interconnect delay and ripple-carry adder delay grow with size, but they differ. Which statement is correct?"
+explanation = "Unbuffered wire delay scales as L squared, while a ripple-carry adder's delay grows linearly with word width n."
+options = [
+  { text = "Wire delay is linear in length while ripple-carry delay is quadratic in width" },
+  { text = "Wire delay is quadratic in length while ripple-carry delay is linear in width", correct = true },
+  { text = "Both are logarithmic" },
+  { text = "Both are constant" },
+]
+
+[[lessons.quiz]]
+prompt = "Which memory technology is densest because it uses one transistor and one capacitor per bit?"
+explanation = "DRAM stores a bit as charge on a capacitor with one transistor (1T1C), making it far denser than 6T SRAM, which is why main memory is DRAM."
+options = [
+  { text = "6T SRAM" },
+  { text = "ROM" },
+  { text = "DRAM (1T1C)", correct = true },
+  { text = "Flash sense amplifier" },
+]
+
+[[lessons.quiz]]
+prompt = "In the energy-delay tradeoff explored in the lab, why is there a sweet-spot supply voltage rather than just lowering VDD as far as possible?"
+explanation = "Lowering VDD reduces dynamic power (~VDD^2) but increases delay; the product power times delay (energy per op) has a minimum, the sweet spot."
+options = [
+  { text = "Because leakage current disappears at low VDD" },
+  { text = "Because lowering VDD cuts dynamic power but makes gates slower, so energy per operation eventually rises", correct = true },
+  { text = "Because the activity factor grows at low VDD" },
+  { text = "Because short-circuit power dominates at low VDD" },
+]

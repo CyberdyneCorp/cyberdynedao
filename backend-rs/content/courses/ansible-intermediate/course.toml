@@ -1,0 +1,181 @@
+title = "Ansible — Intermediate"
+description = "Build maintainable automation: variables, facts and Jinja2 templates; packaging with roles; and control flow with conditionals, loops and handlers."
+level = "Intermediate"
+
+[[lessons]]
+title = "Variables, facts & templates"
+type = "text"
+duration = "9 min"
+body = "00-variables-facts-templates.md"
+
+[[lessons]]
+title = "Quiz: Variables, facts & templates"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the syntax {{ app_port }} represent inside an Ansible play?"
+explanation = "The lesson states that {{ }} is Jinja2, used to substitute the value of a variable."
+options = [
+  { text = "A shell environment variable expansion" },
+  { text = "A Jinja2 expression that substitutes the variable value", correct = true },
+  { text = "A reserved keyword that must never be quoted" },
+  { text = "A comment that Ansible ignores at run time" },
+]
+
+[[lessons.quiz]]
+prompt = "What are Ansible facts as described in the lesson?"
+explanation = "Ansible auto-gathers facts about each host such as OS, IP, and CPU, usable in conditionals and templates."
+options = [
+  { text = "Auto-gathered details about each host such as OS, IP, and CPU", correct = true },
+  { text = "Manually written assertions that a play must satisfy" },
+  { text = "Encrypted secrets stored in an external vault" },
+  { text = "Default variables that live in the defaults directory" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the template module do?"
+explanation = "The lesson says the template module renders a .j2 file with variables and copies it to the host."
+options = [
+  { text = "Installs a package and starts its service" },
+  { text = "Renders a .j2 file with variables and copies it to the host", correct = true },
+  { text = "Encrypts a configuration file before committing it to git" },
+  { text = "Gathers facts from the managed host" },
+]
+
+[[lessons]]
+title = "Roles"
+type = "text"
+duration = "9 min"
+body = "02-roles.md"
+
+[[lessons]]
+title = "Quiz: Roles"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a role in Ansible?"
+explanation = "A role packages tasks, variables, templates, files, and handlers into a reusable, standard directory layout."
+options = [
+  { text = "A single task that must run before any play begins" },
+  { text = "A package of tasks, variables, templates, files, and handlers in a standard layout", correct = true },
+  { text = "A user account that defines who can run a playbook" },
+  { text = "An encrypted file holding the playbook secrets" },
+]
+
+[[lessons.quiz]]
+prompt = "Which directory inside a role holds overridable default variables?"
+explanation = "The lesson states that defaults/ holds overridable defaults while tasks/main.yml is the entry point."
+options = [
+  { text = "tasks/" },
+  { text = "handlers/" },
+  { text = "defaults/", correct = true },
+  { text = "templates/" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you share and reuse community roles according to the lesson?"
+explanation = "The lesson shows ansible-galaxy role install to share and reuse community roles via Ansible Galaxy."
+options = [
+  { text = "Through Ansible Galaxy using ansible-galaxy role install", correct = true },
+  { text = "By copying the role files manually over SSH" },
+  { text = "By encrypting them with ansible-vault first" },
+  { text = "By committing them to the defaults directory" },
+]
+
+[[lessons]]
+title = "Conditionals, loops & handlers"
+type = "text"
+duration = "9 min"
+body = "04-conditionals-loops-handlers.md"
+
+[[lessons]]
+title = "Quiz: Conditionals, loops & handlers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which keyword runs a task only when a condition is met?"
+explanation = "The when keyword runs tasks conditionally, for example when ansible_facts os_family equals Debian."
+options = [
+  { text = "loop" },
+  { text = "when", correct = true },
+  { text = "notify" },
+  { text = "rescue" },
+]
+
+[[lessons.quiz]]
+prompt = "What is special about how a handler runs?"
+explanation = "Handlers run once, at the end, and only if a task notified them."
+options = [
+  { text = "It runs before every task in the play" },
+  { text = "It runs once, at the end, only if it was notified", correct = true },
+  { text = "It runs in parallel on every host immediately" },
+  { text = "It runs only when the playbook is started with --check" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a block / rescue construct?"
+explanation = "block / rescue is for error handling: rescue tasks run when the block fails, for example to roll back."
+options = [
+  { text = "To repeat a task over a list of items" },
+  { text = "To handle errors by running rescue tasks when the block fails", correct = true },
+  { text = "To delay a task until a handler is notified" },
+  { text = "To encrypt the variables used inside the block" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "Where can variables be defined or supplied for a play?"
+explanation = "The lesson lists defining variables in the play, in group_vars/, host_vars/, or passing them with -e."
+options = [
+  { text = "Only inside the template files themselves" },
+  { text = "In the play, in group_vars/, host_vars/, or passed with -e", correct = true },
+  { text = "Only through Ansible Galaxy" },
+  { text = "Only inside a handler definition" },
+]
+
+[[lessons.quiz]]
+prompt = "Which keyword on a task triggers a handler such as restart nginx?"
+explanation = "A task uses notify to trigger a handler, for example notify restart nginx after deploying a config."
+options = [
+  { text = "when" },
+  { text = "loop" },
+  { text = "notify", correct = true },
+  { text = "become" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the loop keyword do in a task?"
+explanation = "loop repeats a task, for example creating each user in the list ada, bob, cara."
+options = [
+  { text = "Repeats the task once for each item in a list", correct = true },
+  { text = "Runs the task only when a condition is true" },
+  { text = "Renders a Jinja2 template to the host" },
+  { text = "Encrypts each item before use" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the benefit of packaging automation into roles?"
+explanation = "Roles keep playbooks short and make automation composable and reusable across projects."
+options = [
+  { text = "They keep playbooks short and make automation composable across projects", correct = true },
+  { text = "They remove the need to gather facts on hosts" },
+  { text = "They encrypt all variables automatically" },
+  { text = "They force every task to run in lockstep" },
+]
+
+[[lessons.quiz]]
+prompt = "How can you run only part of a playbook?"
+explanation = "The lesson notes that tags let you run only part of a playbook, for example --tags deploy."
+options = [
+  { text = "By using tags, for example --tags deploy", correct = true },
+  { text = "By removing the handlers section" },
+  { text = "By encrypting the unwanted tasks with vault" },
+  { text = "By setting loop to an empty list" },
+]

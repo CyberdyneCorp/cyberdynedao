@@ -1,0 +1,467 @@
+title = "Geodesy"
+description = "The science of measuring the Earth - its shape, size and gravity field - and the reference frames, datums and coordinate transformations that anchor every geospatial measurement. Covers the geoid and ellipsoid, WGS84/SIRGAS/NAD83 datums, geodetic and cartesian coordinates, Helmert transformations, ellipsoidal versus orthometric heights, physical geodesy, ITRF and plate motion, and least-squares network adjustment - with real formulas, EPSG codes and a diagram in every lesson."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does geodesy fundamentally study?"
+explanation = "Geodesy measures the Earth and defines the surfaces and frames everything geospatial is referenced to."
+options = [
+  { text = "Only the drawing of paper maps" },
+  { text = "The Earth's shape, size and gravity field, plus the reference frames and datums that anchor coordinates", correct = true },
+  { text = "The names of countries and their capitals" },
+  { text = "The programming of GIS software" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does getting the reference surface and datum right matter?"
+explanation = "Mismatched datums produce large systematic position errors - the classic datum shift."
+options = [
+  { text = "It only affects the map's colour scheme" },
+  { text = "A wrong datum can shift positions by hundreds of metres, so GIS, remote sensing and GNSS all depend on it", correct = true },
+  { text = "It has no measurable effect on coordinates" },
+  { text = "It only matters for astronomy" },
+]
+
+[[lessons]]
+title = "The shape of the Earth: geoid, ellipsoid and reference surfaces"
+type = "text"
+duration = "10 min"
+body = "02-the-shape-of-the-earth-geoid-ellipsoid-and-reference-surface.md"
+
+[[lessons]]
+title = "Quiz: The shape of the Earth: geoid, ellipsoid and reference surfaces"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the geoid?"
+explanation = "The geoid follows gravity's equipotential and defines true up and down; the ellipsoid is the smooth model."
+options = [
+  { text = "A smooth mathematical ellipse of rotation" },
+  { text = "The equipotential surface of gravity that best matches mean sea level, extended under the continents", correct = true },
+  { text = "The actual rocky topographic surface" },
+  { text = "A satellite orbit" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two parameters define a reference ellipsoid?"
+explanation = "a (equatorial radius) plus f (flattening) fully define the ellipsoid of revolution; b follows from them."
+options = [
+  { text = "Latitude and longitude" },
+  { text = "Semi-major axis a and flattening f", correct = true },
+  { text = "Mass and rotation speed" },
+  { text = "Temperature and pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how much is the Earth flattened between equator and pole?"
+explanation = "a - b is about 21 km on a 6378 km radius, so a sphere is only a rough approximation."
+options = [
+  { text = "About 2000 km" },
+  { text = "About 21 km, roughly 0.3 percent", correct = true },
+  { text = "Zero, the Earth is a perfect sphere" },
+  { text = "About 500 m" },
+]
+
+[[lessons]]
+title = "Geodetic datums (WGS84, SIRGAS, NAD83)"
+type = "text"
+duration = "10 min"
+body = "04-geodetic-datums-wgs84-sirgas-nad83.md"
+
+[[lessons]]
+title = "Quiz: Geodetic datums (WGS84, SIRGAS, NAD83)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a geodetic datum add to a bare ellipsoid?"
+explanation = "The datum ties the shape to the planet; without it a lat/lon does not correspond to a location."
+options = [
+  { text = "A colour for the map" },
+  { text = "It fixes the ellipsoid's origin, orientation and scale relative to the real Earth, so coordinates mean real places", correct = true },
+  { text = "It changes the ellipsoid into a sphere" },
+  { text = "Nothing - datum and ellipsoid are the same" },
+]
+
+[[lessons.quiz]]
+prompt = "What is SIRGAS?"
+explanation = "SIRGAS is the geocentric datum for the Americas, realised from ITRF (EPSG:4674 for SIRGAS2000)."
+options = [
+  { text = "A GPS satellite constellation" },
+  { text = "The modern geocentric, ITRF-based reference system for Latin America, maintained by a continuous GNSS network", correct = true },
+  { text = "A European local datum" },
+  { text = "A map projection" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a plate-fixed datum like NAD83 or ETRS89 slowly drift from global WGS84/ITRF?"
+explanation = "Plate-fixed frames keep local coordinates stable; the trade-off is divergence from the global frame over decades."
+options = [
+  { text = "Because of measurement mistakes" },
+  { text = "By design it moves with its tectonic plate, so intra-plate coordinates stay stable while the global frame does not", correct = true },
+  { text = "Because the ellipsoid changes shape yearly" },
+  { text = "It does not drift at all" },
+]
+
+[[lessons]]
+title = "Geodetic, geocentric and cartesian coordinates"
+type = "text"
+duration = "10 min"
+body = "06-geodetic-geocentric-and-cartesian-coordinates.md"
+
+[[lessons]]
+title = "Quiz: Geodetic, geocentric and cartesian coordinates"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are ECEF coordinates?"
+explanation = "ECEF is the geocentric cartesian frame: origin at the mass centre, Z toward the pole."
+options = [
+  { text = "Latitude and longitude only" },
+  { text = "Earth-Centred Earth-Fixed cartesian X Y Z with origin at the centre of mass, the frame GNSS solves in", correct = true },
+  { text = "A map projection grid" },
+  { text = "Heights above the geoid" },
+]
+
+[[lessons.quiz]]
+prompt = "How does geodetic latitude differ from geocentric latitude?"
+explanation = "The ellipsoid normal does not pass through the centre except at the equator and poles, so the two latitudes differ."
+options = [
+  { text = "They are always identical" },
+  { text = "Geodetic latitude is the angle of the ellipsoid normal; geocentric is the angle of a line to the Earth's centre - they differ except at equator and poles", correct = true },
+  { text = "Geodetic latitude is measured in metres" },
+  { text = "Geocentric latitude ignores the equator" },
+]
+
+[[lessons.quiz]]
+prompt = "In the geodetic-to-ECEF conversion, what is N(phi)?"
+explanation = "N is the prime vertical radius of curvature and couples latitude and height, which is why the reverse needs iteration."
+options = [
+  { text = "The north coordinate" },
+  { text = "The prime vertical radius of curvature, a / sqrt(1 - e^2 sin^2 phi)", correct = true },
+  { text = "The ellipsoidal height" },
+  { text = "The longitude in radians" },
+]
+
+[[lessons]]
+title = "Coordinate transformations (Helmert, seven-parameter)"
+type = "text"
+duration = "11 min"
+body = "08-coordinate-transformations-helmert-seven-parameter.md"
+
+[[lessons]]
+title = "Quiz: Coordinate transformations (Helmert, seven-parameter)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the seven parameters of a Helmert transformation?"
+explanation = "Tx Ty Tz, Rx Ry Rz, and scale s - a rigid motion plus uniform scale between two cartesian frames."
+options = [
+  { text = "Seven latitudes" },
+  { text = "Three translations, three rotations and one scale factor", correct = true },
+  { text = "Seven map projections" },
+  { text = "Three ellipsoids and four datums" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the rotation sign convention matter in a Helmert transform?"
+explanation = "EPSG records the convention; mixing them flips rotation signs and introduces a small error."
+options = [
+  { text = "It changes the scale to kilometres" },
+  { text = "Position-vector and coordinate-frame conventions differ by the sign of the rotations, so the wrong sign gives a systematic error", correct = true },
+  { text = "It has no effect on the result" },
+  { text = "It only matters for 2D transforms" },
+]
+
+[[lessons.quiz]]
+prompt = "How many common points known in both datums are needed to solve for all seven parameters?"
+explanation = "Each point gives three equations; three points give nine, enough to solve for seven parameters (more allows least squares)."
+options = [
+  { text = "Exactly one" },
+  { text = "At least three (giving nine coordinate equations)", correct = true },
+  { text = "Zero, the parameters are universal" },
+  { text = "At least fifty" },
+]
+
+[[lessons]]
+title = "Heights: ellipsoidal, orthometric and the geoid undulation"
+type = "text"
+duration = "10 min"
+body = "10-heights-ellipsoidal-orthometric-and-the-geoid-undulation.md"
+
+[[lessons]]
+title = "Quiz: Heights: ellipsoidal, orthometric and the geoid undulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the fundamental relationship between the heights?"
+explanation = "Ellipsoidal height equals orthometric height plus geoid undulation; N connects the geometric and physical heights."
+options = [
+  { text = "H = h * N" },
+  { text = "h = H + N (ellipsoidal = orthometric + undulation)", correct = true },
+  { text = "N = h * H" },
+  { text = "h = H - 2N" },
+]
+
+[[lessons.quiz]]
+prompt = "Which height does a GNSS receiver give directly?"
+explanation = "GNSS is geometric: it gives h above the ellipsoid. You apply a geoid model to get orthometric H."
+options = [
+  { text = "Orthometric height above mean sea level" },
+  { text = "Ellipsoidal height h above the reference ellipsoid", correct = true },
+  { text = "The geoid undulation" },
+  { text = "Height above the terrain" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must you not publish a raw GNSS height as an elevation?"
+explanation = "Elevation is height above mean sea level (orthometric); using h directly can be off by tens of metres via N."
+options = [
+  { text = "Because GNSS heights are always negative" },
+  { text = "Ellipsoidal height h is geometric, not physical; elevation means orthometric H above the geoid, so you must apply N", correct = true },
+  { text = "Because elevations must be in feet" },
+  { text = "Because h and H are identical anyway" },
+]
+
+[[lessons]]
+title = "The gravity field and physical geodesy"
+type = "text"
+duration = "11 min"
+body = "12-the-gravity-field-and-physical-geodesy.md"
+
+[[lessons]]
+title = "Quiz: The gravity field and physical geodesy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Gravity as we feel it is the sum of which two effects?"
+explanation = "Measured gravity combines mass attraction and rotational centrifugal reduction."
+options = [
+  { text = "Magnetism and pressure" },
+  { text = "Gravitational attraction from mass plus the centrifugal effect of the Earth's rotation", correct = true },
+  { text = "Temperature and altitude" },
+  { text = "Tides and wind" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is normal gravity stronger at the poles than at the equator?"
+explanation = "Flattening brings the poles nearer the centre and the centrifugal term vanishes there, so gravity is about 0.5 percent higher."
+options = [
+  { text = "The poles are warmer" },
+  { text = "The poles are closer to the Earth's centre and rotation adds no centrifugal reduction there", correct = true },
+  { text = "There is more mass at the equator" },
+  { text = "It is actually weaker at the poles" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a gravity anomaly?"
+explanation = "Anomalies expose subsurface mass variations and feed Stokes' integral to compute the geoid."
+options = [
+  { text = "A GPS clock error" },
+  { text = "Measured gravity (properly reduced) minus normal gravity, revealing mass excess or deficit below", correct = true },
+  { text = "The height of a mountain" },
+  { text = "A rotation of the ellipsoid" },
+]
+
+[[lessons]]
+title = "Reference frames and plate motion (ITRF)"
+type = "text"
+duration = "10 min"
+body = "14-reference-frames-and-plate-motion-itrf.md"
+
+[[lessons]]
+title = "Quiz: Reference frames and plate motion (ITRF)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the ITRF?"
+explanation = "ITRF is the concrete global frame maintained by the IERS from four space-geodetic techniques."
+options = [
+  { text = "A single GPS satellite" },
+  { text = "The global terrestrial reference frame realised from GNSS, VLBI, SLR and DORIS, giving station positions and velocities", correct = true },
+  { text = "A map projection for Europe" },
+  { text = "A type of ellipsoid" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must a precise coordinate carry an epoch?"
+explanation = "Plate motion means X(t) = X(t0) + V*(t - t0); without an epoch the coordinate is ambiguous."
+options = [
+  { text = "Because time zones change the longitude" },
+  { text = "Tectonic plates move a few cm per year, so a station's position is only valid at a specific point in time", correct = true },
+  { text = "Because the ellipsoid rotates daily" },
+  { text = "Epochs are only decorative" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are continental frames like ETRS89 and NAD83 fixed to a plate?"
+explanation = "Plate-fixed frames keep local numbers steady; the whole frame moving relative to ITRF is the intended trade-off."
+options = [
+  { text = "To make them incompatible with GNSS" },
+  { text = "So everyday intra-plate coordinates stay stable over time, even though the frame drifts relative to global ITRF", correct = true },
+  { text = "Because plates never move" },
+  { text = "To avoid using velocities entirely" },
+]
+
+[[lessons]]
+title = "Network adjustment and least squares"
+type = "text"
+duration = "11 min"
+body = "16-network-adjustment-and-least-squares.md"
+
+[[lessons]]
+title = "Quiz: Network adjustment and least squares"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does least-squares adjustment minimise?"
+explanation = "It finds the unknowns that minimise v^T P v, the weighted squared residuals."
+options = [
+  { text = "The number of stations" },
+  { text = "The sum of squared, weighted residuals of the redundant observations", correct = true },
+  { text = "The longitude of the network" },
+  { text = "The number of observations taken" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of the weight matrix P?"
+explanation = "P is built from the observation covariance; more precise measurements get higher weight."
+options = [
+  { text = "It stores the map projection" },
+  { text = "It encodes each observation's uncertainty so precise observations influence the solution more than rough ones", correct = true },
+  { text = "It counts the number of unknowns" },
+  { text = "It converts metres to degrees" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is redundancy (more observations than unknowns) valuable?"
+explanation = "Degrees of freedom n - u drive quality control, blunder detection and precision estimates."
+options = [
+  { text = "It makes the network cheaper" },
+  { text = "It enables statistical testing - checking sigma0^2 and data snooping to detect outliers - and yields covariance for error ellipses", correct = true },
+  { text = "It removes the need for weights" },
+  { text = "It guarantees zero residuals" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between the geoid and the ellipsoid?"
+explanation = "Geoid = gravity reality; ellipsoid = convenient model. Their gap is the undulation N."
+options = [
+  { text = "They are the same surface" },
+  { text = "The geoid is the physical equipotential of gravity near mean sea level; the ellipsoid is the smooth math surface we compute coordinates on", correct = true },
+  { text = "The geoid is smooth and the ellipsoid is bumpy" },
+  { text = "The ellipsoid defines true up and down" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two numbers define a reference ellipsoid?"
+explanation = "a and f fully define the ellipsoid of revolution; b and e^2 derive from them."
+options = [
+  { text = "Latitude and height" },
+  { text = "Semi-major axis a and flattening f", correct = true },
+  { text = "Mass and rotation rate" },
+  { text = "Two eccentricities only" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a geodetic datum provide that a bare ellipsoid does not?"
+explanation = "WGS84, SIRGAS and NAD83 are datums: they pin the shape to the planet."
+options = [
+  { text = "A projection to a flat map" },
+  { text = "It fixes the ellipsoid's origin, orientation and scale to the real Earth so coordinates mean real places", correct = true },
+  { text = "A colour scheme" },
+  { text = "A gravity value" },
+]
+
+[[lessons.quiz]]
+prompt = "In which coordinate frame does GNSS natively compute positions?"
+explanation = "GNSS solves in ECEF; geodetic lat/lon/height is derived from it."
+options = [
+  { text = "A UTM grid" },
+  { text = "Geocentric cartesian ECEF X Y Z", correct = true },
+  { text = "Orthometric heights only" },
+  { text = "Geocentric latitude alone" },
+]
+
+[[lessons.quiz]]
+prompt = "The seven parameters of a Helmert transformation are:"
+explanation = "A rigid motion (3 shifts, 3 rotations) plus a uniform scale between two cartesian frames."
+options = [
+  { text = "Seven translations" },
+  { text = "Three translations, three rotations and one scale factor", correct = true },
+  { text = "Three datums and four ellipsoids" },
+  { text = "Seven rotations" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the height relationship h = H + N?"
+explanation = "GNSS gives h; a geoid model gives N; H = h - N is the orthometric elevation."
+options = [
+  { text = "Ellipsoidal height equals orthometric height plus geoid undulation", correct = true },
+  { text = "Orthometric height equals ellipsoidal height plus latitude" },
+  { text = "Height equals half the flattening" },
+  { text = "Undulation equals gravity times height" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does normal gravity vary with latitude?"
+explanation = "The Somigliana formula gives about 0.5 percent higher gravity at the poles than the equator."
+options = [
+  { text = "Because longitude changes" },
+  { text = "Flattening puts the poles closer to the centre and removes the centrifugal reduction, so gravity is stronger there", correct = true },
+  { text = "Because the ellipsoid is a sphere" },
+  { text = "It does not vary with latitude" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must a precise coordinate carry an epoch in a modern frame like ITRF?"
+explanation = "ITRF gives positions and velocities; without an epoch a coordinate is ambiguous."
+options = [
+  { text = "Because daylight saving changes it" },
+  { text = "Tectonic plate motion of a few cm per year means the position is only valid at a given time", correct = true },
+  { text = "Because the ellipsoid changes yearly" },
+  { text = "Epochs only matter for maps" },
+]
+
+[[lessons.quiz]]
+prompt = "What does least-squares network adjustment produce besides best-fit coordinates?"
+explanation = "Redundant observations give both the estimate and Qxx-based precision plus statistical testing."
+options = [
+  { text = "Only a single number" },
+  { text = "A rigorous precision statement - covariance, error ellipses and outlier detection from the redundancy", correct = true },
+  { text = "A new ellipsoid" },
+  { text = "The map projection to use" },
+]
+
+[[lessons.quiz]]
+prompt = "Which EPSG code corresponds to WGS84 geographic coordinates?"
+explanation = "EPSG:4326 is WGS84 geographic; 4674 is SIRGAS2000, 4269 NAD83, 4258 ETRS89."
+options = [
+  { text = "EPSG:4674" },
+  { text = "EPSG:4326", correct = true },
+  { text = "EPSG:4269" },
+  { text = "EPSG:4258" },
+]

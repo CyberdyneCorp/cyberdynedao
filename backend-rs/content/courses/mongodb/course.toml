@@ -1,0 +1,181 @@
+title = "MongoDB — Document Databases"
+description = "A hands-on intro to the most popular NoSQL database: the document model, CRUD with query operators, and the aggregation pipeline plus indexes."
+level = "Beginner"
+
+[[lessons]]
+title = "The document model"
+type = "text"
+duration = "8 min"
+body = "00-the-document-model.md"
+
+[[lessons]]
+title = "Quiz: The document model"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does MongoDB store the documents it groups into collections?"
+explanation = "MongoDB is a NoSQL database that stores JSON-like documents, which are stored as BSON."
+options = [
+  { text = "As fixed-schema rows in tables" },
+  { text = "As JSON-like documents stored as BSON", correct = true },
+  { text = "As plain CSV records" },
+  { text = "As key-value pairs only, with no nesting" },
+]
+
+[[lessons.quiz]]
+prompt = "In the relational-to-MongoDB mapping, what does a MongoDB collection correspond to?"
+explanation = "The lesson maps a relational table to a MongoDB collection, a row to a document, and a column to a field."
+options = [
+  { text = "A column" },
+  { text = "A row" },
+  { text = "A table", correct = true },
+  { text = "An index" },
+]
+
+[[lessons.quiz]]
+prompt = "What unique value does every MongoDB document get?"
+explanation = "Every document gets a unique _id field."
+options = [
+  { text = "A _id", correct = true },
+  { text = "A primary key column named id" },
+  { text = "A sequential row number" },
+  { text = "A collection name" },
+]
+
+[[lessons]]
+title = "CRUD & query operators"
+type = "text"
+duration = "10 min"
+body = "02-crud-query-operators.md"
+
+[[lessons]]
+title = "Quiz: CRUD & query operators"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which mongosh method reads and returns a single matching document?"
+explanation = "db.users.findOne returns one matching document, while find returns the full set of matches."
+options = [
+  { text = "find" },
+  { text = "findOne", correct = true },
+  { text = "insertOne" },
+  { text = "updateOne" },
+]
+
+[[lessons.quiz]]
+prompt = "Which operator does the lesson use to match documents where age is greater than 30?"
+explanation = "The query db.users.find({ age: { $gt: 30 } }) uses $gt for greater than."
+options = [
+  { text = "$gte" },
+  { text = "$in" },
+  { text = "$gt", correct = true },
+  { text = "$ne" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lesson query a nested field such as the city inside address?"
+explanation = "Nested fields are queried with a dotted path, as in find({ \"address.city\": \"London\" })."
+options = [
+  { text = "By using the dotted path address.city", correct = true },
+  { text = "By using a $lookup stage" },
+  { text = "By using $exists on address" },
+  { text = "By passing address as an array index" },
+]
+
+[[lessons]]
+title = "Aggregation & indexes"
+type = "text"
+duration = "9 min"
+body = "04-aggregation-indexes.md"
+
+[[lessons]]
+title = "Quiz: Aggregation & indexes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the aggregation pipeline, how are documents processed?"
+explanation = "Documents flow through stages, each transforming the stream, similar to Unix pipes."
+options = [
+  { text = "All at once with no ordering" },
+  { text = "Through stages that each transform the stream, like Unix pipes", correct = true },
+  { text = "By a single SQL query translated internally" },
+  { text = "Only after an index is built" },
+]
+
+[[lessons.quiz]]
+prompt = "Which aggregation stage groups documents and sums a value per group in the example?"
+explanation = "The $group stage groups by userId and sums amount into total."
+options = [
+  { text = "$match" },
+  { text = "$group", correct = true },
+  { text = "$sort" },
+  { text = "$limit" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to a query when there is no index on the field being filtered?"
+explanation = "Without an index a query scans every document, whereas an index lets MongoDB jump straight to matches."
+options = [
+  { text = "It scans every document in the collection", correct = true },
+  { text = "It returns an error" },
+  { text = "It silently returns no results" },
+  { text = "It automatically creates a unique index" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "What is the MongoDB equivalent of a relational JOIN according to the lesson?"
+explanation = "Related data is handled by embedding documents in one document or by using the $lookup stage."
+options = [
+  { text = "A foreign key constraint" },
+  { text = "Embedding documents or using $lookup", correct = true },
+  { text = "A $match stage" },
+  { text = "Creating a unique index" },
+]
+
+[[lessons.quiz]]
+prompt = "Which mongosh call updates the age field of the user named Ada to 37?"
+explanation = "updateOne with a $set operator changes Ada's age to 37."
+options = [
+  { text = "db.users.insertOne({ name: \"Ada\", age: 37 })" },
+  { text = "db.users.updateOne({ name: \"Ada\" }, { $set: { age: 37 } })", correct = true },
+  { text = "db.users.find({ name: \"Ada\", age: 37 })" },
+  { text = "db.users.deleteOne({ name: \"Ada\" })" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you create a unique index on the email field?"
+explanation = "createIndex with the option { unique: true } builds a unique index on email."
+options = [
+  { text = "db.users.createIndex({ email: 1 }, { unique: true })", correct = true },
+  { text = "db.users.find({ email: { $exists: true } })" },
+  { text = "db.users.aggregate([{ $group: { _id: \"$email\" } }])" },
+  { text = "db.users.updateOne({ email: 1 }, { unique: true })" },
+]
+
+[[lessons.quiz]]
+prompt = "Which set of operators does the lesson say covers most queries?"
+explanation = "The comparison and logical operators $gt/$gte/$lt/$lte, $in, $ne, $exists, and $and/$or cover most queries."
+options = [
+  { text = "$match, $group, $sort, $project" },
+  { text = "$gt/$gte/$lt/$lte, $in, $ne, $exists, $and/$or", correct = true },
+  { text = "$set, $unset, $inc, $push" },
+  { text = "$lookup, $limit, $sum, $sort" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can related data in MongoDB often live together in one document?"
+explanation = "Documents can nest objects and arrays, so related data often lives together instead of being split across tables."
+options = [
+  { text = "Because collections enforce a fixed schema" },
+  { text = "Because documents can nest objects and arrays", correct = true },
+  { text = "Because every field must be indexed" },
+  { text = "Because BSON forbids references between documents" },
+]

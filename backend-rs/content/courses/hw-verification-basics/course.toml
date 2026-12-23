@@ -1,0 +1,104 @@
+title = "Hardware Verification — Basics"
+description = "Prove a digital design is correct before silicon: the verification gap and why it dominates chip projects, the testbench (stimulus, DUT, checker, reference model), directed vs constrained-random testing, and functional coverage. With runnable testbench and constrained-random labs."
+level = "Beginner"
+
+[[lessons]]
+title = "Why verification?"
+type = "text"
+duration = "10 min"
+body = "00-why-verification.md"
+
+[[lessons]]
+title = "The testbench"
+type = "text"
+duration = "11 min"
+body = "01-the-testbench.md"
+
+[[lessons]]
+title = "A self-checking testbench"
+type = "code"
+duration = "12 min"
+body = "02-a-self-checking-testbench.md"
+
+[[lessons]]
+title = "SystemVerilog for verification"
+type = "text"
+duration = "10 min"
+body = "03-systemverilog-for-verification.md"
+
+[[lessons]]
+title = "Directed vs constrained-random testing"
+type = "text"
+duration = "11 min"
+body = "04-directed-vs-constrained-random-testing.md"
+
+[[lessons]]
+title = "Constrained-random stimulus"
+type = "code"
+duration = "13 min"
+body = "05-constrained-random-stimulus.md"
+
+[[lessons]]
+title = "Quiz: Verification Foundations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does functional verification consume the majority of chip-project effort?"
+explanation = "There's no patch for shipped silicon; the verification gap (complexity grows faster than testability) forces huge, methodical effort."
+options = [
+  { text = "A post-silicon bug means a costly respin (months, millions); you must find every bug before tape-out, and the state space is enormous", correct = true },
+  { text = "Because writing RTL is impossible" },
+  { text = "Because verification is optional" },
+  { text = "Because chips are simple" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes a testbench 'self-checking'?"
+explanation = "A reference/golden model predicts expected outputs; automatic comparison lets millions of tests run and report pass/fail — eyeballing waveforms doesn't scale."
+options = [
+  { text = "It compares DUT outputs against an independent reference model automatically and decides pass/fail without a human", correct = true },
+  { text = "It only dumps waveforms for a person to inspect" },
+  { text = "It never checks outputs" },
+  { text = "It requires manual review of every test" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the key advantage of constrained-random testing over directed testing?"
+explanation = "Directed tests only cover bugs you anticipate; constrained-random hits unexpected combinations — but needs self-checking and coverage to be useful."
+options = [
+  { text = "It explores a vast legal stimulus space automatically, finding corner cases nobody thought to test", correct = true },
+  { text = "It needs no checking" },
+  { text = "It tests fewer cases" },
+  { text = "It only tests what you explicitly wrote" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must constrained-random stimulus be 'constrained'?"
+explanation = "Constraints define the legal-but-wide space; the craft is being broad enough to surprise yet legal enough not to generate invalid stimulus."
+options = [
+  { text = "So generated stimulus stays legal/valid (e.g. valid opcodes, in-range, protocol-correct) — too loose causes false fails, too tight re-creates directed testing", correct = true },
+  { text = "To make it slower" },
+  { text = "Constraints are not needed" },
+  { text = "To always produce the same value" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is SystemVerilog used for verification rather than a general-purpose language alone?"
+explanation = "HW verification needs X/Z logic, clock-edge concurrency, built-in constrained-random + coverage + assertions; SV unifies design and verification (and UVM is built on it)."
+options = [
+  { text = "It natively provides 4-state logic, time/concurrency, constrained randomization, coverage, and assertions — plus OOP for reusable testbenches", correct = true },
+  { text = "It is the only language that exists" },
+  { text = "It cannot describe hardware" },
+  { text = "It has no randomization" },
+]
+
+[[lessons.quiz]]
+prompt = "In the modern coverage-driven flow, how are directed tests typically used?"
+explanation = "Random blankets the space and surfaces surprises; coverage reveals holes; directed tests (or tightened constraints) then target those specific gaps."
+options = [
+  { text = "To fill the remaining coverage holes that constrained-random rarely reaches, after random does the bulk of the work", correct = true },
+  { text = "As the only form of testing" },
+  { text = "They are never used" },
+  { text = "To replace the reference model" },
+]

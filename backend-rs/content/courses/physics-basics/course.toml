@@ -1,0 +1,181 @@
+title = "Physics — Basics"
+description = "Mechanics from scratch: how things move (kinematics), why they move (Newton's laws and forces), and the bookkeeping of energy and momentum. No prior physics assumed — this is the foundation the whole track builds on."
+level = "Beginner"
+
+[[lessons]]
+title = "Motion: position, velocity, acceleration"
+type = "text"
+duration = "10 min"
+body = "00-motion-position-velocity-acceleration.md"
+
+[[lessons]]
+title = "Quiz: Motion: position, velocity, acceleration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is velocity defined in terms of position?"
+explanation = "Velocity is the rate of change of position, v = dx/dt, the slope of x versus t."
+options = [
+  { text = "The second time derivative of position" },
+  { text = "The time derivative of position, dx/dt", correct = true },
+  { text = "Position multiplied by time" },
+  { text = "The integral of acceleration over distance" },
+]
+
+[[lessons.quiz]]
+prompt = "For constant acceleration, which equation gives position over time?"
+explanation = "Integrating constant acceleration twice gives x(t) = x0 + v0 t + (1/2) a t^2."
+options = [
+  { text = "x(t) = v0 + a t" },
+  { text = "x(t) = x0 + v0 t + (1/2) a t^2", correct = true },
+  { text = "x(t) = x0 + a t^2" },
+  { text = "x(t) = (1/2) a t" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a car turning at constant speed still accelerating?"
+explanation = "Acceleration is the change of the velocity vector, and turning changes its direction even at constant speed."
+options = [
+  { text = "Because its speed is secretly increasing" },
+  { text = "Because the direction of its velocity vector changes", correct = true },
+  { text = "Because friction always adds acceleration" },
+  { text = "Because position is a scalar, not a vector" },
+]
+
+[[lessons]]
+title = "Forces & Newton's laws"
+type = "text"
+duration = "11 min"
+body = "02-forces-newton-s-laws.md"
+
+[[lessons]]
+title = "Quiz: Forces & Newton's laws"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Newton's second law state?"
+explanation = "Newton's second law is F = m a, the central equation of dynamics."
+options = [
+  { text = "Every force has an equal and opposite partner" },
+  { text = "Net force equals mass times acceleration, F = m a", correct = true },
+  { text = "With no net force, velocity stays constant" },
+  { text = "Force equals mass times velocity" },
+]
+
+[[lessons.quiz]]
+prompt = "For a drone of mass m to hover, what must the rotor thrust T equal?"
+explanation = "Hovering means a = 0, so T - mg = 0 and thrust equals the weight mg."
+options = [
+  { text = "Zero" },
+  { text = "mg, the weight", correct = true },
+  { text = "Twice the weight, 2mg" },
+  { text = "The friction force" },
+]
+
+[[lessons.quiz]]
+prompt = "On a slope, a block starts to slide when which condition is met?"
+explanation = "It slides when the gravity component along the slope beats max friction, i.e. tan(alpha) > mu."
+options = [
+  { text = "tan(alpha) > mu", correct = true },
+  { text = "tan(alpha) < mu" },
+  { text = "sin(alpha) > cos(alpha)" },
+  { text = "mu > 1 regardless of angle" },
+]
+
+[[lessons]]
+title = "Energy & momentum"
+type = "text"
+duration = "10 min"
+body = "04-energy-momentum.md"
+
+[[lessons]]
+title = "Quiz: Energy & momentum"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the formula for kinetic energy?"
+explanation = "Kinetic energy is K = (1/2) m v^2."
+options = [
+  { text = "K = m g h" },
+  { text = "K = (1/2) m v^2", correct = true },
+  { text = "K = m v" },
+  { text = "K = F times d" },
+]
+
+[[lessons.quiz]]
+prompt = "Dropping an object from height h with no friction, what is its speed on arrival?"
+explanation = "All potential energy mgh converts to kinetic energy (1/2)mv^2, giving v = sqrt(2 g h)."
+options = [
+  { text = "v = g h" },
+  { text = "v = sqrt(2 g h)", correct = true },
+  { text = "v = 2 g h" },
+  { text = "v = sqrt(g h)" },
+]
+
+[[lessons.quiz]]
+prompt = "How is momentum defined in the lesson?"
+explanation = "Momentum is p = m v, and Newton's second law is really F = dp/dt."
+options = [
+  { text = "p = (1/2) m v^2" },
+  { text = "p = m v", correct = true },
+  { text = "p = m g h" },
+  { text = "p = F times d" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which quantity describes how fast velocity changes?"
+explanation = "Acceleration a = dv/dt is the rate of change of velocity."
+options = [
+  { text = "Position" },
+  { text = "Acceleration", correct = true },
+  { text = "Momentum" },
+  { text = "Work" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement matches Newton's first law (inertia)?"
+explanation = "Newton's first law says that with no net force an object keeps constant velocity, and rest stays at rest."
+options = [
+  { text = "Net force equals mass times acceleration" },
+  { text = "With no net force, velocity stays constant", correct = true },
+  { text = "Every force has an equal and opposite partner" },
+  { text = "Force equals the rate of change of momentum" },
+]
+
+[[lessons.quiz]]
+prompt = "With no friction, what quantity is conserved as an object moves?"
+explanation = "Without friction the total mechanical energy E = K + U stays constant."
+options = [
+  { text = "Kinetic energy alone" },
+  { text = "The total mechanical energy E = K + U", correct = true },
+  { text = "Potential energy alone" },
+  { text = "The force on the object" },
+]
+
+[[lessons.quiz]]
+prompt = "A thrown projectile combines which two kinds of motion?"
+explanation = "A projectile moves at constant velocity horizontally while accelerating downward at -g."
+options = [
+  { text = "Constant velocity sideways and constant acceleration downward", correct = true },
+  { text = "Constant acceleration in every direction" },
+  { text = "Constant velocity in every direction" },
+  { text = "Zero velocity and zero acceleration" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the rotational cousin of momentum mentioned at the end of the course?"
+explanation = "Angular momentum is the rotational counterpart of linear momentum and drives the next course."
+options = [
+  { text = "Torque" },
+  { text = "Angular momentum", correct = true },
+  { text = "Kinetic energy" },
+  { text = "Moment of inertia" },
+]

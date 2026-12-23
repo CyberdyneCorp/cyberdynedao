@@ -1,0 +1,273 @@
+title = "Physical Chemistry & Thermodynamics — Basics"
+description = "The conceptual foundations of physical chemistry: the system/surroundings picture, internal energy and the first law, enthalpy and thermochemistry, entropy and the second law, and the Gibbs free energy that decides whether a reaction is spontaneous. Built around intuition with interactive plots and process diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "Systems, state functions & the first law"
+type = "text"
+duration = "11 min"
+body = "00-systems-state-functions-the-first-law.md"
+
+[[lessons]]
+title = "Quiz: Systems, state functions & the first law"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The first law of thermodynamics states that the change in internal energy equals:"
+explanation = "The first law is conservation of energy: dU = q + w."
+options = [
+  { text = "heat plus work, q + w", correct = true },
+  { text = "heat minus work, q - w, always" },
+  { text = "work alone" },
+  { text = "temperature times entropy" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a state function?"
+explanation = "U depends only on the state; heat and work are path quantities."
+options = [
+  { text = "internal energy U", correct = true },
+  { text = "heat q" },
+  { text = "work w" },
+  { text = "the path taken" },
+]
+
+[[lessons.quiz]]
+prompt = "For an ideal gas, internal energy depends only on:"
+explanation = "Ideal-gas internal energy is a function of temperature alone."
+options = [
+  { text = "temperature", correct = true },
+  { text = "pressure" },
+  { text = "volume" },
+  { text = "the container shape" },
+]
+
+[[lessons]]
+title = "Enthalpy & thermochemistry"
+type = "text"
+duration = "11 min"
+body = "02-enthalpy-thermochemistry.md"
+
+[[lessons]]
+title = "Quiz: Enthalpy & thermochemistry"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Enthalpy is defined as:"
+explanation = "Enthalpy H = U + pV accounts for expansion work at constant pressure."
+options = [
+  { text = "H = U + pV", correct = true },
+  { text = "H = U - TS" },
+  { text = "H = q - w" },
+  { text = "H = TS" },
+]
+
+[[lessons.quiz]]
+prompt = "A reaction with a negative enthalpy change is:"
+explanation = "Negative dH means heat is released: exothermic."
+options = [
+  { text = "exothermic, releasing heat", correct = true },
+  { text = "endothermic, absorbing heat" },
+  { text = "always non-spontaneous" },
+  { text = "at equilibrium by definition" },
+]
+
+[[lessons.quiz]]
+prompt = "Hess's law works because enthalpy is:"
+explanation = "Since H is a state function, reaction enthalpies add along any route."
+options = [
+  { text = "a state function, so dH is path independent", correct = true },
+  { text = "always negative" },
+  { text = "equal to the work done" },
+  { text = "proportional to entropy" },
+]
+
+[[lessons]]
+title = "Entropy & the second law"
+type = "text"
+duration = "12 min"
+body = "04-entropy-the-second-law.md"
+
+[[lessons]]
+title = "Quiz: Entropy & the second law"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Boltzmann's equation relates entropy to the number of microstates as:"
+explanation = "Entropy S = k_B ln W increases with the number of accessible microstates."
+options = [
+  { text = "S = k ln W", correct = true },
+  { text = "S = k W" },
+  { text = "S = W / k" },
+  { text = "S = k / ln W" },
+]
+
+[[lessons.quiz]]
+prompt = "The second law states that for an isolated system the total entropy:"
+explanation = "Total entropy of the universe never decreases for a spontaneous process."
+options = [
+  { text = "never decreases", correct = true },
+  { text = "always decreases" },
+  { text = "stays exactly constant" },
+  { text = "equals the enthalpy" },
+]
+
+[[lessons.quiz]]
+prompt = "Higher entropy corresponds to:"
+explanation = "More microstates W means higher entropy."
+options = [
+  { text = "more accessible microstates", correct = true },
+  { text = "fewer microstates" },
+  { text = "lower temperature always" },
+  { text = "zero heat exchange" },
+]
+
+[[lessons]]
+title = "Gibbs free energy & spontaneity"
+type = "text"
+duration = "12 min"
+body = "06-gibbs-free-energy-spontaneity.md"
+
+[[lessons]]
+title = "Quiz: Gibbs free energy & spontaneity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Gibbs free energy is defined as:"
+explanation = "G = H - TS, so dG = dH - T dS at constant T."
+options = [
+  { text = "G = H - TS", correct = true },
+  { text = "G = U + pV" },
+  { text = "G = q + w" },
+  { text = "G = TS - H" },
+]
+
+[[lessons.quiz]]
+prompt = "At constant temperature and pressure, a process is spontaneous when:"
+explanation = "Negative Gibbs energy change means spontaneous at constant T, p."
+options = [
+  { text = "dG < 0", correct = true },
+  { text = "dG > 0" },
+  { text = "dG = 0" },
+  { text = "dH > 0" },
+]
+
+[[lessons.quiz]]
+prompt = "An endothermic reaction with positive dS becomes spontaneous:"
+explanation = "The -T dS term wins above T = dH/dS, making dG negative."
+options = [
+  { text = "above the temperature dH/dS", correct = true },
+  { text = "only at absolute zero" },
+  { text = "at any temperature" },
+  { text = "never" },
+]
+
+[[lessons]]
+title = "Temperature, heat capacity & the Boltzmann distribution"
+type = "text"
+duration = "11 min"
+body = "08-temperature-heat-capacity-the-boltzmann-distribution.md"
+
+[[lessons]]
+title = "Quiz: Temperature, heat capacity & the Boltzmann distribution"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Temperature is best understood as a measure of:"
+explanation = "Temperature reflects average molecular energy, not total heat content."
+options = [
+  { text = "the average thermal energy per molecule", correct = true },
+  { text = "the total amount of heat stored" },
+  { text = "the entropy of the system" },
+  { text = "the number of molecules" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Boltzmann distribution, the population of a level at fixed T:"
+explanation = "Population scales as exp(-energy/kT), decaying with level energy."
+options = [
+  { text = "decreases exponentially with its energy", correct = true },
+  { text = "increases with its energy" },
+  { text = "is independent of its energy" },
+  { text = "is zero for all excited levels" },
+]
+
+[[lessons.quiz]]
+prompt = "Larger, more complex molecules tend to have:"
+explanation = "More vibrational and rotational modes store more energy per kelvin."
+options = [
+  { text = "larger heat capacities, with more modes to store energy", correct = true },
+  { text = "zero heat capacity" },
+  { text = "smaller heat capacities" },
+  { text = "heat capacity independent of structure" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which statement about the first law is correct?"
+explanation = "dU = q + w; U is a state function while q and w are path quantities."
+options = [
+  { text = "dU = q + w, energy is conserved", correct = true },
+  { text = "heat is always converted entirely to work" },
+  { text = "internal energy depends on the path" },
+  { text = "work is a state function" },
+]
+
+[[lessons.quiz]]
+prompt = "At constant pressure, the heat exchanged equals:"
+explanation = "q_p = dH at constant pressure."
+options = [
+  { text = "the enthalpy change dH", correct = true },
+  { text = "the entropy change" },
+  { text = "the Gibbs energy change" },
+  { text = "zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Which combination guarantees a spontaneous reaction at all temperatures?"
+explanation = "With dH negative and dS positive, dG = dH - T dS is negative for all T."
+options = [
+  { text = "dH < 0 and dS > 0", correct = true },
+  { text = "dH > 0 and dS < 0" },
+  { text = "dH > 0 and dS > 0" },
+  { text = "dH < 0 and dS < 0" },
+]
+
+[[lessons.quiz]]
+prompt = "Entropy increases when a system moves toward a state with:"
+explanation = "S = k ln W rises with the number of microstates."
+options = [
+  { text = "more accessible microstates", correct = true },
+  { text = "fewer microstates" },
+  { text = "lower temperature only" },
+  { text = "no heat exchange" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is the correct definition of Gibbs free energy?"
+explanation = "G = H - TS combines enthalpy and entropy into one spontaneity criterion."
+options = [
+  { text = "G = H - TS", correct = true },
+  { text = "G = U + pV" },
+  { text = "G = H + TS" },
+  { text = "G = TS - U" },
+]
+
+[[lessons.quiz]]
+prompt = "The Boltzmann factor exp(-energy/kT) describes:"
+explanation = "It gives the relative population of a level in thermal equilibrium."
+options = [
+  { text = "the relative population of an energy level at temperature T", correct = true },
+  { text = "the total internal energy" },
+  { text = "the reaction rate constant directly" },
+  { text = "the heat capacity" },
+]

@@ -1,0 +1,263 @@
+title = "Robotics — Dynamics, Trajectories & Control"
+description = "From geometry to motion: Denavit-Hartenberg parameters for 3D arms, manipulator dynamics (M, C, g), trajectory generation, and feedback control (PID and computed torque). Interactive trajectory and control plots, with MATLAB and Python (NumPy) code."
+level = "Advanced"
+
+[[lessons]]
+title = "DH parameters & 3D forward kinematics"
+type = "text"
+duration = "13 min"
+body = "00-dh-parameters-3d-forward-kinematics.md"
+
+[[lessons]]
+title = "Quiz: DH parameters & 3D forward kinematics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many numbers does the Denavit-Hartenberg convention use to describe the step from one link frame to the next?"
+explanation = "DH describes each link-to-link step with four numbers: joint angle, link offset, link length, and link twist."
+options = [
+  { text = "Two" },
+  { text = "Three" },
+  { text = "Four", correct = true },
+  { text = "Six" },
+]
+
+[[lessons.quiz]]
+prompt = "Which four quantities make up a Denavit-Hartenberg parameter set for a link?"
+explanation = "The DH parameters are theta (joint angle), d (link offset), a (link length), and alpha (link twist)."
+options = [
+  { text = "joint angle, link offset, link length, link twist", correct = true },
+  { text = "mass, inertia, length, twist" },
+  { text = "position, velocity, acceleration, jerk" },
+  { text = "Kp, Ki, Kd, and the setpoint" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the full forward kinematics of an n-joint arm built from the per-link DH transforms?"
+explanation = "Each DH step becomes a homogeneous transform Ti, and the full FK is their product T1 T2 ... Tn."
+options = [
+  { text = "By adding the transforms together" },
+  { text = "By multiplying them in order, T = T1 T2 ... Tn", correct = true },
+  { text = "By inverting each transform and summing them" },
+  { text = "By taking the determinant of each transform" },
+]
+
+[[lessons]]
+title = "Manipulator dynamics"
+type = "text"
+duration = "13 min"
+body = "02-manipulator-dynamics.md"
+
+[[lessons]]
+title = "Quiz: Manipulator dynamics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the equation of motion M(q) qddot + C(q,qdot) qdot + g(q) = tau, what does the matrix M represent?"
+explanation = "M is the configuration-dependent inertia matrix; C captures Coriolis and centrifugal effects and g is gravity."
+options = [
+  { text = "the configuration-dependent inertia matrix", correct = true },
+  { text = "the Coriolis and centrifugal effects" },
+  { text = "the gravity vector" },
+  { text = "the joint torques" },
+]
+
+[[lessons.quiz]]
+prompt = "What torque does a single link held out horizontally require against gravity?"
+explanation = "A link held out horizontally needs torque tau = m g ell cos(theta), and it swings like a pendulum if released."
+options = [
+  { text = "zero, because gravity does no work horizontally" },
+  { text = "m g ell cos(theta)", correct = true },
+  { text = "Kp times the position error" },
+  { text = "the determinant of the Jacobian" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is dynamics needed in addition to kinematics?"
+explanation = "Kinematics ignores mass, so dynamics is what you need to size motors, simulate the robot, and build model-based controllers."
+options = [
+  { text = "to size motors, simulate the robot, and build model-based controllers", correct = true },
+  { text = "to compute the reachable workspace annulus" },
+  { text = "to count the number of inverse-kinematics solutions" },
+  { text = "to attach a coordinate frame to each link" },
+]
+
+[[lessons]]
+title = "Trajectory generation"
+type = "text"
+duration = "12 min"
+body = "04-trajectory-generation.md"
+
+[[lessons]]
+title = "Quiz: Trajectory generation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why can you not simply command a target joint angle directly?"
+explanation = "Commanding a target angle directly demands infinite acceleration, so a smooth time profile is used instead."
+options = [
+  { text = "because it would demand infinite acceleration", correct = true },
+  { text = "because the Jacobian would become singular" },
+  { text = "because gravity would cancel the motion" },
+  { text = "because the inertia matrix is not invertible" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the normalised cubic (smoothstep) trajectory that meets zero-velocity boundary conditions?"
+explanation = "The cubic smoothstep q(s) = q0 + (qf - q0)(3s^2 - 2s^3) meets zero-velocity boundary conditions over 0 <= s <= 1."
+options = [
+  { text = "q(s) = q0 + (qf - q0)(3s^2 - 2s^3)", correct = true },
+  { text = "q(s) = q0 + (qf - q0) s" },
+  { text = "q(s) = q0 cos(s) + qf sin(s)" },
+  { text = "q(s) = q0 + (qf - q0) exp(-s)" },
+]
+
+[[lessons.quiz]]
+prompt = "Which profile is common for long moves at a speed limit?"
+explanation = "For long moves at a speed limit a trapezoidal velocity profile that accelerates, cruises, then decelerates is common."
+options = [
+  { text = "a constant-jerk profile" },
+  { text = "a trapezoidal velocity profile: accelerate, cruise, decelerate", correct = true },
+  { text = "a step input straight to the target" },
+  { text = "a sinusoidal torque profile" },
+]
+
+[[lessons]]
+title = "Control: PID & computed torque"
+type = "text"
+duration = "13 min"
+body = "06-control-pid-computed-torque.md"
+
+[[lessons]]
+title = "Quiz: Control: PID & computed torque"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the PID law tau = Kp e + Ki integral(e) + Kd edot, what does the Kd (derivative) term do?"
+explanation = "The derivative term Kd damps oscillation, while Kp pulls toward the target and Ki erases steady-state error."
+options = [
+  { text = "pulls the joint toward the target" },
+  { text = "damps oscillation", correct = true },
+  { text = "erases steady-state error" },
+  { text = "cancels the gravity torque" },
+]
+
+[[lessons.quiz]]
+prompt = "Which PID term erases steady-state error?"
+explanation = "The integral term Ki erases steady-state error by accumulating the error over time."
+options = [
+  { text = "the proportional term Kp" },
+  { text = "the derivative term Kd" },
+  { text = "the integral term Ki", correct = true },
+  { text = "the feed-forward gravity term" },
+]
+
+[[lessons.quiz]]
+prompt = "What does computed-torque control use to achieve high performance?"
+explanation = "Computed-torque control uses the dynamics M, C, g to cancel nonlinearities and feed-forward the torque the trajectory needs, leaving PID a small error to clean up."
+options = [
+  { text = "only a very large proportional gain" },
+  { text = "the dynamics M, C, g to cancel nonlinearities and feed-forward the needed torque", correct = true },
+  { text = "the Denavit-Hartenberg table of the arm" },
+  { text = "a trapezoidal velocity profile alone" },
+]
+
+[[lessons]]
+title = "Lab: trajectory + Jacobian velocity"
+type = "code"
+duration = "12 min"
+body = "08-lab-trajectory-jacobian-velocity.md"
+
+[[lessons]]
+title = "Quiz: Lab: trajectory + Jacobian velocity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how is the cubic trajectory value q computed for a normalised time s?"
+explanation = "The lab samples the smoothstep q = q0 + (qf - q0) * (3*s**2 - 2*s**3)."
+options = [
+  { text = "q0 + (qf - q0) * (3*s**2 - 2*s**3)", correct = true },
+  { text = "q0 + (qf - q0) * s" },
+  { text = "q0 * np.cos(s)" },
+  { text = "np.linalg.pinv(s)" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the lab report when det(J) goes to 0?"
+explanation = "Setting t2 = 0 makes the arm straight so det(J) goes to 0, a singularity where the arm loses a degree of freedom."
+options = [
+  { text = "that the arm is at a singularity having lost a DOF", correct = true },
+  { text = "that the trajectory has finished" },
+  { text = "that the inertia matrix is identity" },
+  { text = "that the PID gains are tuned" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lab compute the manipulability w?"
+explanation = "The lab prints manipulability w = sqrt(det(J @ J.T)), where a bigger value means more dexterous."
+options = [
+  { text = "sqrt(det(J @ J.T))", correct = true },
+  { text = "det(J) squared" },
+  { text = "the trace of J" },
+  { text = "the norm of qdot" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "How many numbers per link does the Denavit-Hartenberg convention use, and what is the full forward kinematics?"
+explanation = "DH uses four numbers per link and the full FK is the product T1 T2 ... Tn of the per-link homogeneous transforms."
+options = [
+  { text = "four numbers, with FK the product of per-link transforms", correct = true },
+  { text = "three numbers, with FK the sum of per-link transforms" },
+  { text = "six numbers, with FK the inverse of the first transform" },
+  { text = "two numbers, with FK the determinant of the chain" },
+]
+
+[[lessons.quiz]]
+prompt = "In the manipulator equation M qddot + C qdot + g = tau, which term captures gravity?"
+explanation = "g(q) is the gravity term; M is inertia, C is Coriolis and centrifugal, and tau are the joint torques."
+options = [
+  { text = "M, the inertia matrix" },
+  { text = "C, the Coriolis and centrifugal term" },
+  { text = "g, the gravity vector", correct = true },
+  { text = "tau, the joint torques" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a cubic (smoothstep) trajectory preferred over commanding the target angle directly?"
+explanation = "Commanding the angle directly demands infinite acceleration; the cubic eases position in and out with finite acceleration and zero end velocities."
+options = [
+  { text = "it gives finite acceleration and zero velocity at the ends", correct = true },
+  { text = "it reaches the target faster than any other profile" },
+  { text = "it makes the Jacobian invertible" },
+  { text = "it removes the need for any control loop" },
+]
+
+[[lessons.quiz]]
+prompt = "In a PID controller, which gains damp oscillation and erase steady-state error respectively?"
+explanation = "Kd (derivative) damps oscillation and Ki (integral) erases steady-state error, while Kp pulls toward the target."
+options = [
+  { text = "Kp damps, Ki erases" },
+  { text = "Kd damps, Ki erases", correct = true },
+  { text = "Ki damps, Kd erases" },
+  { text = "Kp damps, Kd erases" },
+]
+
+[[lessons.quiz]]
+prompt = "What characterises a singularity of the 2-link arm, as exercised in the lab?"
+explanation = "At a singularity (for example t2 = 0, arm straight) det(J) goes to 0 and the arm loses a degree of freedom."
+options = [
+  { text = "det(J) goes to 0 and the arm loses a degree of freedom", correct = true },
+  { text = "the inertia matrix M becomes singular" },
+  { text = "the integral gain Ki goes to infinity" },
+  { text = "the DH table gains an extra row" },
+]

@@ -1,0 +1,314 @@
+title = "Transcriptomics (RNA-Seq) — Intermediate"
+description = "The quantitative core of RNA-seq analysis. Count distributions and the negative binomial model, library normalization with median-of-ratios and TMM, differential expression with DESeq2 and edgeR, multiple-testing control, shrinkage and visualization. Hands-on statistical reasoning with interactive plots and pipeline diagrams."
+level = "Intermediate"
+
+[[lessons]]
+title = "Count distributions and overdispersion"
+type = "text"
+duration = "12 min"
+body = "00-count-distributions-and-overdispersion.md"
+
+[[lessons]]
+title = "Quiz: Count distributions and overdispersion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What relationship between mean and variance defines the Poisson distribution?"
+explanation = "Poisson has Var = mean, which holds for technical replicates."
+options = [
+  { text = "Variance equals the mean", correct = true },
+  { text = "Variance is always zero" },
+  { text = "Variance is the square of the mean" },
+  { text = "Variance is unrelated to the mean" },
+]
+
+[[lessons.quiz]]
+prompt = "What is overdispersion in RNA-seq counts?"
+explanation = "Across biological replicates, variance is larger than the mean."
+options = [
+  { text = "Biological variance exceeds the Poisson mean", correct = true },
+  { text = "Variance is smaller than the mean" },
+  { text = "Counts become negative" },
+  { text = "All genes have identical counts" },
+]
+
+[[lessons.quiz]]
+prompt = "In the negative binomial, what happens as dispersion alpha approaches zero?"
+explanation = "Var = mu + alpha*mu^2 reduces to Var = mu when alpha -> 0."
+options = [
+  { text = "It collapses to the Poisson distribution", correct = true },
+  { text = "Variance grows without bound" },
+  { text = "The mean becomes infinite" },
+  { text = "Counts become continuous" },
+]
+
+[[lessons]]
+title = "Normalization for differential expression"
+type = "text"
+duration = "12 min"
+body = "02-normalization-for-differential-expression.md"
+
+[[lessons]]
+title = "Quiz: Normalization for differential expression"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do DE tools use composition-aware normalization instead of plain CPM?"
+explanation = "Highly expressed genes steal reads, distorting naive scaling."
+options = [
+  { text = "A few dominant genes can bias simple per-million scaling", correct = true },
+  { text = "CPM cannot be computed from counts" },
+  { text = "Gene length is irrelevant to CPM" },
+  { text = "Libraries always have identical composition" },
+]
+
+[[lessons.quiz]]
+prompt = "How does DESeq2 compute a sample's size factor?"
+explanation = "The median-of-ratios method is robust to a few variable genes."
+options = [
+  { text = "Median of each gene's ratio to the geometric mean across samples", correct = true },
+  { text = "Mean of all raw counts" },
+  { text = "Maximum count in the sample" },
+  { text = "Total reads divided by gene length" },
+]
+
+[[lessons.quiz]]
+prompt = "What does edgeR's TMM method estimate?"
+explanation = "TMM = trimmed mean of M-values, excluding extreme genes."
+options = [
+  { text = "A scaling factor from trimmed log-ratios of counts", correct = true },
+  { text = "The gene length of each transcript" },
+  { text = "The number of PCR cycles used" },
+  { text = "The adapter sequence" },
+]
+
+[[lessons]]
+title = "Differential expression with DESeq2 and edgeR"
+type = "text"
+duration = "13 min"
+body = "04-differential-expression-with-deseq2-and-edger.md"
+
+[[lessons]]
+title = "Quiz: Differential expression with DESeq2 and edgeR"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What statistical model do DESeq2 and edgeR fit per gene?"
+explanation = "Both fit an NB GLM with a size-factor offset."
+options = [
+  { text = "A negative binomial generalized linear model", correct = true },
+  { text = "A simple linear regression on raw CPM" },
+  { text = "A Poisson model with no dispersion" },
+  { text = "A logistic classifier" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the beta1 coefficient in the GLM represent?"
+explanation = "beta1 multiplies the condition indicator, giving the log2FC."
+options = [
+  { text = "The log2 fold change between conditions", correct = true },
+  { text = "The sequencing depth" },
+  { text = "The gene length" },
+  { text = "The intercept baseline" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do these tools shrink per-gene dispersion toward a fitted trend?"
+explanation = "Empirical Bayes shrinkage stabilizes low-replicate experiments."
+options = [
+  { text = "Per-gene estimates are unreliable with few replicates", correct = true },
+  { text = "To make all genes have identical dispersion" },
+  { text = "To remove the need for replicates" },
+  { text = "To increase the number of false positives" },
+]
+
+[[lessons]]
+title = "Multiple testing and the false discovery rate"
+type = "text"
+duration = "11 min"
+body = "06-multiple-testing-and-the-false-discovery-rate.md"
+
+[[lessons]]
+title = "Quiz: Multiple testing and the false discovery rate"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is multiple-testing correction essential in RNA-seq?"
+explanation = "At p<0.05 across 20,000 genes, ~1,000 false hits are expected by chance."
+options = [
+  { text = "Testing thousands of genes yields many false positives at p<0.05", correct = true },
+  { text = "Genes are tested only one at a time" },
+  { text = "p-values are always exactly zero" },
+  { text = "Counts are never random" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the false discovery rate control?"
+explanation = "FDR is a proportion among discoveries, unlike family-wise error."
+options = [
+  { text = "The expected proportion of false positives among called genes", correct = true },
+  { text = "The probability of any single false positive" },
+  { text = "The total number of genes tested" },
+  { text = "The sequencing error rate" },
+]
+
+[[lessons.quiz]]
+prompt = "Which procedure is the standard FDR control in RNA-seq?"
+explanation = "BH yields adjusted p-values (q-values) controlling FDR."
+options = [
+  { text = "Benjamini-Hochberg", correct = true },
+  { text = "Bonferroni" },
+  { text = "Tukey's HSD" },
+  { text = "Chi-square goodness of fit" },
+]
+
+[[lessons]]
+title = "Visualizing results: MA, volcano and PCA"
+type = "text"
+duration = "11 min"
+body = "08-visualizing-results-ma-volcano-and-pca.md"
+
+[[lessons]]
+title = "Quiz: Visualizing results: MA, volcano and PCA"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an MA plot display?"
+explanation = "M = log2FC on y, A = mean expression on x."
+options = [
+  { text = "Log2 fold change versus mean expression", correct = true },
+  { text = "p-value versus gene length" },
+  { text = "Read length versus GC content" },
+  { text = "Sample versus batch only" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the axes of a volcano plot?"
+explanation = "Significant large-effect genes sit in the upper corners."
+options = [
+  { text = "Log2 fold change versus -log10 p-value", correct = true },
+  { text = "Mean expression versus dispersion" },
+  { text = "PC1 versus PC2" },
+  { text = "Count versus gene length" },
+]
+
+[[lessons.quiz]]
+prompt = "What is PCA on variance-stabilized counts mainly used to check?"
+explanation = "PCA/clustering is a key QC for detecting batch effects."
+options = [
+  { text = "Whether samples group by biology rather than batch", correct = true },
+  { text = "The exact fold change of each gene" },
+  { text = "The adapter contamination level" },
+  { text = "The poly(A) tail length" },
+]
+
+[[lessons]]
+title = "From gene lists to biology: an overview"
+type = "text"
+duration = "10 min"
+body = "10-from-gene-lists-to-biology-an-overview.md"
+
+[[lessons]]
+title = "Quiz: From gene lists to biology: an overview"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What test underlies over-representation analysis (ORA)?"
+explanation = "ORA asks if a category is enriched in the significant set."
+options = [
+  { text = "Hypergeometric / Fisher's exact test on the significant gene set", correct = true },
+  { text = "A negative binomial GLM" },
+  { text = "Principal component analysis" },
+  { text = "A t-test on raw counts" },
+]
+
+[[lessons.quiz]]
+prompt = "How does GSEA differ from ORA?"
+explanation = "GSEA detects sets clustered toward the top or bottom of the ranking."
+options = [
+  { text = "It uses the whole ranked list, catching coordinated modest changes", correct = true },
+  { text = "It ignores gene rankings entirely" },
+  { text = "It only works on a single gene" },
+  { text = "It requires no gene sets" },
+]
+
+[[lessons.quiz]]
+prompt = "What kinds of annotated categories are commonly tested for enrichment?"
+explanation = "GO and KEGG describe functions and pathways."
+options = [
+  { text = "GO terms and KEGG pathways", correct = true },
+  { text = "FASTQ quality scores" },
+  { text = "Flow-cell lane numbers" },
+  { text = "Adapter sequences" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What distribution is standard for modeling RNA-seq counts across biological replicates?"
+explanation = "NB adds a dispersion term to handle overdispersion."
+options = [
+  { text = "Negative binomial", correct = true },
+  { text = "Normal" },
+  { text = "Uniform" },
+  { text = "Exponential" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method is DESeq2's normalization?"
+explanation = "DESeq2 uses median-of-ratios size factors; edgeR uses TMM."
+options = [
+  { text = "Median of ratios", correct = true },
+  { text = "TMM" },
+  { text = "Quantile normalization" },
+  { text = "Z-scoring" },
+]
+
+[[lessons.quiz]]
+prompt = "What does an FDR-adjusted p-value (q-value) of 0.05 mean?"
+explanation = "FDR is a proportion among discoveries."
+options = [
+  { text = "About 5% of the genes called significant are expected to be false", correct = true },
+  { text = "Exactly one gene is a false positive" },
+  { text = "5% of all reads are errors" },
+  { text = "The fold change is 5%" },
+]
+
+[[lessons.quiz]]
+prompt = "Why apply fold-change shrinkage (lfcShrink) before an MA plot?"
+explanation = "Shrinkage stabilizes estimates for low-expression genes."
+options = [
+  { text = "Low-count genes otherwise show inflated, noisy fold changes", correct = true },
+  { text = "It removes all significant genes" },
+  { text = "It converts counts to TPM" },
+  { text = "It increases sequencing depth" },
+]
+
+[[lessons.quiz]]
+prompt = "What does empirical Bayes dispersion shrinkage achieve?"
+explanation = "Per-gene estimates are pulled toward the fitted trend."
+options = [
+  { text = "More stable estimates in low-replicate experiments", correct = true },
+  { text = "Identical dispersion for all genes always" },
+  { text = "Removal of the need for normalization" },
+  { text = "Conversion to a Poisson model" },
+]
+
+[[lessons.quiz]]
+prompt = "GSEA's significance is typically assessed by what?"
+explanation = "Permutation builds a null for the enrichment score."
+options = [
+  { text = "Permutation of labels or genes", correct = true },
+  { text = "A single t-test" },
+  { text = "Reading the raw p-values directly" },
+  { text = "Counting exon-exon junctions" },
+]

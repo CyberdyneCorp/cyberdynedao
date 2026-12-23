@@ -1,0 +1,181 @@
+title = "Kubernetes — Basics"
+description = "Container orchestration from the ground up: what a cluster is, the core objects (Pods, Deployments), exposing apps with Services, and driving it all with kubectl."
+level = "Beginner"
+
+[[lessons]]
+title = "Why Kubernetes?"
+type = "text"
+duration = "8 min"
+body = "00-why-kubernetes.md"
+
+[[lessons]]
+title = "Quiz: Why Kubernetes?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does Kubernetes differ from plain Docker according to the lesson?"
+explanation = "Docker runs containers on one machine while Kubernetes runs them across a fleet and keeps them running."
+options = [
+  { text = "It runs containers on a single machine only" },
+  { text = "It runs containers across a fleet of machines and keeps them running", correct = true },
+  { text = "It replaces containers with virtual machines" },
+  { text = "It builds container images faster than Docker" },
+]
+
+[[lessons.quiz]]
+prompt = "What two parts make up a Kubernetes cluster as described?"
+explanation = "A cluster is a set of nodes plus a control plane that decides what runs where."
+options = [
+  { text = "A registry and a build server" },
+  { text = "A hypervisor and guest operating systems" },
+  { text = "A set of nodes (machines) plus a control plane that decides what runs where", correct = true },
+  { text = "A load balancer and a single Pod" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you tell Kubernetes what you want running?"
+explanation = "You describe the desired state in YAML and Kubernetes continuously reconciles reality to match it."
+options = [
+  { text = "You describe the desired state in YAML and K8s reconciles reality to match it", correct = true },
+  { text = "You manually start each container on every node by hand" },
+  { text = "You edit the kernel configuration directly" },
+  { text = "You write imperative shell scripts that run on a timer" },
+]
+
+[[lessons]]
+title = "Pods, Deployments & ReplicaSets"
+type = "text"
+duration = "10 min"
+body = "02-pods-deployments-replicasets.md"
+
+[[lessons]]
+title = "Quiz: Pods, Deployments & ReplicaSets"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the smallest deployable unit in Kubernetes?"
+explanation = "A Pod is the smallest deployable unit, holding one or a few tightly-coupled containers that share a network and storage."
+options = [
+  { text = "A ReplicaSet" },
+  { text = "A Deployment" },
+  { text = "A Pod - one or a few tightly-coupled containers sharing network and storage", correct = true },
+  { text = "A Service" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Deployment create to keep N identical Pods running?"
+explanation = "A Deployment manages Pods by creating a ReplicaSet that keeps N identical Pods running and handles rolling updates."
+options = [
+  { text = "A Service" },
+  { text = "A ReplicaSet", correct = true },
+  { text = "A ConfigMap" },
+  { text = "A namespace" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens when you delete a Pod managed by a Deployment?"
+explanation = "Deleting a Pod triggers the Deployment to immediately recreate it, which is self-healing."
+options = [
+  { text = "The Deployment is also deleted" },
+  { text = "Nothing replaces it until you re-apply the YAML" },
+  { text = "The Deployment immediately recreates it, demonstrating self-healing", correct = true },
+  { text = "The whole cluster restarts" },
+]
+
+[[lessons]]
+title = "Services & kubectl"
+type = "text"
+duration = "9 min"
+body = "04-services-kubectl.md"
+
+[[lessons]]
+title = "Quiz: Services & kubectl"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do Pods need a Service in front of them?"
+explanation = "Pods are ephemeral and get new IPs when recreated, so a Service gives a stable name and address and load-balances across them."
+options = [
+  { text = "Pods cannot run more than one container without a Service" },
+  { text = "Pods are ephemeral and get new IPs when recreated, so a Service gives a stable name and address", correct = true },
+  { text = "A Service is required to build the container image" },
+  { text = "Without a Service a Pod cannot read its logs" },
+]
+
+[[lessons.quiz]]
+prompt = "Which Service type is reachable only inside the cluster and is the default?"
+explanation = "ClusterIP is the default Service type and is reachable only inside the cluster."
+options = [
+  { text = "ClusterIP", correct = true },
+  { text = "NodePort" },
+  { text = "LoadBalancer" },
+  { text = "Ingress" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the kubectl logs command with -f do?"
+explanation = "kubectl logs <pod> -f streams the Pod's logs."
+options = [
+  { text = "It deletes the Pod's logs" },
+  { text = "It streams a Pod's logs", correct = true },
+  { text = "It creates resources from a YAML file" },
+  { text = "It opens an interactive shell in the Pod" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "What core model makes Kubernetes restart crashed containers and reschedule them when a machine dies?"
+explanation = "Kubernetes uses a declarative, self-healing model that continuously reconciles reality to match the desired state."
+options = [
+  { text = "Imperative scripting run on each node" },
+  { text = "A declarative, self-healing model that reconciles reality to the desired state", correct = true },
+  { text = "Manual operator intervention for every failure" },
+  { text = "Virtual machine snapshots taken on a schedule" },
+]
+
+[[lessons.quiz]]
+prompt = "Which object manages Pods by creating a ReplicaSet and handling rolling updates?"
+explanation = "A Deployment manages Pods by creating a ReplicaSet and handling rolling updates."
+options = [
+  { text = "A Service" },
+  { text = "A Deployment", correct = true },
+  { text = "A ClusterIP" },
+  { text = "A node" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you scale a Deployment named web to five replicas?"
+explanation = "kubectl scale deployment/web --replicas=5 sets the Deployment to five Pods."
+options = [
+  { text = "kubectl scale deployment/web --replicas=5", correct = true },
+  { text = "kubectl logs deployment/web --replicas=5" },
+  { text = "kubectl describe deployment/web --replicas=5" },
+  { text = "docker run -d --replicas=5 web" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Service do for the set of Pods it targets?"
+explanation = "A Service gives a stable name and address and load-balances across the Pods matching its selector."
+options = [
+  { text = "It builds their container images" },
+  { text = "It gives a stable name and address and load-balances across the matching Pods", correct = true },
+  { text = "It stores their persistent data" },
+  { text = "It runs them on a single dedicated node" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is kubectl apply described as declarative?"
+explanation = "kubectl apply is declarative because re-applying converges the cluster to the manifest file's state."
+options = [
+  { text = "It only works the first time and errors on re-runs" },
+  { text = "Re-applying converges the cluster to the file's desired state", correct = true },
+  { text = "It deletes all resources before creating new ones" },
+  { text = "It requires manual confirmation for every change" },
+]

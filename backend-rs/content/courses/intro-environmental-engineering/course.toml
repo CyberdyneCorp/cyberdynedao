@@ -1,0 +1,477 @@
+title = "Introduction to Environmental Engineering"
+description = "An orientation to environmental engineering before the specialist courses: what environmental engineers do across water, air, waste and climate, the major problems the field solves, the regulatory landscape and professional ethics, sustainability and the SDGs, and the modern data, GIS, modeling and AI toolkit - with real design equations, standards tables and a diagram in every lesson."
+level = "Beginner"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the core purpose of environmental engineering?"
+explanation = "The field exists to safeguard public health and ecosystems using engineering across water, air, waste and climate."
+options = [
+  { text = "Designing highways and bridges" },
+  { text = "Applying science and engineering to protect human health and the environment - water, air, waste and climate", correct = true },
+  { text = "Writing environmental novels" },
+  { text = "Selling carbon credits only" },
+]
+
+[[lessons.quiz]]
+prompt = "How does this course relate to the specialist courses in the track?"
+explanation = "Learn the map first (this course), then the specialist courses make sense in context."
+options = [
+  { text = "It replaces them" },
+  { text = "It is the big-picture overview that shows where each topic fits, before the specialist deep dives", correct = true },
+  { text = "It only covers laboratory chemistry" },
+  { text = "It is unrelated to the other courses" },
+]
+
+[[lessons]]
+title = "History and scope of environmental engineering"
+type = "text"
+duration = "9 min"
+body = "02-history-and-scope-of-environmental-engineering.md"
+
+[[lessons]]
+title = "Quiz: History and scope of environmental engineering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "From which older discipline did environmental engineering grow?"
+explanation = "Sanitary engineering (clean water, sewerage) proved infrastructure protects public health and became the field's foundation."
+options = [
+  { text = "Aerospace engineering" },
+  { text = "Sanitary engineering - the 19th century fight against waterborne disease with sewers and safe water supply", correct = true },
+  { text = "Software engineering" },
+  { text = "Mining engineering" },
+]
+
+[[lessons.quiz]]
+prompt = "What did John Snow's 1854 cholera investigation demonstrate?"
+explanation = "Tracing the outbreak to a single pump tied disease to water infrastructure, the founding insight of sanitary engineering."
+options = [
+  { text = "That cholera spreads only through the air" },
+  { text = "That contaminated water infrastructure drives disease - linking a water source to an outbreak", correct = true },
+  { text = "That antibiotics cure cholera" },
+  { text = "That the field should focus on climate first" },
+]
+
+[[lessons.quiz]]
+prompt = "How has the scope of the field changed over time?"
+explanation = "Each era added a layer: sanitation, pollution control, sustainability and now climate, all within one discipline."
+options = [
+  { text = "It has narrowed to only drinking water" },
+  { text = "It widened from sanitation to pollution control, then sustainability, then climate - a broader mandate", correct = true },
+  { text = "It stopped changing after 1900" },
+  { text = "It abandoned water once air laws appeared" },
+]
+
+[[lessons]]
+title = "The major environmental problems"
+type = "text"
+duration = "10 min"
+body = "04-the-major-environmental-problems.md"
+
+[[lessons]]
+title = "Quiz: The major environmental problems"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the four families of environmental problems in this course?"
+explanation = "Water, air, waste and climate organise almost all environmental engineering work."
+options = [
+  { text = "Noise, light, heat, vibration" },
+  { text = "Water, air, waste, and climate", correct = true },
+  { text = "Soil, rock, metal, glass" },
+  { text = "Cost, schedule, scope, quality" },
+]
+
+[[lessons.quiz]]
+prompt = "What does BOD (biochemical oxygen demand) measure?"
+explanation = "BOD is the classic index of organic water pollution; it depletes dissolved oxygen aquatic life needs."
+options = [
+  { text = "The temperature of a river" },
+  { text = "How much dissolved oxygen microbes consume breaking down organic waste - high BOD starves water of oxygen", correct = true },
+  { text = "The amount of plastic in the ocean" },
+  { text = "The carbon footprint of a factory" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are the four problem families described as interlocking?"
+explanation = "The families connect, so engineers work across the web rather than treating each in isolation."
+options = [
+  { text = "They are actually the same problem" },
+  { text = "Actions in one affect others - a landfill leaks to water and emits methane to the climate, for example", correct = true },
+  { text = "They never interact" },
+  { text = "Only climate matters, the rest are ignorable" },
+]
+
+[[lessons]]
+title = "The environmental engineer's roles and ethics"
+type = "text"
+duration = "9 min"
+body = "06-the-environmental-engineer-s-roles-and-ethics.md"
+
+[[lessons]]
+title = "Quiz: The environmental engineer's roles and ethics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the first canon of engineering codes of ethics?"
+explanation = "Public safety and welfare come first; modern environmental codes add the environment and future generations explicitly."
+options = [
+  { text = "Maximise the client's profit" },
+  { text = "Hold paramount the safety, health and welfare of the public - extended to the environment and future generations", correct = true },
+  { text = "Finish every project under budget" },
+  { text = "Always use the newest technology" },
+]
+
+[[lessons.quiz]]
+prompt = "A client pressures you to omit a pollutant exceedance from a report. What does the ethics code require?"
+explanation = "Honest, complete reporting is non-negotiable; the public interest outranks the client's preference."
+options = [
+  { text = "Omit it, since the client pays" },
+  { text = "Report the data honestly and fully - hiding an exceedance violates the duty of honesty and public protection", correct = true },
+  { text = "Report it only if a colleague agrees" },
+  { text = "Delete the underlying measurements" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of these is a recognised role of environmental engineers?"
+explanation = "The roles cluster into design, assessment, operations, regulation and research."
+options = [
+  { text = "Only writing novels about nature" },
+  { text = "Design, assessment, operations, regulation and research across water, air, waste and climate systems", correct = true },
+  { text = "Exclusively trading stocks" },
+  { text = "Only teaching, never practising" },
+]
+
+[[lessons]]
+title = "Water resources and sanitation overview"
+type = "text"
+duration = "10 min"
+body = "08-water-resources-and-sanitation-overview.md"
+
+[[lessons]]
+title = "Quiz: Water resources and sanitation overview"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the urban water cycle, what happens between 'use' and returning water to a river?"
+explanation = "Collection then treatment (primary, secondary, sometimes tertiary) protects the receiving water before return."
+options = [
+  { text = "Nothing - used water goes straight back" },
+  { text = "Sewers collect it and wastewater treatment removes pollutants before discharge to a receiving water body", correct = true },
+  { text = "It is bottled and sold" },
+  { text = "It evaporates completely" },
+]
+
+[[lessons.quiz]]
+prompt = "A plant reduces BOD from 200 mg/L to 20 mg/L. What is the removal efficiency?"
+explanation = "E = (200 - 20) / 200 x 100 = 90 percent."
+options = [
+  { text = "20 percent" },
+  { text = "50 percent" },
+  { text = "90 percent", correct = true },
+  { text = "110 percent" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must drinking-water treatment meet a potability standard?"
+explanation = "Potability standards set health-based limits the treated water must satisfy before distribution."
+options = [
+  { text = "To make the water taste sweet" },
+  { text = "To ensure it is safe to drink - meeting health-based limits such as WHO guidelines or a national potability rule", correct = true },
+  { text = "Standards are optional decoration" },
+  { text = "To increase the water pressure" },
+]
+
+[[lessons]]
+title = "Pollution and its control"
+type = "text"
+duration = "10 min"
+body = "10-pollution-and-its-control.md"
+
+[[lessons]]
+title = "Quiz: Pollution and its control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between a point and a non-point source?"
+explanation = "Point = one identifiable outfall, easy to permit; non-point = diffuse and much harder to capture."
+options = [
+  { text = "Point sources are always larger" },
+  { text = "A point source discharges from an identifiable spot (a pipe or stack); a non-point source enters diffusely over a wide area, like farm runoff", correct = true },
+  { text = "Non-point sources are always illegal" },
+  { text = "There is no real difference" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the preferred first step in the pollution control hierarchy?"
+explanation = "Prevent first, then minimise/reuse, then treat, then dispose; end-of-pipe is the last resort."
+options = [
+  { text = "End-of-pipe treatment" },
+  { text = "Prevention or source reduction - changing the process so less pollutant forms in the first place", correct = true },
+  { text = "Safe disposal in a landfill" },
+  { text = "Diluting it in a river" },
+]
+
+[[lessons.quiz]]
+prompt = "A process removes 80 percent of a 500 mg/L stream. Using a mass balance, what is the outlet concentration?"
+explanation = "C_out = 500 x (1 - 0.80) = 100 mg/L."
+options = [
+  { text = "400 mg/L" },
+  { text = "100 mg/L", correct = true },
+  { text = "500 mg/L" },
+  { text = "0 mg/L" },
+]
+
+[[lessons]]
+title = "Environmental legislation and licensing"
+type = "text"
+duration = "10 min"
+body = "12-environmental-legislation-and-licensing.md"
+
+[[lessons]]
+title = "Quiz: Environmental legislation and licensing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the three-stage licensing model, which license authorises actually running the facility?"
+explanation = "LP approves location/concept, LI approves construction, LO authorises operation with monitoring and renewal."
+options = [
+  { text = "The preliminary license (LP)" },
+  { text = "The installation license (LI)" },
+  { text = "The operation license (LO), which carries monitoring conditions and is renewed periodically", correct = true },
+  { text = "No license is needed to operate" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the 'polluter pays' principle mean?"
+explanation = "The cost of prevention and remediation falls on whoever causes the pollution."
+options = [
+  { text = "The government pays for all cleanup" },
+  { text = "The party causing pollution bears the cost of preventing and remediating it", correct = true },
+  { text = "Pollution is always free to emit" },
+  { text = "Downstream users pay for upstream pollution" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of these is a set of Brazilian technical construction/testing norms an environmental engineer follows?"
+explanation = "ABNT NBR norms (e.g. NBR 7229 for septic tanks) specify how to build and test, alongside CONAMA limits and WHO/ISO guidance."
+options = [
+  { text = "ABNT NBR standards", correct = true },
+  { text = "The periodic table" },
+  { text = "The Kelvin scale" },
+  { text = "The metric prefixes" },
+]
+
+[[lessons]]
+title = "Sustainability and the Sustainable Development Goals"
+type = "text"
+duration = "9 min"
+body = "14-sustainability-and-the-sustainable-development-goals.md"
+
+[[lessons]]
+title = "Quiz: Sustainability and the Sustainable Development Goals"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the three pillars of sustainable development?"
+explanation = "People, planet and prosperity: a choice must be environmentally, socially and economically sound to be sustainable."
+options = [
+  { text = "Water, air, and soil" },
+  { text = "Environment, society, and economy - all three must hold", correct = true },
+  { text = "Past, present, and future" },
+  { text = "Design, build, operate" },
+]
+
+[[lessons.quiz]]
+prompt = "Which SDG is the heartland of environmental engineering?"
+explanation = "SDG 6 (clean water and sanitation) is the field's core, with SDG 11, 12 and 13 close behind."
+options = [
+  { text = "SDG 4 - quality education" },
+  { text = "SDG 6 - clean water and sanitation", correct = true },
+  { text = "SDG 8 - decent work" },
+  { text = "SDG 17 - partnerships" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a life cycle assessment (ISO 14040) evaluate?"
+explanation = "LCA tallies impacts across the entire life cycle so a green choice is green overall, not just at one stage."
+options = [
+  { text = "Only the manufacturing cost" },
+  { text = "Environmental impacts across a product's whole life, cradle to grave, so options are compared on total impact", correct = true },
+  { text = "Only the disposal step" },
+  { text = "Only the marketing claims" },
+]
+
+[[lessons]]
+title = "The modern toolkit"
+type = "text"
+duration = "10 min"
+body = "16-the-modern-toolkit.md"
+
+[[lessons]]
+title = "Quiz: The modern toolkit"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is GIS used for in environmental engineering?"
+explanation = "Environmental data is spatial; GIS analyses it by location to find, for example, who is downstream of a discharge."
+options = [
+  { text = "Compiling source code" },
+  { text = "Storing, mapping and analysing environmental data by location - overlaying spatial layers like watersheds and populations", correct = true },
+  { text = "Running the payroll" },
+  { text = "Editing photographs for reports only" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool is the standard model for a drinking-water distribution network?"
+explanation = "EPANET models water distribution; SWMM does stormwater, AERMOD air dispersion, MODFLOW groundwater."
+options = [
+  { text = "AERMOD" },
+  { text = "EPANET", correct = true },
+  { text = "MODFLOW" },
+  { text = "A word processor" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a 'digital twin' of a treatment plant?"
+explanation = "A digital twin mirrors the real plant in software so operators can simulate and optimise before acting."
+options = [
+  { text = "A second physical plant built next door" },
+  { text = "A live virtual replica fed by sensor data, used to optimise and test operation", correct = true },
+  { text = "A backup copy of the plant's paperwork" },
+  { text = "A photograph of the plant" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the course stress responsible, explainable AI?"
+explanation = "Outputs affecting public health and compliance must be trustworthy and transparent, not opaque."
+options = [
+  { text = "Because AI is banned in engineering" },
+  { text = "Because these models feed public-health and permit decisions, so they must be validated, transparent and monitored, not black boxes", correct = true },
+  { text = "Because explainable models are always more accurate" },
+  { text = "Because regulators dislike all software" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "In one sentence, what is environmental engineering?"
+explanation = "The field safeguards public health and ecosystems through engineering across the four problem families."
+options = [
+  { text = "Designing skyscrapers" },
+  { text = "Applying science and engineering to protect human health and the environment across water, air, waste and climate", correct = true },
+  { text = "A branch of accounting" },
+  { text = "Only the study of endangered species" },
+]
+
+[[lessons.quiz]]
+prompt = "From which discipline did the field grow, and what did it prove?"
+explanation = "Sanitary engineering (safe water, sewerage) is the foundation; it showed infrastructure saves lives."
+options = [
+  { text = "Aerospace - that rockets fly" },
+  { text = "Sanitary engineering - that clean water and sanitation infrastructure protect public health", correct = true },
+  { text = "Software - that code compiles" },
+  { text = "Finance - that markets clear" },
+]
+
+[[lessons.quiz]]
+prompt = "What does BOD indicate about water?"
+explanation = "High BOD means high organic load and low remaining oxygen for fish."
+options = [
+  { text = "Its temperature" },
+  { text = "Organic pollution - the dissolved oxygen microbes consume degrading the waste, which can starve aquatic life", correct = true },
+  { text = "Its electrical conductivity" },
+  { text = "Its carbon footprint" },
+]
+
+[[lessons.quiz]]
+prompt = "A treatment step cuts a pollutant from 300 mg/L to 60 mg/L. What is the removal efficiency?"
+explanation = "E = (300 - 60) / 300 x 100 = 80 percent."
+options = [
+  { text = "60 percent" },
+  { text = "80 percent", correct = true },
+  { text = "20 percent" },
+  { text = "240 percent" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the preferred first action in the pollution control hierarchy?"
+explanation = "Prevent, then minimise/reuse, then treat, then dispose."
+options = [
+  { text = "End-of-pipe treatment" },
+  { text = "Safe disposal" },
+  { text = "Prevention at the source, so less pollutant forms in the first place", correct = true },
+  { text = "Dilution in a river" },
+]
+
+[[lessons.quiz]]
+prompt = "Which license, in the three-stage model, authorises operating a facility with monitoring conditions?"
+explanation = "LP approves concept, LI approves construction, LO authorises operation and is renewed with monitoring."
+options = [
+  { text = "Preliminary license (LP)" },
+  { text = "Installation license (LI)" },
+  { text = "Operation license (LO)", correct = true },
+  { text = "No license is required" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the first canon of engineering ethics for the profession?"
+explanation = "Public safety and welfare - and the environment and future generations - come before the client's interest."
+options = [
+  { text = "Maximise client profit above all" },
+  { text = "Hold paramount the safety, health and welfare of the public, extended to the environment and future generations", correct = true },
+  { text = "Deliver every project early" },
+  { text = "Use the newest technology available" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the three pillars of sustainable development?"
+explanation = "A choice must be environmentally, socially and economically sound to be sustainable; SDG 6 anchors the field."
+options = [
+  { text = "Air, water, soil" },
+  { text = "Environment, society, and economy", correct = true },
+  { text = "Plan, build, operate" },
+  { text = "Local, national, global" },
+]
+
+[[lessons.quiz]]
+prompt = "Which set correctly pairs a model with its domain?"
+explanation = "EPANET water networks, SWMM stormwater, MODFLOW groundwater, AERMOD air dispersion."
+options = [
+  { text = "EPANET for payroll, SWMM for email" },
+  { text = "EPANET for water distribution, SWMM for stormwater, MODFLOW for groundwater, AERMOD for air dispersion", correct = true },
+  { text = "AERMOD for accounting, MODFLOW for graphics" },
+  { text = "All four model the same thing" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must AI used for environmental decisions be explainable and validated?"
+explanation = "Responsible, explainable AI is required because these outputs protect public health and inform compliance."
+options = [
+  { text = "Because regulators forbid all software" },
+  { text = "Because black-box models are always wrong" },
+  { text = "Because the outputs feed public-health and permit decisions, so they must be transparent, validated and monitored - not opaque black boxes", correct = true },
+  { text = "Because explainable models never need data" },
+]

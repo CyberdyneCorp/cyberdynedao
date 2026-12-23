@@ -1,0 +1,273 @@
+title = "Python Programming for Biologists — Basics"
+description = "Start from zero: why Python dominates modern biology, its core data types, strings as sequences, collections, and control flow. Concrete examples from molecular biology — counting nucleotides, computing GC content, transcribing DNA — so the syntax sticks because it solves a real problem."
+level = "Beginner"
+
+[[lessons]]
+title = "Why Python for biology"
+type = "text"
+duration = "9 min"
+body = "00-why-python-for-biology.md"
+
+[[lessons]]
+title = "Quiz: Why Python for biology"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which property best describes how Python defines code blocks?"
+explanation = "Python uses indentation rather than braces to delimit blocks."
+options = [
+  { text = "Indentation (whitespace)", correct = true },
+  { text = "Curly braces { }" },
+  { text = "Semicolons" },
+  { text = "BEGIN/END keywords" },
+]
+
+[[lessons.quiz]]
+prompt = "Which library is the standard toolkit for biological sequences in Python?"
+explanation = "Biopython provides Seq objects, SeqIO parsers and Entrez access."
+options = [
+  { text = "Biopython", correct = true },
+  { text = "Matplotlib" },
+  { text = "pandas" },
+  { text = "requests" },
+]
+
+[[lessons.quiz]]
+prompt = "Python is best described as which kind of language?"
+explanation = "You run Python without a separate compile step and never declare types."
+options = [
+  { text = "Interpreted and dynamically typed", correct = true },
+  { text = "Compiled and statically typed" },
+  { text = "Assembly-level" },
+  { text = "Markup, not a programming language" },
+]
+
+[[lessons]]
+title = "Numbers, strings & variables"
+type = "text"
+duration = "11 min"
+body = "02-numbers-strings-variables.md"
+
+[[lessons]]
+title = "Quiz: Numbers, strings & variables"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For DNA = 'ATGCGTAA', what does DNA[0:3] return?"
+explanation = "Slicing 0:3 takes indices 0,1,2 -> the start codon ATG."
+options = [
+  { text = "'ATG'", correct = true },
+  { text = "'TGC'" },
+  { text = "'ATGC'" },
+  { text = "'A'" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are Python strings well suited to representing DNA?"
+explanation = "Strings are immutable sequences supporting indexing, slicing and counting."
+options = [
+  { text = "They are immutable ordered sequences you can index and slice", correct = true },
+  { text = "They automatically translate to protein" },
+  { text = "They can only hold the letters A, C, G, T" },
+  { text = "They are mutable so you can edit bases in place" },
+]
+
+[[lessons.quiz]]
+prompt = "Which expression computes GC fraction of a string dna?"
+explanation = "GC fraction is the count of G plus C divided by total length."
+options = [
+  { text = "(dna.count('G') + dna.count('C')) / len(dna)", correct = true },
+  { text = "dna.count('G') + dna.count('C')" },
+  { text = "len(dna) / dna.count('GC')" },
+  { text = "dna.count('A') / len(dna)" },
+]
+
+[[lessons]]
+title = "Lists, tuples & dictionaries"
+type = "text"
+duration = "12 min"
+body = "04-lists-tuples-dictionaries.md"
+
+[[lessons]]
+title = "Quiz: Lists, tuples & dictionaries"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which collection is mutable and ordered?"
+explanation = "Lists are ordered and can be changed; tuples and strings are immutable."
+options = [
+  { text = "list", correct = true },
+  { text = "tuple" },
+  { text = "frozenset" },
+  { text = "str" },
+]
+
+[[lessons.quiz]]
+prompt = "A codon table mapping codons to amino acids is best stored as a:"
+explanation = "A dict maps keys (codons) to values (amino acids) with fast lookup."
+options = [
+  { text = "dictionary", correct = true },
+  { text = "list" },
+  { text = "tuple" },
+  { text = "integer" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the typical average time to look up a key in a dictionary?"
+explanation = "Dictionaries are hash maps giving average constant-time lookup."
+options = [
+  { text = "O(1) constant time", correct = true },
+  { text = "O(n) linear time" },
+  { text = "O(n^2)" },
+  { text = "O(log n)" },
+]
+
+[[lessons]]
+title = "Control flow: if, for, while"
+type = "text"
+duration = "12 min"
+body = "06-control-flow-if-for-while.md"
+
+[[lessons]]
+title = "Quiz: Control flow: if, for, while"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which loop is most natural for walking DNA codon by codon?"
+explanation = "A for loop with step 3 over range advances one codon per iteration."
+options = [
+  { text = "for i in range(0, len(dna)-2, 3)", correct = true },
+  { text = "while True with no break" },
+  { text = "for base in dna one base at a time" },
+  { text = "if/elif chain" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the % operator give for codon position, i % 3?"
+explanation = "% is modulo; i % 3 gives 0,1,2 cycling through frame positions."
+options = [
+  { text = "The remainder, identifying reading-frame position", correct = true },
+  { text = "Floor division" },
+  { text = "The quotient" },
+  { text = "A percentage as a float" },
+]
+
+[[lessons.quiz]]
+prompt = "Inside a loop, what does 'continue' do?"
+explanation = "continue jumps to the next iteration; break exits the loop."
+options = [
+  { text = "Skips the rest of the current iteration", correct = true },
+  { text = "Exits the loop entirely" },
+  { text = "Restarts the whole program" },
+  { text = "Pauses until input" },
+]
+
+[[lessons]]
+title = "Comprehensions & clean iteration"
+type = "text"
+duration = "10 min"
+body = "08-comprehensions-clean-iteration.md"
+
+[[lessons]]
+title = "Quiz: Comprehensions & clean iteration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does [s.upper() for s in seqs] produce?"
+explanation = "A list comprehension builds a new transformed list."
+options = [
+  { text = "A new list with each sequence uppercased", correct = true },
+  { text = "It modifies seqs in place" },
+  { text = "A single concatenated string" },
+  { text = "A dictionary" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you keep only reads of length >= 150 in a comprehension?"
+explanation = "The trailing if clause filters elements."
+options = [
+  { text = "[r for r in reads if len(r) >= 150]", correct = true },
+  { text = "[r for r in reads]" },
+  { text = "[len(r) for r in reads]" },
+  { text = "[r if r else 0 for r in reads]" },
+]
+
+[[lessons.quiz]]
+prompt = "Pairing two lists into a dict is idiomatically done with:"
+explanation = "zip walks both lists in lockstep; a dict comprehension builds the map."
+options = [
+  { text = "{g: e for g, e in zip(genes, expr)}", correct = true },
+  { text = "genes + expr" },
+  { text = "dict(genes)" },
+  { text = "[genes, expr]" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which Python type is immutable?"
+explanation = "Tuples cannot be changed after creation; lists, dicts and sets can."
+options = [
+  { text = "tuple", correct = true },
+  { text = "list" },
+  { text = "dict" },
+  { text = "set" },
+]
+
+[[lessons.quiz]]
+prompt = "What does true division '/' always return in Python 3?"
+explanation = "/ yields a float; // is floor division."
+options = [
+  { text = "A float", correct = true },
+  { text = "An int" },
+  { text = "A string" },
+  { text = "The remainder" },
+]
+
+[[lessons.quiz]]
+prompt = "For dna = 'ATGCGTAA', dna.count('G') equals:"
+explanation = "There are two G bases in ATGCGTAA."
+options = [
+  { text = "2", correct = true },
+  { text = "1" },
+  { text = "3" },
+  { text = "0" },
+]
+
+[[lessons.quiz]]
+prompt = "Which collection gives average O(1) key lookup?"
+explanation = "Dictionaries are hash maps with constant-time average lookup."
+options = [
+  { text = "dictionary", correct = true },
+  { text = "list" },
+  { text = "tuple" },
+  { text = "string" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement transcribes DNA to RNA by replacing T with U?"
+explanation = "replace swaps every T for U, mimicking transcription on a string."
+options = [
+  { text = "dna.replace('T', 'U')", correct = true },
+  { text = "dna.upper()" },
+  { text = "dna.count('T')" },
+  { text = "dna[::-1]" },
+]
+
+[[lessons.quiz]]
+prompt = "A list comprehension with an 'if' clause is used to:"
+explanation = "The if clause selects elements; the expression transforms them."
+options = [
+  { text = "Filter which elements are kept", correct = true },
+  { text = "Sort the list" },
+  { text = "Reverse the list" },
+  { text = "Convert it to a tuple" },
+]

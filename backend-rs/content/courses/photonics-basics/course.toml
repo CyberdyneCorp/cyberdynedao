@@ -1,0 +1,304 @@
+title = "Optoelectronics & Photonics — Basics"
+description = "Light from the ground up for engineers: photons, wavelength and energy, the EM spectrum and refractive index, reflection/refraction and total internal reflection, LEDs, photodetectors, and laser basics - with side-by-side MATLAB and Python, interactive plots, and a runnable spectrum/responsivity lab."
+level = "Beginner"
+
+[[lessons]]
+title = "Light fundamentals for engineers"
+type = "text"
+duration = "11 min"
+body = "00-light-fundamentals-for-engineers.md"
+
+[[lessons]]
+title = "Quiz: Light fundamentals for engineers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In vacuum, how are wavelength (lambda) and frequency (f) related to the speed of light c?"
+explanation = "In vacuum the wavelength and frequency multiply to the speed of light: c = lambda f, with c about 3e8 m/s."
+options = [
+  { text = "c = lambda + f" },
+  { text = "c = lambda * f", correct = true },
+  { text = "c = f / lambda" },
+  { text = "c = lambda / f" },
+]
+
+[[lessons.quiz]]
+prompt = "Using the engineer's rule E(eV) = 1240 / lambda(nm), how does photon energy change as wavelength gets shorter (toward the blue)?"
+explanation = "Shorter wavelength means higher frequency and more energetic photons, so E climbs as you move toward the blue."
+options = [
+  { text = "It stays constant regardless of wavelength" },
+  { text = "It decreases" },
+  { text = "It increases", correct = true },
+  { text = "It drops to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Inside a material with refractive index n, what happens to the speed of light?"
+explanation = "In a material light slows to v = c / n; a higher index means slower light and a shorter wavelength inside the material."
+options = [
+  { text = "It slows to v = c / n", correct = true },
+  { text = "It speeds up to v = c * n" },
+  { text = "It is unchanged at c" },
+  { text = "It becomes v = n / c" },
+]
+
+[[lessons]]
+title = "Reflection, refraction and guiding light"
+type = "text"
+duration = "12 min"
+body = "02-reflection-refraction-and-guiding-light.md"
+
+[[lessons]]
+title = "Quiz: Reflection, refraction and guiding light"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Snell's law n1 sin(theta1) = n2 sin(theta2) measures the angle theta from what reference?"
+explanation = "In Snell's law the angle theta is measured from the surface normal."
+options = [
+  { text = "The surface itself" },
+  { text = "The surface normal", correct = true },
+  { text = "The horizontal axis" },
+  { text = "The direction of the reflected ray" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the critical angle for total internal reflection equal to?"
+explanation = "The critical angle is theta_c = arcsin(n2/n1), beyond which light reflects completely back."
+options = [
+  { text = "arcsin(n1/n2)" },
+  { text = "arccos(n2/n1)" },
+  { text = "arcsin(n2/n1)", correct = true },
+  { text = "arctan(n1/n2)" },
+]
+
+[[lessons.quiz]]
+prompt = "How does an optical fiber trap light along its length?"
+explanation = "A high-index glass core surrounded by lower-index cladding keeps light bouncing by total internal reflection for kilometres."
+options = [
+  { text = "A high-index core surrounded by lower-index cladding causes total internal reflection", correct = true },
+  { text = "A low-index core surrounded by higher-index cladding" },
+  { text = "Mirrors coating the outside of the cladding" },
+  { text = "Absorbing the light and re-emitting it forward" },
+]
+
+[[lessons]]
+title = "LEDs and electroluminescence"
+type = "text"
+duration = "11 min"
+body = "04-leds-and-electroluminescence.md"
+
+[[lessons]]
+title = "Quiz: LEDs and electroluminescence"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An LED emits light through which process when current flows through its PN junction?"
+explanation = "An LED is a PN-junction diode that emits light by electroluminescence: electricity in, light out."
+options = [
+  { text = "Electroluminescence", correct = true },
+  { text = "The photoelectric effect" },
+  { text = "Stimulated emission" },
+  { text = "Total internal reflection" },
+]
+
+[[lessons.quiz]]
+prompt = "In a direct-bandgap LED, what sets the color of the emitted photon?"
+explanation = "Each recombination releases a photon whose energy equals the bandgap Eg, so the bandgap sets the color (lambda about 1240/Eg nm)."
+options = [
+  { text = "The series resistor value" },
+  { text = "The material's bandgap Eg", correct = true },
+  { text = "The forward current alone" },
+  { text = "The ambient temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should you never drive an LED directly from a voltage source?"
+explanation = "Current grows steeply past the forward voltage knee, so a tiny voltage change makes a huge current change; you set current with a series resistor or current driver."
+options = [
+  { text = "A tiny voltage change makes a huge current change past the forward knee", correct = true },
+  { text = "The LED would emit the wrong color" },
+  { text = "Voltage sources cannot supply enough power" },
+  { text = "It would lower the luminous efficacy permanently" },
+]
+
+[[lessons]]
+title = "Photodetectors and the photoelectric effect"
+type = "text"
+duration = "11 min"
+body = "06-photodetectors-and-the-photoelectric-effect.md"
+
+[[lessons]]
+title = "Quiz: Photodetectors and the photoelectric effect"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What underlying effect lets a photodetector turn light into electricity?"
+explanation = "The foundation is the photoelectric effect: a photon with enough energy frees an electron (explained by Einstein in 1905)."
+options = [
+  { text = "Electroluminescence" },
+  { text = "The photoelectric effect", correct = true },
+  { text = "Total internal reflection" },
+  { text = "Population inversion" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a PIN photodiode place an intrinsic layer between the P and N regions?"
+explanation = "The wide intrinsic (undoped) depletion region absorbs more light and responds fast, which is why PINs dominate optical receivers."
+options = [
+  { text = "To block all reverse current" },
+  { text = "To widen the depletion region so it absorbs more light and responds fast", correct = true },
+  { text = "To raise the forward voltage knee" },
+  { text = "To convert the diode into a light emitter" },
+]
+
+[[lessons.quiz]]
+prompt = "Responsivity R = eta q lambda / (hc). How does ideal responsivity behave as wavelength increases up to the cutoff?"
+explanation = "Responsivity rises with wavelength (more photons per watt) until it falls off a cliff at the material's cutoff."
+options = [
+  { text = "It rises linearly with wavelength", correct = true },
+  { text = "It falls linearly with wavelength" },
+  { text = "It stays flat at all wavelengths" },
+  { text = "It oscillates with wavelength" },
+]
+
+[[lessons]]
+title = "Laser basics: stimulated emission and gain"
+type = "text"
+duration = "12 min"
+body = "08-laser-basics-stimulated-emission-and-gain.md"
+
+[[lessons]]
+title = "Quiz: Laser basics: stimulated emission and gain"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In stimulated emission, what does the second emitted photon look like relative to the incoming one?"
+explanation = "An incoming photon triggers the atom to emit a second photon that is an exact clone in wavelength, direction, and phase, so light is amplified."
+options = [
+  { text = "An exact clone with the same wavelength, direction, and phase", correct = true },
+  { text = "A photon of double the energy" },
+  { text = "A photon emitted in a random direction" },
+  { text = "A photon of a complementary color" },
+]
+
+[[lessons.quiz]]
+prompt = "What condition is required for a laser medium to show net gain?"
+explanation = "You need a population inversion, achieved by pumping, so stimulated emission wins over absorption and the medium shows gain."
+options = [
+  { text = "A population inversion with more atoms excited than not", correct = true },
+  { text = "More atoms in the ground state than excited" },
+  { text = "Equal numbers of excited and ground-state atoms" },
+  { text = "All atoms in the ground state" },
+]
+
+[[lessons.quiz]]
+prompt = "Lasing begins once which condition is met in the optical cavity?"
+explanation = "Two mirrors form a resonant cavity; lasing starts once gain exceeds loss, the threshold, after which output climbs almost linearly with pump current."
+options = [
+  { text = "Gain exceeds loss, the threshold", correct = true },
+  { text = "Loss exceeds gain" },
+  { text = "Both mirrors are fully reflective" },
+  { text = "The drive current is below threshold" },
+]
+
+[[lessons]]
+title = "Lab: blackbody, LED spectrum and photodiode responsivity"
+type = "code"
+duration = "13 min"
+body = "10-lab-blackbody-led-spectrum-and-photodiode-responsivity.md"
+
+[[lessons]]
+title = "Quiz: Lab: blackbody, LED spectrum and photodiode responsivity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The lab models the silicon photodiode responsivity with a hard cutoff at which wavelength?"
+explanation = "Silicon responsivity is computed as eta*q*lambda/(hc) and then zeroed for lam_nm >= 1100, a hard cutoff past silicon's band."
+options = [
+  { text = "Around 630 nm" },
+  { text = "Around 850 nm" },
+  { text = "Around 1100 nm", correct = true },
+  { text = "Around 1550 nm" },
+]
+
+[[lessons.quiz]]
+prompt = "The lab models the LED emission spectrum centered at 630 nm using what shape?"
+explanation = "The LED spectrum is a narrow Gaussian-ish bump centered at 630 nm with about 25 nm width."
+options = [
+  { text = "A flat constant line" },
+  { text = "A narrow Gaussian bump", correct = true },
+  { text = "An exponential decay" },
+  { text = "A linear ramp" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lab's try-it-yourself note, raising the blackbody temperature to 5800 K (the Sun) does what to its spectral peak?"
+explanation = "Raising T to 5800 K (the Sun) shifts the blackbody peak into the visible, as the comment suggests trying."
+options = [
+  { text = "Shifts the peak into the visible", correct = true },
+  { text = "Shifts the peak deeper into the infrared" },
+  { text = "Removes the peak entirely" },
+  { text = "Leaves the peak unchanged" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which relation correctly links a photon's energy to its wavelength?"
+explanation = "The Planck relation gives E = h f = h c / lambda, so shorter wavelength means higher energy."
+options = [
+  { text = "E = h c lambda" },
+  { text = "E = h c / lambda", correct = true },
+  { text = "E = lambda / (h c)" },
+  { text = "E = h / (c lambda)" },
+]
+
+[[lessons.quiz]]
+prompt = "Total internal reflection, which traps light in a fiber, occurs when light goes from a denser medium toward a less dense one past the critical angle theta_c equal to:"
+explanation = "Beyond theta_c = arcsin(n2/n1) light reflects completely, which is how a high-index core with lower-index cladding guides light."
+options = [
+  { text = "arcsin(n2/n1)", correct = true },
+  { text = "arcsin(n1/n2)" },
+  { text = "arccos(n2/n1)" },
+  { text = "arctan(n2/n1)" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement correctly contrasts an LED with a photodiode?"
+explanation = "An LED emits light from current (electroluminescence); a photodiode does the opposite, generating photocurrent from absorbed photons via the photoelectric effect."
+options = [
+  { text = "An LED converts electricity to light by electroluminescence, while a photodiode converts light to current via the photoelectric effect", correct = true },
+  { text = "Both convert light into electricity" },
+  { text = "An LED converts light to current, while a photodiode emits light" },
+  { text = "Both rely on population inversion to operate" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes a laser's light coherent compared with an LED's?"
+explanation = "Spontaneous emission (LED) sends photons in random directions, while stimulated emission (laser) makes them identical, giving coherence."
+options = [
+  { text = "Stimulated emission produces identical photons, while spontaneous emission sends them every which way", correct = true },
+  { text = "A laser uses a wider bandgap material than an LED" },
+  { text = "A laser has no threshold current" },
+  { text = "An LED amplifies light while a laser does not" },
+]
+
+[[lessons.quiz]]
+prompt = "For a silicon photodiode with responsivity R = eta q lambda / (hc), responsivity rises with wavelength until what happens?"
+explanation = "Responsivity climbs with wavelength because longer-wavelength photons are more numerous per watt, then drops to zero at the cutoff (about 1100 nm for silicon)."
+options = [
+  { text = "It keeps rising forever" },
+  { text = "It falls off a cliff at the material's cutoff wavelength", correct = true },
+  { text = "It doubles past the cutoff" },
+  { text = "It becomes negative" },
+]

@@ -1,0 +1,314 @@
+title = "Machine Design & Elements — Advanced"
+description = "State-of-the-art and applied machine design: helical compression spring design and surge, fatigue of welded joints by the structural hot-spot and notch-stress methods, fracture mechanics and damage-tolerant design, probabilistic and reliability-based design (stress-strength interference), design optimization, and a digital-twin / ML-surrogate workflow for predictive maintenance. Equations, plots and Python throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "Helical compression spring design"
+type = "text"
+duration = "13 min"
+body = "00-helical-compression-spring-design.md"
+
+[[lessons]]
+title = "Quiz: Helical compression spring design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The rate (stiffness) of a helical spring depends most strongly on:"
+explanation = "k = G d^4 / (8 D^3 Na), so k scales with d^4."
+options = [
+  { text = "the wire diameter to the fourth power", correct = true },
+  { text = "the wire diameter to the first power" },
+  { text = "the number of coils squared" },
+  { text = "the free length only" },
+]
+
+[[lessons.quiz]]
+prompt = "The Wahl factor corrects the spring shear stress for:"
+explanation = "Kw accounts for curvature and transverse shear, peaking at the inner fibre."
+options = [
+  { text = "coil curvature and direct shear at the inner coil", correct = true },
+  { text = "temperature effects" },
+  { text = "the number of active coils" },
+  { text = "surface finish" },
+]
+
+[[lessons.quiz]]
+prompt = "Spring surge refers to:"
+explanation = "Surge is dynamic resonance; the natural frequency is kept above forcing."
+options = [
+  { text = "resonance of the coil treated as a wave medium", correct = true },
+  { text = "buckling under axial load" },
+  { text = "corrosion of the wire" },
+  { text = "loss of preload in a bolt" },
+]
+
+[[lessons]]
+title = "Fatigue of welded joints"
+type = "text"
+duration = "13 min"
+body = "02-fatigue-of-welded-joints.md"
+
+[[lessons]]
+title = "Quiz: Fatigue of welded joints"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Fatigue cracks in welded joints usually start at the:"
+explanation = "The weld toe combines a notch, defects and residual tension."
+options = [
+  { text = "weld toe, a sharp notch with residual tensile stress", correct = true },
+  { text = "center of the base metal" },
+  { text = "bolt head" },
+  { text = "painted surface" },
+]
+
+[[lessons.quiz]]
+prompt = "A FAT class in weld fatigue codes is the:"
+explanation = "The FAT number is the detail's stress range at 2 million cycles."
+options = [
+  { text = "stress range giving 2e6 cycles for that detail", correct = true },
+  { text = "yield strength of the filler metal" },
+  { text = "preload of the joint" },
+  { text = "bearing dynamic rating" },
+]
+
+[[lessons.quiz]]
+prompt = "Post-weld treatments such as toe grinding or HFMI peening improve life by:"
+explanation = "They reduce the local stress concentration and introduce compression."
+options = [
+  { text = "blunting the notch and adding compressive residual stress", correct = true },
+  { text = "increasing the residual tensile stress" },
+  { text = "sharpening the weld toe" },
+  { text = "removing all base metal" },
+]
+
+[[lessons]]
+title = "Fracture mechanics and damage tolerance"
+type = "text"
+duration = "13 min"
+body = "04-fracture-mechanics-and-damage-tolerance.md"
+
+[[lessons]]
+title = "Quiz: Fracture mechanics and damage tolerance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The stress intensity factor K is given by:"
+explanation = "K = Y sigma sqrt(pi a); fracture occurs when K reaches KIc."
+options = [
+  { text = "Y sigma sqrt(pi a)", correct = true },
+  { text = "sigma / a" },
+  { text = "E times strain" },
+  { text = "M c / I" },
+]
+
+[[lessons.quiz]]
+prompt = "Unstable fracture occurs when K reaches the material's:"
+explanation = "When K = KIc the crack runs unstably, defining the critical crack size."
+options = [
+  { text = "fracture toughness KIc", correct = true },
+  { text = "yield strength" },
+  { text = "endurance limit" },
+  { text = "Young's modulus" },
+]
+
+[[lessons.quiz]]
+prompt = "Paris' law describes:"
+explanation = "da/dN = C (delta K)^m governs stable crack growth per cycle."
+options = [
+  { text = "sub-critical fatigue crack growth rate da/dN vs delta-K", correct = true },
+  { text = "static yield under load" },
+  { text = "bearing life vs load" },
+  { text = "spring rate vs coils" },
+]
+
+[[lessons]]
+title = "Reliability-based design"
+type = "text"
+duration = "12 min"
+body = "06-reliability-based-design.md"
+
+[[lessons]]
+title = "Quiz: Reliability-based design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In reliability-based design, failure is defined as the event:"
+explanation = "Failure occurs in the stress-strength interference region where Sigma < S."
+options = [
+  { text = "strength is less than the load stress", correct = true },
+  { text = "strength equals the modulus" },
+  { text = "the factor of safety is exactly 3" },
+  { text = "deflection equals zero" },
+]
+
+[[lessons.quiz]]
+prompt = "The reliability index beta is largest when:"
+explanation = "beta = (mu_str - mu_load)/sqrt(var sum); larger margin and less scatter raise it."
+options = [
+  { text = "the means are far apart and the scatter is small", correct = true },
+  { text = "the distributions overlap completely" },
+  { text = "the standard deviations are very large" },
+  { text = "the mean strength equals the mean load" },
+]
+
+[[lessons.quiz]]
+prompt = "Reducing scatter (tighter tolerances, better material control):"
+explanation = "Shrinking the distributions reduces overlap, often more cheaply than mass."
+options = [
+  { text = "can raise reliability without adding mass", correct = true },
+  { text = "always requires a heavier part" },
+  { text = "has no effect on reliability" },
+  { text = "lowers the reliability index" },
+]
+
+[[lessons]]
+title = "Design optimization"
+type = "text"
+duration = "13 min"
+body = "08-design-optimization.md"
+
+[[lessons]]
+title = "Quiz: Design optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A machine design optimization problem minimizes an objective subject to:"
+explanation = "min f(x) s.t. g_i(x) <= 0 and variable bounds."
+options = [
+  { text = "constraints such as stress, deflection and geometry", correct = true },
+  { text = "no constraints at all" },
+  { text = "only the color of the part" },
+  { text = "a fixed number of iterations" },
+]
+
+[[lessons.quiz]]
+prompt = "For smooth, single-mode minimum-mass problems, a good solver is:"
+explanation = "SQP converges quickly; multimodal/discrete problems use GA or PSO."
+options = [
+  { text = "a gradient-based method such as SQP", correct = true },
+  { text = "random guessing only" },
+  { text = "no method works" },
+  { text = "a fixed lookup table" },
+]
+
+[[lessons.quiz]]
+prompt = "Topology optimization (SIMP) is used to:"
+explanation = "SIMP distributes material by element density, ideal for additive manufacturing."
+options = [
+  { text = "grow material only where load flows, enabling generative designs", correct = true },
+  { text = "remove all constraints" },
+  { text = "fix the geometry permanently" },
+  { text = "increase the part mass" },
+]
+
+[[lessons]]
+title = "Digital twins and ML for predictive maintenance"
+type = "text"
+duration = "13 min"
+body = "10-digital-twins-and-ml-for-predictive-maintenance.md"
+
+[[lessons]]
+title = "Quiz: Digital twins and ML for predictive maintenance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A digital twin is best described as:"
+explanation = "It couples physics/surrogate models with real-time data for state and RUL."
+options = [
+  { text = "a calibrated model fed live sensor data to estimate the part's state", correct = true },
+  { text = "a second physical copy of the machine" },
+  { text = "a paper drawing" },
+  { text = "a static catalogue table" },
+]
+
+[[lessons.quiz]]
+prompt = "Palmgren-Miner's rule accumulates fatigue damage as:"
+explanation = "D = sum(n_i/N_i); failure is predicted when D reaches 1."
+options = [
+  { text = "the sum of n_i / N_i over load blocks, failing at 1", correct = true },
+  { text = "the product of all stresses" },
+  { text = "the square root of cycles" },
+  { text = "the ratio C/P" },
+]
+
+[[lessons.quiz]]
+prompt = "An ML surrogate is used in this workflow to:"
+explanation = "A surrogate trained on FEA/test data gives fast stress estimates for monitoring."
+options = [
+  { text = "predict stress in real time faster than full FEA", correct = true },
+  { text = "replace all sensors" },
+  { text = "eliminate the damage model" },
+  { text = "increase the load on the part" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A helical spring's rate scales with the wire diameter as:"
+explanation = "k = G d^4 / (8 D^3 Na)."
+options = [
+  { text = "d to the fourth power", correct = true },
+  { text = "d to the first power" },
+  { text = "d squared" },
+  { text = "1/d" },
+]
+
+[[lessons.quiz]]
+prompt = "Welded-joint fatigue is governed primarily by the:"
+explanation = "The toe notch and FAT-class S-N curve control weld fatigue life."
+options = [
+  { text = "stress range at the weld toe and the detail's FAT class", correct = true },
+  { text = "base-metal ultimate strength alone" },
+  { text = "bolt preload" },
+  { text = "spring surge frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "The critical crack size is reached when the stress intensity factor equals:"
+explanation = "a_c follows from K = Y sigma sqrt(pi a) = KIc."
+options = [
+  { text = "the fracture toughness KIc", correct = true },
+  { text = "the endurance limit" },
+  { text = "the yield strength" },
+  { text = "zero" },
+]
+
+[[lessons.quiz]]
+prompt = "The reliability index beta increases when:"
+explanation = "beta = (mu_str - mu_load)/sqrt(variance sum)."
+options = [
+  { text = "the safety margin grows and the scatter shrinks", correct = true },
+  { text = "the distributions overlap more" },
+  { text = "the standard deviations increase" },
+  { text = "the mean load exceeds the mean strength" },
+]
+
+[[lessons.quiz]]
+prompt = "A constrained design optimization is written as:"
+explanation = "Objective minimization under inequality constraints and variable bounds."
+options = [
+  { text = "minimize f(x) subject to g_i(x) <= 0 and bounds", correct = true },
+  { text = "maximize the mass with no constraints" },
+  { text = "minimize iterations only" },
+  { text = "ignore all constraints" },
+]
+
+[[lessons.quiz]]
+prompt = "In predictive maintenance, remaining useful life is estimated by combining sensor data with a:"
+explanation = "Measured load history feeds a damage model to compute accumulated damage and RUL."
+options = [
+  { text = "damage model such as Miner's rule or Paris' law", correct = true },
+  { text = "paper drawing" },
+  { text = "fixed factor of safety only" },
+  { text = "bearing color chart" },
+]

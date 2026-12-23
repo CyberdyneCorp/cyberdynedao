@@ -1,0 +1,273 @@
+title = "ADMET & Toxicity Prediction — Intermediate"
+description = "The quantitative core of ADMET modelling. You'll work through permeability assays and models, enzyme-kinetics metabolism with Michaelis-Menten and clearance scaling, plasma protein binding, drug-drug interactions, and how QSAR/QSPR models are built and validated for ADMET endpoints."
+level = "Intermediate"
+
+[[lessons]]
+title = "Permeability: Caco-2, PAMPA and predictive models"
+type = "text"
+duration = "12 min"
+body = "00-permeability-caco-2-pampa-and-predictive-models.md"
+
+[[lessons]]
+title = "Quiz: Permeability: Caco-2, PAMPA and predictive models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the PAMPA assay primarily measure?"
+explanation = "PAMPA is a cell-free lipid membrane measuring passive permeability."
+options = [
+  { text = "Passive membrane permeability only", correct = true },
+  { text = "Active transporter-mediated uptake" },
+  { text = "Metabolic clearance" },
+  { text = "Plasma protein binding" },
+]
+
+[[lessons.quiz]]
+prompt = "An efflux ratio greater than 2 in Caco-2 typically flags:"
+explanation = "A high efflux ratio indicates active efflux, commonly by P-gp."
+options = [
+  { text = "P-glycoprotein efflux", correct = true },
+  { text = "High aqueous solubility" },
+  { text = "Rapid metabolism" },
+  { text = "Strong protein binding" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the apparent permeability P_app describe?"
+explanation = "P_app = (1/(A*C0)) * dQ/dt, the normalized transport rate."
+options = [
+  { text = "The rate of transport across the membrane per area and donor concentration", correct = true },
+  { text = "The fraction of drug metabolized" },
+  { text = "The volume of distribution" },
+  { text = "The drug's half-life" },
+]
+
+[[lessons]]
+title = "Metabolism kinetics: Michaelis-Menten and clearance"
+type = "text"
+duration = "12 min"
+body = "02-metabolism-kinetics-michaelis-menten-and-clearance.md"
+
+[[lessons]]
+title = "Quiz: Metabolism kinetics: Michaelis-Menten and clearance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Michaelis-Menten equation, what is K_m?"
+explanation = "K_m is the [S] at which v equals half of Vmax."
+options = [
+  { text = "The substrate concentration giving half of Vmax", correct = true },
+  { text = "The maximum reaction rate" },
+  { text = "The enzyme concentration" },
+  { text = "The half-life of the drug" },
+]
+
+[[lessons.quiz]]
+prompt = "In the linear (low [S]) regime, intrinsic clearance equals:"
+explanation = "At low substrate, CL_int = Vmax/Km."
+options = [
+  { text = "Vmax / Km", correct = true },
+  { text = "Km / Vmax" },
+  { text = "Vmax * Km" },
+  { text = "Km - Vmax" },
+]
+
+[[lessons.quiz]]
+prompt = "For a high-extraction drug, hepatic clearance is mainly limited by:"
+explanation = "High-extraction drugs are flow-limited; low-extraction are CL_int-limited."
+options = [
+  { text = "Hepatic blood flow Q_H", correct = true },
+  { text = "Intrinsic clearance" },
+  { text = "Renal filtration" },
+  { text = "Gut absorption" },
+]
+
+[[lessons]]
+title = "Cytochrome P450 and drug-drug interactions"
+type = "text"
+duration = "11 min"
+body = "04-cytochrome-p450-and-drug-drug-interactions.md"
+
+[[lessons]]
+title = "Quiz: Cytochrome P450 and drug-drug interactions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which CYP isoform metabolizes the largest share of drugs?"
+explanation = "CYP3A4 handles roughly half of metabolized drugs."
+options = [
+  { text = "CYP3A4", correct = true },
+  { text = "CYP2D6" },
+  { text = "CYP1A2" },
+  { text = "CYP2C19" },
+]
+
+[[lessons.quiz]]
+prompt = "A CYP inhibitor co-dosed with a substrate tends to:"
+explanation = "Inhibition slows metabolism, raising substrate concentration."
+options = [
+  { text = "Raise the substrate's plasma levels", correct = true },
+  { text = "Lower the substrate's plasma levels" },
+  { text = "Have no effect on the substrate" },
+  { text = "Permanently destroy the enzyme gene" },
+]
+
+[[lessons.quiz]]
+prompt = "What does CYP2D6 genotype variation cause?"
+explanation = "Poor to ultrarapid metabolizer genotypes change drug handling between patients."
+options = [
+  { text = "Differing metabolizer phenotypes among patients", correct = true },
+  { text = "Identical drug response in all patients" },
+  { text = "Loss of all P450 activity" },
+  { text = "Changes only in absorption" },
+]
+
+[[lessons]]
+title = "Plasma protein binding and the free drug hypothesis"
+type = "text"
+duration = "10 min"
+body = "06-plasma-protein-binding-and-the-free-drug-hypothesis.md"
+
+[[lessons]]
+title = "Quiz: Plasma protein binding and the free drug hypothesis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the free drug hypothesis state?"
+explanation = "At steady state, free plasma concentration equals that at the target."
+options = [
+  { text = "Only unbound drug drives efficacy and clearance", correct = true },
+  { text = "Total concentration alone determines effect" },
+  { text = "Bound drug is the active species" },
+  { text = "Binding has no effect on pharmacology" },
+]
+
+[[lessons.quiz]]
+prompt = "Which plasma protein chiefly binds acidic drugs?"
+explanation = "Albumin is the main carrier for acidic, lipophilic drugs."
+options = [
+  { text = "Albumin", correct = true },
+  { text = "Hemoglobin" },
+  { text = "Insulin" },
+  { text = "Fibrinogen" },
+]
+
+[[lessons.quiz]]
+prompt = "Does very high protein binding automatically mean low efficacy?"
+explanation = "High f_bound alone is not a problem; the free level drives effect."
+options = [
+  { text = "No, absolute free concentration is what matters", correct = true },
+  { text = "Yes, bound drug is always wasted" },
+  { text = "Yes, it always blocks the target" },
+  { text = "Only if the drug is acidic" },
+]
+
+[[lessons]]
+title = "Building and validating QSAR/QSPR models"
+type = "text"
+duration = "12 min"
+body = "08-building-and-validating-qsar-qspr-models.md"
+
+[[lessons]]
+title = "Quiz: Building and validating QSAR/QSPR models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are random train/test splits problematic for ADMET QSAR?"
+explanation = "Scaffold or time splits better mimic prospective use."
+options = [
+  { text = "They leak similar molecules and inflate performance", correct = true },
+  { text = "They make training too slow" },
+  { text = "They require deep learning only" },
+  { text = "They cannot use fingerprints" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the applicability domain of a model?"
+explanation = "Predictions for molecules unlike the training set are untrustworthy."
+options = [
+  { text = "The chemical space where predictions are reliable", correct = true },
+  { text = "The list of authors who built it" },
+  { text = "The runtime of the model" },
+  { text = "The number of training epochs" },
+]
+
+[[lessons.quiz]]
+prompt = "For ADMET datasets, what often matters more than raw data quantity?"
+explanation = "Clean, diverse data frequently beats more noisy data."
+options = [
+  { text = "Data quality and chemical diversity", correct = true },
+  { text = "Using the largest possible neural net" },
+  { text = "Always using random splits" },
+  { text = "Ignoring uncertainty" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which assay captures both passive diffusion and active transport?"
+explanation = "Caco-2 cells express transporters and tight junctions."
+options = [
+  { text = "Caco-2 cell monolayer", correct = true },
+  { text = "PAMPA" },
+  { text = "Equilibrium dialysis" },
+  { text = "Ames test" },
+]
+
+[[lessons.quiz]]
+prompt = "The well-stirred model relates CL_H to Q_H, f_u and CL_int. When f_u*CL_int << Q_H, CL_H approaches:"
+explanation = "Low-extraction drugs are limited by intrinsic clearance and unbound fraction."
+options = [
+  { text = "f_u * CL_int", correct = true },
+  { text = "Q_H" },
+  { text = "Vmax * Km" },
+  { text = "Zero" },
+]
+
+[[lessons.quiz]]
+prompt = "DDI risk from CYP inhibition scales approximately with:"
+explanation = "Interaction magnitude grows with inhibitor concentration over Ki."
+options = [
+  { text = "[I]/Ki", correct = true },
+  { text = "Ki/[I]" },
+  { text = "[I]*Ki" },
+  { text = "Ki - [I]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which equation describes saturable enzyme metabolism?"
+explanation = "Michaelis-Menten kinetics describe enzyme-catalysed metabolism."
+options = [
+  { text = "v = Vmax[S]/(Km+[S])", correct = true },
+  { text = "v = k[S]^2" },
+  { text = "v = Vmax + Km[S]" },
+  { text = "v = [S]/Vmax" },
+]
+
+[[lessons.quiz]]
+prompt = "Which split best simulates prospective ADMET prediction?"
+explanation = "Scaffold/time splits avoid leaking near-identical molecules."
+options = [
+  { text = "Scaffold or time split", correct = true },
+  { text = "Pure random split" },
+  { text = "Alphabetical split" },
+  { text = "No split at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What is IVIVE used for?"
+explanation = "In-vitro-to-in-vivo extrapolation scales CL_int to whole-liver clearance."
+options = [
+  { text = "Scaling in-vitro clearance to in-vivo hepatic clearance", correct = true },
+  { text = "Measuring protein binding directly" },
+  { text = "Predicting toxicity structural alerts" },
+  { text = "Calculating molecular weight" },
+]

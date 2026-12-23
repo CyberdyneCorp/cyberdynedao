@@ -1,0 +1,314 @@
+title = "Genetics — Basics"
+description = "The foundations of heredity: genes, alleles and the genotype-to-phenotype map; Mendel's laws of segregation and independent assortment; the monohybrid and dihybrid cross; dominance, codominance and multiple alleles; meiosis as the cellular basis of inheritance; and the chromosome theory. Built on real genetic detail with interactive plots and cross diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "Genes, alleles and the language of heredity"
+type = "text"
+duration = "10 min"
+body = "00-genes-alleles-and-the-language-of-heredity.md"
+
+[[lessons]]
+title = "Quiz: Genes, alleles and the language of heredity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is an allele?"
+explanation = "Alleles are sequence variants of the same gene occupying the same locus."
+options = [
+  { text = "An alternative version of a gene at a given locus", correct = true },
+  { text = "A type of chromosome" },
+  { text = "The observable trait of an organism" },
+  { text = "A ribosome bound to mRNA" },
+]
+
+[[lessons.quiz]]
+prompt = "An individual with two different alleles at a locus is called what?"
+explanation = "Two different alleles means heterozygous; two identical alleles means homozygous."
+options = [
+  { text = "Heterozygous", correct = true },
+  { text = "Homozygous" },
+  { text = "Hemizygous" },
+  { text = "Haploid" },
+]
+
+[[lessons.quiz]]
+prompt = "What does penetrance measure?"
+explanation = "Penetrance is the proportion showing the phenotype; expressivity is how strongly it shows."
+options = [
+  { text = "The fraction of individuals with a genotype who show the expected phenotype", correct = true },
+  { text = "How many genes an organism has" },
+  { text = "The speed of DNA replication" },
+  { text = "The number of chromosomes in a gamete" },
+]
+
+[[lessons]]
+title = "Mendel's laws: segregation and independent assortment"
+type = "text"
+duration = "11 min"
+body = "02-mendel-s-laws-segregation-and-independent-assortment.md"
+
+[[lessons]]
+title = "Quiz: Mendel's laws: segregation and independent assortment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The law of segregation states that during gamete formation, the two alleles of a gene do what?"
+explanation = "Each gamete receives one of the two alleles, in equal proportion for a heterozygote."
+options = [
+  { text = "Separate so each gamete carries exactly one", correct = true },
+  { text = "Both go into every gamete" },
+  { text = "Are destroyed and remade" },
+  { text = "Always stay together" },
+]
+
+[[lessons.quiz]]
+prompt = "Independent assortment applies most cleanly to genes located where?"
+explanation = "Genes on different chromosomes assort independently; linked genes do not."
+options = [
+  { text = "On different chromosomes", correct = true },
+  { text = "Right next to each other on one chromosome" },
+  { text = "Only on the Y chromosome" },
+  { text = "Inside mitochondria" },
+]
+
+[[lessons.quiz]]
+prompt = "How many distinct gamete genotypes can n independently assorting heterozygous loci produce?"
+explanation = "Each locus contributes two choices, giving 2^n combinations."
+options = [
+  { text = "2^n", correct = true },
+  { text = "2n" },
+  { text = "n^2" },
+  { text = "n/2" },
+]
+
+[[lessons]]
+title = "The monohybrid and dihybrid cross"
+type = "text"
+duration = "12 min"
+body = "04-the-monohybrid-and-dihybrid-cross.md"
+
+[[lessons]]
+title = "Quiz: The monohybrid and dihybrid cross"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Crossing two heterozygotes Aa x Aa gives what phenotypic ratio when A is dominant?"
+explanation = "The 3 dominant : 1 recessive ratio comes from 1 AA : 2 Aa : 1 aa."
+options = [
+  { text = "3:1", correct = true },
+  { text = "1:1" },
+  { text = "9:3:3:1" },
+  { text = "1:2:1" },
+]
+
+[[lessons.quiz]]
+prompt = "A dihybrid cross AaBb x AaBb (independent assortment) gives which phenotypic ratio?"
+explanation = "Multiplying two 3:1 ratios yields 9:3:3:1 over 16 combinations."
+options = [
+  { text = "9:3:3:1", correct = true },
+  { text = "3:1" },
+  { text = "1:1:1:1" },
+  { text = "2:1" },
+]
+
+[[lessons.quiz]]
+prompt = "A test cross is performed against which genotype?"
+explanation = "Crossing to aa exposes the unknown's alleles directly in the offspring ratio."
+options = [
+  { text = "Homozygous recessive (aa)", correct = true },
+  { text = "Homozygous dominant (AA)" },
+  { text = "A heterozygote (Aa)" },
+  { text = "A different species" },
+]
+
+[[lessons]]
+title = "Beyond simple dominance: codominance and multiple alleles"
+type = "text"
+duration = "11 min"
+body = "06-beyond-simple-dominance-codominance-and-multiple-alleles.md"
+
+[[lessons]]
+title = "Quiz: Beyond simple dominance: codominance and multiple alleles"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In incomplete dominance, the heterozygote phenotype is what?"
+explanation = "Incomplete dominance blends the two, e.g. red x white snapdragons giving pink."
+options = [
+  { text = "Intermediate between the two homozygotes", correct = true },
+  { text = "Identical to the dominant homozygote" },
+  { text = "Identical to the recessive homozygote" },
+  { text = "Absent entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "AB blood type is an example of what inheritance pattern?"
+explanation = "Both A and B antigens appear, so the alleles are codominant."
+options = [
+  { text = "Codominance (both alleles fully expressed)", correct = true },
+  { text = "Complete dominance" },
+  { text = "X-linked recessive" },
+  { text = "Incomplete dominance" },
+]
+
+[[lessons.quiz]]
+prompt = "When one gene affects many different traits, the phenomenon is called what?"
+explanation = "Pleiotropy is one gene influencing multiple traits; epistasis is one gene masking another."
+options = [
+  { text = "Pleiotropy", correct = true },
+  { text = "Epistasis" },
+  { text = "Codominance" },
+  { text = "Penetrance" },
+]
+
+[[lessons]]
+title = "Meiosis: the cellular basis of inheritance"
+type = "text"
+duration = "12 min"
+body = "08-meiosis-the-cellular-basis-of-inheritance.md"
+
+[[lessons]]
+title = "Quiz: Meiosis: the cellular basis of inheritance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the overall result of meiosis?"
+explanation = "Meiosis halves the chromosome number across two divisions, yielding four haploid gametes."
+options = [
+  { text = "Four haploid gametes from one diploid cell", correct = true },
+  { text = "Two identical diploid cells" },
+  { text = "One haploid cell" },
+  { text = "Four diploid cells" },
+]
+
+[[lessons.quiz]]
+prompt = "Crossing over occurs during which stage?"
+explanation = "Homologs pair and exchange segments in prophase I."
+options = [
+  { text = "Prophase I", correct = true },
+  { text = "Anaphase II" },
+  { text = "Telophase II" },
+  { text = "Interphase" },
+]
+
+[[lessons.quiz]]
+prompt = "Errors in chromosome separation during meiosis are called what?"
+explanation = "Nondisjunction produces aneuploid gametes, such as those causing trisomy 21."
+options = [
+  { text = "Nondisjunction", correct = true },
+  { text = "Recombination" },
+  { text = "Synapsis" },
+  { text = "Transcription" },
+]
+
+[[lessons]]
+title = "The chromosome theory and sex linkage"
+type = "text"
+duration = "11 min"
+body = "10-the-chromosome-theory-and-sex-linkage.md"
+
+[[lessons]]
+title = "Quiz: The chromosome theory and sex linkage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The chromosome theory of inheritance states that genes are located where?"
+explanation = "Sutton, Boveri and Morgan established that genes reside on chromosomes."
+options = [
+  { text = "On chromosomes", correct = true },
+  { text = "In the cytoplasm only" },
+  { text = "Inside ribosomes" },
+  { text = "In the cell membrane" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are X-linked recessive conditions more common in males?"
+explanation = "With only one X, a male needs just one copy to show the trait."
+options = [
+  { text = "Males are hemizygous, so one recessive X allele is expressed", correct = true },
+  { text = "Males have two X chromosomes" },
+  { text = "Males never inherit the X chromosome" },
+  { text = "The Y chromosome carries the recessive allele" },
+]
+
+[[lessons.quiz]]
+prompt = "A carrier mother (X^H X^h) and unaffected father (X^H Y) have sons. What fraction of sons is expected to be affected?"
+explanation = "Each son gets either the X^H or X^h from the mother with equal probability."
+options = [
+  { text = "About one half", correct = true },
+  { text = "None" },
+  { text = "All" },
+  { text = "One quarter" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between genotype and phenotype?"
+explanation = "Genotype is what alleles you carry; phenotype is what those alleles produce."
+options = [
+  { text = "Genotype is the allele makeup; phenotype is the observable trait", correct = true },
+  { text = "They are the same thing" },
+  { text = "Genotype is the visible trait; phenotype is the DNA" },
+  { text = "Phenotype refers only to gametes" },
+]
+
+[[lessons.quiz]]
+prompt = "Mendel's law of segregation is physically explained by which event in meiosis?"
+explanation = "Homologs carrying the two alleles separate, sending one allele to each gamete."
+options = [
+  { text = "Separation of homologous chromosomes", correct = true },
+  { text = "DNA replication in S phase" },
+  { text = "Ribosome assembly" },
+  { text = "Fusion of two gametes" },
+]
+
+[[lessons.quiz]]
+prompt = "A cross of two heterozygotes for two independent genes gives offspring in what phenotypic ratio?"
+explanation = "The dihybrid 9:3:3:1 ratio results from independent assortment of two genes."
+options = [
+  { text = "9:3:3:1", correct = true },
+  { text = "3:1" },
+  { text = "1:1" },
+  { text = "1:2:1" },
+]
+
+[[lessons.quiz]]
+prompt = "Which inheritance pattern describes both alleles being fully and separately expressed?"
+explanation = "In codominance, such as AB blood type, both products appear together."
+options = [
+  { text = "Codominance", correct = true },
+  { text = "Incomplete dominance" },
+  { text = "Complete dominance" },
+  { text = "Epistasis" },
+]
+
+[[lessons.quiz]]
+prompt = "What two meiotic mechanisms generate genetic variation in gametes?"
+explanation = "Independent assortment shuffles chromosomes; crossing over recombines alleles along them."
+options = [
+  { text = "Independent assortment and crossing over", correct = true },
+  { text = "Transcription and translation" },
+  { text = "Replication and repair" },
+  { text = "Capping and splicing" },
+]
+
+[[lessons.quiz]]
+prompt = "A man cannot pass an X-linked allele to which offspring?"
+explanation = "A father gives his Y to sons and his single X to daughters, so X-linked alleles go to daughters."
+options = [
+  { text = "His sons", correct = true },
+  { text = "His daughters" },
+  { text = "Any of his children" },
+  { text = "Only his first child" },
+]

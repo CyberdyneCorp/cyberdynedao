@@ -1,0 +1,314 @@
+title = "Organic Chemistry — Intermediate"
+description = "The quantitative core of reactivity: acid–base chemistry and pKa, arrow-pushing and reaction-energy diagrams, nucleophilic substitution and elimination (SN1/SN2/E1/E2) with their kinetics, addition to alkenes and Markovnikov selectivity, carbonyl and aromatic (electrophilic substitution) chemistry, and a full treatment of stereochemistry. Kinetics plots, energy profiles and mechanism diagrams throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Acids, bases and pKa"
+type = "text"
+duration = "13 min"
+body = "00-acids-bases-and-pka.md"
+
+[[lessons]]
+title = "Quiz: Acids, bases and pKa"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A lower pKa value means the acid is:"
+explanation = "pKa = -log Ka; a smaller pKa means a larger Ka and a stronger acid."
+options = [
+  { text = "stronger", correct = true },
+  { text = "weaker" },
+  { text = "more basic" },
+  { text = "neutral" },
+]
+
+[[lessons.quiz]]
+prompt = "An acid-base equilibrium favors the side with the:"
+explanation = "Equilibrium lies toward the weaker acid / weaker base."
+options = [
+  { text = "weaker acid (higher pKa)", correct = true },
+  { text = "stronger acid" },
+  { text = "smaller molecule" },
+  { text = "more polar solvent" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a carboxylic acid much more acidic than an alcohol?"
+explanation = "Carboxylate spreads the negative charge over two oxygens by resonance."
+options = [
+  { text = "its conjugate base (carboxylate) is resonance-stabilized", correct = true },
+  { text = "it has more carbon atoms" },
+  { text = "alcohols cannot lose a proton" },
+  { text = "it is a stronger base" },
+]
+
+[[lessons]]
+title = "Reaction mechanisms and arrow pushing"
+type = "text"
+duration = "13 min"
+body = "02-reaction-mechanisms-and-arrow-pushing.md"
+
+[[lessons]]
+title = "Quiz: Reaction mechanisms and arrow pushing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A full-headed curved arrow represents the movement of:"
+explanation = "Double-barbed arrows move pairs; single-barbed arrows move single electrons (radicals)."
+options = [
+  { text = "an electron pair", correct = true },
+  { text = "a single electron" },
+  { text = "a proton" },
+  { text = "an atom" },
+]
+
+[[lessons.quiz]]
+prompt = "Order of carbocation stability is:"
+explanation = "More alkyl groups stabilize the cation via hyperconjugation and induction."
+options = [
+  { text = "3 degree > 2 degree > 1 degree", correct = true },
+  { text = "1 degree > 2 degree > 3 degree" },
+  { text = "all equal" },
+  { text = "2 degree > 3 degree > 1 degree" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Arrhenius equation, increasing the activation energy Ea does what to the rate?"
+explanation = "k = A exp(-Ea/RT); higher Ea means a smaller rate constant."
+options = [
+  { text = "decreases it", correct = true },
+  { text = "increases it" },
+  { text = "has no effect" },
+  { text = "reverses the reaction" },
+]
+
+[[lessons]]
+title = "Substitution and elimination (SN1, SN2, E1, E2)"
+type = "text"
+duration = "14 min"
+body = "04-substitution-and-elimination-sn1-sn2-e1-e2.md"
+
+[[lessons]]
+title = "Quiz: Substitution and elimination (SN1, SN2, E1, E2)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The SN2 reaction proceeds with:"
+explanation = "Backside attack in the single concerted step inverts the stereocenter."
+options = [
+  { text = "inversion of configuration (backside attack)", correct = true },
+  { text = "retention of configuration" },
+  { text = "racemization" },
+  { text = "no stereochemical change ever" },
+]
+
+[[lessons.quiz]]
+prompt = "SN1 reactions are favored by which substrate?"
+explanation = "SN1 needs a stable carbocation, best at tertiary carbons."
+options = [
+  { text = "tertiary (3 degree)", correct = true },
+  { text = "methyl" },
+  { text = "primary (1 degree)" },
+  { text = "none" },
+]
+
+[[lessons.quiz]]
+prompt = "A bulky, strong base in an elimination tends to give the:"
+explanation = "Steric bulk steers E2 toward the less hindered (Hofmann) alkene."
+options = [
+  { text = "less substituted Hofmann alkene", correct = true },
+  { text = "more substituted Zaitsev alkene" },
+  { text = "substitution product" },
+  { text = "carbocation only" },
+]
+
+[[lessons]]
+title = "Addition reactions of alkenes"
+type = "text"
+duration = "12 min"
+body = "06-addition-reactions-of-alkenes.md"
+
+[[lessons]]
+title = "Quiz: Addition reactions of alkenes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Markovnikov's rule predicts that in HX addition the proton adds to the carbon that:"
+explanation = "H adds to give the more stable carbocation, so it goes to the more-H carbon."
+options = [
+  { text = "already has more hydrogens", correct = true },
+  { text = "has more alkyl groups" },
+  { text = "is more electronegative" },
+  { text = "bears the halogen" },
+]
+
+[[lessons.quiz]]
+prompt = "Hydroboration-oxidation (BH3 then H2O2/OH-) gives:"
+explanation = "Boron adds to the less hindered carbon; oxidation places OH there (anti-Markovnikov, syn)."
+options = [
+  { text = "anti-Markovnikov, syn addition of -OH", correct = true },
+  { text = "Markovnikov -OH" },
+  { text = "anti addition of Br" },
+  { text = "a carbocation rearrangement" },
+]
+
+[[lessons.quiz]]
+prompt = "Bromine (Br2) adds across an alkene with what stereochemistry?"
+explanation = "The cyclic bromonium ion forces anti (trans) addition."
+options = [
+  { text = "anti addition via a bromonium ion", correct = true },
+  { text = "syn addition" },
+  { text = "Markovnikov only" },
+  { text = "radical-only" },
+]
+
+[[lessons]]
+title = "Carbonyl and aromatic chemistry"
+type = "text"
+duration = "14 min"
+body = "08-carbonyl-and-aromatic-chemistry.md"
+
+[[lessons]]
+title = "Quiz: Carbonyl and aromatic chemistry"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The carbonyl carbon is electrophilic because:"
+explanation = "Oxygen is more electronegative, so carbon bears a partial positive charge."
+options = [
+  { text = "the C=O bond is polarized, leaving C partially positive", correct = true },
+  { text = "carbon is electron-rich" },
+  { text = "oxygen donates electrons to carbon" },
+  { text = "it carries a full negative charge" },
+]
+
+[[lessons.quiz]]
+prompt = "Hueckel's rule for aromaticity requires a planar conjugated ring with how many pi electrons?"
+explanation = "Aromatic rings have 4n+2 pi electrons (e.g. benzene with 6)."
+options = [
+  { text = "4n+2", correct = true },
+  { text = "4n" },
+  { text = "any even number" },
+  { text = "exactly 4" },
+]
+
+[[lessons.quiz]]
+prompt = "An -NO2 group on a benzene ring is best described as a:"
+explanation = "Nitro is strongly electron-withdrawing: it deactivates and directs meta."
+options = [
+  { text = "deactivating, meta-directing substituent", correct = true },
+  { text = "activating, ortho/para-director" },
+  { text = "non-directing group" },
+  { text = "electron donor" },
+]
+
+[[lessons]]
+title = "Stereochemistry: chirality and configuration"
+type = "text"
+duration = "13 min"
+body = "10-stereochemistry-chirality-and-configuration.md"
+
+[[lessons]]
+title = "Quiz: Stereochemistry: chirality and configuration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A carbon stereocenter is a carbon bonded to:"
+explanation = "Four different substituents make the carbon a stereocenter."
+options = [
+  { text = "four different groups", correct = true },
+  { text = "two identical groups" },
+  { text = "only hydrogens" },
+  { text = "a double bond" },
+]
+
+[[lessons.quiz]]
+prompt = "Enantiomers are stereoisomers that are:"
+explanation = "Enantiomers are mirror images that cannot be superimposed."
+options = [
+  { text = "non-superimposable mirror images", correct = true },
+  { text = "identical molecules" },
+  { text = "not mirror images" },
+  { text = "always achiral" },
+]
+
+[[lessons.quiz]]
+prompt = "A meso compound:"
+explanation = "An internal mirror plane makes a stereocenter-bearing molecule achiral overall."
+options = [
+  { text = "has stereocenters but an internal mirror plane, so it is achiral", correct = true },
+  { text = "has no stereocenters" },
+  { text = "is always optically active" },
+  { text = "is a constitutional isomer" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "For HA + B- giving A- + HB, the position of equilibrium is governed by comparing:"
+explanation = "The equilibrium favors formation of the weaker acid (higher pKa)."
+options = [
+  { text = "the pKa values of HA and HB", correct = true },
+  { text = "only the temperature" },
+  { text = "the molecular weights" },
+  { text = "the boiling points" },
+]
+
+[[lessons.quiz]]
+prompt = "A transition state on a reaction-energy diagram corresponds to:"
+explanation = "Transition states are maxima; intermediates sit in local minima."
+options = [
+  { text = "an energy maximum along the path", correct = true },
+  { text = "a local energy minimum" },
+  { text = "the most stable species" },
+  { text = "an isolable intermediate" },
+]
+
+[[lessons.quiz]]
+prompt = "SN2 rate has what dependence on substrate steric bulk?"
+explanation = "Backside attack is blocked by bulk, so SN2 slows from methyl to tertiary."
+options = [
+  { text = "it falls sharply as bulk increases", correct = true },
+  { text = "it rises with bulk" },
+  { text = "it is independent of bulk" },
+  { text = "it depends only on temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Markovnikov selectivity in electrophilic addition is controlled by:"
+explanation = "The electrophile adds to give the most stable carbocation intermediate."
+options = [
+  { text = "carbocation stability", correct = true },
+  { text = "solvent boiling point" },
+  { text = "the color of the reagent" },
+  { text = "aromaticity" },
+]
+
+[[lessons.quiz]]
+prompt = "Electron-donating ortho/para-directors on benzene do what to the EAS rate?"
+explanation = "Donors raise ring electron density and accelerate electrophilic aromatic substitution."
+options = [
+  { text = "increase it (activate)", correct = true },
+  { text = "decrease it" },
+  { text = "have no effect" },
+  { text = "prevent any reaction" },
+]
+
+[[lessons.quiz]]
+prompt = "Observed optical rotation of a sample is proportional to its:"
+explanation = "A racemate (0% ee) is inactive; rotation scales linearly with ee."
+options = [
+  { text = "enantiomeric excess", correct = true },
+  { text = "molecular weight" },
+  { text = "boiling point" },
+  { text = "number of carbons" },
+]

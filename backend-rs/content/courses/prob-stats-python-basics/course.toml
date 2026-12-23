@@ -1,0 +1,314 @@
+title = "Probability & Statistics with Python — Basics"
+description = "Get hands-on with data in Python: NumPy arrays and vectorised maths, descriptive statistics with NumPy and pandas, random sampling with the modern numpy.random.Generator, common distributions from scipy.stats, everyday data visualisation, and pandas DataFrames for tabular data — with interactive plots and diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "NumPy arrays for data"
+type = "text"
+duration = "10 min"
+body = "00-numpy-arrays-for-data.md"
+
+[[lessons]]
+title = "Quiz: NumPy arrays for data"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is a NumPy `ndarray` generally faster than a Python list for numeric data?"
+explanation = "A NumPy array is a fixed-type contiguous buffer, so vectorised ops apply elementwise in fast compiled code with no Python-level loop."
+options = [
+  { text = "It is a fixed-type, contiguous block of numbers that supports vectorised elementwise operations with no Python loop", correct = true },
+  { text = "It stores each number as a separate Python object" },
+  { text = "It automatically runs on the GPU" },
+  { text = "It can only hold strings, which compress better" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the boolean mask `a[a > 4.5]` return?"
+explanation = "Boolean-mask indexing keeps exactly the elements where the mask is True."
+options = [
+  { text = "The indices where the condition is True" },
+  { text = "Only the elements of `a` that are greater than 4.5", correct = true },
+  { text = "A single True/False value for the whole array" },
+  { text = "The array sorted in descending order" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `np.linspace(0, 1, 5)` produce?"
+explanation = "`np.linspace(start, stop, num)` returns `num` evenly spaced values including both endpoints."
+options = [
+  { text = "5 random numbers between 0 and 1" },
+  { text = "5 evenly spaced points from 0 to 1, including both endpoints", correct = true },
+  { text = "The integers 0, 1, 2, 3, 4" },
+  { text = "A 5x5 grid of zeros" },
+]
+
+[[lessons]]
+title = "Descriptive statistics with NumPy & pandas"
+type = "text"
+duration = "11 min"
+body = "02-descriptive-statistics-with-numpy-pandas.md"
+
+[[lessons]]
+title = "Quiz: Descriptive statistics with NumPy & pandas"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "To get a sample variance (dividing by `n - 1`) with NumPy, which argument do you set?"
+explanation = "NumPy defaults to `ddof=0` (population). Pass `ddof=1` to divide by `n - 1` for the sample variance/standard deviation."
+options = [
+  { text = "`bins=1`" },
+  { text = "`ddof=1`", correct = true },
+  { text = "`axis=1`" },
+  { text = "`sample=True`" },
+]
+
+[[lessons.quiz]]
+prompt = "Which measure of centre is robust to outliers?"
+explanation = "The median is the middle value and is robust to outliers, unlike the mean."
+options = [
+  { text = "The mean" },
+  { text = "The median", correct = true },
+  { text = "The variance" },
+  { text = "The standard deviation" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `df.describe()` return for a numeric DataFrame?"
+explanation = "`describe()` gives count, mean, std, min, 25%/50%/75% quantiles and max for each numeric column."
+options = [
+  { text = "Only the column names and dtypes" },
+  { text = "A summary table of count, mean, std, min, the quartiles, and max per column", correct = true },
+  { text = "A single correlation coefficient" },
+  { text = "The first five rows of the data" },
+]
+
+[[lessons]]
+title = "Probability foundations & random sampling"
+type = "text"
+duration = "11 min"
+body = "04-probability-foundations-random-sampling.md"
+
+[[lessons]]
+title = "Quiz: Probability foundations & random sampling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the recommended modern way to get reproducible random numbers in NumPy?"
+explanation = "Modern NumPy uses an explicit `Generator` from `np.random.default_rng(seed)`, which is reproducible when reused."
+options = [
+  { text = "`np.random.default_rng(seed)` and reuse that Generator", correct = true },
+  { text = "Call `np.random.rand()` repeatedly without seeding" },
+  { text = "Use Python's built-in `random` module instead" },
+  { text = "Set the system clock to a fixed time" },
+]
+
+[[lessons.quiz]]
+prompt = "As the number of fair-coin flips grows, what happens to the running proportion of heads?"
+explanation = "By the law of large numbers, the observed frequency converges to the true probability as the number of trials grows."
+options = [
+  { text = "It diverges away from 0.5" },
+  { text = "It converges toward the true probability 0.5 (law of large numbers)", correct = true },
+  { text = "It stays fixed at the value of the first flip" },
+  { text = "It oscillates forever between 0 and 1 without settling" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you draw 5 distinct positions (no repeats) from 0..19 with a Generator `rng`?"
+explanation = "`rng.choice(20, size=5, replace=False)` samples 5 distinct values without replacement."
+options = [
+  { text = "`rng.choice(20, size=5, replace=False)`", correct = true },
+  { text = "`rng.integers(0, 20, size=5)`" },
+  { text = "`rng.normal(0, 20, size=5)`" },
+  { text = "`rng.random(5)`" },
+]
+
+[[lessons]]
+title = "Common distributions with scipy.stats"
+type = "text"
+duration = "11 min"
+body = "06-common-distributions-with-scipy-stats.md"
+
+[[lessons]]
+title = "Quiz: Common distributions with scipy.stats"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a discrete distribution like the Binomial, which method gives the probability of an exact value?"
+explanation = "Discrete distributions use `pmf` (probability mass); continuous ones use `pdf` (probability density)."
+options = [
+  { text = "`pdf`" },
+  { text = "`pmf`", correct = true },
+  { text = "`rvs`" },
+  { text = "`ppf`" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `scipy.stats.norm(loc=3, scale=1).cdf(3)` return?"
+explanation = "The CDF at the mean of a Normal is 0.5 — half the probability mass lies below the mean."
+options = [
+  { text = "0.0" },
+  { text = "0.5", correct = true },
+  { text = "1.0" },
+  { text = "3.0" },
+]
+
+[[lessons.quiz]]
+prompt = "Which `scipy.stats` method generates random draws from a distribution?"
+explanation = "`rvs` (random variates) draws samples from the distribution."
+options = [
+  { text = "`cdf`" },
+  { text = "`pmf`" },
+  { text = "`rvs`", correct = true },
+  { text = "`mean`" },
+]
+
+[[lessons]]
+title = "Visualising data: histograms, box plots & scatter"
+type = "text"
+duration = "10 min"
+body = "08-visualising-data-histograms-box-plots-scatter.md"
+
+[[lessons]]
+title = "Quiz: Visualising data: histograms, box plots & scatter"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which plot best shows the shape of a single variable's distribution?"
+explanation = "A histogram bins one variable and shows the shape of its distribution."
+options = [
+  { text = "A histogram", correct = true },
+  { text = "A scatter plot" },
+  { text = "A line of best fit" },
+  { text = "A correlation matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the box in a box plot span?"
+explanation = "The box spans the interquartile range (Q1 to Q3) with the median marked inside."
+options = [
+  { text = "The full range from min to max" },
+  { text = "The interquartile range, from Q1 to Q3", correct = true },
+  { text = "Plus or minus one standard deviation" },
+  { text = "The 95% confidence interval" },
+]
+
+[[lessons.quiz]]
+prompt = "Which plot is best for showing the relationship between two numeric variables?"
+explanation = "A scatter plot places one variable on each axis to reveal their relationship."
+options = [
+  { text = "A histogram" },
+  { text = "A box plot" },
+  { text = "A scatter plot", correct = true },
+  { text = "A pie chart" },
+]
+
+[[lessons]]
+title = "pandas DataFrames & Series for tabular data"
+type = "text"
+duration = "11 min"
+body = "10-pandas-dataframes-series-for-tabular-data.md"
+
+[[lessons]]
+title = "Quiz: pandas DataFrames & Series for tabular data"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between a pandas `Series` and a `DataFrame`?"
+explanation = "A `Series` is a single labelled column; a `DataFrame` is a table of multiple columns."
+options = [
+  { text = "A `Series` is one labelled column; a `DataFrame` is a whole table", correct = true },
+  { text = "A `Series` holds only strings; a `DataFrame` holds only numbers" },
+  { text = "They are identical names for the same object" },
+  { text = "A `Series` is two-dimensional; a `DataFrame` is one-dimensional" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you keep only the rows where the `temp` column exceeds 29?"
+explanation = "Boolean masking with `df[df['temp'] > 29]` filters rows that satisfy the condition."
+options = [
+  { text = "`df[df['temp'] > 29]`", correct = true },
+  { text = "`df.temp.describe()`" },
+  { text = "`df.groupby('temp')`" },
+  { text = "`df.sort_values('temp')`" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `df.groupby('city')['temp'].mean()` compute?"
+explanation = "`groupby` splits rows by city, then `.mean()` aggregates the temp within each group."
+options = [
+  { text = "The overall mean temperature ignoring city" },
+  { text = "The mean temperature for each city (split-apply-combine)", correct = true },
+  { text = "The number of cities in the table" },
+  { text = "The correlation between city and temperature" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which statement about NumPy vectorised operations is correct?"
+explanation = "Vectorised ops apply elementwise without a Python loop, which is why NumPy is fast."
+options = [
+  { text = "They require an explicit Python `for` loop over each element" },
+  { text = "They apply elementwise in fast compiled code, e.g. `celsius * 9 / 5 + 32`", correct = true },
+  { text = "They only work on arrays of length 1" },
+  { text = "They convert the array to a Python list first" },
+]
+
+[[lessons.quiz]]
+prompt = "Which call divides by `n - 1` to give a sample standard deviation?"
+explanation = "`ddof=1` makes NumPy divide by `n - 1`, giving the sample (not population) standard deviation."
+options = [
+  { text = "`x.std()` with no arguments" },
+  { text = "`x.std(ddof=1)`", correct = true },
+  { text = "`x.std(ddof=0)`" },
+  { text = "`np.median(x)`" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the modern, reproducible way to sample random numbers in NumPy?"
+explanation = "`np.random.default_rng(seed)` returns a Generator that produces reproducible streams."
+options = [
+  { text = "`rng = np.random.default_rng(seed)` then call methods on `rng`", correct = true },
+  { text = "Repeated `np.random.rand()` calls with no seed" },
+  { text = "Reading from `/dev/urandom` directly" },
+  { text = "Using `math.random` from the standard library" },
+]
+
+[[lessons.quiz]]
+prompt = "For a continuous distribution in `scipy.stats`, which method gives the density at a point?"
+explanation = "Continuous distributions expose `pdf` (density); discrete ones expose `pmf`."
+options = [
+  { text = "`pmf`" },
+  { text = "`pdf`", correct = true },
+  { text = "`rvs`" },
+  { text = "`cdf`" },
+]
+
+[[lessons.quiz]]
+prompt = "Which plot reveals the relationship between two numeric variables?"
+explanation = "A scatter plot maps each observation to (x, y) so you can see how two variables relate."
+options = [
+  { text = "A histogram" },
+  { text = "A box plot" },
+  { text = "A scatter plot", correct = true },
+  { text = "A bar chart of one column" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the split-apply-combine pattern `df.groupby('city')['temp'].mean()` do?"
+explanation = "`groupby` splits the rows into groups by city and applies the mean aggregation to each."
+options = [
+  { text = "Computes one overall mean across all rows" },
+  { text = "Splits rows by city, then averages temp within each group", correct = true },
+  { text = "Drops the city column" },
+  { text = "Sorts the DataFrame by temperature" },
+]

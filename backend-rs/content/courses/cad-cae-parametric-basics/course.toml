@@ -1,0 +1,314 @@
+title = "Parametric & Simulation-Driven Design — Basics"
+description = "The intuition behind parametric CAD. Learn what a parameter and a constraint are, how geometric and dimensional constraints fully define a sketch, how a feature tree captures design intent, and why a model that regenerates from a few driving dimensions beats redrawing geometry. Interactive plots and workflow diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "What is parametric design?"
+type = "text"
+duration = "10 min"
+body = "00-what-is-parametric-design.md"
+
+[[lessons]]
+title = "Quiz: What is parametric design?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In parametric design, the geometry is:"
+explanation = "Parametric models regenerate from named dimensions and relations, capturing design intent."
+options = [
+  { text = "defined by parameters so it regenerates when a value changes", correct = true },
+  { text = "drawn once and frozen forever" },
+  { text = "stored only as a flat image" },
+  { text = "limited to two dimensions" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with parametric modelling, direct (explicit) modelling:"
+explanation = "Direct modelling pushes/pulls geometry without history; parametric pays off across many revisions."
+options = [
+  { text = "edits geometry that has no history, fast for one-off tweaks", correct = true },
+  { text = "always keeps a full feature history" },
+  { text = "cannot edit geometry at all" },
+  { text = "requires a spreadsheet for every change" },
+]
+
+[[lessons.quiz]]
+prompt = "Parametric modelling pays off most when a design is:"
+explanation = "Build-once-edit-many makes parametric cheaper as the number of revisions grows."
+options = [
+  { text = "revised many times or reused as a family of variants", correct = true },
+  { text = "never going to change" },
+  { text = "a single static picture" },
+  { text = "only ever exported to STL" },
+]
+
+[[lessons]]
+title = "Sketch constraints and degrees of freedom"
+type = "text"
+duration = "11 min"
+body = "02-sketch-constraints-and-degrees-of-freedom.md"
+
+[[lessons]]
+title = "Quiz: Sketch constraints and degrees of freedom"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A sketch of N points starts with how many degrees of freedom?"
+explanation = "Each point has two coordinates (x, y), so N points have 2N degrees of freedom."
+options = [
+  { text = "2N", correct = true },
+  { text = "N" },
+  { text = "N/2" },
+  { text = "3N" },
+]
+
+[[lessons.quiz]]
+prompt = "A sketch is fully defined when its degrees of freedom equal:"
+explanation = "Fully defined means DOF = 0: the sketch cannot be dragged into a different shape."
+options = [
+  { text = "zero", correct = true },
+  { text = "one" },
+  { text = "the number of points" },
+  { text = "a negative number" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of these is a geometric (not dimensional) constraint?"
+explanation = "Tangent, parallel, coincident relate entities; lengths, radii and angles are dimensional."
+options = [
+  { text = "tangent", correct = true },
+  { text = "a 30 mm length" },
+  { text = "a 45 degree angle value" },
+  { text = "a 10 mm radius value" },
+]
+
+[[lessons]]
+title = "Features and the design tree"
+type = "text"
+duration = "11 min"
+body = "04-features-and-the-design-tree.md"
+
+[[lessons]]
+title = "Quiz: Features and the design tree"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The feature (history) tree primarily records:"
+explanation = "The tree replays features in order on regenerate, capturing how the solid is built."
+options = [
+  { text = "the ordered features and their references that build the solid", correct = true },
+  { text = "only the final mesh" },
+  { text = "the printer settings" },
+  { text = "the title block text" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does feature order matter in the tree?"
+explanation = "Each feature references earlier geometry, so order changes what the result is."
+options = [
+  { text = "a fillet before a pattern is repeated by it; after, it is not", correct = true },
+  { text = "order never affects the result" },
+  { text = "features are always alphabetical" },
+  { text = "only the last feature is computed" },
+]
+
+[[lessons.quiz]]
+prompt = "Referencing fragile edges instead of stable geometry tends to cause:"
+explanation = "Edges can disappear when upstream features change; stable references avoid rebuild errors."
+options = [
+  { text = "rebuild errors when an upstream feature changes", correct = true },
+  { text = "faster regeneration" },
+  { text = "smaller file sizes" },
+  { text = "automatic meshing" },
+]
+
+[[lessons]]
+title = "Design intent and robust models"
+type = "text"
+duration = "10 min"
+body = "06-design-intent-and-robust-models.md"
+
+[[lessons]]
+title = "Quiz: Design intent and robust models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Design intent is:"
+explanation = "Intent encodes what should move and what should stay put when the model changes."
+options = [
+  { text = "the rules you want the model to obey as parameters change", correct = true },
+  { text = "the color of the part" },
+  { text = "the file name" },
+  { text = "the number of views on a drawing" },
+]
+
+[[lessons.quiz]]
+prompt = "A quick test that design intent is captured is to:"
+explanation = "If the model updates correctly with no errors, the dependencies are robust."
+options = [
+  { text = "change a key dimension and confirm it regenerates as expected", correct = true },
+  { text = "delete the feature tree" },
+  { text = "export to STL" },
+  { text = "rename the file" },
+]
+
+[[lessons.quiz]]
+prompt = "Which practice makes a model robust to change?"
+explanation = "Robust models are fully defined, reference stable geometry and use sensible feature order."
+options = [
+  { text = "fully defined sketches and stable references", correct = true },
+  { text = "leaving sketches under-defined" },
+  { text = "referencing temporary edges" },
+  { text = "creating circular dependencies" },
+]
+
+[[lessons]]
+title = "Relations, equations and units"
+type = "text"
+duration = "11 min"
+body = "08-relations-equations-and-units.md"
+
+[[lessons]]
+title = "Quiz: Relations, equations and units"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An equation like pocket_depth = thickness - wall lets you:"
+explanation = "Relations link dimensions so derived values update when their inputs change."
+options = [
+  { text = "compute one dimension from others so it tracks automatically", correct = true },
+  { text = "disable all dimensions" },
+  { text = "convert the file to an image" },
+  { text = "delete the feature tree" },
+]
+
+[[lessons.quiz]]
+prompt = "Mixing millimetres and inches in equations without care leads to:"
+explanation = "Keep a single consistent unit system; mixed units are a classic source of error."
+options = [
+  { text = "dimensionally inconsistent, silently wrong results", correct = true },
+  { text = "faster solves" },
+  { text = "automatic conversion that is always correct" },
+  { text = "a better mesh" },
+]
+
+[[lessons.quiz]]
+prompt = "Encoding an engineering rule (e.g. fillet = 0.3 * thickness) as a relation:"
+explanation = "Relations enforce design rules so derived dimensions stay valid across edits."
+options = [
+  { text = "keeps the rule satisfied automatically as the model changes", correct = true },
+  { text = "removes the need for any parameters" },
+  { text = "only works in 2D sketches" },
+  { text = "prevents the model from regenerating" },
+]
+
+[[lessons]]
+title = "Documenting and exchanging models"
+type = "text"
+duration = "10 min"
+body = "10-documenting-and-exchanging-models.md"
+
+[[lessons]]
+title = "Quiz: Documenting and exchanging models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which neutral format is the workhorse for CAD-to-CAD and CAD-to-CAE exchange?"
+explanation = "STEP AP242 carries solid B-rep and optional semantic PMI between tools."
+options = [
+  { text = "STEP (ISO 10303, AP242)", correct = true },
+  { text = "STL" },
+  { text = "JPEG" },
+  { text = "CSV" },
+]
+
+[[lessons.quiz]]
+prompt = "Exporting a model to STL:"
+explanation = "STL is a tessellated mesh for 3D printing; it loses exact geometry and history."
+options = [
+  { text = "discards parametrics and approximates curves with facets", correct = true },
+  { text = "preserves the full feature history" },
+  { text = "keeps exact NURBS geometry" },
+  { text = "adds new design parameters" },
+]
+
+[[lessons.quiz]]
+prompt = "Finer STL tessellation lowers chordal deviation but:"
+explanation = "More facets mean lower faceting error but a larger file - an accuracy/size trade-off."
+options = [
+  { text = "increases file size", correct = true },
+  { text = "restores the parametric history" },
+  { text = "makes the geometry exact" },
+  { text = "reduces file size" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The defining feature of a parametric model is that it:"
+explanation = "Parameters drive the geometry; editing a value regenerates the model."
+options = [
+  { text = "regenerates from driving parameters and relations", correct = true },
+  { text = "is a single frozen image" },
+  { text = "cannot be edited" },
+  { text = "stores only a mesh" },
+]
+
+[[lessons.quiz]]
+prompt = "A fully defined sketch has degrees of freedom equal to:"
+explanation = "Constraints remove DOF until none remain; the sketch is then stable."
+options = [
+  { text = "zero", correct = true },
+  { text = "2N" },
+  { text = "the number of constraints" },
+  { text = "one per point" },
+]
+
+[[lessons.quiz]]
+prompt = "An under-defined sketch (DOF greater than zero):"
+explanation = "Under-defined geometry drags freely; over-defined geometry conflicts. Aim for exactly zero DOF."
+options = [
+  { text = "can shift unpredictably when neighbouring geometry changes", correct = true },
+  { text = "throws a conflict error" },
+  { text = "is the ideal target state" },
+  { text = "has too many constraints" },
+]
+
+[[lessons.quiz]]
+prompt = "Feature order in the design tree matters because:"
+explanation = "A fillet before vs after a pattern gives different results; the tree replays in order."
+options = [
+  { text = "each feature references earlier geometry, so order changes the result", correct = true },
+  { text = "features are computed in random order" },
+  { text = "only the first feature is used" },
+  { text = "order is purely cosmetic" },
+]
+
+[[lessons.quiz]]
+prompt = "Equations and relations in a model are used to:"
+explanation = "Relations turn the model into a small program where derived values track inputs."
+options = [
+  { text = "compute dimensions from others and enforce engineering rules", correct = true },
+  { text = "convert the model to an image" },
+  { text = "remove all design intent" },
+  { text = "disable regeneration" },
+]
+
+[[lessons.quiz]]
+prompt = "For an engineering hand-off that must keep exact solid geometry, prefer:"
+explanation = "STEP preserves exact B-rep geometry; mesh formats approximate it for fabrication."
+options = [
+  { text = "STEP over a mesh format like STL", correct = true },
+  { text = "STL over STEP" },
+  { text = "a screenshot" },
+  { text = "a CSV of dimensions" },
+]

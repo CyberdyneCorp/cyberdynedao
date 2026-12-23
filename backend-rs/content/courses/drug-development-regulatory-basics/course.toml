@@ -1,0 +1,314 @@
+title = "Drug Development, Clinical Trials & Regulatory — Basics"
+description = "How a medicine travels from a biological idea to an approved product. You'll map the discovery-to-clinic pipeline, meet drug targets and dose-response, learn what preclinical and clinical phases test, and see who the regulators are and why the whole process takes a decade."
+level = "Beginner"
+
+[[lessons]]
+title = "From target to clinic: the drug development pipeline"
+type = "text"
+duration = "10 min"
+body = "00-from-target-to-clinic-the-drug-development-pipeline.md"
+
+[[lessons]]
+title = "Quiz: From target to clinic: the drug development pipeline"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "About how long does it typically take to bring a new drug to market?"
+explanation = "The full pipeline from target to approval spans roughly 10 to 15 years."
+options = [
+  { text = "10 to 15 years", correct = true },
+  { text = "a few months" },
+  { text = "about 2 years" },
+  { text = "30 to 40 years" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly what fraction of compounds entering human trials get approved?"
+explanation = "Attrition is steep: only around 10% of clinical entrants reach approval."
+options = [
+  { text = "about 1 in 10", correct = true },
+  { text = "about 9 in 10" },
+  { text = "all of them" },
+  { text = "about half" },
+]
+
+[[lessons.quiz]]
+prompt = "Which step comes first in the pipeline?"
+explanation = "The funnel begins by identifying the biological target."
+options = [
+  { text = "target identification", correct = true },
+  { text = "Phase III" },
+  { text = "regulatory review" },
+  { text = "post-marketing surveillance" },
+]
+
+[[lessons]]
+title = "Drug targets, mechanisms and modalities"
+type = "text"
+duration = "11 min"
+body = "02-drug-targets-mechanisms-and-modalities.md"
+
+[[lessons]]
+title = "Quiz: Drug targets, mechanisms and modalities"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which is the largest single class of drug targets?"
+explanation = "GPCRs are the most heavily drugged target family, alongside enzymes."
+options = [
+  { text = "G-protein-coupled receptors (GPCRs)", correct = true },
+  { text = "ribosomal RNA" },
+  { text = "cell membranes" },
+  { text = "mitochondria" },
+]
+
+[[lessons.quiz]]
+prompt = "A drug that blocks a receptor's activity is called what?"
+explanation = "An antagonist blocks the target; an agonist activates it."
+options = [
+  { text = "an antagonist", correct = true },
+  { text = "an agonist" },
+  { text = "a substrate" },
+  { text = "a cofactor" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a key feature of a small-molecule modality versus a biologic?"
+explanation = "Small molecules are typically oral and membrane-permeable; biologics are large and injected."
+options = [
+  { text = "it is usually oral and can cross cell membranes", correct = true },
+  { text = "it is always injected and very large" },
+  { text = "it is made of mRNA" },
+  { text = "it cannot be patented" },
+]
+
+[[lessons]]
+title = "Dose, response and the therapeutic window"
+type = "text"
+duration = "11 min"
+body = "04-dose-response-and-the-therapeutic-window.md"
+
+[[lessons]]
+title = "Quiz: Dose, response and the therapeutic window"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Plotted against log concentration, a dose-response curve is typically what shape?"
+explanation = "Effect versus log concentration produces a characteristic sigmoid that saturates."
+options = [
+  { text = "sigmoidal", correct = true },
+  { text = "a straight line" },
+  { text = "a parabola" },
+  { text = "a flat line" },
+]
+
+[[lessons.quiz]]
+prompt = "What does EC50 (or IC50) represent?"
+explanation = "EC50/IC50 is the half-maximal effective/inhibitory concentration."
+options = [
+  { text = "the concentration giving half the maximal effect", correct = true },
+  { text = "the molecular weight" },
+  { text = "the patent term" },
+  { text = "the number of trial sites" },
+]
+
+[[lessons.quiz]]
+prompt = "A wide therapeutic window (large therapeutic index) means the drug is:"
+explanation = "TI = TD50/ED50; a large ratio means a forgiving, safe margin."
+options = [
+  { text = "relatively safe, with a big gap between effective and toxic doses", correct = true },
+  { text = "dangerous, with toxic and effective doses nearly equal" },
+  { text = "ineffective at any dose" },
+  { text = "only usable intravenously" },
+]
+
+[[lessons]]
+title = "Preclinical studies: efficacy, safety and toxicology"
+type = "text"
+duration = "11 min"
+body = "06-preclinical-studies-efficacy-safety-and-toxicology.md"
+
+[[lessons]]
+title = "Quiz: Preclinical studies: efficacy, safety and toxicology"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What quality standard governs safety-critical preclinical studies?"
+explanation = "GLP governs non-clinical safety studies; GCP is for clinical and GMP for manufacturing."
+options = [
+  { text = "Good Laboratory Practice (GLP)", correct = true },
+  { text = "Good Clinical Practice (GCP)" },
+  { text = "Good Manufacturing Practice (GMP)" },
+  { text = "ISO 9001 only" },
+]
+
+[[lessons.quiz]]
+prompt = "Pharmacokinetics describes what?"
+explanation = "PK is the body's handling of the drug: ADME."
+options = [
+  { text = "what the body does to the drug (absorption, distribution, metabolism, excretion)", correct = true },
+  { text = "what the drug does to the body" },
+  { text = "the patent strategy" },
+  { text = "the trial randomization scheme" },
+]
+
+[[lessons.quiz]]
+prompt = "The human starting dose is usually derived from which animal value?"
+explanation = "The No Observed Adverse Effect Level in the most sensitive species, scaled down, sets the first human dose."
+options = [
+  { text = "the NOAEL, with a safety margin", correct = true },
+  { text = "the maximum tolerated human dose" },
+  { text = "the molecular weight" },
+  { text = "the patent filing date" },
+]
+
+[[lessons]]
+title = "Clinical trial phases I, II and III"
+type = "text"
+duration = "11 min"
+body = "08-clinical-trial-phases-i-ii-and-iii.md"
+
+[[lessons]]
+title = "Quiz: Clinical trial phases I, II and III"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the primary aim of Phase I?"
+explanation = "Phase I, often in healthy volunteers, establishes safety, tolerability and human PK."
+options = [
+  { text = "assess safety and find the tolerable dose range", correct = true },
+  { text = "prove the drug is better than standard of care" },
+  { text = "market the drug" },
+  { text = "file the patent" },
+]
+
+[[lessons.quiz]]
+prompt = "Which phase provides the pivotal, large confirmatory evidence for approval?"
+explanation = "Phase III runs large randomized controlled trials that regulators rely on."
+options = [
+  { text = "Phase III", correct = true },
+  { text = "Phase I" },
+  { text = "preclinical" },
+  { text = "Phase 0 only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do later phases enroll more patients?"
+explanation = "Detecting small effects and rare harms requires larger samples for power."
+options = [
+  { text = "to gain statistical power to detect rarer effects and modest benefits", correct = true },
+  { text = "because the drug is cheaper to make then" },
+  { text = "to reduce the cost per trial" },
+  { text = "because regulators forbid small Phase III trials of any drug" },
+]
+
+[[lessons]]
+title = "Regulators and the approval decision"
+type = "text"
+duration = "10 min"
+body = "10-regulators-and-the-approval-decision.md"
+
+[[lessons]]
+title = "Quiz: Regulators and the approval decision"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which agency regulates drugs in the United States?"
+explanation = "The FDA is the US authority; EMA (EU), PMDA (Japan), ANVISA (Brazil)."
+options = [
+  { text = "the FDA", correct = true },
+  { text = "the EMA" },
+  { text = "ANVISA" },
+  { text = "the PMDA" },
+]
+
+[[lessons.quiz]]
+prompt = "On what basis does a regulator approve a drug?"
+explanation = "Approval rests on a favourable benefit-risk balance for the proposed label."
+options = [
+  { text = "its benefits outweigh its risks for a defined use", correct = true },
+  { text = "it is the cheapest option available" },
+  { text = "it has the most patents" },
+  { text = "it was developed fastest" },
+]
+
+[[lessons.quiz]]
+prompt = "What body harmonizes technical requirements across regions?"
+explanation = "ICH harmonizes guidelines so one programme can serve many markets."
+options = [
+  { text = "ICH", correct = true },
+  { text = "the WHO General Assembly" },
+  { text = "the patent office" },
+  { text = "the ethics committee" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which sequence correctly orders the pipeline?"
+explanation = "The funnel runs target ID through discovery and preclinical to the three phases and approval."
+options = [
+  { text = "target ID, discovery, preclinical, Phase I-III, approval", correct = true },
+  { text = "Phase III, approval, preclinical, discovery" },
+  { text = "approval, Phase I, target ID, discovery" },
+  { text = "discovery, approval, Phase II, preclinical" },
+]
+
+[[lessons.quiz]]
+prompt = "A more potent drug has which property?"
+explanation = "Lower half-maximal concentration means greater potency."
+options = [
+  { text = "a smaller EC50/IC50", correct = true },
+  { text = "a larger EC50/IC50" },
+  { text = "a higher molecular weight" },
+  { text = "more trial sites" },
+]
+
+[[lessons.quiz]]
+prompt = "Which quality standard applies to manufacturing?"
+explanation = "GMP governs how the drug is made; GLP preclinical and GCP clinical."
+options = [
+  { text = "GMP", correct = true },
+  { text = "GLP" },
+  { text = "GCP" },
+  { text = "ICH E6" },
+]
+
+[[lessons.quiz]]
+prompt = "The submission justifying first human dosing in the US is called what?"
+explanation = "The Investigational New Drug application precedes clinical trials."
+options = [
+  { text = "an IND", correct = true },
+  { text = "an NDA" },
+  { text = "an MAA" },
+  { text = "a REMS" },
+]
+
+[[lessons.quiz]]
+prompt = "Which modality is typically a large, injected, highly specific molecule?"
+explanation = "Biologics like antibodies are large and injected, unlike oral small molecules."
+options = [
+  { text = "a monoclonal antibody (biologic)", correct = true },
+  { text = "an oral small molecule" },
+  { text = "a placebo tablet" },
+  { text = "a surrogate endpoint" },
+]
+
+[[lessons.quiz]]
+prompt = "Regulatory approval is best described as:"
+explanation = "Labels can be restricted, Phase IV required, and drugs withdrawn if safety worsens."
+options = [
+  { text = "an ongoing relationship with continued safety obligations", correct = true },
+  { text = "a permanent guarantee that can never be revisited" },
+  { text = "a marketing slogan" },
+  { text = "a patent grant" },
+]

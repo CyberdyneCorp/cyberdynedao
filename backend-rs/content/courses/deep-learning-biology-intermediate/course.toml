@@ -1,0 +1,273 @@
+title = "Deep Learning for Biology — Intermediate"
+description = "The core architectures that power biological deep learning: convolutional networks for sequences and images, recurrent networks for ordered data, the attention mechanism, the transformer, and embeddings for representing biological tokens. Quantitative and practical, with interactive plots and architecture diagrams."
+level = "Intermediate"
+
+[[lessons]]
+title = "Convolutional networks for sequences and images"
+type = "text"
+duration = "12 min"
+body = "00-convolutional-networks-for-sequences-and-images.md"
+
+[[lessons]]
+title = "Quiz: Convolutional networks for sequences and images"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What property makes CNNs good at detecting motifs anywhere in a sequence?"
+explanation = "A shared filter scans every position, detecting patterns regardless of location."
+options = [
+  { text = "Translation invariance from sliding filters", correct = true },
+  { text = "Their use of recurrence over time" },
+  { text = "Random weight initialisation" },
+  { text = "Having no learnable parameters" },
+]
+
+[[lessons.quiz]]
+prompt = "What does pooling do in a CNN?"
+explanation = "Pooling reduces spatial size and adds invariance."
+options = [
+  { text = "Downsamples feature maps, adding robustness", correct = true },
+  { text = "Adds new random filters" },
+  { text = "Computes the loss" },
+  { text = "Increases the input resolution" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are CNNs parameter-efficient for DNA?"
+explanation = "Weight sharing keeps the parameter count low."
+options = [
+  { text = "A small filter is reused across the whole sequence", correct = true },
+  { text = "They use one weight per nucleotide position" },
+  { text = "They store the entire genome as weights" },
+  { text = "They have no bias terms ever" },
+]
+
+[[lessons]]
+title = "Recurrent networks and sequence memory"
+type = "text"
+duration = "12 min"
+body = "02-recurrent-networks-and-sequence-memory.md"
+
+[[lessons]]
+title = "Quiz: Recurrent networks and sequence memory"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an RNN maintain across a sequence?"
+explanation = "The hidden state passes context forward through time."
+options = [
+  { text = "A hidden state carrying past information", correct = true },
+  { text = "A fixed lookup table of outputs" },
+  { text = "A separate model per position" },
+  { text = "Nothing; each element is independent" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem limits plain RNNs on long sequences?"
+explanation = "Gradients shrink or blow up across many time steps."
+options = [
+  { text = "Vanishing or exploding gradients", correct = true },
+  { text = "Too few parameters to train" },
+  { text = "Inability to read text" },
+  { text = "Requiring labelled data only" },
+]
+
+[[lessons.quiz]]
+prompt = "How do LSTMs and GRUs improve on plain RNNs?"
+explanation = "Gating preserves signal over long ranges."
+options = [
+  { text = "Gates learn what to keep, forget and output", correct = true },
+  { text = "They remove the hidden state" },
+  { text = "They process all positions in parallel with attention" },
+  { text = "They eliminate the need for training" },
+]
+
+[[lessons]]
+title = "The attention mechanism"
+type = "text"
+duration = "12 min"
+body = "04-the-attention-mechanism.md"
+
+[[lessons]]
+title = "Quiz: The attention mechanism"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Attention computes an output as a weighted average of what?"
+explanation = "Weights come from query-key similarity; they multiply the values."
+options = [
+  { text = "The values, weighted by query-key match", correct = true },
+  { text = "The raw inputs, weighted equally" },
+  { text = "The gradients of the loss" },
+  { text = "The biases of each layer" },
+]
+
+[[lessons.quiz]]
+prompt = "Why divide the dot products by sqrt(d_k)?"
+explanation = "Scaling stabilises the softmax for large key dimensions."
+options = [
+  { text = "To keep scores from growing large and saturating softmax", correct = true },
+  { text = "To convert them to integers" },
+  { text = "To remove the values entirely" },
+  { text = "To make the model recurrent" },
+]
+
+[[lessons.quiz]]
+prompt = "What does protein attention often align with?"
+explanation = "Attention maps frequently reflect co-varying contacting residues."
+options = [
+  { text = "Residue contacts in the folded structure", correct = true },
+  { text = "The alphabetical order of amino acids" },
+  { text = "The length of the sequence only" },
+  { text = "Random positions" },
+]
+
+[[lessons]]
+title = "Transformers and self-attention blocks"
+type = "text"
+duration = "12 min"
+body = "06-transformers-and-self-attention-blocks.md"
+
+[[lessons]]
+title = "Quiz: Transformers and self-attention blocks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What two main sublayers make up a transformer block?"
+explanation = "Each block stacks attention and a position-wise feed-forward net."
+options = [
+  { text = "Multi-head self-attention and a feed-forward layer", correct = true },
+  { text = "A convolution and a pooling layer" },
+  { text = "An RNN cell and a softmax" },
+  { text = "Two embedding lookups" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do transformers need positional encodings?"
+explanation = "Self-attention has no built-in notion of sequence order."
+options = [
+  { text = "Attention is order-agnostic, so order must be supplied", correct = true },
+  { text = "To reduce the number of parameters" },
+  { text = "To convert text to images" },
+  { text = "To remove residual connections" },
+]
+
+[[lessons.quiz]]
+prompt = "How does self-attention compute scale with sequence length?"
+explanation = "Pairwise attention over all positions costs O(L^2)."
+options = [
+  { text = "Quadratically (O(L^2)) per layer", correct = true },
+  { text = "Constant regardless of length" },
+  { text = "Logarithmically" },
+  { text = "Linearly with no dependence on heads" },
+]
+
+[[lessons]]
+title = "Embeddings and representing biology as vectors"
+type = "text"
+duration = "11 min"
+body = "08-embeddings-and-representing-biology-as-vectors.md"
+
+[[lessons]]
+title = "Quiz: Embeddings and representing biology as vectors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a drawback of one-hot encoding amino acids?"
+explanation = "One-hot vectors are sparse and treat all tokens as equidistant."
+options = [
+  { text = "It is high-dimensional and ignores similarity", correct = true },
+  { text = "It cannot be fed to any network" },
+  { text = "It requires training a transformer first" },
+  { text = "It encodes only DNA, never protein" },
+]
+
+[[lessons.quiz]]
+prompt = "What does an embedding layer learn?"
+explanation = "Embeddings place chemically similar tokens close together."
+options = [
+  { text = "A dense vector per token so similar tokens are nearby", correct = true },
+  { text = "A fixed random vector that never changes" },
+  { text = "The loss function" },
+  { text = "The learning rate schedule" },
+]
+
+[[lessons.quiz]]
+prompt = "How are protein language model embeddings commonly reused?"
+explanation = "Pretrained embeddings transfer to contact, function and effect tasks."
+options = [
+  { text = "As features for downstream tasks via transfer learning", correct = true },
+  { text = "Only to regenerate the original sequence" },
+  { text = "To increase the learning rate" },
+  { text = "They cannot be reused" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which architecture is best for detecting local DNA motifs?"
+explanation = "CNN filters detect position-invariant local patterns."
+options = [
+  { text = "A 1D convolutional network", correct = true },
+  { text = "A plain linear regression" },
+  { text = "A decision stump" },
+  { text = "A k-means clustering" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the core idea of attention?"
+explanation = "Attention lets any position attend to any other directly."
+options = [
+  { text = "Weight all positions by query-key similarity", correct = true },
+  { text = "Process one element at a time with memory" },
+  { text = "Pool features spatially" },
+  { text = "Embed tokens randomly" },
+]
+
+[[lessons.quiz]]
+prompt = "Which models are built primarily on transformers in biology?"
+explanation = "Protein and nucleotide language models are transformer-based."
+options = [
+  { text = "ESM and the Nucleotide Transformer", correct = true },
+  { text = "Linear discriminant analysis" },
+  { text = "Naive Bayes classifiers" },
+  { text = "Support vector machines only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do LSTMs handle long-range dependencies better than plain RNNs?"
+explanation = "Gates control memory and stabilise gradients."
+options = [
+  { text = "Gating mechanisms preserve gradient flow", correct = true },
+  { text = "They use convolution instead of recurrence" },
+  { text = "They have no hidden state" },
+  { text = "They ignore earlier inputs" },
+]
+
+[[lessons.quiz]]
+prompt = "An embedding turns a biological token into what?"
+explanation = "Embeddings are dense, learned representations."
+options = [
+  { text = "A learned dense vector", correct = true },
+  { text = "A single integer label" },
+  { text = "A loss value" },
+  { text = "A gradient" },
+]
+
+[[lessons.quiz]]
+prompt = "What limits naive self-attention on very long genomes?"
+explanation = "Quadratic scaling motivates efficient-attention variants."
+options = [
+  { text = "Its O(L^2) compute and memory cost", correct = true },
+  { text = "It cannot represent order at all" },
+  { text = "It has no learnable parameters" },
+  { text = "It only works on images" },
+]

@@ -1,0 +1,181 @@
+title = "Docker — Advanced"
+description = "Ship lean, secure images: multi-stage builds, image-size and security hardening, and registries/BuildKit on the path to orchestration."
+level = "Advanced"
+
+[[lessons]]
+title = "Multi-stage builds & tiny images"
+type = "text"
+duration = "10 min"
+body = "00-multi-stage-builds-tiny-images.md"
+
+[[lessons]]
+title = "Quiz: Multi-stage builds & tiny images"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the point of a multi-stage build?"
+explanation = "A multi-stage build compiles in one stage and copies only the artifact into a minimal runtime stage, so the final image ships no toolchain."
+options = [
+  { text = "To run the compiler again every time the container starts" },
+  { text = "To compile in one stage and copy only the artifact into a minimal runtime stage", correct = true },
+  { text = "To split one image across several registries" },
+  { text = "To skip the build step entirely and ship source code" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the instruction COPY --from=build /app /app do?"
+explanation = "COPY --from=build pulls just the binary produced by the earlier stage, leaving the toolchain behind."
+options = [
+  { text = "Pulls just the binary from the earlier build stage", correct = true },
+  { text = "Copies the entire build stage including the compiler" },
+  { text = "Downloads the app from a remote registry" },
+  { text = "Copies files from the host build directory into the image" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use a distroless or alpine/slim base image for the runtime stage?"
+explanation = "A distroless or slim base drops the shell and package manager, shrinking images from hundreds of MB to a few MB and reducing the attack surface."
+options = [
+  { text = "It adds extra debugging shells to the image" },
+  { text = "It is required to run multi-arch builds" },
+  { text = "It drops the shell and package manager so images shrink and have a smaller attack surface", correct = true },
+  { text = "It automatically scans the image for CVEs" },
+]
+
+[[lessons]]
+title = "Security & hardening"
+type = "text"
+duration = "9 min"
+body = "02-security-hardening.md"
+
+[[lessons]]
+title = "Quiz: Security & hardening"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why should a container not run as root?"
+explanation = "Containers share the host kernel, so root in the container is dangerous if it escapes; use a non-root USER instead."
+options = [
+  { text = "Root cannot read mounted volumes" },
+  { text = "Root in the container is dangerous if it escapes", correct = true },
+  { text = "Running as root makes images larger" },
+  { text = "Docker refuses to start containers owned by root" },
+]
+
+[[lessons.quiz]]
+prompt = "How should secrets be provided to a container?"
+explanation = "Do not bake secrets into images or ENV; inject them at runtime with --env-file, Docker/K8s secrets, or BuildKit --secret."
+options = [
+  { text = "Baked into the image so they are always available" },
+  { text = "Hardcoded in an ENV instruction in the Dockerfile" },
+  { text = "Injected at runtime via --env-file, Docker/K8s secrets, or BuildKit --secret", correct = true },
+  { text = "Committed to the git repository alongside the source" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tools are used to scan an image for known CVEs?"
+explanation = "The lesson shows docker scout cves and trivy image as the tools for scanning an image for known CVEs."
+options = [
+  { text = "docker tag and docker push" },
+  { text = "docker scout cves and trivy image", correct = true },
+  { text = "docker compose and docker buildx" },
+  { text = "kubectl describe and kubectl logs" },
+]
+
+[[lessons]]
+title = "Registries, BuildKit & orchestration"
+type = "text"
+duration = "9 min"
+body = "04-registries-buildkit-orchestration.md"
+
+[[lessons]]
+title = "Quiz: Registries, BuildKit & orchestration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How should images be tagged so deploys are reproducible?"
+explanation = "Tag immutably with a git SHA or version, not just latest, so deploys are reproducible."
+options = [
+  { text = "Always with the latest tag" },
+  { text = "Immutably, with a git SHA or version", correct = true },
+  { text = "With a random string per build" },
+  { text = "Without any tag at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What does BuildKit (buildx) provide for modern builds?"
+explanation = "BuildKit (buildx) provides caching, secrets, and building for multiple CPU architectures such as linux/amd64 and linux/arm64."
+options = [
+  { text = "It replaces the need for a registry" },
+  { text = "It only works on a single CPU architecture" },
+  { text = "Caching, secrets, and building for multiple CPU architectures", correct = true },
+  { text = "It automatically deploys images to Kubernetes" },
+]
+
+[[lessons.quiz]]
+prompt = "What do you hand off to when you need to run containers across many machines with self-healing and scaling?"
+explanation = "docker compose runs containers on one machine; to run across many machines with self-healing, scaling, and rolling updates you hand off to an orchestrator, Kubernetes."
+options = [
+  { text = "docker compose" },
+  { text = "A second Docker Hub account" },
+  { text = "An orchestrator such as Kubernetes", correct = true },
+  { text = "A larger single host" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "In a multi-stage build, what gets shipped in the final image?"
+explanation = "A multi-stage build copies only the artifact into a minimal runtime stage, so the final image ships no compilers or dev tools."
+options = [
+  { text = "The compiler and all dev tools" },
+  { text = "Only the artifact copied into a minimal runtime stage", correct = true },
+  { text = "The full build context including secrets" },
+  { text = "The source code and the binary together" },
+]
+
+[[lessons.quiz]]
+prompt = "Which practice improves both image size and security?"
+explanation = "A minimal base image has fewer packages and therefore fewer vulnerabilities, so it shrinks the image and is itself a security win."
+options = [
+  { text = "Using a minimal base image such as distroless or slim", correct = true },
+  { text = "Running every process as root" },
+  { text = "Baking secrets into the image" },
+  { text = "Tagging everything as latest" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the recommended way to set a container user for security?"
+explanation = "Create a non-root user and switch to it with the USER instruction, since root in the container is dangerous if it escapes."
+options = [
+  { text = "Leave it as the default root user" },
+  { text = "Create and switch to a non-root user with USER", correct = true },
+  { text = "Disable the USER instruction entirely" },
+  { text = "Use the latest tag to pick the user automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command builds an image for multiple architectures and pushes it?"
+explanation = "docker buildx build with --platform linux/amd64,linux/arm64 and --push builds for multiple architectures and pushes the result."
+options = [
+  { text = "docker scout cves -t ghcr.io/acme/myapp:1.0" },
+  { text = "docker compose up --platform linux/amd64,linux/arm64" },
+  { text = "docker buildx build --platform linux/amd64,linux/arm64 -t ghcr.io/acme/myapp:1.0 --push .", correct = true },
+  { text = "docker pull ghcr.io/acme/myapp:1.0 --multi-arch" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is docker compose not enough to run containers across many machines?"
+explanation = "docker compose runs containers on a single machine; running across many machines with self-healing and scaling requires an orchestrator like Kubernetes."
+options = [
+  { text = "It cannot pull images from a registry" },
+  { text = "It runs containers on only one machine", correct = true },
+  { text = "It does not support multi-stage builds" },
+  { text = "It requires images to be tagged as latest" },
+]

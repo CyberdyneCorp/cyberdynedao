@@ -1,0 +1,314 @@
+title = "Django — Basics"
+description = "Build your first Django site: the MTV pattern and request/response lifecycle, project vs. app structure, models and the ORM, views and URL routing, templates with inheritance, and the built-in admin - with architecture diagrams and a quiz after every lesson."
+level = "Beginner"
+
+[[lessons]]
+title = "What is Django & the MTV pattern"
+type = "text"
+duration = "10 min"
+body = "00-what-is-django-the-mtv-pattern.md"
+
+[[lessons]]
+title = "Quiz: What is Django & the MTV pattern"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In Django's MTV pattern, what does the View do?"
+explanation = "In MTV the View is the glue: it handles the request, queries models, and returns a response (often a rendered template). Models hold data, Templates hold HTML."
+options = [
+  { text = "Defines the database tables and business rules" },
+  { text = "Receives the request, talks to models, and returns a response", correct = true },
+  { text = "Holds the HTML markup with placeholders" },
+  { text = "Maps URLs to handlers" },
+]
+
+[[lessons.quiz]]
+prompt = "Which Django letter corresponds to the 'Controller' of classic MVC?"
+explanation = "Django's View plays the role MVC calls the controller; Django's 'template' is MVC's view. The naming differs, the responsibilities are the same."
+options = [
+  { text = "Model" },
+  { text = "Template" },
+  { text = "View", correct = true },
+  { text = "Migration" },
+]
+
+[[lessons.quiz]]
+prompt = "What security protections does Django give you out of the box?"
+explanation = "Django's 'batteries included' philosophy ships CSRF protection, an ORM that parameterises queries, and salted password hashing by default."
+options = [
+  { text = "Only CSS minification" },
+  { text = "CSRF protection, SQL-injection-safe queries, and password hashing", correct = true },
+  { text = "Automatic load balancing across servers" },
+  { text = "Nothing; security is entirely manual" },
+]
+
+[[lessons]]
+title = "Project & app structure"
+type = "text"
+duration = "10 min"
+body = "02-project-app-structure.md"
+
+[[lessons]]
+title = "Quiz: Project & app structure"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the relationship between a Django project and an app?"
+explanation = "A project is the entire site and can contain many apps; each app is a reusable, single-purpose module such as `blog` or `accounts`."
+options = [
+  { text = "An app contains many projects" },
+  { text = "A project is the whole site; an app is a focused module within it", correct = true },
+  { text = "They are two words for the same thing" },
+  { text = "A project can contain only one app" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command creates a new app called `blog`?"
+explanation = "`startapp` scaffolds an app; `startproject` scaffolds the project. `runserver` and `migrate` do unrelated jobs."
+options = [
+  { text = "`django-admin startproject blog`" },
+  { text = "`python manage.py startapp blog`", correct = true },
+  { text = "`python manage.py runserver blog`" },
+  { text = "`python manage.py migrate blog`" },
+]
+
+[[lessons.quiz]]
+prompt = "Until you do what, will a new app not be active in the project?"
+explanation = "An app only becomes active once its name is listed in `INSTALLED_APPS`. Until then Django ignores its models, templates, and admin registrations."
+options = [
+  { text = "Run `collectstatic`" },
+  { text = "Add it to `INSTALLED_APPS` in settings.py", correct = true },
+  { text = "Create a superuser" },
+  { text = "Delete its migrations folder" },
+]
+
+[[lessons]]
+title = "Models & the ORM"
+type = "text"
+duration = "12 min"
+body = "04-models-the-orm.md"
+
+[[lessons]]
+title = "Quiz: Models & the ORM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a Django model class map to?"
+explanation = "A model is a Python class that maps to a database table; each field attribute becomes a column."
+options = [
+  { text = "A URL route" },
+  { text = "A database table, with each attribute a column", correct = true },
+  { text = "An HTML template" },
+  { text = "A middleware layer" },
+]
+
+[[lessons.quiz]]
+prompt = "What do `makemigrations` and `migrate` each do?"
+explanation = "`makemigrations` detects model changes and writes migration files; `migrate` runs those files against the actual database."
+options = [
+  { text = "`makemigrations` applies changes; `migrate` records them" },
+  { text = "`makemigrations` records what changed; `migrate` applies it to the database", correct = true },
+  { text = "Both create the database from scratch every time" },
+  { text = "Both only print SQL without changing anything" },
+]
+
+[[lessons.quiz]]
+prompt = "Given `author = models.ForeignKey(Author, related_name=\"articles\")`, how do you get all of an author's articles?"
+explanation = "`related_name=\"articles\"` names the reverse relation, so `author.articles.all()` returns that author's articles."
+options = [
+  { text = "`author.article_set_all()`" },
+  { text = "`author.articles.all()`", correct = true },
+  { text = "`Author.articles(author)`" },
+  { text = "`author.foreignkey(\"articles\")`" },
+]
+
+[[lessons]]
+title = "Views & URL routing"
+type = "text"
+duration = "11 min"
+body = "06-views-url-routing.md"
+
+[[lessons]]
+title = "Quiz: Views & URL routing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What must a Django view return?"
+explanation = "A view takes an `HttpRequest` and must return an `HttpResponse`; `render(...)` produces one from a template and context."
+options = [
+  { text = "A model instance" },
+  { text = "An HttpResponse (e.g. via `render`)", correct = true },
+  { text = "A migration file" },
+  { text = "A settings dict" },
+]
+
+[[lessons.quiz]]
+prompt = "In `path(\"<int:pk>/\", views.article_detail)`, what does `<int:pk>` do?"
+explanation = "`<int:pk>` is a path converter: it matches an integer segment and passes it to the view as the keyword argument `pk`."
+options = [
+  { text = "Declares a template block named pk" },
+  { text = "Matches an integer in the URL and passes it to the view as `pk`", correct = true },
+  { text = "Limits the view to POST requests" },
+  { text = "Registers the view in the admin" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use `reverse(\"blog:detail\", ...)` instead of hard-coding `/articles/5/`?"
+explanation = "Reversing by name decouples links from the URL structure, so you can change the paths later without editing every view and template."
+options = [
+  { text = "It is faster at runtime" },
+  { text = "URLs can change structure without breaking links built by name", correct = true },
+  { text = "Hard-coded URLs are forbidden by Python" },
+  { text = "`reverse` automatically logs the user in" },
+]
+
+[[lessons]]
+title = "Templates"
+type = "text"
+duration = "10 min"
+body = "08-templates.md"
+
+[[lessons]]
+title = "Quiz: Templates"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which template feature lets a child template reuse a shared header and footer?"
+explanation = "A base template defines `{% block %}`s and child templates `{% extends %}` it, overriding those blocks - the core of template inheritance."
+options = [
+  { text = "`{% include %}` only" },
+  { text = "Template inheritance via `{% extends %}` and `{% block %}`", correct = true },
+  { text = "The `safe` filter" },
+  { text = "Path converters" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the syntax to output a variable's value in a Django template?"
+explanation = "Double curly braces `{{ ... }}` print a variable; `{% ... %}` is for tags (logic) like loops and conditionals."
+options = [
+  { text = "`{% article.title %}`" },
+  { text = "`{{ article.title }}`", correct = true },
+  { text = "`${article.title}`" },
+  { text = "`<article.title>`" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is `{{ user_input }}` safe against XSS by default?"
+explanation = "The Django template language auto-escapes variables, so HTML in user input is rendered harmless unless you explicitly mark it `safe`."
+options = [
+  { text = "Django blocks all POST requests" },
+  { text = "The template language auto-escapes variable output", correct = true },
+  { text = "Variables are rendered server-side only" },
+  { text = "The `safe` filter is applied automatically" },
+]
+
+[[lessons]]
+title = "The admin site"
+type = "text"
+duration = "9 min"
+body = "10-the-admin-site.md"
+
+[[lessons]]
+title = "Quiz: The admin site"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What do you get by calling `admin.site.register(Article)`?"
+explanation = "Registering a model gives it a full CRUD interface in the admin - list, add, edit, and delete - with no custom HTML."
+options = [
+  { text = "A REST API for Article" },
+  { text = "Auto-generated list, add, edit, and delete pages for Article", correct = true },
+  { text = "A new database migration" },
+  { text = "A public-facing detail page" },
+]
+
+[[lessons.quiz]]
+prompt = "Which `ModelAdmin` option controls the columns shown in the change list?"
+explanation = "`list_display` sets the columns; `list_filter` adds the sidebar filters, `search_fields` adds the search box, and `ordering` sets the default sort."
+options = [
+  { text = "`search_fields`" },
+  { text = "`list_display`", correct = true },
+  { text = "`list_filter`" },
+  { text = "`ordering`" },
+]
+
+[[lessons.quiz]]
+prompt = "Who is the Django admin intended for?"
+explanation = "The admin exposes your data model directly and is meant for trusted staff. Build separate, permission-scoped views for the public."
+options = [
+  { text = "End users / the general public" },
+  { text = "Trusted staff doing back-office work", correct = true },
+  { text = "Search engine crawlers" },
+  { text = "Automated API clients" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the M, T, and V stand for in Django's MTV?"
+explanation = "MTV is Model (data), Template (presentation), View (request handling) - Django's take on classic MVC."
+options = [
+  { text = "Module, Test, Validation" },
+  { text = "Model, Template, View", correct = true },
+  { text = "Migration, Tag, ViewSet" },
+  { text = "Middleware, Template, Variable" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command applies pending schema changes to the database?"
+explanation = "`migrate` applies migration files to the database; `makemigrations` only generates them from model changes."
+options = [
+  { text = "`python manage.py makemigrations`" },
+  { text = "`python manage.py migrate`", correct = true },
+  { text = "`python manage.py runserver`" },
+  { text = "`python manage.py collectstatic`" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the root URLconf hand a path off to an app's own urls.py?"
+explanation = "`include(\"blog.urls\")` delegates matching paths to the app's URLconf, keeping routing modular."
+options = [
+  { text = "With `register()`" },
+  { text = "With `path(\"articles/\", include(\"blog.urls\"))`", correct = true },
+  { text = "By importing the app's views directly into settings.py" },
+  { text = "Automatically, with no configuration" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `get_object_or_404(Article, pk=5)` do when no row matches?"
+explanation = "`get_object_or_404` fetches the row or raises `Http404`, which Django turns into a proper 404 page."
+options = [
+  { text = "Returns None silently" },
+  { text = "Raises Http404, producing a clean 404 response", correct = true },
+  { text = "Creates a new Article" },
+  { text = "Raises a 500 server error" },
+]
+
+[[lessons.quiz]]
+prompt = "Which template tag is required inside a POST form?"
+explanation = "Django rejects POST forms that lack `{% csrf_token %}`, protecting against cross-site request forgery."
+options = [
+  { text = "`{% load static %}`" },
+  { text = "`{% csrf_token %}`", correct = true },
+  { text = "`{% block content %}`" },
+  { text = "`{% url %}`" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should every model define a `__str__` method?"
+explanation = "`__str__` gives a readable representation, turning 'Article object (5)' into the actual title in the admin and the shell."
+options = [
+  { text = "It is required or the model will not save" },
+  { text = "It controls how the object displays in the admin and shell", correct = true },
+  { text = "It creates the database table" },
+  { text = "It registers the model with the URL router" },
+]

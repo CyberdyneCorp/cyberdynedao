@@ -1,0 +1,467 @@
+title = "Polymer Science & Engineering"
+description = "The science and manufacture of plastics - polymer structure, polymerization mechanisms and reactors, molecular weight, thermal and mechanical properties, processing by extrusion and injection molding, additives, blends and composites, and the shift to sustainable and biodegradable polymers - with worked equations and a diagram in every lesson."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the overall path this course follows?"
+explanation = "The course spans structure, synthesis, reactors, properties, processing, and sustainability - molecule to machine."
+options = [
+  { text = "Only the chemistry of a single monomer" },
+  { text = "From the molecule, through the reactor, to the machine, and on to sustainability", correct = true },
+  { text = "Only the recycling of waste plastic" },
+  { text = "Only the mechanical testing of finished parts" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are polymers described as extraordinarily tunable?"
+explanation = "Chain architecture plus how a polymer is made and shaped give an enormous range of properties."
+options = [
+  { text = "They are all made from the same monomer" },
+  { text = "Architecture and processing let one chemistry become materials as different as film, pipe, and fibre", correct = true },
+  { text = "They never change properties once made" },
+  { text = "They can only ever be soft" },
+]
+
+[[lessons]]
+title = "Polymer structure and classification"
+type = "text"
+duration = "10 min"
+body = "02-polymer-structure-and-classification.md"
+
+[[lessons]]
+title = "Quiz: Polymer structure and classification"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes a thermoplastic from a thermoset?"
+explanation = "Thermoplastics flow reversibly on heating; thermosets are irreversibly crosslinked and char rather than melt."
+options = [
+  { text = "Thermoplastics are always stronger" },
+  { text = "A thermoplastic softens and can be reshaped on heating; a thermoset is a permanent crosslinked network that will not re-melt", correct = true },
+  { text = "Thermosets contain no carbon" },
+  { text = "They are the same thing" },
+]
+
+[[lessons.quiz]]
+prompt = "The degree of polymerization n of a chain is best defined as:"
+explanation = "n = M_polymer / M_repeat_unit; e.g. 140000 / 28 = 5000 for that polyethylene chain."
+options = [
+  { text = "The mass of one monomer molecule" },
+  { text = "The number of repeat units in the chain - polymer mass divided by the repeat-unit mass", correct = true },
+  { text = "The melting temperature in kelvin" },
+  { text = "The number of different monomers used" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does tacticity matter for polypropylene?"
+explanation = "Stereoregularity controls crystallinity; regular (iso or syndio) tacticity enables crystallization."
+options = [
+  { text = "It changes the colour only" },
+  { text = "Isotactic and syndiotactic chains pack and crystallize into a useful solid, while atactic chains stay soft and tacky", correct = true },
+  { text = "It has no effect on any property" },
+  { text = "It only affects the smell" },
+]
+
+[[lessons]]
+title = "Polymerization mechanisms (chain and step growth)"
+type = "text"
+duration = "11 min"
+body = "04-polymerization-mechanisms-chain-and-step-growth.md"
+
+[[lessons]]
+title = "Quiz: Polymerization mechanisms (chain and step growth)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In free-radical chain-growth polymerization, when do high-molecular-weight chains first appear?"
+explanation = "Chain growth gives full-length chains early; conversion rises over time but chain length is high from the start."
+options = [
+  { text = "Only at the very end, near full conversion" },
+  { text = "Almost immediately - propagation builds long chains fast while unreacted monomer remains", correct = true },
+  { text = "Never - the chains stay short" },
+  { text = "Only if water is removed" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the Carothers equation Xn = 1/(1-p), what conversion p is needed for a number-average degree of polymerization of 100?"
+explanation = "Xn = 1/(1-p); for Xn = 100, 1-p = 0.01, so p = 0.99. Step growth demands very high conversion."
+options = [
+  { text = "p = 0.50" },
+  { text = "p = 0.90" },
+  { text = "p = 0.99", correct = true },
+  { text = "p = 0.10" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a defining feature of step-growth polymerization?"
+explanation = "Monomers, dimers and oligomers all react with each other; molecular weight climbs steeply only at high p."
+options = [
+  { text = "Only chain ends react, one monomer at a time" },
+  { text = "Any two molecules with reactive ends can combine, so chains grow slowly and reach high MW only near full conversion", correct = true },
+  { text = "It cannot make nylon or polyester" },
+  { text = "It requires a radical initiator" },
+]
+
+[[lessons]]
+title = "Polymerization reactor engineering"
+type = "text"
+duration = "11 min"
+body = "06-polymerization-reactor-engineering.md"
+
+[[lessons]]
+title = "Quiz: Polymerization reactor engineering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is heat removal the central challenge in polymerization reactors?"
+explanation = "Exothermic reaction plus rising viscosity make heat transfer the limiting factor and risk thermal runaway."
+options = [
+  { text = "The reactions absorb large amounts of heat" },
+  { text = "The reactions are strongly exothermic while the mass grows very viscous, so cooling and mixing get harder as it proceeds", correct = true },
+  { text = "Polymers only form below room temperature" },
+  { text = "Heat has no effect on the product" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with a batch/plug-flow reactor, a CSTR tends to produce:"
+explanation = "A CSTR's spread of residence times broadens the distribution; batch or plug-flow gives every chain a similar history."
+options = [
+  { text = "A narrower molecular-weight distribution" },
+  { text = "A broader distribution, because its wide residence-time distribution gives molecules very different reaction times", correct = true },
+  { text = "No polymer at all" },
+  { text = "Only crosslinked networks" },
+]
+
+[[lessons.quiz]]
+prompt = "In suspension polymerization, what role does the water play?"
+explanation = "Suspension = monomer droplets in water; the water is the heat sink and the product comes out as beads."
+options = [
+  { text = "It is a monomer" },
+  { text = "It disperses the monomer into droplets and carries away the reaction heat, with each droplet acting as a tiny bulk reactor", correct = true },
+  { text = "It stops any reaction from happening" },
+  { text = "It replaces the initiator" },
+]
+
+[[lessons]]
+title = "Molecular weight and its distribution"
+type = "text"
+duration = "11 min"
+body = "08-molecular-weight-and-its-distribution.md"
+
+[[lessons]]
+title = "Quiz: Molecular weight and its distribution"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do Mn and Mw differ?"
+explanation = "Mn counts molecules; Mw is mass-weighted, so Mw >= Mn always."
+options = [
+  { text = "They are always equal for real polymers" },
+  { text = "Mn weights every chain equally (total mass over number of chains); Mw weights each chain by its own mass, so long chains dominate", correct = true },
+  { text = "Mn is always larger than Mw" },
+  { text = "Mw ignores the heavy chains" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a dispersity D = Mw/Mn of 1.0 indicate?"
+explanation = "D = 1 means monodisperse; commodity free-radical polymers are far broader (D of 2 to 30)."
+options = [
+  { text = "A very broad range of chain lengths" },
+  { text = "A perfectly uniform sample where all chains are the same length", correct = true },
+  { text = "That the polymer is crosslinked" },
+  { text = "An impossible, invalid value" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technique is the standard way to measure a full molecular-weight distribution?"
+explanation = "GPC/SEC separates chains by size to give the distribution; Mark-Houwink gives a viscosity-average from solution viscosity."
+options = [
+  { text = "Differential scanning calorimetry" },
+  { text = "Size-exclusion (gel-permeation) chromatography, SEC/GPC", correct = true },
+  { text = "Tensile testing" },
+  { text = "X-ray of the mould" },
+]
+
+[[lessons]]
+title = "Thermal and mechanical properties"
+type = "text"
+duration = "11 min"
+body = "10-thermal-and-mechanical-properties.md"
+
+[[lessons]]
+title = "Quiz: Thermal and mechanical properties"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What happens at the glass transition temperature Tg?"
+explanation = "Tg is the onset of segmental motion in amorphous regions; it is not melting (that is Tm, only for semicrystalline polymers)."
+options = [
+  { text = "Crystalline regions melt into a liquid" },
+  { text = "The amorphous regions change from a rigid glass to a soft, rubbery state as large-scale chain motion begins", correct = true },
+  { text = "The polymer decomposes chemically" },
+  { text = "The molecular weight doubles" },
+]
+
+[[lessons.quiz]]
+prompt = "A bar under 20 MPa stress strains 0.004 elastically. Its Young's modulus is:"
+explanation = "E = stress/strain = 20 MPa / 0.004 = 5000 MPa = 5.0 GPa."
+options = [
+  { text = "0.08 MPa" },
+  { text = "5,000 MPa (5.0 GPa)", correct = true },
+  { text = "80 MPa" },
+  { text = "0.2 GPa" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a plastic under constant load slowly keep deforming (creep)?"
+explanation = "Viscoelasticity means time and temperature matter: constant stress gives creep, constant strain gives stress relaxation."
+options = [
+  { text = "Because it is perfectly elastic" },
+  { text = "Because it is viscoelastic - the viscous component lets chains rearrange over time under load", correct = true },
+  { text = "Because its molecular weight is falling" },
+  { text = "Creep never happens in polymers" },
+]
+
+[[lessons]]
+title = "Polymer processing (extrusion, injection molding)"
+type = "text"
+duration = "11 min"
+body = "12-polymer-processing-extrusion-injection-molding.md"
+
+[[lessons]]
+title = "Quiz: Polymer processing (extrusion, injection molding)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the main difference between extrusion and injection molding?"
+explanation = "Extrusion is continuous (pipe, sheet, film); injection molding is a cyclic process for discrete parts."
+options = [
+  { text = "Extrusion cannot melt the polymer" },
+  { text = "Extrusion makes continuous profiles through a die; injection molding makes discrete parts in a repeating shot into a mould", correct = true },
+  { text = "Injection molding needs no cooling" },
+  { text = "They produce identical products" },
+]
+
+[[lessons.quiz]]
+prompt = "Polymer melts are shear-thinning. What does that mean?"
+explanation = "Pseudoplastic behaviour (power-law n < 1): high shear rate lowers viscosity, which enables mould filling."
+options = [
+  { text = "Viscosity rises as shear rate rises" },
+  { text = "Viscosity falls as shear rate rises, so a thick melt can still fill a thin mould where it is sheared hard", correct = true },
+  { text = "Viscosity is independent of shear rate" },
+  { text = "The melt turns solid under shear" },
+]
+
+[[lessons.quiz]]
+prompt = "Cooling time in injection molding scales roughly with the square of wall thickness. What follows?"
+explanation = "t_cool scales with L squared, so thin uniform walls dominate throughput; uneven cooling also causes warpage."
+options = [
+  { text = "Thicker walls always cool faster" },
+  { text = "Halving the wall thickness cuts cooling time about fourfold, so thin, uniform walls speed the cycle", correct = true },
+  { text = "Wall thickness has no effect on cycle time" },
+  { text = "Cooling time depends only on colour" },
+]
+
+[[lessons]]
+title = "Additives, blends and composites"
+type = "text"
+duration = "10 min"
+body = "14-additives-blends-and-composites.md"
+
+[[lessons]]
+title = "Quiz: Additives, blends and composites"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a plasticizer do to a polymer such as PVC?"
+explanation = "Plasticizers lower Tg and increase flexibility; that is how rigid PVC becomes flexible vinyl."
+options = [
+  { text = "Raises its molecular weight" },
+  { text = "Spaces the chains apart, lowering Tg and making a rigid polymer flexible", correct = true },
+  { text = "Makes it crystallize completely" },
+  { text = "Acts as a flame retardant only" },
+]
+
+[[lessons.quiz]]
+prompt = "For aligned continuous fibres at Vf = 0.5, E_f = 73 GPa and E_m = 3 GPa, the rule-of-mixtures longitudinal modulus is:"
+explanation = "E_c = Vf*E_f + (1-Vf)*E_m = 0.5*73 + 0.5*3 = 38 GPa (the 5.8 GPa is the much lower transverse value)."
+options = [
+  { text = "3 GPa" },
+  { text = "38 GPa", correct = true },
+  { text = "73 GPa" },
+  { text = "5.8 GPa" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a compatibilizer often needed in a polymer blend?"
+explanation = "Immiscible phases give weak, brittle interfaces; a block-copolymer compatibilizer sits at the interface and couples the phases."
+options = [
+  { text = "To colour the blend" },
+  { text = "Most polymer pairs are immiscible and phase-separate; a compatibilizer bonds the phases so the blend is not brittle", correct = true },
+  { text = "To make the blend conduct electricity" },
+  { text = "Blends never need any help" },
+]
+
+[[lessons]]
+title = "Sustainable and biodegradable polymers"
+type = "text"
+duration = "11 min"
+body = "16-sustainable-and-biodegradable-polymers.md"
+
+[[lessons]]
+title = "Quiz: Sustainable and biodegradable polymers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Bio-polyethylene is made from sugarcane. Is it biodegradable?"
+explanation = "Feedstock (bio-based) and end-of-life (biodegradable) are separate properties; bio-PE degrades no faster than fossil PE."
+options = [
+  { text = "Yes, because it is bio-based it must biodegrade" },
+  { text = "No - it is bio-based but chemically identical to fossil PE, so it does not biodegrade; bio-based and biodegradable are different", correct = true },
+  { text = "Only in the ocean" },
+  { text = "It is not a real polymer" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does mechanical recycling of PET usually 'downcycle' the material?"
+explanation = "Re-melting degrades chain length; chemical recycling back to monomer avoids this but costs more energy."
+options = [
+  { text = "It adds new monomer each time" },
+  { text = "Each melt cycle shortens the chains and lowers molecular weight and quality, so the recycled resin is worth less", correct = true },
+  { text = "It increases molecular weight too much" },
+  { text = "It never changes the polymer at all" },
+]
+
+[[lessons.quiz]]
+prompt = "In the recycling mass balance, 1000 kg of bottles lose 12 percent in sorting then 8 percent in washing. What is the pellet yield?"
+explanation = "1000*0.88 = 880, then 880*0.92 = 810 kg, so yield = 810/1000 = 81 percent."
+options = [
+  { text = "80 percent" },
+  { text = "81 percent", correct = true },
+  { text = "88 percent" },
+  { text = "100 percent" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "A thermoset differs from a thermoplastic because it:"
+explanation = "Thermosets are irreversibly crosslinked; thermoplastics soften and reshape reversibly on heating."
+options = [
+  { text = "Can be re-melted and reshaped many times" },
+  { text = "Forms a permanent crosslinked network that will not re-melt", correct = true },
+  { text = "Contains no polymer chains" },
+  { text = "Is always a liquid at room temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Which mechanism reaches high molecular weight only near complete conversion, following Xn = 1/(1-p)?"
+explanation = "Step growth: chains lengthen slowly and Xn climbs steeply only as p approaches 1 (the Carothers relation)."
+options = [
+  { text = "Free-radical chain growth" },
+  { text = "Step-growth (condensation) polymerization", correct = true },
+  { text = "Emulsion initiation" },
+  { text = "Physical blending" },
+]
+
+[[lessons.quiz]]
+prompt = "The central engineering challenge in most polymerization reactors is:"
+explanation = "Exothermic reaction plus rising viscosity make heat transfer and mixing the limiting concerns, risking runaway."
+options = [
+  { text = "Supplying heat to an endothermic reaction" },
+  { text = "Removing exothermic reaction heat from an increasingly viscous mass while keeping it mixed", correct = true },
+  { text = "Preventing the monomer from ever reacting" },
+  { text = "Keeping the reactor perfectly cold" },
+]
+
+[[lessons.quiz]]
+prompt = "For the same sample, which is always true of the averages?"
+explanation = "Mw is mass-weighted so Mw >= Mn; D = Mw/Mn >= 1 measures the width of the distribution."
+options = [
+  { text = "Mn > Mw" },
+  { text = "Mw >= Mn, and their ratio is the dispersity", correct = true },
+  { text = "Mn = Mw for every real polymer" },
+  { text = "Dispersity is always below 1" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the glass transition temperature Tg mark?"
+explanation = "Tg is the onset of segmental motion in amorphous material; Tm (semicrystalline only) is the melting of crystallites."
+options = [
+  { text = "The melting of crystalline regions" },
+  { text = "The change of the amorphous regions between a rigid glass and a soft rubbery state", correct = true },
+  { text = "The temperature where the polymer forms" },
+  { text = "The boiling point of the monomer" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can a viscous polymer melt still fill a thin mould cavity?"
+explanation = "Pseudoplastic (power-law n < 1) behaviour drops viscosity at high shear rate, enabling mould filling."
+options = [
+  { text = "Because its viscosity rises with shear rate" },
+  { text = "Because it is shear-thinning - high shear rate lowers the viscosity where the melt is forced through", correct = true },
+  { text = "Because cooling makes it more fluid" },
+  { text = "Because the mould heats it to boiling" },
+]
+
+[[lessons.quiz]]
+prompt = "In injection molding, cooling time scales roughly with wall thickness squared. So thin, uniform walls:"
+explanation = "t_cool scales with L squared, so halving thickness cuts cooling about fourfold; uneven thickness causes warpage."
+options = [
+  { text = "Slow the cycle down" },
+  { text = "Shorten cooling time sharply and reduce warpage from uneven shrinkage", correct = true },
+  { text = "Have no effect on cycle time" },
+  { text = "Always cause short shots" },
+]
+
+[[lessons.quiz]]
+prompt = "For an aligned continuous-fibre composite, the rule of mixtures E_c = Vf*E_f + (1-Vf)*E_m gives:"
+explanation = "The Voigt iso-strain rule gives the stiff longitudinal modulus; the transverse value is much lower, so composites are anisotropic."
+options = [
+  { text = "The transverse (across-fibre) modulus" },
+  { text = "The longitudinal (along-fibre) modulus - highest when the load runs along the fibres", correct = true },
+  { text = "The melting temperature" },
+  { text = "The dispersity" },
+]
+
+[[lessons.quiz]]
+prompt = "Bio-based and biodegradable mean the same thing."
+explanation = "They are independent: bio-PE is bio-based yet non-biodegradable; PLA is biodegradable (industrially) and bio-based."
+options = [
+  { text = "True - any renewable plastic breaks down" },
+  { text = "False - bio-based describes the feedstock, biodegradable describes end-of-life, and bio-PE is bio-based but not biodegradable", correct = true },
+  { text = "True - both refer to recycling codes" },
+  { text = "False - both describe only fossil plastics" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a life-cycle assessment (LCA) important when choosing a greener plastic?"
+explanation = "An LCA judges real benefit across the whole life cycle rather than trusting a single 'bio' or 'recyclable' label."
+options = [
+  { text = "It measures only the colour of the plastic" },
+  { text = "It compares the full footprint from feedstock to end-of-life, so a bioplastic with high farming or composting impact does not win by label alone", correct = true },
+  { text = "It guarantees zero environmental impact" },
+  { text = "It only counts the recycling code number" },
+]

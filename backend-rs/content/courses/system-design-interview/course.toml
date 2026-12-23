@@ -1,0 +1,440 @@
+title = "System Design Interview Prep"
+description = "Master the system design interview: scalability, reliability and availability, load balancing, caching and CDNs, SQL vs NoSQL with replication and sharding, the CAP theorem, and APIs and message queues - then design a system end to end. Concept-by-concept with real examples, diagrams, and a full crash-course video."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "6 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is this course structured?"
+options = [
+  { text = "Concept by concept with examples and diagrams, then a crash-course video", correct = true },
+  { text = "One long video only" },
+  { text = "Only quizzes" },
+]
+
+[[lessons.quiz]]
+prompt = "What will you be able to do by the end?"
+options = [
+  { text = "Reason through a system design prompt end to end", correct = true },
+  { text = "Only write SQL" },
+  { text = "Nothing practical" },
+]
+
+[[lessons]]
+title = "What system design is and how the interview works"
+type = "text"
+duration = "9 min"
+body = "02-what-system-design-is-and-how-the-interview-works.md"
+
+[[lessons]]
+title = "Quiz: What system design is and how the interview works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the system design interview mainly evaluating?"
+explanation = "It is about gluing a system together and justifying decisions, not coding."
+options = [
+  { text = "How you reason about architecture and trade-offs", correct = true },
+  { text = "Whether you can write bug-free code fast" },
+  { text = "How many algorithms you have memorized" },
+]
+
+[[lessons.quiz]]
+prompt = "Which comes FIRST in a good interview structure?"
+options = [
+  { text = "Clarifying functional and non-functional requirements", correct = true },
+  { text = "Choosing the database vendor" },
+  { text = "Drawing the final diagram" },
+]
+
+[[lessons.quiz]]
+prompt = "A 'non-functional' requirement is, for example:"
+options = [
+  { text = "The system must handle 10,000 requests per second at low latency", correct = true },
+  { text = "Users can post a comment" },
+  { text = "The button is blue" },
+]
+
+[[lessons]]
+title = "Scalability: vertical vs horizontal scaling"
+type = "text"
+duration = "10 min"
+body = "04-scalability-vertical-vs-horizontal-scaling.md"
+
+[[lessons]]
+title = "Quiz: Scalability: vertical vs horizontal scaling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is horizontal scaling?"
+explanation = "Scale out = more nodes; scale up = a bigger node."
+options = [
+  { text = "Adding more machines and spreading load across them", correct = true },
+  { text = "Adding more RAM and CPU to a single machine" },
+  { text = "Deleting old data to free space" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must services be stateless to scale horizontally well?"
+options = [
+  { text = "So any machine can handle any request; state lives in a shared store", correct = true },
+  { text = "So they can run without electricity" },
+  { text = "So they never need a database" },
+]
+
+[[lessons.quiz]]
+prompt = "A key downside of vertical scaling is:"
+options = [
+  { text = "A hard capacity ceiling and a single point of failure", correct = true },
+  { text = "It requires a load balancer" },
+  { text = "It cannot use more RAM" },
+]
+
+[[lessons]]
+title = "Reliability, availability and fault tolerance"
+type = "text"
+duration = "10 min"
+body = "06-reliability-availability-and-fault-tolerance.md"
+
+[[lessons]]
+title = "Quiz: Reliability, availability and fault tolerance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does 'availability' measure?"
+options = [
+  { text = "The share of time the system is up and answering requests", correct = true },
+  { text = "How fast a single request runs" },
+  { text = "How much data the system stores" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you primarily achieve high availability?"
+options = [
+  { text = "Redundancy: no single point of failure, with failover", correct = true },
+  { text = "Buying one very expensive server" },
+  { text = "Turning off health checks" },
+]
+
+[[lessons.quiz]]
+prompt = "Going from 99.9 to 99.99 percent availability roughly:"
+options = [
+  { text = "Cuts allowed downtime by about 10x", correct = true },
+  { text = "Doubles allowed downtime" },
+  { text = "Has no effect on downtime" },
+]
+
+[[lessons]]
+title = "Load balancing"
+type = "text"
+duration = "9 min"
+body = "08-load-balancing.md"
+
+[[lessons]]
+title = "Quiz: Load balancing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a load balancer do?"
+options = [
+  { text = "Spreads incoming requests across multiple backend servers", correct = true },
+  { text = "Stores the primary copy of the database" },
+  { text = "Encrypts the hard disk" },
+]
+
+[[lessons.quiz]]
+prompt = "Which load-balancing algorithm sends a request to the server with the fewest active requests?"
+options = [
+  { text = "Least connections", correct = true },
+  { text = "Round robin" },
+  { text = "Random-only" },
+]
+
+[[lessons.quiz]]
+prompt = "Besides distributing load, a load balancer improves availability by:"
+options = [
+  { text = "Running health checks and skipping unhealthy nodes", correct = true },
+  { text = "Deleting slow requests" },
+  { text = "Turning servers off at night" },
+]
+
+[[lessons]]
+title = "Caching and CDNs"
+type = "text"
+duration = "10 min"
+body = "10-caching-and-cdns.md"
+
+[[lessons]]
+title = "Quiz: Caching and CDNs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the main purpose of a cache?"
+options = [
+  { text = "Store expensive results close by so repeat requests are fast and the DB is offloaded", correct = true },
+  { text = "Permanently store the only copy of data" },
+  { text = "Encrypt network traffic" },
+]
+
+[[lessons.quiz]]
+prompt = "A CDN specifically caches:"
+options = [
+  { text = "Static assets at edge locations near users", correct = true },
+  { text = "The primary write-ahead log" },
+  { text = "Nothing; it only routes DNS" },
+]
+
+[[lessons.quiz]]
+prompt = "The classic hard problem with caching is:"
+options = [
+  { text = "Invalidation - keeping cached data from going stale", correct = true },
+  { text = "Running out of CPU cores" },
+  { text = "Choosing a font" },
+]
+
+[[lessons]]
+title = "Databases: SQL, NoSQL, replication and sharding"
+type = "text"
+duration = "12 min"
+body = "12-databases-sql-nosql-replication-and-sharding.md"
+
+[[lessons]]
+title = "Quiz: Databases: SQL, NoSQL, replication and sharding"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When is a relational (SQL) database the natural choice?"
+options = [
+  { text = "Structured data needing transactions and joins with strong consistency", correct = true },
+  { text = "Whenever you want the most nodes possible" },
+  { text = "Only for images and video" },
+]
+
+[[lessons.quiz]]
+prompt = "What does replication improve most directly?"
+explanation = "Replicas serve reads; sharding splits writes/storage."
+options = [
+  { text = "Read throughput and availability", correct = true },
+  { text = "Write throughput via splitting data" },
+  { text = "Font rendering" },
+]
+
+[[lessons.quiz]]
+prompt = "Sharding splits data across nodes by a:"
+options = [
+  { text = "Shard key chosen for even distribution", correct = true },
+  { text = "Random cache eviction policy" },
+  { text = "Load balancer health check" },
+]
+
+[[lessons]]
+title = "Consistency and the CAP theorem"
+type = "text"
+duration = "10 min"
+body = "14-consistency-and-the-cap-theorem.md"
+
+[[lessons]]
+title = "Quiz: Consistency and the CAP theorem"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "During a network partition, CAP says you must trade off between:"
+options = [
+  { text = "Consistency and availability", correct = true },
+  { text = "Latency and font size" },
+  { text = "CPU and RAM" },
+]
+
+[[lessons.quiz]]
+prompt = "Which feature most needs STRONG consistency?"
+options = [
+  { text = "An account balance or inventory count", correct = true },
+  { text = "A social media like counter" },
+  { text = "A 'trending' list" },
+]
+
+[[lessons.quiz]]
+prompt = "Eventual consistency means:"
+options = [
+  { text = "Replicas converge to the same value soon, tolerating brief staleness", correct = true },
+  { text = "Data is never consistent" },
+  { text = "Every read always blocks until all nodes agree" },
+]
+
+[[lessons]]
+title = "APIs, message queues and designing a system end to end"
+type = "text"
+duration = "12 min"
+body = "16-apis-message-queues-and-designing-a-system-end-to-end.md"
+
+[[lessons]]
+title = "Quiz: APIs, message queues and designing a system end to end"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When is an asynchronous message queue the right tool?"
+options = [
+  { text = "For slow, spiky, or retryable work that can happen later", correct = true },
+  { text = "For every read that needs an instant answer" },
+  { text = "To replace the database entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "A message queue helps a system by:"
+options = [
+  { text = "Decoupling services and absorbing traffic spikes", correct = true },
+  { text = "Guaranteeing strong consistency for free" },
+  { text = "Removing the need for any servers" },
+]
+
+[[lessons.quiz]]
+prompt = "A good way to CLOSE a system design answer is to:"
+options = [
+  { text = "Walk the read path and write path and point out cache, queue, replication, sharding", correct = true },
+  { text = "List every programming language you know" },
+  { text = "Refuse to discuss trade-offs" },
+]
+
+[[lessons]]
+title = "Video: System design crash course and interview prep"
+type = "video"
+duration = "54 min"
+content_url = "https://www.youtube.com/watch?v=F2FmTdLtb_4"
+body = "18-video-system-design-crash-course-and-interview-prep.md"
+
+[[lessons]]
+title = "Quiz: Video: System design crash course and interview prep"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to the CAP theorem as explained in the video, how many of its three properties can a distributed system guarantee at the same time?"
+explanation = "The video states that under the CAP (Brewer's) theorem, a distributed system can only achieve two of consistency, availability, and partition tolerance at once, so you must prioritize two based on the use case."
+options = [
+  { text = "Only two of the three", correct = true },
+  { text = "All three simultaneously" },
+  { text = "Only one at a time" },
+  { text = "None can be guaranteed" },
+]
+
+[[lessons.quiz]]
+prompt = "The video contrasts TCP and UDP at the transport layer. Which statement matches its explanation of UDP?"
+explanation = "The video describes UDP as faster but less reliable than TCP because it does not establish a connection or guarantee delivery or order, making it suitable for time sensitive uses like video calls and live streaming."
+options = [
+  { text = "It is faster but less reliable and does not establish a connection first", correct = true },
+  { text = "It guarantees delivery and ordering using sequence numbers" },
+  { text = "It uses a three-way handshake before sending data" },
+  { text = "It is preferred when no data loss is acceptable" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the video distinguish relational SQL databases from NoSQL databases regarding the ACID properties?"
+explanation = "The video explains that relational SQL databases are ACID compliant (atomicity, consistency, isolation, durability), whereas NoSQL databases are schema-less and drop the consistency property from ACID."
+options = [
+  { text = "SQL databases are ACID compliant while NoSQL databases drop the consistency property", correct = true },
+  { text = "NoSQL databases are fully ACID compliant while SQL databases are not" },
+  { text = "Both are schema-less and drop durability" },
+  { text = "SQL databases drop atomicity to gain speed" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The system design interview primarily tests:"
+options = [
+  { text = "How you reason about architecture and trade-offs", correct = true },
+  { text = "Typing speed" },
+  { text = "Memorized algorithms" },
+]
+
+[[lessons.quiz]]
+prompt = "Horizontal scaling means:"
+options = [
+  { text = "Adding more machines behind a load balancer", correct = true },
+  { text = "Adding RAM to one machine" },
+  { text = "Deleting data" },
+]
+
+[[lessons.quiz]]
+prompt = "99.99 percent availability is roughly how much downtime per year?"
+options = [
+  { text = "About 52 minutes", correct = true },
+  { text = "About 3.65 days" },
+  { text = "Zero, guaranteed" },
+]
+
+[[lessons.quiz]]
+prompt = "Least-connections load balancing routes to:"
+options = [
+  { text = "The server with the fewest active requests", correct = true },
+  { text = "A random server always" },
+  { text = "The primary database" },
+]
+
+[[lessons.quiz]]
+prompt = "A CDN caches:"
+options = [
+  { text = "Static assets at edge locations near users", correct = true },
+  { text = "The write-ahead log" },
+  { text = "Nothing" },
+]
+
+[[lessons.quiz]]
+prompt = "Replication mainly improves:"
+options = [
+  { text = "Read throughput and availability", correct = true },
+  { text = "Write throughput by splitting data" },
+  { text = "Cache invalidation" },
+]
+
+[[lessons.quiz]]
+prompt = "Sharding splits data by a:"
+options = [
+  { text = "Shard key with even distribution", correct = true },
+  { text = "Cache TTL" },
+  { text = "Health check" },
+]
+
+[[lessons.quiz]]
+prompt = "During a partition, an AP system chooses:"
+options = [
+  { text = "Availability, tolerating temporary staleness", correct = true },
+  { text = "Consistency, rejecting requests" },
+  { text = "Neither" },
+]
+
+[[lessons.quiz]]
+prompt = "An account balance needs:"
+options = [
+  { text = "Strong consistency", correct = true },
+  { text = "Eventual consistency" },
+  { text = "No database" },
+]
+
+[[lessons.quiz]]
+prompt = "A message queue is best for:"
+options = [
+  { text = "Slow, spiky, retryable async work", correct = true },
+  { text = "Every instant read" },
+  { text = "Replacing the load balancer" },
+]

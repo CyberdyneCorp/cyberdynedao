@@ -1,0 +1,314 @@
+title = "Electric Drives & Motor Control — Advanced"
+description = "High-performance motor control: field-oriented (vector) control in the dq frame, space-vector PWM, direct torque control, sensorless control with observers, servo drives and motion profiles, and a full drive design case study covering motor sizing and control-loop tuning. With dq-frame step responses, an SVPWM hexagon and an FOC control-loop diagram."
+level = "Advanced"
+
+[[lessons]]
+title = "Field-oriented (vector) control"
+type = "text"
+duration = "13 min"
+body = "00-field-oriented-vector-control.md"
+
+[[lessons]]
+title = "Quiz: Field-oriented (vector) control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Field-oriented control decouples:"
+explanation = "FOC independently controls torque and flux currents."
+options = [
+  { text = "torque and flux (like a DC motor)", correct = true },
+  { text = "voltage and current names" },
+  { text = "two encoders" },
+  { text = "nothing" },
+]
+
+[[lessons.quiz]]
+prompt = "FOC transforms currents into the:"
+explanation = "Park/Clarke transforms to dq."
+options = [
+  { text = "rotating dq reference frame", correct = true },
+  { text = "time-of-day frame" },
+  { text = "frequency bins" },
+  { text = "binary domain" },
+]
+
+[[lessons.quiz]]
+prompt = "Accurate FOC requires knowledge of the:"
+explanation = "Rotor angle aligns the dq frame."
+options = [
+  { text = "rotor flux angle/position", correct = true },
+  { text = "ambient temperature only" },
+  { text = "cable length" },
+  { text = "paint color" },
+]
+
+[[lessons]]
+title = "Space-vector PWM"
+type = "text"
+duration = "12 min"
+body = "02-space-vector-pwm.md"
+
+[[lessons]]
+title = "Quiz: Space-vector PWM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Space-vector PWM (SVPWM) improves on sinusoidal PWM by:"
+explanation = "SVPWM extends linear modulation range ~15%."
+options = [
+  { text = "better DC-bus utilization", correct = true },
+  { text = "using fewer phases" },
+  { text = "removing the inverter" },
+  { text = "needing no switching" },
+]
+
+[[lessons.quiz]]
+prompt = "SVPWM represents the three-phase output as:"
+explanation = "Voltages are a rotating vector synthesized by switching states."
+options = [
+  { text = "a rotating space vector", correct = true },
+  { text = "a single scalar" },
+  { text = "a DC level" },
+  { text = "a truth table" },
+]
+
+[[lessons.quiz]]
+prompt = "SVPWM selects among:"
+explanation = "Combines inverter switching states."
+options = [
+  { text = "active and zero switching vectors", correct = true },
+  { text = "analog dials" },
+  { text = "resistor taps" },
+  { text = "encoder counts" },
+]
+
+[[lessons]]
+title = "Direct torque control (DTC)"
+type = "text"
+duration = "12 min"
+body = "04-direct-torque-control-dtc.md"
+
+[[lessons]]
+title = "Quiz: Direct torque control (DTC)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "DTC directly controls torque and flux using:"
+explanation = "DTC uses bang-bang control on torque/flux."
+options = [
+  { text = "hysteresis comparators and a switching table", correct = true },
+  { text = "a slow PI only" },
+  { text = "an encoder always" },
+  { text = "no feedback" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with FOC, DTC offers:"
+explanation = "DTC is fast but has variable switching frequency."
+options = [
+  { text = "fast torque response, simpler transforms", correct = true },
+  { text = "slower response" },
+  { text = "more coordinate transforms" },
+  { text = "no flux control" },
+]
+
+[[lessons.quiz]]
+prompt = "A drawback of basic DTC is:"
+explanation = "Hysteresis causes ripple."
+options = [
+  { text = "torque/flux ripple and variable switching frequency", correct = true },
+  { text = "needing many transforms" },
+  { text = "zero dynamics" },
+  { text = "no torque control" },
+]
+
+[[lessons]]
+title = "Sensorless control & observers"
+type = "text"
+duration = "12 min"
+body = "06-sensorless-control-observers.md"
+
+[[lessons]]
+title = "Quiz: Sensorless control & observers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Sensorless drives estimate rotor position from:"
+explanation = "Back-EMF/observer-based estimation."
+options = [
+  { text = "voltages and currents via a model/observer", correct = true },
+  { text = "a mechanical encoder" },
+  { text = "GPS" },
+  { text = "the bus temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Sensorless control is hardest at:"
+explanation = "Back-EMF vanishes near zero speed."
+options = [
+  { text = "very low / zero speed", correct = true },
+  { text = "high speed" },
+  { text = "steady state" },
+  { text = "rated load" },
+]
+
+[[lessons.quiz]]
+prompt = "A benefit of sensorless control is:"
+explanation = "Removes the position sensor."
+options = [
+  { text = "lower cost and fewer failure points", correct = true },
+  { text = "higher cost" },
+  { text = "mandatory encoder" },
+  { text = "no control" },
+]
+
+[[lessons]]
+title = "Servo drives & motion profiles"
+type = "text"
+duration = "11 min"
+body = "08-servo-drives-motion-profiles.md"
+
+[[lessons]]
+title = "Quiz: Servo drives & motion profiles"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A servo drive typically closes loops on:"
+explanation = "Cascaded position/speed/current control."
+options = [
+  { text = "position, speed and current", correct = true },
+  { text = "only voltage" },
+  { text = "only temperature" },
+  { text = "nothing" },
+]
+
+[[lessons.quiz]]
+prompt = "A trapezoidal motion profile limits:"
+explanation = "Profiles bound velocity/acceleration."
+options = [
+  { text = "acceleration (and thus jerk steps)", correct = true },
+  { text = "only position" },
+  { text = "the bus voltage" },
+  { text = "the encoder count" },
+]
+
+[[lessons.quiz]]
+prompt = "S-curve profiles further limit:"
+explanation = "Smoother motion, less mechanical stress."
+options = [
+  { text = "jerk (rate of acceleration)", correct = true },
+  { text = "voltage" },
+  { text = "current names" },
+  { text = "pole count" },
+]
+
+[[lessons]]
+title = "Drive design case study: sizing & loop tuning"
+type = "text"
+duration = "12 min"
+body = "10-drive-design-case-study-sizing-loop-tuning.md"
+
+[[lessons]]
+title = "Quiz: Drive design case study: sizing & loop tuning"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Motor sizing must cover:"
+explanation = "Size for thermal RMS and peak torque."
+options = [
+  { text = "peak and continuous (RMS) torque", correct = true },
+  { text = "only average speed" },
+  { text = "only the encoder" },
+  { text = "the paint" },
+]
+
+[[lessons.quiz]]
+prompt = "Loop tuning typically proceeds:"
+explanation = "Tune fastest inner loop outward."
+options = [
+  { text = "inner current loop first, then speed, then position", correct = true },
+  { text = "position first" },
+  { text = "all at once randomly" },
+  { text = "never" },
+]
+
+[[lessons.quiz]]
+prompt = "Thermal limits are set by:"
+explanation = "RMS heating governs continuous rating."
+options = [
+  { text = "continuous RMS current/torque", correct = true },
+  { text = "peak torque only" },
+  { text = "bus color" },
+  { text = "switching table" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "FOC decouples:"
+explanation = "Like a DC motor."
+options = [
+  { text = "torque and flux", correct = true },
+  { text = "two encoders" },
+  { text = "voltage names" },
+  { text = "nothing" },
+]
+
+[[lessons.quiz]]
+prompt = "SVPWM improves:"
+explanation = "~15% more range."
+options = [
+  { text = "DC-bus utilization", correct = true },
+  { text = "phase count" },
+  { text = "switching need" },
+  { text = "nothing" },
+]
+
+[[lessons.quiz]]
+prompt = "DTC uses:"
+explanation = "Fast torque control."
+options = [
+  { text = "hysteresis + switching table", correct = true },
+  { text = "slow PI only" },
+  { text = "encoder always" },
+  { text = "no feedback" },
+]
+
+[[lessons.quiz]]
+prompt = "Sensorless control struggles at:"
+explanation = "Back-EMF vanishes."
+options = [
+  { text = "zero/low speed", correct = true },
+  { text = "high speed" },
+  { text = "steady state" },
+  { text = "rated load" },
+]
+
+[[lessons.quiz]]
+prompt = "A servo drive closes loops on:"
+explanation = "Cascaded."
+options = [
+  { text = "position/speed/current", correct = true },
+  { text = "voltage only" },
+  { text = "temperature" },
+  { text = "none" },
+]
+
+[[lessons.quiz]]
+prompt = "Motor sizing covers:"
+explanation = "Thermal + peak."
+options = [
+  { text = "peak and RMS torque", correct = true },
+  { text = "average speed only" },
+  { text = "encoder" },
+  { text = "paint" },
+]

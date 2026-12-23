@@ -1,0 +1,314 @@
+title = "Renewable Energy & EV Powertrains — Advanced"
+description = "The system-integration frontier: grid-forming vs grid-following inverters, microgrid sizing and dispatch, vehicle-to-grid and smart charging, traction-motor efficiency maps, thermal management of batteries and drives, and a full renewable + EV integration case study. With an interactive efficiency-map slice and V2G block diagram."
+level = "Advanced"
+
+[[lessons]]
+title = "Grid-forming vs grid-following inverters"
+type = "text"
+duration = "12 min"
+body = "00-grid-forming-vs-grid-following-inverters.md"
+
+[[lessons]]
+title = "Quiz: Grid-forming vs grid-following inverters"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A grid-forming inverter:"
+explanation = "It can form/lead the grid."
+options = [
+  { text = "sets its own voltage and frequency reference", correct = true },
+  { text = "needs an existing grid to follow" },
+  { text = "cannot operate islanded" },
+  { text = "only rectifies" },
+]
+
+[[lessons.quiz]]
+prompt = "Grid-forming inverters can provide:"
+explanation = "They emulate synchronous machines."
+options = [
+  { text = "synthetic inertia and black start", correct = true },
+  { text = "only harmonics" },
+  { text = "no services" },
+  { text = "DC to loads only" },
+]
+
+[[lessons.quiz]]
+prompt = "Grid-following inverters fail when:"
+explanation = "They need a stiff grid reference."
+options = [
+  { text = "the grid voltage is weak or absent", correct = true },
+  { text = "the grid is strong" },
+  { text = "there is sunlight" },
+  { text = "the battery is full" },
+]
+
+[[lessons]]
+title = "Hybrid systems & microgrids: sizing & dispatch"
+type = "text"
+duration = "12 min"
+body = "02-hybrid-systems-microgrids-sizing-dispatch.md"
+
+[[lessons]]
+title = "Quiz: Hybrid systems & microgrids: sizing & dispatch"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Sizing a PV+battery microgrid balances:"
+explanation = "Trade capital cost vs energy security."
+options = [
+  { text = "cost against reliability/autonomy", correct = true },
+  { text = "only color" },
+  { text = "only weight" },
+  { text = "nothing" },
+]
+
+[[lessons.quiz]]
+prompt = "An energy management system dispatches resources to:"
+explanation = "Optimal dispatch of generation/storage."
+options = [
+  { text = "minimize cost while meeting demand", correct = true },
+  { text = "maximize cost" },
+  { text = "ignore demand" },
+  { text = "disconnect loads randomly" },
+]
+
+[[lessons.quiz]]
+prompt = "Hybrid systems often combine PV/wind with:"
+explanation = "Complementary resources improve reliability."
+options = [
+  { text = "storage and a backup generator", correct = true },
+  { text = "nothing" },
+  { text = "only coal" },
+  { text = "only the grid" },
+]
+
+[[lessons]]
+title = "Vehicle-to-grid (V2G) & smart charging"
+type = "text"
+duration = "12 min"
+body = "04-vehicle-to-grid-v2g-smart-charging.md"
+
+[[lessons]]
+title = "Quiz: Vehicle-to-grid (V2G) & smart charging"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "V2G allows EVs to:"
+explanation = "Bidirectional power flow."
+options = [
+  { text = "return energy to the grid", correct = true },
+  { text = "only consume energy" },
+  { text = "never charge" },
+  { text = "disconnect permanently" },
+]
+
+[[lessons.quiz]]
+prompt = "Smart charging primarily:"
+explanation = "Aligns charging with grid/price signals."
+options = [
+  { text = "shifts charging to favorable times", correct = true },
+  { text = "always charges at full power" },
+  { text = "ignores price" },
+  { text = "disables charging" },
+]
+
+[[lessons.quiz]]
+prompt = "A concern with V2G is:"
+explanation = "Extra cycles can age the battery."
+options = [
+  { text = "added battery cycling/degradation", correct = true },
+  { text = "more range always" },
+  { text = "no impact" },
+  { text = "reduced safety only if painted" },
+]
+
+[[lessons]]
+title = "EV traction motor & drive optimisation"
+type = "text"
+duration = "12 min"
+body = "06-ev-traction-motor-drive-optimisation.md"
+
+[[lessons]]
+title = "Quiz: EV traction motor & drive optimisation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An efficiency map shows motor efficiency versus:"
+explanation = "Efficiency varies over the torque-speed plane."
+options = [
+  { text = "torque and speed", correct = true },
+  { text = "color and weight" },
+  { text = "voltage and paint" },
+  { text = "time of day" },
+]
+
+[[lessons.quiz]]
+prompt = "Field weakening in EV motors extends:"
+explanation = "Enables higher speed above base speed."
+options = [
+  { text = "the high-speed operating range", correct = true },
+  { text = "low-speed torque only" },
+  { text = "the battery capacity" },
+  { text = "the color" },
+]
+
+[[lessons.quiz]]
+prompt = "Wide-bandgap devices (SiC/GaN) improve drives by:"
+explanation = "SiC/GaN reduce losses and size."
+options = [
+  { text = "higher efficiency and switching frequency", correct = true },
+  { text = "lower efficiency" },
+  { text = "mechanical switching" },
+  { text = "no benefit" },
+]
+
+[[lessons]]
+title = "Thermal management of batteries & drives"
+type = "text"
+duration = "11 min"
+body = "08-thermal-management-of-batteries-drives.md"
+
+[[lessons]]
+title = "Quiz: Thermal management of batteries & drives"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Battery thermal management is critical because:"
+explanation = "Heat causes degradation and risk."
+options = [
+  { text = "temperature affects life, safety and performance", correct = true },
+  { text = "color matters" },
+  { text = "it has no effect" },
+  { text = "only for looks" },
+]
+
+[[lessons.quiz]]
+prompt = "Thermal runaway is:"
+explanation = "A dangerous cascading overheating."
+options = [
+  { text = "a self-sustaining exothermic failure of a cell", correct = true },
+  { text = "normal operation" },
+  { text = "a charging mode" },
+  { text = "a cooling method" },
+]
+
+[[lessons.quiz]]
+prompt = "Power-electronic devices are cooled to:"
+explanation = "Junction temperature limits reliability."
+options = [
+  { text = "keep junction temperature within limits", correct = true },
+  { text = "increase losses" },
+  { text = "change color" },
+  { text = "slow switching" },
+]
+
+[[lessons]]
+title = "Case study: renewable + EV integration design"
+type = "text"
+duration = "12 min"
+body = "10-case-study-renewable-ev-integration-design.md"
+
+[[lessons]]
+title = "Quiz: Case study: renewable + EV integration design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Pairing rooftop PV with EV charging benefits from:"
+explanation = "Use local clean energy directly."
+options = [
+  { text = "aligning charging with solar generation", correct = true },
+  { text = "charging only at night always" },
+  { text = "ignoring solar" },
+  { text = "disconnecting PV" },
+]
+
+[[lessons.quiz]]
+prompt = "Managing many EVs on a feeder needs:"
+explanation = "Avoid exceeding transformer/feeder limits."
+options = [
+  { text = "coordinated/smart charging to avoid overload", correct = true },
+  { text = "uncontrolled simultaneous charging" },
+  { text = "no management" },
+  { text = "fewer meters" },
+]
+
+[[lessons.quiz]]
+prompt = "A combined renewable+EV+storage site is essentially a:"
+explanation = "It needs coordinated control."
+options = [
+  { text = "microgrid requiring energy management", correct = true },
+  { text = "single appliance" },
+  { text = "passive load" },
+  { text = "fixed resistor" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A grid-forming inverter:"
+explanation = "Forms the grid."
+options = [
+  { text = "sets its own V/f reference", correct = true },
+  { text = "follows the grid" },
+  { text = "cannot island" },
+  { text = "only rectifies" },
+]
+
+[[lessons.quiz]]
+prompt = "Microgrid sizing balances:"
+explanation = "Capital vs autonomy."
+options = [
+  { text = "cost vs reliability", correct = true },
+  { text = "color" },
+  { text = "weight" },
+  { text = "nothing" },
+]
+
+[[lessons.quiz]]
+prompt = "V2G lets EVs:"
+explanation = "Bidirectional."
+options = [
+  { text = "return energy to the grid", correct = true },
+  { text = "only consume" },
+  { text = "never charge" },
+  { text = "disconnect" },
+]
+
+[[lessons.quiz]]
+prompt = "An efficiency map plots efficiency vs:"
+explanation = "Torque-speed plane."
+options = [
+  { text = "torque and speed", correct = true },
+  { text = "color/weight" },
+  { text = "voltage/paint" },
+  { text = "time" },
+]
+
+[[lessons.quiz]]
+prompt = "Thermal runaway is:"
+explanation = "Dangerous overheating."
+options = [
+  { text = "self-sustaining cell failure", correct = true },
+  { text = "normal operation" },
+  { text = "a charge mode" },
+  { text = "cooling" },
+]
+
+[[lessons.quiz]]
+prompt = "Rooftop PV + EV charging should:"
+explanation = "Use local solar."
+options = [
+  { text = "align charging with solar", correct = true },
+  { text = "charge at night only" },
+  { text = "ignore solar" },
+  { text = "disconnect PV" },
+]

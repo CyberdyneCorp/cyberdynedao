@@ -1,0 +1,273 @@
+title = "Pharmacology — Advanced"
+description = "State-of-the-art pharmacology: the full ADME picture, principles of toxicology and dose-response thresholds, pharmacogenomics and personalised dosing, PK/PD modelling, and AI-driven drug discovery. Applied, quantitative, and connected to current practice."
+level = "Advanced"
+
+[[lessons]]
+title = "ADME: the full journey of a drug"
+type = "text"
+duration = "12 min"
+body = "00-adme-the-full-journey-of-a-drug.md"
+
+[[lessons]]
+title = "Quiz: ADME: the full journey of a drug"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Phase II metabolism mainly involves:"
+explanation = "Phase II attaches polar groups (glucuronide, sulfate, glutathione) to ease excretion."
+options = [
+  { text = "Conjugation reactions such as glucuronidation", correct = true },
+  { text = "Oxidation by cytochrome P450" },
+  { text = "Glomerular filtration" },
+  { text = "Protein binding to albumin" },
+]
+
+[[lessons.quiz]]
+prompt = "Which barrier uses P-glycoprotein efflux to keep drugs out of the CNS?"
+explanation = "The blood-brain barrier's P-gp pumps exclude many drugs from the CNS."
+options = [
+  { text = "The blood-brain barrier", correct = true },
+  { text = "The glomerular membrane" },
+  { text = "The gut lumen" },
+  { text = "The alveolar wall" },
+]
+
+[[lessons.quiz]]
+prompt = "Drug ionisation across membranes is governed by:"
+explanation = "Henderson-Hasselbalch relates pKa and pH to the ionised fraction."
+options = [
+  { text = "The Henderson-Hasselbalch balance of pKa and local pH", correct = true },
+  { text = "The Hill coefficient" },
+  { text = "The volume of distribution alone" },
+  { text = "The Michaelis constant" },
+]
+
+[[lessons]]
+title = "Toxicology and dose-response thresholds"
+type = "text"
+duration = "12 min"
+body = "02-toxicology-and-dose-response-thresholds.md"
+
+[[lessons]]
+title = "Quiz: Toxicology and dose-response thresholds"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The NOAEL is:"
+explanation = "NOAEL anchors safe-exposure estimates via uncertainty factors."
+options = [
+  { text = "The highest dose with no observed adverse effect", correct = true },
+  { text = "The dose that kills half the population" },
+  { text = "The half-maximal effective dose" },
+  { text = "The maximal achievable effect" },
+]
+
+[[lessons.quiz]]
+prompt = "Acetaminophen overdose toxicity is caused by:"
+explanation = "In overdose, CYP2E1 generates NAPQI; N-acetylcysteine replenishes glutathione."
+options = [
+  { text = "The reactive metabolite NAPQI depleting glutathione", correct = true },
+  { text = "The parent drug binding hERG" },
+  { text = "Excess Phase II conjugation" },
+  { text = "Renal P-glycoprotein" },
+]
+
+[[lessons.quiz]]
+prompt = "Screening for hERG channel block during development predicts:"
+explanation = "hERG block is associated with QT prolongation and arrhythmia risk."
+options = [
+  { text = "QT prolongation / cardiac risk", correct = true },
+  { text = "Improved bioavailability" },
+  { text = "Faster absorption" },
+  { text = "Higher potency" },
+]
+
+[[lessons]]
+title = "Pharmacogenomics and personalised dosing"
+type = "text"
+duration = "12 min"
+body = "04-pharmacogenomics-and-personalised-dosing.md"
+
+[[lessons]]
+title = "Quiz: Pharmacogenomics and personalised dosing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A CYP2D6 ultra-rapid metaboliser given codeine risks:"
+explanation = "Ultra-rapid metabolisers convert too much prodrug codeine to morphine."
+options = [
+  { text = "Excess morphine and toxicity", correct = true },
+  { text = "No conversion and total toxicity from codeine" },
+  { text = "Complete lack of any metabolism" },
+  { text = "Reduced renal excretion only" },
+]
+
+[[lessons.quiz]]
+prompt = "Genotyping HLA-B*57:01 before prescribing helps avoid:"
+explanation = "HLA-B*57:01 predicts abacavir hypersensitivity and is screened beforehand."
+options = [
+  { text = "Abacavir hypersensitivity", correct = true },
+  { text = "Warfarin overdose" },
+  { text = "Clopidogrel failure" },
+  { text = "Thiopurine toxicity" },
+]
+
+[[lessons.quiz]]
+prompt = "Consortia like CPIC provide:"
+explanation = "CPIC translates genotype into actionable dosing recommendations."
+options = [
+  { text = "Gene-drug dosing guidelines", correct = true },
+  { text = "Manufacturing standards" },
+  { text = "Patent filings" },
+  { text = "Marketing approvals" },
+]
+
+[[lessons]]
+title = "PK/PD modelling and simulation"
+type = "text"
+duration = "12 min"
+body = "06-pk-pd-modelling-and-simulation.md"
+
+[[lessons]]
+title = "Quiz: PK/PD modelling and simulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Beta-lactam antibiotics are best dosed to maximise:"
+explanation = "Beta-lactams are time-dependent: time above MIC drives efficacy."
+options = [
+  { text = "Time the concentration stays above the MIC", correct = true },
+  { text = "Peak concentration only" },
+  { text = "The Hill coefficient" },
+  { text = "The volume of distribution" },
+]
+
+[[lessons.quiz]]
+prompt = "Hysteresis between concentration and effect is modelled with:"
+explanation = "These models capture the lag between plasma level and biological effect."
+options = [
+  { text = "An effect-compartment or indirect-response model", correct = true },
+  { text = "A simple linear regression" },
+  { text = "A zero-order absorption model" },
+  { text = "The therapeutic index" },
+]
+
+[[lessons.quiz]]
+prompt = "Population PK (e.g. NONMEM) separates which two effect types?"
+explanation = "Nonlinear mixed-effects models split covariate fixed effects from between-patient variability."
+options = [
+  { text = "Fixed effects (covariates) and random effects (variability)", correct = true },
+  { text = "Agonist and antagonist effects" },
+  { text = "Phase I and Phase II effects" },
+  { text = "Absorption and excretion effects" },
+]
+
+[[lessons]]
+title = "AI and computational drug discovery"
+type = "text"
+duration = "12 min"
+body = "08-ai-and-computational-drug-discovery.md"
+
+[[lessons]]
+title = "Quiz: AI and computational drug discovery"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "AlphaFold contributes to drug discovery mainly by:"
+explanation = "Predicted structures enable structure-based design and docking."
+options = [
+  { text = "Predicting target protein structures for docking", correct = true },
+  { text = "Synthesising compounds in the lab" },
+  { text = "Running clinical trials" },
+  { text = "Measuring half-lives" },
+]
+
+[[lessons.quiz]]
+prompt = "Graph neural networks treat molecules as:"
+explanation = "GNNs model molecules as graphs to predict activity and ADMET properties."
+options = [
+  { text = "Graphs of atoms and bonds", correct = true },
+  { text = "Time-series signals" },
+  { text = "Pixel images only" },
+  { text = "Audio waveforms" },
+]
+
+[[lessons.quiz]]
+prompt = "The antibiotic halicin is notable because it was:"
+explanation = "Halicin was identified using a deep-learning (GNN) screen."
+options = [
+  { text = "Discovered by screening with a trained machine-learning model", correct = true },
+  { text = "Designed entirely by hand without computation" },
+  { text = "A repurposed beta-lactam" },
+  { text = "Found by random animal testing" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Enterohepatic recycling affects which ADME step?"
+explanation = "Biliary excretion can be followed by intestinal reabsorption, prolonging exposure."
+options = [
+  { text = "Excretion (biliary, with reabsorption)", correct = true },
+  { text = "Absorption only at the lung" },
+  { text = "Phase I oxidation" },
+  { text = "Receptor binding" },
+]
+
+[[lessons.quiz]]
+prompt = "Paracelsus' principle states that:"
+explanation = "Toxicity depends on dose; even useful drugs harm above a threshold."
+options = [
+  { text = "The dose makes the poison", correct = true },
+  { text = "All chemicals are harmless" },
+  { text = "Genetics never affect toxicity" },
+  { text = "Toxicity is always off-target" },
+]
+
+[[lessons.quiz]]
+prompt = "CYP2C19 genotype is most relevant to which drug's activation?"
+explanation = "Clopidogrel is a prodrug activated by CYP2C19; poor metabolisers respond less."
+options = [
+  { text = "Clopidogrel", correct = true },
+  { text = "Penicillin" },
+  { text = "Acetaminophen" },
+  { text = "Insulin" },
+]
+
+[[lessons.quiz]]
+prompt = "Concentration-dependent antibiotics are best dosed to maximise:"
+explanation = "Aminoglycosides and fluoroquinolones are concentration-dependent."
+options = [
+  { text = "Cmax/MIC or AUC/MIC", correct = true },
+  { text = "Time above MIC" },
+  { text = "The Hill coefficient" },
+  { text = "Bioavailability of zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Generative models in drug discovery are used to:"
+explanation = "VAEs, diffusion models and RL generate candidate molecules."
+options = [
+  { text = "Design novel molecules with desired properties", correct = true },
+  { text = "Only measure plasma concentrations" },
+  { text = "Replace all experimental validation" },
+  { text = "Compute the therapeutic index directly in patients" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do AI predictions still require experimental validation?"
+explanation = "Models accelerate but do not replace pharmacology; predictions need lab and PBPK validation."
+options = [
+  { text = "PK/PD and safety remain the gatekeepers of real candidates", correct = true },
+  { text = "Computers cannot store molecular data" },
+  { text = "Predictions are always exactly correct" },
+  { text = "Regulators ignore computational evidence entirely" },
+]

@@ -1,0 +1,181 @@
+title = "Swift — Basics"
+description = "Apple's modern language for iOS, macOS and the server: variables and type inference, the optionals that make Swift safe, and control flow with closures and collections."
+level = "Beginner"
+
+[[lessons]]
+title = "Getting started with Swift"
+type = "text"
+duration = "7 min"
+body = "00-getting-started-with-swift.md"
+
+[[lessons]]
+title = "Quiz: Getting started with Swift"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which keyword should you reach for by default to declare a value in Swift?"
+explanation = "The lesson says prefer let by default; it declares an immutable constant and use var only when the value changes."
+options = [
+  { text = "var, because most values change" },
+  { text = "let, because it declares an immutable constant", correct = true },
+  { text = "const, the standard Swift keyword" },
+  { text = "def, used for definitions" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the expression \\(name) do inside a Swift string literal?"
+explanation = "The lesson shows print(\\(name) is \\(age)) producing Ada is 36, which is string interpolation."
+options = [
+  { text = "It escapes the parentheses as literal text" },
+  { text = "It performs string interpolation, inserting the value of name", correct = true },
+  { text = "It declares a new optional named name" },
+  { text = "It calls a function named name" },
+]
+
+[[lessons.quiz]]
+prompt = "What is true about types in Swift according to the lesson?"
+explanation = "The lesson states types are inferred (name is a String) but you can annotate with : Type."
+options = [
+  { text = "Every variable must always have an explicit type annotation" },
+  { text = "Types are inferred, but you can annotate with : Type when you want", correct = true },
+  { text = "Swift has no concept of types" },
+  { text = "Type annotations require semicolons" },
+]
+
+[[lessons]]
+title = "Optionals: Swift's nil-safety"
+type = "text"
+duration = "9 min"
+body = "02-optionals-swift-s-nil-safety.md"
+
+[[lessons]]
+title = "Quiz: Optionals: Swift's nil-safety"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is the type of a value that might be missing written in Swift?"
+explanation = "The lesson says a value that might be missing has an Optional type written T?."
+options = [
+  { text = "T! the force type" },
+  { text = "T? an Optional type", correct = true },
+  { text = "Maybe<T>" },
+  { text = "nil T" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the ?? operator do in the line let shown = nickname ?? Guest?"
+explanation = "The lesson shows ?? supplies a default value, so shown becomes Guest when nickname is nil."
+options = [
+  { text = "It force-unwraps nickname" },
+  { text = "It supplies a default value when nickname is nil", correct = true },
+  { text = "It compares nickname to Guest for equality" },
+  { text = "It declares nickname as optional" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the lesson recommend avoiding force-unwrap with name!?"
+explanation = "The lesson warns to avoid force-unwrap (name!) because it crashes if the value is nil."
+options = [
+  { text = "It is slower than optional chaining" },
+  { text = "It crashes if the value is nil", correct = true },
+  { text = "It is not valid Swift syntax" },
+  { text = "It permanently converts the value to non-optional" },
+]
+
+[[lessons]]
+title = "Control flow, functions & collections"
+type = "text"
+duration = "9 min"
+body = "04-control-flow-functions-collections.md"
+
+[[lessons]]
+title = "Quiz: Control flow, functions & collections"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the closed range expression for i in 1...5 iterate over?"
+explanation = "The lesson notes 1...5 is a closed range producing 1,2,3,4,5."
+options = [
+  { text = "1, 2, 3, 4 (excluding 5)" },
+  { text = "1, 2, 3, 4, 5 (including 5)", correct = true },
+  { text = "0, 1, 2, 3, 4" },
+  { text = "only the values 1 and 5" },
+]
+
+[[lessons.quiz]]
+prompt = "In the closure let square = { (x: Int) -> Int in x * x }, what does square(5) return?"
+explanation = "The closure squares its argument, so square(5) returns 25."
+options = [
+  { text = "10" },
+  { text = "25", correct = true },
+  { text = "5" },
+  { text = "125" },
+]
+
+[[lessons.quiz]]
+prompt = "What does nums.map { $0 * 2 } produce for the array [1, 2, 3, 4]?"
+explanation = "The lesson shows map doubling each element where $0 is the first arg, yielding [2,4,6,8]."
+options = [
+  { text = "[1, 2, 3, 4]" },
+  { text = "[2, 4, 6, 8]", correct = true },
+  { text = "[1, 4, 9, 16]" },
+  { text = "10" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "Which statement best describes Swift as introduced in the course?"
+explanation = "The first lesson describes Swift as safe, fast, expressive, primarily for Apple platforms but also server-side."
+options = [
+  { text = "A scripting language only for the web" },
+  { text = "A safe, fast, expressive language primarily for Apple platforms but also server-side", correct = true },
+  { text = "A language that requires semicolons after every statement" },
+  { text = "A language with no type inference" },
+]
+
+[[lessons.quiz]]
+prompt = "Which unwrapping form gives an early exit when the optional is nil and keeps the value non-optional afterward?"
+explanation = "The lesson shows guard let name = nickname else { return } early-exits on nil and name is non-optional afterward."
+options = [
+  { text = "if let" },
+  { text = "guard let ... else { return }", correct = true },
+  { text = "the ?? operator" },
+  { text = "force-unwrap with !" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens with optional chaining like user?.profile?.email?"
+explanation = "The lesson states optional chaining stops at the first nil."
+options = [
+  { text = "It crashes if any part is nil" },
+  { text = "It stops at the first nil", correct = true },
+  { text = "It supplies a default value automatically" },
+  { text = "It forces every value to be unwrapped" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of these is declared as a Dictionary in the collections lesson?"
+explanation = "The lesson shows let user = [name: Ada] as a Dictionary, while [1, 2, 3] is an Array."
+options = [
+  { text = "[1, 2, 3]" },
+  { text = "[\"name\": \"Ada\"]", correct = true },
+  { text = "nums.append(4)" },
+  { text = "nums.map { $0 * 2 }" },
+]
+
+[[lessons.quiz]]
+prompt = "Which functions are described as taking closures and being everywhere in Swift?"
+explanation = "The lesson says map, filter, and reduce take closures and are everywhere in Swift."
+options = [
+  { text = "print, append, and return" },
+  { text = "map, filter, and reduce", correct = true },
+  { text = "let, var, and guard" },
+  { text = "if, switch, and for" },
+]

@@ -1,0 +1,273 @@
+title = "Generative Models for Molecular Design — Advanced"
+description = "State-of-the-art and applied molecular generation: denoising diffusion and score-based models, equivariant 3D generation, structure-based (pocket-conditioned) design and docking, multi-objective and synthesis-aware optimization, and rigorous benchmarking and deployment. Combines the latest AI methods with practical evaluation, using interactive plots and pipeline diagrams."
+level = "Advanced"
+
+[[lessons]]
+title = "Denoising diffusion and score-based models"
+type = "text"
+duration = "14 min"
+body = "00-denoising-diffusion-and-score-based-models.md"
+
+[[lessons]]
+title = "Quiz: Denoising diffusion and score-based models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the denoising network in a diffusion model learn to predict?"
+explanation = "It predicts epsilon, equivalent to learning the score of the data."
+options = [
+  { text = "The noise added at each forward step", correct = true },
+  { text = "The docking score" },
+  { text = "The SMILES length" },
+  { text = "The discriminator output" },
+]
+
+[[lessons.quiz]]
+prompt = "Diffusion training is mathematically equivalent to learning what?"
+explanation = "Denoising score matching learns the gradient of log p(x)."
+options = [
+  { text = "The score, the gradient of log-density", correct = true },
+  { text = "The exact partition function" },
+  { text = "A GAN minimax game" },
+  { text = "A fixed lookup table" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the noise schedule control?"
+explanation = "The schedule sets how the signal-to-noise ratio decays over t."
+options = [
+  { text = "How fast signal is destroyed across timesteps", correct = true },
+  { text = "The number of atoms generated" },
+  { text = "The docking software used" },
+  { text = "The patent status" },
+]
+
+[[lessons]]
+title = "Equivariant 3D generation"
+type = "text"
+duration = "13 min"
+body = "02-equivariant-3d-generation.md"
+
+[[lessons]]
+title = "Quiz: Equivariant 3D generation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What symmetry should a 3D molecular generator respect?"
+explanation = "Physics is invariant to rigid motions, so generation should be E(3)-equivariant."
+options = [
+  { text = "Rotation, translation and reflection (E(3))", correct = true },
+  { text = "Only color invariance" },
+  { text = "Alphabetical ordering of atoms" },
+  { text = "Time reversal only" },
+]
+
+[[lessons.quiz]]
+prompt = "How do E(3)-equivariant GNNs like EGNN achieve equivariance?"
+explanation = "Using relative geometry makes outputs transform correctly under rotations."
+options = [
+  { text = "By updating coordinates using only distances and relative vectors", correct = true },
+  { text = "By memorizing every orientation" },
+  { text = "By converting to SMILES first" },
+  { text = "By ignoring 3D geometry" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does building in equivariance help data efficiency?"
+explanation = "Equivariance is an inductive bias, improving generalization with less data."
+options = [
+  { text = "Capacity is not wasted learning symmetry from data", correct = true },
+  { text = "It removes the need for any training" },
+  { text = "It guarantees binding affinity" },
+  { text = "It makes molecules 2D" },
+]
+
+[[lessons]]
+title = "Structure-based (pocket-conditioned) design"
+type = "text"
+duration = "13 min"
+body = "04-structure-based-pocket-conditioned-design.md"
+
+[[lessons]]
+title = "Quiz: Structure-based (pocket-conditioned) design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does pocket-conditioned generation model?"
+explanation = "SBDD conditions the generator on the 3D protein pocket."
+options = [
+  { text = "p(ligand | pocket): molecules that fit a given binding site", correct = true },
+  { text = "p(pocket | ligand) only" },
+  { text = "The protein's full genome" },
+  { text = "The synthesis cost only" },
+]
+
+[[lessons.quiz]]
+prompt = "Which methods exemplify pocket-conditioned 3D generation?"
+explanation = "These are diffusion/autoregressive pocket-conditioned generators."
+options = [
+  { text = "Pocket2Mol, TargetDiff, DiffSBDD", correct = true },
+  { text = "BLAST and Clustal" },
+  { text = "PCA and t-SNE" },
+  { text = "FFT and DCT" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must high docking scores be treated cautiously?"
+explanation = "Docking scores are enrichment signals, not proof; wet-lab confirmation is needed."
+options = [
+  { text = "Docking correlates only loosely with true binding affinity", correct = true },
+  { text = "Docking always equals experimental affinity" },
+  { text = "Docking measures solubility exactly" },
+  { text = "Docking proves a molecule is synthesizable" },
+]
+
+[[lessons]]
+title = "Multi-objective and synthesis-aware optimization"
+type = "text"
+duration = "13 min"
+body = "06-multi-objective-and-synthesis-aware-optimization.md"
+
+[[lessons]]
+title = "Quiz: Multi-objective and synthesis-aware optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a Pareto-optimal molecule?"
+explanation = "Pareto-optimal points are non-dominated trade-offs among objectives."
+options = [
+  { text = "One where no objective can improve without worsening another", correct = true },
+  { text = "The molecule with the most atoms" },
+  { text = "The cheapest molecule only" },
+  { text = "Any valid molecule" },
+]
+
+[[lessons.quiz]]
+prompt = "Why include synthesizability as a design objective?"
+explanation = "Synthesis-aware scoring (SA score, retrosynthesis) keeps designs makeable."
+options = [
+  { text = "A molecule no chemist can make is worthless", correct = true },
+  { text = "It increases molecular weight" },
+  { text = "It removes the need for potency" },
+  { text = "It guarantees novelty" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a multi-objective optimization approach used over candidates?"
+explanation = "NSGA-II is a Pareto-based multi-objective genetic algorithm."
+options = [
+  { text = "NSGA-II genetic algorithm", correct = true },
+  { text = "Plain linear regression" },
+  { text = "k-means only" },
+  { text = "A single random sample" },
+]
+
+[[lessons]]
+title = "Benchmarking, validation and deployment"
+type = "text"
+duration = "12 min"
+body = "08-benchmarking-validation-and-deployment.md"
+
+[[lessons]]
+title = "Quiz: Benchmarking, validation and deployment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which benchmark suites are standard for molecular generation?"
+explanation = "GuacaMol and MOSES report validity, novelty, FCD and goal-directed scores."
+options = [
+  { text = "GuacaMol and MOSES", correct = true },
+  { text = "ImageNet and COCO" },
+  { text = "GLUE and SQuAD" },
+  { text = "MNIST and CIFAR" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Frechet ChemNet Distance (FCD) measure?"
+explanation = "FCD compares feature distributions of generated and real sets."
+options = [
+  { text = "Distributional similarity of generated to real molecules", correct = true },
+  { text = "Exact binding free energy" },
+  { text = "Synthesis cost" },
+  { text = "Patent overlap" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the only decisive validation of generated candidates?"
+explanation = "Wet-lab synthesis and assay, ideally in a closed loop, is decisive."
+options = [
+  { text = "Synthesizing and assaying them in the make-test loop", correct = true },
+  { text = "A higher FCD score" },
+  { text = "Adding more training epochs" },
+  { text = "Increasing the latent dimension" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the simple training objective of a denoising diffusion model?"
+explanation = "The network minimizes ||epsilon - epsilon_theta||^2."
+options = [
+  { text = "Predicting the added noise via a mean-squared-error loss", correct = true },
+  { text = "Maximizing a discriminator's accuracy" },
+  { text = "Minimizing molecular weight" },
+  { text = "Counting valid SMILES" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are equivariant networks preferred for 3D molecule generation?"
+explanation = "E(3)-equivariance is a strong, data-efficient inductive bias."
+options = [
+  { text = "They respect rotation/translation symmetry by construction", correct = true },
+  { text = "They are always faster than any model" },
+  { text = "They avoid using neural networks" },
+  { text = "They generate only 2D graphs" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the goal of structure-based (pocket-conditioned) design?"
+explanation = "It conditions generation on the 3D binding site."
+options = [
+  { text = "Generate ligands that fit and bind a specific protein pocket", correct = true },
+  { text = "Sequence a protein's DNA" },
+  { text = "Predict melting points only" },
+  { text = "Enumerate all possible molecules" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Pareto front represent in multi-objective design?"
+explanation = "Designers pick operating points along the Pareto front of trade-offs."
+options = [
+  { text = "The set of best achievable trade-offs among objectives", correct = true },
+  { text = "The single globally best molecule" },
+  { text = "A list of invalid molecules" },
+  { text = "The training loss curve" },
+]
+
+[[lessons.quiz]]
+prompt = "Which failure mode means the model just copies training data?"
+explanation = "Low novelty against the training set indicates memorization."
+options = [
+  { text = "Memorization (low novelty)", correct = true },
+  { text = "Reward hacking" },
+  { text = "Posterior collapse" },
+  { text = "Gradient vanishing" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a tuned random or enumeration baseline important?"
+explanation = "Honest reporting needs strong baselines to contextualize results."
+options = [
+  { text = "It often beats flashy models and exposes overstated claims", correct = true },
+  { text = "It guarantees synthesizable molecules" },
+  { text = "It replaces the need for benchmarks" },
+  { text = "It computes exact affinities" },
+]

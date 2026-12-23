@@ -1,0 +1,273 @@
+title = "Generative Models for Molecular Design — Basics"
+description = "What molecular generative design is and why it matters for drug discovery and materials. How molecules are represented for machine learning (SMILES, graphs, fingerprints), what makes chemical space so vast, how we score and validate generated molecules, and the intuition behind learning a distribution over molecules. Built on real cheminformatics detail with interactive plots and pipeline diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "What is generative molecular design"
+type = "text"
+duration = "10 min"
+body = "00-what-is-generative-molecular-design.md"
+
+[[lessons]]
+title = "Quiz: What is generative molecular design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a generative model differ from classical virtual screening?"
+explanation = "Screening ranks a fixed set; generation proposes new molecules from p(x)."
+options = [
+  { text = "It samples novel molecules from a learned distribution", correct = true },
+  { text = "It only ranks molecules in a fixed library" },
+  { text = "It measures binding affinity in a wet lab" },
+  { text = "It crystallizes proteins for X-ray studies" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how large is the estimated space of small drug-like molecules?"
+explanation = "Drug-like chemical space is estimated near 10^60, far beyond enumeration."
+options = [
+  { text = "About 10^60", correct = true },
+  { text = "About 10^6" },
+  { text = "About 10^12" },
+  { text = "About 100" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main practical promise of generative design?"
+explanation = "It intelligently explores spaces too large to enumerate or screen exhaustively."
+options = [
+  { text = "Exploring vast chemical space to find novel useful candidates", correct = true },
+  { text = "Eliminating the need for any experimental testing" },
+  { text = "Guaranteeing every molecule is a marketed drug" },
+  { text = "Replacing chemistry with pure enumeration of all molecules" },
+]
+
+[[lessons]]
+title = "Molecular representations: SMILES, graphs and fingerprints"
+type = "text"
+duration = "12 min"
+body = "02-molecular-representations-smiles-graphs-and-fingerprints.md"
+
+[[lessons]]
+title = "Quiz: Molecular representations: SMILES, graphs and fingerprints"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a SMILES string encode?"
+explanation = "SMILES is a string notation, e.g. CCO for ethanol."
+options = [
+  { text = "A molecule as a line-notation character string", correct = true },
+  { text = "A 3D electron density map" },
+  { text = "A protein amino-acid sequence only" },
+  { text = "A docking score" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is SELFIES attractive for generation compared to plain SMILES?"
+explanation = "SELFIES is a robust grammar where all strings map to valid molecules."
+options = [
+  { text = "Every SELFIES string decodes to a valid molecule", correct = true },
+  { text = "It is shorter for every molecule" },
+  { text = "It stores 3D coordinates directly" },
+  { text = "It cannot represent rings" },
+]
+
+[[lessons.quiz]]
+prompt = "Which representation is the natural, permutation-invariant input for GNNs?"
+explanation = "Graphs (atoms as nodes, bonds as edges) are handled by graph neural networks."
+options = [
+  { text = "The molecular graph of atoms and bonds", correct = true },
+  { text = "A canonical SMILES string" },
+  { text = "A 1024-bit ECFP fingerprint" },
+  { text = "A docking pose" },
+]
+
+[[lessons]]
+title = "Scoring molecules: validity, drug-likeness and properties"
+type = "text"
+duration = "12 min"
+body = "04-scoring-molecules-validity-drug-likeness-and-properties.md"
+
+[[lessons]]
+title = "Quiz: Scoring molecules: validity, drug-likeness and properties"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the 'validity' metric check for generated molecules?"
+explanation = "Validity means the SMILES/graph yields a chemically sensible molecule."
+options = [
+  { text = "That the structure parses with sensible valences", correct = true },
+  { text = "That the molecule is patented" },
+  { text = "That it has high binding affinity" },
+  { text = "That it is identical to a training molecule" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the QED score summarize?"
+explanation = "QED collapses several descriptors into one drug-likeness score."
+options = [
+  { text = "Quantitative drug-likeness as a single 0-1 value", correct = true },
+  { text = "Exact synthesis cost in dollars" },
+  { text = "The number of rotatable bonds only" },
+  { text = "The crystal structure resolution" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does desirability for logP typically peak in a middle range?"
+explanation = "Lipophilicity has a sweet spot between permeability and solubility."
+options = [
+  { text = "Too low fails membrane crossing, too high hurts solubility", correct = true },
+  { text = "Higher logP is always better" },
+  { text = "Lower logP is always better" },
+  { text = "logP has no effect on a drug" },
+]
+
+[[lessons]]
+title = "Learning a distribution over molecules"
+type = "text"
+duration = "11 min"
+body = "06-learning-a-distribution-over-molecules.md"
+
+[[lessons]]
+title = "Quiz: Learning a distribution over molecules"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does maximum-likelihood training of a generative model do?"
+explanation = "Training maximizes likelihood (minimizes negative log-likelihood) of the data."
+options = [
+  { text = "Maximizes the probability the model assigns to real molecules", correct = true },
+  { text = "Minimizes the number of atoms" },
+  { text = "Maximizes docking scores directly" },
+  { text = "Removes all rings from molecules" },
+]
+
+[[lessons.quiz]]
+prompt = "How does an autoregressive SMILES model factorize p(x)?"
+explanation = "It predicts each token conditioned on previous tokens, like a language model."
+options = [
+  { text = "As a product of next-token probabilities given the prefix", correct = true },
+  { text = "As a sum of independent atom energies" },
+  { text = "As a single Gaussian over coordinates" },
+  { text = "As a fixed lookup table" },
+]
+
+[[lessons.quiz]]
+prompt = "What does conditional generation p(x | c) enable?"
+explanation = "Conditioning lets the model target molecules with specific properties."
+options = [
+  { text = "Biasing samples toward a desired property c", correct = true },
+  { text = "Removing the need for any training data" },
+  { text = "Guaranteeing valid molecules without checks" },
+  { text = "Computing exact free energies" },
+]
+
+[[lessons]]
+title = "A map of generative model families"
+type = "text"
+duration = "10 min"
+body = "08-a-map-of-generative-model-families.md"
+
+[[lessons]]
+title = "Quiz: A map of generative model families"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which family provides a smooth latent space useful for interpolation?"
+explanation = "VAEs encode molecules into a continuous latent space."
+options = [
+  { text = "Variational autoencoders (VAEs)", correct = true },
+  { text = "Plain decision trees" },
+  { text = "k-nearest neighbors" },
+  { text = "Linear regression" },
+]
+
+[[lessons.quiz]]
+prompt = "Which family is currently state-of-the-art for 3D molecular structures?"
+explanation = "Diffusion models lead for 3D molecular generation."
+options = [
+  { text = "Diffusion / score-based models", correct = true },
+  { text = "Naive Bayes classifiers" },
+  { text = "Random number generators" },
+  { text = "Support vector machines" },
+]
+
+[[lessons.quiz]]
+prompt = "What role does reinforcement learning play among these methods?"
+explanation = "RL optimizes a generator toward a reward; it is not itself a density model."
+options = [
+  { text = "It steers a generator toward a reward rather than modeling density", correct = true },
+  { text = "It is a density model giving exact likelihood" },
+  { text = "It only compresses fingerprints" },
+  { text = "It replaces the need for any generator" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the core capability of a generative molecular model?"
+explanation = "Generative models sample new molecules from p(x)."
+options = [
+  { text = "Sampling novel molecules from a learned distribution", correct = true },
+  { text = "Ranking only a fixed existing library" },
+  { text = "Running biological assays" },
+  { text = "Purifying compounds in a lab" },
+]
+
+[[lessons.quiz]]
+prompt = "Which representation pairs naturally with sequence models like Transformers?"
+explanation = "String notations let us reuse sequence-model architectures."
+options = [
+  { text = "SMILES / SELFIES strings", correct = true },
+  { text = "3D voxel grids only" },
+  { text = "Raw mass spectra" },
+  { text = "Crystallographic unit cells" },
+]
+
+[[lessons.quiz]]
+prompt = "Which metrics together guard against memorization and mode collapse?"
+explanation = "Uniqueness and novelty check diversity and difference from training data."
+options = [
+  { text = "Uniqueness and novelty", correct = true },
+  { text = "Molecular weight and color" },
+  { text = "Boiling point and density" },
+  { text = "Patent number and price" },
+]
+
+[[lessons.quiz]]
+prompt = "What does minimizing negative log-likelihood accomplish?"
+explanation = "Lower NLL means higher assigned probability to real data."
+options = [
+  { text = "Fitting the model distribution to the training molecules", correct = true },
+  { text = "Maximizing molecular weight" },
+  { text = "Increasing the number of invalid samples" },
+  { text = "Deleting the latent space" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool is commonly used to parse and validate molecular structures?"
+explanation = "RDKit is the standard cheminformatics toolkit for these tasks."
+options = [
+  { text = "RDKit", correct = true },
+  { text = "Photoshop" },
+  { text = "Excel" },
+  { text = "FFmpeg" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is good in-silico scoring necessary even with a great generator?"
+explanation = "Scoring (validity, drug-likeness, predicted properties) ranks candidates."
+options = [
+  { text = "To judge and prioritize which generated molecules are useful", correct = true },
+  { text = "Because generators never produce valid molecules" },
+  { text = "Because scoring replaces the generator entirely" },
+  { text = "Because synthesis is never needed" },
+]

@@ -1,0 +1,222 @@
+title = "Vector Calculus — Basics"
+description = "Fields and the gradient: scalar vs vector fields, partial derivatives, the gradient (steepest ascent, perpendicular to level curves), and directional derivatives. The language of heat, gravity, fluids and machine-learning loss landscapes, with interactive field and surface plots."
+level = "Beginner"
+
+[[lessons]]
+title = "Scalar & vector fields"
+type = "text"
+duration = "11 min"
+body = "00-scalar-vector-fields.md"
+
+[[lessons]]
+title = "Quiz: Scalar & vector fields"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to the lesson, what does a scalar field assign to every point in space?"
+explanation = "A scalar field gives one number per point, like temperature, altitude, pressure, or a loss value."
+options = [
+  { text = "A whole arrow with magnitude and direction" },
+  { text = "One number per point, such as temperature or altitude", correct = true },
+  { text = "A rotation rate around the point" },
+  { text = "A unit normal vector" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lesson describe a vector field?"
+explanation = "A vector field gives a whole arrow (magnitude plus direction) per point, like wind, water flow, or a force."
+options = [
+  { text = "It gives a single height value per point" },
+  { text = "It gives a whole arrow with magnitude and direction per point", correct = true },
+  { text = "It gives only the sign of the divergence per point" },
+  { text = "It gives a level curve through each point" },
+]
+
+[[lessons.quiz]]
+prompt = "Which example does the lesson use to illustrate a vector field that swirls?"
+explanation = "The lesson shows the swirl vector field F = (-y, x) as its vector-field example."
+options = [
+  { text = "F = (-y, x)", correct = true },
+  { text = "F = (x, y)" },
+  { text = "F = (2x, 2y)" },
+  { text = "f(x,y) = x^2 + y^2" },
+]
+
+[[lessons]]
+title = "Partial derivatives & the gradient"
+type = "text"
+duration = "12 min"
+body = "02-partial-derivatives-the-gradient.md"
+
+[[lessons]]
+title = "Quiz: Partial derivatives & the gradient"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a partial derivative of f with respect to x measure?"
+explanation = "A partial derivative is the slope if you change only x and hold the other variables fixed."
+options = [
+  { text = "The slope when you change only x and hold the rest fixed", correct = true },
+  { text = "The total change when every variable moves together" },
+  { text = "The rotation of the field around the x axis" },
+  { text = "The flux of the field across the x axis" },
+]
+
+[[lessons.quiz]]
+prompt = "What two facts make the gradient central, according to the lesson?"
+explanation = "The gradient points in the direction of steepest increase, and its length is the steepness there."
+options = [
+  { text = "It points downhill and its length is the curvature" },
+  { text = "It points in the direction of steepest increase and its length is the steepness", correct = true },
+  { text = "It is always perpendicular to itself and has unit length" },
+  { text = "It points toward the minimum and its length is the area" },
+]
+
+[[lessons.quiz]]
+prompt = "For the bowl f(x,y) = x^2 + y^2, what is the gradient?"
+explanation = "The gradient of f = x^2 + y^2 is (2x, 2y), pointing outward away from the minimum."
+options = [
+  { text = "(-y, x)" },
+  { text = "(2x, 2y)", correct = true },
+  { text = "(x, y)" },
+  { text = "(2, 2)" },
+]
+
+[[lessons]]
+title = "Directional derivatives & level curves"
+type = "text"
+duration = "11 min"
+body = "04-directional-derivatives-level-curves.md"
+
+[[lessons]]
+title = "Quiz: Directional derivatives & level curves"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does the lesson express the directional derivative of f in a unit direction u?"
+explanation = "The directional derivative is the dot product of the gradient with the unit direction u."
+options = [
+  { text = "As the cross product of the gradient with u" },
+  { text = "As the dot product of the gradient with u", correct = true },
+  { text = "As the sum of the partial derivatives" },
+  { text = "As the magnitude of the gradient times the area" },
+]
+
+[[lessons.quiz]]
+prompt = "When is the directional derivative zero, according to the lesson?"
+explanation = "Walking perpendicular to the gradient gives a zero directional derivative, so f stays constant."
+options = [
+  { text = "When you walk along the gradient" },
+  { text = "When you walk perpendicular to the gradient", correct = true },
+  { text = "When the gradient has unit length" },
+  { text = "When the field has zero divergence" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the key geometric fact stated about the gradient and level curves?"
+explanation = "The gradient is always perpendicular to the level curves (contour lines)."
+options = [
+  { text = "The gradient is parallel to the level curves" },
+  { text = "The gradient is always perpendicular to the level curves", correct = true },
+  { text = "The gradient points along the level curves" },
+  { text = "The gradient has zero length on a level curve" },
+]
+
+[[lessons]]
+title = "Steepest ascent & descent"
+type = "text"
+duration = "10 min"
+body = "06-steepest-ascent-descent.md"
+
+[[lessons]]
+title = "Quiz: Steepest ascent & descent"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "To minimise a loss or energy f, which direction does the lesson say you step along?"
+explanation = "To minimise f you step along -grad f, the steepest-downhill direction, which is gradient descent."
+options = [
+  { text = "Along +grad f" },
+  { text = "Along -grad f", correct = true },
+  { text = "Perpendicular to grad f" },
+  { text = "Along a level curve" },
+]
+
+[[lessons.quiz]]
+prompt = "What name does the lesson give to repeatedly stepping along -grad f?"
+explanation = "Stepping along -grad f is gradient descent, the workhorse of optimisation and machine learning."
+options = [
+  { text = "Gradient descent", correct = true },
+  { text = "Line integration" },
+  { text = "Divergence theorem" },
+  { text = "Level-curve tracing" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the lesson say about the step size eta in gradient descent?"
+explanation = "The step size eta is a trade-off: too small is slow, too large overshoots."
+options = [
+  { text = "Larger is always faster and safer" },
+  { text = "Too small is slow and too large overshoots", correct = true },
+  { text = "It has no effect on convergence" },
+  { text = "It must equal the gradient length" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which best distinguishes a scalar field from a vector field?"
+explanation = "A scalar field assigns one number per point, while a vector field assigns a whole arrow (magnitude and direction)."
+options = [
+  { text = "A scalar field gives one number per point while a vector field gives an arrow per point", correct = true },
+  { text = "A scalar field gives an arrow while a vector field gives a number" },
+  { text = "Both give arrows but with different colors" },
+  { text = "A scalar field only exists in 3D and a vector field only in 2D" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the two defining properties of the gradient covered in the course?"
+explanation = "The gradient points in the direction of steepest increase, and its length equals the steepness."
+options = [
+  { text = "It points downhill and its length is the curvature" },
+  { text = "It points in the direction of steepest increase and its length is the steepness", correct = true },
+  { text = "It is perpendicular to the gradient and has unit length" },
+  { text = "It measures rotation and its length is the area enclosed" },
+]
+
+[[lessons.quiz]]
+prompt = "The directional derivative grad f dot u is zero when walking in which direction?"
+explanation = "Walking perpendicular to the gradient gives a zero directional derivative and keeps f constant along a level curve."
+options = [
+  { text = "Along the gradient" },
+  { text = "Perpendicular to the gradient, tracing a level curve", correct = true },
+  { text = "Straight uphill" },
+  { text = "In the direction of steepest descent" },
+]
+
+[[lessons.quiz]]
+prompt = "Which update rule does the course give for gradient descent?"
+explanation = "Gradient descent updates x_{n+1} = x_n - eta * grad f(x_n), stepping along the steepest-downhill direction."
+options = [
+  { text = "x_{n+1} = x_n + eta * grad f(x_n)" },
+  { text = "x_{n+1} = x_n - eta * grad f(x_n)", correct = true },
+  { text = "x_{n+1} = x_n - eta * f(x_n)" },
+  { text = "x_{n+1} = grad f(x_n)" },
+]
+
+[[lessons.quiz]]
+prompt = "For f(x,y) = x^2 + y^2, what is the gradient and how does it relate to the level curves?"
+explanation = "The gradient of x^2 + y^2 is (2x, 2y), pointing outward and perpendicular to the circular level curves."
+options = [
+  { text = "(2x, 2y), pointing outward and perpendicular to the circular level curves", correct = true },
+  { text = "(2x, 2y), pointing inward and parallel to the level curves" },
+  { text = "(-y, x), swirling along the level curves" },
+  { text = "(x, y), tangent to the level curves" },
+]

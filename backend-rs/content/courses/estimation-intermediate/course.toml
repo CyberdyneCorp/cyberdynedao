@@ -1,0 +1,104 @@
+title = "State Estimation & Sensor Fusion — Intermediate"
+description = "The recursive Bayesian core of estimation: the Bayes filter (predict/update), the Kalman filter derived in full (predict and update equations, the Kalman gain), the intuition that it is optimal for linear-Gaussian systems, tuning the process and measurement covariances Q and R, and the lightweight complementary filter. With a runnable 2-state Kalman filter, a complementary-filter fusion lab, and an estimate plot."
+level = "Intermediate"
+
+[[lessons]]
+title = "The Bayes filter — the recursive belief"
+type = "text"
+duration = "11 min"
+body = "00-the-bayes-filter-the-recursive-belief.md"
+
+[[lessons]]
+title = "The Kalman filter — full derivation"
+type = "text"
+duration = "13 min"
+body = "01-the-kalman-filter-full-derivation.md"
+
+[[lessons]]
+title = "A 2-state Kalman filter (position + velocity)"
+type = "code"
+duration = "14 min"
+body = "02-a-2-state-kalman-filter-position-velocity.md"
+
+[[lessons]]
+title = "Tuning Q and R, and filter behaviour"
+type = "text"
+duration = "11 min"
+body = "03-tuning-q-and-r-and-filter-behaviour.md"
+
+[[lessons]]
+title = "The complementary filter"
+type = "text"
+duration = "10 min"
+body = "04-the-complementary-filter.md"
+
+[[lessons]]
+title = "Complementary filter: fusing drift and noise"
+type = "code"
+duration = "13 min"
+body = "05-complementary-filter-fusing-drift-and-noise.md"
+
+[[lessons]]
+title = "Quiz: Bayes & Kalman Filtering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the two steps of the Bayes filter and what does each do to the belief?"
+explanation = "Predict spreads the belief; update sharpens it. The Kalman filter is this loop made closed-form for linear-Gaussian systems."
+options = [
+  { text = "Predict (push through the motion model — uncertainty grows/spreads) and Update (fold in the measurement via Bayes — uncertainty shrinks/sharpens)", correct = true },
+  { text = "Encode and decode" },
+  { text = "Both steps shrink the uncertainty" },
+  { text = "Amplify and attenuate the signal" },
+]
+
+[[lessons.quiz]]
+prompt = "Which equation is the Kalman gain?"
+explanation = "K = P⁻HᵀS⁻¹ with S = HP⁻Hᵀ + R. Scalar form K = P⁻/(P⁻+R): K→1 trusts the sensor, K→0 trusts the model."
+options = [
+  { text = "K = P⁻Hᵀ(HP⁻Hᵀ + R)⁻¹ — it weights the innovation by predicted uncertainty vs measurement noise", correct = true },
+  { text = "K = F P Fᵀ + Q" },
+  { text = "K = z − Hx⁻" },
+  { text = "K = (I − KH)P⁻" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Kalman predict step, what happens to the covariance P?"
+explanation = "Predict spreads uncertainty: FPFᵀ propagates it through the dynamics and +Q adds process noise. The update step then shrinks P via (I−KH)P⁻."
+options = [
+  { text = "P⁻ = FPFᵀ + Q — it is transformed by the dynamics and GROWS by the process noise Q (the belief spreads)", correct = true },
+  { text = "P stays exactly constant" },
+  { text = "P shrinks during predict" },
+  { text = "P becomes the identity" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the Kalman filter considered optimal?"
+explanation = "Closed under linear maps and Gaussian products, the KF keeps the belief exactly Gaussian, making it optimal for linear-Gaussian models in constant time/memory."
+options = [
+  { text = "For a linear-Gaussian system it is the exact Bayes posterior — simultaneously the MMSE, ML, and minimum-variance estimate; no estimator does better", correct = true },
+  { text = "Because it ignores the measurements" },
+  { text = "Because it uses the most memory" },
+  { text = "Only because it is fast" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the danger of setting the process noise Q too small?"
+explanation = "Over-small Q makes the filter over-confident in its model; it ignores the sensor and diverges. Innovations checks (zero-mean, white, covariance S) catch mistuned Q/R."
+options = [
+  { text = "P collapses and the gain → 0, so the filter stops listening to measurements and can diverge from a maneuvering truth while claiming tiny uncertainty", correct = true },
+  { text = "The filter becomes too noisy" },
+  { text = "It has no effect at all" },
+  { text = "Measurements are weighted too heavily" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a complementary filter fuse a gyro and an accelerometer for tilt?"
+explanation = "Each sensor is trusted in its good frequency band; the weights α and (1−α) sum to one. It's a steady-state, hand-tuned scalar Kalman filter."
+options = [
+  { text = "θ = α(θ + ω·dt) + (1−α)·θ_accel — high-passes the drift-prone gyro and low-passes the noisy accel; α sets the crossover (≈ a fixed-gain Kalman filter)", correct = true },
+  { text = "It averages the two sensors with equal weight always" },
+  { text = "It uses only the gyroscope" },
+  { text = "It requires inverting a covariance matrix each step" },
+]

@@ -1,0 +1,314 @@
+title = "Random & Stochastic Processes — Advanced"
+description = "Stochastic processes applied: Poisson processes and shot noise, Markov chains and their steady state, thermal and electronic (Johnson-Nyquist) noise with the noise-figure link, the matched filter and optimal detection, an introduction to Wiener filtering, and birth-death / queueing models. State diagrams, PSD plots and detection geometry."
+level = "Advanced"
+
+[[lessons]]
+title = "Poisson processes & shot noise"
+type = "text"
+duration = "12 min"
+body = "00-poisson-processes-shot-noise.md"
+
+[[lessons]]
+title = "Quiz: Poisson processes & shot noise"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a Poisson process, the count N(t) over an interval of length t has:"
+explanation = "A Poisson count has equal mean and variance, both λt."
+options = [
+  { text = "Mean λt and variance λt", correct = true },
+  { text = "Mean 1/λ and variance 1/λ^2" },
+  { text = "Mean λ and variance λ^2" },
+  { text = "Zero mean" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the shot-noise mean-square current over bandwidth B?"
+explanation = "Shot noise has mean-square current 2q·I_dc·B with a flat low-frequency PSD."
+options = [
+  { text = "4kTB" },
+  { text = "2q·I_dc·B", correct = true },
+  { text = "q/B" },
+  { text = "I_dc^2·B" },
+]
+
+[[lessons.quiz]]
+prompt = "What characterises the inter-arrival times of a Poisson process?"
+explanation = "Poisson arrivals have exponential, memoryless inter-arrival times."
+options = [
+  { text = "They are Gaussian" },
+  { text = "They are exponential and memoryless", correct = true },
+  { text = "They are uniform" },
+  { text = "They are constant" },
+]
+
+[[lessons]]
+title = "Markov chains & steady state"
+type = "text"
+duration = "12 min"
+body = "02-markov-chains-steady-state.md"
+
+[[lessons]]
+title = "Quiz: Markov chains & steady state"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the Markov property?"
+explanation = "A Markov chain's next state depends only on the current state, not the past."
+options = [
+  { text = "The future depends on the entire history" },
+  { text = "The future depends on the present state only", correct = true },
+  { text = "All states are equally likely" },
+  { text = "The chain never changes state" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the stationary distribution π of a Markov chain characterised?"
+explanation = "The stationary distribution satisfies π = πP and sums to 1."
+options = [
+  { text = "π = Pπ with entries summing to zero" },
+  { text = "π = πP with entries summing to 1", correct = true },
+  { text = "π = P^2" },
+  { text = "π equals the first row of P" },
+]
+
+[[lessons.quiz]]
+prompt = "For the two-state Good/Bad chain with P(Good→Bad)=0.2 and P(Bad→Good)=0.4, the steady-state probability of Good is:"
+explanation = "Balance gives π_Good = 0.4/(0.2 + 0.4) = 2/3."
+options = [
+  { text = "1/2" },
+  { text = "2/3", correct = true },
+  { text = "1/3" },
+  { text = "0.2" },
+]
+
+[[lessons]]
+title = "Thermal & electronic noise"
+type = "text"
+duration = "12 min"
+body = "04-thermal-electronic-noise.md"
+
+[[lessons]]
+title = "Quiz: Thermal & electronic noise"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the open-circuit thermal-noise voltage mean square of a resistor R?"
+explanation = "Johnson-Nyquist noise gives mean-square voltage 4 k_B T R B."
+options = [
+  { text = "2q·I·B" },
+  { text = "4·k_B·T·R·B", correct = true },
+  { text = "k_B·T/R" },
+  { text = "R·B^2" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the available thermal-noise power, and what does it depend on?"
+explanation = "Available noise power is k_B·T·B and does not depend on the resistance."
+options = [
+  { text = "k_B·T·B, independent of R", correct = true },
+  { text = "4·k_B·T·R·B, proportional to R" },
+  { text = "Zero" },
+  { text = "q·I·B" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the noise figure F measure?"
+explanation = "Noise figure is the ratio of input to output SNR; a noiseless stage has F = 1."
+options = [
+  { text = "The gain of an amplifier" },
+  { text = "The degradation of SNR through a stage (SNR_in / SNR_out)", correct = true },
+  { text = "The bandwidth of a filter" },
+  { text = "The resistance of the source" },
+]
+
+[[lessons]]
+title = "The matched filter & optimal detection"
+type = "text"
+duration = "12 min"
+body = "06-the-matched-filter-optimal-detection.md"
+
+[[lessons]]
+title = "Quiz: The matched filter & optimal detection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the impulse response of the matched filter for a known pulse s(t)?"
+explanation = "The matched filter is the time-reversed, delayed replica of the signal."
+options = [
+  { text = "h(t) = s(t)" },
+  { text = "h(t) = s(T - t), the time-reversed delayed copy", correct = true },
+  { text = "h(t) = 1/s(t)" },
+  { text = "h(t) = s'(t)" },
+]
+
+[[lessons.quiz]]
+prompt = "The peak SNR of the matched filter depends only on:"
+explanation = "Max SNR is 2E/N0 and depends only on signal energy, not the pulse shape."
+options = [
+  { text = "The pulse shape" },
+  { text = "The signal energy E, as 2E/N0", correct = true },
+  { text = "The bandwidth alone" },
+  { text = "The sampling rate" },
+]
+
+[[lessons.quiz]]
+prompt = "In binary detection over Gaussian noise, the error probability decreases as:"
+explanation = "P_e = Q(d/2σ), so more separation or less noise lowers the error probability."
+options = [
+  { text = "The signal separation d/(2σ) increases", correct = true },
+  { text = "The noise σ increases" },
+  { text = "The separation d decreases" },
+  { text = "The bandwidth increases" },
+]
+
+[[lessons]]
+title = "Wiener filtering intro"
+type = "text"
+duration = "11 min"
+body = "08-wiener-filtering-intro.md"
+
+[[lessons]]
+title = "Quiz: Wiener filtering intro"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Wiener filter minimise?"
+explanation = "The Wiener filter is the minimum-mean-squared-error linear estimator."
+options = [
+  { text = "The peak output SNR" },
+  { text = "The mean-squared estimation error E[(X - X_hat)^2]", correct = true },
+  { text = "The bandwidth" },
+  { text = "The signal energy" },
+]
+
+[[lessons.quiz]]
+prompt = "For signal plus uncorrelated noise, the Wiener filter gain is:"
+explanation = "The Wiener filter is the PSD ratio S_X/(S_X + S_N)."
+options = [
+  { text = "H(f) = S_X / (S_X + S_N)", correct = true },
+  { text = "H(f) = S_N / S_X" },
+  { text = "H(f) = |S_X|^2" },
+  { text = "H(f) = 1 for all f" },
+]
+
+[[lessons.quiz]]
+prompt = "Where the noise dominates the spectrum, the Wiener filter gain tends to:"
+explanation = "Where S_N ≫ S_X the gain approaches 0, suppressing noise-dominated bands."
+options = [
+  { text = "1" },
+  { text = "0", correct = true },
+  { text = "infinity" },
+  { text = "-1" },
+]
+
+[[lessons]]
+title = "Queueing & birth-death processes"
+type = "text"
+duration = "11 min"
+body = "10-queueing-birth-death-processes.md"
+
+[[lessons]]
+title = "Quiz: Queueing & birth-death processes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a birth-death process, transitions occur:"
+explanation = "A birth-death process moves only to adjacent states at rates λ (up) and μ (down)."
+options = [
+  { text = "To any state instantly" },
+  { text = "Only to neighbouring states (up by birth, down by death)", correct = true },
+  { text = "Never" },
+  { text = "Only downward" },
+]
+
+[[lessons.quiz]]
+prompt = "For an M/M/1 queue with utilisation ρ = λ/μ, what is the mean number in the system?"
+explanation = "L = ρ/(1 - ρ), which blows up as ρ approaches 1."
+options = [
+  { text = "ρ" },
+  { text = "ρ/(1 - ρ)", correct = true },
+  { text = "1 - ρ" },
+  { text = "λμ" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Little's law state?"
+explanation = "Little's law relates average number in system to arrival rate and mean delay: L = λW."
+options = [
+  { text = "L = λW (mean number equals arrival rate times mean time in system)", correct = true },
+  { text = "L = μ/λ" },
+  { text = "W = ρ^2" },
+  { text = "L = 1 - ρ" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A Poisson process count over interval t has mean and variance:"
+explanation = "Poisson counts have equal mean and variance, λt."
+options = [
+  { text = "Both λt", correct = true },
+  { text = "λt and (λt)^2" },
+  { text = "1/λ and 1/λ^2" },
+  { text = "0 and λ" },
+]
+
+[[lessons.quiz]]
+prompt = "The stationary distribution of an irreducible aperiodic Markov chain satisfies:"
+explanation = "The steady state satisfies π = πP with probabilities summing to 1."
+options = [
+  { text = "π = πP, summing to 1", correct = true },
+  { text = "π = P only" },
+  { text = "π = 0" },
+  { text = "π equals the initial distribution" },
+]
+
+[[lessons.quiz]]
+prompt = "The available thermal noise power k_B·T·B is notable because it:"
+explanation = "Available noise power k_B T B is independent of R and defines the receiver noise floor."
+options = [
+  { text = "Depends strongly on resistance R" },
+  { text = "Is independent of R and sets the noise floor", correct = true },
+  { text = "Is always zero" },
+  { text = "Scales with the square of bandwidth" },
+]
+
+[[lessons.quiz]]
+prompt = "The matched filter maximises output SNR by:"
+explanation = "The matched filter h(t) = s(T - t) correlates against the known template, achieving 2E/N0."
+options = [
+  { text = "Differentiating the input" },
+  { text = "Correlating the input against a time-reversed copy of the known signal", correct = true },
+  { text = "Amplifying all frequencies equally" },
+  { text = "Removing the signal" },
+]
+
+[[lessons.quiz]]
+prompt = "The Wiener filter gain S_X/(S_X + S_N) behaves as a:"
+explanation = "It passes bands where the signal dominates and suppresses noise-dominated bands."
+options = [
+  { text = "Constant gain of 1 everywhere" },
+  { text = "Frequency-by-frequency trust gauge that passes signal-dominated bands", correct = true },
+  { text = "High-pass differentiator" },
+  { text = "Pure delay" },
+]
+
+[[lessons.quiz]]
+prompt = "In an M/M/1 queue, as utilisation ρ approaches 1 the mean number in system L:"
+explanation = "L = ρ/(1 - ρ) diverges as ρ → 1, which is why systems are sized with headroom."
+options = [
+  { text = "Approaches zero" },
+  { text = "Grows without bound", correct = true },
+  { text = "Stays constant" },
+  { text = "Equals ρ" },
+]

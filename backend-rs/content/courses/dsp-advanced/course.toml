@@ -1,0 +1,345 @@
+title = "Digital Signal Processing -- Advanced: Adaptive, Spectral & Real-Time"
+description = "Advanced DSP: adaptive filters (LMS/RLS for echo and noise cancellation), spectral estimation (periodogram, Welch, parametric/AR), DSP for communications (matched filter, equalization, synchronization), real-time and embedded DSP (MAC/SIMD, block processing, latency), and multidimensional/modern DSP (2D, wavelets, ties to machine learning) - with dual MATLAB/Python, interactive plots, and a runnable LMS noise-canceller lab."
+level = "Advanced"
+
+[[lessons]]
+title = "Adaptive filters: LMS & RLS"
+type = "text"
+duration = "13 min"
+body = "00-adaptive-filters-lms-rls.md"
+
+[[lessons]]
+title = "Quiz: Adaptive filters: LMS & RLS"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What defines an adaptive filter as opposed to a fixed filter?"
+explanation = "An adaptive filter identifies the environment as it runs, nudging its weights to shrink the error."
+options = [
+  { text = "It has a longer impulse response" },
+  { text = "It learns and adjusts its own coefficients in real time to minimise an error", correct = true },
+  { text = "It always uses floating-point arithmetic" },
+  { text = "It only operates in the frequency domain" },
+]
+
+[[lessons.quiz]]
+prompt = "In the LMS update w[n+1] = w[n] + mu*e[n]*x[n], what role does the step size mu play?"
+explanation = "The step size mu is the whole game for LMS: it trades convergence speed against stability."
+options = [
+  { text = "It sets the number of filter taps" },
+  { text = "It only affects steady-state bias, never convergence" },
+  { text = "Too small and it crawls; too large and it overshoots or diverges", correct = true },
+  { text = "It is the desired signal d[n]" },
+]
+
+[[lessons.quiz]]
+prompt = "How does RLS compare to LMS in cost and convergence?"
+explanation = "RLS uses the full correlation history to converge fast, but costs O(L^2) per sample against LMS's O(L)."
+options = [
+  { text = "RLS is cheaper per sample and converges slower" },
+  { text = "RLS converges in far fewer iterations at O(L^2) cost per sample versus LMS's O(L)", correct = true },
+  { text = "RLS and LMS have identical per-sample cost" },
+  { text = "RLS cannot be used for channel equalization" },
+]
+
+[[lessons]]
+title = "Spectral estimation"
+type = "text"
+duration = "13 min"
+body = "02-spectral-estimation.md"
+
+[[lessons]]
+title = "Quiz: Spectral estimation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the fatal flaw of the raw periodogram?"
+explanation = "More samples give finer resolution but an equally jagged, noisy estimate, so you must average."
+options = [
+  { text = "It cannot be computed with an FFT" },
+  { text = "It always underestimates total power" },
+  { text = "Its variance does not shrink as you collect more data", correct = true },
+  { text = "It requires a parametric model to evaluate" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Welch's method reduce the variance of the spectrum estimate?"
+explanation = "Averaging K segments cuts the variance by about K, at the cost of coarser frequency resolution."
+options = [
+  { text = "By fitting an all-pole model to the data" },
+  { text = "By chopping into overlapping segments, windowing, and averaging the periodograms", correct = true },
+  { text = "By zero-padding a single long FFT" },
+  { text = "By using subspace decomposition" },
+]
+
+[[lessons.quiz]]
+prompt = "What characterizes parametric autoregressive (AR) spectral estimation?"
+explanation = "AR methods solve Yule-Walker (or Burg) for the coefficients and can hallucinate peaks if the model order is wrong."
+options = [
+  { text = "It never produces false peaks regardless of model order" },
+  { text = "It requires very long records to give any peaks" },
+  { text = "It models the signal as white noise through an all-pole filter and gives sharp peaks from short records", correct = true },
+  { text = "It is identical to Welch's method" },
+]
+
+[[lessons]]
+title = "DSP for communications"
+type = "text"
+duration = "13 min"
+body = "04-dsp-for-communications.md"
+
+[[lessons]]
+title = "Quiz: DSP for communications"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the matched filter optimal for, and what is its impulse response?"
+explanation = "The matched filter h[n] = s[-n] maximises output SNR and is the optimal linear detector in white noise."
+options = [
+  { text = "Minimising latency; a unit impulse" },
+  { text = "Maximising SNR at the sampling instant; the time-reversed transmit pulse", correct = true },
+  { text = "Flattening the spectrum; a differentiator" },
+  { text = "Removing DC offset; a highpass filter" },
+]
+
+[[lessons.quiz]]
+prompt = "What does an equalizer do, and what problem does it address?"
+explanation = "A real channel smears each symbol into the next (ISI); an adaptive equalizer inverts the channel."
+options = [
+  { text = "It amplifies the carrier; it fixes timing errors" },
+  { text = "It generates the transmit pulse; it sets the symbol rate" },
+  { text = "It inverts the channel to reopen the eye; it counters inter-symbol interference (ISI)", correct = true },
+  { text = "It downconverts RF; it removes thermal noise" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct order of operations in the receiver chain?"
+explanation = "The receiver chain is an order of operations: matched filter, then sync, then equalize, then decide."
+options = [
+  { text = "Decide, then equalize, then synchronize, then matched filter" },
+  { text = "Matched filter, then synchronize, then equalize, then decide", correct = true },
+  { text = "Equalize, then matched filter, then decide, then synchronize" },
+  { text = "Synchronize, then decide, then matched filter, then equalize" },
+]
+
+[[lessons]]
+title = "Real-time & embedded DSP"
+type = "text"
+duration = "12 min"
+body = "06-real-time-embedded-dsp.md"
+
+[[lessons]]
+title = "Quiz: Real-time & embedded DSP"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the multiply-accumulate (MAC) and why is it central to DSP hardware?"
+explanation = "The MAC unit multiplies and adds in a single instruction with a wide accumulator to avoid overflow."
+options = [
+  { text = "A memory-access pattern that avoids cache misses" },
+  { text = "The inner loop acc += h[k]*x[n-k], which DSP processors do in one cycle, often in parallel", correct = true },
+  { text = "A floating-point-only instruction unavailable on MCUs" },
+  { text = "A method for carrier recovery in receivers" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the trade-off when processing in blocks rather than sample-by-sample?"
+explanation = "Block processing trades added latency (B/fs) for efficiency via fast convolution and SIMD."
+options = [
+  { text = "Blocks reduce both latency and efficiency" },
+  { text = "Blocks increase per-sample overhead with no benefit" },
+  { text = "Blocks amortise overhead and unlock FFT fast convolution and SIMD, but a block of B samples adds B/fs of latency", correct = true },
+  { text = "Sample-by-sample processing always has higher latency" },
+]
+
+[[lessons.quiz]]
+prompt = "How do fixed-point and floating-point implementations compare on real hardware?"
+explanation = "Fixed-point suits billions of low-power devices but needs scaling; floating-point avoids overflow at higher power cost."
+options = [
+  { text = "Fixed-point costs more power but never overflows" },
+  { text = "Fixed-point is cheaper and lower power but needs careful scaling; floating-point frees you from scaling at higher power", correct = true },
+  { text = "Floating-point is always cheaper than fixed-point" },
+  { text = "Both have identical power and scaling characteristics" },
+]
+
+[[lessons]]
+title = "Multidimensional & modern DSP"
+type = "text"
+duration = "13 min"
+body = "08-multidimensional-modern-dsp.md"
+
+[[lessons]]
+title = "Quiz: Multidimensional & modern DSP"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does 2-D DSP treat an image, and what does JPEG actually use?"
+explanation = "A blur is a 2-D lowpass, an edge detector is a 2-D highpass, and JPEG uses the DCT on 8x8 blocks."
+options = [
+  { text = "Images are 1-D signals; JPEG uses the wavelet transform" },
+  { text = "An image is a 2-D signal with kernel convolution; JPEG uses the related DCT on 8x8 blocks", correct = true },
+  { text = "Images cannot be convolved; JPEG uses the periodogram" },
+  { text = "A Sobel kernel is a 2-D lowpass; JPEG uses raw FFT magnitudes" },
+]
+
+[[lessons.quiz]]
+prompt = "What advantage do wavelets give over the FFT?"
+explanation = "The FFT tells you which frequencies are present but not when; wavelets give a time-frequency view, bounded by the uncertainty principle."
+options = [
+  { text = "They eliminate the uncertainty principle entirely" },
+  { text = "They give perfect frequency resolution at all scales" },
+  { text = "A time-frequency view: good time resolution for high frequencies and good frequency resolution for low ones", correct = true },
+  { text = "They only work on 2-D images, never time signals" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lesson connect a convolutional neural network to classical DSP?"
+explanation = "A CNN is banks of learned FIR filters; MFCC front-ends are pure DSP feeding the model."
+options = [
+  { text = "A CNN replaces convolution with matrix inversion" },
+  { text = "A CNN is literally banks of learned FIR filters, with weights found by training instead of by design", correct = true },
+  { text = "A CNN uses only the Yule-Walker equations" },
+  { text = "A CNN avoids convolution altogether" },
+]
+
+[[lessons]]
+title = "Applications & the throughline"
+type = "text"
+duration = "11 min"
+body = "10-applications-the-throughline.md"
+
+[[lessons]]
+title = "Quiz: Applications & the throughline"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which DSP technique does the lesson map to active-noise headphones?"
+explanation = "Active-noise headphones use adaptive filtering (NLMS) to cancel ambient noise in real time."
+options = [
+  { text = "2-D DCT and motion-compensated prediction" },
+  { text = "Adaptive filtering (NLMS) cancelling ambient noise in real time", correct = true },
+  { text = "FFT-based OFDM and channel equalization" },
+  { text = "Yule-Walker AR spectral estimation" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the throughline, what is the single most reusable operation across DSP?"
+explanation = "Convolution / filtering is the same operation across the moving average, FIR filter, image kernel, and CNN layer."
+options = [
+  { text = "The Yule-Walker solve" },
+  { text = "The phase-locked loop" },
+  { text = "Convolution / filtering, which is the moving average, FIR filter, image kernel, and CNN layer", correct = true },
+  { text = "Fixed-point scaling" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the lesson recommend as the fastest way to internalise DSP and find bugs?"
+explanation = "Most real bugs (aliasing, leakage, an unstable pole, fixed-point overflow) are obvious the moment you plot them."
+options = [
+  { text = "Increase the filter order until the spectrum is flat" },
+  { text = "Switch all code to fixed-point" },
+  { text = "Measure and plot at every stage: the time signal, then its spectrum, then the filtered result", correct = true },
+  { text = "Avoid plotting and trust the numerical SNR alone" },
+]
+
+[[lessons]]
+title = "Lab: an LMS adaptive noise canceller"
+type = "code"
+duration = "15 min"
+body = "12-lab-an-lms-adaptive-noise-canceller.md"
+
+[[lessons]]
+title = "Quiz: Lab: an LMS adaptive noise canceller"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what serves as the input to the adaptive FIR that estimates the noise at the mic?"
+explanation = "The reference noise (e.g. an outer mic) feeds the adaptive FIR, which predicts the noise at the main mic to subtract it."
+options = [
+  { text = "The clean 300 Hz signal" },
+  { text = "The primary mic recording (signal + noise)" },
+  { text = "The correlated noise reference (noise_ref)", correct = true },
+  { text = "The unknown acoustic path coefficients" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the error signal e[i] represent in this LMS noise canceller?"
+explanation = "e[i] = primary[i] - yhat[i] removes the estimated noise, leaving the recovered signal plus a residual."
+options = [
+  { text = "The filter's estimate of the noise" },
+  { text = "The cleaned output: the recovered signal plus residual", correct = true },
+  { text = "The raw reference noise" },
+  { text = "The acoustic path impulse response" },
+]
+
+[[lessons.quiz]]
+prompt = "Per the lab's 'Try it yourself' notes, what happens if you shorten L to 4 (below the path length)?"
+explanation = "With L shorter than the path length, the adaptive FIR cannot model the path and cancellation degrades."
+options = [
+  { text = "Convergence becomes faster with a cleaner steady state" },
+  { text = "The filter cannot model the path, so cancellation gets worse", correct = true },
+  { text = "The SNR improvement doubles" },
+  { text = "The NLMS normalization is no longer needed" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which pairing of algorithm and trade-off is correct?"
+explanation = "LMS is cheap and robust at O(L) per sample; RLS converges in fewer iterations at O(L^2) cost."
+options = [
+  { text = "RLS is O(L) per sample and converges slowly" },
+  { text = "LMS is cheap O(L) and robust; RLS converges faster at O(L^2) per sample", correct = true },
+  { text = "Both LMS and RLS are O(L^2) per sample" },
+  { text = "LMS converges faster than RLS for the same cost" },
+]
+
+[[lessons.quiz]]
+prompt = "For a robust general-purpose PSD estimate at a fixed record length, what does the course recommend?"
+explanation = "Welch is the robust default; longer segments improve resolution and more segments reduce variance, but not both at once."
+options = [
+  { text = "Always use a single raw periodogram" },
+  { text = "Always use AR/MUSIC regardless of the signal" },
+  { text = "Use Welch, accepting that you cannot maximize both resolution and low variance at once", correct = true },
+  { text = "Use the matched filter" },
+]
+
+[[lessons.quiz]]
+prompt = "Which describes the correct communications receiver order and the matched filter's purpose?"
+explanation = "The chain is matched filter, sync, equalize, decide; the matched filter maximises SNR at the sampling instant."
+options = [
+  { text = "Equalize first; the matched filter sets the carrier frequency" },
+  { text = "Matched filter (max SNR), then synchronize, then equalize (undo ISI), then decide", correct = true },
+  { text = "Decide first; the matched filter removes ISI" },
+  { text = "Synchronize last; the matched filter performs timing recovery" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about real-time and modern DSP is correct?"
+explanation = "Blocks trade B/fs latency for efficiency, and a CNN is learned FIR filters: the same convolution used all course."
+options = [
+  { text = "Block processing reduces latency below sample-by-sample processing" },
+  { text = "A CNN abandons convolution in favour of model inversion" },
+  { text = "A block of B samples adds B/fs latency, and a CNN is banks of learned FIR filters", correct = true },
+  { text = "MACs per second are irrelevant to whether a filter fits the budget" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the unifying throughline of the DSP track?"
+explanation = "The track is one story: sample, convolve, transform, design/implement, adapt, estimate spectra, and generalise to modern DSP."
+options = [
+  { text = "Every problem is best solved with a parametric AR model" },
+  { text = "Frequency-domain processing always beats time-domain" },
+  { text = "Sample (respect Nyquist), describe systems by impulse response and convolution, move to frequency with FFT, design and implement filters, then adapt, estimate spectra, and generalise to comms, real-time, images, and learned filters", correct = true },
+  { text = "Fixed-point arithmetic is required for all DSP" },
+]

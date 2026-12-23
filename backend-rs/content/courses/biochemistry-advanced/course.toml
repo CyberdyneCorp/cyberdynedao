@@ -1,0 +1,314 @@
+title = "Biochemistry — Advanced"
+description = "Integration, regulation and the computational frontier: oxidative phosphorylation and the chemiosmotic theory, how the body switches between fed and fasted states, allosteric and covalent regulation and signalling cascades, the molecular basis of metabolic disease, and the AI/computational toolkit — AlphaFold, molecular dynamics and genome-scale flux balance analysis — now central to research and drug design."
+level = "Advanced"
+
+[[lessons]]
+title = "Oxidative phosphorylation and chemiosmosis"
+type = "text"
+duration = "12 min"
+body = "00-oxidative-phosphorylation-and-chemiosmosis.md"
+
+[[lessons]]
+title = "Quiz: Oxidative phosphorylation and chemiosmosis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to the chemiosmotic theory, the immediate energy store used to make ATP is:"
+explanation = "Electron transport pumps protons, and the resulting gradient (PMF) drives ATP synthase."
+options = [
+  { text = "the proton-motive force across the inner membrane", correct = true },
+  { text = "a covalent high-energy intermediate" },
+  { text = "stored glycogen" },
+  { text = "the membrane lipid itself" },
+]
+
+[[lessons.quiz]]
+prompt = "The terminal electron acceptor of the mitochondrial electron transport chain is:"
+explanation = "Oxygen accepts the electrons at Complex IV and is reduced to water."
+options = [
+  { text = "molecular oxygen, reduced to water", correct = true },
+  { text = "carbon dioxide" },
+  { text = "NAD+" },
+  { text = "pyruvate" },
+]
+
+[[lessons.quiz]]
+prompt = "An uncoupler such as 2,4-dinitrophenol acts by:"
+explanation = "Uncouplers carry protons across the membrane, collapsing the gradient so energy is lost as heat."
+options = [
+  { text = "dissipating the proton gradient as heat", correct = true },
+  { text = "blocking electron flow at Complex I" },
+  { text = "inhibiting ATP synthase directly" },
+  { text = "increasing the proton-motive force" },
+]
+
+[[lessons]]
+title = "Metabolic integration: fed and fasted states"
+type = "text"
+duration = "12 min"
+body = "02-metabolic-integration-fed-and-fasted-states.md"
+
+[[lessons]]
+title = "Quiz: Metabolic integration: fed and fasted states"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Insulin is released in the fed state and promotes:"
+explanation = "Insulin drives the anabolic, fuel-storing fed state."
+options = [
+  { text = "glucose uptake and glycogen/fat synthesis", correct = true },
+  { text = "gluconeogenesis and lipolysis" },
+  { text = "ketone-body production" },
+  { text = "glycogen breakdown" },
+]
+
+[[lessons.quiz]]
+prompt = "During prolonged fasting, the brain increasingly relies on:"
+explanation = "Ketone bodies fuel the brain during prolonged starvation, sparing muscle protein."
+options = [
+  { text = "ketone bodies", correct = true },
+  { text = "dietary glucose" },
+  { text = "free fatty acids directly" },
+  { text = "muscle glycogen" },
+]
+
+[[lessons.quiz]]
+prompt = "Gluconeogenesis is the process of:"
+explanation = "Gluconeogenesis makes new glucose, chiefly in the liver during fasting."
+options = [
+  { text = "synthesising glucose de novo from non-carbohydrate precursors", correct = true },
+  { text = "breaking glucose down to pyruvate" },
+  { text = "storing glucose as glycogen" },
+  { text = "oxidising fatty acids" },
+]
+
+[[lessons]]
+title = "Allostery, signalling and regulation"
+type = "text"
+duration = "12 min"
+body = "04-allostery-signalling-and-regulation.md"
+
+[[lessons]]
+title = "Quiz: Allostery, signalling and regulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Allosteric enzymes typically show kinetics that are:"
+explanation = "Cooperative binding gives a sigmoidal curve, well described by the Hill equation."
+options = [
+  { text = "sigmoidal (cooperative)", correct = true },
+  { text = "strictly hyperbolic" },
+  { text = "linear at all substrate levels" },
+  { text = "independent of substrate" },
+]
+
+[[lessons.quiz]]
+prompt = "Reversible covalent control of enzyme activity is most commonly achieved by:"
+explanation = "Phosphorylation/dephosphorylation rapidly switches enzymes on or off."
+options = [
+  { text = "phosphorylation by kinases and removal by phosphatases", correct = true },
+  { text = "permanent proteolytic cleavage" },
+  { text = "changing the amino-acid sequence" },
+  { text = "altering the membrane potential" },
+]
+
+[[lessons.quiz]]
+prompt = "In a GPCR-cAMP-PKA cascade, the role of cAMP is to act as a:"
+explanation = "cAMP is a second messenger; cascades amplify a small hormone signal into a large response."
+options = [
+  { text = "second messenger that amplifies the signal", correct = true },
+  { text = "structural membrane lipid" },
+  { text = "genetic template" },
+  { text = "terminal electron acceptor" },
+]
+
+[[lessons]]
+title = "Molecular basis of metabolic disease"
+type = "text"
+duration = "12 min"
+body = "06-molecular-basis-of-metabolic-disease.md"
+
+[[lessons]]
+title = "Quiz: Molecular basis of metabolic disease"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Type 2 diabetes is fundamentally characterised by:"
+explanation = "Tissues respond poorly to insulin, requiring higher levels until beta-cells fail."
+options = [
+  { text = "insulin resistance with a blunted glucose-uptake response", correct = true },
+  { text = "complete absence of insulin receptors from birth" },
+  { text = "overproduction of glucagon only" },
+  { text = "excessive ketone clearance" },
+]
+
+[[lessons.quiz]]
+prompt = "Phenylketonuria results from a defect in the enzyme:"
+explanation = "Loss of phenylalanine hydroxylase lets phenylalanine accumulate to neurotoxic levels."
+options = [
+  { text = "phenylalanine hydroxylase", correct = true },
+  { text = "hexokinase" },
+  { text = "ATP synthase" },
+  { text = "pyruvate dehydrogenase" },
+]
+
+[[lessons.quiz]]
+prompt = "Inborn errors of metabolism generally arise from:"
+explanation = "A single-enzyme defect backs up substrate and starves downstream products."
+options = [
+  { text = "a single defective enzyme blocking a pathway step", correct = true },
+  { text = "infection by a virus" },
+  { text = "dietary excess alone" },
+  { text = "lack of any genetic cause" },
+]
+
+[[lessons]]
+title = "Structural biology and AlphaFold"
+type = "text"
+duration = "12 min"
+body = "08-structural-biology-and-alphafold.md"
+
+[[lessons]]
+title = "Quiz: Structural biology and AlphaFold"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which experimental method resolves large complexes near-atomically without crystals?"
+explanation = "Cryo-EM images frozen samples and now reaches near-atomic resolution without crystallisation."
+options = [
+  { text = "cryo-electron microscopy", correct = true },
+  { text = "X-ray crystallography" },
+  { text = "gel electrophoresis" },
+  { text = "mass spectrometry" },
+]
+
+[[lessons.quiz]]
+prompt = "AlphaFold2 predicts protein structure primarily by exploiting:"
+explanation = "Correlated mutations across homologues imply spatial contacts, learned by the Evoformer."
+options = [
+  { text = "co-evolution signals from multiple-sequence alignments", correct = true },
+  { text = "the molecular weight alone" },
+  { text = "random guessing of coordinates" },
+  { text = "direct measurement of the protein" },
+]
+
+[[lessons.quiz]]
+prompt = "The pLDDT score reported by AlphaFold represents:"
+explanation = "pLDDT is a per-residue confidence estimate for the prediction."
+options = [
+  { text = "per-residue confidence in the predicted structure", correct = true },
+  { text = "the protein's melting temperature" },
+  { text = "the binding free energy" },
+  { text = "the number of subunits" },
+]
+
+[[lessons]]
+title = "Computational methods: MD and flux analysis"
+type = "text"
+duration = "12 min"
+body = "10-computational-methods-md-and-flux-analysis.md"
+
+[[lessons]]
+title = "Quiz: Computational methods: MD and flux analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Molecular dynamics simulation works by:"
+explanation = "MD numerically integrates atomic motion using a classical force field."
+options = [
+  { text = "integrating Newton's equations for all atoms under a force field", correct = true },
+  { text = "solving the Schrodinger equation exactly for the whole protein" },
+  { text = "aligning protein sequences" },
+  { text = "crystallising the protein" },
+]
+
+[[lessons.quiz]]
+prompt = "Flux balance analysis (FBA) assumes that at steady state:"
+explanation = "FBA imposes mass balance (S v = 0) and optimises an objective by linear programming."
+options = [
+  { text = "S v = 0, no metabolite accumulates", correct = true },
+  { text = "all fluxes are zero" },
+  { text = "kinetic constants are known for every reaction" },
+  { text = "the network has no constraints" },
+]
+
+[[lessons.quiz]]
+prompt = "A key advantage of FBA over kinetic modelling is that it:"
+explanation = "FBA uses only stoichiometry and bounds, sidestepping hard-to-measure kinetic parameters."
+options = [
+  { text = "predicts genome-scale fluxes without kinetic parameters", correct = true },
+  { text = "requires every enzyme's kcat and Km" },
+  { text = "simulates atomic motion in detail" },
+  { text = "needs the full 3D structure of each enzyme" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Peter Mitchell's chemiosmotic theory explains ATP synthesis through:"
+explanation = "Electron transport builds a proton gradient that powers the ATP synthase motor."
+options = [
+  { text = "a proton gradient driving ATP synthase", correct = true },
+  { text = "direct phosphate transfer from NADH" },
+  { text = "substrate-level phosphorylation in the cytosol" },
+  { text = "hydrolysis of glycogen" },
+]
+
+[[lessons.quiz]]
+prompt = "Which hormone dominates the fasted, fuel-mobilising state?"
+explanation = "Glucagon triggers glycogenolysis, gluconeogenesis and lipolysis during fasting."
+options = [
+  { text = "glucagon", correct = true },
+  { text = "insulin" },
+  { text = "amylase" },
+  { text = "pepsin" },
+]
+
+[[lessons.quiz]]
+prompt = "Cooperative, sigmoidal enzyme kinetics are a hallmark of:"
+explanation = "Allosteric, multi-subunit enzymes show cooperative sigmoidal behaviour."
+options = [
+  { text = "allosteric regulation", correct = true },
+  { text = "simple Michaelis-Menten enzymes" },
+  { text = "irreversible inhibition" },
+  { text = "denatured proteins" },
+]
+
+[[lessons.quiz]]
+prompt = "HbA1c is used clinically to monitor diabetes because it reflects:"
+explanation = "Glycated haemoglobin reports average glucose exposure over weeks."
+options = [
+  { text = "non-enzymatic glycation from chronic high glucose", correct = true },
+  { text = "the number of red blood cells" },
+  { text = "insulin gene mutations" },
+  { text = "ketone-body concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "AlphaFold largely solved which long-standing problem?"
+explanation = "It predicts structure from sequence at near-experimental accuracy."
+options = [
+  { text = "predicting 3D structure from amino-acid sequence", correct = true },
+  { text = "sequencing entire genomes" },
+  { text = "measuring enzyme kinetics" },
+  { text = "synthesising proteins chemically" },
+]
+
+[[lessons.quiz]]
+prompt = "Flux balance analysis predicts metabolic phenotypes using:"
+explanation = "FBA solves S v = 0 within bounds to optimise an objective such as biomass."
+options = [
+  { text = "stoichiometry, steady-state constraints and an objective function", correct = true },
+  { text = "molecular dynamics trajectories" },
+  { text = "multiple-sequence alignments" },
+  { text = "cryo-EM density maps" },
+]

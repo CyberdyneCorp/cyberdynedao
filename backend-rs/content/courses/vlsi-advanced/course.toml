@@ -1,0 +1,345 @@
+title = "VLSI & IC Design -- Advanced: Low-Power, Physical Design & Test"
+description = "The advanced craft of modern chips: low-power design (DVFS, clock gating, multi-Vt, power domains, UPF), clocking and distribution (clock trees, skew, jitter, PLLs), physical design and signoff (floorplanning, CTS, STA, extraction), design-for-test (scan, BIST, ATPG), and analog/mixed-signal plus advanced nodes (FinFET, SoC, chiplets, 3D-IC) - with dual SystemVerilog/Python, interactive plots, a runnable scaling lab, and a closing applications lesson."
+level = "Advanced"
+
+[[lessons]]
+title = "Low-power design: DVFS, clock gating, multi-Vt & power domains"
+type = "text"
+duration = "13 min"
+body = "00-low-power-design-dvfs-clock-gating-multi-vt-power-domains.md"
+
+[[lessons]]
+title = "Quiz: Low-power design: DVFS, clock gating, multi-Vt & power domains"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does running a task slower at a lower voltage save power so dramatically under DVFS?"
+explanation = "P_dyn ~ alpha C V^2 f and lower voltage forces lower f, so power falls faster than linearly."
+options = [
+  { text = "Leakage power drops to zero at lower frequency" },
+  { text = "Dynamic power scales as roughly C times V squared times f, and a lower voltage also forces a lower f, so savings stack", correct = true },
+  { text = "Clock gating is automatically disabled at low voltage" },
+  { text = "The number of transistors that switch decreases" },
+]
+
+[[lessons.quiz]]
+prompt = "What does clock gating do to save dynamic power?"
+explanation = "Clock gating shuts off the clock to idle registers, eliminating their switching power."
+options = [
+  { text = "Lowers the supply voltage of idle registers" },
+  { text = "Swaps in high-Vt cells off the critical path" },
+  { text = "Shuts off the clock to idle registers so they stop switching", correct = true },
+  { text = "Powers down an entire domain with sleep transistors" },
+]
+
+[[lessons.quiz]]
+prompt = "When crossing from a powered-down domain to a live block, what prevents a floating output from corrupting the live block?"
+explanation = "Isolation cells clamp a powered-down output so it does not float into a live block; level shifters handle voltage changes."
+options = [
+  { text = "Level shifters" },
+  { text = "Sleep transistors" },
+  { text = "Isolation cells", correct = true },
+  { text = "Clock-gating cells" },
+]
+
+[[lessons]]
+title = "Clocking & clock distribution: trees, skew, jitter & PLLs"
+type = "text"
+duration = "13 min"
+body = "02-clocking-clock-distribution-trees-skew-jitter-plls.md"
+
+[[lessons]]
+title = "Quiz: Clocking & clock distribution: trees, skew, jitter & PLLs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is the clock delivered to millions of flip-flops at nearly the same instant?"
+explanation = "A balanced clock tree of buffers distributes the clock so every leaf flop sees a similar delay and edge rate."
+options = [
+  { text = "From a single large buffer driving all loads directly" },
+  { text = "Through a balanced tree (or H-tree, or mesh) of buffers sized so every leaf sees a similar delay", correct = true },
+  { text = "By a separate PLL placed next to each flip-flop" },
+  { text = "Through the data routing using isolation cells" },
+]
+
+[[lessons.quiz]]
+prompt = "How does clock skew differ from jitter?"
+explanation = "Skew is a fixed spatial arrival-time offset; jitter is random cycle-to-cycle wobble. Together they form clock uncertainty."
+options = [
+  { text = "Skew is random per cycle while jitter is a fixed spatial offset" },
+  { text = "Skew is a fixed spatial offset between flops while jitter is random cycle-to-cycle wobble", correct = true },
+  { text = "Both are identical and only matter for hold timing" },
+  { text = "Skew comes from the PLL while jitter comes from the clock tree shape" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of a PLL on a chip?"
+explanation = "A phase-locked loop multiplies a clean reference up to the on-chip GHz clock and locks phase via a feedback loop."
+options = [
+  { text = "It synchronizes asynchronous data with a 2-flop chain" },
+  { text = "It gates the clock to idle registers" },
+  { text = "It multiplies a clean low-frequency crystal reference up to the GHz on-chip clock and locks its phase", correct = true },
+  { text = "It measures wire parasitics after routing" },
+]
+
+[[lessons]]
+title = "Physical design & signoff"
+type = "text"
+duration = "13 min"
+body = "04-physical-design-signoff.md"
+
+[[lessons]]
+title = "Quiz: Physical design & signoff"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does static timing analysis (STA) do?"
+explanation = "STA checks every path's setup and hold without vectors, across PVT corners, reporting slack."
+options = [
+  { text = "Simulates functional test vectors to find logic bugs" },
+  { text = "Checks every path's timing without simulating vectors, propagating worst-case delays across corners", correct = true },
+  { text = "Generates scan patterns to detect stuck-at faults" },
+  { text = "Places the big blocks and lays down the power grid" },
+]
+
+[[lessons.quiz]]
+prompt = "In STA, what does negative slack indicate?"
+explanation = "Slack = required time minus arrival time; negative slack is a timing violation."
+options = [
+  { text = "Extra timing margin on the path" },
+  { text = "A timing violation", correct = true },
+  { text = "That parasitic extraction has not run yet" },
+  { text = "A successful tape-out to GDSII" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is parasitic extraction run after routing before re-running STA?"
+explanation = "Extraction captures the real wire R and C into a SPEF; re-running STA with it catches post-route timing surprises."
+options = [
+  { text = "To balance the clock tree and minimize skew" },
+  { text = "To select high-Vt cells off the critical path" },
+  { text = "To measure the actual R and C of every wire so STA uses real interconnect delays", correct = true },
+  { text = "To generate the UPF power-intent file" },
+]
+
+[[lessons]]
+title = "Design for test: scan, BIST, ATPG & fault coverage"
+type = "text"
+duration = "12 min"
+body = "06-design-for-test-scan-bist-atpg-fault-coverage.md"
+
+[[lessons]]
+title = "Quiz: Design for test: scan, BIST, ATPG & fault coverage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the most common fault model used in DFT?"
+explanation = "DFT abstracts physical defects into the stuck-at fault model: a node stuck at 0 or 1."
+options = [
+  { text = "The crosstalk fault" },
+  { text = "The stuck-at fault, a node permanently stuck at 0 or 1", correct = true },
+  { text = "The electromigration fault" },
+  { text = "The metastability fault" },
+]
+
+[[lessons.quiz]]
+prompt = "How do scan chains make internal flip-flops testable?"
+explanation = "Scan flops chain into a shift register in test mode: shift in a state, pulse the clock, shift out and compare."
+options = [
+  { text = "They add a PLL to each flop to control its clock" },
+  { text = "They lower the supply voltage so flops can be probed directly" },
+  { text = "In test mode they chain flops into one giant shift register so a known state can be shifted in and the result shifted out", correct = true },
+  { text = "They isolate each flop into its own power domain" },
+]
+
+[[lessons.quiz]]
+prompt = "What does ATPG produce?"
+explanation = "Automatic Test Pattern Generation computes a minimal set of scan patterns that detects the faults."
+options = [
+  { text = "The on-chip LFSR pattern generator for BIST" },
+  { text = "The minimal set of scan patterns that detects the modeled faults", correct = true },
+  { text = "The signature compressed from test responses" },
+  { text = "The power grid for the floorplan" },
+]
+
+[[lessons]]
+title = "Analog/mixed-signal & advanced nodes: FinFET, SoC, chiplets & 3D-IC"
+type = "text"
+duration = "12 min"
+body = "08-analog-mixed-signal-advanced-nodes-finfet-soc-chiplets-3d-ic.md"
+
+[[lessons]]
+title = "Quiz: Analog/mixed-signal & advanced nodes: FinFET, SoC, chiplets & 3D-IC"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What advantage does a FinFET have over a planar MOSFET?"
+explanation = "The FinFET wraps the gate around a vertical fin on three sides for better control, less leakage, lower voltage, higher speed."
+options = [
+  { text = "It eliminates the need for a power grid" },
+  { text = "Wrapping the gate around a thin fin on three sides gives better electrostatic control, less leakage, and higher speed", correct = true },
+  { text = "It removes the need for clock-tree synthesis" },
+  { text = "It makes analog blocks shrink as easily as digital" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do chiplets yield better than one huge monolithic die?"
+explanation = "Smaller dies have fewer defects, improving yield, and chiplets let each die use its best-suited node."
+options = [
+  { text = "They run at a lower clock frequency" },
+  { text = "They share a single power domain" },
+  { text = "Smaller dies have fewer defects each, and they can mix and match best-suited process nodes", correct = true },
+  { text = "They avoid the need for static timing analysis" },
+]
+
+[[lessons.quiz]]
+prompt = "What does 3D-IC use to stack dies vertically for high bandwidth at low energy?"
+explanation = "3D-IC stacks dies vertically with through-silicon vias; HBM on AI accelerators is the headline example."
+options = [
+  { text = "Through-silicon vias (TSVs)", correct = true },
+  { text = "Level shifters" },
+  { text = "Scan chains" },
+  { text = "An AXI/NoC fabric" },
+]
+
+[[lessons]]
+title = "Lab: technology scaling of delay & power"
+type = "code"
+duration = "14 min"
+body = "10-lab-technology-scaling-of-delay-power.md"
+
+[[lessons]]
+title = "Quiz: Lab: technology scaling of delay & power"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Under ideal Dennard (constant-field) scaling, what happens to power density per area?"
+explanation = "Per-device power scales as 1/s^2 and devices per area scale as s^2, so power density stays flat: the Dennard gift."
+options = [
+  { text = "It rises by a factor of s squared" },
+  { text = "It stays roughly constant", correct = true },
+  { text = "It falls as 1 over s squared" },
+  { text = "It rises linearly with s" },
+]
+
+[[lessons.quiz]]
+prompt = "In the modern (post-Dennard) model used in the lab, why does power density rise as s grows?"
+explanation = "In the modern model voltage scales much more slowly, so power density rises with s: the power wall."
+options = [
+  { text = "Capacitance stops scaling with the node" },
+  { text = "Frequency falls instead of rising" },
+  { text = "Voltage barely scales (it is stuck near a floor), so per-device power no longer drops as 1 over s squared", correct = true },
+  { text = "The number of devices per area decreases" },
+]
+
+[[lessons.quiz]]
+prompt = "Under Dennard scaling in the lab, how do gate delay and frequency change with the scaling factor s?"
+explanation = "Shrinking dimensions makes gate delay ~ 1/s while frequency ~ s; devices get faster as they shrink."
+options = [
+  { text = "Delay rises as s and frequency falls as 1 over s" },
+  { text = "Both delay and frequency rise as s" },
+  { text = "Delay scales as roughly 1 over s and frequency as roughly s", correct = true },
+  { text = "Both stay constant regardless of s" },
+]
+
+[[lessons]]
+title = "Applications & the VLSI throughline"
+type = "text"
+duration = "11 min"
+body = "12-applications-the-vlsi-throughline.md"
+
+[[lessons]]
+title = "Quiz: Applications & the VLSI throughline"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which low-power techniques does a smartphone SoC combine for battery life, per the lesson?"
+explanation = "A smartphone SoC uses aggressive DVFS plus clock gating plus power gating plus multi-Vt on an advanced node."
+options = [
+  { text = "Only clock gating" },
+  { text = "DVFS, clock gating, power gating, and multi-Vt together", correct = true },
+  { text = "Only high-Vt cells everywhere" },
+  { text = "Only DVFS with a fixed voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the energy-delay tradeoff curve say a newer process node buys you?"
+explanation = "A newer node shifts the energy-delay frontier toward both lower energy and lower delay at once."
+options = [
+  { text = "Lower energy only, at the cost of higher delay" },
+  { text = "Lower delay only, at the cost of higher energy" },
+  { text = "It pushes the whole curve toward both lower energy and lower delay", correct = true },
+  { text = "Constant energy and delay but more transistors" },
+]
+
+[[lessons.quiz]]
+prompt = "How are AI accelerators (TPUs/NPUs) described as embodying the track's lessons?"
+explanation = "AI accelerators are arrays of multipliers fed by 3D-stacked HBM: the datapath and 3D-IC lessons made into a product."
+options = [
+  { text = "As pure array-and-sense-amplifier memory pushed to density limits" },
+  { text = "As reconfigurable seas of LUTs and DSP blocks" },
+  { text = "As arrays of multipliers doing matrix multiply, fed by HBM stacked in 3D for bandwidth", correct = true },
+  { text = "As mixed-signal chips dominated by ADC/DAC front-ends" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which of the following best states why DVFS saves power so effectively?"
+explanation = "P_dyn ~ alpha C V^2 f; lowering V also lowers f, so DVFS savings compound."
+options = [
+  { text = "It reduces the number of power domains on the chip" },
+  { text = "Dynamic power follows C times V squared times f, and lowering voltage also forces lower frequency, compounding the savings", correct = true },
+  { text = "It eliminates all leakage by inserting isolation cells" },
+  { text = "It increases the threshold voltage of every cell" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does STA rather than simulation sign off chip timing?"
+explanation = "STA is exhaustive and fast, checking all paths across PVT corners without simulating vectors."
+options = [
+  { text = "It is the only tool that can run functional test vectors" },
+  { text = "It exhaustively checks every path's setup and hold across corners without vectors, and is fast", correct = true },
+  { text = "It generates the scan patterns needed for tape-out" },
+  { text = "It measures wire parasitics directly during routing" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of scan chains and ATPG together in DFT?"
+explanation = "Scan chains expose internal flops as a shift register; ATPG generates the minimal pattern set to detect modeled faults."
+options = [
+  { text = "To balance the clock tree and minimize skew" },
+  { text = "To stack dies vertically using through-silicon vias" },
+  { text = "Scan makes internal flops controllable/observable as a shift register, and ATPG computes the minimal patterns to detect faults", correct = true },
+  { text = "To scale voltage and frequency per workload" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about advanced packaging and nodes is correct?"
+explanation = "Chiplets split a design into smaller dies with fewer defects each, mixing nodes; this is the More-than-Moore frontier."
+options = [
+  { text = "FinFETs increase leakage compared with planar MOSFETs" },
+  { text = "3D-IC connects separate packages over a board-level bus" },
+  { text = "Chiplets improve yield because smaller dies have fewer defects and can mix and match best-suited nodes", correct = true },
+  { text = "An SoC always uses a single IP block with no on-chip bus" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the technology-scaling throughline captured by the lab and the closing lesson?"
+explanation = "Dennard scaling kept density flat, but modern voltage barely scales, so power density rises (the power wall), driving multi-core."
+options = [
+  { text = "Voltage scaling continued indefinitely, keeping power density flat" },
+  { text = "Devices got faster as they shrank, but voltage stopped scaling, so power density rose and pushed designs to multi-core", correct = true },
+  { text = "Frequency fell with each node, forcing lower clock speeds" },
+  { text = "Leakage became irrelevant on advanced nodes" },
+]

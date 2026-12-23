@@ -1,0 +1,314 @@
+title = "Power System Protection & Relaying — Intermediate"
+description = "The working toolkit of relaying: inverse-time overcurrent curves, time and current grading for coordination, directional overcurrent, differential protection of transformers and busbars, the per-unit system for short-circuit calculation, and symmetrical components for unbalanced faults. Interactive coordination plots throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Overcurrent protection & inverse-time curves"
+type = "text"
+duration = "12 min"
+body = "00-overcurrent-protection-inverse-time-curves.md"
+
+[[lessons]]
+title = "Quiz: Overcurrent protection & inverse-time curves"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An inverse-time overcurrent relay trips:"
+explanation = "Higher current -> shorter operating time."
+options = [
+  { text = "faster for larger fault currents", correct = true },
+  { text = "slower for larger currents" },
+  { text = "at a fixed time always" },
+  { text = "never" },
+]
+
+[[lessons.quiz]]
+prompt = "The pickup setting defines:"
+explanation = "Threshold to begin operation."
+options = [
+  { text = "the current above which the relay starts timing", correct = true },
+  { text = "the trip voltage" },
+  { text = "the frequency" },
+  { text = "the temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Definite-time vs inverse-time relays differ in:"
+explanation = "Definite-time is constant; inverse depends on current."
+options = [
+  { text = "how operating time varies with current", correct = true },
+  { text = "color" },
+  { text = "cost only" },
+  { text = "phase count" },
+]
+
+[[lessons]]
+title = "Coordination & discrimination"
+type = "text"
+duration = "12 min"
+body = "02-coordination-discrimination.md"
+
+[[lessons]]
+title = "Quiz: Coordination & discrimination"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Relay coordination ensures:"
+explanation = "Selectivity via grading."
+options = [
+  { text = "the relay nearest the fault trips first", correct = true },
+  { text = "all relays trip together" },
+  { text = "no relay trips" },
+  { text = "random tripping" },
+]
+
+[[lessons.quiz]]
+prompt = "A coordination/grading margin is the:"
+explanation = "Ensures the downstream device acts first."
+options = [
+  { text = "time gap between successive relays", correct = true },
+  { text = "voltage drop" },
+  { text = "frequency offset" },
+  { text = "cable length" },
+]
+
+[[lessons.quiz]]
+prompt = "Coordination is shown graphically on:"
+explanation = "TCC curves are plotted together."
+options = [
+  { text = "time-current characteristic curves", correct = true },
+  { text = "Bode plots" },
+  { text = "Smith charts" },
+  { text = "truth tables" },
+]
+
+[[lessons]]
+title = "Directional overcurrent protection"
+type = "text"
+duration = "11 min"
+body = "04-directional-overcurrent-protection.md"
+
+[[lessons]]
+title = "Quiz: Directional overcurrent protection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A directional relay responds to:"
+explanation = "It uses a polarizing reference for direction."
+options = [
+  { text = "fault current in a specific direction", correct = true },
+  { text = "magnitude only" },
+  { text = "voltage only" },
+  { text = "temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Directional protection is needed in:"
+explanation = "Direction discrimination prevents mis-trips."
+options = [
+  { text = "meshed/parallel networks with multiple sources", correct = true },
+  { text = "a single radial feeder only" },
+  { text = "DC circuits only" },
+  { text = "lighting" },
+]
+
+[[lessons.quiz]]
+prompt = "Direction is determined by comparing current with a:"
+explanation = "Phase relationship gives direction."
+options = [
+  { text = "reference (polarizing) voltage", correct = true },
+  { text = "random signal" },
+  { text = "clock only" },
+  { text = "the paint" },
+]
+
+[[lessons]]
+title = "Differential protection"
+type = "text"
+duration = "12 min"
+body = "06-differential-protection.md"
+
+[[lessons]]
+title = "Quiz: Differential protection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Differential protection compares:"
+explanation = "It trips when in != out (internal fault)."
+options = [
+  { text = "currents entering and leaving a zone", correct = true },
+  { text = "two voltages far apart" },
+  { text = "frequency and phase" },
+  { text = "temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Differential protection provides:"
+explanation = "Inherently selective unit protection."
+options = [
+  { text = "fast, selective protection of a defined zone", correct = true },
+  { text = "slow backup only" },
+  { text = "no selectivity" },
+  { text = "grid-wide tripping" },
+]
+
+[[lessons.quiz]]
+prompt = "Through-faults can cause mis-operation due to:"
+explanation = "Restraint/bias guards against this."
+options = [
+  { text = "CT mismatch/saturation", correct = true },
+  { text = "perfect CTs" },
+  { text = "no current" },
+  { text = "low voltage" },
+]
+
+[[lessons]]
+title = "Per-unit system & short-circuit calculation"
+type = "text"
+duration = "12 min"
+body = "08-per-unit-system-short-circuit-calculation.md"
+
+[[lessons]]
+title = "Quiz: Per-unit system & short-circuit calculation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The per-unit system normalizes quantities to:"
+explanation = "Values expressed as fractions of a base."
+options = [
+  { text = "chosen base values", correct = true },
+  { text = "zero always" },
+  { text = "the frequency" },
+  { text = "the paint" },
+]
+
+[[lessons.quiz]]
+prompt = "A benefit of per-unit is that transformer turns ratios:"
+explanation = "Per-unit simplifies multi-voltage networks."
+options = [
+  { text = "drop out across voltage levels", correct = true },
+  { text = "double" },
+  { text = "become nonlinear" },
+  { text = "disappear from the data" },
+]
+
+[[lessons.quiz]]
+prompt = "Short-circuit current is found from:"
+explanation = "I_sc = V_pu / Z_pu."
+options = [
+  { text = "the system impedance to the fault", correct = true },
+  { text = "the load impedance only" },
+  { text = "the ambient temperature" },
+  { text = "the cable color" },
+]
+
+[[lessons]]
+title = "Symmetrical components for unbalanced faults"
+type = "text"
+duration = "12 min"
+body = "10-symmetrical-components-for-unbalanced-faults.md"
+
+[[lessons]]
+title = "Quiz: Symmetrical components for unbalanced faults"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Symmetrical components decompose unbalanced phasors into:"
+explanation = "Three balanced sequence sets."
+options = [
+  { text = "positive, negative and zero sequences", correct = true },
+  { text = "two phases only" },
+  { text = "DC and AC" },
+  { text = "red/green/blue" },
+]
+
+[[lessons.quiz]]
+prompt = "Zero-sequence current is associated with:"
+explanation = "Ground faults produce zero-sequence."
+options = [
+  { text = "ground (earth) faults", correct = true },
+  { text = "balanced loads" },
+  { text = "three-phase faults only" },
+  { text = "no fault" },
+]
+
+[[lessons.quiz]]
+prompt = "Symmetrical components make unbalanced analysis:"
+explanation = "Sequence networks simplify the math."
+options = [
+  { text = "tractable by using sequence networks", correct = true },
+  { text = "impossible" },
+  { text = "unnecessary" },
+  { text = "slower than direct phase analysis always" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Inverse-time relay trips:"
+explanation = "Inverse characteristic."
+options = [
+  { text = "faster at higher current", correct = true },
+  { text = "slower at higher current" },
+  { text = "fixed time" },
+  { text = "never" },
+]
+
+[[lessons.quiz]]
+prompt = "Coordination ensures:"
+explanation = "Selectivity."
+options = [
+  { text = "nearest relay trips first", correct = true },
+  { text = "all trip together" },
+  { text = "none trip" },
+  { text = "random" },
+]
+
+[[lessons.quiz]]
+prompt = "Directional relays need a:"
+explanation = "For direction."
+options = [
+  { text = "polarizing reference", correct = true },
+  { text = "random signal" },
+  { text = "clock only" },
+  { text = "paint" },
+]
+
+[[lessons.quiz]]
+prompt = "Differential protection compares:"
+explanation = "Unit protection."
+options = [
+  { text = "currents in vs out of a zone", correct = true },
+  { text = "two far voltages" },
+  { text = "temperature" },
+  { text = "frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Per-unit normalizes to:"
+explanation = "Base-relative."
+options = [
+  { text = "base values", correct = true },
+  { text = "zero" },
+  { text = "frequency" },
+  { text = "color" },
+]
+
+[[lessons.quiz]]
+prompt = "Symmetrical components give:"
+explanation = "Sequence decomposition."
+options = [
+  { text = "pos/neg/zero sequences", correct = true },
+  { text = "two phases" },
+  { text = "DC/AC" },
+  { text = "colors" },
+]

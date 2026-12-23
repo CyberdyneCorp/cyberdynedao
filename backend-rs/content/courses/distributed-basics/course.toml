@@ -1,0 +1,110 @@
+title = "Distributed Systems — Basics"
+description = "Why distributed systems are hard and how to reason about them: the fallacies, partial failure, why clocks can't be trusted, logical time and the happens-before relation, replication, and the consensus problem. With a runnable Lamport-clock simulation."
+level = "Beginner"
+
+[[lessons]]
+title = "What is a distributed system?"
+type = "text"
+duration = "10 min"
+body = "00-what-is-a-distributed-system.md"
+
+[[lessons]]
+title = "Failure is the norm"
+type = "text"
+duration = "10 min"
+body = "01-failure-is-the-norm.md"
+
+[[lessons]]
+title = "Time & ordering: why clocks lie"
+type = "text"
+duration = "11 min"
+body = "02-time-ordering-why-clocks-lie.md"
+
+[[lessons]]
+title = "Lamport logical clocks"
+type = "code"
+duration = "13 min"
+body = "03-lamport-logical-clocks.md"
+
+[[lessons]]
+title = "Replication & consistency models"
+type = "text"
+duration = "11 min"
+body = "04-replication-consistency-models.md"
+
+[[lessons]]
+title = "Communication: RPC & delivery semantics"
+type = "text"
+duration = "10 min"
+body = "05-communication-rpc-delivery-semantics.md"
+
+[[lessons]]
+title = "The consensus problem"
+type = "text"
+duration = "10 min"
+body = "06-the-consensus-problem.md"
+
+[[lessons]]
+title = "Quiz: Distributed Systems Basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which is one of the 8 fallacies of distributed computing?"
+explanation = "The fallacies are false assumptions (network reliable, latency zero, bandwidth infinite…) that break naïve distributed designs."
+options = [
+  { text = "The network is reliable", correct = true },
+  { text = "Computers have CPUs" },
+  { text = "Code must be compiled" },
+  { text = "Databases store data" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is partial failure the defining difficulty of distributed systems?"
+explanation = "You can't distinguish 'dead' from 'slow' from 'reply lost', which is why timeouts are imperfect and retries must be safe."
+options = [
+  { text = "Some components fail while others work, and you often can't tell which — a slow node looks like a dead one", correct = true },
+  { text = "All nodes always fail together" },
+  { text = "Failures never happen at scale" },
+  { text = "Only the network can fail, never nodes" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can't you order events across machines using wall-clock timestamps?"
+explanation = "Clock skew means timestamps are unreliable for ordering; logical clocks capture happens-before instead."
+options = [
+  { text = "Physical clocks drift and disagree, so an earlier timestamp doesn't prove an event happened first", correct = true },
+  { text = "Timestamps are always identical" },
+  { text = "Machines have no clocks at all" },
+  { text = "Wall clocks are perfectly synchronised" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Lamport clock guarantee?"
+explanation = "Lamport clocks preserve causality one way: happens-before implies smaller timestamp (the converse needs vector clocks)."
+options = [
+  { text = "If A happens-before B, then timestamp(A) < timestamp(B)", correct = true },
+  { text = "If timestamp(A) < timestamp(B) then A definitely happened before B" },
+  { text = "All events get the same timestamp" },
+  { text = "It synchronises physical clocks" },
+]
+
+[[lessons.quiz]]
+prompt = "What does 'at-least-once' delivery require of the receiver?"
+explanation = "At-least-once means retries cause duplicates; idempotent handlers (or dedup keys) make reprocessing safe."
+options = [
+  { text = "Idempotent processing, because messages may be delivered more than once", correct = true },
+  { text = "Nothing — duplicates are impossible" },
+  { text = "That messages are never retried" },
+  { text = "That the network is reliable" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the FLP impossibility result tell us about consensus?"
+explanation = "FLP forces real protocols to keep safety always and achieve termination only under partial synchrony (timeouts + majority quorums)."
+options = [
+  { text = "In a fully asynchronous system with even one possible crash, no protocol can guarantee agreement, validity, and termination together", correct = true },
+  { text = "Consensus is trivial and always terminates" },
+  { text = "Consensus needs no quorum" },
+  { text = "Physical clocks solve consensus" },
+]

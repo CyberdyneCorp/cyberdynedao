@@ -1,0 +1,314 @@
+title = "High-Voltage Engineering — Intermediate"
+description = "How high voltages are generated (AC cascade transformers, DC multipliers, impulse generators), measured (resistive/capacitive dividers and sphere gaps) and standardised. Covers the lightning and switching impulse waveforms, insulation coordination, the overvoltages the grid must survive, and the surge arresters that protect it — with interactive waveform plots and generator diagrams."
+level = "Intermediate"
+
+[[lessons]]
+title = "Generation of high voltages"
+type = "text"
+duration = "12 min"
+body = "00-generation-of-high-voltages.md"
+
+[[lessons]]
+title = "Quiz: Generation of high voltages"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "High AC test voltages are commonly generated with:"
+explanation = "Cascade/test transformers reach high AC voltage."
+options = [
+  { text = "cascaded transformers", correct = true },
+  { text = "a single 9V battery" },
+  { text = "a logic gate" },
+  { text = "an op-amp" },
+]
+
+[[lessons.quiz]]
+prompt = "High DC voltages can be produced by a:"
+explanation = "Voltage-multiplier rectifier circuits."
+options = [
+  { text = "Cockcroft-Walton multiplier", correct = true },
+  { text = "simple resistor" },
+  { text = "single diode at mains" },
+  { text = "encoder" },
+]
+
+[[lessons.quiz]]
+prompt = "Impulse voltages are generated using a:"
+explanation = "Marx generators stack charged capacitors."
+options = [
+  { text = "Marx generator", correct = true },
+  { text = "linear amplifier" },
+  { text = "V/f drive" },
+  { text = "Hall sensor" },
+]
+
+[[lessons]]
+title = "Measurement of high voltages"
+type = "text"
+duration = "11 min"
+body = "02-measurement-of-high-voltages.md"
+
+[[lessons]]
+title = "Quiz: Measurement of high voltages"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "High voltages are measured with:"
+explanation = "Dividers scale HV down safely."
+options = [
+  { text = "resistive/capacitive dividers", correct = true },
+  { text = "a normal multimeter directly" },
+  { text = "an encoder" },
+  { text = "a thermocouple only" },
+]
+
+[[lessons.quiz]]
+prompt = "A sphere gap measures peak voltage via:"
+explanation = "Breakdown voltage relates to gap spacing."
+options = [
+  { text = "its breakdown distance", correct = true },
+  { text = "its resistance" },
+  { text = "its color" },
+  { text = "its weight" },
+]
+
+[[lessons.quiz]]
+prompt = "Capacitive dividers are preferred for:"
+explanation = "Good high-frequency/impulse response."
+options = [
+  { text = "fast impulse measurements", correct = true },
+  { text = "DC only" },
+  { text = "audio" },
+  { text = "logic levels" },
+]
+
+[[lessons]]
+title = "Impulse voltage waveforms"
+type = "text"
+duration = "12 min"
+body = "04-impulse-voltage-waveforms.md"
+
+[[lessons]]
+title = "Quiz: Impulse voltage waveforms"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A standard lightning impulse is specified by its:"
+explanation = "Defined by rise (front) and 50% tail times."
+options = [
+  { text = "front and tail times (e.g. 1.2/50 us)", correct = true },
+  { text = "RMS value only" },
+  { text = "frequency" },
+  { text = "duty cycle" },
+]
+
+[[lessons.quiz]]
+prompt = "Switching impulses have, vs lightning impulses:"
+explanation = "Switching surges are slower."
+options = [
+  { text = "much longer front times", correct = true },
+  { text = "shorter fronts" },
+  { text = "no tail" },
+  { text = "higher frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Impulse testing verifies:"
+explanation = "Checks transient withstand."
+options = [
+  { text = "insulation withstand to transient overvoltages", correct = true },
+  { text = "steady-state heating" },
+  { text = "power factor" },
+  { text = "efficiency" },
+]
+
+[[lessons]]
+title = "Insulation coordination"
+type = "text"
+duration = "11 min"
+body = "06-insulation-coordination.md"
+
+[[lessons]]
+title = "Quiz: Insulation coordination"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Insulation coordination matches equipment withstand to:"
+explanation = "Coordinates BIL with surge protection."
+options = [
+  { text = "expected overvoltages and protection levels", correct = true },
+  { text = "the paint color" },
+  { text = "the load current only" },
+  { text = "the ambient light" },
+]
+
+[[lessons.quiz]]
+prompt = "BIL stands for:"
+explanation = "Basic Insulation Level (impulse withstand)."
+options = [
+  { text = "Basic Insulation Level", correct = true },
+  { text = "Bus Input Line" },
+  { text = "Breaker Internal Latch" },
+  { text = "Bidirectional Logic" },
+]
+
+[[lessons.quiz]]
+prompt = "Surge arresters help coordination by:"
+explanation = "They limit transient voltage."
+options = [
+  { text = "clamping overvoltages below equipment BIL", correct = true },
+  { text = "increasing voltage" },
+  { text = "adding inductance" },
+  { text = "removing grounding" },
+]
+
+[[lessons]]
+title = "Overvoltages: lightning & switching surges"
+type = "text"
+duration = "11 min"
+body = "08-overvoltages-lightning-switching-surges.md"
+
+[[lessons]]
+title = "Quiz: Overvoltages: lightning & switching surges"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Lightning overvoltages are characterized as:"
+explanation = "Microsecond-scale steep transients."
+options = [
+  { text = "fast, high-magnitude transients", correct = true },
+  { text = "slow DC drifts" },
+  { text = "steady AC" },
+  { text = "low-frequency hum" },
+]
+
+[[lessons.quiz]]
+prompt = "Switching surges arise from:"
+explanation = "Energizing/de-energizing causes surges."
+options = [
+  { text = "breaker operations / network switching", correct = true },
+  { text = "sunlight" },
+  { text = "encoder noise" },
+  { text = "paint" },
+]
+
+[[lessons.quiz]]
+prompt = "Temporary overvoltages differ by being:"
+explanation = "Sustained power-frequency overvoltages."
+options = [
+  { text = "longer-duration power-frequency overvoltages", correct = true },
+  { text = "nanosecond spikes" },
+  { text = "DC only" },
+  { text = "negative only" },
+]
+
+[[lessons]]
+title = "Surge arresters & protection"
+type = "text"
+duration = "11 min"
+body = "10-surge-arresters-protection.md"
+
+[[lessons]]
+title = "Quiz: Surge arresters & protection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A modern surge arrester uses:"
+explanation = "ZnO MOV arresters clamp surges."
+options = [
+  { text = "metal-oxide varistors (ZnO)", correct = true },
+  { text = "a fixed linear resistor" },
+  { text = "a fuse only" },
+  { text = "a capacitor only" },
+]
+
+[[lessons.quiz]]
+prompt = "An arrester's nonlinear V-I characteristic means it:"
+explanation = "High resistance normally, low during surge."
+options = [
+  { text = "conducts heavily only above a threshold", correct = true },
+  { text = "is linear" },
+  { text = "blocks DC" },
+  { text = "is a pure inductor" },
+]
+
+[[lessons.quiz]]
+prompt = "Arresters are placed:"
+explanation = "Proximity limits lead inductance effects."
+options = [
+  { text = "close to protected equipment", correct = true },
+  { text = "far away only" },
+  { text = "in series with the load" },
+  { text = "randomly" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "High DC is made with a:"
+explanation = "Voltage multiplier."
+options = [
+  { text = "Cockcroft-Walton multiplier", correct = true },
+  { text = "single resistor" },
+  { text = "logic gate" },
+  { text = "encoder" },
+]
+
+[[lessons.quiz]]
+prompt = "HV is measured with:"
+explanation = "Resistive/capacitive dividers."
+options = [
+  { text = "dividers", correct = true },
+  { text = "a plain multimeter" },
+  { text = "an encoder" },
+  { text = "a thermocouple" },
+]
+
+[[lessons.quiz]]
+prompt = "Lightning impulse is e.g.:"
+explanation = "Standard waveform."
+options = [
+  { text = "1.2/50 us front/tail", correct = true },
+  { text = "50 Hz" },
+  { text = "unit step" },
+  { text = "a square wave" },
+]
+
+[[lessons.quiz]]
+prompt = "BIL means:"
+explanation = "Impulse withstand level."
+options = [
+  { text = "Basic Insulation Level", correct = true },
+  { text = "Bus Input Line" },
+  { text = "Breaker Latch" },
+  { text = "Binary Level" },
+]
+
+[[lessons.quiz]]
+prompt = "Switching surges come from:"
+explanation = "Switching events."
+options = [
+  { text = "breaker/network switching", correct = true },
+  { text = "sunlight" },
+  { text = "paint" },
+  { text = "encoders" },
+]
+
+[[lessons.quiz]]
+prompt = "Modern arresters use:"
+explanation = "MOV clamping."
+options = [
+  { text = "ZnO metal-oxide varistors", correct = true },
+  { text = "linear resistors" },
+  { text = "fuses" },
+  { text = "capacitors" },
+]

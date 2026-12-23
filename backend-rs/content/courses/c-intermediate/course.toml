@@ -1,0 +1,181 @@
+title = "C — Intermediate"
+description = "The heart of C: pointers, arrays and strings, manual memory management with malloc/free, and structs plus the preprocessor and multi-file builds."
+level = "Intermediate"
+
+[[lessons]]
+title = "Pointers"
+type = "text"
+duration = "11 min"
+body = "00-pointers.md"
+
+[[lessons]]
+title = "Quiz: Pointers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a pointer hold?"
+explanation = "A pointer holds the memory address of another variable."
+options = [
+  { text = "A copy of another variable's value" },
+  { text = "The memory address of another variable", correct = true },
+  { text = "The size in bytes of a type" },
+  { text = "The name of a function" },
+]
+
+[[lessons.quiz]]
+prompt = "In the expression int *p = &x, what does the & operator do?"
+explanation = "The & operator means 'address of', so &x yields the address of x."
+options = [
+  { text = "It takes the address of x", correct = true },
+  { text = "It dereferences x to read its value" },
+  { text = "It declares x as a pointer" },
+  { text = "It frees the memory used by x" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must you pass a variable's address to let a function modify the caller's variable?"
+explanation = "C copies arguments by value, so passing the address lets the function write through the pointer to the caller's variable."
+options = [
+  { text = "Because C does not allow functions to take arguments" },
+  { text = "Because C copies arguments, so the function needs the address to write back", correct = true },
+  { text = "Because pointers are faster than plain integers" },
+  { text = "Because NULL pointers cannot be incremented" },
+]
+
+[[lessons]]
+title = "Arrays, strings & dynamic memory"
+type = "text"
+duration = "11 min"
+body = "02-arrays-strings-dynamic-memory.md"
+
+[[lessons]]
+title = "Quiz: Arrays, strings & dynamic memory"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does C know where a string ends?"
+explanation = "C strings are char arrays ending in a '\\0' null terminator, which marks where the string ends."
+options = [
+  { text = "By a stored length prefix at the start" },
+  { text = "By the terminating '\\0' null character", correct = true },
+  { text = "By a newline character at the end" },
+  { text = "By the size given to malloc" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the lesson say about bounds checking on array access like nums[0]?"
+explanation = "Arrays in C have no bounds checking, so avoiding out-of-range access is the programmer's responsibility."
+options = [
+  { text = "The compiler inserts automatic bounds checks" },
+  { text = "There is no bounds checking; it is your job", correct = true },
+  { text = "The runtime throws an exception on overflow" },
+  { text = "malloc validates every index for you" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the rule for malloc and free described in the lesson?"
+explanation = "Every malloc must be matched by exactly one free, or you leak memory."
+options = [
+  { text = "Every malloc needs exactly one free", correct = true },
+  { text = "free is optional because the OS reclaims everything" },
+  { text = "You should free each block twice to be safe" },
+  { text = "malloc automatically frees memory after use" },
+]
+
+[[lessons]]
+title = "Structs & the build process"
+type = "text"
+duration = "10 min"
+body = "04-structs-the-build-process.md"
+
+[[lessons]]
+title = "Quiz: Structs & the build process"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which operator accesses a struct field through a pointer to the struct?"
+explanation = "When you have a pointer to a struct you use the -> operator, as in pp->y."
+options = [
+  { text = "The dot operator ." },
+  { text = "The arrow operator ->", correct = true },
+  { text = "The address-of operator &" },
+  { text = "The dereference operator *" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the C preprocessor do?"
+explanation = "The preprocessor runs before compilation and performs textual substitution, such as #include and #define."
+options = [
+  { text = "Runs after linking to optimize the binary" },
+  { text = "Runs before compilation doing textual substitution", correct = true },
+  { text = "Checks pointers for NULL at runtime" },
+  { text = "Allocates heap memory for structs" },
+]
+
+[[lessons.quiz]]
+prompt = "In a multi-file build, what step combines object files into a binary?"
+explanation = "Each .c file is compiled to an object file, then linking combines those objects into the final binary."
+options = [
+  { text = "Preprocessing" },
+  { text = "Linking", correct = true },
+  { text = "Tokenizing" },
+  { text = "Allocating" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "What does the * operator do when applied to a pointer p as in *p?"
+explanation = "The * operator dereferences a pointer, giving access to the value stored at the address it holds."
+options = [
+  { text = "It takes the address of p" },
+  { text = "It dereferences p to access the value it points at", correct = true },
+  { text = "It declares p as a NULL pointer" },
+  { text = "It frees the memory p points at" },
+]
+
+[[lessons.quiz]]
+prompt = "What kind of behaviour is dereferencing a NULL or dangling pointer?"
+explanation = "Dereferencing NULL or a dangling pointer is undefined behaviour and typically crashes the program."
+options = [
+  { text = "A compile-time error caught by gcc" },
+  { text = "Undefined behaviour, typically a crash", correct = true },
+  { text = "A harmless no-op" },
+  { text = "Automatically retried by the runtime" },
+]
+
+[[lessons.quiz]]
+prompt = "After calling free(arr), what does the lesson recommend doing to avoid a dangling pointer?"
+explanation = "Setting arr = NULL after free avoids leaving a dangling pointer to released memory."
+options = [
+  { text = "Call free(arr) a second time" },
+  { text = "Set arr = NULL", correct = true },
+  { text = "Reassign arr with malloc immediately" },
+  { text = "Call strlen on arr" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the relationship between an array name and a pointer in C?"
+explanation = "An array is a contiguous block whose name decays to a pointer to the first element."
+options = [
+  { text = "An array name decays to a pointer to its first element", correct = true },
+  { text = "An array name is always a copy of the whole array" },
+  { text = "An array name is the same as a NULL pointer" },
+  { text = "An array name stores the array's length" },
+]
+
+[[lessons.quiz]]
+prompt = "What does typedef accomplish when defining a struct type?"
+explanation = "A typedef on a struct lets you use the new type name directly, dropping the struct keyword."
+options = [
+  { text = "It allocates the struct on the heap" },
+  { text = "It lets you drop the struct keyword when declaring variables", correct = true },
+  { text = "It marks the struct fields as constant" },
+  { text = "It links the struct across multiple files" },
+]

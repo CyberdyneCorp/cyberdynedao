@@ -1,0 +1,128 @@
+title = "Machine Learning — Intermediate"
+description = "The working ML toolkit: feature scaling, trees and forests, clustering, PCA, and evaluation done right. Then the heart of the course — you build a two-layer neural network and implement backpropagation from scratch in NumPy, training it to solve XOR."
+level = "Intermediate"
+
+[[lessons]]
+title = "Features & normalisation"
+type = "text"
+duration = "9 min"
+body = "00-features-normalisation.md"
+
+[[lessons]]
+title = "Decision trees & random forests"
+type = "text"
+duration = "10 min"
+body = "01-decision-trees-random-forests.md"
+
+[[lessons]]
+title = "Train & evaluate a random forest"
+type = "code"
+duration = "12 min"
+body = "02-train-evaluate-a-random-forest.md"
+
+[[lessons]]
+title = "Clustering: k-NN & k-means"
+type = "text"
+duration = "10 min"
+body = "03-clustering-k-nn-k-means.md"
+
+[[lessons]]
+title = "k-means from scratch"
+type = "code"
+duration = "13 min"
+body = "04-k-means-from-scratch.md"
+
+[[lessons]]
+title = "PCA & dimensionality reduction"
+type = "text"
+duration = "9 min"
+body = "05-pca-dimensionality-reduction.md"
+
+[[lessons]]
+title = "Neural networks & activations"
+type = "text"
+duration = "11 min"
+body = "06-neural-networks-activations.md"
+
+[[lessons]]
+title = "Backpropagation"
+type = "text"
+duration = "13 min"
+body = "07-backpropagation.md"
+
+[[lessons]]
+title = "A neural net + backprop from scratch"
+type = "code"
+duration = "16 min"
+body = "08-a-neural-net-backprop-from-scratch.md"
+
+[[lessons]]
+title = "Evaluating classifiers"
+type = "text"
+duration = "10 min"
+body = "09-evaluating-classifiers.md"
+
+[[lessons]]
+title = "Quiz: Core ML & Neural Networks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why must a scaler's mean and std be computed on the training set only?"
+explanation = "Fitting the scaler on all data is data leakage; fit on train, then apply to val/test."
+options = [
+  { text = "Otherwise information about the test set leaks into training and inflates scores", correct = true },
+  { text = "Because the test set has no variance" },
+  { text = "To make training faster" },
+  { text = "Scalers can only see one array at a time" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes a random forest more robust than a single deep tree?"
+explanation = "Bagging rows/features decorrelates the trees; averaging their votes cuts variance."
+options = [
+  { text = "It averages many decorrelated trees, which reduces variance", correct = true },
+  { text = "It uses a single very deep tree with more splits" },
+  { text = "It never looks at the training data" },
+  { text = "It removes all randomness" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can't a network without non-linear activations be deep in any useful sense?"
+explanation = "Non-linearities (ReLU, tanh, sigmoid) are what let stacked layers represent complex functions."
+options = [
+  { text = "Composing linear maps is still just one linear map", correct = true },
+  { text = "Linear layers are too slow" },
+  { text = "Gradients become exactly zero" },
+  { text = "It would overfit instantly" },
+]
+
+[[lessons.quiz]]
+prompt = "What is backpropagation, in one sentence?"
+explanation = "Backprop reuses the downstream error term (δ) so all gradients cost about one forward pass."
+options = [
+  { text = "The chain rule applied efficiently to compute every parameter's gradient by reusing downstream gradients", correct = true },
+  { text = "A way to randomly reinitialise weights" },
+  { text = "A method to add more layers to a network" },
+  { text = "The forward pass run twice" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is XOR a classic test for a hidden layer?"
+explanation = "No straight line separates XOR's classes; a hidden layer creates the needed non-linear boundary."
+options = [
+  { text = "XOR is not linearly separable, so a single linear model cannot solve it", correct = true },
+  { text = "XOR has too many features" },
+  { text = "XOR requires a GPU" },
+  { text = "XOR has no labels" },
+]
+
+[[lessons.quiz]]
+prompt = "On a 99%-negative dataset, why is accuracy a poor metric?"
+explanation = "With class imbalance, accuracy is dominated by the majority class; precision, recall and AUC are informative."
+options = [
+  { text = "A model that always predicts 'negative' scores 99% yet is useless — use precision/recall/AUC", correct = true },
+  { text = "Accuracy can exceed 100% on imbalanced data" },
+  { text = "Accuracy only works for regression" },
+  { text = "Accuracy ignores the training set" },
+]

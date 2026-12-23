@@ -1,0 +1,30 @@
+tests/unit/test_observability.py::test_no_dsn_starts_no_client	server::observability::the_dsn_is_the_switch
+tests/unit/test_observability.py::test_empty_dsn_is_treated_as_unset	server::observability::the_dsn_is_the_switch
+tests/unit/test_observability.py::test_dsn_starts_a_client	server::observability::the_dsn_is_the_switch, server::observability::requests_are_sampled_at_the_configured_rate
+tests/unit/test_observability.py::test_pii_is_off_by_default	server::observability::the_dsn_is_the_switch
+tests/unit/test_observability.py::test_infrastructure_probes_are_never_traced	server::observability::probes_media_and_preflights_are_never_traced
+tests/unit/test_observability.py::test_media_mount_is_never_traced	server::observability::probes_media_and_preflights_are_never_traced
+tests/unit/test_observability.py::test_cors_preflight_is_never_traced	server::observability::probes_media_and_preflights_are_never_traced
+tests/unit/test_observability.py::test_api_requests_use_the_configured_rate	server::observability::requests_are_sampled_at_the_configured_rate
+tests/unit/test_observability.py::test_sampler_falls_back_to_the_transaction_name	server::observability::probes_media_and_preflights_are_never_traced
+tests/unit/test_observability.py::test_credential_headers_are_redacted	server::observability::an_unhandled_error_is_reported_once_without_credentials
+tests/unit/test_observability.py::test_events_without_a_request_pass_through	n/a: there is no filter to pass; credential headers are never collected
+tests/unit/test_observability.py::test_client_disconnects_are_dropped	n/a: a disconnect cancels the handler and is not an error
+tests/unit/test_observability.py::test_real_exceptions_are_kept	server::observability::an_unhandled_error_is_reported_once_without_credentials
+tests/unit/test_observability.py::test_out_of_range_sample_rates_are_rejected	adapters::settings::sentry_rates_are_between_zero_and_one
+tests/unit/test_observability.py::test_sample_rate_defaults_are_conservative	adapters::settings::sentry_is_off_and_sparing_by_default
+tests/unit/test_observability.py::test_missing_dsn_is_not_a_production_guardrail_problem	adapters::settings::fully_configured_production_has_no_problems
+tests/unit/test_observability.py::test_unhandled_route_error_is_captured_once	server::observability::an_unhandled_error_is_reported_once_without_credentials
+tests/unit/test_concepts.py::test_new_concept_validates_and_trims	application::concepts::new_concept_validates_and_trims
+tests/unit/test_concepts.py::test_new_concept_rejects_bad_slug	application::concepts::new_concept_rejects_bad_fields
+tests/unit/test_concepts.py::test_new_concept_rejects_empty_summary	application::concepts::new_concept_rejects_bad_fields
+tests/unit/test_concepts.py::test_list_clamps_limit	application::concepts::list_clamps_the_limit
+tests/unit/test_concepts.py::test_update_preserves_id_and_created_at	application::concepts::update_preserves_identity
+tests/integration/test_concepts_api.py::test_create_get_and_public_browse	http::concepts::created_concepts_are_public
+tests/integration/test_concepts_api.py::test_duplicate_slug_conflicts	http::concepts::duplicates_conflict_and_bad_slugs_are_rejected
+tests/integration/test_concepts_api.py::test_invalid_slug_rejected	http::concepts::duplicates_conflict_and_bad_slugs_are_rejected
+tests/integration/test_concepts_api.py::test_update_and_delete	http::concepts::update_and_delete
+tests/integration/test_concepts_api.py::test_update_missing_concept_404	http::concepts::update_and_delete
+tests/integration/test_concepts_api.py::test_search_and_domain_filter	http::concepts::search_and_domain_filter
+tests/integration/test_concepts_api.py::test_browse_pagination_cursor	http::concepts::pages_follow_the_cursor
+tests/integration/test_concepts_api.py::test_admin_requires_editor	http::concepts::authoring_requires_an_editor_before_checking_input

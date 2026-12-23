@@ -1,0 +1,314 @@
+title = "RFIC & RF Circuit Design — Basics"
+description = "The foundations a radio-frequency circuit designer needs before drawing a single transistor: why RF is different (distributed effects), decibels and dBm, impedance matching and the Smith chart, S-parameters and two-port networks, transmission lines (reflection and VSWR), and resonant tanks and matching networks. Interactive plots and block diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "RF basics: why RF is different"
+type = "text"
+duration = "10 min"
+body = "00-rf-basics-why-rf-is-different.md"
+
+[[lessons]]
+title = "Quiz: RF basics: why RF is different"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does a wire stop behaving like a simple node at radio frequencies?"
+explanation = "When a conductor is a significant fraction of a wavelength long, the signal varies along it and the circuit is distributed rather than lumped."
+options = [
+  { text = "Because the metal resistance suddenly drops to zero" },
+  { text = "Because its length becomes a non-trivial fraction of the wavelength, so voltage and current vary along it", correct = true },
+  { text = "Because RF signals carry no current, only voltage" },
+  { text = "Because capacitors stop conducting at high frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Approximately what is the free-space wavelength at 1 GHz?"
+explanation = "lambda = c/f = 3e8 / 1e9 = 0.3 m, about 30 cm."
+options = [
+  { text = "About 3 mm" },
+  { text = "About 30 cm", correct = true },
+  { text = "About 3 m" },
+  { text = "About 30 m" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement best captures why parasitics matter so much at RF?"
+explanation = "At RF the parasitic L of a bond wire, C of a pad and the line behaviour of a trace are the circuit, not afterthoughts."
+options = [
+  { text = "Parasitics only matter in digital circuits" },
+  { text = "A bond wire, pad or trace becomes an inductor, capacitor or transmission line that is part of the circuit", correct = true },
+  { text = "Parasitics cancel out at high frequency" },
+  { text = "Parasitics only affect DC bias points" },
+]
+
+[[lessons]]
+title = "Decibels, dBm & link-budget intuition"
+type = "text"
+duration = "10 min"
+body = "02-decibels-dbm-link-budget-intuition.md"
+
+[[lessons]]
+title = "Quiz: Decibels, dBm & link-budget intuition"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many milliwatts is 0 dBm?"
+explanation = "dBm is referenced to 1 mW, so 0 dBm is exactly 1 mW."
+options = [
+  { text = "0 mW" },
+  { text = "1 mW", correct = true },
+  { text = "10 mW" },
+  { text = "1000 mW" },
+]
+
+[[lessons.quiz]]
+prompt = "A power ratio of x2 corresponds to about how many dB?"
+explanation = "10*log10(2) is about 3.01 dB, so doubling power is roughly +3 dB."
+options = [
+  { text = "About +1 dB" },
+  { text = "About +3 dB", correct = true },
+  { text = "About +6 dB" },
+  { text = "About +10 dB" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are decibels convenient for a link budget?"
+explanation = "In dB the output level is input plus gains minus losses, turning multiplication into addition."
+options = [
+  { text = "They convert all powers to zero" },
+  { text = "Gains and losses simply add and subtract instead of multiplying", correct = true },
+  { text = "They eliminate the need to know the transmit power" },
+  { text = "They make every stage have the same gain" },
+]
+
+[[lessons]]
+title = "Impedance matching & the Smith chart"
+type = "text"
+duration = "11 min"
+body = "04-impedance-matching-the-smith-chart.md"
+
+[[lessons]]
+title = "Quiz: Impedance matching & the Smith chart"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What value of the reflection coefficient Gamma indicates a perfect match?"
+explanation = "Gamma = (Z_L - Z0)/(Z_L + Z0); when Z_L = Z0 the numerator is zero, so Gamma = 0 is a perfect match."
+options = [
+  { text = "Gamma = 1" },
+  { text = "Gamma = 0", correct = true },
+  { text = "Gamma = -1" },
+  { text = "Gamma = 50" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Smith chart let an RF designer do graphically?"
+explanation = "The Smith chart maps Gamma inside the unit circle with an impedance grid, so matching becomes finding a path to the centre."
+options = [
+  { text = "Measure the noise figure of a transistor directly" },
+  { text = "Plot every possible reflection coefficient and turn adding L or C into moves along arcs toward the matched centre", correct = true },
+  { text = "Read the DC operating point of a circuit" },
+  { text = "Compute digital bit error rates" },
+]
+
+[[lessons.quiz]]
+prompt = "For maximum power transfer in a 50 ohm system, what should each interface present?"
+explanation = "Maximum power transfers when the load is the conjugate of the source; in a real 50 ohm system that means presenting 50 ohms."
+options = [
+  { text = "An open circuit" },
+  { text = "A short circuit" },
+  { text = "50 ohms (the conjugate match)", correct = true },
+  { text = "As high an impedance as possible" },
+]
+
+[[lessons]]
+title = "S-parameters & two-port RF networks"
+type = "text"
+duration = "11 min"
+body = "06-s-parameters-two-port-rf-networks.md"
+
+[[lessons]]
+title = "Quiz: S-parameters & two-port RF networks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which S-parameter represents the forward gain of a two-port?"
+explanation = "S21 is the forward transmission, the gain you usually quote in dB."
+options = [
+  { text = "S11" },
+  { text = "S12" },
+  { text = "S21", correct = true },
+  { text = "S22" },
+]
+
+[[lessons.quiz]]
+prompt = "What does S11 describe?"
+explanation = "S11 is the input reflection coefficient, describing how well the input is matched (return loss)."
+options = [
+  { text = "Reverse isolation" },
+  { text = "Input reflection / input match", correct = true },
+  { text = "Forward gain" },
+  { text = "Output match" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are S-parameters preferred over open/short measurements at RF?"
+explanation = "Open/short tests reflect heavily and can make devices oscillate; S-parameters use travelling waves in a matched environment."
+options = [
+  { text = "They require no test equipment" },
+  { text = "They use matched 50 ohm terminations, avoiding the reflections and instability that opens/shorts cause", correct = true },
+  { text = "They only work at DC" },
+  { text = "They ignore reflected waves entirely" },
+]
+
+[[lessons]]
+title = "Transmission lines: reflection & VSWR"
+type = "text"
+duration = "11 min"
+body = "08-transmission-lines-reflection-vswr.md"
+
+[[lessons]]
+title = "Quiz: Transmission lines: reflection & VSWR"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the VSWR of a perfectly matched line?"
+explanation = "VSWR = (1+|Gamma|)/(1-|Gamma|); with Gamma = 0 this is 1:1, a perfect match."
+options = [
+  { text = "0:1" },
+  { text = "1:1", correct = true },
+  { text = "2:1" },
+  { text = "infinity:1" },
+]
+
+[[lessons.quiz]]
+prompt = "What sets a transmission line's characteristic impedance Z0?"
+explanation = "Z0 is determined by the line's geometry and dielectric, independent of its length."
+options = [
+  { text = "Its length" },
+  { text = "Its geometry (cross-section / dielectric)", correct = true },
+  { text = "The frequency of operation" },
+  { text = "The source voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "A quarter-wave line transforms impedance according to which relation?"
+explanation = "A quarter-wave transformer gives Z_in = Z0^2 / Z_L, the basis of many matching networks."
+options = [
+  { text = "Z_in = Z_L" },
+  { text = "Z_in = Z0^2 / Z_L", correct = true },
+  { text = "Z_in = Z0 + Z_L" },
+  { text = "Z_in = Z0 * Z_L" },
+]
+
+[[lessons]]
+title = "Resonant tanks & matching networks"
+type = "text"
+duration = "10 min"
+body = "10-resonant-tanks-matching-networks.md"
+
+[[lessons]]
+title = "Quiz: Resonant tanks & matching networks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the resonant frequency of an LC tank?"
+explanation = "The LC resonant frequency is f0 = 1/(2*pi*sqrt(L*C))."
+options = [
+  { text = "f0 = 1/(2*pi*R*C)" },
+  { text = "f0 = 1/(2*pi*sqrt(L*C))", correct = true },
+  { text = "f0 = 2*pi*sqrt(L*C)" },
+  { text = "f0 = L*C" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a high quality factor Q indicate for a tank?"
+explanation = "Q = f0/bandwidth; high Q means a narrow, selective, low-loss peak."
+options = [
+  { text = "A broad, low-selectivity response" },
+  { text = "A narrow, sharp, low-loss response", correct = true },
+  { text = "That the tank cannot resonate" },
+  { text = "A purely resistive impedance" },
+]
+
+[[lessons.quiz]]
+prompt = "What advantage does a pi- or T-match have over a simple L-match?"
+explanation = "The third element in a pi or T network gives a free parameter so bandwidth and transformation ratio can be chosen separately."
+options = [
+  { text = "It uses fewer components" },
+  { text = "It lets you set the loaded Q (bandwidth) independently of the transformation ratio", correct = true },
+  { text = "It works only at DC" },
+  { text = "It removes the need for inductors" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Fundamentally, why is RF circuit design different from low-frequency design?"
+explanation = "At RF, wavelength-scale geometry makes circuits distributed, so parasitics, matching and reflections dominate."
+options = [
+  { text = "Resistors stop working above 1 MHz" },
+  { text = "At RF the geometry is circuitry: distributed effects, parasitics and reflections dominate", correct = true },
+  { text = "RF circuits use no transistors" },
+  { text = "Voltage no longer matters at RF" },
+]
+
+[[lessons.quiz]]
+prompt = "Which set of anchors is correct?"
+explanation = "0 dBm = 1 mW, +30 dBm = 1 W, +3 dB is about x2 and +10 dB is x10."
+options = [
+  { text = "0 dBm = 1 W and +30 dBm = 1 mW" },
+  { text = "0 dBm = 1 mW and +30 dBm = 1 W", correct = true },
+  { text = "0 dBm = 1 uW and +3 dB = x10" },
+  { text = "+10 dB = x2 and +3 dB = x10" },
+]
+
+[[lessons.quiz]]
+prompt = "The reflection coefficient Gamma is defined as:"
+explanation = "Gamma = (Z_L - Z0)/(Z_L + Z0), zero at a perfect match."
+options = [
+  { text = "(Z_L + Z0)/(Z_L - Z0)" },
+  { text = "(Z_L - Z0)/(Z_L + Z0)", correct = true },
+  { text = "Z_L / Z0" },
+  { text = "Z0 / Z_L" },
+]
+
+[[lessons.quiz]]
+prompt = "Which S-parameter pairing is correct?"
+explanation = "S21 is forward gain, S11 input match, S22 output match, and S12 reverse isolation."
+options = [
+  { text = "S21 = input match, S11 = forward gain" },
+  { text = "S12 = forward gain, S22 = reverse isolation" },
+  { text = "S21 = forward gain, S11 = input match, S22 = output match", correct = true },
+  { text = "S11 = output match, S22 = input match" },
+]
+
+[[lessons.quiz]]
+prompt = "On a mismatched transmission line, the standing-wave maximum and minimum are:"
+explanation = "The standing-wave envelope ranges between 1+|Gamma| (max) and 1-|Gamma| (min)."
+options = [
+  { text = "1 and 0 regardless of Gamma" },
+  { text = "1+|Gamma| and 1-|Gamma|", correct = true },
+  { text = "Gamma and 1/Gamma" },
+  { text = "Z0 and Z_L" },
+]
+
+[[lessons.quiz]]
+prompt = "Why might a designer choose a pi-match instead of an L-match?"
+explanation = "The extra element in a pi-match adds a degree of freedom, letting bandwidth be set separately from the transformation ratio."
+options = [
+  { text = "To avoid using any capacitors" },
+  { text = "To control the bandwidth (loaded Q) independently of the impedance transformation ratio", correct = true },
+  { text = "Because L-matches cannot transform impedance" },
+  { text = "Because pi-matches are always lower loss" },
+]

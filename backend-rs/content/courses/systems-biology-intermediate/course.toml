@@ -1,0 +1,273 @@
+title = "Systems & Network Biology — Intermediate"
+description = "The quantitative core. Turning networks into equations: ordinary differential equation (ODE) models and the law of mass action; stability, bifurcations and oscillators; stochastic gene expression; and constraint-based metabolic modelling with flux-balance analysis. Hands-on with rate laws, phase behaviour and the stoichiometric matrix."
+level = "Intermediate"
+
+[[lessons]]
+title = "ODE models and mass action"
+type = "text"
+duration = "12 min"
+body = "00-ode-models-and-mass-action.md"
+
+[[lessons]]
+title = "Quiz: ODE models and mass action"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the law of mass action state about reaction rate?"
+explanation = "For A + B -> C the rate is k[A][B]."
+options = [
+  { text = "It is proportional to the product of reactant concentrations", correct = true },
+  { text = "It is independent of concentration" },
+  { text = "It depends only on temperature" },
+  { text = "It is proportional to the product concentration only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the analytical solution of first-order decay dA/dt = -kA?"
+explanation = "First-order decay is exponential."
+options = [
+  { text = "A(t) = A0 * exp(-kt)", correct = true },
+  { text = "A(t) = A0 + kt" },
+  { text = "A(t) = A0 * kt" },
+  { text = "A(t) = A0 * exp(+kt)" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tools numerically integrate biochemical ODE models?"
+explanation = "These integrate the stacked balance equations over time."
+options = [
+  { text = "SciPy solve_ivp, COPASI and Tellurium", correct = true },
+  { text = "A word processor" },
+  { text = "A genome browser only" },
+  { text = "A sequence aligner only" },
+]
+
+[[lessons]]
+title = "Steady states and stability analysis"
+type = "text"
+duration = "12 min"
+body = "02-steady-states-and-stability-analysis.md"
+
+[[lessons]]
+title = "Quiz: Steady states and stability analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is a steady state (fixed point) defined?"
+explanation = "At a fixed point dx/dt = 0 for every species."
+options = [
+  { text = "All time derivatives equal zero", correct = true },
+  { text = "All concentrations equal zero" },
+  { text = "The system is oscillating fastest" },
+  { text = "The Jacobian is the identity matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "What determines the local stability of a fixed point?"
+explanation = "Negative real parts mean perturbations decay; the state is stable."
+options = [
+  { text = "The signs of the real parts of the Jacobian's eigenvalues", correct = true },
+  { text = "The total number of species" },
+  { text = "The color of the plot" },
+  { text = "The size of the genome" },
+]
+
+[[lessons.quiz]]
+prompt = "Complex eigenvalues at a fixed point indicate what?"
+explanation = "Imaginary parts produce spiralling (oscillatory) dynamics."
+options = [
+  { text = "Oscillatory approach to or from the state", correct = true },
+  { text = "That the model is invalid" },
+  { text = "Exact adaptation guaranteed" },
+  { text = "That there are no fixed points" },
+]
+
+[[lessons]]
+title = "Bifurcations, switches and oscillators"
+type = "text"
+duration = "12 min"
+body = "04-bifurcations-switches-and-oscillators.md"
+
+[[lessons]]
+title = "Quiz: Bifurcations, switches and oscillators"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a bifurcation?"
+explanation = "Bifurcations reorganise the system's qualitative behaviour."
+options = [
+  { text = "A qualitative change in the number or stability of fixed points as a parameter varies", correct = true },
+  { text = "A type of DNA mutation" },
+  { text = "The splitting of a chromosome" },
+  { text = "A measurement unit for flux" },
+]
+
+[[lessons.quiz]]
+prompt = "A Hopf bifurcation gives birth to what?"
+explanation = "Hopf bifurcations create limit-cycle oscillations like circadian clocks."
+options = [
+  { text = "A stable limit cycle (sustained oscillation)", correct = true },
+  { text = "A single stable fixed point only" },
+  { text = "A permanent shutdown" },
+  { text = "A scale-free network" },
+]
+
+[[lessons.quiz]]
+prompt = "What does bistability with hysteresis require structurally?"
+explanation = "Sharp positive feedback creates two stable states and memory."
+options = [
+  { text = "Cooperative positive feedback giving two stable states", correct = true },
+  { text = "Only first-order linear kinetics" },
+  { text = "Negative feedback with no nonlinearity" },
+  { text = "No feedback at all" },
+]
+
+[[lessons]]
+title = "Stochastic gene expression"
+type = "text"
+duration = "11 min"
+body = "06-stochastic-gene-expression.md"
+
+[[lessons]]
+title = "Quiz: Stochastic gene expression"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When are stochastic models necessary instead of ODEs?"
+explanation = "Low copy numbers make discreteness and noise important."
+options = [
+  { text = "When molecule numbers are small, making reactions inherently random", correct = true },
+  { text = "When concentrations are extremely high" },
+  { text = "Whenever the model is linear" },
+  { text = "Only at steady state" },
+]
+
+[[lessons.quiz]]
+prompt = "Which algorithm exactly simulates the chemical master equation?"
+explanation = "Gillespie's SSA draws random reaction times and identities."
+options = [
+  { text = "The Gillespie stochastic simulation algorithm (SSA)", correct = true },
+  { text = "Linear programming" },
+  { text = "The Smith-Waterman algorithm" },
+  { text = "Principal component analysis" },
+]
+
+[[lessons.quiz]]
+prompt = "For a Poisson copy-number distribution, what is the Fano factor?"
+explanation = "Poisson statistics give variance/mean = 1; bursting raises it."
+options = [
+  { text = "1 (variance equals mean)", correct = true },
+  { text = "0 always" },
+  { text = "Negative" },
+  { text = "Equal to the genome size" },
+]
+
+[[lessons]]
+title = "Constraint-based modelling and FBA"
+type = "text"
+duration = "12 min"
+body = "08-constraint-based-modelling-and-fba.md"
+
+[[lessons]]
+title = "Quiz: Constraint-based modelling and FBA"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What steady-state constraint underlies constraint-based modelling?"
+explanation = "At metabolic steady state internal metabolites are balanced."
+options = [
+  { text = "S*v = 0, where S is the stoichiometric matrix", correct = true },
+  { text = "v = Vmax always" },
+  { text = "Every flux equals zero" },
+  { text = "S equals the identity matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "What optimisation method does FBA use, and what does it usually maximise?"
+explanation = "FBA solves an LP for the biomass-maximising flux distribution."
+options = [
+  { text = "Linear programming, maximising biomass production", correct = true },
+  { text = "Random sampling, maximising entropy" },
+  { text = "Gradient descent on a neural net" },
+  { text = "Sorting, maximising read length" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is constraint-based modelling preferred for genome-scale metabolism?"
+explanation = "Steady-state and stoichiometry constraints replace detailed kinetics."
+options = [
+  { text = "It avoids needing the mostly-unknown kinetic rate constants", correct = true },
+  { text = "It requires measuring every rate constant" },
+  { text = "It ignores stoichiometry" },
+  { text = "It only works for two reactions" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the rate expression for A + B -> C under mass action?"
+explanation = "Rate is proportional to the product of reactant concentrations."
+options = [
+  { text = "k[A][B]", correct = true },
+  { text = "k[A] + k[B]" },
+  { text = "k[C]" },
+  { text = "k only" },
+]
+
+[[lessons.quiz]]
+prompt = "Stability of a fixed point is read from which quantities?"
+explanation = "Eigenvalue real parts decide whether perturbations decay or grow."
+options = [
+  { text = "The eigenvalues of the Jacobian", correct = true },
+  { text = "The determinant of the stoichiometric matrix" },
+  { text = "The number of reactions" },
+  { text = "The plot color" },
+]
+
+[[lessons.quiz]]
+prompt = "Which bifurcation produces sustained oscillations?"
+explanation = "A Hopf bifurcation creates a stable limit cycle."
+options = [
+  { text = "Hopf bifurcation", correct = true },
+  { text = "Saddle-node only" },
+  { text = "No bifurcation" },
+  { text = "A power-law bifurcation" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Gillespie algorithm compute?"
+explanation = "It simulates the chemical master equation exactly."
+options = [
+  { text = "Exact stochastic trajectories of reacting molecules", correct = true },
+  { text = "The optimal metabolic flux" },
+  { text = "A protein structure" },
+  { text = "A multiple sequence alignment" },
+]
+
+[[lessons.quiz]]
+prompt = "In FBA, what is the role of the stoichiometric matrix S?"
+explanation = "Rows are metabolites, columns reactions; S*v = 0 at steady state."
+options = [
+  { text = "It encodes reaction stoichiometry and enforces S*v = 0", correct = true },
+  { text = "It stores kinetic rate constants" },
+  { text = "It lists gene sequences" },
+  { text = "It is the Jacobian of the ODEs" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the repressilator?"
+explanation = "Three mutually repressing genes generate oscillations."
+options = [
+  { text = "A synthetic three-gene ring of repressors that oscillates", correct = true },
+  { text = "A metabolic database" },
+  { text = "A type of stochastic noise" },
+  { text = "A linear-programming solver" },
+]

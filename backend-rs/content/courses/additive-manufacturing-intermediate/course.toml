@@ -1,0 +1,273 @@
+title = "Additive Manufacturing — Intermediate"
+description = "Core quantitative methods for metal and polymer powder-bed fusion. Covers selective laser sintering (SLS) and laser/electron metal processes (SLM/DMLS/EBM), the laser-melting energy balance and melt pool, volumetric energy density and process windows, AM materials and microstructure, residual stress and distortion, and dimensional accuracy. Plots, process diagrams and Python/MATLAB models throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Powder bed fusion: SLS, SLM, DMLS, EBM"
+type = "text"
+duration = "12 min"
+body = "00-powder-bed-fusion-sls-slm-dmls-ebm.md"
+
+[[lessons]]
+title = "Quiz: Powder bed fusion: SLS, SLM, DMLS, EBM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which powder bed fusion variant uses an electron beam in vacuum?"
+explanation = "EBM melts metal with an electron beam in vacuum and uses high preheat."
+options = [
+  { text = "EBM", correct = true },
+  { text = "SLS" },
+  { text = "SLM" },
+  { text = "DMLS" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does polymer SLS generally not need support structures?"
+explanation = "In SLS the un-sintered powder bed supports overhangs, so no added supports are needed."
+options = [
+  { text = "the surrounding powder cake holds the part", correct = true },
+  { text = "nylon does not warp" },
+  { text = "the laser cures resin instantly" },
+  { text = "the build chamber is pressurized" },
+]
+
+[[lessons.quiz]]
+prompt = "A typical particle size range for laser metal powder bed fusion is:"
+explanation = "Metal AM powders are usually 15-45 um for good spreadability and resolution."
+options = [
+  { text = "15-45 micrometers", correct = true },
+  { text = "0.1-1 micrometer" },
+  { text = "150-450 micrometers" },
+  { text = "1-5 millimeters" },
+]
+
+[[lessons]]
+title = "Laser melting physics and energy density"
+type = "text"
+duration = "13 min"
+body = "02-laser-melting-physics-and-energy-density.md"
+
+[[lessons]]
+title = "Quiz: Laser melting physics and energy density"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Volumetric energy density in laser PBF is defined as:"
+explanation = "EV = P/(v h t) with units J/mm^3; P power, v scan speed, h hatch, t layer."
+options = [
+  { text = "P / (v * h * t)", correct = true },
+  { text = "P * v * h * t" },
+  { text = "v / (P * h * t)" },
+  { text = "P / (v + h + t)" },
+]
+
+[[lessons.quiz]]
+prompt = "Excessively high energy density tends to cause:"
+explanation = "Too much energy destabilizes the melt pool into a keyhole, trapping vapor pores."
+options = [
+  { text = "keyholing porosity from entrapped vapor", correct = true },
+  { text = "lack-of-fusion porosity" },
+  { text = "perfectly dense parts always" },
+  { text = "no melting at all" },
+]
+
+[[lessons.quiz]]
+prompt = "The Rosenthal solution describes the temperature field of:"
+explanation = "Rosenthal gives the quasi-steady thermal field of a moving point source."
+options = [
+  { text = "a moving point heat source", correct = true },
+  { text = "a static uniform furnace" },
+  { text = "radiative cooling only" },
+  { text = "a vibrating beam" },
+]
+
+[[lessons]]
+title = "Materials and microstructure in AM"
+type = "text"
+duration = "12 min"
+body = "04-materials-and-microstructure-in-am.md"
+
+[[lessons]]
+title = "Quiz: Materials and microstructure in AM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Fusion AM is characterized by which thermal condition?"
+explanation = "Rapid melting and solidification give cooling rates of 10^3-10^6 K/s."
+options = [
+  { text = "very high cooling rates (10^3-10^6 K/s)", correct = true },
+  { text = "extremely slow furnace cooling" },
+  { text = "constant uniform temperature" },
+  { text = "no temperature change" },
+]
+
+[[lessons.quiz]]
+prompt = "High thermal gradient G with high G/R ratio favors which grain morphology?"
+explanation = "High G/R favors planar/columnar growth aligned with the steep gradient."
+options = [
+  { text = "columnar grains along the build direction", correct = true },
+  { text = "fully equiaxed grains" },
+  { text = "amorphous glass" },
+  { text = "single perfect crystal of arbitrary size" },
+]
+
+[[lessons.quiz]]
+prompt = "Which post-process is used to close internal porosity in metal AM parts?"
+explanation = "HIP applies high temperature and isostatic pressure to collapse internal pores."
+options = [
+  { text = "hot isostatic pressing (HIP)", correct = true },
+  { text = "electropolishing" },
+  { text = "anodizing" },
+  { text = "shot peening" },
+]
+
+[[lessons]]
+title = "Residual stress and distortion"
+type = "text"
+duration = "12 min"
+body = "06-residual-stress-and-distortion.md"
+
+[[lessons]]
+title = "Quiz: Residual stress and distortion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Residual stress in PBF arises mainly from:"
+explanation = "The thermal gradient mechanism: hot layers contract while restrained below."
+options = [
+  { text = "constrained thermal contraction of each new layer", correct = true },
+  { text = "chemical etching" },
+  { text = "magnetic fields" },
+  { text = "powder humidity" },
+]
+
+[[lessons.quiz]]
+prompt = "The thermal strain from a temperature change is estimated by:"
+explanation = "Thermal strain equals the CTE times the temperature change."
+options = [
+  { text = "eps = alpha * dT", correct = true },
+  { text = "eps = dT / alpha" },
+  { text = "eps = alpha / dT" },
+  { text = "eps = alpha * dT^2" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is an effective mitigation for residual stress and distortion?"
+explanation = "Rotating scan vectors, preheating, robust supports and stress relief reduce distortion."
+options = [
+  { text = "scan-vector rotation and base-plate preheat", correct = true },
+  { text = "removing all supports before printing" },
+  { text = "increasing layer height to maximum" },
+  { text = "printing in open air with no shielding" },
+]
+
+[[lessons]]
+title = "Dimensional accuracy and tolerances"
+type = "text"
+duration = "11 min"
+body = "08-dimensional-accuracy-and-tolerances.md"
+
+[[lessons]]
+title = "Quiz: Dimensional accuracy and tolerances"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Stair-stepping roughness on an inclined surface scales roughly with:"
+explanation = "Cusp height ~ (t/4) cos(theta); near-vertical walls are smoothest."
+options = [
+  { text = "layer thickness times cosine of the surface angle", correct = true },
+  { text = "layer thickness times sine of the surface angle" },
+  { text = "nozzle diameter divided by speed" },
+  { text = "laser power times hatch spacing" },
+]
+
+[[lessons.quiz]]
+prompt = "To hit nominal size despite shrinkage, the model should be:"
+explanation = "Pre-scale by 1/(1 - shrink) so the part lands on nominal after shrinkage."
+options = [
+  { text = "pre-scaled larger by a compensation factor", correct = true },
+  { text = "printed exactly at nominal" },
+  { text = "scaled smaller" },
+  { text = "rotated 90 degrees" },
+]
+
+[[lessons.quiz]]
+prompt = "Critical toleranced features on a metal AM part are usually:"
+explanation = "As-built tolerances are coarse, so critical faces get machining stock and CNC finishing."
+options = [
+  { text = "printed oversize and finish-machined", correct = true },
+  { text = "left as-built without finishing" },
+  { text = "printed with zero supports" },
+  { text = "etched chemically to size" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which PBF process fully melts metal powder with a laser under inert gas?"
+explanation = "SLM/DMLS fully melt metal with a laser under an argon or nitrogen atmosphere."
+options = [
+  { text = "SLM / DMLS", correct = true },
+  { text = "SLS" },
+  { text = "binder jetting" },
+  { text = "FFF" },
+]
+
+[[lessons.quiz]]
+prompt = "Volumetric energy density EV equals:"
+explanation = "EV = P/(v h t), J/mm^3."
+options = [
+  { text = "P / (v * h * t)", correct = true },
+  { text = "P * v * h * t" },
+  { text = "h * t / (P * v)" },
+  { text = "v * t / P" },
+]
+
+[[lessons.quiz]]
+prompt = "Low energy density most often produces which defect?"
+explanation = "Too little energy under-melts the powder, leaving lack-of-fusion voids."
+options = [
+  { text = "lack-of-fusion porosity", correct = true },
+  { text = "keyholing porosity" },
+  { text = "over-melting" },
+  { text = "excessive density" },
+]
+
+[[lessons.quiz]]
+prompt = "Rapid AM solidification typically produces:"
+explanation = "High gradients and fast cooling give fine columnar grains and phases like alpha-prime."
+options = [
+  { text = "fine, often columnar grains and metastable phases", correct = true },
+  { text = "coarse equiaxed grains only" },
+  { text = "a fully amorphous metal" },
+  { text = "a defect-free single crystal automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "Distortion in metal PBF is best reduced by:"
+explanation = "These control or relax the residual stress that drives warping."
+options = [
+  { text = "scan rotation, preheat, supports and stress relief", correct = true },
+  { text = "maximizing energy density" },
+  { text = "skipping supports" },
+  { text = "printing flat horizontal surfaces only" },
+]
+
+[[lessons.quiz]]
+prompt = "Stair-step roughness is minimized on surfaces that are:"
+explanation = "Ra ~ cos(theta), so vertical walls (theta near 90 deg) are smoothest."
+options = [
+  { text = "near-vertical (steep from horizontal)", correct = true },
+  { text = "near-horizontal up-facing" },
+  { text = "oriented at exactly 45 degrees" },
+  { text = "printed with the thickest layers" },
+]

@@ -1,0 +1,304 @@
+title = "VLSI & IC Design -- Basics"
+description = "VLSI from the ground up: MOSFETs as switches and the static CMOS inverter, combinational and sequential CMOS logic, the spec-to-GDSII design flow (ASIC vs FPGA), and layout with design rules - with side-by-side SystemVerilog and Python, interactive plots, and a runnable CMOS inverter VTC lab."
+level = "Beginner"
+
+[[lessons]]
+title = "What VLSI is and the CMOS inverter"
+type = "text"
+duration = "12 min"
+body = "00-what-vlsi-is-and-the-cmos-inverter.md"
+
+[[lessons]]
+title = "Quiz: What VLSI is and the CMOS inverter"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a static CMOS inverter, what is the output when the input is logic 0?"
+explanation = "Input 0 turns the PMOS on and the NMOS off, so the output is pulled to VDD (1)."
+options = [
+  { text = "logic 0, because the NMOS pulls it down" },
+  { text = "logic 1, because the PMOS is on and pulls it to VDD", correct = true },
+  { text = "high impedance, because both transistors are off" },
+  { text = "a short between VDD and ground" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a static CMOS gate draw almost no static current in steady state?"
+explanation = "In steady state only one network conducts, leaving no direct path from VDD to ground."
+options = [
+  { text = "the NMOS is always slightly leaking" },
+  { text = "both networks conduct equally and cancel out" },
+  { text = "exactly one of the pull-up or pull-down networks conducts, so no direct VDD-to-ground path exists", correct = true },
+  { text = "the gate capacitance blocks all DC current" },
+]
+
+[[lessons.quiz]]
+prompt = "On the voltage transfer characteristic (VTC), what does the steep middle region represent?"
+explanation = "The VTC is flat-high, then drops sharply near Vm; that steep middle is the gain region."
+options = [
+  { text = "the gain region near the switching threshold Vm", correct = true },
+  { text = "the flat-high output region" },
+  { text = "the leakage current region" },
+  { text = "the region where the input equals VDD" },
+]
+
+[[lessons]]
+title = "Combinational CMOS logic"
+type = "text"
+duration = "12 min"
+body = "02-combinational-cmos-logic.md"
+
+[[lessons]]
+title = "Quiz: Combinational CMOS logic"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is a 2-input NAND gate built in static CMOS?"
+explanation = "NAND uses series NMOS (low only when both inputs are high) and parallel PMOS."
+options = [
+  { text = "two NMOS in parallel and two PMOS in series" },
+  { text = "two NMOS in series and two PMOS in parallel", correct = true },
+  { text = "one NMOS and one PMOS only" },
+  { text = "two PMOS in series feeding two NMOS in series" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must a PMOS transistor generally be made wider than an NMOS?"
+explanation = "Electrons in NMOS are 2-3x more mobile than holes in PMOS, so PMOS is widened to match current."
+options = [
+  { text = "PMOS transistors have a higher threshold voltage" },
+  { text = "holes are less mobile than electrons, so PMOS sources less current for the same width", correct = true },
+  { text = "PMOS transistors leak more at low voltage" },
+  { text = "wider PMOS reduces the gate capacitance" },
+]
+
+[[lessons.quiz]]
+prompt = "What kind of gates are the natural building blocks in static CMOS?"
+explanation = "Static CMOS gates are always inverting, so designers build from NAND, NOR, and INV."
+options = [
+  { text = "AND and OR gates" },
+  { text = "inverting gates such as NAND, NOR, and INV", correct = true },
+  { text = "XOR and XNOR gates" },
+  { text = "transmission gates only" },
+]
+
+[[lessons]]
+title = "Sequential CMOS: latches, flip-flops & clocking"
+type = "text"
+duration = "12 min"
+body = "04-sequential-cmos-latches-flip-flops-clocking.md"
+
+[[lessons]]
+title = "Quiz: Sequential CMOS: latches, flip-flops & clocking"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the key difference between a latch and a flip-flop?"
+explanation = "A latch is transparent while the enable is high (level-sensitive); a flip-flop samples on the clock edge."
+options = [
+  { text = "a latch is level-sensitive while a flip-flop is edge-triggered", correct = true },
+  { text = "a latch is edge-triggered while a flip-flop is level-sensitive" },
+  { text = "a latch has no clock while a flip-flop does" },
+  { text = "a latch stores two bits while a flip-flop stores one" },
+]
+
+[[lessons.quiz]]
+prompt = "A master-slave D flip-flop is built from which components?"
+explanation = "A master-slave D flip-flop chains two opposite-phase latches in series."
+options = [
+  { text = "two cross-coupled inverters" },
+  { text = "two opposite-phase latches in series", correct = true },
+  { text = "a single level-sensitive latch" },
+  { text = "two flip-flops in parallel" },
+]
+
+[[lessons.quiz]]
+prompt = "The minimum clock period satisfies T >= tcq + tlogic + tsetup. What does this constrain?"
+explanation = "The clock period must be long enough for the signal to propagate; this sets the max frequency f = 1/T."
+options = [
+  { text = "the leakage power of the flip-flops" },
+  { text = "the maximum clock frequency f = 1/T", correct = true },
+  { text = "the area of the combinational logic" },
+  { text = "the threshold voltage of the transistors" },
+]
+
+[[lessons]]
+title = "The IC design flow: spec to GDSII"
+type = "text"
+duration = "12 min"
+body = "06-the-ic-design-flow-spec-to-gdsii.md"
+
+[[lessons]]
+title = "Quiz: The IC design flow: spec to GDSII"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does logic synthesis produce from RTL?"
+explanation = "Logic synthesis maps RTL to a gate-level netlist of standard cells, optimizing timing/area/power."
+options = [
+  { text = "a GDSII layout file" },
+  { text = "a gate-level netlist of standard cells", correct = true },
+  { text = "a floorplan with placed cells" },
+  { text = "a set of photolithography masks" },
+]
+
+[[lessons.quiz]]
+prompt = "What is GDSII in the IC design flow?"
+explanation = "GDSII is the final layout file sent to the foundry to make the masks."
+options = [
+  { text = "the behavioral RTL description" },
+  { text = "the final layout file sent to the foundry to make masks", correct = true },
+  { text = "the static timing analysis report" },
+  { text = "the standard-cell library catalog" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement best contrasts an ASIC with an FPGA?"
+explanation = "ASICs have huge NRE but cheap parts; FPGAs are reconfigurable with no NRE but pricier parts."
+options = [
+  { text = "an ASIC is custom silicon with huge NRE and tiny unit cost; an FPGA is reconfigurable with no NRE but higher unit cost", correct = true },
+  { text = "an FPGA is custom silicon fixed at fab; an ASIC is reconfigurable" },
+  { text = "both have identical NRE and unit costs" },
+  { text = "an ASIC can be reprogrammed in minutes; an FPGA cannot" },
+]
+
+[[lessons]]
+title = "Layout & design rules"
+type = "text"
+duration = "11 min"
+body = "08-layout-design-rules.md"
+
+[[lessons]]
+title = "Quiz: Layout & design rules"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does DRC (Design Rule Check) verify?"
+explanation = "DRC checks minimum widths, spacings, and enclosures so the geometry is manufacturable."
+options = [
+  { text = "that the layout geometry obeys the foundry rules and is manufacturable", correct = true },
+  { text = "that the extracted netlist matches the schematic" },
+  { text = "that the timing meets the clock constraint" },
+  { text = "that the power grid delivers enough current" },
+]
+
+[[lessons.quiz]]
+prompt = "What does LVS (Layout Versus Schematic) confirm?"
+explanation = "LVS extracts a netlist from the drawn layout and checks it matches the intended schematic."
+options = [
+  { text = "that the geometry meets minimum spacing rules" },
+  { text = "that the netlist extracted from the layout matches the intended schematic", correct = true },
+  { text = "that the layout passes static timing analysis" },
+  { text = "that the feature size scales with lambda" },
+]
+
+[[lessons.quiz]]
+prompt = "If the feature size is tightened by a factor k, how does the area of a fixed-function block scale?"
+explanation = "Area scales roughly as 1/k^2 when feature size shrinks by k - the engine of Moore's Law."
+options = [
+  { text = "roughly as 1/k^2", correct = true },
+  { text = "roughly as k^2" },
+  { text = "linearly as 1/k" },
+  { text = "it stays constant" },
+]
+
+[[lessons]]
+title = "Lab: CMOS inverter VTC & noise margins"
+type = "code"
+duration = "14 min"
+body = "10-lab-cmos-inverter-vtc-noise-margins.md"
+
+[[lessons]]
+title = "Quiz: Lab: CMOS inverter VTC & noise margins"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how are the unity-gain points VIL and VIH found?"
+explanation = "The lab takes the gradient of the VTC and uses points where the gain magnitude is at least 1 as VIL and VIH."
+options = [
+  { text = "where the VTC output equals VDD" },
+  { text = "where the slope (gain) of the VTC has magnitude at least 1", correct = true },
+  { text = "where the input equals zero" },
+  { text = "where the leakage current is maximum" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lab define the switching threshold Vm?"
+explanation = "Vm is taken at the input where the VTC output equals the input (Vout == Vin)."
+options = [
+  { text = "the input where Vout equals Vin", correct = true },
+  { text = "the input where Vout equals VDD" },
+  { text = "the maximum of the VTC" },
+  { text = "the average of VIL and VIH" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lab notes, what happens to noise margins if VDD is lowered to 1.2 V?"
+explanation = "The lab notes that lowering VDD to 1.2 shrinks the noise margins, showing why low voltage is hard."
+options = [
+  { text = "they grow larger" },
+  { text = "they shrink, which is why low voltage is hard", correct = true },
+  { text = "they stay exactly the same" },
+  { text = "they become negative" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which property of static CMOS is responsible for its very low static power?"
+explanation = "Because exactly one network conducts in steady state, there is no DC path from VDD to ground."
+options = [
+  { text = "only one of the pull-up or pull-down networks conducts at a time", correct = true },
+  { text = "the PMOS is always wider than the NMOS" },
+  { text = "the gate is built from level-sensitive latches" },
+  { text = "the output is always high impedance" },
+]
+
+[[lessons.quiz]]
+prompt = "In static CMOS, why do designers build logic from NAND, NOR, and INV rather than AND and OR?"
+explanation = "Static CMOS gates are naturally inverting; AND/OR require an extra inverter, so NAND/NOR/INV are the natural cells."
+options = [
+  { text = "AND and OR cannot be synthesized" },
+  { text = "static CMOS gates are inherently inverting, so AND/OR cost an extra inverter", correct = true },
+  { text = "NAND and NOR use fewer metal layers" },
+  { text = "AND and OR have no noise margins" },
+]
+
+[[lessons.quiz]]
+prompt = "Which sequencing element samples its input only at a clock edge?"
+explanation = "A flip-flop is edge-triggered, sampling only at the clock edge; a latch is level-sensitive."
+options = [
+  { text = "a level-sensitive latch" },
+  { text = "an edge-triggered flip-flop", correct = true },
+  { text = "a pull-down network" },
+  { text = "a sense amplifier" },
+]
+
+[[lessons.quiz]]
+prompt = "Put the design-flow stages in order from RTL toward fabrication."
+explanation = "RTL is synthesized to a netlist, then placed and routed, signed off, and emitted as GDSII to the foundry."
+options = [
+  { text = "RTL -> logic synthesis -> place and route -> signoff -> GDSII", correct = true },
+  { text = "RTL -> GDSII -> place and route -> synthesis -> signoff" },
+  { text = "logic synthesis -> RTL -> signoff -> GDSII -> place and route" },
+  { text = "place and route -> RTL -> synthesis -> GDSII -> signoff" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pair of checks must both pass before a layout is done?"
+explanation = "A layout is not done until DRC (rules obeyed) and LVS (matches the intended netlist) both pass."
+options = [
+  { text = "DRC (manufacturable geometry) and LVS (layout matches schematic)", correct = true },
+  { text = "setup time and hold time" },
+  { text = "NMOS mobility and PMOS mobility" },
+  { text = "dynamic power and leakage power" },
+]

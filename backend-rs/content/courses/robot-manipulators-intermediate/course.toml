@@ -1,0 +1,355 @@
+title = "Robot Manipulators & Industrial Robotics — Intermediate"
+description = "The core quantitative methods of manipulator kinematics: Denavit-Hartenberg parameters and the forward-kinematics product of transforms, analytic and numerical inverse kinematics, the manipulator Jacobian relating joint and Cartesian velocities, singularities and manipulability, joint-space trajectory generation, and resolved-rate velocity control. Worked NumPy/SciPy code throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Denavit-Hartenberg parameters"
+type = "text"
+duration = "12 min"
+body = "00-denavit-hartenberg-parameters.md"
+
+[[lessons]]
+title = "Quiz: Denavit-Hartenberg parameters"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many DH parameters describe each joint?"
+explanation = "The DH convention uses four parameters per joint: a, alpha, d, theta."
+options = [
+  { text = "Two" },
+  { text = "Three" },
+  { text = "Four", correct = true },
+  { text = "Six" },
+]
+
+[[lessons.quiz]]
+prompt = "For a revolute joint, which DH parameter is the variable?"
+explanation = "Theta varies for a revolute joint; d varies for a prismatic joint."
+options = [
+  { text = "a (link length)" },
+  { text = "alpha (link twist)" },
+  { text = "theta (joint angle)", correct = true },
+  { text = "d (link offset)" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a DH table provide?"
+explanation = "One row per joint fully specifies the arm geometry, a standard interchange format."
+options = [
+  { text = "The full geometric specification of the arm", correct = true },
+  { text = "The motor temperatures" },
+  { text = "The control gains" },
+  { text = "The payload mass only" },
+]
+
+[[lessons]]
+title = "Forward kinematics by transform chains"
+type = "text"
+duration = "12 min"
+body = "02-forward-kinematics-by-transform-chains.md"
+
+[[lessons]]
+title = "Quiz: Forward kinematics by transform chains"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Forward kinematics from a DH table is computed by:"
+explanation = "FK is the product of per-joint homogeneous transforms from base to end-effector."
+options = [
+  { text = "Adding the joint angles" },
+  { text = "Multiplying the per-joint transforms base to tool", correct = true },
+  { text = "Inverting the Jacobian" },
+  { text = "Taking the SVD" },
+]
+
+[[lessons.quiz]]
+prompt = "In the resulting 4x4 transform, the tool position is found in:"
+explanation = "The last column holds the translation (tool position); the 3x3 block is orientation."
+options = [
+  { text = "The top-left 3x3 block" },
+  { text = "The last column (translation)", correct = true },
+  { text = "The bottom row" },
+  { text = "The diagonal" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the same FK code handle 2-DoF and 7-DoF arms?"
+explanation = "The chain of transforms is general; changing the DH table adapts it to any serial arm."
+options = [
+  { text = "Because matrix multiplication composes cleanly; only the DH table changes", correct = true },
+  { text = "Because all arms have the same geometry" },
+  { text = "Because DoF count does not matter" },
+  { text = "Because it ignores the joints" },
+]
+
+[[lessons]]
+title = "Inverse kinematics"
+type = "text"
+duration = "13 min"
+body = "04-inverse-kinematics.md"
+
+[[lessons]]
+title = "Quiz: Inverse kinematics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Inverse kinematics solves for:"
+explanation = "IK is the reverse map: from a desired pose to the joint angles."
+options = [
+  { text = "The tool pose given joint angles" },
+  { text = "The joint angles given a desired tool pose", correct = true },
+  { text = "The joint torques given motion" },
+  { text = "The mass matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "For the planar 2R arm, the elbow angle is found from:"
+explanation = "cos(theta2) comes from the law of cosines on the link triangle."
+options = [
+  { text = "The law of cosines", correct = true },
+  { text = "The SVD of the Jacobian" },
+  { text = "A Fourier transform" },
+  { text = "Newton's second law" },
+]
+
+[[lessons.quiz]]
+prompt = "Most 6-DoF arms with a spherical wrist admit a closed-form IK because of:"
+explanation = "A spherical wrist decouples the wrist-centre position from the orientation solution."
+options = [
+  { text = "Kinematic decoupling of position and orientation", correct = true },
+  { text = "Having no joint limits" },
+  { text = "Being parallel robots" },
+  { text = "Using only prismatic joints" },
+]
+
+[[lessons]]
+title = "The manipulator Jacobian"
+type = "text"
+duration = "12 min"
+body = "06-the-manipulator-jacobian.md"
+
+[[lessons]]
+title = "Quiz: The manipulator Jacobian"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Jacobian J(q) maps:"
+explanation = "J relates joint rates qdot to the Cartesian twist (v, omega)."
+options = [
+  { text = "Joint velocities to end-effector velocity", correct = true },
+  { text = "Joint angles to torques" },
+  { text = "Forces to temperatures" },
+  { text = "Positions to masses" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the Jacobian relate joint torques to an end-effector wrench F?"
+explanation = "Force-torque duality gives tau = J transpose times the wrench F."
+options = [
+  { text = "tau = J F" },
+  { text = "tau = J^T F", correct = true },
+  { text = "tau = J^-1 F" },
+  { text = "tau = F" },
+]
+
+[[lessons.quiz]]
+prompt = "For the 2R arm, det(J) equals l1*l2*sin(theta2). It vanishes when:"
+explanation = "sin(theta2) = 0 at the stretched and folded configurations - a singularity."
+options = [
+  { text = "The arm is straight or folded (theta2 = 0 or pi)", correct = true },
+  { text = "theta2 = 90 degrees" },
+  { text = "The motors are off" },
+  { text = "The payload is zero" },
+]
+
+[[lessons]]
+title = "Singularities and manipulability"
+type = "text"
+duration = "12 min"
+body = "08-singularities-and-manipulability.md"
+
+[[lessons]]
+title = "Quiz: Singularities and manipulability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "At a singularity, the Jacobian:"
+explanation = "A singularity is a rank loss; some Cartesian direction becomes unreachable."
+options = [
+  { text = "Loses rank, so the tool cannot move in some direction", correct = true },
+  { text = "Becomes the identity" },
+  { text = "Doubles in size" },
+  { text = "Has infinite manipulability" },
+]
+
+[[lessons.quiz]]
+prompt = "Which quantity signals proximity to a singularity?"
+explanation = "As sigma_min approaches zero from the SVD of J, the arm nears a singularity."
+options = [
+  { text = "The largest singular value growing" },
+  { text = "The smallest singular value going to zero", correct = true },
+  { text = "The trace of M" },
+  { text = "The number of joints" },
+]
+
+[[lessons.quiz]]
+prompt = "Yoshikawa's manipulability w = sqrt(det(J J^T)) is:"
+explanation = "Manipulability measures the velocity-ellipsoid volume; zero means singular."
+options = [
+  { text = "The volume of the velocity ellipsoid", correct = true },
+  { text = "The robot mass" },
+  { text = "The joint limit range" },
+  { text = "The cycle time" },
+]
+
+[[lessons]]
+title = "Joint-space trajectory generation"
+type = "text"
+duration = "12 min"
+body = "10-joint-space-trajectory-generation.md"
+
+[[lessons]]
+title = "Quiz: Joint-space trajectory generation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why not command a joint to jump instantly to its target?"
+explanation = "An instantaneous jump needs infinite velocity; a smooth trajectory respects limits."
+options = [
+  { text = "It would demand infinite velocity", correct = true },
+  { text = "It would use too little power" },
+  { text = "The encoder cannot read it" },
+  { text = "It violates DH convention" },
+]
+
+[[lessons.quiz]]
+prompt = "A cubic point-to-point trajectory has zero end velocities and a velocity profile that is:"
+explanation = "A cubic gives a parabolic velocity peaking at the midpoint, zero at the ends."
+options = [
+  { text = "Constant" },
+  { text = "A parabola peaking at mid-move", correct = true },
+  { text = "A step" },
+  { text = "Always zero" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a quintic (5th-order) polynomial add over a cubic?"
+explanation = "A quintic also zeroes end accelerations, giving continuous, jerk-friendlier motion."
+options = [
+  { text = "Zero end accelerations for smoother motion", correct = true },
+  { text = "Faster infinite jerk" },
+  { text = "Fewer waypoints" },
+  { text = "Lower resolution" },
+]
+
+[[lessons]]
+title = "Resolved-rate velocity control"
+type = "text"
+duration = "12 min"
+body = "12-resolved-rate-velocity-control.md"
+
+[[lessons]]
+title = "Quiz: Resolved-rate velocity control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Resolved-rate control computes joint rates from a commanded tool velocity by:"
+explanation = "qdot = J^-1 xdot_des (or J^+ for non-square / damped least-squares)."
+options = [
+  { text = "Inverting (or pseudo-inverting) the Jacobian", correct = true },
+  { text = "Differentiating the mass matrix" },
+  { text = "Integrating the gravity torque" },
+  { text = "Ignoring the Jacobian" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem does damped least-squares solve near a singularity?"
+explanation = "DLS adds a damping term so joint speeds stay finite near singularities."
+options = [
+  { text = "It bounds joint speeds at the cost of small tracking error", correct = true },
+  { text = "It increases manipulability to infinity" },
+  { text = "It removes all joint limits" },
+  { text = "It eliminates the need for feedback" },
+]
+
+[[lessons.quiz]]
+prompt = "Integrating qdot = J^+ K e (pose error e) gives:"
+explanation = "Driving the pose error to zero with the pseudoinverse is numerical IK."
+options = [
+  { text = "A general numerical inverse-kinematics solver", correct = true },
+  { text = "The mass matrix" },
+  { text = "The DH table" },
+  { text = "The workspace boundary" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "How many parameters does the DH convention use per joint?"
+explanation = "Four: a, alpha, d, theta."
+options = [
+  { text = "Two" },
+  { text = "Four", correct = true },
+  { text = "Six" },
+  { text = "Eight" },
+]
+
+[[lessons.quiz]]
+prompt = "Forward kinematics is computed as:"
+explanation = "FK multiplies the per-joint transforms from base to tool."
+options = [
+  { text = "A product of per-joint transforms", correct = true },
+  { text = "The inverse of the Jacobian" },
+  { text = "A sum of torques" },
+  { text = "The SVD of M" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about inverse kinematics is true?"
+explanation = "IK solutions are multiple, none, or infinite depending on geometry and reach."
+options = [
+  { text = "It always has a unique solution" },
+  { text = "It can have multiple, no, or infinitely many solutions", correct = true },
+  { text = "It needs no joint-limit checks" },
+  { text = "It maps angles to pose" },
+]
+
+[[lessons.quiz]]
+prompt = "The relation tau = J^T F expresses:"
+explanation = "The transpose Jacobian maps an end-effector wrench to joint torques."
+options = [
+  { text = "Force-torque duality", correct = true },
+  { text = "Conservation of energy" },
+  { text = "The mass matrix" },
+  { text = "Gimbal lock" },
+]
+
+[[lessons.quiz]]
+prompt = "Manipulability w = sqrt(det(J J^T)) goes to zero at:"
+explanation = "Manipulability collapses to zero exactly at singular configurations."
+options = [
+  { text = "A singularity", correct = true },
+  { text = "Maximum dexterity" },
+  { text = "The home position always" },
+  { text = "Zero payload" },
+]
+
+[[lessons.quiz]]
+prompt = "The damping factor lambda in damped least-squares trades:"
+explanation = "Larger lambda keeps joint speeds safe near singularities at the cost of small error."
+options = [
+  { text = "Exact tracking for bounded joint speeds near singularities", correct = true },
+  { text = "Speed for color accuracy" },
+  { text = "DoF for payload" },
+  { text = "Encoder lines for torque" },
+]

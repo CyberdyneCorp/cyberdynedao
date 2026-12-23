@@ -1,0 +1,273 @@
+title = "Single-Cell & Spatial Omics — Basics"
+description = "Why study one cell at a time. The limits of bulk averaging, the core idea of single-cell RNA sequencing, how droplet platforms capture cells and tag transcripts with barcodes and UMIs, and what a cell-by-gene count matrix is. Built on real molecular and experimental detail with interactive plots and process diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "Why single cell? The limits of bulk"
+type = "text"
+duration = "10 min"
+body = "00-why-single-cell-the-limits-of-bulk.md"
+
+[[lessons]]
+title = "Quiz: Why single cell? The limits of bulk"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What key information does bulk RNA-seq lose that single-cell recovers?"
+explanation = "Bulk reports only the average; single-cell recovers the full distribution."
+options = [
+  { text = "The cell-to-cell distribution of expression", correct = true },
+  { text = "The total RNA mass of the sample" },
+  { text = "The DNA sequence of each gene" },
+  { text = "The pH of the tissue" },
+]
+
+[[lessons.quiz]]
+prompt = "Two samples can have the same bulk mean for a gene but differ how?"
+explanation = "Identical means can hide very different per-cell distributions."
+options = [
+  { text = "In the fraction of cells expressing it and at what level", correct = true },
+  { text = "Only in their total sequencing cost" },
+  { text = "Only in the gene's exon count" },
+  { text = "They cannot differ at all if the mean matches" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is single-cell especially useful for rare populations?"
+explanation = "A 10% population is diluted in a bulk average but visible per cell."
+options = [
+  { text = "Rare cells are averaged away in bulk but resolved per cell", correct = true },
+  { text = "Rare cells have more RNA than common cells" },
+  { text = "Bulk sequencing only reads rare cells" },
+  { text = "Rare cells cannot be sequenced in bulk at all" },
+]
+
+[[lessons]]
+title = "What scRNA-seq measures"
+type = "text"
+duration = "10 min"
+body = "02-what-scrna-seq-measures.md"
+
+[[lessons]]
+title = "Quiz: What scRNA-seq measures"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What molecule does scRNA-seq directly count per gene per cell?"
+explanation = "scRNA-seq quantifies mRNA, a proxy for gene activity."
+options = [
+  { text = "mRNA transcripts", correct = true },
+  { text = "Genomic DNA copies" },
+  { text = "Proteins" },
+  { text = "Lipids" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes full-length (Smart-seq) from tag-based droplet methods?"
+explanation = "Smart-seq is high-sensitivity/low-throughput; droplet is the reverse."
+options = [
+  { text = "Full-length covers the whole transcript; tag-based reads one end", correct = true },
+  { text = "Full-length needs no reverse transcription" },
+  { text = "Tag-based methods sequence DNA, not RNA" },
+  { text = "Full-length methods process more cells per run" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the number of detected genes saturate with sequencing depth?"
+explanation = "Capture is finite, so detection plateaus as depth rises."
+options = [
+  { text = "Extra reads increasingly re-sequence already-seen molecules", correct = true },
+  { text = "Genes are deleted at high depth" },
+  { text = "The sequencer stops at a fixed gene count" },
+  { text = "Deeper reads create new genes" },
+]
+
+[[lessons]]
+title = "Droplets, barcodes and UMIs"
+type = "text"
+duration = "11 min"
+body = "04-droplets-barcodes-and-umis.md"
+
+[[lessons]]
+title = "Quiz: Droplets, barcodes and UMIs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a cell barcode identify?"
+explanation = "All transcripts from one bead share its cell barcode."
+options = [
+  { text = "Which droplet/cell a transcript came from", correct = true },
+  { text = "Which individual mRNA molecule it is" },
+  { text = "The gene's chromosome" },
+  { text = "The sequencing machine used" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a unique molecular identifier (UMI)?"
+explanation = "Identical cell+gene+UMI reads collapse to one molecule, removing PCR bias."
+options = [
+  { text = "To tag each original mRNA so PCR duplicates can be collapsed", correct = true },
+  { text = "To label which cell type a cell is" },
+  { text = "To store the gene's protein sequence" },
+  { text = "To increase sequencing depth" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the doublet rate change as more cells are loaded?"
+explanation = "More cells per droplet volume increases the chance of two cells per droplet."
+options = [
+  { text = "It rises (roughly linearly) with cells loaded", correct = true },
+  { text = "It falls with more cells" },
+  { text = "It is independent of loading" },
+  { text = "It drops to zero above a threshold" },
+]
+
+[[lessons]]
+title = "The count matrix"
+type = "text"
+duration = "10 min"
+body = "06-the-count-matrix.md"
+
+[[lessons]]
+title = "Quiz: The count matrix"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What do the rows and columns of a standard count matrix represent?"
+explanation = "Each entry is the UMI count of a gene in a cell."
+options = [
+  { text = "Rows are cells, columns are genes", correct = true },
+  { text = "Rows are chromosomes, columns are samples" },
+  { text = "Rows are reads, columns are barcodes" },
+  { text = "Rows are proteins, columns are pathways" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the single-cell count matrix mostly zeros?"
+explanation = "Sparsity arises from true off-genes plus technical dropouts."
+options = [
+  { text = "Limited capture and biological off-states leave most entries empty", correct = true },
+  { text = "All genes are silent in every cell" },
+  { text = "Zeros are added artificially for storage" },
+  { text = "The sequencer rounds all counts to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "A technical zero (dropout) means what?"
+explanation = "Dropouts are missed-capture zeros, distinct from true biological zeros."
+options = [
+  { text = "A transcript was present but not captured", correct = true },
+  { text = "The gene does not exist in the genome" },
+  { text = "The cell is dead" },
+  { text = "The gene is always off" },
+]
+
+[[lessons]]
+title = "From droplets to real cells: basic QC"
+type = "text"
+duration = "10 min"
+body = "08-from-droplets-to-real-cells-basic-qc.md"
+
+[[lessons]]
+title = "Quiz: From droplets to real cells: basic QC"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does a high mitochondrial fraction flag a low-quality cell?"
+explanation = "Dying cells lose cytoplasmic RNA, raising the mito proportion."
+options = [
+  { text = "Membrane rupture leaks cytoplasmic mRNA but retains mitochondria", correct = true },
+  { text = "Mitochondrial genes are always artifacts" },
+  { text = "Healthy cells have no mitochondrial RNA" },
+  { text = "High mito % means the cell is a doublet" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the 'knee' in a barcode rank plot separate?"
+explanation = "Left of the knee are cell-containing barcodes; right is background."
+options = [
+  { text = "Real cells from empty/ambient droplets", correct = true },
+  { text = "T cells from B cells" },
+  { text = "Spliced from unspliced RNA" },
+  { text = "Genes from chromosomes" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is NOT a standard per-cell QC metric?"
+explanation = "QC uses counts, gene count and mito %; genome GC is not per-cell."
+options = [
+  { text = "The GC content of the reference genome", correct = true },
+  { text = "Total counts (library size)" },
+  { text = "Number of detected genes" },
+  { text = "Mitochondrial fraction" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The main advantage of scRNA-seq over bulk RNA-seq is that it:"
+explanation = "Single-cell recovers per-cell distributions and cell types hidden in bulk."
+options = [
+  { text = "Resolves heterogeneity and cell-type composition", correct = true },
+  { text = "Sequences DNA instead of RNA" },
+  { text = "Avoids any need for amplification" },
+  { text = "Is always cheaper per sample" },
+]
+
+[[lessons.quiz]]
+prompt = "In a droplet experiment, the ideal droplet contains:"
+explanation = "One cell plus one bead enables correct barcoding of that cell's RNA."
+options = [
+  { text = "One cell and one barcoded bead", correct = true },
+  { text = "Two cells and two beads" },
+  { text = "Only oil" },
+  { text = "One bead and no cell" },
+]
+
+[[lessons.quiz]]
+prompt = "Collapsing reads by UMI converts read counts into:"
+explanation = "Deduplicating by UMI yields true molecule counts."
+options = [
+  { text = "Original molecule counts, removing PCR bias", correct = true },
+  { text = "Protein abundances" },
+  { text = "Genome coverage depth" },
+  { text = "Cell-type labels" },
+]
+
+[[lessons.quiz]]
+prompt = "The single-cell count matrix is best described as:"
+explanation = "Cells x genes, mostly zeros, stored as AnnData or Seurat objects."
+options = [
+  { text = "A large, sparse cells-by-genes table of UMI counts", correct = true },
+  { text = "A dense genes-by-chromosomes table" },
+  { text = "A list of protein sequences" },
+  { text = "A phylogenetic tree" },
+]
+
+[[lessons.quiz]]
+prompt = "A cell with very low total counts and few detected genes is likely:"
+explanation = "Low library size and gene count signal empty/poor barcodes."
+options = [
+  { text = "An empty droplet or low-quality barcode to be filtered", correct = true },
+  { text = "The highest-quality cell in the run" },
+  { text = "A doublet that should be kept" },
+  { text = "A reference genome entry" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool produces a count matrix from raw single-cell reads?"
+explanation = "These pipelines align reads, assign barcodes and collapse UMIs."
+options = [
+  { text = "Cell Ranger / STARsolo / alevin-fry", correct = true },
+  { text = "BLAST" },
+  { text = "PyMOL" },
+  { text = "ImageJ" },
+]

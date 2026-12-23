@@ -1,0 +1,314 @@
+title = "Software Architecture — Basics"
+description = "Start from the ground up: what software architecture is and why it matters, the UML diagrams every developer should read (class, use-case, sequence), the design principles that keep systems healthy (SOLID, DRY/KISS/YAGNI, coupling vs cohesion), layered architecture, and the classic MVC pattern - with a Mermaid diagram for every concept."
+level = "Beginner"
+
+[[lessons]]
+title = "What is software architecture"
+type = "text"
+duration = "10 min"
+body = "00-what-is-software-architecture.md"
+
+[[lessons]]
+title = "Quiz: What is software architecture"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What best distinguishes architecture from design?"
+explanation = "Architecture is the set of significant, hard-to-reverse structural decisions and trade-offs; design is the lower-level detail inside a component."
+options = [
+  { text = "Architecture is about syntax; design is about semantics" },
+  { text = "Architecture covers the high-level, hard-to-change structural decisions; design covers localised implementation detail", correct = true },
+  { text = "Architecture is done by managers; design is done by developers" },
+  { text = "There is no difference; the terms are interchangeable" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of these is a `quality attribute` (an `-ility`) that architecture aims to enable?"
+explanation = "Maintainability, scalability, testability, reliability, and security are quality attributes that a good architecture is meant to make achievable."
+options = [
+  { text = "Indentation style" },
+  { text = "Maintainability", correct = true },
+  { text = "The choice of variable names" },
+  { text = "The number of code comments" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is recording the reasoning behind big decisions valuable?"
+explanation = "Architecture is an ongoing set of decisions, not a one-off phase. Recording the why (e.g. in an ADR) preserves the trade-off context."
+options = [
+  { text = "It is required by the UML standard" },
+  { text = "Architecture is a set of decisions you revisit, so capturing the `why` helps future maintainers understand the trade-offs", correct = true },
+  { text = "It makes the code run faster" },
+  { text = "It removes the need for any testing" },
+]
+
+[[lessons]]
+title = "UML essentials — class diagrams"
+type = "text"
+duration = "12 min"
+body = "02-uml-essentials-class-diagrams.md"
+
+[[lessons]]
+title = "Quiz: UML essentials — class diagrams"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a UML class diagram, what does a filled (solid) diamond represent?"
+explanation = "A filled diamond is composition: the part is owned by the whole and dies with it (e.g. an `Order` owns its `OrderLine`s). A hollow diamond is aggregation (shared lifecycle)."
+options = [
+  { text = "Inheritance" },
+  { text = "Composition - an owned `has-a` with shared lifecycle ending", correct = true },
+  { text = "A simple association" },
+  { text = "Interface realisation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which relationship means `is-a` and uses a hollow triangle arrowhead?"
+explanation = "Inheritance/generalisation expresses an `is-a` relationship and is drawn with a hollow triangle pointing at the parent class."
+options = [
+  { text = "Aggregation" },
+  { text = "Association" },
+  { text = "Inheritance (generalisation)", correct = true },
+  { text = "Composition" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the multiplicity `1..*` on an association end mean?"
+explanation = "`1..*` means one or more. `0..*` (or `*`) is zero or more, `0..1` is zero or one, and `1` is exactly one."
+options = [
+  { text = "Exactly one" },
+  { text = "Zero or one" },
+  { text = "One or more", correct = true },
+  { text = "Zero or more" },
+]
+
+[[lessons]]
+title = "UML behavior — use-case & sequence diagrams"
+type = "text"
+duration = "11 min"
+body = "04-uml-behavior-use-case-sequence-diagrams.md"
+
+[[lessons]]
+title = "Quiz: UML behavior — use-case & sequence diagrams"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a use-case diagram primarily capture?"
+explanation = "A use-case diagram captures functional scope: the actors (users/external systems) and the use cases (goals) they pursue. It is a scope tool, not a design."
+options = [
+  { text = "The order of method calls between objects" },
+  { text = "The actors and the goals (use cases) the system supports", correct = true },
+  { text = "The database tables and their columns" },
+  { text = "The deployment topology of servers" },
+]
+
+[[lessons.quiz]]
+prompt = "On a sequence diagram, what is shown along the vertical axis?"
+explanation = "A sequence diagram orders messages over time, top to bottom, along each object's lifeline - it shows who calls whom and in what order."
+options = [
+  { text = "Class inheritance depth" },
+  { text = "Time - messages are ordered from top to bottom", correct = true },
+  { text = "Memory usage" },
+  { text = "Network bandwidth" },
+]
+
+[[lessons.quiz]]
+prompt = "Which UML diagram best models a single object moving through allowed states and transitions?"
+explanation = "A state machine diagram captures an object's lifecycle: its states and the transitions allowed between them (e.g. `Pending -> Paid -> Shipped`)."
+options = [
+  { text = "Class diagram" },
+  { text = "Use-case diagram" },
+  { text = "State machine (state) diagram", correct = true },
+  { text = "Component diagram" },
+]
+
+[[lessons]]
+title = "Design principles & best practices"
+type = "text"
+duration = "12 min"
+body = "06-design-principles-best-practices.md"
+
+[[lessons]]
+title = "Quiz: Design principles & best practices"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the `D` in SOLID (Dependency Inversion) advise?"
+explanation = "Dependency Inversion says high-level policy should depend on an abstraction (interface), and details should implement it - so concrete classes can be swapped without changing the policy."
+options = [
+  { text = "Always duplicate code for safety" },
+  { text = "Depend on abstractions, not on concrete implementations", correct = true },
+  { text = "Make every class a singleton" },
+  { text = "Avoid using interfaces entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the goal expressed by `loose coupling, high cohesion`?"
+explanation = "Loose coupling = few inter-module dependencies; high cohesion = the things inside a module belong together. Together they make systems easier to change."
+options = [
+  { text = "Modules depend heavily on each other but do unrelated things" },
+  { text = "Modules depend little on each other, and each module's contents are closely related", correct = true },
+  { text = "All code lives in one large class" },
+  { text = "Every function is duplicated across modules" },
+]
+
+[[lessons.quiz]]
+prompt = "Which principle warns against building features for an imagined future need?"
+explanation = "YAGNI advises against speculative generality - build what is needed now. DRY targets duplication, and KISS targets unnecessary complexity."
+options = [
+  { text = "DRY" },
+  { text = "YAGNI - You Aren't Gonna Need It", correct = true },
+  { text = "Liskov Substitution" },
+  { text = "Single Responsibility" },
+]
+
+[[lessons]]
+title = "Layered (n-tier) architecture"
+type = "text"
+duration = "10 min"
+body = "08-layered-n-tier-architecture.md"
+
+[[lessons]]
+title = "Quiz: Layered (n-tier) architecture"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a classic layered architecture, which way do dependencies point?"
+explanation = "In layered architecture dependencies point downward: presentation -> application -> domain -> infrastructure. Higher layers never reach up."
+options = [
+  { text = "Each layer depends on the layer above it" },
+  { text = "Each layer depends only on the layer below it", correct = true },
+  { text = "Every layer depends on every other layer" },
+  { text = "Layers have no dependencies at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the `sinkhole` anti-pattern in layered architecture?"
+explanation = "The sinkhole/architecture-sinkhole anti-pattern is when layers merely forward calls without adding logic - a sign a layer may not earn its place."
+options = [
+  { text = "A layer that caches too aggressively" },
+  { text = "Requests passing straight through layers that add no value, only delegating", correct = true },
+  { text = "A layer that is missing entirely" },
+  { text = "Two layers that share a database" },
+]
+
+[[lessons.quiz]]
+prompt = "Which layer holds the core business rules and entities?"
+explanation = "The domain (business) layer is the heart of the system - the rules and entities. Presentation handles I/O and infrastructure handles persistence and external services."
+options = [
+  { text = "Presentation layer" },
+  { text = "Domain / business layer", correct = true },
+  { text = "Infrastructure layer" },
+  { text = "The web server" },
+]
+
+[[lessons]]
+title = "The MVC pattern"
+type = "text"
+duration = "11 min"
+body = "10-the-mvc-pattern.md"
+
+[[lessons]]
+title = "Quiz: The MVC pattern"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In MVC, what is the Controller's responsibility?"
+explanation = "The controller is the glue: it handles user input, tells the model to update, and chooses the view. The model holds rules/data; the view renders."
+options = [
+  { text = "Holding the business rules and data" },
+  { text = "Handling input, updating the model, and selecting the view to render", correct = true },
+  { text = "Rendering the final HTML markup" },
+  { text = "Storing rows in the database directly" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does MVC keep the View free of business logic?"
+explanation = "Separating presentation from business rules lets you restyle the view without touching logic, test the model without a browser, and reuse one model across many views."
+options = [
+  { text = "Because views cannot contain any code at all" },
+  { text = "So presentation can change independently and the model can be tested without a UI", correct = true },
+  { text = "Because the view is compiled separately" },
+  { text = "To make the controller larger" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the `fat controller` smell, and the recommended fix?"
+explanation = "Controllers should stay thin. When they grow business rules, move that logic into the model (or a service the model uses) to keep concerns separated."
+options = [
+  { text = "A controller with too few methods; add more" },
+  { text = "A controller that accumulates business logic; push that logic down into the model or a service", correct = true },
+  { text = "A controller that renders HTML; that is correct and fine" },
+  { text = "A controller written in the wrong language" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which statement about architecture vs. design is correct?"
+explanation = "Architecture is about significant, structural, hard-to-reverse decisions and trade-offs; design handles lower-level, more changeable implementation detail."
+options = [
+  { text = "Design decisions are always harder to reverse than architectural ones" },
+  { text = "Architectural decisions are the structural, hard-to-change ones; design is more localised detail", correct = true },
+  { text = "Architecture only concerns the database schema" },
+  { text = "Design covers technology choices like the message broker" },
+]
+
+[[lessons.quiz]]
+prompt = "A hollow diamond on a UML class diagram denotes which relationship?"
+explanation = "A hollow diamond is aggregation - a `has-a` where the part has an independent lifecycle. A filled diamond is composition (owned lifecycle)."
+options = [
+  { text = "Composition (owned, dies with the whole)" },
+  { text = "Aggregation (shared lifecycle, part can outlive the whole)", correct = true },
+  { text = "Inheritance" },
+  { text = "Interface realisation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which UML diagram shows objects exchanging messages over time?"
+explanation = "A sequence diagram is an interaction diagram: lifelines exchange messages ordered top-to-bottom in time, ideal for reasoning about collaborations."
+options = [
+  { text = "Class diagram" },
+  { text = "Sequence diagram", correct = true },
+  { text = "Use-case diagram" },
+  { text = "Package diagram" },
+]
+
+[[lessons.quiz]]
+prompt = "Which SOLID principle says `a class should have one reason to change`?"
+explanation = "Single Responsibility: a class should do one thing, so it has a single reason to change. This drives high cohesion."
+options = [
+  { text = "Open/Closed Principle" },
+  { text = "Single Responsibility Principle", correct = true },
+  { text = "Liskov Substitution Principle" },
+  { text = "Interface Segregation Principle" },
+]
+
+[[lessons.quiz]]
+prompt = "In layered architecture, where should business rules live?"
+explanation = "Business rules belong in the domain layer - the heart of the system - so they are not coupled to the UI or to persistence concerns."
+options = [
+  { text = "In the presentation layer" },
+  { text = "In the domain/business layer", correct = true },
+  { text = "In the infrastructure layer" },
+  { text = "Spread evenly across all layers" },
+]
+
+[[lessons.quiz]]
+prompt = "Which mapping of MVC responsibilities is correct?"
+explanation = "Model = data and rules; View = presentation/rendering; Controller = input handling and coordination between model and view."
+options = [
+  { text = "Model renders HTML; View stores data; Controller holds rules" },
+  { text = "Model holds data/rules; View renders presentation; Controller handles input and coordinates", correct = true },
+  { text = "Model handles input; Controller renders; View holds the database" },
+  { text = "All three do the same job for redundancy" },
+]

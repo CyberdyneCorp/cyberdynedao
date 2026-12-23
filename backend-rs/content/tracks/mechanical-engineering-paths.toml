@@ -1,0 +1,320 @@
+[[paths]]
+slug = "mechanical-foundations"
+title = "Mechanical Foundations"
+description = "The classical mechanical engineering backbone: statics, dynamics and mechanics of materials; thermodynamics, fluids and heat transfer; materials, manufacturing, machine design and mechanisms."
+moduleSlugs = ["me-engineering-statics", "me-engineering-dynamics", "me-mechanics-of-materials", "me-engineering-graphics-cad", "me-engineering-thermodynamics", "me-fluid-mechanics", "me-heat-transfer", "me-materials-science", "me-manufacturing-processes", "me-additive-manufacturing", "me-machine-design", "me-kinematics-of-machinery", "me-mechanical-vibrations"]
+estimatedTime = "24-32 weeks"
+icon = "📐"
+
+[[paths]]
+slug = "mechatronics-robotics"
+title = "Mechatronics & Robotics"
+description = "Simulating, sensing, actuating and controlling mechanical systems: FEA and CFD, multibody and parametric CAE, mechatronics, fluid power and industrial robot manipulators."
+moduleSlugs = ["me-finite-element-analysis", "me-computational-fluid-dynamics", "me-multibody-dynamics", "me-cad-cae-parametric", "me-mechatronics", "me-actuators-motion-systems", "me-hydraulics-pneumatics", "me-robot-manipulators"]
+estimatedTime = "14-20 weeks"
+icon = "🤖"
+
+[[paths]]
+slug = "generative-design-ai"
+title = "Generative Design & AI"
+description = "Optimisation and AI that generate organic, manufacturable geometry: design and topology optimisation, ML surrogates, generative design and an end-to-end AI-optimised organic part capstone."
+moduleSlugs = ["me-design-optimization", "me-topology-optimization", "me-ml-for-engineering", "me-generative-design", "me-ai-organic-shapes", "me-capstone-generative-mechanical-design"]
+estimatedTime = "10-16 weeks"
+icon = "✨"
+
+[[modules]]
+slug = "me-engineering-statics"
+title = "Engineering Statics"
+category = "Engineering Mechanics"
+level = "Beginner"
+duration = "4-6 hr"
+icon = "📐"
+description = "Forces, moments, equilibrium, trusses, friction and second moments of area."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["engineering-statics-basics", "engineering-statics-intermediate", "engineering-statics-advanced"]
+
+[[modules]]
+slug = "me-engineering-dynamics"
+title = "Engineering Dynamics"
+category = "Engineering Mechanics"
+level = "Beginner"
+duration = "4-6 hr"
+icon = "🏃"
+description = "Kinematics and kinetics of particles and rigid bodies; energy and momentum."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["engineering-dynamics-basics", "engineering-dynamics-intermediate", "engineering-dynamics-advanced"]
+
+[[modules]]
+slug = "me-mechanics-of-materials"
+title = "Mechanics of Materials"
+category = "Engineering Mechanics"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🔩"
+description = "Stress, strain, torsion, bending, deflection, buckling and failure."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["mechanics-of-materials-basics", "mechanics-of-materials-intermediate", "mechanics-of-materials-advanced"]
+
+[[modules]]
+slug = "me-engineering-graphics-cad"
+title = "Engineering Graphics, GD&T & CAD"
+category = "Design & CAD"
+level = "Beginner"
+duration = "4-6 hr"
+icon = "✏️"
+description = "Projection, dimensioning, tolerancing and parametric solid modelling."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["engineering-graphics-cad-basics", "engineering-graphics-cad-intermediate", "engineering-graphics-cad-advanced"]
+
+[[modules]]
+slug = "me-engineering-thermodynamics"
+title = "Engineering Thermodynamics"
+category = "Thermal & Fluids"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🔥"
+description = "Energy, the laws, entropy and power/refrigeration cycles."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["engineering-thermodynamics-basics", "engineering-thermodynamics-intermediate", "engineering-thermodynamics-advanced"]
+
+[[modules]]
+slug = "me-fluid-mechanics"
+title = "Fluid Mechanics"
+category = "Thermal & Fluids"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🌊"
+description = "Hydrostatics, Bernoulli, Navier-Stokes, pipe flow and drag."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["fluid-mechanics-basics", "fluid-mechanics-intermediate", "fluid-mechanics-advanced"]
+
+[[modules]]
+slug = "me-heat-transfer"
+title = "Heat Transfer"
+category = "Thermal & Fluids"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🌡️"
+description = "Conduction, convection, radiation, fins and heat exchangers."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["heat-transfer-basics", "heat-transfer-intermediate", "heat-transfer-advanced"]
+
+[[modules]]
+slug = "me-materials-science"
+title = "Materials Science & Engineering"
+category = "Materials & Manufacturing"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🧱"
+description = "Structure-property relations, phase diagrams and selection."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["materials-science-basics", "materials-science-intermediate", "materials-science-advanced"]
+
+[[modules]]
+slug = "me-manufacturing-processes"
+title = "Manufacturing Processes"
+category = "Materials & Manufacturing"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🏭"
+description = "Casting, forming, machining, joining and design for manufacturing."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["manufacturing-processes-basics", "manufacturing-processes-intermediate", "manufacturing-processes-advanced"]
+
+[[modules]]
+slug = "me-additive-manufacturing"
+title = "Additive Manufacturing"
+category = "Materials & Manufacturing"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🖨️"
+description = "FFF/SLA/SLS/DMLS, design for AM, lattices and supports."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["additive-manufacturing-basics", "additive-manufacturing-intermediate", "additive-manufacturing-advanced"]
+
+[[modules]]
+slug = "me-machine-design"
+title = "Machine Design & Elements"
+category = "Machines & Mechanisms"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "⚙️"
+description = "Fatigue, shafts, bearings, gears, fasteners and springs."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["machine-design-basics", "machine-design-intermediate", "machine-design-advanced"]
+
+[[modules]]
+slug = "me-kinematics-of-machinery"
+title = "Kinematics & Dynamics of Machinery"
+category = "Machines & Mechanisms"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🔗"
+description = "Linkages, cams, gear trains, balancing and synthesis."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["kinematics-of-machinery-basics", "kinematics-of-machinery-intermediate", "kinematics-of-machinery-advanced"]
+
+[[modules]]
+slug = "me-mechanical-vibrations"
+title = "Mechanical Vibrations"
+category = "Machines & Mechanisms"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "📳"
+description = "Free/forced response, resonance, isolation and modal analysis."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["mechanical-vibrations-basics", "mechanical-vibrations-intermediate", "mechanical-vibrations-advanced"]
+
+[[modules]]
+slug = "me-finite-element-analysis"
+title = "Finite Element Analysis"
+category = "Computational (CAE)"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🕸️"
+description = "Weak form, elements, meshing, solving and validating structural/thermal models."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["finite-element-analysis-basics", "finite-element-analysis-intermediate", "finite-element-analysis-advanced"]
+
+[[modules]]
+slug = "me-computational-fluid-dynamics"
+title = "Computational Fluid Dynamics"
+category = "Computational (CAE)"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "💨"
+description = "Finite-volume discretisation, turbulence models and convergence."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["computational-fluid-dynamics-basics", "computational-fluid-dynamics-intermediate", "computational-fluid-dynamics-advanced"]
+
+[[modules]]
+slug = "me-multibody-dynamics"
+title = "Multibody Dynamics & Simulation"
+category = "Computational (CAE)"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🧩"
+description = "Joints, constraints and integration for moving assemblies and robots."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["multibody-dynamics-basics", "multibody-dynamics-intermediate", "multibody-dynamics-advanced"]
+
+[[modules]]
+slug = "me-cad-cae-parametric"
+title = "Parametric & Simulation-Driven Design"
+category = "Computational (CAE)"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🛠️"
+description = "Parametric models and closing the CAD-CAE loop for automation."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["cad-cae-parametric-basics", "cad-cae-parametric-intermediate", "cad-cae-parametric-advanced"]
+
+[[modules]]
+slug = "me-mechatronics"
+title = "Mechatronics"
+category = "Mechatronics"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🤖"
+description = "Integrating sensors, actuators, microcontrollers and control."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["mechatronics-basics", "mechatronics-intermediate", "mechatronics-advanced"]
+
+[[modules]]
+slug = "me-actuators-motion-systems"
+title = "Actuators & Motion Systems"
+category = "Mechatronics"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🔧"
+description = "DC/servo/stepper/BLDC motors, drives, gearboxes and motion profiling."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["actuators-motion-systems-basics", "actuators-motion-systems-intermediate", "actuators-motion-systems-advanced"]
+
+[[modules]]
+slug = "me-hydraulics-pneumatics"
+title = "Hydraulics & Pneumatics"
+category = "Mechatronics"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🛢️"
+description = "Fluid power: pumps, valves, cylinders, circuits and proportional control."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["hydraulics-pneumatics-basics", "hydraulics-pneumatics-intermediate", "hydraulics-pneumatics-advanced"]
+
+[[modules]]
+slug = "me-robot-manipulators"
+title = "Robot Manipulators & Industrial Robotics"
+category = "Robotics"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🦾"
+description = "Forward/inverse kinematics, Jacobians, dynamics and trajectory generation."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["robot-manipulators-basics", "robot-manipulators-intermediate", "robot-manipulators-advanced"]
+
+[[modules]]
+slug = "me-design-optimization"
+title = "Engineering Design Optimization"
+category = "Optimization"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "📈"
+description = "Objectives/constraints, gradient and gradient-free, multi-objective and surrogates."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["design-optimization-basics", "design-optimization-intermediate", "design-optimization-advanced"]
+
+[[modules]]
+slug = "me-topology-optimization"
+title = "Topology Optimization"
+category = "Optimization"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🔲"
+description = "SIMP, level-set and density methods; letting physics place material."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["topology-optimization-basics", "topology-optimization-intermediate", "topology-optimization-advanced"]
+
+[[modules]]
+slug = "me-ml-for-engineering"
+title = "Machine Learning for Engineering & Simulation"
+category = "AI / ML"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🧠"
+description = "Surrogate/ROM models, PINNs and ML-accelerated simulation."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["ml-for-engineering-basics", "ml-for-engineering-intermediate", "ml-for-engineering-advanced"]
+
+[[modules]]
+slug = "me-generative-design"
+title = "Generative Design & AI for CAD"
+category = "AI / ML"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "✨"
+description = "Goal-driven generation, design-space exploration and AI-assisted CAD."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["generative-design-basics", "generative-design-intermediate", "generative-design-advanced"]
+
+[[modules]]
+slug = "me-ai-organic-shapes"
+title = "AI-Driven Organic & Biomimetic Shapes"
+category = "AI / ML"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🌿"
+description = "Lattices, biomimicry and generative/diffusion models for print-ready geometry."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["ai-organic-shapes-basics", "ai-organic-shapes-intermediate", "ai-organic-shapes-advanced"]
+
+[[modules]]
+slug = "me-capstone-generative-mechanical-design"
+title = "Capstone: AI-Optimised Organic Part"
+category = "Capstone"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🏆"
+description = "Model -> topology-optimise -> generate -> FEA-validate -> 3D print."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["capstone-generative-mechanical-design-basics", "capstone-generative-mechanical-design-intermediate", "capstone-generative-mechanical-design-advanced"]

@@ -1,0 +1,314 @@
+title = "Smart Grid, HVDC & Power Quality — Basics"
+description = "How electricity gets from generation through transmission and distribution to your loads, and what 'good' power actually means: voltage sags and swells, harmonics and total harmonic distortion, reactive power and power-factor correction, smart metering, demand response and grid codes. Interactive waveform and load-curve plots plus a smart-grid architecture diagram."
+level = "Beginner"
+
+[[lessons]]
+title = "The power grid today & the smart-grid vision"
+type = "text"
+duration = "10 min"
+body = "00-the-power-grid-today-the-smart-grid-vision.md"
+
+[[lessons]]
+title = "Quiz: The power grid today & the smart-grid vision"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The traditional grid flows power:"
+explanation = "Centralized one-directional flow."
+options = [
+  { text = "one way from central plants to loads", correct = true },
+  { text = "always two-way" },
+  { text = "only locally" },
+  { text = "backwards" },
+]
+
+[[lessons.quiz]]
+prompt = "The smart grid adds:"
+explanation = "Digital, bidirectional, sensor-rich."
+options = [
+  { text = "two-way power and information flow", correct = true },
+  { text = "fewer sensors" },
+  { text = "no communication" },
+  { text = "only more wires" },
+]
+
+[[lessons.quiz]]
+prompt = "A driver of the smart grid is:"
+explanation = "DER integration needs a smarter grid."
+options = [
+  { text = "integrating distributed/renewable generation", correct = true },
+  { text = "reducing all monitoring" },
+  { text = "removing meters" },
+  { text = "fixing voltage at zero" },
+]
+
+[[lessons]]
+title = "Power-quality fundamentals: sags, swells & interruptions"
+type = "text"
+duration = "11 min"
+body = "02-power-quality-fundamentals-sags-swells-interruptions.md"
+
+[[lessons]]
+title = "Quiz: Power-quality fundamentals: sags, swells & interruptions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A voltage sag is a:"
+explanation = "Brief undervoltage, often from faults/motor starts."
+options = [
+  { text = "short-duration drop in RMS voltage", correct = true },
+  { text = "permanent increase" },
+  { text = "frequency change" },
+  { text = "DC offset" },
+]
+
+[[lessons.quiz]]
+prompt = "A voltage swell is a:"
+explanation = "Brief overvoltage."
+options = [
+  { text = "short-duration rise in RMS voltage", correct = true },
+  { text = "permanent drop" },
+  { text = "harmonic" },
+  { text = "interruption" },
+]
+
+[[lessons.quiz]]
+prompt = "An interruption is:"
+explanation = "Voltage essentially zero."
+options = [
+  { text = "a complete loss of voltage for a period", correct = true },
+  { text = "a small ripple" },
+  { text = "a harmonic" },
+  { text = "a phase shift" },
+]
+
+[[lessons]]
+title = "Harmonics & total harmonic distortion"
+type = "text"
+duration = "11 min"
+body = "04-harmonics-total-harmonic-distortion.md"
+
+[[lessons]]
+title = "Quiz: Harmonics & total harmonic distortion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Harmonics are:"
+explanation = "Multiples of 50/60 Hz."
+options = [
+  { text = "integer-multiple frequency components of the fundamental", correct = true },
+  { text = "DC offsets" },
+  { text = "random noise only" },
+  { text = "phase shifts only" },
+]
+
+[[lessons.quiz]]
+prompt = "THD measures:"
+explanation = "Ratio of harmonic content to fundamental."
+options = [
+  { text = "the distortion relative to the fundamental", correct = true },
+  { text = "the average voltage" },
+  { text = "the frequency" },
+  { text = "the power factor only" },
+]
+
+[[lessons.quiz]]
+prompt = "A major source of harmonics is:"
+explanation = "Rectifiers/drives inject harmonics."
+options = [
+  { text = "nonlinear loads (power electronics)", correct = true },
+  { text = "pure resistors" },
+  { text = "incandescent bulbs only" },
+  { text = "open circuits" },
+]
+
+[[lessons]]
+title = "Reactive power & power-factor correction"
+type = "text"
+duration = "11 min"
+body = "06-reactive-power-power-factor-correction.md"
+
+[[lessons]]
+title = "Quiz: Reactive power & power-factor correction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Reactive power is associated with:"
+explanation = "Exchanged, not consumed, by L and C."
+options = [
+  { text = "energy storage in inductance/capacitance", correct = true },
+  { text = "resistive heating only" },
+  { text = "DC only" },
+  { text = "harmonics only" },
+]
+
+[[lessons.quiz]]
+prompt = "Power-factor correction commonly adds:"
+explanation = "Capacitors supply reactive power locally."
+options = [
+  { text = "capacitors to offset inductive load", correct = true },
+  { text = "more inductors" },
+  { text = "resistors" },
+  { text = "fuses" },
+]
+
+[[lessons.quiz]]
+prompt = "A low power factor causes:"
+explanation = "More current is drawn, raising losses."
+options = [
+  { text = "higher current and losses for the same real power", correct = true },
+  { text = "lower current" },
+  { text = "no effect" },
+  { text = "higher frequency" },
+]
+
+[[lessons]]
+title = "Smart metering & demand response"
+type = "text"
+duration = "10 min"
+body = "08-smart-metering-demand-response.md"
+
+[[lessons]]
+title = "Quiz: Smart metering & demand response"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A smart meter provides:"
+explanation = "Detailed, communicating metering."
+options = [
+  { text = "two-way, interval consumption data", correct = true },
+  { text = "one annual reading only" },
+  { text = "no data" },
+  { text = "voltage only" },
+]
+
+[[lessons.quiz]]
+prompt = "Demand response aims to:"
+explanation = "Adjust demand to grid conditions/price."
+options = [
+  { text = "shift/reduce load at peak times", correct = true },
+  { text = "always increase load" },
+  { text = "ignore price" },
+  { text = "disconnect everyone" },
+]
+
+[[lessons.quiz]]
+prompt = "Demand response benefits the grid by:"
+explanation = "Flattens the load curve."
+options = [
+  { text = "reducing peak stress and cost", correct = true },
+  { text = "raising peaks" },
+  { text = "removing meters" },
+  { text = "fixing frequency at zero" },
+]
+
+[[lessons]]
+title = "Grid codes & interconnection basics"
+type = "text"
+duration = "10 min"
+body = "10-grid-codes-interconnection-basics.md"
+
+[[lessons]]
+title = "Quiz: Grid codes & interconnection basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Grid codes specify:"
+explanation = "Connection/operation requirements."
+options = [
+  { text = "technical rules for connecting to the grid", correct = true },
+  { text = "cable colors" },
+  { text = "billing rates only" },
+  { text = "paint" },
+]
+
+[[lessons.quiz]]
+prompt = "A modern grid-code requirement for renewables is:"
+explanation = "Stay connected through disturbances."
+options = [
+  { text = "fault ride-through", correct = true },
+  { text = "disconnection at any disturbance" },
+  { text = "no monitoring" },
+  { text = "fixed output only" },
+]
+
+[[lessons.quiz]]
+prompt = "Interconnection studies assess:"
+explanation = "Ensure safe, stable connection."
+options = [
+  { text = "impact of a new generator on the grid", correct = true },
+  { text = "the paint" },
+  { text = "the building height" },
+  { text = "the staff size" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Traditional grid flow is:"
+explanation = "Centralized."
+options = [
+  { text = "one-way", correct = true },
+  { text = "two-way" },
+  { text = "local only" },
+  { text = "backwards" },
+]
+
+[[lessons.quiz]]
+prompt = "A voltage sag is:"
+explanation = "Brief undervoltage."
+options = [
+  { text = "a short RMS drop", correct = true },
+  { text = "a rise" },
+  { text = "a harmonic" },
+  { text = "DC" },
+]
+
+[[lessons.quiz]]
+prompt = "THD measures:"
+explanation = "Distortion ratio."
+options = [
+  { text = "harmonic distortion vs fundamental", correct = true },
+  { text = "average voltage" },
+  { text = "frequency" },
+  { text = "PF only" },
+]
+
+[[lessons.quiz]]
+prompt = "PF correction adds:"
+explanation = "Offset inductive load."
+options = [
+  { text = "capacitors", correct = true },
+  { text = "inductors" },
+  { text = "resistors" },
+  { text = "fuses" },
+]
+
+[[lessons.quiz]]
+prompt = "Demand response aims to:"
+explanation = "Flatten demand."
+options = [
+  { text = "shift/reduce peak load", correct = true },
+  { text = "increase load" },
+  { text = "ignore price" },
+  { text = "disconnect all" },
+]
+
+[[lessons.quiz]]
+prompt = "Grid codes specify:"
+explanation = "Technical requirements."
+options = [
+  { text = "connection rules", correct = true },
+  { text = "cable color" },
+  { text = "billing" },
+  { text = "paint" },
+]

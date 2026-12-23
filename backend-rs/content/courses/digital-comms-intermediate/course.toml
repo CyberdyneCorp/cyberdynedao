@@ -1,0 +1,304 @@
+title = "Digital Communications & Coding Theory -- Intermediate: Modulation & Information Theory"
+description = "Higher-order modulation and the limits of communication: M-ary/QAM and Gray coding, BER vs SNR and the power-bandwidth tradeoff, entropy and mutual information and the Shannon capacity bound, source coding (Huffman), and channel impairments (fading, equalization, synchronization) -- dual MATLAB/Python, interactive plots, and a runnable QAM BER / Shannon-capacity lab."
+level = "Intermediate"
+
+[[lessons]]
+title = "M-ary and quadrature modulation"
+type = "text"
+duration = "12 min"
+body = "00-m-ary-and-quadrature-modulation.md"
+
+[[lessons]]
+title = "Quiz: M-ary and quadrature modulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many bits per symbol does an M-ary scheme carry?"
+explanation = "An M-ary scheme carries log2(M) bits per symbol, so 16-QAM carries 4 bits."
+options = [
+  { text = "M bits per symbol" },
+  { text = "log2(M) bits per symbol", correct = true },
+  { text = "sqrt(M) bits per symbol" },
+  { text = "M/2 bits per symbol" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Gray coding achieve in the bit-to-symbol mapping?"
+explanation = "Gray coding assigns bit patterns so adjacent symbols differ in one bit, so the most likely error flips only one bit."
+options = [
+  { text = "It packs more points into the constellation" },
+  { text = "It makes adjacent symbols differ in exactly one bit", correct = true },
+  { text = "It spreads points evenly around a circle" },
+  { text = "It increases the bits per symbol" },
+]
+
+[[lessons.quiz]]
+prompt = "How does QAM differ from M-PSK in arranging constellation points?"
+explanation = "QAM uses a grid of points varying both amplitude and phase, while M-PSK spreads points evenly around a circle."
+options = [
+  { text = "QAM uses a grid varying both amplitude and phase", correct = true },
+  { text = "QAM spreads points evenly around a circle" },
+  { text = "QAM varies only the phase" },
+  { text = "QAM varies only the amplitude" },
+]
+
+[[lessons]]
+title = "Performance over channels"
+type = "text"
+duration = "12 min"
+body = "02-performance-over-channels.md"
+
+[[lessons]]
+title = "Quiz: Performance over channels"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the bandwidth efficiency eta of an M-ary scheme (before pulse shaping)?"
+explanation = "Bandwidth efficiency is eta = log2(M) bits/s/Hz before pulse-shaping overhead."
+options = [
+  { text = "eta = M bits/s/Hz" },
+  { text = "eta = log2(M) bits/s/Hz", correct = true },
+  { text = "eta = sqrt(M) bits/s/Hz" },
+  { text = "eta = M/2 bits/s/Hz" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do denser constellations need more Eb/N0 to hit the same BER?"
+explanation = "Higher-order QAM points sit closer together, so they need more Eb/N0 to reach the same BER."
+options = [
+  { text = "Their points sit closer together", correct = true },
+  { text = "They carry fewer bits per symbol" },
+  { text = "They use more bandwidth" },
+  { text = "They have no waterfall curve" },
+]
+
+[[lessons.quiz]]
+prompt = "Which strategy fits a power-limited regime such as deep space or IoT?"
+explanation = "Power-limited links (Voyager, LoRa, NB-IoT) use low-order modulation plus heavy coding."
+options = [
+  { text = "High-order QAM" },
+  { text = "Low-order modulation plus heavy coding", correct = true },
+  { text = "Maximize bits/s/Hz with dense modulation" },
+  { text = "256-QAM with no coding" },
+]
+
+[[lessons]]
+title = "Information theory"
+type = "text"
+duration = "13 min"
+body = "04-information-theory.md"
+
+[[lessons]]
+title = "Quiz: Information theory"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the entropy H(X) of a source represent?"
+explanation = "Entropy H(X) = -sum p_i log2 p_i is the average information per symbol in bits."
+options = [
+  { text = "The maximum channel rate" },
+  { text = "The average information per symbol, in bits", correct = true },
+  { text = "The signal-to-noise ratio" },
+  { text = "The bandwidth in Hz" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the Shannon capacity of an AWGN channel of bandwidth B and ratio S/N?"
+explanation = "The Shannon capacity bound is C = B log2(1 + S/N) bits/s, the maximum error-free rate."
+options = [
+  { text = "C = B log2(1 + S/N)", correct = true },
+  { text = "C = B (S/N)" },
+  { text = "C = log2(B + S/N)" },
+  { text = "C = B + log2(S/N)" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Shannon capacity grow with bandwidth versus power?"
+explanation = "Capacity grows linearly with bandwidth but only logarithmically with power."
+options = [
+  { text = "Linearly with bandwidth, logarithmically with power", correct = true },
+  { text = "Logarithmically with bandwidth, linearly with power" },
+  { text = "Linearly with both" },
+  { text = "Logarithmically with both" },
+]
+
+[[lessons]]
+title = "Source coding"
+type = "text"
+duration = "11 min"
+body = "06-source-coding.md"
+
+[[lessons]]
+title = "Quiz: Source coding"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the prefix property required for variable-length codes?"
+explanation = "The prefix property means no codeword is a prefix of another, so a stream decodes unambiguously without separators."
+options = [
+  { text = "Every codeword has the same length" },
+  { text = "No codeword is a prefix of another", correct = true },
+  { text = "All codewords start with the same bit" },
+  { text = "Codewords are separated by markers" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Huffman's algorithm build the optimal prefix code?"
+explanation = "Huffman repeatedly merges the two least-likely symbols into a binary tree to build the optimal prefix code."
+options = [
+  { text = "By dividing the message by a generator polynomial" },
+  { text = "By repeatedly merging the two least-likely symbols into a tree", correct = true },
+  { text = "By replacing repeats with back-references" },
+  { text = "By counting runs of repeated symbols" },
+]
+
+[[lessons.quiz]]
+prompt = "Which compression method replaces repeats with back-references?"
+explanation = "LZ77 / LZ78 replace repeats with back-references and are used in gzip, PNG, and ZIP."
+options = [
+  { text = "Huffman coding" },
+  { text = "Arithmetic / range coding" },
+  { text = "LZ77 / LZ78", correct = true },
+  { text = "Run-length encoding" },
+]
+
+[[lessons]]
+title = "Channel impairments"
+type = "text"
+duration = "12 min"
+body = "08-channel-impairments.md"
+
+[[lessons]]
+title = "Quiz: Channel impairments"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What causes fading on a real wireless link?"
+explanation = "A signal reaches the receiver via many paths that add with different delays and phases, sometimes destructively, producing fading."
+options = [
+  { text = "Many paths add with different delays and phases, sometimes destructively", correct = true },
+  { text = "The transmitter switches off periodically" },
+  { text = "The entropy of the source increases" },
+  { text = "The cyclic prefix is removed" },
+]
+
+[[lessons.quiz]]
+prompt = "What does an equalizer do to a frequency-selective channel?"
+explanation = "An equalizer estimates the channel and applies its inverse so the eye reopens, undoing ISI."
+options = [
+  { text = "It estimates the channel and applies its inverse to reopen the eye", correct = true },
+  { text = "It compresses the source to its entropy" },
+  { text = "It spreads the signal across more bandwidth" },
+  { text = "It adds parity bits for error correction" },
+]
+
+[[lessons.quiz]]
+prompt = "Which synchronization type aligns the frequency and phase of the carrier?"
+explanation = "Carrier sync aligns the frequency and phase of the carrier using a PLL or Costas loop."
+options = [
+  { text = "Carrier sync, using a PLL or Costas loop", correct = true },
+  { text = "Symbol/timing sync, using early-late" },
+  { text = "Frame sync, using a known preamble" },
+  { text = "Doppler sync, using an FFT" },
+]
+
+[[lessons]]
+title = "Lab: QAM BER curves & the Shannon bound"
+type = "code"
+duration = "13 min"
+body = "10-lab-qam-ber-curves-the-shannon-bound.md"
+
+[[lessons]]
+title = "Quiz: Lab: QAM BER curves & the Shannon bound"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, why does 16-QAM show a worse BER than QPSK at 10 dB?"
+explanation = "The lab prints that 16-QAM BER at 10 dB is worse because it is a denser constellation."
+options = [
+  { text = "It is a denser constellation", correct = true },
+  { text = "It carries fewer bits per symbol" },
+  { text = "It uses no Gray mapping" },
+  { text = "It uses a wider bandwidth" },
+]
+
+[[lessons.quiz]]
+prompt = "What Eb/N0 floor does the lab mark as the Shannon limit?"
+explanation = "The lab draws a line at -1.59 dB: no scheme works below this Eb/N0 floor."
+options = [
+  { text = "0 dB" },
+  { text = "-1.59 dB", correct = true },
+  { text = "10 dB" },
+  { text = "-3 dB" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lab suggest getting the QAM theory curves directly in MATLAB?"
+explanation = "The lab notes that the MATLAB way is berawgn(EbN0, 'qam', M), which gives the theory curves directly."
+options = [
+  { text = "Use berawgn(EbN0, 'qam', M)", correct = true },
+  { text = "Use the FFT of the received samples" },
+  { text = "Use a Huffman tree" },
+  { text = "Use a zero-forcing equalizer" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many bits per symbol does 256-QAM carry?"
+explanation = "256-QAM carries log2(256) = 8 bits per symbol."
+options = [
+  { text = "6 bits/symbol" },
+  { text = "8 bits/symbol", correct = true },
+  { text = "4 bits/symbol" },
+  { text = "10 bits/symbol" },
+]
+
+[[lessons.quiz]]
+prompt = "Which choice correctly states the Shannon capacity bound?"
+explanation = "The Shannon capacity bound for an AWGN channel is C = B log2(1 + S/N) bits/s."
+options = [
+  { text = "C = B log2(1 + S/N)", correct = true },
+  { text = "C = B log2(S/N)" },
+  { text = "C = log2(1 + B S/N)" },
+  { text = "C = B (1 + S/N)" },
+]
+
+[[lessons.quiz]]
+prompt = "For the source with probabilities 0.5, 0.25, 0.125, 0.125, what is the entropy?"
+explanation = "H = 0.5(1) + 0.25(2) + 0.125(3) + 0.125(3) = 1.75 bits/symbol, matching the Huffman average length."
+options = [
+  { text = "2.0 bits/symbol" },
+  { text = "1.75 bits/symbol", correct = true },
+  { text = "1.0 bits/symbol" },
+  { text = "3.0 bits/symbol" },
+]
+
+[[lessons.quiz]]
+prompt = "What gives OFDM its per-subcarrier flat-channel advantage against fading?"
+explanation = "OFDM sends many narrow subcarriers in parallel, each so narrow that its own channel looks flat, sidestepping frequency-selective fading."
+options = [
+  { text = "Sending many narrow subcarriers, each seeing a flat channel", correct = true },
+  { text = "Sending one wideband carrier with heavy coding" },
+  { text = "Spreading the signal over a Tanner graph" },
+  { text = "Removing the carrier sync stage" },
+]
+
+[[lessons.quiz]]
+prompt = "Which modulation strategy suits a bandwidth-limited urban cellular or cable link?"
+explanation = "Bandwidth-limited links (5G mid-band, DOCSIS) crank QAM as high as the SNR allows."
+options = [
+  { text = "High-order QAM such as 256-QAM", correct = true },
+  { text = "Low-order modulation with heavy coding" },
+  { text = "Spread spectrum at low order" },
+  { text = "BPSK with maximum redundancy" },
+]

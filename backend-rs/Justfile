@@ -1,0 +1,53 @@
+# Cyberdyne backend tasks: https://just.systems
+
+set dotenv-load := true
+
+database := env("TEST_DATABASE_URL", "postgresql://cyberdyne:cyberdyne@localhost:5433/cyberdyne")
+
+default:
+    @just --list
+
+# Run the API on port 8000
+dev:
+    cargo run -p cyberdyne-server -- serve
+
+# Start the local Postgres and wait until it is healthy
+db-up:
+    docker compose -f compose.dev.yaml up -d --wait postgres
+
+# Stop the local Postgres, keeping its data
+db-down:
+    docker compose -f compose.dev.yaml stop postgres
+
+# Delete the local database and create it again (destructive)
+db-reset:
+    docker compose -f compose.dev.yaml down -v
+    just db-up db-migrate
+
+# Apply pending migrations
+db-migrate:
+    cargo run -p cyberdyne-server -- migrate
+
+# Reconcile the Academy catalogue with content/
+seed:
+    cargo run -p cyberdyne-server -- seed
+
+# Run the tests that need no database
+test *args:
+    cargo test --workspace {{args}}
+
+# Run every test; each one creates its own database on the local Postgres
+test-all *args:
+    TEST_DATABASE_URL={{database}} cargo test --workspace -- --include-ignored --skip live_ {{args}}
+
+lint:
+    cargo clippy --workspace --all-targets --locked -- -D warnings
+
+fmt:
+    cargo fmt --all
+
+fmt-check:
+    cargo fmt --all --check
+
+# Everything CI runs
+check: fmt-check lint test-all

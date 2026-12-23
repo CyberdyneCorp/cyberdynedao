@@ -1,0 +1,273 @@
+title = "Molecular Modeling & Visualization — Advanced"
+description = "State-of-the-art and applied molecular modeling. We cover homology and comparative modeling, AI structure prediction with AlphaFold and RoseTTAFold, loop and side-chain modeling and refinement, full system preparation for molecular dynamics, and structure-based and generative AI approaches to design. Interactive plots and pipeline diagrams throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "Homology and comparative modeling"
+type = "text"
+duration = "12 min"
+body = "00-homology-and-comparative-modeling.md"
+
+[[lessons]]
+title = "Quiz: Homology and comparative modeling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Homology modeling works because:"
+explanation = "Homologous proteins keep their fold even as sequence diverges."
+options = [
+  { text = "structure is more conserved than sequence", correct = true },
+  { text = "sequence is more conserved than structure" },
+  { text = "all proteins share one fold" },
+  { text = "templates are never needed" },
+]
+
+[[lessons.quiz]]
+prompt = "Which step most determines homology-model quality?"
+explanation = "Alignment errors propagate into the model, so it is the most critical step."
+options = [
+  { text = "the target-template alignment", correct = true },
+  { text = "the choice of viewer color" },
+  { text = "the file format" },
+  { text = "the screen resolution" },
+]
+
+[[lessons.quiz]]
+prompt = "The 'twilight zone' refers to sequence identity around:"
+explanation = "Below ~20-25% identity, alignments and thus models become unreliable."
+options = [
+  { text = "20-25 percent, where alignments become unreliable", correct = true },
+  { text = "90 percent, where models are perfect" },
+  { text = "100 percent identity" },
+  { text = "zero atoms" },
+]
+
+[[lessons]]
+title = "AI structure prediction: AlphaFold and beyond"
+type = "text"
+duration = "12 min"
+body = "02-ai-structure-prediction-alphafold-and-beyond.md"
+
+[[lessons]]
+title = "Quiz: AI structure prediction: AlphaFold and beyond"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A key input that gives AlphaFold2 its co-evolution signal is:"
+explanation = "Co-evolving residues in the MSA signal spatial contacts."
+options = [
+  { text = "a multiple sequence alignment (MSA)", correct = true },
+  { text = "a single sequence with no homologs" },
+  { text = "the crystallographic R-factor" },
+  { text = "a docking score" },
+]
+
+[[lessons.quiz]]
+prompt = "pLDDT in AlphaFold reports:"
+explanation = "pLDDT is a per-residue confidence; PAE captures inter-domain confidence."
+options = [
+  { text = "per-residue confidence", correct = true },
+  { text = "the binding affinity" },
+  { text = "the solvent box size" },
+  { text = "the partial charge" },
+]
+
+[[lessons.quiz]]
+prompt = "ESMFold differs from AlphaFold2 mainly in that it:"
+explanation = "ESMFold predicts from a single sequence via a language model, without building an MSA."
+options = [
+  { text = "uses a protein language model and needs no MSA", correct = true },
+  { text = "requires X-ray data" },
+  { text = "uses an explicit force field only" },
+  { text = "cannot predict any structure" },
+]
+
+[[lessons]]
+title = "Loop modeling, side chains and refinement"
+type = "text"
+duration = "11 min"
+body = "04-loop-modeling-side-chains-and-refinement.md"
+
+[[lessons]]
+title = "Quiz: Loop modeling, side chains and refinement"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Loops are hard to model because:"
+explanation = "Insertions/deletions lack a template and explore a large conformational space."
+options = [
+  { text = "they often have no template and large conformational space", correct = true },
+  { text = "they are always identical to the template" },
+  { text = "they contain no atoms" },
+  { text = "they never carry function" },
+]
+
+[[lessons.quiz]]
+prompt = "Side-chain placement typically uses:"
+explanation = "Tools like SCWRL4 place rotamers from a backbone-dependent (Dunbrack) library."
+options = [
+  { text = "a backbone-dependent rotamer library", correct = true },
+  { text = "Particle Mesh Ewald" },
+  { text = "the Henderson-Hasselbalch equation" },
+  { text = "a multiple sequence alignment" },
+]
+
+[[lessons.quiz]]
+prompt = "Loop-prediction accuracy generally:"
+explanation = "Longer loops have far larger conformational spaces, lowering accuracy."
+options = [
+  { text = "decreases as loop length increases", correct = true },
+  { text = "increases as loop length increases" },
+  { text = "is independent of loop length" },
+  { text = "is always perfect" },
+]
+
+[[lessons]]
+title = "System preparation for molecular dynamics"
+type = "text"
+duration = "12 min"
+body = "06-system-preparation-for-molecular-dynamics.md"
+
+[[lessons]]
+title = "Quiz: System preparation for molecular dynamics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Solvating a system for MD typically means:"
+explanation = "Solvation surrounds the solute with explicit water (and ions) in a periodic box."
+options = [
+  { text = "placing the solute in a periodic box of explicit water", correct = true },
+  { text = "removing all atoms" },
+  { text = "rendering a cartoon view" },
+  { text = "running a BLAST search" },
+]
+
+[[lessons.quiz]]
+prompt = "Why add salt such as 0.15 M NaCl during preparation?"
+explanation = "Counter-ions neutralise the system and salt sets a realistic ionic strength."
+options = [
+  { text = "to neutralise charge and set physiological ionic strength", correct = true },
+  { text = "to break covalent bonds" },
+  { text = "to increase sequence identity" },
+  { text = "to change the file format" },
+]
+
+[[lessons.quiz]]
+prompt = "Equilibration before production MD usually proceeds as:"
+explanation = "Standard staging: minimize, heat with restraints, equilibrate NVT then NPT, then produce."
+options = [
+  { text = "minimize, heat, then NVT/NPT equilibration", correct = true },
+  { text = "production first, then minimize" },
+  { text = "only a single energy minimization" },
+  { text = "docking then virtual screening" },
+]
+
+[[lessons]]
+title = "Structure-based and generative design"
+type = "text"
+duration = "12 min"
+body = "08-structure-based-and-generative-design.md"
+
+[[lessons]]
+title = "Quiz: Structure-based and generative design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Molecular docking primarily:"
+explanation = "Docking (Vina, Glide, GOLD) generates and scores ligand poses in a pocket."
+options = [
+  { text = "poses and scores a ligand in a binding pocket", correct = true },
+  { text = "predicts protein secondary structure" },
+  { text = "aligns two sequences" },
+  { text = "computes a partition function" },
+]
+
+[[lessons.quiz]]
+prompt = "ProteinMPNN is used to:"
+explanation = "ProteinMPNN designs sequences for a fixed backbone; RFdiffusion generates backbones."
+options = [
+  { text = "design a sequence that folds to a given backbone", correct = true },
+  { text = "generate novel backbones from noise" },
+  { text = "compute X-ray resolution" },
+  { text = "solvate a system" },
+]
+
+[[lessons.quiz]]
+prompt = "Free-energy perturbation (FEP) is used in design to:"
+explanation = "FEP gives accurate relative binding free energies for lead optimization."
+options = [
+  { text = "compute accurate relative binding affinities", correct = true },
+  { text = "render molecular surfaces" },
+  { text = "assign protonation states" },
+  { text = "build the MSA" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Homology model accuracy is most strongly tied to:"
+explanation = "Higher target-template identity yields more accurate models."
+options = [
+  { text = "sequence identity to the template", correct = true },
+  { text = "the viewer used" },
+  { text = "the operating system" },
+  { text = "the file extension" },
+]
+
+[[lessons.quiz]]
+prompt = "AlphaFold2 predicts structure directly from sequence without:"
+explanation = "It learns from data rather than relying on an explicit force field."
+options = [
+  { text = "an explicit physics-based force field", correct = true },
+  { text = "any neural network" },
+  { text = "any training data" },
+  { text = "multiple sequence alignments" },
+]
+
+[[lessons.quiz]]
+prompt = "The hardest regions to model in a protein are usually:"
+explanation = "Cores copy well; loops and side chains are the difficult parts."
+options = [
+  { text = "loops and side chains", correct = true },
+  { text = "the conserved hydrophobic core" },
+  { text = "the alpha-helices copied from a template" },
+  { text = "the file header" },
+]
+
+[[lessons.quiz]]
+prompt = "A correct system-preparation order before production MD is:"
+explanation = "Preparation builds up from cleaning through equilibration before production."
+options = [
+  { text = "clean, protonate, solvate, add ions, minimize, equilibrate", correct = true },
+  { text = "production, then solvate, then clean" },
+  { text = "dock, then minimize, then clean" },
+  { text = "validate only, then produce" },
+]
+
+[[lessons.quiz]]
+prompt = "RFdiffusion is an example of:"
+explanation = "RFdiffusion generates new backbones; ProteinMPNN then designs sequences for them."
+options = [
+  { text = "a generative model for novel protein backbones", correct = true },
+  { text = "a docking scoring function" },
+  { text = "a partial-charge method" },
+  { text = "a sequence aligner" },
+]
+
+[[lessons.quiz]]
+prompt = "The honest design workflow ends with:"
+explanation = "Computational predictions must ultimately be validated by making and testing molecules."
+options = [
+  { text = "experimental synthesis and testing", correct = true },
+  { text = "a single docking score, accepted as truth" },
+  { text = "only a prettier visualization" },
+  { text = "deleting the model" },
+]

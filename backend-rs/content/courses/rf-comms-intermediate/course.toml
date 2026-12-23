@@ -1,0 +1,304 @@
+title = "RF & Communication Systems -- Intermediate: Digital Comms"
+description = "Digital communications: ASK/FSK/PSK/QAM and constellation diagrams, spectra and pulse shaping (raised cosine, ISI), channel capacity and the Shannon limit, multiplexing and multiple access (FDM/TDM/CDMA/OFDM), and error-control coding (parity, Hamming, FEC, interleaving) - with dual MATLAB/Python, interactive plots, and a runnable QAM constellation lab."
+level = "Intermediate"
+
+[[lessons]]
+title = "Digital modulation: ASK, FSK, PSK & QAM"
+type = "text"
+duration = "12 min"
+body = "00-digital-modulation-ask-fsk-psk-qam.md"
+
+[[lessons]]
+title = "Quiz: Digital modulation: ASK, FSK, PSK & QAM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which carrier property does QAM vary to carry bits?"
+explanation = "QAM maps a symbol to a point in the I/Q plane, varying both amplitude and phase."
+options = [
+  { text = "only amplitude" },
+  { text = "only frequency" },
+  { text = "both amplitude and phase", correct = true },
+  { text = "only phase" },
+]
+
+[[lessons.quiz]]
+prompt = "How many bits per symbol does a 16-QAM constellation carry?"
+explanation = "Bits per symbol is log2(M); for M=16 that is log2(16) = 4 bits."
+options = [
+  { text = "2 bits" },
+  { text = "4 bits", correct = true },
+  { text = "8 bits" },
+  { text = "16 bits" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do modern links drop from 256-QAM to QPSK at the cell edge?"
+explanation = "Denser constellations crowd points closer, so they need higher SNR; at the edge SNR is low."
+options = [
+  { text = "denser constellations need more SNR for the same error rate", correct = true },
+  { text = "QPSK carries more bits per symbol" },
+  { text = "QPSK uses less bandwidth than 256-QAM" },
+  { text = "256-QAM cannot be demodulated outdoors" },
+]
+
+[[lessons]]
+title = "Spectra & pulse shaping"
+type = "text"
+duration = "12 min"
+body = "02-spectra-pulse-shaping.md"
+
+[[lessons]]
+title = "Quiz: Spectra & pulse shaping"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What artifact does the shape of a transmitted pulse cause between neighboring symbols?"
+explanation = "The pulse shape sets bandwidth and whether neighbors smear into each other, which is ISI."
+options = [
+  { text = "inter-symbol interference (ISI)", correct = true },
+  { text = "frequency drift" },
+  { text = "carrier phase noise" },
+  { text = "quantization error" },
+]
+
+[[lessons.quiz]]
+prompt = "What property does the raised-cosine pulse preserve while taming time-domain ringing?"
+explanation = "The raised-cosine pulse keeps the zero-ISI property while trading a little excess bandwidth."
+options = [
+  { text = "the zero-ISI (Nyquist) property", correct = true },
+  { text = "a perfectly rectangular spectrum" },
+  { text = "infinite bandwidth" },
+  { text = "constant phase" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the pulse-shaping filter usually split as root-raised-cosine at both ends?"
+explanation = "Split RRC at TX and RX multiply to a full raised cosine, and the RX half acts as a matched filter maximizing SNR."
+options = [
+  { text = "the two halves multiply to a full raised cosine and the receiver half is a matched filter", correct = true },
+  { text = "it doubles the symbol rate" },
+  { text = "it removes the need for a carrier" },
+  { text = "it eliminates all noise" },
+]
+
+[[lessons]]
+title = "Channel capacity & the Shannon limit"
+type = "text"
+duration = "11 min"
+body = "04-channel-capacity-the-shannon-limit.md"
+
+[[lessons]]
+title = "Quiz: Channel capacity & the Shannon limit"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the Shannon capacity formula for a channel of bandwidth B with a given SNR?"
+explanation = "Shannon's law gives C = B*log2(1 + SNR) bits per second as the error-free ceiling."
+options = [
+  { text = "C = B * log2(1 + SNR)", correct = true },
+  { text = "C = B * SNR" },
+  { text = "C = log2(B) * SNR" },
+  { text = "C = B / (1 + SNR)" },
+]
+
+[[lessons.quiz]]
+prompt = "How does capacity grow with power/SNR versus bandwidth?"
+explanation = "Capacity grows linearly with bandwidth but only logarithmically with power/SNR, so doubling power adds ~1 bit/s/Hz."
+options = [
+  { text = "linearly with bandwidth but only logarithmically with SNR", correct = true },
+  { text = "logarithmically with bandwidth but linearly with SNR" },
+  { text = "linearly with both" },
+  { text = "logarithmically with both" },
+]
+
+[[lessons.quiz]]
+prompt = "What does spectral efficiency measure?"
+explanation = "Spectral efficiency in bits/s/Hz is how close a real system gets to the C/B capacity bound."
+options = [
+  { text = "how close a real system gets to C/B, in bits/s/Hz", correct = true },
+  { text = "the total power consumed per symbol" },
+  { text = "the carrier frequency in Hz" },
+  { text = "the number of antennas used" },
+]
+
+[[lessons]]
+title = "Multiplexing & multiple access"
+type = "text"
+duration = "12 min"
+body = "06-multiplexing-multiple-access.md"
+
+[[lessons]]
+title = "Quiz: Multiplexing & multiple access"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What resource does FDM/FDMA use to separate signals?"
+explanation = "FDM/FDMA gives each signal its own frequency band with guard bands between them."
+options = [
+  { text = "frequency bands", correct = true },
+  { text = "time slots" },
+  { text = "orthogonal codes" },
+  { text = "spatial beams" },
+]
+
+[[lessons.quiz]]
+prompt = "In CDMA, how does a receiver recover one user while many transmit in the same band at once?"
+explanation = "All users share the band; correlating with one user's near-orthogonal code recovers it and treats others as noise."
+options = [
+  { text = "by correlating with that user's near-orthogonal spreading code", correct = true },
+  { text = "by assigning each user a separate time slot" },
+  { text = "by giving each user a separate frequency band" },
+  { text = "by steering a directional beam at the user" },
+]
+
+[[lessons.quiz]]
+prompt = "Which multiple-access scheme do LTE and Wi-Fi 6 use to serve many devices via frequency-and-time tiles?"
+explanation = "LTE uses OFDMA (frequency + time tiles); Wi-Fi 6 added OFDMA so an access point can serve many devices at once."
+options = [
+  { text = "OFDMA", correct = true },
+  { text = "pure TDMA" },
+  { text = "pure FDMA" },
+  { text = "CDMA" },
+]
+
+[[lessons]]
+title = "Error-control coding"
+type = "text"
+duration = "12 min"
+body = "08-error-control-coding.md"
+
+[[lessons]]
+title = "Quiz: Error-control coding"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What can a single parity bit do for a codeword?"
+explanation = "A parity bit makes the count of ones even; one flip breaks parity and is detected but not located."
+options = [
+  { text = "detect a single flipped bit but not locate it", correct = true },
+  { text = "correct a single flipped bit" },
+  { text = "correct burst errors" },
+  { text = "locate and fix any number of errors" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the code rate of the Hamming(7,4) code?"
+explanation = "Rate is data bits over total bits: Hamming(7,4) sends 4 data bits as 7, so the rate is 4/7."
+options = [
+  { text = "4/7", correct = true },
+  { text = "7/4" },
+  { text = "1/2" },
+  { text = "3/7" },
+]
+
+[[lessons.quiz]]
+prompt = "How does interleaving help against burst errors?"
+explanation = "Interleaving shuffles bits before transmission so a burst is spread into scattered errors the code can handle."
+options = [
+  { text = "it shuffles bits so a burst spreads into isolated errors the code can fix", correct = true },
+  { text = "it adds more parity bits to the burst" },
+  { text = "it retransmits the corrupted burst" },
+  { text = "it increases the carrier power during bursts" },
+]
+
+[[lessons]]
+title = "Lab: QAM constellation with noise & an eye diagram"
+type = "code"
+duration = "13 min"
+body = "10-lab-qam-constellation-with-noise-an-eye-diagram.md"
+
+[[lessons]]
+title = "Quiz: Lab: QAM constellation with noise & an eye diagram"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, which I and Q levels define the 16-QAM constellation?"
+explanation = "The lab sets levels = [-3, -1, 1, 3] for both I and Q, giving the 16-point grid."
+options = [
+  { text = "{-3, -1, 1, 3}", correct = true },
+  { text = "{-1, 0, 1}" },
+  { text = "{0, 1}" },
+  { text = "{-2, 2}" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to the constellation when snr_dB is dropped from 25 to 10 in the lab?"
+explanation = "Lower SNR adds more noise, so clusters merge and the symbol error count rises."
+options = [
+  { text = "the clusters merge and symbol errors jump", correct = true },
+  { text = "the clusters tighten and errors fall to zero" },
+  { text = "the constellation gains more points" },
+  { text = "the eye diagram opens wider" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lab decide which constellation point a received symbol is?"
+explanation = "The nearest() function picks the level minimizing the distance to the received value for the I and Q rails."
+options = [
+  { text = "it rounds each received value to the nearest constellation level", correct = true },
+  { text = "it always picks the level 3" },
+  { text = "it averages all received symbols" },
+  { text = "it discards symbols with any noise" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which scheme packs the most bits per symbol for a given number of constellation points M?"
+explanation = "Bits per symbol is log2(M), so a larger constellation carries more bits at the cost of needing more SNR."
+options = [
+  { text = "the one with the largest M, since bits per symbol is log2(M)", correct = true },
+  { text = "the one with the smallest M" },
+  { text = "BPSK, regardless of M" },
+  { text = "all schemes carry the same bits per symbol" },
+]
+
+[[lessons.quiz]]
+prompt = "According to Shannon, which buys capacity more cheaply for a power-starved deep-space link?"
+explanation = "Capacity grows linearly with bandwidth but only logarithmically with SNR, so bandwidth-rich power-starved links lean on bandwidth and heavy coding."
+options = [
+  { text = "wider bandwidth, since capacity grows linearly with bandwidth", correct = true },
+  { text = "more transmit power, since capacity grows linearly with power" },
+  { text = "a denser constellation alone" },
+  { text = "removing all coding" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main role of pulse shaping such as raised-cosine in a digital link?"
+explanation = "Raised-cosine shaping controls occupied bandwidth while preserving zero ISI at the symbol sampling instants."
+options = [
+  { text = "limit bandwidth while keeping the zero-ISI property", correct = true },
+  { text = "increase the carrier frequency" },
+  { text = "add redundancy for error correction" },
+  { text = "separate multiple users by code" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technique lets many users share one band simultaneously using near-orthogonal codes?"
+explanation = "CDMA has all users transmit in the same band at once, separated by near-orthogonal spreading codes."
+options = [
+  { text = "CDMA", correct = true },
+  { text = "FDMA" },
+  { text = "TDMA" },
+  { text = "raised-cosine filtering" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do modern turbo and LDPC codes matter for approaching the Shannon limit?"
+explanation = "Turbo and LDPC codes get within a fraction of a dB of Shannon capacity, shifting the BER waterfall left with strong coding gain."
+options = [
+  { text = "they operate within a fraction of a dB of the limit, giving large coding gain", correct = true },
+  { text = "they remove the need for any bandwidth" },
+  { text = "they increase the constellation size automatically" },
+  { text = "they eliminate inter-symbol interference" },
+]

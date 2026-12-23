@@ -1,0 +1,304 @@
+title = "Electric Machines & Drives — Basics"
+description = "How electricity becomes motion: electromechanical energy conversion and magnetic circuits, DC machines, transformers, three-phase power, and the rotating magnetic field that starts every AC motor - with side-by-side MATLAB and Python, interactive plots, and a runnable DC-motor lab."
+level = "Beginner"
+
+[[lessons]]
+title = "Electromechanical energy conversion & magnetic circuits"
+type = "text"
+duration = "12 min"
+body = "00-electromechanical-energy-conversion-magnetic-circuits.md"
+
+[[lessons]]
+title = "Quiz: Electromechanical energy conversion & magnetic circuits"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the magnetic-circuit analogy, which electrical quantity does magnetic flux correspond to?"
+explanation = "MMF is like voltage, flux is like current, and reluctance is like resistance."
+options = [
+  { text = "voltage" },
+  { text = "current", correct = true },
+  { text = "resistance" },
+  { text = "power" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Faraday's law e = -N dPhi/dt tell us about induced voltage?"
+explanation = "A changing flux induces a voltage and Lenz's law fixes the sign so the effect opposes the change."
+options = [
+  { text = "It is produced only by a steady, unchanging flux" },
+  { text = "It is produced by a changing flux and opposes the change", correct = true },
+  { text = "It depends on the wire resistance, not the flux" },
+  { text = "It is always zero in an iron core" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are motor cores made of iron?"
+explanation = "Iron has high permeability (low reluctance), so it guides flux the way a wire guides current."
+options = [
+  { text = "Iron has high permeability and low reluctance, so it guides flux", correct = true },
+  { text = "Iron has the highest electrical conductivity of any metal" },
+  { text = "Iron cannot saturate at any flux level" },
+  { text = "Iron produces magnetomotive force on its own without current" },
+]
+
+[[lessons]]
+title = "DC machines: construction, back-EMF & torque-speed"
+type = "text"
+duration = "12 min"
+body = "02-dc-machines-construction-back-emf-torque-speed.md"
+
+[[lessons]]
+title = "Quiz: DC machines: construction, back-EMF & torque-speed"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the function of the commutator and brushes in a DC machine?"
+explanation = "The commutator plus brushes mechanically reverse the armature current twice per revolution so torque never reverses."
+options = [
+  { text = "They generate the field flux without any magnets" },
+  { text = "They reverse the armature current so torque never reverses", correct = true },
+  { text = "They store energy to smooth the supply voltage" },
+  { text = "They measure the rotor speed for feedback" },
+]
+
+[[lessons.quiz]]
+prompt = "Using V = E + Ia*Ra, why is the stall (inrush) current so large at the instant of switch-on?"
+explanation = "At standstill omega = 0 so there is no back-EMF, and the stall current is V/Ra."
+options = [
+  { text = "The armature resistance Ra spikes to a high value at standstill" },
+  { text = "Speed is zero so back-EMF E is zero, leaving current V/Ra", correct = true },
+  { text = "The back-EMF E equals the supply V at standstill" },
+  { text = "The field flux collapses to zero at standstill" },
+]
+
+[[lessons.quiz]]
+prompt = "What shape is the ideal DC-motor torque-speed characteristic?"
+explanation = "Combining T = kPhi*Ia with V = E + Ia*Ra gives a straight line: max torque at stall, zero torque at no-load speed."
+options = [
+  { text = "A straight line from stall torque down to no-load speed", correct = true },
+  { text = "A parabola peaking at half speed" },
+  { text = "A flat horizontal line at constant torque" },
+  { text = "An exponential decay" },
+]
+
+[[lessons]]
+title = "Transformers: ideal, real & the equivalent circuit"
+type = "text"
+duration = "12 min"
+body = "04-transformers-ideal-real-the-equivalent-circuit.md"
+
+[[lessons]]
+title = "Quiz: Transformers: ideal, real & the equivalent circuit"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For an ideal transformer with turns ratio a = N1/N2, how do the currents relate?"
+explanation = "Because power in equals power out, currents scale inversely: I1/I2 = N2/N1 = 1/a."
+options = [
+  { text = "I1/I2 = a" },
+  { text = "I1/I2 = 1/a", correct = true },
+  { text = "I1/I2 = a squared" },
+  { text = "I1 = I2 always" },
+]
+
+[[lessons.quiz]]
+prompt = "Which non-ideality is modelled by the shunt resistance Rc in the equivalent circuit?"
+explanation = "Rc models core loss (hysteresis plus eddy currents); Xm models the magnetizing current."
+options = [
+  { text = "winding copper I^2R loss" },
+  { text = "leakage flux that misses the other coil" },
+  { text = "core loss from hysteresis and eddy currents", correct = true },
+  { text = "finite core permeability" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the grid transmit power at high voltage and low current?"
+explanation = "High voltage and low current cut line losses, since P_loss = I^2*R; that is why the grid is AC with transformers."
+options = [
+  { text = "Transformers cannot operate at low voltage" },
+  { text = "It slashes line losses because P_loss = I^2*R", correct = true },
+  { text = "High voltage eliminates copper losses entirely" },
+  { text = "Low current increases the turns ratio automatically" },
+]
+
+[[lessons]]
+title = "Three-phase fundamentals: phasors, line vs phase & power"
+type = "text"
+duration = "12 min"
+body = "06-three-phase-fundamentals-phasors-line-vs-phase-power.md"
+
+[[lessons]]
+title = "Quiz: Three-phase fundamentals: phasors, line vs phase & power"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "By how many degrees are the three voltages of a balanced three-phase system shifted from each other?"
+explanation = "The three sinusoidal voltages have equal amplitude and are each shifted by 120 degrees."
+options = [
+  { text = "90 degrees" },
+  { text = "120 degrees", correct = true },
+  { text = "60 degrees" },
+  { text = "180 degrees" },
+]
+
+[[lessons.quiz]]
+prompt = "In a wye (Y) connection, how do line and phase quantities relate?"
+explanation = "In wye, Vline = sqrt(3)*Vphase while Iline = Iphase; delta is the reverse."
+options = [
+  { text = "Vline = sqrt(3)*Vphase and Iline = Iphase", correct = true },
+  { text = "Vline = Vphase and Iline = sqrt(3)*Iphase" },
+  { text = "Vline = Vphase and Iline = Iphase" },
+  { text = "Vline = sqrt(3)*Vphase and Iline = sqrt(3)*Iphase" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do large three-phase motors run more smoothly than single-phase ones?"
+explanation = "Unlike single phase, instantaneous balanced three-phase power is constant, so big motors run smoothly."
+options = [
+  { text = "Three-phase uses thicker copper wires" },
+  { text = "Instantaneous three-phase power is constant with no pulsation", correct = true },
+  { text = "The neutral carries the full motor current" },
+  { text = "Single-phase has a higher power factor" },
+]
+
+[[lessons]]
+title = "AC machines & the rotating magnetic field"
+type = "text"
+duration = "12 min"
+body = "08-ac-machines-the-rotating-magnetic-field.md"
+
+[[lessons]]
+title = "Quiz: AC machines & the rotating magnetic field"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What produces a rotating magnetic field in an AC machine?"
+explanation = "Feeding three coils placed 120 deg apart in space with currents 120 deg apart in time gives a rotating field of constant magnitude."
+options = [
+  { text = "Three coils 120 deg apart in space fed by currents 120 deg apart in time", correct = true },
+  { text = "A single coil fed with DC current" },
+  { text = "A commutator switching a DC supply" },
+  { text = "Permanent magnets spinning on the stator" },
+]
+
+[[lessons.quiz]]
+prompt = "For a 4-pole motor on a 50 Hz supply, what is the synchronous speed ns = 120 f / P?"
+explanation = "ns = 120*50/4 = 1500 rpm; a 2-pole motor would spin at 3000 rpm."
+options = [
+  { text = "3000 rpm" },
+  { text = "1500 rpm", correct = true },
+  { text = "750 rpm" },
+  { text = "1000 rpm" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the key difference between an induction motor and a synchronous motor?"
+explanation = "The induction rotor chases the field and lags by slip; the synchronous rotor is a magnet that locks to the field at ns."
+options = [
+  { text = "The induction rotor lags the field by slip; the synchronous rotor locks to it", correct = true },
+  { text = "The induction rotor is a permanent magnet; the synchronous rotor is a cage" },
+  { text = "The synchronous motor has brushes; the induction motor does not" },
+  { text = "The induction motor runs faster than synchronous speed" },
+]
+
+[[lessons]]
+title = "Lab: DC motor torque-speed curve"
+type = "code"
+duration = "12 min"
+body = "10-lab-dc-motor-torque-speed-curve.md"
+
+[[lessons]]
+title = "Quiz: Lab: DC motor torque-speed curve"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how is the no-load speed w0 computed?"
+explanation = "Torque is zero when back-EMF equals the supply, giving w0 = V/kPhi."
+options = [
+  { text = "w0 = V/kPhi", correct = true },
+  { text = "w0 = kPhi/V" },
+  { text = "w0 = V/Ra" },
+  { text = "w0 = kPhi*V/Ra" },
+]
+
+[[lessons.quiz]]
+prompt = "The lab computes T_stall = kPhi*V/Ra. What does this represent?"
+explanation = "T_stall = kPhi*V/Ra is the torque at zero speed, the highest point on the torque-speed line."
+options = [
+  { text = "the torque at zero speed (standstill)", correct = true },
+  { text = "the torque at no-load speed" },
+  { text = "the mechanical output power" },
+  { text = "the peak mechanical power point" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lab note, at what speed does peak mechanical power occur?"
+explanation = "The lab prints that peak power occurs at half the no-load speed, the middle of the torque-speed line."
+options = [
+  { text = "at half the no-load speed", correct = true },
+  { text = "at the no-load speed" },
+  { text = "at standstill" },
+  { text = "at twice the no-load speed" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which law explains the back-EMF of a motor, transformer action, and generator voltage alike?"
+explanation = "A changing flux inducing a voltage (Faraday, with Lenz's sign) underlies transformers, generators, and motor back-EMF."
+options = [
+  { text = "Ohm's law" },
+  { text = "Faraday's law of induction", correct = true },
+  { text = "Kirchhoff's current law" },
+  { text = "the turns-ratio rule" },
+]
+
+[[lessons.quiz]]
+prompt = "A DC motor and a transformer differ most in that:"
+explanation = "A transformer has no moving parts and trades voltage for current at constant power; the DC motor converts electrical energy to torque."
+options = [
+  { text = "the transformer has no moving parts and trades voltage for current", correct = true },
+  { text = "the transformer produces mechanical torque on a shaft" },
+  { text = "the DC motor has no back-EMF" },
+  { text = "the transformer uses a commutator and brushes" },
+]
+
+[[lessons.quiz]]
+prompt = "For a three-phase wye system with Vline = 400 V, what is the approximate phase voltage?"
+explanation = "In wye Vphase = Vline/sqrt(3) = 400/1.732 ~ 231 V, which is why 400 V three-phase feeds 230 V single-phase sockets."
+options = [
+  { text = "400 V" },
+  { text = "231 V", correct = true },
+  { text = "693 V" },
+  { text = "133 V" },
+]
+
+[[lessons.quiz]]
+prompt = "Why did Tesla's induction motor beat the brushed DC motor for industrial use?"
+explanation = "The rotating-field induction motor has no brushes or commutator to wear; its rotor needs no electrical connection."
+options = [
+  { text = "It runs at exactly synchronous speed with no slip" },
+  { text = "It has no brushes or commutator to wear, and the rotor needs no electrical contact", correct = true },
+  { text = "It requires a permanent magnet rotor that never demagnetizes" },
+  { text = "It produces a larger stall current at switch-on" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about the synchronous speed ns = 120 f / P is correct?"
+explanation = "Synchronous speed is set only by supply frequency f and pole number P; more poles gives a lower ns."
+options = [
+  { text = "It depends only on supply frequency and pole count", correct = true },
+  { text = "It increases as the number of poles increases" },
+  { text = "It depends on the rotor slip" },
+  { text = "It is set by the armature voltage" },
+]

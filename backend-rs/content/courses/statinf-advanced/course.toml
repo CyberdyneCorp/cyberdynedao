@@ -1,0 +1,263 @@
+title = "Statistical Inference — Advanced"
+description = "The modern inference toolkit: maximum likelihood estimation, Bayesian inference, regression as inference, and resampling (bootstrap & the bias-variance trade-off). The statistical core of machine learning, with a runnable bootstrap lab."
+level = "Advanced"
+
+[[lessons]]
+title = "Maximum likelihood estimation"
+type = "text"
+duration = "13 min"
+body = "00-maximum-likelihood-estimation.md"
+
+[[lessons]]
+title = "Quiz: Maximum likelihood estimation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does maximum likelihood estimation pick as its parameter?"
+explanation = "Maximum likelihood picks the parameter that makes the observed data most probable."
+options = [
+  { text = "The parameter with the largest prior probability" },
+  { text = "The parameter that makes the observed data most probable", correct = true },
+  { text = "The parameter that minimises the variance of the data" },
+  { text = "The parameter exactly halfway between the smallest and largest data points" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the log-likelihood usually maximised instead of the raw likelihood?"
+explanation = "Taking the log of the likelihood turns products into sums, which is easier to maximise."
+options = [
+  { text = "It turns products into sums", correct = true },
+  { text = "It is the only function that has a maximum" },
+  { text = "It removes the need for any data" },
+  { text = "It converts the likelihood into a prior" },
+]
+
+[[lessons.quiz]]
+prompt = "Per the lesson, minimising which loss is the same as maximising likelihood when training neural-network classifiers?"
+explanation = "The lesson states minimising cross-entropy loss is maximising likelihood, underlying neural-network classifier training."
+options = [
+  { text = "Mean absolute error loss" },
+  { text = "Hinge loss" },
+  { text = "Cross-entropy loss", correct = true },
+  { text = "Squared bias loss" },
+]
+
+[[lessons]]
+title = "Bayesian inference"
+type = "text"
+duration = "13 min"
+body = "02-bayesian-inference.md"
+
+[[lessons]]
+title = "Quiz: Bayesian inference"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In Bayesian inference, the posterior is proportional to which product?"
+explanation = "The posterior is proportional to the likelihood times the prior."
+options = [
+  { text = "The likelihood times the prior", correct = true },
+  { text = "The prior divided by the likelihood" },
+  { text = "The confidence interval times the variance" },
+  { text = "The sample mean times the sample size" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Bayesian inference keep instead of a single estimate?"
+explanation = "Bayesian inference keeps a whole distribution of belief and updates it with data."
+options = [
+  { text = "A single point estimate refined each step" },
+  { text = "A whole distribution of belief that is updated with data", correct = true },
+  { text = "Only the maximum likelihood value" },
+  { text = "A fixed prior that never changes" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the Bayesian analogue of a confidence interval described in the lesson?"
+explanation = "A credible interval is the Bayesian analogue of a confidence interval and the interpretation people actually want."
+options = [
+  { text = "A credible interval", correct = true },
+  { text = "A prediction band" },
+  { text = "A likelihood ratio" },
+  { text = "A standard error" },
+]
+
+[[lessons]]
+title = "Regression as inference"
+type = "text"
+duration = "12 min"
+body = "04-regression-as-inference.md"
+
+[[lessons]]
+title = "Quiz: Regression as inference"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "By what method does linear regression fit y = b0 + b1*x?"
+explanation = "Linear regression fits the line by least squares."
+options = [
+  { text = "Maximum entropy" },
+  { text = "Least squares", correct = true },
+  { text = "Gradient ascent on the prior" },
+  { text = "Nearest-neighbour averaging" },
+]
+
+[[lessons.quiz]]
+prompt = "What does R squared report in a regression?"
+explanation = "R squared reports the fraction of variance explained by the regression."
+options = [
+  { text = "The fraction of variance explained", correct = true },
+  { text = "The probability the slope is zero" },
+  { text = "The number of data points used" },
+  { text = "The size of the prior belief" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lesson, how should the residuals of a good regression fit look?"
+explanation = "The residuals should look like structureless noise."
+options = [
+  { text = "Like a straight increasing line" },
+  { text = "Like structureless noise", correct = true },
+  { text = "Like a U-shaped curve" },
+  { text = "Like the original data points exactly" },
+]
+
+[[lessons]]
+title = "Bootstrap & the bias-variance trade-off"
+type = "text"
+duration = "12 min"
+body = "06-bootstrap-the-bias-variance-trade-off.md"
+
+[[lessons]]
+title = "Quiz: Bootstrap & the bias-variance trade-off"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does the bootstrap estimate a standard error when no formula is handy?"
+explanation = "The bootstrap resamples with replacement, recomputes the statistic each time, and uses their spread as the standard error."
+options = [
+  { text = "It draws many samples with replacement and uses the spread of the recomputed statistic", correct = true },
+  { text = "It assumes the data is Normal and uses 1.96 times the mean" },
+  { text = "It splits the data once into train and test halves" },
+  { text = "It multiplies the likelihood by the prior" },
+]
+
+[[lessons.quiz]]
+prompt = "In the bias-variance trade-off, a too-simple model suffers from what?"
+explanation = "A too-simple model underfits, which the lesson calls high bias."
+options = [
+  { text = "High variance from overfitting" },
+  { text = "High bias from underfitting", correct = true },
+  { text = "Zero total error" },
+  { text = "An undefined likelihood" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technique does the lesson say estimates total error honestly to pick the sweet spot?"
+explanation = "Cross-validation trains on part and tests on the rest to estimate total error honestly."
+options = [
+  { text = "Cross-validation", correct = true },
+  { text = "Maximum likelihood" },
+  { text = "Bayesian updating" },
+  { text = "Least squares" },
+]
+
+[[lessons]]
+title = "Lab: bootstrap confidence interval by simulation"
+type = "code"
+duration = "12 min"
+body = "08-lab-bootstrap-confidence-interval-by-simulation.md"
+
+[[lessons]]
+title = "Quiz: Lab: bootstrap confidence interval by simulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how are the bootstrap resamples drawn from the data?"
+explanation = "The lab comment states it resamples WITH REPLACEMENT B times, recomputing the mean each time."
+options = [
+  { text = "Without replacement" },
+  { text = "With replacement", correct = true },
+  { text = "In sorted order only" },
+  { text = "Only the first half of the data" },
+]
+
+[[lessons.quiz]]
+prompt = "What multiplier does the lab use to build the roughly 95% bootstrap confidence interval around the mean?"
+explanation = "The lab computes mean plus or minus 1.96 times the standard error for a 95% interval."
+options = [
+  { text = "1.96", correct = true },
+  { text = "2.58" },
+  { text = "1.0" },
+  { text = "3.29" },
+]
+
+[[lessons.quiz]]
+prompt = "Per the lab's closing notes, how does the interval shrink as you add more data points?"
+explanation = "The notes say adding more data points makes the interval shrink like 1/sqrt(n)."
+options = [
+  { text = "Like 1 over sqrt(n)", correct = true },
+  { text = "Like 1 over n squared" },
+  { text = "It does not change with more data" },
+  { text = "It grows linearly with n" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which method picks the parameter that makes the observed data most probable?"
+explanation = "Maximum likelihood estimation chooses the parameter making the observed data most probable."
+options = [
+  { text = "Maximum likelihood estimation", correct = true },
+  { text = "Cross-validation" },
+  { text = "The bootstrap" },
+  { text = "Least squares residual analysis" },
+]
+
+[[lessons.quiz]]
+prompt = "In Bayes' rule as presented, the posterior is proportional to which combination?"
+explanation = "The posterior is proportional to the likelihood times the prior."
+options = [
+  { text = "Likelihood times prior", correct = true },
+  { text = "Prior minus likelihood" },
+  { text = "Variance times bias" },
+  { text = "R squared times the sample size" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the bias-variance trade-off say about total error versus model complexity?"
+explanation = "Total error is the sum of bias and variance, forming a U-curve with a sweet spot."
+options = [
+  { text = "It falls monotonically as complexity rises" },
+  { text = "It is U-shaped with a sweet spot", correct = true },
+  { text = "It is constant regardless of complexity" },
+  { text = "It equals the prior probability" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the bootstrap produce a standard error when a formula is hard to find?"
+explanation = "The bootstrap resamples with replacement and uses the spread of the recomputed statistic as the standard error."
+options = [
+  { text = "By resampling the data with replacement and measuring the spread of the statistic", correct = true },
+  { text = "By taking the log of the likelihood" },
+  { text = "By computing R squared on the residuals" },
+  { text = "By choosing the prior with the largest density" },
+]
+
+[[lessons.quiz]]
+prompt = "In regression as inference, what accompanies each fitted coefficient beta?"
+explanation = "Each coefficient comes with a standard error, a confidence interval, and a p-value."
+options = [
+  { text = "A standard error, a confidence interval, and a p-value", correct = true },
+  { text = "A prior, a posterior, and a credible interval" },
+  { text = "A bias term, a variance term, and a U-curve" },
+  { text = "A seed, a multiplier, and a modulus" },
+]

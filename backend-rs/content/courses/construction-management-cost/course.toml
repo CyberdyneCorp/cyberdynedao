@@ -1,0 +1,467 @@
+title = "Construction Management & Cost Engineering"
+description = "Planning, costing and controlling construction: construction methods and site logistics, the work breakdown structure and scheduling, PERT/CPM and the critical path, lean construction and the Last Planner System, quantity take-off and cost composition, BDI and cash flow, 4D/5D BIM and earned-value control, and site health and safety - with worked schedule and cost examples and a diagram in every lesson."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the core problem construction management addresses?"
+explanation = "The design says what to build; management decides how, in what order, for how much, and how you know you are on track."
+options = [
+  { text = "Producing the architectural design" },
+  { text = "Planning, costing and controlling how a designed asset gets built - order, price and staying on track", correct = true },
+  { text = "Selling the finished building" },
+  { text = "Only calculating structural loads" },
+]
+
+[[lessons.quiz]]
+prompt = "How is each lesson in this course structured?"
+explanation = "Explain one idea, show it worked out, draw it, then check understanding."
+options = [
+  { text = "A long theoretical essay with no examples" },
+  { text = "A direct explanation plus a worked schedule or cost example and a diagram, followed by a short quiz", correct = true },
+  { text = "Only multiple-choice questions" },
+  { text = "A video with no text" },
+]
+
+[[lessons]]
+title = "Construction methods and site logistics"
+type = "text"
+duration = "10 min"
+body = "02-construction-methods-and-site-logistics.md"
+
+[[lessons]]
+title = "Quiz: Construction methods and site logistics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the choice of construction method primarily determine?"
+explanation = "Method is the chosen technology and sequence; it shapes every downstream schedule and cost figure."
+options = [
+  { text = "The colour of the facade" },
+  { text = "The technology and sequence of execution, which drive durations, crews, equipment and cost", correct = true },
+  { text = "Only the architectural style" },
+  { text = "The client's financing rate" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main goal of a good site logistics layout?"
+explanation = "Every extra move is waste; the layout minimizes handling and transport, the biggest avoidable congested-site cost."
+options = [
+  { text = "To make the site look tidy for photos" },
+  { text = "To let materials, plant and people flow with minimum re-handling and transport distance", correct = true },
+  { text = "To store all materials as far from work as possible" },
+  { text = "To remove the need for a schedule" },
+]
+
+[[lessons.quiz]]
+prompt = "In the worked comparison, why can precast shorten the structure duration?"
+explanation = "Precast moves work off the critical path into a plant, so on-site erection is faster and less weather-sensitive."
+options = [
+  { text = "It uses no concrete at all" },
+  { text = "Elements are cast off-site in a controlled plant and only erected on site, cutting the per-floor cycle", correct = true },
+  { text = "It skips the design phase" },
+  { text = "It needs no crane" },
+]
+
+[[lessons]]
+title = "Work breakdown structure and scheduling"
+type = "text"
+duration = "11 min"
+body = "04-work-breakdown-structure-and-scheduling.md"
+
+[[lessons]]
+title = "Quiz: Work breakdown structure and scheduling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the '100 percent rule' of a WBS?"
+explanation = "Decomposition is complete and non-overlapping; scope adds up exactly at every level."
+options = [
+  { text = "Every activity must take 100 days" },
+  { text = "The children of any node sum to exactly the whole of that node - nothing missing, nothing double counted", correct = true },
+  { text = "The project must be 100 percent designed first" },
+  { text = "Every crew must be 100 percent utilized" },
+]
+
+[[lessons.quiz]]
+prompt = "A crew lays 32 m2 of block wall per day and there are 640 m2. What is the activity duration?"
+explanation = "duration = quantity / productivity = 640 / 32 = 20 working days."
+options = [
+  { text = "32 working days" },
+  { text = "20 working days", correct = true },
+  { text = "640 working days" },
+  { text = "6.4 working days" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Finish-to-Start (FS) dependency mean?"
+explanation = "FS is the dominant construction link - you cannot plaster a wall before it is built."
+options = [
+  { text = "Both activities must finish together" },
+  { text = "Both activities must start together" },
+  { text = "The successor cannot start until the predecessor finishes", correct = true },
+  { text = "The activities can never overlap in cost" },
+]
+
+[[lessons]]
+title = "PERT/CPM and the critical path"
+type = "text"
+duration = "12 min"
+body = "06-pert-cpm-and-the-critical-path.md"
+
+[[lessons]]
+title = "Quiz: PERT/CPM and the critical path"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the critical path?"
+explanation = "Longest path = minimum project duration; its activities have zero float, so any delay slips the whole project."
+options = [
+  { text = "The most expensive chain of activities" },
+  { text = "The longest path of dependent activities, whose length is the shortest possible project duration", correct = true },
+  { text = "The path with the most float" },
+  { text = "The first activity in the network" },
+]
+
+[[lessons.quiz]]
+prompt = "An activity has total float of 3 days. What does that mean?"
+explanation = "Total float = LS - ES; non-critical activities have positive float you can spend to absorb problems."
+options = [
+  { text = "It is on the critical path" },
+  { text = "It must be done 3 days early" },
+  { text = "It can slip up to 3 days without delaying the project", correct = true },
+  { text = "It costs 3 days of extra money" },
+]
+
+[[lessons.quiz]]
+prompt = "Using PERT with o=4, m=6, p=14, what is the expected duration te?"
+explanation = "te = (o + 4m + p) / 6 = (4 + 24 + 14) / 6 = 42 / 6 = 7 days."
+options = [
+  { text = "6 days" },
+  { text = "7 days", correct = true },
+  { text = "8 days" },
+  { text = "14 days" },
+]
+
+[[lessons]]
+title = "Lean construction and the Last Planner System"
+type = "text"
+duration = "11 min"
+body = "08-lean-construction-and-the-last-planner-system.md"
+
+[[lessons]]
+title = "Quiz: Lean construction and the Last Planner System"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the central aim of lean construction?"
+explanation = "Lean, from the Toyota system, maximizes value and cuts waste; steady flow beats local speed."
+options = [
+  { text = "Building as fast as possible regardless of waste" },
+  { text = "Maximizing value while eliminating waste and making work flow reliably", correct = true },
+  { text = "Using the cheapest materials only" },
+  { text = "Removing the schedule entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Last Planner System, what does the lookahead plan do?"
+explanation = "Lookahead turns SHOULD into CAN by clearing design, material, labour and space constraints."
+options = [
+  { text = "Commits every task immediately" },
+  { text = "Makes tasks ready by removing constraints, screening what CAN be done before it is committed", correct = true },
+  { text = "Replaces the master schedule" },
+  { text = "Measures cost variance" },
+]
+
+[[lessons.quiz]]
+prompt = "20 tasks were planned this week and 16 finished as planned. What is PPC?"
+explanation = "PPC = completed / planned * 100 = 16 / 20 * 100 = 80 percent; then study the reasons the other 4 slipped."
+options = [
+  { text = "16 percent" },
+  { text = "80 percent", correct = true },
+  { text = "20 percent" },
+  { text = "125 percent" },
+]
+
+[[lessons]]
+title = "Quantity take-off and cost composition"
+type = "text"
+duration = "12 min"
+body = "10-quantity-take-off-and-cost-composition.md"
+
+[[lessons]]
+title = "Quiz: Quantity take-off and cost composition"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a quantity take-off?"
+explanation = "Take-off measures the quantities (m3, m2, kg) that the budget is then built on."
+options = [
+  { text = "A discount taken off the final price" },
+  { text = "The systematic measurement of every item of work from the drawings and specifications", correct = true },
+  { text = "The removal of scope from a project" },
+  { text = "A schedule of activity durations" },
+]
+
+[[lessons.quiz]]
+prompt = "In a unit-price composition, a coefficient represents what?"
+explanation = "Coefficient times unit price, summed over inputs, gives the unit cost; coefficients embed productivity and losses."
+options = [
+  { text = "The profit margin" },
+  { text = "The consumption of an input per unit of the service (e.g. hours of labour per m3)", correct = true },
+  { text = "The tax rate" },
+  { text = "The number of activities" },
+]
+
+[[lessons.quiz]]
+prompt = "If 1 m3 of concrete costs 153.75 and you need 240 m3, what is the direct cost of the concrete service?"
+explanation = "Service direct cost = unit cost * quantity = 153.75 * 240 = 36 900.00."
+options = [
+  { text = "153.75" },
+  { text = "240.00" },
+  { text = "36 900.00", correct = true },
+  { text = "393.75" },
+]
+
+[[lessons]]
+title = "BDI, indirect costs and cash flow"
+type = "text"
+duration = "12 min"
+body = "12-bdi-indirect-costs-and-cash-flow.md"
+
+[[lessons]]
+title = "Quiz: BDI, indirect costs and cash flow"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does BDI add to the direct cost?"
+explanation = "BDI is the markup that turns direct cost into a selling price, packaging everything not tied to a specific service."
+options = [
+  { text = "Only the profit" },
+  { text = "Indirect costs, central administration, financial cost, risk, taxes on turnover and profit", correct = true },
+  { text = "Nothing - it is a discount" },
+  { text = "Only the taxes" },
+]
+
+[[lessons.quiz]]
+prompt = "If the direct cost is 339 760 and BDI is 28.85 percent, the selling price is about..."
+explanation = "Selling price = direct cost * (1 + BDI) = 339 760 * 1.2885 = 437 785 approx."
+options = [
+  { text = "339 760" },
+  { text = "437 785", correct = true },
+  { text = "98 025" },
+  { text = "240 000" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the cumulative-cost S-curve represent?"
+explanation = "The S-curve time-phases the budget; because cost often leads revenue, the project needs working capital."
+options = [
+  { text = "The critical path length" },
+  { text = "The planned spend distributed over time - slow start, steep middle, tapering end - used as a control baseline", correct = true },
+  { text = "The number of workers per trade" },
+  { text = "The tax rate over time" },
+]
+
+[[lessons]]
+title = "4D/5D BIM planning and earned-value control"
+type = "text"
+duration = "12 min"
+body = "14-4d-5d-bim-planning-and-earned-value-control.md"
+
+[[lessons]]
+title = "Quiz: 4D/5D BIM planning and earned-value control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What do 4D and 5D BIM add to a 3D model?"
+explanation = "3D + time = 4D (sequence simulation); 4D + cost = 5D; IFC is the neutral openBIM exchange format."
+options = [
+  { text = "Colour and lighting only" },
+  { text = "4D links elements to the schedule (time); 5D links them to cost, so changes update quantities, cost and schedule together", correct = true },
+  { text = "Nothing - they are marketing terms" },
+  { text = "They remove the need for a model" },
+]
+
+[[lessons.quiz]]
+prompt = "In EVM, what is Earned Value (EV)?"
+explanation = "EV = budgeted cost of work done; PV is scheduled, AC is actual cost - the three anchor every EVM metric."
+options = [
+  { text = "What the work actually cost" },
+  { text = "The cost scheduled to date" },
+  { text = "The budgeted cost of the work actually completed to date", correct = true },
+  { text = "The profit margin" },
+]
+
+[[lessons.quiz]]
+prompt = "SPI = 0.90 and CPI = 0.94. What does this tell you?"
+explanation = "Indices under 1.0 signal trouble; EAC = BAC / CPI then forecasts an overrun."
+options = [
+  { text = "Ahead of schedule and under budget" },
+  { text = "Behind schedule and over cost - both indices below 1.0", correct = true },
+  { text = "Exactly on plan" },
+  { text = "The project is finished" },
+]
+
+[[lessons]]
+title = "Health and safety management on site"
+type = "text"
+duration = "11 min"
+body = "16-health-and-safety-management-on-site.md"
+
+[[lessons]]
+title = "Quiz: Health and safety management on site"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the hierarchy of controls, where does PPE sit?"
+explanation = "Always prefer removing the hazard; PPE (helmet, harness, boots) is the last line, not the first."
+options = [
+  { text = "First - it is the primary defence" },
+  { text = "Last - after elimination, substitution, engineering and administrative controls", correct = true },
+  { text = "It is not part of the hierarchy" },
+  { text = "Above engineering controls" },
+]
+
+[[lessons.quiz]]
+prompt = "A hazard has likelihood 4 and severity 5. What is its risk score and priority?"
+explanation = "Risk score = likelihood * severity = 4 * 5 = 20; the fall-from-edge hazard is critical and gets edge protection immediately."
+options = [
+  { text = "9 - low" },
+  { text = "20 - the highest, act first", correct = true },
+  { text = "1 - ignore it" },
+  { text = "45 - medium" },
+]
+
+[[lessons.quiz]]
+prompt = "Which Brazilian regulation specifically governs work at height?"
+explanation = "NR-35 covers work at height; NR-18 is construction generally, NR-6 PPE, NR-12 machinery."
+options = [
+  { text = "NR-18" },
+  { text = "NR-35", correct = true },
+  { text = "NR-6" },
+  { text = "NR-12" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What does the choice of construction method drive?"
+explanation = "Method and site logistics are the first design decisions of construction; they shape the schedule and budget."
+options = [
+  { text = "Only the paint colour" },
+  { text = "The technology and sequence of execution, and therefore durations, crews, equipment and cost", correct = true },
+  { text = "Only the financing rate" },
+  { text = "Nothing measurable" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the '100 percent rule' of a WBS?"
+explanation = "Complete, non-overlapping decomposition; scope adds up at every level."
+options = [
+  { text = "Every activity takes 100 days" },
+  { text = "The children of a node sum to exactly the whole of that node - nothing missing, nothing double counted", correct = true },
+  { text = "Crews must be fully utilized" },
+  { text = "The design must be complete first" },
+]
+
+[[lessons.quiz]]
+prompt = "A crew does 40 m2 per day and there are 800 m2. The duration is..."
+explanation = "duration = quantity / productivity = 800 / 40 = 20 working days."
+options = [
+  { text = "40 days" },
+  { text = "20 days", correct = true },
+  { text = "800 days" },
+  { text = "2 days" },
+]
+
+[[lessons.quiz]]
+prompt = "What defines the critical path?"
+explanation = "Zero float means any delay on it slips the whole project."
+options = [
+  { text = "The cheapest chain of activities" },
+  { text = "The longest path of dependent activities, with zero float, setting the minimum project duration", correct = true },
+  { text = "The path with the most float" },
+  { text = "The first activity only" },
+]
+
+[[lessons.quiz]]
+prompt = "Using PERT with o=3, m=5, p=13, the expected duration te is..."
+explanation = "te = (o + 4m + p) / 6 = (3 + 20 + 13) / 6 = 36 / 6 = 6 days."
+options = [
+  { text = "5 days" },
+  { text = "6 days", correct = true },
+  { text = "7 days" },
+  { text = "13 days" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Last Planner System, what does PPC measure?"
+explanation = "PPC = completed / planned * 100; low PPC plus reasons for non-completion drives improvement."
+options = [
+  { text = "The profit margin" },
+  { text = "The fraction of planned tasks completed as planned - the reliability of the weekly plan", correct = true },
+  { text = "The concrete strength" },
+  { text = "The critical path length" },
+]
+
+[[lessons.quiz]]
+prompt = "In a unit-price composition, a coefficient is..."
+explanation = "Coefficient times unit price, summed over labour, materials and equipment, gives the unit cost."
+options = [
+  { text = "The profit" },
+  { text = "The consumption of an input per unit of service, embedding productivity and losses", correct = true },
+  { text = "The tax rate" },
+  { text = "The total quantity" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you turn direct cost into a selling price?"
+explanation = "Price = direct cost * (1 + BDI); the S-curve then time-phases it."
+options = [
+  { text = "Subtract the taxes" },
+  { text = "Multiply by (1 + BDI), where BDI packages indirects, finance, risk, taxes and profit", correct = true },
+  { text = "Divide by the number of activities" },
+  { text = "Add only the profit" },
+]
+
+[[lessons.quiz]]
+prompt = "In earned value, SPI = 0.90 and CPI = 0.94 mean the project is..."
+explanation = "Both indices under 1.0 signal trouble; EAC = BAC / CPI forecasts an overrun."
+options = [
+  { text = "Ahead and under budget" },
+  { text = "Behind schedule and over cost", correct = true },
+  { text = "Exactly on plan" },
+  { text = "Complete" },
+]
+
+[[lessons.quiz]]
+prompt = "In the hierarchy of controls, PPE is..."
+explanation = "Prefer removing the hazard; PPE protects the worker only when higher controls cannot fully eliminate the risk."
+options = [
+  { text = "The first and best defence" },
+  { text = "The last line, used after elimination, substitution, engineering and administrative controls", correct = true },
+  { text = "Not a real control" },
+  { text = "Only for managers" },
+]

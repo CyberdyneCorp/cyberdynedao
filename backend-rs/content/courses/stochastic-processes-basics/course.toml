@@ -1,0 +1,314 @@
+title = "Random & Stochastic Processes — Basics"
+description = "The probability groundwork for stochastic processes: random variables, expectation and moments, the workhorse distributions (Gaussian, uniform, exponential, Poisson), pairs of random variables with covariance and correlation, functions of random variables, and a first look at random processes as ensembles of realizations. Interactive distribution plots throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "Probability & random variables review"
+type = "text"
+duration = "10 min"
+body = "00-probability-random-variables-review.md"
+
+[[lessons]]
+title = "Quiz: Probability & random variables review"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a continuous random variable, what does the area under its PDF over an interval give?"
+explanation = "Area under the PDF over [a, b] equals P(a < X ≤ b); height alone is not probability."
+options = [
+  { text = "The height of the density at the midpoint" },
+  { text = "The probability the variable falls in that interval", correct = true },
+  { text = "The mean of the variable" },
+  { text = "The number of samples observed" },
+]
+
+[[lessons.quiz]]
+prompt = "How are the CDF and PDF related for a continuous random variable?"
+explanation = "F_X(x) integrates the PDF up to x, so the PDF is the derivative of the CDF."
+options = [
+  { text = "The PDF is the integral of the CDF" },
+  { text = "The CDF is the derivative of the PDF" },
+  { text = "The PDF is the derivative of the CDF", correct = true },
+  { text = "They are unrelated quantities" },
+]
+
+[[lessons.quiz]]
+prompt = "What must a valid probability density function satisfy?"
+explanation = "A PDF is nonnegative everywhere and its total integral equals 1."
+options = [
+  { text = "It must be nonnegative and integrate to 1 over all values", correct = true },
+  { text = "It must sum to 1 and be at most 1 everywhere" },
+  { text = "It must be symmetric about zero" },
+  { text = "It must be a decreasing function" },
+]
+
+[[lessons]]
+title = "Expectation, variance & moments"
+type = "text"
+duration = "11 min"
+body = "02-expectation-variance-moments.md"
+
+[[lessons]]
+title = "Quiz: Expectation, variance & moments"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which identity gives the variance from moments?"
+explanation = "Variance is the second moment minus the square of the mean: E[X^2] - μ^2."
+options = [
+  { text = "Var(X) = E[X]^2 - E[X^2]" },
+  { text = "Var(X) = E[X^2] - (E[X])^2", correct = true },
+  { text = "Var(X) = E[X^2] + (E[X])^2" },
+  { text = "Var(X) = E[X] - E[X^2]" },
+]
+
+[[lessons.quiz]]
+prompt = "How does variance scale when X is multiplied by a constant a?"
+explanation = "Variance scales with the square of the factor, so Var(aX) = a^2 Var(X)."
+options = [
+  { text = "Var(aX) = a·Var(X)" },
+  { text = "Var(aX) = a^2·Var(X)", correct = true },
+  { text = "Var(aX) = Var(X)" },
+  { text = "Var(aX) = |a|·Var(X)" },
+]
+
+[[lessons.quiz]]
+prompt = "Which property does expectation always have?"
+explanation = "Expectation is linear regardless of the distribution: E[aX + b] = a E[X] + b."
+options = [
+  { text = "It is linear: E[aX + b] = a·E[X] + b", correct = true },
+  { text = "It equals the most likely value" },
+  { text = "It is always positive" },
+  { text = "It equals the median for every distribution" },
+]
+
+[[lessons]]
+title = "Common distributions"
+type = "text"
+duration = "12 min"
+body = "04-common-distributions.md"
+
+[[lessons]]
+title = "Quiz: Common distributions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a Poisson distribution with rate λ, what are its mean and variance?"
+explanation = "A Poisson distribution has mean = variance = λ."
+options = [
+  { text = "Mean λ, variance λ^2" },
+  { text = "Both equal to λ", correct = true },
+  { text = "Mean 1/λ, variance 1/λ^2" },
+  { text = "Mean λ, variance 1" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the mean of an exponential distribution with rate λ?"
+explanation = "The exponential distribution has mean 1/λ and variance 1/λ^2."
+options = [
+  { text = "λ" },
+  { text = "λ^2" },
+  { text = "1/λ", correct = true },
+  { text = "1/λ^2" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the relationship between Poisson counts and exponential gaps?"
+explanation = "Poisson arrivals have exponential (memoryless) inter-arrival times."
+options = [
+  { text = "They are unrelated distributions" },
+  { text = "If events arrive as a Poisson count, the gaps between them are exponential", correct = true },
+  { text = "Poisson gaps are uniform and exponential counts are Gaussian" },
+  { text = "Both describe the spread of a Gaussian" },
+]
+
+[[lessons]]
+title = "Pairs of RVs: joint, conditional, covariance"
+type = "text"
+duration = "11 min"
+body = "06-pairs-of-rvs-joint-conditional-covariance.md"
+
+[[lessons]]
+title = "Quiz: Pairs of RVs: joint, conditional, covariance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What range does the correlation coefficient ρ take?"
+explanation = "ρ normalises covariance by the standard deviations, giving a value in [-1, +1]."
+options = [
+  { text = "0 to 1" },
+  { text = "-1 to +1", correct = true },
+  { text = "-infinity to +infinity" },
+  { text = "0 to infinity" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about independence and correlation is correct?"
+explanation = "Independence implies zero correlation; the converse holds only for jointly Gaussian RVs."
+options = [
+  { text = "Uncorrelated always implies independent" },
+  { text = "Independent implies uncorrelated, but uncorrelated does not generally imply independent", correct = true },
+  { text = "Independent and uncorrelated are identical for all distributions" },
+  { text = "Correlation has nothing to do with independence" },
+]
+
+[[lessons.quiz]]
+prompt = "When do two random variables X and Y count as independent?"
+explanation = "Independence means the joint density factors into the product of the marginals."
+options = [
+  { text = "When their covariance is positive" },
+  { text = "When the joint density factors as f_X(x)·f_Y(y)", correct = true },
+  { text = "When they have the same mean" },
+  { text = "When ρ = 1" },
+]
+
+[[lessons]]
+title = "Functions of random variables"
+type = "text"
+duration = "11 min"
+body = "08-functions-of-random-variables.md"
+
+[[lessons]]
+title = "Quiz: Functions of random variables"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the law of the unconscious statistician let you compute directly?"
+explanation = "E[g(X)] = ∫ g(x) f_X(x) dx, so you need only the density of X."
+options = [
+  { text = "The PDF of Y = g(X) without integration" },
+  { text = "E[g(X)] using f_X without first finding f_Y", correct = true },
+  { text = "The median of g(X)" },
+  { text = "The inverse function g^{-1}" },
+]
+
+[[lessons.quiz]]
+prompt = "For the linear map Y = aX + b, what is the variance of Y?"
+explanation = "Adding b shifts the mean only; variance scales by a^2."
+options = [
+  { text = "a·Var(X)" },
+  { text = "a^2·Var(X)", correct = true },
+  { text = "a^2·Var(X) + b" },
+  { text = "Var(X) + b^2" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the change-of-variables formula include a |dx/dy| factor?"
+explanation = "The Jacobian |dx/dy| keeps total probability equal to 1 under the transform."
+options = [
+  { text = "To make the density negative where needed" },
+  { text = "To conserve probability mass as the axis stretches or compresses", correct = true },
+  { text = "To convert between mean and variance" },
+  { text = "To normalise the correlation coefficient" },
+]
+
+[[lessons]]
+title = "Intro to random processes"
+type = "text"
+duration = "10 min"
+body = "10-intro-to-random-processes.md"
+
+[[lessons]]
+title = "Quiz: Intro to random processes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a realization (sample path) of a random process?"
+explanation = "Fixing the outcome ω gives one deterministic sample path x(t, ω)."
+options = [
+  { text = "The process viewed at a fixed time as a random variable" },
+  { text = "One deterministic function of time from a single outcome ω", correct = true },
+  { text = "The average across all outcomes" },
+  { text = "The variance of the process" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an ensemble average?"
+explanation = "The ensemble average averages across realizations at a fixed time t."
+options = [
+  { text = "An average of one sample path over time" },
+  { text = "An average across many sample paths at a fixed time", correct = true },
+  { text = "The peak value of a single realization" },
+  { text = "The Fourier transform of one path" },
+]
+
+[[lessons.quiz]]
+prompt = "What does it mean for a process to be ergodic?"
+explanation = "Ergodicity means a single path's time average matches the ensemble average."
+options = [
+  { text = "Its mean is zero" },
+  { text = "Time averages equal ensemble averages", correct = true },
+  { text = "It has no variance" },
+  { text = "All sample paths are identical" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "For a continuous random variable, probability corresponds to which feature of the PDF?"
+explanation = "Probability is the area under the PDF over the interval of interest."
+options = [
+  { text = "Its peak height" },
+  { text = "The area under it over an interval", correct = true },
+  { text = "Its derivative" },
+  { text = "Its value at zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Which expression equals the variance of X?"
+explanation = "Variance is the second moment minus the squared mean."
+options = [
+  { text = "E[X^2] - (E[X])^2", correct = true },
+  { text = "(E[X])^2 - E[X^2]" },
+  { text = "E[X] - E[X^2]" },
+  { text = "E[X^2] + (E[X])^2" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pairing of distribution and its mean is correct?"
+explanation = "A Poisson(λ) has mean λ (and variance λ); the others are stated incorrectly."
+options = [
+  { text = "Exponential(λ) has mean λ" },
+  { text = "Poisson(λ) has mean λ", correct = true },
+  { text = "Uniform(a,b) has mean (b-a)/2" },
+  { text = "Gaussian(μ, σ^2) has mean σ" },
+]
+
+[[lessons.quiz]]
+prompt = "Two random variables are uncorrelated. What can you conclude in general?"
+explanation = "Zero correlation rules out a linear relationship only; dependence can still exist."
+options = [
+  { text = "They must be independent" },
+  { text = "They have no linear relationship, but may still be dependent", correct = true },
+  { text = "Their joint density factors automatically" },
+  { text = "They are identically distributed" },
+]
+
+[[lessons.quiz]]
+prompt = "Under the linear transform Y = aX + b of a Gaussian X, the result is:"
+explanation = "A linear map of a Gaussian stays Gaussian; the mean and variance transform accordingly."
+options = [
+  { text = "No longer Gaussian" },
+  { text = "Gaussian with mean aμ + b and variance a^2 σ^2", correct = true },
+  { text = "Gaussian with mean μ and variance σ^2 unchanged" },
+  { text = "Uniform on [a, b]" },
+]
+
+[[lessons.quiz]]
+prompt = "A random process is best described as:"
+explanation = "A stochastic process is a time-indexed family of RVs whose realizations form an ensemble."
+options = [
+  { text = "A single fixed function of time" },
+  { text = "A family of random variables indexed by time, with an ensemble of paths", correct = true },
+  { text = "A constant equal to its mean" },
+  { text = "The Fourier transform of a deterministic signal" },
+]

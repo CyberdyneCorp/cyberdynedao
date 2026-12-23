@@ -1,0 +1,116 @@
+title = "System Design — Intermediate"
+description = "Distributing data and load: cache eviction (LRU), partitioning and consistent hashing, replication and the strong-vs-eventual consistency choice, the CAP theorem, message queues, and rate limiting — with runnable LRU-cache, consistent-hashing, and token-bucket labs."
+level = "Intermediate"
+
+[[lessons]]
+title = "Cache eviction policies"
+type = "text"
+duration = "9 min"
+body = "00-cache-eviction-policies.md"
+
+[[lessons]]
+title = "Build an LRU cache"
+type = "code"
+duration = "13 min"
+body = "01-build-an-lru-cache.md"
+
+[[lessons]]
+title = "Partitioning & sharding"
+type = "text"
+duration = "10 min"
+body = "02-partitioning-sharding.md"
+
+[[lessons]]
+title = "Consistent hashing"
+type = "code"
+duration = "14 min"
+body = "03-consistent-hashing.md"
+
+[[lessons]]
+title = "Replication & consistency"
+type = "text"
+duration = "11 min"
+body = "04-replication-consistency.md"
+
+[[lessons]]
+title = "The CAP theorem"
+type = "text"
+duration = "9 min"
+body = "05-the-cap-theorem.md"
+
+[[lessons]]
+title = "Message queues & async processing"
+type = "text"
+duration = "10 min"
+body = "06-message-queues-async-processing.md"
+
+[[lessons]]
+title = "A token-bucket rate limiter"
+type = "code"
+duration = "12 min"
+body = "07-a-token-bucket-rate-limiter.md"
+
+[[lessons]]
+title = "Quiz: Distributing Data & Load"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the LRU eviction policy do when the cache is full?"
+explanation = "LRU bets on temporal locality: recently used data is likely to be used again, so it drops the least-recently-used entry."
+options = [
+  { text = "Evicts the entry that hasn't been accessed for the longest time", correct = true },
+  { text = "Evicts the most recently used entry" },
+  { text = "Evicts the most frequently used entry" },
+  { text = "Never evicts anything" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is consistent hashing preferred over hash(key) % N for sharding?"
+explanation = "With modulo, changing N reshuffles almost every key; consistent hashing moves only the keys near the changed node."
+options = [
+  { text = "Adding/removing a node remaps only a small slice of keys, not nearly all of them", correct = true },
+  { text = "It is faster to compute" },
+  { text = "It guarantees strong consistency" },
+  { text = "It removes the need for replication" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the trade-off between synchronous and asynchronous replication?"
+explanation = "Sync waits for replicas (durable, slow); async acks immediately (fast) but risks loss on leader failure and replication lag."
+options = [
+  { text = "Sync avoids data loss but is slower; async is fast but can lose recent writes and serve stale reads", correct = true },
+  { text = "They are identical" },
+  { text = "Async never loses data" },
+  { text = "Sync is always faster" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the CAP theorem force you to choose during a network partition?"
+explanation = "Partitions are unavoidable, so the real choice is CP (stay consistent, may reject) vs AP (stay available, may be stale)."
+options = [
+  { text = "Consistency or Availability — you can't keep both while nodes can't communicate (P is mandatory)", correct = true },
+  { text = "Speed or cost" },
+  { text = "CPU or memory" },
+  { text = "Read or write, but never both" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must consumers of an at-least-once message queue be idempotent?"
+explanation = "At-least-once delivery means duplicates happen (e.g. crash before ack); idempotent handlers make replays safe."
+options = [
+  { text = "Messages can be delivered more than once, so processing a duplicate must have the same effect as processing it once", correct = true },
+  { text = "Because messages are encrypted" },
+  { text = "Because queues guarantee exactly-once delivery" },
+  { text = "To make processing slower" },
+]
+
+[[lessons.quiz]]
+prompt = "In a token-bucket rate limiter, what does the bucket capacity control?"
+explanation = "Capacity is the burst allowance; the refill rate sets the sustained rate once the initial tokens are spent."
+options = [
+  { text = "The maximum burst size — how many requests can be allowed back-to-back before throttling", correct = true },
+  { text = "The total number of requests ever allowed" },
+  { text = "The network bandwidth" },
+  { text = "The number of servers" },
+]

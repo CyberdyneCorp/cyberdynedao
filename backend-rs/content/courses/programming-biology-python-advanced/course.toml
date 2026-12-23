@@ -1,0 +1,273 @@
+title = "Python Programming for Biologists — Advanced"
+description = "Apply Python at research scale: Biopython for sequence and structure work, publication-quality plotting, fully reproducible Jupyter notebooks and environments, scaling with Biopython/scikit-learn pipelines, and machine-learning models for biological prediction."
+level = "Advanced"
+
+[[lessons]]
+title = "Biopython for sequences"
+type = "text"
+duration = "12 min"
+body = "00-biopython-for-sequences.md"
+
+[[lessons]]
+title = "Quiz: Biopython for sequences"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which Biopython method returns the antisense strand of a Seq?"
+explanation = "reverse_complement gives the complementary strand read 5'->3'."
+options = [
+  { text = "reverse_complement()", correct = true },
+  { text = "translate()" },
+  { text = "transcribe()" },
+  { text = "upper()" },
+]
+
+[[lessons.quiz]]
+prompt = "What does SeqIO.parse give you?"
+explanation = "SeqIO.parse lazily yields one SeqRecord per record."
+options = [
+  { text = "An iterator of SeqRecord objects from a sequence file", correct = true },
+  { text = "A single string of the whole file" },
+  { text = "A pandas DataFrame" },
+  { text = "A Matplotlib figure" },
+]
+
+[[lessons.quiz]]
+prompt = "As evolutionary distance increases, alignment percent identity typically:"
+explanation = "More divergence means fewer conserved residues, so identity falls."
+options = [
+  { text = "Decreases", correct = true },
+  { text = "Increases" },
+  { text = "Stays at 100%" },
+  { text = "Becomes undefined" },
+]
+
+[[lessons]]
+title = "Publication-quality plotting"
+type = "text"
+duration = "12 min"
+body = "02-publication-quality-plotting.md"
+
+[[lessons]]
+title = "Quiz: Publication-quality plotting"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A volcano plot displays:"
+explanation = "Volcano plots summarise differential expression: magnitude vs significance."
+options = [
+  { text = "Effect size (log2 fold change) versus significance (-log10 p)", correct = true },
+  { text = "Time versus temperature" },
+  { text = "A sequence alignment" },
+  { text = "A phylogenetic tree" },
+]
+
+[[lessons.quiz]]
+prompt = "Which output format is preferred for journal figures?"
+explanation = "Vector formats scale without pixelation and are accepted by journals."
+options = [
+  { text = "Vector formats like PDF or SVG", correct = true },
+  { text = "Low-resolution JPEG" },
+  { text = "Animated GIF" },
+  { text = "BMP" },
+]
+
+[[lessons.quiz]]
+prompt = "From a dose-response sigmoid you can read off the:"
+explanation = "The EC50 is the dose giving half-maximal response, the sigmoid's midpoint."
+options = [
+  { text = "EC50", correct = true },
+  { text = "GC content" },
+  { text = "Read length" },
+  { text = "Phred score" },
+]
+
+[[lessons]]
+title = "Reproducible notebooks & environments"
+type = "text"
+duration = "12 min"
+body = "04-reproducible-notebooks-environments.md"
+
+[[lessons]]
+title = "Quiz: Reproducible notebooks & environments"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The main reproducibility trap of Jupyter notebooks is:"
+explanation = "Cells run in any order; restart-and-run-all restores a clean linear state."
+options = [
+  { text = "Out-of-order cell execution", correct = true },
+  { text = "They cannot run Python" },
+  { text = "They delete data automatically" },
+  { text = "They cannot show plots" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command captures exact package versions for reproducibility?"
+explanation = "pip freeze (or conda env export) pins exact versions."
+options = [
+  { text = "pip freeze > requirements.txt", correct = true },
+  { text = "pip list --short" },
+  { text = "python --version" },
+  { text = "ls -l" },
+]
+
+[[lessons.quiz]]
+prompt = "Setting np.random.seed(0) ensures that:"
+explanation = "A fixed seed makes random number generation deterministic across runs."
+options = [
+  { text = "Stochastic steps reproduce the same results", correct = true },
+  { text = "The code runs faster" },
+  { text = "Files are compressed" },
+  { text = "Plots use more colours" },
+]
+
+[[lessons]]
+title = "Scaling pipelines & performance"
+type = "text"
+duration = "12 min"
+body = "06-scaling-pipelines-performance.md"
+
+[[lessons]]
+title = "Quiz: Scaling pipelines & performance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Before optimising performance you should first:"
+explanation = "Profiling (cProfile, %timeit) reveals where time is actually spent."
+options = [
+  { text = "Profile to find the real bottleneck", correct = true },
+  { text = "Rewrite everything in C" },
+  { text = "Buy a bigger laptop" },
+  { text = "Delete the slow data" },
+]
+
+[[lessons.quiz]]
+prompt = "What do workflow managers like Snakemake or Nextflow provide?"
+explanation = "They build a dependency DAG, caching results and parallelising independent steps."
+options = [
+  { text = "Declared step inputs/outputs so only stale steps rerun", correct = true },
+  { text = "Automatic statistical significance" },
+  { text = "Free cloud storage" },
+  { text = "Sequence translation" },
+]
+
+[[lessons.quiz]]
+prompt = "Amdahl's law says parallel speed-up is ultimately limited by:"
+explanation = "Even infinite workers cannot speed up the serial portion."
+options = [
+  { text = "The serial (non-parallel) fraction of the work", correct = true },
+  { text = "The number of genes" },
+  { text = "The file format" },
+  { text = "The plotting library" },
+]
+
+[[lessons]]
+title = "Machine learning for biology"
+type = "text"
+duration = "13 min"
+body = "08-machine-learning-for-biology.md"
+
+[[lessons]]
+title = "Quiz: Machine learning for biology"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In biology, p >> n (many features, few samples) primarily risks:"
+explanation = "With more features than samples, models can memorise noise; use CV and regularisation."
+options = [
+  { text = "Overfitting", correct = true },
+  { text = "Underflow errors" },
+  { text = "Slow file reading" },
+  { text = "Loss of colour in plots" },
+]
+
+[[lessons.quiz]]
+prompt = "The area under the ROC curve (AUC) measures:"
+explanation = "AUC summarises the trade-off between true and false positive rates."
+options = [
+  { text = "Classifier ranking performance; 0.5 is random, 1.0 is perfect", correct = true },
+  { text = "The number of features" },
+  { text = "The training time" },
+  { text = "The GC content" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a state-of-the-art deep-learning tool reachable from Python for structure prediction?"
+explanation = "AlphaFold predicts protein 3-D structure and is used via Python tooling."
+options = [
+  { text = "AlphaFold", correct = true },
+  { text = "FASTA" },
+  { text = "CSV" },
+  { text = "grep" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which Biopython call converts DNA to mRNA?"
+explanation = "transcribe replaces T with U to give the mRNA sequence."
+options = [
+  { text = "transcribe()", correct = true },
+  { text = "translate()" },
+  { text = "complement()" },
+  { text = "count()" },
+]
+
+[[lessons.quiz]]
+prompt = "Saving the code that makes a figure (not just the image) ensures:"
+explanation = "Reproducible figures come from rerunnable code, not static images."
+options = [
+  { text = "The figure can be regenerated when data updates", correct = true },
+  { text = "Smaller image files only" },
+  { text = "Faster internet" },
+  { text = "The figure is encrypted" },
+]
+
+[[lessons.quiz]]
+prompt = "Which practice does NOT improve reproducibility?"
+explanation = "Out-of-order execution undermines reproducibility; the others support it."
+options = [
+  { text = "Running cells in a random order and sharing the result", correct = true },
+  { text = "Pinning package versions" },
+  { text = "Setting random seeds" },
+  { text = "Using version control" },
+]
+
+[[lessons.quiz]]
+prompt = "To analyse a file larger than RAM you can:"
+explanation = "Chunked reading or out-of-core dataframes handle data bigger than memory."
+options = [
+  { text = "Stream it in chunks or use Dask/Polars", correct = true },
+  { text = "Always load it fully into a list" },
+  { text = "Convert it to an image first" },
+  { text = "Delete half the rows at random" },
+]
+
+[[lessons.quiz]]
+prompt = "Cross-validation in scikit-learn is used to:"
+explanation = "CV repeatedly trains/tests on splits to give an honest performance estimate."
+options = [
+  { text = "Estimate how well a model generalises to unseen data", correct = true },
+  { text = "Increase the number of features" },
+  { text = "Plot a volcano figure" },
+  { text = "Transcribe DNA" },
+]
+
+[[lessons.quiz]]
+prompt = "Before claiming a biological discovery from an ML model you should:"
+explanation = "Independent validation guards against overfitting and inflated performance."
+options = [
+  { text = "Validate on an independent test cohort", correct = true },
+  { text = "Report only the training accuracy" },
+  { text = "Maximise the number of parameters" },
+  { text = "Skip cross-validation" },
+]

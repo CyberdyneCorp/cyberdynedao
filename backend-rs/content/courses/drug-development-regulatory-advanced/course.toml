@@ -1,0 +1,314 @@
+title = "Drug Development, Clinical Trials & Regulatory — Advanced"
+description = "The frontier of bringing drugs to market. You'll navigate regulatory pathways and expedited programmes, the CTD/eCTD dossier, intellectual property and market exclusivity, modern adaptive and platform trials, pharmacovigilance signal detection, and the AI/ML methods now reshaping trial design, safety surveillance and regulatory science."
+level = "Advanced"
+
+[[lessons]]
+title = "Regulatory pathways and expedited programmes"
+type = "text"
+duration = "12 min"
+body = "00-regulatory-pathways-and-expedited-programmes.md"
+
+[[lessons]]
+title = "Quiz: Regulatory pathways and expedited programmes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Accelerated Approval allows approval based on:"
+explanation = "Accelerated Approval uses a surrogate, with confirmatory trials required afterward."
+options = [
+  { text = "a surrogate endpoint reasonably likely to predict benefit", correct = true },
+  { text = "a single healthy volunteer" },
+  { text = "manufacturing cost alone" },
+  { text = "patent count" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens if a confirmatory trial after Accelerated Approval fails?"
+explanation = "Failed confirmatory trials can lead to withdrawal of accelerated approvals."
+options = [
+  { text = "the approval can be withdrawn", correct = true },
+  { text = "nothing, approval is permanent" },
+  { text = "the patent is extended" },
+  { text = "the drug becomes a generic automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "Orphan Drug designation is intended for:"
+explanation = "Orphan designation incentivizes development for rare conditions."
+options = [
+  { text = "rare diseases, offering incentives and exclusivity", correct = true },
+  { text = "the most common chronic diseases" },
+  { text = "over-the-counter vitamins" },
+  { text = "manufacturing equipment" },
+]
+
+[[lessons]]
+title = "The CTD/eCTD dossier and global submissions"
+type = "text"
+duration = "11 min"
+body = "02-the-ctd-ectd-dossier-and-global-submissions.md"
+
+[[lessons]]
+title = "Quiz: The CTD/eCTD dossier and global submissions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many modules make up the Common Technical Document?"
+explanation = "The CTD has five modules (Module 1 is region-specific)."
+options = [
+  { text = "five", correct = true },
+  { text = "two" },
+  { text = "ten" },
+  { text = "one" },
+]
+
+[[lessons.quiz]]
+prompt = "Module 3 of the CTD contains:"
+explanation = "Module 3 covers Chemistry, Manufacturing and Controls (quality)."
+options = [
+  { text = "quality / CMC information", correct = true },
+  { text = "clinical study reports" },
+  { text = "regional administrative forms" },
+  { text = "the patent application" },
+]
+
+[[lessons.quiz]]
+prompt = "CDISC SDTM and ADaM standards apply to:"
+explanation = "SDTM standardizes tabulated data and ADaM the analysis datasets for review."
+options = [
+  { text = "structuring clinical data and analysis datasets", correct = true },
+  { text = "pricing negotiations" },
+  { text = "patent filings" },
+  { text = "manufacturing robots" },
+]
+
+[[lessons]]
+title = "Intellectual property and market exclusivity"
+type = "text"
+duration = "11 min"
+body = "04-intellectual-property-and-market-exclusivity.md"
+
+[[lessons]]
+title = "Quiz: Intellectual property and market exclusivity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A standard patent grants protection for about how long from filing?"
+explanation = "Patents last roughly 20 years from the filing date."
+options = [
+  { text = "20 years", correct = true },
+  { text = "3 years" },
+  { text = "50 years" },
+  { text = "forever" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is effective patent life at launch much shorter than 20 years?"
+explanation = "Filing happens early, so 8-12 years often remain at launch."
+options = [
+  { text = "much of the term is consumed by the long development process", correct = true },
+  { text = "patents expire the day they are granted" },
+  { text = "regulators void all patents" },
+  { text = "generics are filed first" },
+]
+
+[[lessons.quiz]]
+prompt = "When small-molecule patents and exclusivity lapse, market entry by:"
+explanation = "Generics enter via ANDAs proving bioequivalence, causing the patent cliff."
+options = [
+  { text = "generics (via bioequivalence) drives prices down", correct = true },
+  { text = "more brand competitors only" },
+  { text = "nothing changes" },
+  { text = "biosimilars of small molecules" },
+]
+
+[[lessons]]
+title = "Adaptive, platform and Bayesian trial designs"
+type = "text"
+duration = "12 min"
+body = "06-adaptive-platform-and-bayesian-trial-designs.md"
+
+[[lessons]]
+title = "Quiz: Adaptive, platform and Bayesian trial designs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An adaptive design modifies the trial using:"
+explanation = "Adaptations are pre-specified at interim analyses with error control."
+options = [
+  { text = "pre-planned interim analyses", correct = true },
+  { text = "post-hoc unblinded snooping with no plan" },
+  { text = "the marketing team's opinion" },
+  { text = "the patent office" },
+]
+
+[[lessons.quiz]]
+prompt = "A platform trial is characterized by:"
+explanation = "Platform trials use one infrastructure and shared control for many arms."
+options = [
+  { text = "a master protocol evaluating multiple treatments, often with a shared control", correct = true },
+  { text = "a single drug versus placebo only" },
+  { text = "no control group" },
+  { text = "testing one patient at a time" },
+]
+
+[[lessons.quiz]]
+prompt = "Bayesian trials make decisions by:"
+explanation = "Bayesian designs update the posterior P(theta|data) as evidence accumulates."
+options = [
+  { text = "updating a posterior belief about the treatment effect as data accrue", correct = true },
+  { text = "ignoring all prior information" },
+  { text = "fixing a p-value before any data" },
+  { text = "counting patents" },
+]
+
+[[lessons]]
+title = "Pharmacovigilance and signal detection"
+type = "text"
+duration = "12 min"
+body = "08-pharmacovigilance-and-signal-detection.md"
+
+[[lessons]]
+title = "Quiz: Pharmacovigilance and signal detection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is post-marketing surveillance necessary even after large trials?"
+explanation = "A trial of thousands cannot detect a 1-in-50,000 event; surveillance continues."
+options = [
+  { text = "trials are too small to detect very rare adverse events", correct = true },
+  { text = "trials never measure safety" },
+  { text = "regulators require nothing after approval" },
+  { text = "patents demand it" },
+]
+
+[[lessons.quiz]]
+prompt = "Disproportionality analysis (e.g. the PRR) looks for:"
+explanation = "PRR flags drug-event combinations that are over-reported, a statistical signal."
+options = [
+  { text = "drug-event pairs reported more often than expected", correct = true },
+  { text = "the cheapest manufacturing route" },
+  { text = "the longest patent" },
+  { text = "the fastest trial" },
+]
+
+[[lessons.quiz]]
+prompt = "A confirmed safety signal can lead to:"
+explanation = "Signals trigger benefit-risk review and risk-mitigation actions."
+options = [
+  { text = "a label warning, REMS, restricted use, or withdrawal", correct = true },
+  { text = "an automatic patent extension" },
+  { text = "a guaranteed price increase" },
+  { text = "removal of the ethics committee" },
+]
+
+[[lessons]]
+title = "AI and computational methods across development"
+type = "text"
+duration = "12 min"
+body = "10-ai-and-computational-methods-across-development.md"
+
+[[lessons]]
+title = "Quiz: AI and computational methods across development"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A synthetic control arm in a trial uses:"
+explanation = "Synthetic/external controls borrow historical data to reduce concurrent control needs."
+options = [
+  { text = "external or historical data to substitute for some concurrent controls", correct = true },
+  { text = "a placebo with no data" },
+  { text = "only animal data" },
+  { text = "the patent database" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a documented application of NLP in pharmacovigilance?"
+explanation = "NLP extracts adverse-event signals from text faster than manual review."
+options = [
+  { text = "mining case narratives and literature to surface safety signals", correct = true },
+  { text = "setting the drug price" },
+  { text = "manufacturing tablets" },
+  { text = "drafting patents only" },
+]
+
+[[lessons.quiz]]
+prompt = "The hardest challenges for AI in regulated decisions are mainly:"
+explanation = "Models informing dosing/approval must be rigorously qualified, not just accurate."
+options = [
+  { text = "validation, bias, interpretability and reproducibility", correct = true },
+  { text = "choosing a logo color" },
+  { text = "naming the molecule" },
+  { text = "scheduling meetings" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which programme grants approval on a surrogate endpoint with required confirmation?"
+explanation = "Accelerated Approval uses a surrogate and mandates confirmatory trials."
+options = [
+  { text = "Accelerated Approval", correct = true },
+  { text = "Priority Review" },
+  { text = "Orphan Drug designation" },
+  { text = "Standard Review" },
+]
+
+[[lessons.quiz]]
+prompt = "Which CTD module holds clinical study reports?"
+explanation = "Module 5 contains the clinical study reports; Module 3 is quality/CMC."
+options = [
+  { text = "Module 5", correct = true },
+  { text = "Module 1" },
+  { text = "Module 3" },
+  { text = "Module 2" },
+]
+
+[[lessons.quiz]]
+prompt = "The 'patent cliff' refers to:"
+explanation = "Loss of exclusivity opens the door to cheaper competitors and a revenue cliff."
+options = [
+  { text = "the sharp revenue drop when exclusivity lapses and generics/biosimilars enter", correct = true },
+  { text = "the day a patent is filed" },
+  { text = "a manufacturing defect" },
+  { text = "a Phase I dose escalation" },
+]
+
+[[lessons.quiz]]
+prompt = "Response-adaptive randomization tends to:"
+explanation = "It shifts allocation toward better-performing arms as data accrue."
+options = [
+  { text = "allocate more patients to arms that appear to be winning", correct = true },
+  { text = "ignore accumulating data" },
+  { text = "eliminate the control arm always" },
+  { text = "fix allocation regardless of results" },
+]
+
+[[lessons.quiz]]
+prompt = "The Proportional Reporting Ratio (PRR) is a tool in:"
+explanation = "PRR is a disproportionality metric for spontaneous-report safety signals."
+options = [
+  { text = "pharmacovigilance signal detection", correct = true },
+  { text = "patent drafting" },
+  { text = "manufacturing scale-up" },
+  { text = "dose-response curve fitting" },
+]
+
+[[lessons.quiz]]
+prompt = "A responsible use of AI in regulated development requires above all:"
+explanation = "Models that inform safety or approval must be qualified as carefully as any assay."
+options = [
+  { text = "rigorous validation and control of bias and reproducibility", correct = true },
+  { text = "the largest possible model regardless of evidence" },
+  { text = "hiding the methods from regulators" },
+  { text = "skipping clinical trials" },
+]

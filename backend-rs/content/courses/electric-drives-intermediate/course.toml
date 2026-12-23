@@ -1,0 +1,314 @@
+title = "Electric Drives & Motor Control — Intermediate"
+description = "The control machinery of real drives: closed-loop DC speed control, PWM and the voltage-source inverter, scalar V/f control of induction motors, cascaded current and speed loops, feedback devices (encoders, resolvers, Hall sensors) and regenerative braking. With PWM and V/f plots and an inverter block diagram."
+level = "Intermediate"
+
+[[lessons]]
+title = "DC motor drives & closed-loop speed control"
+type = "text"
+duration = "11 min"
+body = "00-dc-motor-drives-closed-loop-speed-control.md"
+
+[[lessons]]
+title = "Quiz: DC motor drives & closed-loop speed control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "DC motor speed is commonly controlled by varying:"
+explanation = "Armature voltage control sets speed below base speed."
+options = [
+  { text = "the armature voltage", correct = true },
+  { text = "the number of poles" },
+  { text = "the frame size" },
+  { text = "the paint" },
+]
+
+[[lessons.quiz]]
+prompt = "A closed-loop speed drive uses:"
+explanation = "Feedback corrects load disturbances."
+options = [
+  { text = "speed feedback to correct error", correct = true },
+  { text = "no feedback" },
+  { text = "only open-loop voltage" },
+  { text = "a fixed duty cycle" },
+]
+
+[[lessons.quiz]]
+prompt = "Above base speed, DC motors use:"
+explanation = "Field weakening extends the speed range at constant power."
+options = [
+  { text = "field weakening", correct = true },
+  { text = "voltage boost beyond rated" },
+  { text = "more poles" },
+  { text = "larger brushes" },
+]
+
+[[lessons]]
+title = "PWM & the voltage-source inverter"
+type = "text"
+duration = "12 min"
+body = "02-pwm-the-voltage-source-inverter.md"
+
+[[lessons]]
+title = "Quiz: PWM & the voltage-source inverter"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A voltage-source inverter converts:"
+explanation = "VSI synthesizes AC from a DC bus."
+options = [
+  { text = "DC to variable-frequency AC", correct = true },
+  { text = "AC to DC only" },
+  { text = "DC to fixed DC" },
+  { text = "AC to AC directly" },
+]
+
+[[lessons.quiz]]
+prompt = "PWM controls the inverter output by varying:"
+explanation = "Duty cycle sets the average output voltage."
+options = [
+  { text = "the switch duty cycle", correct = true },
+  { text = "the DC bus color" },
+  { text = "the number of phases" },
+  { text = "the heatsink" },
+]
+
+[[lessons.quiz]]
+prompt = "A higher PWM switching frequency tends to:"
+explanation = "Trade-off: ripple vs switching loss."
+options = [
+  { text = "reduce current ripple but raise switching losses", correct = true },
+  { text = "eliminate all losses" },
+  { text = "reduce bandwidth" },
+  { text = "increase ripple" },
+]
+
+[[lessons]]
+title = "Scalar V/f control of induction motors"
+type = "text"
+duration = "12 min"
+body = "04-scalar-v-f-control-of-induction-motors.md"
+
+[[lessons]]
+title = "Quiz: Scalar V/f control of induction motors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "V/f control keeps which ratio roughly constant?"
+explanation = "Constant V/f keeps flux roughly constant."
+options = [
+  { text = "voltage-to-frequency", correct = true },
+  { text = "current-to-torque" },
+  { text = "power-to-speed" },
+  { text = "flux-to-current" },
+]
+
+[[lessons.quiz]]
+prompt = "V/f control is popular because it is:"
+explanation = "Simple open-loop-ish speed control."
+options = [
+  { text = "simple and sensorless", correct = true },
+  { text = "the most precise dynamic control" },
+  { text = "only for DC motors" },
+  { text = "exact at zero speed" },
+]
+
+[[lessons.quiz]]
+prompt = "A limitation of basic V/f control is:"
+explanation = "Low-speed torque is weak without compensation."
+options = [
+  { text = "poor torque/dynamics at very low speed", correct = true },
+  { text = "too much precision" },
+  { text = "needing an encoder" },
+  { text = "working only above base speed" },
+]
+
+[[lessons]]
+title = "Current control loops & cascaded control"
+type = "text"
+duration = "11 min"
+body = "06-current-control-loops-cascaded-control.md"
+
+[[lessons]]
+title = "Quiz: Current control loops & cascaded control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a cascaded drive, the inner loop usually controls:"
+explanation = "Inner current loop is fastest; outer loops are speed/position."
+options = [
+  { text = "current (torque)", correct = true },
+  { text = "position" },
+  { text = "temperature" },
+  { text = "voltage bus" },
+]
+
+[[lessons.quiz]]
+prompt = "Cascaded loops require the inner loop to be:"
+explanation = "Bandwidth separation ensures stability."
+options = [
+  { text = "faster than the outer loop", correct = true },
+  { text = "slower than the outer" },
+  { text = "the same speed" },
+  { text = "disabled" },
+]
+
+[[lessons.quiz]]
+prompt = "Current control matters because motor torque is set by:"
+explanation = "Torque is proportional to current."
+options = [
+  { text = "current", correct = true },
+  { text = "the frame color" },
+  { text = "the PWM carrier only" },
+  { text = "the supply frequency only" },
+]
+
+[[lessons]]
+title = "Feedback devices: encoders, resolvers & Hall sensors"
+type = "text"
+duration = "10 min"
+body = "08-feedback-devices-encoders-resolvers-hall-sensors.md"
+
+[[lessons]]
+title = "Quiz: Feedback devices: encoders, resolvers & Hall sensors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An incremental encoder provides:"
+explanation = "Counts pulses for relative position/speed."
+options = [
+  { text = "relative position via pulse counting", correct = true },
+  { text = "absolute position always" },
+  { text = "temperature" },
+  { text = "bus voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "A resolver is valued for:"
+explanation = "Rugged analog position sensor."
+options = [
+  { text = "robustness in harsh environments", correct = true },
+  { text = "being the cheapest" },
+  { text = "needing no excitation" },
+  { text = "digital-only output" },
+]
+
+[[lessons.quiz]]
+prompt = "Hall sensors in BLDC motors give:"
+explanation = "Six-step commutation uses Hall position."
+options = [
+  { text = "coarse rotor position for commutation", correct = true },
+  { text = "high-resolution position" },
+  { text = "torque directly" },
+  { text = "bus current" },
+]
+
+[[lessons]]
+title = "Regenerative braking & energy recovery"
+type = "text"
+duration = "11 min"
+body = "10-regenerative-braking-energy-recovery.md"
+
+[[lessons]]
+title = "Quiz: Regenerative braking & energy recovery"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "During regenerative braking the motor acts as a:"
+explanation = "Kinetic energy is converted back to electrical."
+options = [
+  { text = "generator returning energy", correct = true },
+  { text = "short circuit" },
+  { text = "fixed resistor" },
+  { text = "capacitor" },
+]
+
+[[lessons.quiz]]
+prompt = "Recovered energy can be:"
+explanation = "Fed back or stored (battery/cap)."
+options = [
+  { text = "returned to the supply or stored", correct = true },
+  { text = "only dissipated as heat" },
+  { text = "ignored" },
+  { text = "sent to ground" },
+]
+
+[[lessons.quiz]]
+prompt = "If the supply cannot absorb regen energy, drives use a:"
+explanation = "A chopper+resistor dumps excess energy."
+options = [
+  { text = "braking resistor (dynamic braking)", correct = true },
+  { text = "larger motor" },
+  { text = "bigger encoder" },
+  { text = "smaller bus" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "DC motor speed below base speed is set by:"
+explanation = "Armature voltage control."
+options = [
+  { text = "armature voltage", correct = true },
+  { text = "pole count" },
+  { text = "frame size" },
+  { text = "paint" },
+]
+
+[[lessons.quiz]]
+prompt = "A VSI converts:"
+explanation = "DC-bus to AC."
+options = [
+  { text = "DC to variable AC", correct = true },
+  { text = "AC to DC" },
+  { text = "DC to DC" },
+  { text = "AC to AC" },
+]
+
+[[lessons.quiz]]
+prompt = "V/f control holds constant:"
+explanation = "Constant flux."
+options = [
+  { text = "voltage/frequency", correct = true },
+  { text = "current/torque" },
+  { text = "power/speed" },
+  { text = "flux/current" },
+]
+
+[[lessons.quiz]]
+prompt = "Inner cascaded loop controls:"
+explanation = "Fastest inner loop."
+options = [
+  { text = "current/torque", correct = true },
+  { text = "position" },
+  { text = "temperature" },
+  { text = "bus" },
+]
+
+[[lessons.quiz]]
+prompt = "A resolver is chosen for:"
+explanation = "Harsh-environment position."
+options = [
+  { text = "ruggedness", correct = true },
+  { text = "lowest cost" },
+  { text = "digital output" },
+  { text = "no excitation" },
+]
+
+[[lessons.quiz]]
+prompt = "Regen braking makes the motor a:"
+explanation = "Returns energy."
+options = [
+  { text = "generator", correct = true },
+  { text = "resistor" },
+  { text = "capacitor" },
+  { text = "short" },
+]

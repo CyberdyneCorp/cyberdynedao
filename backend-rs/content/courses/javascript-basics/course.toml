@@ -1,0 +1,181 @@
+title = "JavaScript — Basics"
+description = "The language of the web: variables and types, functions and scope, control flow, and interacting with the page (DOM + events)."
+level = "Beginner"
+
+[[lessons]]
+title = "Getting started with JavaScript"
+type = "text"
+duration = "7 min"
+body = "00-getting-started-with-javascript.md"
+
+[[lessons]]
+title = "Quiz: Getting started with JavaScript"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which keyword does the lesson recommend for a variable that will not be reassigned?"
+explanation = "The lesson uses const for a value that cannot be reassigned and says to prefer it."
+options = [
+  { text = "var" },
+  { text = "const", correct = true },
+  { text = "let" },
+  { text = "def" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the lesson tell you to use === instead of == for equality?"
+explanation = "The lesson warns against loose equality: === is strict, while == coerces types."
+options = [
+  { text = "=== is strict while == coerces types", correct = true },
+  { text = "== is not valid JavaScript syntax" },
+  { text = "=== compares only numbers" },
+  { text = "== is faster but less readable" },
+]
+
+[[lessons.quiz]]
+prompt = "What does typeof 42 return according to the lesson?"
+explanation = "The lesson shows typeof 42 is 'number' because JavaScript has one number type for ints and floats."
+options = [
+  { text = "'integer'" },
+  { text = "'float'" },
+  { text = "'number'", correct = true },
+  { text = "'numeric'" },
+]
+
+[[lessons]]
+title = "Functions, scope, arrays & objects"
+type = "text"
+duration = "9 min"
+body = "02-functions-scope-arrays-objects.md"
+
+[[lessons]]
+title = "Quiz: Functions, scope, arrays & objects"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is the arrow function const square = (x) => x * x described?"
+explanation = "The lesson labels const square = (x) => x * x as an arrow function."
+options = [
+  { text = "A function-scoped var declaration" },
+  { text = "An arrow function", correct = true },
+  { text = "A class method" },
+  { text = "A template literal" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the array method nums.map((n) => n * 2) produce for [1, 2, 3, 4]?"
+explanation = "The lesson shows map doubling each element, giving [2,4,6,8]."
+options = [
+  { text = "[1, 2, 3, 4]" },
+  { text = "[2, 4]" },
+  { text = "[2, 4, 6, 8]", correct = true },
+  { text = "10" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lesson, what does const { name } = user do?"
+explanation = "The lesson calls const { name } = user destructuring, which extracts name = 'Ada'."
+options = [
+  { text = "Destructures the name property out of user", correct = true },
+  { text = "Deletes the name key from user" },
+  { text = "Creates a new array from user" },
+  { text = "Adds an active key to user" },
+]
+
+[[lessons]]
+title = "Control flow & the DOM"
+type = "text"
+duration = "8 min"
+body = "04-control-flow-the-dom.md"
+
+[[lessons]]
+title = "Quiz: Control flow & the DOM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to the lesson, what does for...of iterate over?"
+explanation = "The lesson notes that for...of iterates values."
+options = [
+  { text = "The keys of an object" },
+  { text = "The values", correct = true },
+  { text = "The indexes only" },
+  { text = "The prototype chain" },
+]
+
+[[lessons.quiz]]
+prompt = "What does document.querySelector do as described in the lesson?"
+explanation = "The lesson states querySelector finds an element by CSS selector."
+options = [
+  { text = "Runs a callback on an event" },
+  { text = "Finds an element by CSS selector", correct = true },
+  { text = "Creates a new HTML element" },
+  { text = "Sends a network request" },
+]
+
+[[lessons.quiz]]
+prompt = "What is addEventListener used for in the lesson?"
+explanation = "The lesson says addEventListener runs a callback on events like click, input, and submit."
+options = [
+  { text = "To change an element's text content" },
+  { text = "To select an element by id" },
+  { text = "To run a callback on events such as click or input", correct = true },
+  { text = "To define a CSS selector" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "Which statement about JavaScript types is true per the course?"
+explanation = "The course explains JavaScript is dynamically typed, so variables do not declare a type."
+options = [
+  { text = "Variables must declare their type up front" },
+  { text = "JavaScript is dynamically typed and variables do not declare a type", correct = true },
+  { text = "There are separate int and float number types" },
+  { text = "typeof true returns 'bool'" },
+]
+
+[[lessons.quiz]]
+prompt = "How are let and const scoped according to the course?"
+explanation = "The course shows let and const are block-scoped, unlike the older function-scoped var."
+options = [
+  { text = "Block-scoped", correct = true },
+  { text = "Function-scoped like var" },
+  { text = "Globally scoped only" },
+  { text = "Scoped to the whole module" },
+]
+
+[[lessons.quiz]]
+prompt = "Which array method keeps only elements that pass a test, such as even numbers?"
+explanation = "The course uses filter with n % 2 === 0 to keep only the even numbers."
+options = [
+  { text = "push" },
+  { text = "map" },
+  { text = "filter", correct = true },
+  { text = "querySelector" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the DOM as described in the course?"
+explanation = "The course defines the DOM as the live tree of elements that JavaScript reads and changes."
+options = [
+  { text = "A way to declare variables in the browser" },
+  { text = "The live tree of elements that JavaScript reads and changes", correct = true },
+  { text = "A strict equality operator" },
+  { text = "A server-side runtime for JavaScript" },
+]
+
+[[lessons.quiz]]
+prompt = "Which template literal correctly interpolates name and age?"
+explanation = "The course uses a backtick template literal with ${name} and ${age} for interpolation."
+options = [
+  { text = "\"name is age\"" },
+  { text = "`${name} is ${age}`", correct = true },
+  { text = "\"$name is $age\"" },
+  { text = "name + is + age" },
+]

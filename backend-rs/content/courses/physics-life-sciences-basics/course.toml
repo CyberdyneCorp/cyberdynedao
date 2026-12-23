@@ -1,0 +1,314 @@
+title = "Physics for Life Sciences — Basics"
+description = "Physical intuition for biology: how forces and torques act on muscles and bones, why energy bookkeeping governs metabolism, and how fluids move through vessels. The qualitative and order-of-magnitude foundation for everything quantitative that follows."
+level = "Beginner"
+
+[[lessons]]
+title = "Why physics for living systems"
+type = "text"
+duration = "10 min"
+body = "00-why-physics-for-living-systems.md"
+
+[[lessons]]
+title = "Quiz: Why physics for living systems"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the thermal energy scale kB*T represent in biophysics?"
+explanation = "kB*T (~4.1e-21 J at body temperature) is the scale against which molecular energies are judged."
+options = [
+  { text = "The reference energy currency for molecular events", correct = true },
+  { text = "The total energy stored in a cell" },
+  { text = "The activation energy of every enzyme" },
+  { text = "The electrical potential of a neuron" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how does metabolic rate scale with body mass (Kleiber's law)?"
+explanation = "Kleiber's law: metabolic rate scales as mass^(3/4) across many orders of magnitude."
+options = [
+  { text = "As mass to the 3/4 power", correct = true },
+  { text = "Linearly with mass" },
+  { text = "As mass squared" },
+  { text = "Independently of mass" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is dimensional analysis useful before solving a biophysics problem?"
+explanation = "Checking units catches errors and often exposes how quantities scale with each other."
+options = [
+  { text = "It checks unit consistency and reveals scaling laws", correct = true },
+  { text = "It gives the exact numerical answer" },
+  { text = "It replaces the need for experiments" },
+  { text = "It proves causation" },
+]
+
+[[lessons]]
+title = "Forces, torques and the body as a lever"
+type = "text"
+duration = "11 min"
+body = "02-forces-torques-and-the-body-as-a-lever.md"
+
+[[lessons]]
+title = "Quiz: Forces, torques and the body as a lever"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The torque produced by a force is given by:"
+explanation = "Torque is the product of the force, its distance from the pivot, and sin of the angle."
+options = [
+  { text = "tau = r*F*sin(theta)", correct = true },
+  { text = "tau = F/r" },
+  { text = "tau = r + F" },
+  { text = "tau = m*a" },
+]
+
+[[lessons.quiz]]
+prompt = "Most skeletal joints (e.g. the elbow holding a weight) act as which class of lever?"
+explanation = "In a third-class lever the effort (muscle) sits between the fulcrum and the load."
+options = [
+  { text = "Third-class lever", correct = true },
+  { text = "First-class lever" },
+  { text = "A frictionless pulley" },
+  { text = "A hydraulic press" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must the biceps exert a force much larger than the weight held in the hand?"
+explanation = "The muscle's short lever arm is a mechanical disadvantage in force but an advantage in motion."
+options = [
+  { text = "Its short moment arm trades force for speed and range of motion", correct = true },
+  { text = "Muscle force is always 10x the load by definition" },
+  { text = "Bones absorb most of the load" },
+  { text = "Gravity is amplified at the elbow" },
+]
+
+[[lessons]]
+title = "Energy, work and metabolic power"
+type = "text"
+duration = "11 min"
+body = "04-energy-work-and-metabolic-power.md"
+
+[[lessons]]
+title = "Quiz: Energy, work and metabolic power"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the approximate basal metabolic power of a resting human?"
+explanation = "A resting human dissipates roughly 100 W, comparable to a bright incandescent bulb."
+options = [
+  { text = "About 100 W", correct = true },
+  { text = "About 1 W" },
+  { text = "About 10 kW" },
+  { text = "About 0.1 W" },
+]
+
+[[lessons.quiz]]
+prompt = "Approximately how efficient is skeletal muscle at converting metabolic energy to work?"
+explanation = "Muscle efficiency is only ~20-25%; the rest becomes heat, warming you during exercise."
+options = [
+  { text = "About 20-25%", correct = true },
+  { text = "About 90%" },
+  { text = "About 100%" },
+  { text = "About 1%" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the immediate chemical energy currency hydrolyzed to power cellular work?"
+explanation = "ATP hydrolysis releases roughly 50-60 kJ/mol under cellular conditions."
+options = [
+  { text = "ATP", correct = true },
+  { text = "Glucose only" },
+  { text = "Oxygen" },
+  { text = "DNA" },
+]
+
+[[lessons]]
+title = "Fluids at rest: pressure and buoyancy"
+type = "text"
+duration = "11 min"
+body = "06-fluids-at-rest-pressure-and-buoyancy.md"
+
+[[lessons]]
+title = "Quiz: Fluids at rest: pressure and buoyancy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Hydrostatic pressure in a fluid at rest varies with depth as:"
+explanation = "Pressure rises linearly with depth: each unit of depth adds rho*g*h."
+options = [
+  { text = "P = P0 + rho*g*h", correct = true },
+  { text = "P = P0 - rho/h" },
+  { text = "P = rho*g/h" },
+  { text = "P is constant with depth" },
+]
+
+[[lessons.quiz]]
+prompt = "Archimedes' principle states the buoyant force equals:"
+explanation = "Buoyant force = rho_fluid * V * g, the weight of displaced fluid."
+options = [
+  { text = "The weight of the fluid displaced", correct = true },
+  { text = "The weight of the object" },
+  { text = "The object's surface area times pressure" },
+  { text = "Zero for any submerged object" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does standing blood pressure differ between your feet and your head?"
+explanation = "A ~1.3 m column of blood adds roughly 100 mmHg at the feet versus the head."
+options = [
+  { text = "The hydrostatic column of blood adds pressure with depth", correct = true },
+  { text = "Blood is denser in the feet" },
+  { text = "The heart pumps only downward" },
+  { text = "Gravity does not affect fluids" },
+]
+
+[[lessons]]
+title = "Fluids in motion: flow and circulation"
+type = "text"
+duration = "11 min"
+body = "08-fluids-in-motion-flow-and-circulation.md"
+
+[[lessons]]
+title = "Quiz: Fluids in motion: flow and circulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In Poiseuille's law, flow rate Q depends on vessel radius as:"
+explanation = "Q = pi*r^4*deltaP/(8*eta*L): the fourth power of radius makes vascular tone powerful."
+options = [
+  { text = "Q proportional to r^4", correct = true },
+  { text = "Q proportional to r" },
+  { text = "Q proportional to r^2" },
+  { text = "Q independent of r" },
+]
+
+[[lessons.quiz]]
+prompt = "The continuity equation A1*v1 = A2*v2 implies a fluid does what through a constriction?"
+explanation = "Conserving volume flow, smaller area means higher velocity."
+options = [
+  { text = "Speeds up", correct = true },
+  { text = "Slows down" },
+  { text = "Stops" },
+  { text = "Changes density" },
+]
+
+[[lessons.quiz]]
+prompt = "Bernoulli's principle relates, along a streamline, a rise in speed to:"
+explanation = "P + 0.5*rho*v^2 + rho*g*h is constant, so faster flow means lower pressure."
+options = [
+  { text = "A drop in pressure", correct = true },
+  { text = "A rise in pressure" },
+  { text = "A rise in density" },
+  { text = "No change at all" },
+]
+
+[[lessons]]
+title = "Thermal energy and the scale of molecular life"
+type = "text"
+duration = "11 min"
+body = "10-thermal-energy-and-the-scale-of-molecular-life.md"
+
+[[lessons]]
+title = "Quiz: Thermal energy and the scale of molecular life"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Boltzmann factor giving the relative population of a state at energy E is:"
+explanation = "Higher-energy states are exponentially less populated, by exp(-E/kB*T)."
+options = [
+  { text = "exp(-E/kB*T)", correct = true },
+  { text = "E/kB*T" },
+  { text = "kB*T/E" },
+  { text = "exp(+E/kB*T)" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly what is kB*T at body temperature (310 K)?"
+explanation = "kB*T is approximately 4.1e-21 J, the yardstick for molecular energies."
+options = [
+  { text = "About 4e-21 J (~0.6 kcal/mol)", correct = true },
+  { text = "About 4 J" },
+  { text = "About 1 eV" },
+  { text = "About 100 kJ/mol" },
+]
+
+[[lessons.quiz]]
+prompt = "The equipartition theorem assigns how much energy to each quadratic degree of freedom?"
+explanation = "Each quadratic degree of freedom carries (1/2) kB*T of thermal energy."
+options = [
+  { text = "(1/2) kB*T", correct = true },
+  { text = "kB*T" },
+  { text = "2 kB*T" },
+  { text = "Zero" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which single quantity is the reference 'currency' for molecular biophysics?"
+explanation = "kB*T sets the scale against which binding energies and barriers are compared."
+options = [
+  { text = "kB*T, the thermal energy", correct = true },
+  { text = "The speed of light" },
+  { text = "Avogadro's number" },
+  { text = "The gas constant alone" },
+]
+
+[[lessons.quiz]]
+prompt = "A skeletal joint acting as a third-class lever provides:"
+explanation = "Short muscle moment arms cost force to gain hand speed and range of motion."
+options = [
+  { text = "Mechanical disadvantage in force but advantage in speed/range", correct = true },
+  { text = "Mechanical advantage in force" },
+  { text = "Perfect efficiency" },
+  { text = "No torque at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Skeletal muscle converts metabolic energy to mechanical work at roughly:"
+explanation = "The remaining ~75% is dissipated as heat."
+options = [
+  { text = "20-25% efficiency", correct = true },
+  { text = "0% efficiency" },
+  { text = "50% efficiency" },
+  { text = "99% efficiency" },
+]
+
+[[lessons.quiz]]
+prompt = "Halving the radius of a blood vessel changes Poiseuille flow by a factor of:"
+explanation = "Flow scales as r^4, so halving radius gives (1/2)^4 = 1/16."
+options = [
+  { text = "1/16", correct = true },
+  { text = "1/2" },
+  { text = "1/4" },
+  { text = "1/8" },
+]
+
+[[lessons.quiz]]
+prompt = "Hydrostatic pressure increases by about one atmosphere for every:"
+explanation = "rho*g*h gives roughly 100 kPa (~1 atm) per 10 m of water."
+options = [
+  { text = "10 m of water depth", correct = true },
+  { text = "1 m of water depth" },
+  { text = "100 m of water depth" },
+  { text = "1 cm of water depth" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must large organisms rely on bulk transport rather than diffusion over long distances?"
+explanation = "Since <x^2> ~ 2Dt, diffusing a metre would take impractically long; hence circulation."
+options = [
+  { text = "Diffusion time scales as distance squared, becoming too slow", correct = true },
+  { text = "Diffusion violates conservation of mass" },
+  { text = "Diffusion only works for gases" },
+  { text = "Diffusion needs ATP at every step" },
+]

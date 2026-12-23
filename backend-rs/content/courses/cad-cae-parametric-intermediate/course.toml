@@ -1,0 +1,314 @@
+title = "Parametric & Simulation-Driven Design — Intermediate"
+description = "The quantitative core of model management. Covers design tables and configurations for part families, top-down assembly modelling with skeletons, associativity and external references, in-context and equation-driven curves, and the basics of meshing and a first CAD-CAE handoff. Worked examples with plots, diagrams and Python."
+level = "Intermediate"
+
+[[lessons]]
+title = "Design tables and part families"
+type = "text"
+duration = "12 min"
+body = "00-design-tables-and-part-families.md"
+
+[[lessons]]
+title = "Quiz: Design tables and part families"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a design table, each row typically represents:"
+explanation = "Rows are configurations and columns are parameters or suppression states."
+options = [
+  { text = "one configuration (a member of the part family)", correct = true },
+  { text = "one finite element" },
+  { text = "one drawing sheet" },
+  { text = "one material property only" },
+]
+
+[[lessons.quiz]]
+prompt = "A design table lets one model represent a whole catalogue by:"
+explanation = "One parametric model plus a table of rows generates a family of variants."
+options = [
+  { text = "reading parameter values (and suppression) per row", correct = true },
+  { text = "storing a separate mesh per part" },
+  { text = "freezing the geometry" },
+  { text = "removing all parameters" },
+]
+
+[[lessons.quiz]]
+prompt = "Besides changing dimensions, design-table rows can also:"
+explanation = "Suppressing a feature per row drops a hole or boss, varying topology not just size."
+options = [
+  { text = "suppress features, varying the topology per configuration", correct = true },
+  { text = "change the unit system of the computer" },
+  { text = "delete the solver" },
+  { text = "rename the operating system" },
+]
+
+[[lessons]]
+title = "Configurations and variation management"
+type = "text"
+duration = "11 min"
+body = "02-configurations-and-variation-management.md"
+
+[[lessons]]
+title = "Quiz: Configurations and variation management"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A configuration is best described as:"
+explanation = "Configurations store intentional variation inside a single document."
+options = [
+  { text = "a saved state of dimensions, suppression and properties in one document", correct = true },
+  { text = "a separate CAD application" },
+  { text = "a type of mesh element" },
+  { text = "a printer driver" },
+]
+
+[[lessons.quiz]]
+prompt = "Cramming too many configurations into one document tends to:"
+explanation = "There is a sweet spot: too few wastes reuse, too many bloats and complicates the file."
+options = [
+  { text = "increase maintenance cost (file bloat)", correct = true },
+  { text = "eliminate all maintenance cost" },
+  { text = "improve solver accuracy" },
+  { text = "reduce the part count to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "A common use of a simplified configuration is to:"
+explanation = "Simplified reps speed up large assemblies by hiding non-essential detail."
+options = [
+  { text = "provide a lightweight representation for large assemblies", correct = true },
+  { text = "increase the polygon count" },
+  { text = "add more fasteners" },
+  { text = "delete the feature tree" },
+]
+
+[[lessons]]
+title = "Top-down assembly and skeletons"
+type = "text"
+duration = "12 min"
+body = "04-top-down-assembly-and-skeletons.md"
+
+[[lessons]]
+title = "Quiz: Top-down assembly and skeletons"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In top-down assembly, a skeleton holds:"
+explanation = "Parts reference the skeleton, so editing it updates all of them."
+options = [
+  { text = "the controlling dimensions that individual parts reference", correct = true },
+  { text = "only the final rendered image" },
+  { text = "the solver settings" },
+  { text = "the bill of materials only" },
+]
+
+[[lessons.quiz]]
+prompt = "To change a shared interface across n parts, a skeleton-driven approach needs:"
+explanation = "Editing the skeleton once propagates to every part that references it."
+options = [
+  { text = "essentially one edit (in the skeleton)", correct = true },
+  { text = "n separate edits, one per part" },
+  { text = "no model at all" },
+  { text = "a new file per part" },
+]
+
+[[lessons.quiz]]
+prompt = "Bottom-up assembly differs from top-down because it:"
+explanation = "Bottom-up builds parts first; top-down drives parts from an assembly-level skeleton."
+options = [
+  { text = "models parts independently then mates them together", correct = true },
+  { text = "starts from a controlling skeleton" },
+  { text = "never uses mates" },
+  { text = "requires a digital twin" },
+]
+
+[[lessons]]
+title = "Associativity and external references"
+type = "text"
+duration = "11 min"
+body = "06-associativity-and-external-references.md"
+
+[[lessons]]
+title = "Quiz: Associativity and external references"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Associativity means that:"
+explanation = "Associative links keep related documents in sync without manual re-syncing."
+options = [
+  { text = "a drawing or assembly updates when its referenced part changes", correct = true },
+  { text = "documents never affect each other" },
+  { text = "geometry must be re-entered by hand" },
+  { text = "meshes are generated automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "A circular external reference (A drives B drives A):"
+explanation = "Circular dependencies cannot resolve and break the rebuild; keep references one-directional."
+options = [
+  { text = "breaks regeneration and should be avoided", correct = true },
+  { text = "speeds up rebuilds" },
+  { text = "is required for associativity" },
+  { text = "improves mesh quality" },
+]
+
+[[lessons.quiz]]
+prompt = "As the reference-chain depth grows, rebuild time tends to:"
+explanation = "More layers to propagate through means longer rebuilds; keep references shallow."
+options = [
+  { text = "increase, roughly linearly with chain length", correct = true },
+  { text = "stay exactly constant" },
+  { text = "drop to zero" },
+  { text = "become negative" },
+]
+
+[[lessons]]
+title = "Equation-driven and in-context geometry"
+type = "text"
+duration = "11 min"
+body = "08-equation-driven-and-in-context-geometry.md"
+
+[[lessons]]
+title = "Quiz: Equation-driven and in-context geometry"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An equation-driven curve is defined by:"
+explanation = "Equation-driven curves model cams, involutes and spirals precisely from math."
+options = [
+  { text = "an explicit y=f(x) or a parametric pair x(t), y(t)", correct = true },
+  { text = "a tessellated mesh" },
+  { text = "a screenshot of a sketch" },
+  { text = "the title block" },
+]
+
+[[lessons.quiz]]
+prompt = "The involute curve is the standard profile for a:"
+explanation = "The involute, traced by unwinding a string from a base circle, is the gear-tooth flank."
+options = [
+  { text = "gear-tooth flank", correct = true },
+  { text = "title block border" },
+  { text = "bolt thread callout" },
+  { text = "dimension line" },
+]
+
+[[lessons.quiz]]
+prompt = "In-context geometry sketched against a neighbouring part:"
+explanation = "In-context features track the neighbour but add a reference; break the link once frozen."
+options = [
+  { text = "guarantees fit but creates an external reference", correct = true },
+  { text = "never creates any dependency" },
+  { text = "converts the part to a mesh" },
+  { text = "removes all parameters" },
+]
+
+[[lessons]]
+title = "Meshing and the first CAD-CAE handoff"
+type = "text"
+duration = "12 min"
+body = "10-meshing-and-the-first-cad-cae-handoff.md"
+
+[[lessons]]
+title = "Quiz: Meshing and the first CAD-CAE handoff"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A mesh-convergence study checks that:"
+explanation = "Refining the mesh should drive the computed result toward a mesh-independent value."
+options = [
+  { text = "the result approaches a limit as the mesh is refined", correct = true },
+  { text = "the file size stays the same" },
+  { text = "the color of the part is correct" },
+  { text = "no parameters are used" },
+]
+
+[[lessons.quiz]]
+prompt = "Defeaturing before meshing means:"
+explanation = "Defeaturing avoids sliver elements and cuts element count without changing the answer."
+options = [
+  { text = "removing tiny details (fillets, logos) that do not affect the physics", correct = true },
+  { text = "adding more fasteners" },
+  { text = "doubling the element size" },
+  { text = "deleting the loads" },
+]
+
+[[lessons.quiz]]
+prompt = "Discretization error in a well-formed mesh typically scales as:"
+explanation = "Error decreases as a power of element size; smaller h gives a more accurate solution."
+options = [
+  { text = "a power of element size h (error ~ C h^p)", correct = true },
+  { text = "independent of element size" },
+  { text = "proportional to the file name length" },
+  { text = "inversely to the material density" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A design table generates a part family by:"
+explanation = "Each row is a configuration; one model serves a whole catalogue."
+options = [
+  { text = "driving parameters and suppression states from spreadsheet rows", correct = true },
+  { text = "storing one mesh per part" },
+  { text = "freezing all geometry" },
+  { text = "deleting the feature tree" },
+]
+
+[[lessons.quiz]]
+prompt = "Managing many variants inside one document is the job of:"
+explanation = "Configurations store intentional variation; too many bloats the file."
+options = [
+  { text = "configurations", correct = true },
+  { text = "the title block" },
+  { text = "the mesh" },
+  { text = "the solver" },
+]
+
+[[lessons.quiz]]
+prompt = "Top-down (skeleton-driven) assembly is preferred when you want to:"
+explanation = "A skeleton is the single source of truth for shared dimensions."
+options = [
+  { text = "control a shared interface from one place", correct = true },
+  { text = "model every part in complete isolation" },
+  { text = "avoid all references" },
+  { text = "eliminate the assembly" },
+]
+
+[[lessons.quiz]]
+prompt = "Which dependency pattern breaks regeneration?"
+explanation = "Circular references cannot resolve; keep references shallow and one-directional."
+options = [
+  { text = "a circular external reference", correct = true },
+  { text = "a shallow one-directional reference" },
+  { text = "a skeleton driving parts" },
+  { text = "an associative drawing link" },
+]
+
+[[lessons.quiz]]
+prompt = "An equation-driven curve is the right tool to model a:"
+explanation = "Math-defined curves capture cams, involutes and spirals exactly."
+options = [
+  { text = "cam or involute gear-tooth profile precisely", correct = true },
+  { text = "title block" },
+  { text = "default tolerance note" },
+  { text = "printer setting" },
+]
+
+[[lessons.quiz]]
+prompt = "Trustworthy FEA results require a:"
+explanation = "Refining the mesh until the result stabilizes confirms the answer is mesh-independent."
+options = [
+  { text = "mesh-convergence study toward a mesh-independent value", correct = true },
+  { text = "single coarse mesh, never refined" },
+  { text = "larger file size" },
+  { text = "removal of all boundary conditions" },
+]

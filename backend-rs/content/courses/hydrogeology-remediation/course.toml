@@ -1,0 +1,467 @@
+title = "Hydrogeology, Contaminant Transport & Remediation"
+description = "Groundwater and how to clean it - aquifers and Darcy flow, contaminant transport by advection, dispersion and sorption, site investigation and human-health risk, and the full toolbox of remediation techniques from pump-and-treat and soil vapor extraction to bioremediation, monitored natural attenuation and reactive barriers - with a worked calculation and a diagram in every lesson."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the overall arc of this course?"
+explanation = "The course follows the water: storage and flow, transport, investigation and risk, then remediation."
+options = [
+  { text = "Only how to drill a water well" },
+  { text = "From how groundwater is stored and moves, through how contaminants spread and are assessed, to the full toolbox for cleaning an aquifer up", correct = true },
+  { text = "Only the chemistry of pollutants" },
+  { text = "How to build a surface water dam" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does groundwater contamination matter so much?"
+explanation = "Slow flow and long residence times mean contamination persists, making prevention and cleanup both critical."
+options = [
+  { text = "Groundwater is never used for drinking" },
+  { text = "Groundwater supplies much of the world's drinking water and, once polluted, can stay contaminated for decades", correct = true },
+  { text = "Aquifers clean themselves within hours" },
+  { text = "Contaminants cannot dissolve in water" },
+]
+
+[[lessons]]
+title = "Aquifers, porosity and Darcy's law"
+type = "text"
+duration = "11 min"
+body = "02-aquifers-porosity-and-darcy-s-law.md"
+
+[[lessons]]
+title = "Quiz: Aquifers, porosity and Darcy's law"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between an aquifer and an aquitard?"
+explanation = "Transmission is the key: aquifers yield water, aquitards restrict its movement."
+options = [
+  { text = "They are the same thing" },
+  { text = "An aquifer stores and readily transmits usable water; an aquitard holds water but barely transmits it (e.g. clay)", correct = true },
+  { text = "An aquitard is always deeper than an aquifer" },
+  { text = "An aquifer contains no water" },
+]
+
+[[lessons.quiz]]
+prompt = "In Darcy's law Q = -K*A*(dh/dL), what does the hydraulic conductivity K represent?"
+explanation = "K spans many orders of magnitude across earth materials and sets how fast water moves under a given gradient."
+options = [
+  { text = "The porosity of the rock" },
+  { text = "The chemical reactivity of the water" },
+  { text = "How easily the material transmits water, in length per time - high for gravel, very low for clay", correct = true },
+  { text = "The depth to the water table" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the average linear (seepage) velocity v faster than the Darcy velocity q?"
+explanation = "Dividing the Darcy velocity by effective porosity gives the real speed a water molecule (or conservative tracer) travels."
+options = [
+  { text = "Because v ignores the hydraulic gradient" },
+  { text = "Because water only flows through the pore space, so v = q / n_e divides by the effective porosity (a fraction < 1)", correct = true },
+  { text = "Because K is negative" },
+  { text = "They are actually equal" },
+]
+
+[[lessons]]
+title = "Groundwater flow and wells"
+type = "text"
+duration = "11 min"
+body = "04-groundwater-flow-and-wells.md"
+
+[[lessons]]
+title = "Quiz: Groundwater flow and wells"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a potentiometric (water-table) contour map tell you?"
+explanation = "Head contours reveal flow direction - the first thing you need to predict where a plume will travel."
+options = [
+  { text = "The chemical composition of the water" },
+  { text = "The distribution of hydraulic head, from which flow direction (perpendicular to contours, downgradient) is read", correct = true },
+  { text = "The porosity of every layer" },
+  { text = "The age of the aquifer rock" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a 'cone of depression'?"
+explanation = "Pumping lowers head at the well; the cone radiates outward to the radius of influence."
+options = [
+  { text = "A geological rock formation" },
+  { text = "The downward funnel in the water table created around a pumping well, with drawdown greatest at the well", correct = true },
+  { text = "A type of drilling rig" },
+  { text = "A confined aquifer under pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the 'capture zone' the key concept for pump-and-treat design?"
+explanation = "Designing hydraulic containment means shaping a capture zone that swallows the whole contaminant plume."
+options = [
+  { text = "It measures the water's temperature" },
+  { text = "It is the region that eventually flows into the pumping well, so it must be made wide enough to contain the entire plume", correct = true },
+  { text = "It sets the color of the water" },
+  { text = "It has no role in remediation" },
+]
+
+[[lessons]]
+title = "Contaminant transport (advection, dispersion, sorption)"
+type = "text"
+duration = "12 min"
+body = "06-contaminant-transport-advection-dispersion-sorption.md"
+
+[[lessons]]
+title = "Quiz: Contaminant transport (advection, dispersion, sorption)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does advection describe in contaminant transport?"
+explanation = "Advection is transport by the moving water itself - the plume's main motion; dispersion and sorption modify it."
+options = [
+  { text = "The spreading and dilution of the plume" },
+  { text = "The bulk carrying of the contaminant along with the flowing water at the seepage velocity", correct = true },
+  { text = "The chemical decay of the contaminant" },
+  { text = "The sticking of contaminant to soil grains" },
+]
+
+[[lessons.quiz]]
+prompt = "A retardation factor R = 1.72 means the contaminant front..."
+explanation = "R = 1 + (rho_b/n_e)*Kd; the front travels at v/R, so higher sorption means more delay."
+options = [
+  { text = "moves faster than the groundwater" },
+  { text = "moves at v/R, i.e. about 0.58 times the water velocity - delayed because it partitions onto the solids", correct = true },
+  { text = "does not move at all" },
+  { text = "has no sorption" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are DNAPLs (e.g. TCE, PCE) such a persistent problem?"
+explanation = "Dense non-aqueous phase liquids form long-term source zones that are very hard to locate and remove."
+options = [
+  { text = "They evaporate instantly" },
+  { text = "Being denser than water they sink and pool on aquitards, slowly dissolving and feeding the plume for years", correct = true },
+  { text = "They float and blow away" },
+  { text = "They are completely harmless" },
+]
+
+[[lessons]]
+title = "Contaminated site investigation"
+type = "text"
+duration = "11 min"
+body = "08-contaminated-site-investigation.md"
+
+[[lessons]]
+title = "Quiz: Contaminated site investigation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a Phase I (preliminary) investigation?"
+explanation = "Phase I is historical/qualitative; sampling and confirmation come in Phase II, delineation in Phase III."
+options = [
+  { text = "To fully delineate the plume in 3-D" },
+  { text = "A desk study of site history and a walkover to identify areas of concern and whether contamination is plausible - no sampling yet", correct = true },
+  { text = "To install the pump-and-treat system" },
+  { text = "To issue the final closure certificate" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does representative sampling matter as much as lab analysis?"
+explanation = "Garbage in, garbage out: purge wells, minimize aeration for volatiles, and run field QA/QC."
+options = [
+  { text = "It does not; only the lab number counts" },
+  { text = "A poorly collected sample (aerated, unpurged, wrong depth) gives a wrong picture no matter how good the lab is", correct = true },
+  { text = "Because labs never make errors" },
+  { text = "Because sampling replaces the need for wells" },
+]
+
+[[lessons.quiz]]
+prompt = "Using M = C * n_e * V_bulk, a 20000 m^3 plume with n_e = 0.30 and C = 2 mg/L holds roughly how much dissolved mass?"
+explanation = "Water volume = 0.30 * 20000 = 6000 m^3; mass = 2 g/m^3 * 6000 = 12000 g = 12 kg dissolved."
+options = [
+  { text = "12 kg", correct = true },
+  { text = "120 kg" },
+  { text = "2 kg" },
+  { text = "1200 kg" },
+]
+
+[[lessons]]
+title = "Conceptual site models and risk"
+type = "text"
+duration = "11 min"
+body = "10-conceptual-site-models-and-risk.md"
+
+[[lessons]]
+title = "Quiz: Conceptual site models and risk"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What three elements must all be present for an exposure to occur in a conceptual site model?"
+explanation = "Source-pathway-receptor is the core linkage; remediation aims to break at least one link."
+options = [
+  { text = "Soil, water and air" },
+  { text = "A source, a pathway, and a receptor - break any one and that exposure route is incomplete", correct = true },
+  { text = "A pump, a well and a filter" },
+  { text = "Phase I, II and III reports" },
+]
+
+[[lessons.quiz]]
+prompt = "For a non-carcinogen, what does a Hazard Quotient (HQ) greater than 1 indicate?"
+explanation = "HQ = CDI/RfD; at or below 1 is acceptable, above 1 flags a possible non-cancer health concern."
+options = [
+  { text = "The site is definitely safe" },
+  { text = "The estimated intake exceeds the reference dose, so there is potential concern warranting action or closer assessment", correct = true },
+  { text = "A cancer risk of exactly one in a million" },
+  { text = "The well has run dry" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of screening levels such as US EPA RSLs, CETESB values or CONAMA 420?"
+explanation = "Exceeding a conservative screening level prompts further evaluation via the CSM and site-specific risk assessment."
+options = [
+  { text = "They are the exact cleanup completion date" },
+  { text = "Benchmark concentrations that, when exceeded, trigger a closer site-specific risk assessment - not automatic proof of harm", correct = true },
+  { text = "They set the price of remediation" },
+  { text = "They measure hydraulic conductivity" },
+]
+
+[[lessons]]
+title = "Pump-and-treat and soil vapor extraction"
+type = "text"
+duration = "12 min"
+body = "12-pump-and-treat-and-soil-vapor-extraction.md"
+
+[[lessons]]
+title = "Quiz: Pump-and-treat and soil vapor extraction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the two main goals of a pump-and-treat system?"
+explanation = "P&T both contains the plume and pulls mass out; the extraction wells must capture the whole plume width."
+options = [
+  { text = "Aeration and disinfection" },
+  { text = "Hydraulic containment (a capture zone that stops the plume) and mass removal (extracting contaminated water)", correct = true },
+  { text = "Drilling and logging" },
+  { text = "Vapor extraction and sparging" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does pump-and-treat often fail to reach the cleanup target quickly?"
+explanation = "Concentrations drop fast then flatten far above target - the classic tailing and rebound problem."
+options = [
+  { text = "The pumps are too powerful" },
+  { text = "Sorbed contaminant and DNAPL keep bleeding back into the water, causing concentration tailing and rebound for years", correct = true },
+  { text = "Groundwater is always already clean" },
+  { text = "Carbon filters add contamination" },
+]
+
+[[lessons.quiz]]
+prompt = "What zone and contaminant type is soil vapor extraction (SVE) best suited for?"
+explanation = "SVE draws air through vadose-zone pores; volatiles partition into it. Air sparging extends the reach below the water table."
+options = [
+  { text = "Non-volatile metals in the saturated zone" },
+  { text = "Volatile organic compounds in the unsaturated (vadose) zone, in permeable soil, pulled out as vapor by a vacuum", correct = true },
+  { text = "Radioactive waste in bedrock" },
+  { text = "Dissolved salts in a confined aquifer" },
+]
+
+[[lessons]]
+title = "Bioremediation and phytoremediation"
+type = "text"
+duration = "12 min"
+body = "14-bioremediation-and-phytoremediation.md"
+
+[[lessons]]
+title = "Quiz: Bioremediation and phytoremediation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between biostimulation and bioaugmentation?"
+explanation = "Stimulate existing microbes, or augment with cultured strains like Dehalococcoides when the right degraders are absent."
+options = [
+  { text = "They are identical" },
+  { text = "Biostimulation adds what limits microbes already present (oxygen, nutrients); bioaugmentation injects microbes that are missing", correct = true },
+  { text = "Biostimulation uses plants; bioaugmentation uses pumps" },
+  { text = "Both mean removing all the soil" },
+]
+
+[[lessons.quiz]]
+prompt = "Petroleum hydrocarbons (BTEX) versus chlorinated solvents (PCE/TCE) typically need which redox conditions?"
+explanation = "Redox controls the pathway; watch for vinyl chloride, a toxic intermediate that must be driven fully to ethene."
+options = [
+  { text = "Both need aerobic conditions only" },
+  { text = "BTEX degrade well aerobically (add oxygen); PCE/TCE need anaerobic reductive dechlorination with an electron donor", correct = true },
+  { text = "Both need anaerobic conditions only" },
+  { text = "Neither can be biodegraded" },
+]
+
+[[lessons.quiz]]
+prompt = "Which phytoremediation mechanism uses deep-rooted trees to transpire water and contain a plume?"
+explanation = "High-transpiration trees act as living pumps, providing hydraulic containment as well as rhizosphere degradation."
+options = [
+  { text = "Phytoextraction of metals into leaves" },
+  { text = "Hydraulic control - trees like poplars and willows draw down and contain shallow plumes by transpiration", correct = true },
+  { text = "Excavation and landfilling" },
+  { text = "Air sparging" },
+]
+
+[[lessons]]
+title = "Monitored natural attenuation and reactive barriers"
+type = "text"
+duration = "12 min"
+body = "16-monitored-natural-attenuation-and-reactive-barriers.md"
+
+[[lessons]]
+title = "Quiz: Monitored natural attenuation and reactive barriers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is monitored natural attenuation (MNA) not the same as 'doing nothing'?"
+explanation = "MNA relies on natural (mainly biodegradation) processes but must prove them with multiple lines of evidence and monitoring."
+options = [
+  { text = "Because it uses large pumps" },
+  { text = "It requires evidence that attenuation is real and sustained plus long-term monitoring to confirm the plume is stable and not reaching receptors", correct = true },
+  { text = "Because it excavates all the soil" },
+  { text = "Because it is always the fastest option" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a permeable reactive barrier (PRB) differ from pump-and-treat?"
+explanation = "PRBs are passive: the aquifer's own gradient carries water through reactive media - low energy and operating cost."
+options = [
+  { text = "A PRB pumps water to a distant plant" },
+  { text = "A PRB is a stationary permeable wall the plume flows through under its own natural gradient, treating water in place with no pumps", correct = true },
+  { text = "A PRB only works on surface water" },
+  { text = "They are exactly the same technology" },
+]
+
+[[lessons.quiz]]
+prompt = "Zero-valent iron (ZVI) is a common PRB medium mainly because it..."
+explanation = "ZVI is a reductant: it degrades chlorinated solvents and immobilizes redox-sensitive metals in place."
+options = [
+  { text = "adds oxygen to the water" },
+  { text = "reductively dechlorinates solvents like TCE/PCE and reduces metals such as chromium as water passes through", correct = true },
+  { text = "raises the water temperature" },
+  { text = "increases the hydraulic gradient" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "In Darcy's law, the average linear (seepage) velocity a contaminant travels at is..."
+explanation = "Water squeezes through pores only, so dividing by effective porosity gives the real (faster) transport speed."
+options = [
+  { text = "v = K * i only" },
+  { text = "v = q / n_e - the Darcy velocity divided by effective porosity, faster than the Darcy velocity", correct = true },
+  { text = "always equal to the Darcy velocity" },
+  { text = "independent of porosity" },
+]
+
+[[lessons.quiz]]
+prompt = "A potentiometric contour map is used to determine..."
+explanation = "Head contours reveal which way water - and any plume - will move."
+options = [
+  { text = "the porosity of the soil" },
+  { text = "groundwater flow direction - flow lines run perpendicular to head contours, downgradient", correct = true },
+  { text = "the chemical analytes present" },
+  { text = "the age of the aquifer" },
+]
+
+[[lessons.quiz]]
+prompt = "Which set correctly names the three transport processes for a dissolved plume?"
+explanation = "Advection sets speed and direction, dispersion spreads, sorption delays the front - the ADE combines them."
+options = [
+  { text = "Filtration, distillation, evaporation" },
+  { text = "Advection (bulk carrying), dispersion (spreading and dilution), and sorption (retardation of the front)", correct = true },
+  { text = "Recharge, discharge, storage" },
+  { text = "Aerobic, anaerobic, abiotic" },
+]
+
+[[lessons.quiz]]
+prompt = "A retardation factor R = 1 + (rho_b/n_e)*Kd greater than 1 means..."
+explanation = "Higher Kd or organic carbon means more sorption and a slower, retarded front (v/R)."
+options = [
+  { text = "the contaminant outruns the water" },
+  { text = "the contaminant front is delayed, moving at v/R because it partitions onto the solids", correct = true },
+  { text = "there is no sorption" },
+  { text = "the porosity is zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are DNAPLs especially problematic?"
+explanation = "Dense non-aqueous phase liquids form persistent source zones that feed plumes for years and are hard to remove."
+options = [
+  { text = "They float and evaporate away" },
+  { text = "Being denser than water they sink and pool on aquitards, acting as a long-term dissolving source", correct = true },
+  { text = "They dissolve completely in minutes" },
+  { text = "They cannot exist in groundwater" },
+]
+
+[[lessons.quiz]]
+prompt = "For an exposure to be complete in a conceptual site model, you need..."
+explanation = "Source-pathway-receptor is the linkage risk-based remediation aims to break."
+options = [
+  { text = "only a source" },
+  { text = "a source, a pathway, and a receptor all linked; break any one and that route poses no risk", correct = true },
+  { text = "only a receptor" },
+  { text = "only a pathway" },
+]
+
+[[lessons.quiz]]
+prompt = "A Hazard Quotient HQ = CDI/RfD above 1 indicates..."
+explanation = "At or below 1 acceptable; above 1 flags a possible non-carcinogenic concern (cancer risk uses CDI * slope factor instead)."
+options = [
+  { text = "no possible health effect" },
+  { text = "the estimated intake exceeds the reference dose - a potential non-cancer concern warranting action", correct = true },
+  { text = "a one-in-a-million cancer risk" },
+  { text = "the aquifer is confined" },
+]
+
+[[lessons.quiz]]
+prompt = "The two goals of pump-and-treat are..."
+explanation = "P&T contains and slowly removes but suffers tailing and rebound from sorbed and NAPL mass."
+options = [
+  { text = "aeration and filtration" },
+  { text = "hydraulic containment via a capture zone and mass removal of contaminated water, though cleanup tails for years", correct = true },
+  { text = "phytoextraction and harvesting" },
+  { text = "sparging and venting" },
+]
+
+[[lessons.quiz]]
+prompt = "Chlorinated solvents such as PCE and TCE are typically biodegraded by..."
+explanation = "Petroleum (BTEX) degrades aerobically; chlorinated solvents need anaerobic dechlorination - watch the vinyl chloride intermediate."
+options = [
+  { text = "aerobic oxidation with added oxygen" },
+  { text = "anaerobic reductive dechlorination driven by an electron donor, stepping down to ethene", correct = true },
+  { text = "photolysis in sunlight underground" },
+  { text = "simple physical filtration" },
+]
+
+[[lessons.quiz]]
+prompt = "A permeable reactive barrier filled with zero-valent iron works by..."
+explanation = "PRBs are passive in-situ treatment: no pumps, low energy, but they must intercept the flow and can clog over time."
+options = [
+  { text = "pumping water to an aboveground plant" },
+  { text = "letting the plume flow through a stationary reactive wall under its natural gradient, where ZVI dechlorinates solvents and reduces metals in place", correct = true },
+  { text = "heating the aquifer to boil contaminants off" },
+  { text = "injecting plants into the aquifer" },
+]

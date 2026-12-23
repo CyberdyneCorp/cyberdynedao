@@ -1,0 +1,467 @@
+title = "Steel & Timber Structures"
+description = "Designing structures in steel and timber - member behavior, buckling, and connections, plus modern engineered wood (glulam and CLT), with fire and corrosion protection. Every lesson pairs a direct explanation with a worked member-design calculation and a diagram, grounded in Eurocode, AISC and NBR/ABNT practice."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What makes steel and timber 'framed' materials, and why does that change the design questions?"
+explanation = "Discrete members and joints mean stability and connection design matter as much as raw material strength."
+options = [
+  { text = "They are poured as one monolithic mass, so only strength matters" },
+  { text = "You assemble discrete members joined at connections, so stability (buckling) and the joints often govern, not just material strength", correct = true },
+  { text = "They cannot carry any tension" },
+  { text = "They are always stronger than concrete" },
+]
+
+[[lessons.quiz]]
+prompt = "Timber is described as anisotropic. What does that mean here?"
+explanation = "Anisotropy is central to timber design: parallel-to-grain and perpendicular-to-grain strengths differ greatly."
+options = [
+  { text = "It has the same strength in every direction" },
+  { text = "Its strength depends on direction - strong along the grain, much weaker across it", correct = true },
+  { text = "It cannot carry bending" },
+  { text = "It is immune to moisture" },
+]
+
+[[lessons]]
+title = "Structural steel properties and rolled sections"
+type = "text"
+duration = "10 min"
+body = "02-structural-steel-properties-and-rolled-sections.md"
+
+[[lessons]]
+title = "Quiz: Structural steel properties and rolled sections"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does the modulus of elasticity E differ between grades S235 and S355?"
+explanation = "Stiffness (E about 200 GPa) is constant across structural steel grades; the grade number is the yield strength in MPa."
+options = [
+  { text = "S355 has a much higher E" },
+  { text = "E is essentially the same (about 200 GPa) for all structural steels - only the yield strength f_y differs", correct = true },
+  { text = "S235 is stiffer than S355" },
+  { text = "E depends on the section shape, not the grade" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are I-sections so common for beams?"
+explanation = "Placing area in the flanges maximizes I and the section modulus for a given weight."
+options = [
+  { text = "They are the cheapest possible shape" },
+  { text = "Material is concentrated in the flanges, far from the neutral axis, where bending stress is highest - efficient in bending", correct = true },
+  { text = "They cannot buckle" },
+  { text = "They have no second moment of area" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the yield strength f_y represent on the stress-strain curve?"
+explanation = "f_y is the onset of plastic (permanent) deformation; f_u is the ultimate peak, and the initial slope is E."
+options = [
+  { text = "The slope of the elastic portion" },
+  { text = "The strain at fracture" },
+  { text = "The stress at which steel begins to deform permanently (plastically) - the value most design checks use", correct = true },
+  { text = "The peak stress before fracture" },
+]
+
+[[lessons]]
+title = "Tension members"
+type = "text"
+duration = "10 min"
+body = "04-tension-members.md"
+
+[[lessons]]
+title = "Quiz: Tension members"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which two limit states govern a bolted tension member, and which do you take?"
+explanation = "Design resistance is the lesser of gross yielding (A_g, f_y) and net rupture (A_net, f_u)."
+options = [
+  { text = "Buckling and bending; take the larger" },
+  { text = "Gross-section yielding and net-section rupture; take the smaller capacity", correct = true },
+  { text = "Only shear at the bolts" },
+  { text = "Torsion and fatigue; take the average" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the net-rupture check use f_u with a larger safety factor than gross yielding?"
+explanation = "Gross yielding is ductile (visible stretching); net rupture is brittle fracture, hence the larger partial factor."
+options = [
+  { text = "Because f_u is smaller than f_y" },
+  { text = "Fracture through the net section is a brittle failure with no warning, so it needs a larger margin", correct = true },
+  { text = "Because the net area is larger than the gross area" },
+  { text = "Because bolts never fail" },
+]
+
+[[lessons.quiz]]
+prompt = "What is 'shear lag' in a tension member?"
+explanation = "Connecting more of the cross-section (e.g. both angle legs) raises U toward 1 and reduces the shear-lag penalty."
+options = [
+  { text = "The delay before a bolt tightens" },
+  { text = "When only part of the section is connected, force cannot spread uniformly, so an effective net area A_eff = U*A_net (U < 1) is used", correct = true },
+  { text = "The member yielding before it ruptures" },
+  { text = "A property only of welded joints" },
+]
+
+[[lessons]]
+title = "Compression members and buckling"
+type = "text"
+duration = "11 min"
+body = "06-compression-members-and-buckling.md"
+
+[[lessons]]
+title = "Quiz: Compression members and buckling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Euler buckling load N_cr = pi^2 E I / L^2, doubling the length does what to the buckling capacity?"
+explanation = "N_cr depends on the square of the (effective) length, so twice the length gives one quarter of the buckling load."
+options = [
+  { text = "Doubles it" },
+  { text = "Halves it" },
+  { text = "Quarters it - capacity varies with 1 over L squared", correct = true },
+  { text = "Leaves it unchanged" },
+]
+
+[[lessons.quiz]]
+prompt = "About which axis does a doubly-symmetric column tend to buckle?"
+explanation = "Buckling follows the path of least resistance: the minor axis with the smallest I and smallest r."
+options = [
+  { text = "The axis with the largest second moment of area" },
+  { text = "The weakest axis - the one with the smallest I (smallest radius of gyration)", correct = true },
+  { text = "Always the major axis" },
+  { text = "Buckling does not depend on the axis" },
+]
+
+[[lessons.quiz]]
+prompt = "A very slender steel column fails by which mechanism?"
+explanation = "High slenderness means the Euler load is reached first; stocky columns instead squash at the yield load."
+options = [
+  { text = "Material yielding (squashing) at f_y" },
+  { text = "Elastic (Euler) buckling well below the yield load - a stability failure", correct = true },
+  { text = "Net-section rupture" },
+  { text = "Shear lag" },
+]
+
+[[lessons]]
+title = "Steel beams and bending"
+type = "text"
+duration = "11 min"
+body = "08-steel-beams-and-bending.md"
+
+[[lessons]]
+title = "Quiz: Steel beams and bending"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between the elastic moment M_el and the plastic moment M_pl of a steel beam?"
+explanation = "Yielding spreads from the extreme fibre inward until the whole section is plastic; the ratio W_pl/W_el is the shape factor."
+options = [
+  { text = "They are always equal" },
+  { text = "M_el is at first yield of the extreme fibre (W_el * f_y); M_pl is full plastification of the whole section (W_pl * f_y), which is larger", correct = true },
+  { text = "M_pl is smaller than M_el" },
+  { text = "M_el uses the plastic modulus" },
+]
+
+[[lessons.quiz]]
+prompt = "What is lateral-torsional buckling, and how do you prevent it?"
+explanation = "Restraining the compression flange (slab, purlins, discrete braces) reduces the unbraced length so the beam can reach M_pl."
+options = [
+  { text = "Web crushing under load; add a thicker web" },
+  { text = "The unbraced compression flange buckling sideways and twisting the beam; prevent it by bracing the compression flange", correct = true },
+  { text = "Net-section rupture; add more bolts" },
+  { text = "Deflection; make the span shorter" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly what is the shape factor (W_pl / W_el) of a typical I-section?"
+explanation = "An I-section is about 1.15; a solid rectangle is 1.5. It measures the reserve between first yield and full plastification."
+options = [
+  { text = "About 1.15", correct = true },
+  { text = "About 0.5" },
+  { text = "About 3.0" },
+  { text = "Exactly 1.0" },
+]
+
+[[lessons]]
+title = "Bolted and welded connections"
+type = "text"
+duration = "11 min"
+body = "10-bolted-and-welded-connections.md"
+
+[[lessons]]
+title = "Quiz: Bolted and welded connections"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a slip-critical bolted connection, what actually carries the load?"
+explanation = "Pretensioned high-strength bolts clamp the plates; friction transfers the load without slip - good for fatigue and movement."
+options = [
+  { text = "The bolt shank in bearing after the plates slip" },
+  { text = "Friction between the pretensioned faying surfaces, so the joint does not slip", correct = true },
+  { text = "The weld throat" },
+  { text = "The net section of the plate" },
+]
+
+[[lessons.quiz]]
+prompt = "How is a fillet weld's strength determined, and how does it fail?"
+explanation = "Fillet-weld capacity is shear on the throat area a * L_w; a full-penetration butt weld is the one as strong as the parent metal."
+options = [
+  { text = "By its length only; it fails in tension" },
+  { text = "By its throat thickness (about 0.7 x leg) and length; it fails in shear on the throat", correct = true },
+  { text = "It is always as strong as the parent metal" },
+  { text = "By the bolt grade" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you determine the design capacity of a bolted connection?"
+explanation = "A connection is a chain; its capacity is that of the weakest path, so all must be checked."
+options = [
+  { text = "Take the largest of all the failure paths" },
+  { text = "Only check bolt shear" },
+  { text = "Check every failure path - bolt shear, plate bearing, block tearing, the member - and take the smallest", correct = true },
+  { text = "Add all the failure-path capacities together" },
+]
+
+[[lessons]]
+title = "Timber properties and grading"
+type = "text"
+duration = "11 min"
+body = "12-timber-properties-and-grading.md"
+
+[[lessons]]
+title = "Quiz: Timber properties and grading"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is timber much weaker in compression perpendicular to the grain than parallel to it?"
+explanation = "Anisotropy from the aligned cell structure makes parallel-to-grain far stronger than perpendicular."
+options = [
+  { text = "Perpendicular loading heats the wood" },
+  { text = "Wood fibres run along the grain, so across the grain the cell walls crush easily - it is anisotropic", correct = true },
+  { text = "It is actually stronger perpendicular" },
+  { text = "Grading only measures perpendicular strength" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the modification factor k_mod account for in timber design?"
+explanation = "f_d = k_mod * f_k / gamma_M; k_mod falls for longer-duration loads and wetter service classes."
+options = [
+  { text = "The bolt grade" },
+  { text = "The colour of the wood" },
+  { text = "Load duration and moisture (service class) - wood is weaker under long-term load and in wet conditions", correct = true },
+  { text = "The span of the beam" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the '24' in strength class C24 represent?"
+explanation = "In C/D classes the number is the characteristic bending strength in MPa; C is softwood, D is hardwood."
+options = [
+  { text = "The moisture content in percent" },
+  { text = "The number of knots allowed" },
+  { text = "The characteristic bending strength f_m,k in MPa", correct = true },
+  { text = "The density in kg per m3" },
+]
+
+[[lessons]]
+title = "Timber members and engineered wood (glulam, CLT)"
+type = "text"
+duration = "11 min"
+body = "14-timber-members-and-engineered-wood-glulam-clt.md"
+
+[[lessons]]
+title = "Quiz: Timber members and engineered wood (glulam, CLT)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the key difference between glulam and CLT?"
+explanation = "Glulam is a one-direction laminated beam material; CLT's crossed layers make a two-way panel - the basis of mass timber."
+options = [
+  { text = "Glulam is steel-reinforced; CLT is not" },
+  { text = "Glulam glues laminations with the grain all lengthwise (for beams/arches); CLT alternates layers perpendicular (a two-way panel for walls/floors)", correct = true },
+  { text = "They are the same product with different names" },
+  { text = "CLT can only be used for beams" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can engineered wood span farther and more reliably than sawn timber of the same species?"
+explanation = "Dispersing knots and defects and stacking laminations yields bigger, more uniform, more dimensionally-stable members."
+options = [
+  { text = "It is denser than steel" },
+  { text = "Breaking wood into laminations and re-gluing disperses defects and removes the size limits of the tree, giving large, predictable, stable members", correct = true },
+  { text = "Glue is stronger than wood in every direction" },
+  { text = "It contains no moisture" },
+]
+
+[[lessons.quiz]]
+prompt = "In a timber column, what does the buckling factor k_c do?"
+explanation = "Timber columns buckle by the same stability logic; k_c (<= 1) cuts the compressive strength as slenderness rises."
+options = [
+  { text = "It increases strength for long columns" },
+  { text = "It reduces the compressive strength based on slenderness, just as chi does for steel columns", correct = true },
+  { text = "It accounts for bolt shear" },
+  { text = "It has no effect on capacity" },
+]
+
+[[lessons]]
+title = "Fire and corrosion protection"
+type = "text"
+duration = "10 min"
+body = "16-fire-and-corrosion-protection.md"
+
+[[lessons]]
+title = "Quiz: Fire and corrosion protection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why can a large timber (glulam/CLT) member perform well in fire without applied protection?"
+explanation = "Sacrificial charring: the outer char protects the inner core, so the residual section keeps its strength - unlike steel."
+options = [
+  { text = "Timber does not burn at all" },
+  { text = "It chars at a slow, predictable rate; the char layer insulates a cool, strong residual core you can design for", correct = true },
+  { text = "It conducts heat away instantly" },
+  { text = "It gains strength when heated" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to structural steel as it heats in a fire?"
+explanation = "Thin, conductive steel heats fast and softens; intumescent paint, boards or encasement provide the fire-resistance rating."
+options = [
+  { text = "It gets stronger" },
+  { text = "It loses strength and stiffness sharply - about half its yield strength by roughly 550 C - so it needs protection to buy time", correct = true },
+  { text = "It chars like timber" },
+  { text = "It is unaffected below 900 C" },
+]
+
+[[lessons.quiz]]
+prompt = "How does galvanizing protect steel from corrosion?"
+explanation = "Zinc is anodic to steel and corrodes first (sacrificial protection); weathering steel instead forms a stable patina."
+options = [
+  { text = "It makes the steel non-conductive" },
+  { text = "A zinc coating corrodes sacrificially in place of the steel beneath it", correct = true },
+  { text = "It seals the steel from all oxygen permanently and never wears" },
+  { text = "It converts the steel to stainless steel" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "How does the modulus of elasticity E vary between structural steel grades?"
+explanation = "Stiffness is a material constant across grades; the grade sets strength, not stiffness."
+options = [
+  { text = "It rises with the grade number" },
+  { text = "It is essentially constant (about 200 GPa); only the yield strength f_y changes with grade", correct = true },
+  { text = "It depends on the section shape" },
+  { text = "It doubles from S235 to S355" },
+]
+
+[[lessons.quiz]]
+prompt = "A bolted steel tension member is governed by which limit state?"
+explanation = "Tension members cannot buckle; net-section rupture at the holes often governs."
+options = [
+  { text = "Only buckling" },
+  { text = "The smaller of gross-section yielding (A_g, f_y) and net-section rupture through the holes (A_net, f_u)", correct = true },
+  { text = "Lateral-torsional buckling" },
+  { text = "Charring rate" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Euler load N_cr = pi^2 E I / L^2, a column buckles about which axis?"
+explanation = "Buckling takes the weakest path - the minor axis with the smallest second moment of area."
+options = [
+  { text = "The strong axis (largest I)" },
+  { text = "The weak axis (smallest I / smallest radius of gyration)", correct = true },
+  { text = "Any axis equally" },
+  { text = "The axis of the applied moment" },
+]
+
+[[lessons.quiz]]
+prompt = "What raises a steel beam's bending capacity from M_el to M_pl?"
+explanation = "M_pl = W_pl * f_y > M_el = W_el * f_y; the shape factor W_pl/W_el is about 1.15 for an I-section."
+options = [
+  { text = "Adding bolt holes" },
+  { text = "Ductile yielding spreading through the whole section (full plastification) - available if the section is compact and the compression flange is braced", correct = true },
+  { text = "Increasing the moisture content" },
+  { text = "Reducing the yield strength" },
+]
+
+[[lessons.quiz]]
+prompt = "What prevents a slender I-beam from reaching its plastic moment?"
+explanation = "Brace the compression flange to shorten the unbraced length and let the beam develop M_pl."
+options = [
+  { text = "Net-section rupture" },
+  { text = "Lateral-torsional buckling of the unbraced compression flange", correct = true },
+  { text = "Corrosion" },
+  { text = "Shear lag" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you find the design capacity of a bolted or welded connection?"
+explanation = "A connection is a chain; its capacity equals that of its weakest link."
+options = [
+  { text = "Take the largest failure path" },
+  { text = "Check every path (bolt shear, plate bearing, weld throat, block tearing, the members) and take the smallest", correct = true },
+  { text = "Sum all failure paths" },
+  { text = "Use only the weld length" },
+]
+
+[[lessons.quiz]]
+prompt = "Which factor unique to timber scales its strength for load duration and moisture?"
+explanation = "f_d = k_mod * f_k / gamma_M; k_mod falls for long-term loads and wet service classes - steel has no equivalent."
+options = [
+  { text = "The bolt shear factor a_v" },
+  { text = "The buckling factor chi" },
+  { text = "The modification factor k_mod", correct = true },
+  { text = "The shape factor" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is timber weaker perpendicular to the grain than parallel to it?"
+explanation = "Wood's directional cell structure is the root of every timber design rule."
+options = [
+  { text = "Because grading only tests one direction" },
+  { text = "It is anisotropic - the aligned cell fibres resist load along the grain but crush easily across it", correct = true },
+  { text = "Because moisture only affects one direction" },
+  { text = "It is actually stronger perpendicular" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes CLT from glulam?"
+explanation = "Cross-lamination gives two-way panel action - the basis of mass-timber floors and walls."
+options = [
+  { text = "CLT is made of steel laminations" },
+  { text = "CLT glues layers in alternating perpendicular directions (a two-way panel for walls/floors); glulam runs all laminations lengthwise (for beams/arches)", correct = true },
+  { text = "Glulam is a panel, CLT is a beam" },
+  { text = "They are identical" },
+]
+
+[[lessons.quiz]]
+prompt = "In a fire, how do steel and heavy timber behave differently?"
+explanation = "Design steel with applied protection for R-minutes; design timber by sacrificial charring and check the residual section."
+options = [
+  { text = "Both lose all strength instantly" },
+  { text = "Steel heats fast and loses strength (needing protection); heavy timber chars slowly and its char insulates a strong residual core", correct = true },
+  { text = "Timber melts while steel chars" },
+  { text = "Neither is affected by fire" },
+]

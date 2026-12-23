@@ -1,0 +1,314 @@
+title = "Analog Communications — Basics"
+description = "How a message rides a radio wave: signals, spectra and bandwidth, the communication-system block diagram, and amplitude modulation (AM, DSB-SC, envelope detection, modulation index). Closes with a first look at noise and SNR, using interactive waveform and spectrum plots."
+level = "Beginner"
+
+[[lessons]]
+title = "Signals, spectra & bandwidth"
+type = "text"
+duration = "10 min"
+body = "00-signals-spectra-bandwidth.md"
+
+[[lessons]]
+title = "Quiz: Signals, spectra & bandwidth"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the bandwidth of a signal describe?"
+explanation = "Bandwidth is the span of frequencies a signal occupies, limiting channel capacity and rate."
+options = [
+  { text = "The maximum voltage the signal can reach" },
+  { text = "The span of frequencies the signal occupies", correct = true },
+  { text = "The total energy carried by the signal" },
+  { text = "How long the signal lasts in time" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must a baseband signal be shifted up to a carrier frequency before transmission?"
+explanation = "Baseband signals can't travel far as radio, so we shift them to a carrier frequency; that shift is modulation."
+options = [
+  { text = "To reduce the amount of noise in the channel" },
+  { text = "To make the signal narrower in bandwidth" },
+  { text = "Because baseband signals cannot radiate efficiently from an antenna; the shift is modulation", correct = true },
+  { text = "Because the Fourier transform requires it" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two views describe the same signal?"
+explanation = "A signal can be viewed in the time domain or the frequency domain (its spectrum); Fourier links them."
+options = [
+  { text = "The analog domain and the digital domain" },
+  { text = "The time domain and the frequency domain (spectrum)", correct = true },
+  { text = "The carrier domain and the message domain" },
+  { text = "The transmit domain and the receive domain" },
+]
+
+[[lessons]]
+title = "The communication-system block diagram"
+type = "text"
+duration = "10 min"
+body = "02-the-communication-system-block-diagram.md"
+
+[[lessons]]
+title = "Quiz: The communication-system block diagram"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the modulator do in the communication chain?"
+explanation = "The modulator impresses m(t) onto a high-frequency carrier so the signal can radiate from an antenna."
+options = [
+  { text = "It removes noise added by the channel" },
+  { text = "It impresses the message onto a high-frequency carrier so it can radiate efficiently", correct = true },
+  { text = "It amplifies the message to a higher voltage only" },
+  { text = "It converts the message from analog to digital" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two figures of merit recur when comparing analog modulation schemes?"
+explanation = "Analog schemes are trades between the bandwidth they consume and the SNR they deliver."
+options = [
+  { text = "Voltage and current" },
+  { text = "Bandwidth consumed and signal-to-noise ratio delivered", correct = true },
+  { text = "Carrier frequency and antenna length" },
+  { text = "Sampling rate and bit depth" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the channel contribute to the transmitted signal?"
+explanation = "The channel carries the signal but adds noise, attenuation, and sometimes interference and fading."
+options = [
+  { text = "It demodulates the signal back to baseband" },
+  { text = "It adds noise and attenuation, and sometimes interference and fading", correct = true },
+  { text = "It increases the signal's bandwidth on purpose" },
+  { text = "It synchronizes the local oscillator" },
+]
+
+[[lessons]]
+title = "Amplitude modulation (AM) basics"
+type = "text"
+duration = "11 min"
+body = "04-amplitude-modulation-am-basics.md"
+
+[[lessons]]
+title = "Quiz: Amplitude modulation (AM) basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In standard AM, what does the carrier's envelope trace out?"
+explanation = "In standard AM the envelope is 1 + μ·m(t), so it literally traces the message."
+options = [
+  { text = "The carrier frequency" },
+  { text = "The message (as 1 + μ·m(t))", correct = true },
+  { text = "The noise power spectrum" },
+  { text = "A constant amplitude" },
+]
+
+[[lessons.quiz]]
+prompt = "A single message tone produces how many spectral lines in standard AM?"
+explanation = "AM of one tone gives the carrier at fc plus sidebands at fc ± fm — three lines."
+options = [
+  { text = "One: just the carrier" },
+  { text = "Two: the two sidebands only" },
+  { text = "Three: the carrier plus an upper and a lower sideband", correct = true },
+  { text = "Infinitely many sidebands" },
+]
+
+[[lessons.quiz]]
+prompt = "How much spectrum does AM of a message of bandwidth B occupy?"
+explanation = "AM keeps both sidebands, so it occupies 2B — twice the message bandwidth."
+options = [
+  { text = "B (the message bandwidth)" },
+  { text = "2B (twice the message bandwidth)", correct = true },
+  { text = "Half of B" },
+  { text = "It depends only on the carrier frequency" },
+]
+
+[[lessons]]
+title = "DSB-SC & coherent detection"
+type = "text"
+duration = "11 min"
+body = "06-dsb-sc-coherent-detection.md"
+
+[[lessons]]
+title = "Quiz: DSB-SC & coherent detection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is removed in DSB-SC compared with standard AM?"
+explanation = "DSB-SC suppresses the carrier line, so all transmitted power carries information."
+options = [
+  { text = "Both sidebands" },
+  { text = "The carrier line (no added DC), so all power carries information", correct = true },
+  { text = "The upper sideband only" },
+  { text = "The noise" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can't a simple envelope detector recover a DSB-SC signal?"
+explanation = "Without a carrier the envelope tracks |m(t)| and flips phase at zero crossings, so it isn't m(t)."
+options = [
+  { text = "Because DSB-SC has no sidebands" },
+  { text = "Because the envelope follows |m(t)| and flips phase at zero crossings, not m(t)", correct = true },
+  { text = "Because the carrier frequency is too high" },
+  { text = "Because DSB-SC is a digital signal" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens in coherent detection if the local oscillator has a 90 degree phase error?"
+explanation = "A phase error φ scales the output by cos φ; at 90 degrees cos φ = 0, so the signal vanishes."
+options = [
+  { text = "The output doubles in amplitude" },
+  { text = "The output is unchanged" },
+  { text = "The recovered signal disappears (the quadrature-null effect)", correct = true },
+  { text = "The carrier reappears" },
+]
+
+[[lessons]]
+title = "Envelope detection & modulation index"
+type = "text"
+duration = "10 min"
+body = "08-envelope-detection-modulation-index.md"
+
+[[lessons]]
+title = "Quiz: Envelope detection & modulation index"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What condition on the modulation index keeps an envelope detector working without distortion?"
+explanation = "The envelope stays positive only when 1 + μ·m(t) > 0, which requires μ ≤ 1."
+options = [
+  { text = "μ must be greater than 1" },
+  { text = "μ must be less than or equal to 1 (≤ 100%)", correct = true },
+  { text = "μ must equal the carrier frequency" },
+  { text = "μ must be exactly zero" },
+]
+
+[[lessons.quiz]]
+prompt = "What is over-modulation?"
+explanation = "When μ > 1 the envelope goes negative (folds through zero), causing severe detector distortion."
+options = [
+  { text = "Using too high a carrier frequency" },
+  { text = "μ > 1, so the envelope folds through zero and the detector distorts the message", correct = true },
+  { text = "Adding too much noise to the channel" },
+  { text = "Sampling the signal too fast" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is broadcast AM considered power-inefficient even at full modulation?"
+explanation = "Efficiency is μ²/(2+μ²); even at μ = 1 that is only 33%, the rest is the wasted carrier."
+options = [
+  { text = "The sidebands carry no information" },
+  { text = "Most transmitted power sits in the carrier; even at μ = 1 only about a third is in the sidebands", correct = true },
+  { text = "The envelope detector consumes most of the power" },
+  { text = "The bandwidth is only B" },
+]
+
+[[lessons]]
+title = "Intro to noise & SNR in comms"
+type = "text"
+duration = "10 min"
+body = "10-intro-to-noise-snr-in-comms.md"
+
+[[lessons]]
+title = "Quiz: Intro to noise & SNR in comms"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the dominant noise model used for a communication channel?"
+explanation = "Thermal noise is modelled as additive white Gaussian noise: flat in frequency, Gaussian in amplitude."
+options = [
+  { text = "Periodic interference at the carrier frequency" },
+  { text = "Additive white Gaussian noise (thermal noise)", correct = true },
+  { text = "Quantization noise" },
+  { text = "Phase noise from the modulator" },
+]
+
+[[lessons.quiz]]
+prompt = "By roughly how much does the SNR change when you double the signal power?"
+explanation = "Doubling power adds about 3 dB; halving receiver bandwidth (when allowed) also adds about 3 dB."
+options = [
+  { text = "It increases by about 3 dB", correct = true },
+  { text = "It increases by about 10 dB" },
+  { text = "It decreases by about 3 dB" },
+  { text = "It does not change" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a wider receiver bandwidth hurt SNR?"
+explanation = "Noise power grows as N0·B, so a wider receiver admits more noise, lowering SNR."
+options = [
+  { text = "It lowers the carrier frequency" },
+  { text = "Noise power is N0·B, so more bandwidth lets in more noise", correct = true },
+  { text = "It reduces the signal power" },
+  { text = "It increases the modulation index" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is modulation, fundamentally?"
+explanation = "Modulation shifts a baseband message onto a carrier so it can radiate from an antenna."
+options = [
+  { text = "Removing noise from a received signal" },
+  { text = "Shifting a baseband message up onto a carrier so it can radiate efficiently", correct = true },
+  { text = "Converting an analog signal to bits" },
+  { text = "Amplifying a signal to a higher voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the bandwidth occupied by standard AM compare with DSB-SC?"
+explanation = "Both keep two sidebands and occupy 2B; DSB-SC simply suppresses the carrier line."
+options = [
+  { text = "AM uses B, DSB-SC uses 2B" },
+  { text = "Both occupy 2B; DSB-SC just drops the carrier line", correct = true },
+  { text = "DSB-SC uses 4B, AM uses 2B" },
+  { text = "Both occupy only B" },
+]
+
+[[lessons.quiz]]
+prompt = "Which detection method does DSB-SC require, and why?"
+explanation = "DSB-SC needs coherent (synchronous) detection with a phase-locked oscillator since the envelope isn't m(t)."
+options = [
+  { text = "Envelope detection, because the envelope tracks m(t)" },
+  { text = "Coherent detection with a phase-locked local oscillator, because the envelope no longer tracks m(t)", correct = true },
+  { text = "No detection is needed" },
+  { text = "Digital sampling, because DSB-SC is digital" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does standard AM keep a full carrier despite the power waste?"
+explanation = "The full carrier lets a cheap diode-RC envelope detector recover the message — no local oscillator needed."
+options = [
+  { text = "To increase the modulation index" },
+  { text = "To enable the extremely cheap envelope detector", correct = true },
+  { text = "To reduce the occupied bandwidth" },
+  { text = "To remove the need for an antenna" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about SNR is correct?"
+explanation = "SNR = signal power / noise power; doubling signal power adds about 3 dB, expressed as 10·log10 SNR."
+options = [
+  { text = "SNR is the noise power divided by the signal power" },
+  { text = "SNR is signal power over noise power; doubling signal power adds about 3 dB", correct = true },
+  { text = "SNR is unaffected by receiver bandwidth" },
+  { text = "SNR is measured only in linear units, never in dB" },
+]
+
+[[lessons.quiz]]
+prompt = "What limits how much power in standard AM actually carries information?"
+explanation = "The carrier line carries no message; only the sidebands do, which is why AM efficiency is poor."
+options = [
+  { text = "The receiver bandwidth" },
+  { text = "The carrier conveys no information; only the sidebands do, so efficiency is low", correct = true },
+  { text = "The Fourier transform" },
+  { text = "The antenna length" },
+]

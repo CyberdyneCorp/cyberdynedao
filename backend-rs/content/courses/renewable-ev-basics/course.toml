@@ -1,0 +1,314 @@
+title = "Renewable Energy & EV Powertrains — Basics"
+description = "The energy transition from the ground up: solar PV and wind fundamentals (I-V/P-V curves, power curve, Betz limit), energy storage, grid connection via inverters, and capacity factor & LCOE intuition. The foundation for renewables and electric vehicles, with interactive plots and system diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "The energy transition & renewable overview"
+type = "text"
+duration = "10 min"
+body = "00-the-energy-transition-renewable-overview.md"
+
+[[lessons]]
+title = "Quiz: The energy transition & renewable overview"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The energy transition refers to:"
+explanation = "Decarbonizing energy supply."
+options = [
+  { text = "the shift from fossil fuels to low-carbon sources", correct = true },
+  { text = "using more coal" },
+  { text = "removing the grid" },
+  { text = "banning electricity" },
+]
+
+[[lessons.quiz]]
+prompt = "Variable renewables include:"
+explanation = "Their output depends on weather."
+options = [
+  { text = "solar PV and wind", correct = true },
+  { text = "coal and gas" },
+  { text = "nuclear baseload only" },
+  { text = "diesel" },
+]
+
+[[lessons.quiz]]
+prompt = "A key challenge of variable renewables is:"
+explanation = "Output varies, needing storage/flexibility."
+options = [
+  { text = "intermittency / matching supply to demand", correct = true },
+  { text = "too much constancy" },
+  { text = "zero output always" },
+  { text = "no cost" },
+]
+
+[[lessons]]
+title = "Solar PV fundamentals: the I-V & P-V curves"
+type = "text"
+duration = "12 min"
+body = "02-solar-pv-fundamentals-the-i-v-p-v-curves.md"
+
+[[lessons]]
+title = "Quiz: Solar PV fundamentals: the I-V & P-V curves"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A PV cell's output power is maximized at the:"
+explanation = "MPP is the knee of the I-V curve."
+options = [
+  { text = "maximum power point (MPP) on the I-V curve", correct = true },
+  { text = "short-circuit point" },
+  { text = "open-circuit point" },
+  { text = "origin" },
+]
+
+[[lessons.quiz]]
+prompt = "PV cell current is roughly proportional to:"
+explanation = "More light -> more current."
+options = [
+  { text = "irradiance (sunlight intensity)", correct = true },
+  { text = "wire color" },
+  { text = "ambient sound" },
+  { text = "grid frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Rising cell temperature mainly:"
+explanation = "PV efficiency drops as it heats."
+options = [
+  { text = "reduces the output voltage/efficiency", correct = true },
+  { text = "increases efficiency" },
+  { text = "has no effect" },
+  { text = "increases current hugely" },
+]
+
+[[lessons]]
+title = "Wind energy fundamentals: power curve & Betz limit"
+type = "text"
+duration = "11 min"
+body = "04-wind-energy-fundamentals-power-curve-betz-limit.md"
+
+[[lessons]]
+title = "Quiz: Wind energy fundamentals: power curve & Betz limit"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Wind turbine power scales with wind speed approximately as:"
+explanation = "P ~ v^3 below rated."
+options = [
+  { text = "the cube of wind speed", correct = true },
+  { text = "linearly" },
+  { text = "the square root" },
+  { text = "inversely" },
+]
+
+[[lessons.quiz]]
+prompt = "The Betz limit caps the fraction of wind power captured at about:"
+explanation = "Theoretical max ~16/27 ~ 59.3%."
+options = [
+  { text = "59%", correct = true },
+  { text = "100%" },
+  { text = "10%" },
+  { text = "0%" },
+]
+
+[[lessons.quiz]]
+prompt = "Above rated wind speed, turbines:"
+explanation = "Power is capped to protect the machine."
+options = [
+  { text = "limit/regulate power (e.g. pitch control)", correct = true },
+  { text = "increase power indefinitely" },
+  { text = "shut off always" },
+  { text = "ignore the wind" },
+]
+
+[[lessons]]
+title = "Energy storage for renewables"
+type = "text"
+duration = "11 min"
+body = "06-energy-storage-for-renewables.md"
+
+[[lessons]]
+title = "Quiz: Energy storage for renewables"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Energy storage helps renewables by:"
+explanation = "Time-shifts intermittent generation."
+options = [
+  { text = "storing surplus and supplying when output is low", correct = true },
+  { text = "adding load only" },
+  { text = "removing the grid" },
+  { text = "fixing frequency at zero" },
+]
+
+[[lessons.quiz]]
+prompt = "A battery's C-rate describes:"
+explanation = "1C discharges the capacity in one hour."
+options = [
+  { text = "charge/discharge rate relative to capacity", correct = true },
+  { text = "its color" },
+  { text = "its weight" },
+  { text = "its voltage only" },
+]
+
+[[lessons.quiz]]
+prompt = "Round-trip efficiency is:"
+explanation = "Accounts for storage losses."
+options = [
+  { text = "energy out divided by energy in", correct = true },
+  { text = "always 100%" },
+  { text = "the C-rate" },
+  { text = "the voltage" },
+]
+
+[[lessons]]
+title = "Grid connection of renewables: inverters"
+type = "text"
+duration = "11 min"
+body = "08-grid-connection-of-renewables-inverters.md"
+
+[[lessons]]
+title = "Quiz: Grid connection of renewables: inverters"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A grid-tied PV inverter converts:"
+explanation = "Inverter feeds AC to the grid."
+options = [
+  { text = "DC from panels to grid-synchronized AC", correct = true },
+  { text = "AC to DC" },
+  { text = "DC to DC only" },
+  { text = "AC to AC" },
+]
+
+[[lessons.quiz]]
+prompt = "Maximum power point tracking (MPPT) is performed by:"
+explanation = "It keeps the array at its MPP."
+options = [
+  { text = "the inverter / charge controller", correct = true },
+  { text = "the breaker" },
+  { text = "the meter" },
+  { text = "the paint" },
+]
+
+[[lessons.quiz]]
+prompt = "Grid-tied inverters must provide:"
+explanation = "Disconnect safely on grid loss."
+options = [
+  { text = "anti-islanding protection", correct = true },
+  { text = "more harmonics" },
+  { text = "no protection" },
+  { text = "DC to loads" },
+]
+
+[[lessons]]
+title = "Capacity factor & LCOE intuition"
+type = "text"
+duration = "10 min"
+body = "10-capacity-factor-lcoe-intuition.md"
+
+[[lessons]]
+title = "Quiz: Capacity factor & LCOE intuition"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Capacity factor is:"
+explanation = "Average output relative to nameplate."
+options = [
+  { text = "actual energy divided by max possible energy", correct = true },
+  { text = "the peak power" },
+  { text = "the voltage" },
+  { text = "the cost" },
+]
+
+[[lessons.quiz]]
+prompt = "LCOE stands for:"
+explanation = "Lifetime cost per unit energy."
+options = [
+  { text = "Levelized Cost of Energy", correct = true },
+  { text = "Low Carbon Output Estimate" },
+  { text = "Load Curve Of Energy" },
+  { text = "Line Continuity Of Equipment" },
+]
+
+[[lessons.quiz]]
+prompt = "Solar PV typically has a capacity factor of roughly:"
+explanation = "Limited by day/night and weather."
+options = [
+  { text = "10-25%", correct = true },
+  { text = "90-100%" },
+  { text = "exactly 50% always" },
+  { text = "0%" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The energy transition is:"
+explanation = "Decarbonization."
+options = [
+  { text = "shift to low-carbon sources", correct = true },
+  { text = "more coal" },
+  { text = "removing the grid" },
+  { text = "banning power" },
+]
+
+[[lessons.quiz]]
+prompt = "PV power is maximized at the:"
+explanation = "MPP."
+options = [
+  { text = "maximum power point", correct = true },
+  { text = "short circuit" },
+  { text = "open circuit" },
+  { text = "origin" },
+]
+
+[[lessons.quiz]]
+prompt = "Wind power scales as:"
+explanation = "Cube of wind speed."
+options = [
+  { text = "v^3", correct = true },
+  { text = "v" },
+  { text = "sqrt(v)" },
+  { text = "1/v" },
+]
+
+[[lessons.quiz]]
+prompt = "Battery C-rate is:"
+explanation = "Charge/discharge rate."
+options = [
+  { text = "rate relative to capacity", correct = true },
+  { text = "color" },
+  { text = "weight" },
+  { text = "voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "A grid-tied inverter converts:"
+explanation = "DC to AC."
+options = [
+  { text = "panel DC to grid AC", correct = true },
+  { text = "AC to DC" },
+  { text = "DC to DC" },
+  { text = "AC to AC" },
+]
+
+[[lessons.quiz]]
+prompt = "LCOE means:"
+explanation = "Cost per unit energy."
+options = [
+  { text = "Levelized Cost of Energy", correct = true },
+  { text = "Low Carbon Output" },
+  { text = "Load Curve" },
+  { text = "Line Continuity" },
+]

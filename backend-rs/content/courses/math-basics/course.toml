@@ -1,0 +1,222 @@
+title = "Mathematics — Basics"
+description = "Math for engineers & programmers from the ground up: sets and logic, the algebra and functions you reuse daily, reading and transforming graphs, and a first look at the derivative as a rate of change. Every idea is tied to code and real systems."
+level = "Beginner"
+
+[[lessons]]
+title = "Sets, logic & functions"
+type = "text"
+duration = "10 min"
+body = "00-sets-logic-functions.md"
+
+[[lessons]]
+title = "Quiz: Sets, logic & functions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which Python operator gives the intersection of two sets A and B?"
+explanation = "The lesson maps intersection (A cap B) to the Python operator A & B."
+options = [
+  { text = "A | B" },
+  { text = "A & B", correct = true },
+  { text = "A - B" },
+  { text = "x in A" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lesson, what does a function f guarantee about its mapping?"
+explanation = "A function maps each input to exactly one output, like a pure function: same input gives same output."
+options = [
+  { text = "It maps each input to exactly one output", correct = true },
+  { text = "It maps each input to several possible outputs" },
+  { text = "It only returns 0 or 1" },
+  { text = "It changes its output for the same input over time" },
+]
+
+[[lessons.quiz]]
+prompt = "The lesson says a SQL JOIN corresponds to which set operation?"
+explanation = "Databases are set machines: a SQL JOIN is an intersection and UNION is a union."
+options = [
+  { text = "A union" },
+  { text = "A difference" },
+  { text = "An intersection", correct = true },
+  { text = "A complement" },
+]
+
+[[lessons]]
+title = "Algebra: growth, exponentials & logs"
+type = "text"
+duration = "11 min"
+body = "02-algebra-growth-exponentials-logs.md"
+
+[[lessons]]
+title = "Quiz: Algebra: growth, exponentials & logs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "At n = 8, how many steps does the quadratic n^2 curve need according to the lesson?"
+explanation = "The lesson states that at n = 8 the quadratic needs 64 steps while the exponential needs 256."
+options = [
+  { text = "256" },
+  { text = "64", correct = true },
+  { text = "16" },
+  { text = "128" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the logarithm log_b the inverse of?"
+explanation = "The lesson defines log_b as the inverse of b^x, answering how many doublings."
+options = [
+  { text = "The polynomial x^n" },
+  { text = "The exponential b^x", correct = true },
+  { text = "The factorial n!" },
+  { text = "The square root of x" },
+]
+
+[[lessons.quiz]]
+prompt = "In the decay model e^(-kt), what happens when the rate k is raised?"
+explanation = "Raising k makes the curve decay faster, since a larger rate means a shorter half-life t_1/2 = ln 2 / k."
+options = [
+  { text = "It decays faster, giving a shorter half-life", correct = true },
+  { text = "It decays slower, giving a longer half-life" },
+  { text = "It grows instead of decaying" },
+  { text = "Nothing changes because k is a constant" },
+]
+
+[[lessons]]
+title = "Graphs & transforming functions"
+type = "text"
+duration = "10 min"
+body = "04-graphs-transforming-functions.md"
+
+[[lessons]]
+title = "Quiz: Graphs & transforming functions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In y = A sin(w x + phi) + c, which knob is the amplitude?"
+explanation = "The lesson labels A as the amplitude, the vertical stretch of the wave."
+options = [
+  { text = "A", correct = true },
+  { text = "w" },
+  { text = "phi" },
+  { text = "c" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the lesson call the points where a curve crosses y = 0?"
+explanation = "Where a curve crosses y = 0 are its roots, that is its solutions."
+options = [
+  { text = "Its peaks" },
+  { text = "Its roots", correct = true },
+  { text = "Its asymptotes" },
+  { text = "Its offsets" },
+]
+
+[[lessons.quiz]]
+prompt = "In the wave family, which knob applies a horizontal shift?"
+explanation = "Phase is the horizontal shift, while offset c is the vertical shift."
+options = [
+  { text = "The amplitude A" },
+  { text = "The offset c" },
+  { text = "The phase phi", correct = true },
+  { text = "The frequency w" },
+]
+
+[[lessons]]
+title = "Rates of change: the derivative"
+type = "text"
+duration = "11 min"
+body = "06-rates-of-change-the-derivative.md"
+
+[[lessons]]
+title = "Quiz: Rates of change: the derivative"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Geometrically, the derivative f'(x) is the slope of what?"
+explanation = "The derivative is the instantaneous rate of change, the slope of the tangent line at a point."
+options = [
+  { text = "The secant line between two far points" },
+  { text = "The tangent line at a point", correct = true },
+  { text = "The horizontal axis" },
+  { text = "The area under the curve" },
+]
+
+[[lessons.quiz]]
+prompt = "Using the rules table, what is the derivative of x^n?"
+explanation = "The rule table gives the derivative of x^n as n x^(n-1)."
+options = [
+  { text = "n x^(n-1)", correct = true },
+  { text = "x^(n-1)" },
+  { text = "n x^(n+1)" },
+  { text = "1/x" },
+]
+
+[[lessons.quiz]]
+prompt = "Where the derivative f' equals 0, what does the lesson say about the curve?"
+explanation = "Where f' = 0 the curve is flat, indicating a maximum or minimum, which is why optimization seeks those points."
+options = [
+  { text = "It is steepest" },
+  { text = "It is flat, a maximum or minimum", correct = true },
+  { text = "It is undefined" },
+  { text = "It crosses the x-axis" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which three foundational ideas does the course say almost everything in math and programming is built from?"
+explanation = "The first lesson states everything is built from sets, logic, and functions."
+options = [
+  { text = "Sets, logic, and functions", correct = true },
+  { text = "Vectors, matrices, and tensors" },
+  { text = "Loops, branches, and recursion" },
+  { text = "Addition, multiplication, and division" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does choosing an n log n algorithm over a 2^n one matter for large inputs?"
+explanation = "The algebra lesson shows exponential growth explodes, so the cheaper curve is what algorithm design is about."
+options = [
+  { text = "Exponential growth dominates and explodes as n grows", correct = true },
+  { text = "Logarithmic growth always uses more memory" },
+  { text = "Quadratic growth is faster than linear growth" },
+  { text = "All growth rates are equal for large n" },
+]
+
+[[lessons.quiz]]
+prompt = "The derivative f'(x) is described as the instantaneous what?"
+explanation = "The derivative is the instantaneous rate of change, the slope of the curve at a point."
+options = [
+  { text = "Accumulated total" },
+  { text = "Rate of change", correct = true },
+  { text = "Average value" },
+  { text = "Maximum height" },
+]
+
+[[lessons.quiz]]
+prompt = "Logarithms are useful because they turn multiplication into which operation?"
+explanation = "The algebra lesson notes logarithms turn multiplication into addition and tame huge ranges."
+options = [
+  { text = "Subtraction" },
+  { text = "Addition", correct = true },
+  { text = "Division" },
+  { text = "Exponentiation" },
+]
+
+[[lessons.quiz]]
+prompt = "In y = A sin(w x + phi) + c, which knob controls the vertical offset?"
+explanation = "The offset c is the vertical shift in the wave transformation family."
+options = [
+  { text = "A" },
+  { text = "w" },
+  { text = "phi" },
+  { text = "c", correct = true },
+]

@@ -1,0 +1,314 @@
+title = "Advanced Control Systems — Basics"
+description = "Step beyond classical transfer-function control into the modern, state-space view: why state space, the (A, B, C, D) model, solving the state equation with the state-transition matrix, stability from eigenvalues, and the twin structural properties of controllability and observability — with interactive response plots and block diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "From classical to modern control"
+type = "text"
+duration = "10 min"
+body = "00-from-classical-to-modern-control.md"
+
+[[lessons]]
+title = "Quiz: From classical to modern control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A key limitation of classical (transfer-function) control that state space addresses is:"
+explanation = "State space naturally handles multi-input/multi-output systems and internal dynamics."
+options = [
+  { text = "handling MIMO systems and internal states directly", correct = true },
+  { text = "it cannot represent a gain" },
+  { text = "it only works in discrete time" },
+  { text = "it ignores stability entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "Classical control is usually framed in which domain?"
+explanation = "Classical methods use transfer functions and frequency response."
+options = [
+  { text = "the frequency / Laplace domain (transfer functions)", correct = true },
+  { text = "the state-space time domain only" },
+  { text = "the z-only domain" },
+  { text = "no domain" },
+]
+
+[[lessons.quiz]]
+prompt = "State-space control represents a system using:"
+explanation = "The state equations are a set of coupled first-order ODEs."
+options = [
+  { text = "first-order differential equations in state variables", correct = true },
+  { text = "only a single output equation" },
+  { text = "Bode plots exclusively" },
+  { text = "truth tables" },
+]
+
+[[lessons]]
+title = "State-space representation (A, B, C, D)"
+type = "text"
+duration = "11 min"
+body = "02-state-space-representation-a-b-c-d.md"
+
+[[lessons]]
+title = "Quiz: State-space representation (A, B, C, D)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In x' = Ax + Bu, the matrix A is the:"
+explanation = "A is the state matrix; B is input, C is output, D is feedthrough."
+options = [
+  { text = "system (state) matrix governing the internal dynamics", correct = true },
+  { text = "input matrix" },
+  { text = "output matrix" },
+  { text = "feedthrough matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "The output equation is:"
+explanation = "Outputs are y = Cx + Du."
+options = [
+  { text = "y = Cx + Du", correct = true },
+  { text = "y = Ax + Bu" },
+  { text = "x' = Cx" },
+  { text = "u = Ax" },
+]
+
+[[lessons.quiz]]
+prompt = "The 'state' of a system is:"
+explanation = "State captures all memory needed for future evolution."
+options = [
+  { text = "the minimal information needed to predict its future given inputs", correct = true },
+  { text = "only the output value" },
+  { text = "the input signal" },
+  { text = "the sampling rate" },
+]
+
+[[lessons]]
+title = "Solving the state equation & the transition matrix"
+type = "text"
+duration = "11 min"
+body = "04-solving-the-state-equation-the-transition-matrix.md"
+
+[[lessons]]
+title = "Quiz: Solving the state equation & the transition matrix"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The state-transition matrix for an LTI system is:"
+explanation = "The homogeneous solution is x(t) = e^(At) x(0)."
+options = [
+  { text = "the matrix exponential e^(At)", correct = true },
+  { text = "the inverse of B" },
+  { text = "C times D" },
+  { text = "always the identity" },
+]
+
+[[lessons.quiz]]
+prompt = "The full solution includes a convolution of e^(A(t-tau)) with:"
+explanation = "The forced response convolves the input through B."
+options = [
+  { text = "B u(tau)", correct = true },
+  { text = "C x" },
+  { text = "the eigenvalues" },
+  { text = "the identity matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "Eigenvalues of A appear in the response as:"
+explanation = "Each eigenvalue gives a natural mode."
+options = [
+  { text = "modal exponentials e^(lambda*t)", correct = true },
+  { text = "constant offsets only" },
+  { text = "the input amplitude" },
+  { text = "the sample period" },
+]
+
+[[lessons]]
+title = "Stability via eigenvalues"
+type = "text"
+duration = "11 min"
+body = "06-stability-via-eigenvalues.md"
+
+[[lessons]]
+title = "Quiz: Stability via eigenvalues"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A continuous-time LTI system is asymptotically stable iff all eigenvalues of A have:"
+explanation = "Left-half-plane eigenvalues mean stability."
+options = [
+  { text = "negative real parts", correct = true },
+  { text = "positive real parts" },
+  { text = "magnitude greater than 1" },
+  { text = "zero imaginary parts" },
+]
+
+[[lessons.quiz]]
+prompt = "An eigenvalue on the imaginary axis (purely imaginary) gives:"
+explanation = "Poles on the jw-axis are marginally stable."
+options = [
+  { text = "marginal stability / sustained oscillation", correct = true },
+  { text = "exponential growth" },
+  { text = "guaranteed decay" },
+  { text = "no dynamics" },
+]
+
+[[lessons.quiz]]
+prompt = "For discrete-time systems, stability requires eigenvalues:"
+explanation = "Discrete stability uses the unit circle."
+options = [
+  { text = "inside the unit circle (|z| < 1)", correct = true },
+  { text = "with negative real parts" },
+  { text = "on the real axis" },
+  { text = "greater than 1" },
+]
+
+[[lessons]]
+title = "Controllability"
+type = "text"
+duration = "11 min"
+body = "08-controllability.md"
+
+[[lessons]]
+title = "Quiz: Controllability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A system is controllable if:"
+explanation = "Controllability = ability to drive the state anywhere."
+options = [
+  { text = "any state can be reached from any initial state with suitable input", correct = true },
+  { text = "its output is always zero" },
+  { text = "it has no inputs" },
+  { text = "A is diagonal" },
+]
+
+[[lessons.quiz]]
+prompt = "Controllability is tested via the rank of:"
+explanation = "Full rank of the controllability matrix means controllable."
+options = [
+  { text = "the controllability matrix [B AB A^2B ...]", correct = true },
+  { text = "the matrix C only" },
+  { text = "the identity matrix" },
+  { text = "the D matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "An uncontrollable mode means:"
+explanation = "Uncontrollable modes can't be moved by feedback."
+options = [
+  { text = "some state direction cannot be influenced by the input", correct = true },
+  { text = "the system has no output" },
+  { text = "the system is always unstable" },
+  { text = "the input is too large" },
+]
+
+[[lessons]]
+title = "Observability"
+type = "text"
+duration = "10 min"
+body = "10-observability.md"
+
+[[lessons]]
+title = "Quiz: Observability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A system is observable if:"
+explanation = "Observability = state can be inferred from outputs."
+options = [
+  { text = "the initial state can be determined from the outputs", correct = true },
+  { text = "it has no sensors" },
+  { text = "the input is zero" },
+  { text = "A is singular" },
+]
+
+[[lessons.quiz]]
+prompt = "Observability is tested via the rank of:"
+explanation = "Full rank of the observability matrix means observable."
+options = [
+  { text = "the observability matrix [C; CA; CA^2; ...]", correct = true },
+  { text = "the matrix B" },
+  { text = "the D matrix" },
+  { text = "the input vector" },
+]
+
+[[lessons.quiz]]
+prompt = "Controllability and observability are related by:"
+explanation = "They are dual properties."
+options = [
+  { text = "duality (one is the other for the transposed system)", correct = true },
+  { text = "being identical always" },
+  { text = "being unrelated" },
+  { text = "the sampling rate" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What primarily distinguishes modern (state-space) from classical control?"
+explanation = "State space exposes internal states and handles MIMO."
+options = [
+  { text = "internal state & native MIMO handling", correct = true },
+  { text = "use of Bode plots" },
+  { text = "only single-input single-output" },
+  { text = "ignoring stability" },
+]
+
+[[lessons.quiz]]
+prompt = "In y = Cx + Du, D represents:"
+explanation = "D is the feedthrough term."
+options = [
+  { text = "direct feedthrough from input to output", correct = true },
+  { text = "the state dynamics" },
+  { text = "the controllability" },
+  { text = "the eigenvalues" },
+]
+
+[[lessons.quiz]]
+prompt = "The homogeneous state solution is:"
+explanation = "Via the state-transition matrix e^(At)."
+options = [
+  { text = "x(t) = e^(At) x(0)", correct = true },
+  { text = "x(t) = C x(0)" },
+  { text = "x(t) = B u" },
+  { text = "x(t) = D" },
+]
+
+[[lessons.quiz]]
+prompt = "Continuous-time stability requires eigenvalues with:"
+explanation = "Left-half-plane poles."
+options = [
+  { text = "negative real parts", correct = true },
+  { text = "positive real parts" },
+  { text = "|z| > 1" },
+  { text = "zero value" },
+]
+
+[[lessons.quiz]]
+prompt = "Controllability is checked with the rank of:"
+explanation = "The controllability matrix."
+options = [
+  { text = "[B AB A^2B ...]", correct = true },
+  { text = "[C; CA; ...]" },
+  { text = "D" },
+  { text = "the identity" },
+]
+
+[[lessons.quiz]]
+prompt = "Observability and controllability are:"
+explanation = "Dual via transposition."
+options = [
+  { text = "dual properties", correct = true },
+  { text = "the same property" },
+  { text = "unrelated" },
+  { text = "both about inputs" },
+]

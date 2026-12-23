@@ -1,0 +1,110 @@
+title = "Test & Measurement — Intermediate"
+description = "Quantifying and improving measurements: measurement uncertainty and its propagation, the spectrum analyzer and FFT windowing, probing and loading effects, and the digitizing chain (quantization, ENOB, SNR). With runnable uncertainty, FFT-window, and ADC-ENOB labs."
+level = "Intermediate"
+
+[[lessons]]
+title = "Measurement uncertainty"
+type = "text"
+duration = "11 min"
+body = "00-measurement-uncertainty.md"
+
+[[lessons]]
+title = "Uncertainty propagation"
+type = "code"
+duration = "12 min"
+body = "01-uncertainty-propagation.md"
+
+[[lessons]]
+title = "The spectrum analyzer"
+type = "text"
+duration = "10 min"
+body = "02-the-spectrum-analyzer.md"
+
+[[lessons]]
+title = "FFT windowing & spectral leakage"
+type = "code"
+duration = "13 min"
+body = "03-fft-windowing-spectral-leakage.md"
+
+[[lessons]]
+title = "Probing & loading effects"
+type = "text"
+duration = "10 min"
+body = "04-probing-loading-effects.md"
+
+[[lessons]]
+title = "Digitizing: quantization, ENOB & SNR"
+type = "text"
+duration = "11 min"
+body = "05-digitizing-quantization-enob-snr.md"
+
+[[lessons]]
+title = "ADC ENOB & quantization SNR"
+type = "code"
+duration = "12 min"
+body = "06-adc-enob-quantization-snr.md"
+
+[[lessons]]
+title = "Quiz: Uncertainty, Spectra & ADCs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How are independent uncertainty components combined into a combined uncertainty?"
+explanation = "Independent random errors add in quadrature √(u₁²+u₂²+…); the largest component dominates. (Correlated/systematic errors add linearly.)"
+options = [
+  { text = "Root-sum-of-squares (in quadrature), because independent errors partly cancel", correct = true },
+  { text = "By simple addition of all of them" },
+  { text = "By multiplying them" },
+  { text = "By taking the smallest one" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a narrower resolution bandwidth (RBW) on a spectrum analyzer give you?"
+explanation = "Narrow RBW resolves close tones and lowers noise per bin (see smaller signals) but sweeps slower — the core RBW trade-off."
+options = [
+  { text = "Finer frequency resolution and a lower noise floor (more sensitivity) — at the cost of slower sweeps", correct = true },
+  { text = "Faster sweeps with no downside" },
+  { text = "A higher noise floor" },
+  { text = "More output power" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does FFT spectral leakage happen, and how is it reduced?"
+explanation = "The FFT assumes periodic repetition; non-integer cycles cause discontinuities and leakage. Windows (Hann, etc.) lower side lobes at the cost of a wider main lobe."
+options = [
+  { text = "A tone that isn't an integer number of cycles in the window smears across bins; a window function tapers the edges to suppress side lobes", correct = true },
+  { text = "It's caused by too few channels" },
+  { text = "It only happens on DC signals" },
+  { text = "Leakage cannot be reduced" },
+]
+
+[[lessons.quiz]]
+prompt = "What's the approximate ideal SNR of a 12-bit ADC?"
+explanation = "SNR ≈ 6.02N + 1.76; each bit adds ~6 dB. 12 bits → ~74 dB (ideal, full-scale sine)."
+options = [
+  { text = "~74 dB (6.02×12 + 1.76)", correct = true },
+  { text = "~12 dB" },
+  { text = "~120 dB" },
+  { text = "~6 dB" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is ENOB more meaningful than an ADC's nominal bit count?"
+explanation = "ENOB = (measured SINAD−1.76)/6.02 captures real-world degradation; it's the true smallest signal you can resolve."
+options = [
+  { text = "ENOB is the actual resolution after real noise, jitter, and distortion — a '16-bit' ADC may deliver only ~13 effective bits", correct = true },
+  { text = "ENOB is always equal to the bit count" },
+  { text = "Bit count already includes noise" },
+  { text = "ENOB measures speed, not resolution" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a long ground lead on a passive scope probe make edges ring?"
+explanation = "The ground-loop inductance + probe capacitance form a resonant circuit that rings; keep the ground connection as short as possible for fast signals."
+options = [
+  { text = "Its inductance resonates with the probe capacitance — an artifact of the measurement setup, not the signal", correct = true },
+  { text = "It increases the signal frequency" },
+  { text = "It adds DC offset" },
+  { text = "Ground leads have no effect" },
+]

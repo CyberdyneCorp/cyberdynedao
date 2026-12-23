@@ -1,0 +1,314 @@
+title = "Capstone: AI-Optimised Organic Part — Basics"
+description = "The intuition behind AI-driven mechanical design. Frame a real part from a brief: write requirements, define load cases and a design space, and understand why topology optimization produces those skeletal, bone-like shapes. Covers stiffness vs strength, factor of safety, and where additive manufacturing fits. Interactive plots and workflow diagrams throughout, no heavy math required."
+level = "Beginner"
+
+[[lessons]]
+title = "What is generative mechanical design?"
+type = "text"
+duration = "10 min"
+body = "00-what-is-generative-mechanical-design.md"
+
+[[lessons]]
+title = "Quiz: What is generative mechanical design?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In generative design, what does the engineer mainly specify?"
+explanation = "You provide goals and constraints; the optimizer proposes geometry."
+options = [
+  { text = "loads, supports, design space and what to minimise", correct = true },
+  { text = "the exact final shape feature by feature" },
+  { text = "only the material colour" },
+  { text = "the printer firmware" },
+]
+
+[[lessons.quiz]]
+prompt = "What does topology optimization decide?"
+explanation = "Topology optimization finds where material should and should not be."
+options = [
+  { text = "the best material layout inside a fixed design space", correct = true },
+  { text = "the bolt torque sequence" },
+  { text = "the print bed temperature" },
+  { text = "the supplier of the raw stock" },
+]
+
+[[lessons.quiz]]
+prompt = "What metric does an optimized part typically improve most?"
+explanation = "Material sits only on load paths, raising stiffness per gram."
+options = [
+  { text = "specific stiffness (stiffness per unit mass)", correct = true },
+  { text = "surface gloss" },
+  { text = "part colour" },
+  { text = "packaging volume" },
+]
+
+[[lessons]]
+title = "From brief to requirements and load cases"
+type = "text"
+duration = "11 min"
+body = "02-from-brief-to-requirements-and-load-cases.md"
+
+[[lessons]]
+title = "Quiz: From brief to requirements and load cases"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What makes a requirement verifiable?"
+explanation = "Verifiable requirements have measurable values you can test against."
+options = [
+  { text = "a number, a unit and a direction (min or max)", correct = true },
+  { text = "a vague adjective like 'strong'" },
+  { text = "the designer's opinion" },
+  { text = "the brand name" },
+]
+
+[[lessons.quiz]]
+prompt = "A load case specifies what?"
+explanation = "A load case is a specific load-plus-support scenario the part must meet."
+options = [
+  { text = "a combination of forces, moments and supports to survive", correct = true },
+  { text = "the colour of the part" },
+  { text = "the CAD file format" },
+  { text = "the invoice total" },
+]
+
+[[lessons.quiz]]
+prompt = "For a simple tensile member at constant stress, doubling the force does what to required area?"
+explanation = "Stress sigma = F/A, so area scales linearly with force at fixed stress."
+options = [
+  { text = "doubles it, since sigma = F/A", correct = true },
+  { text = "halves it" },
+  { text = "leaves it unchanged" },
+  { text = "quadruples it" },
+]
+
+[[lessons]]
+title = "Stiffness, strength and factor of safety"
+type = "text"
+duration = "11 min"
+body = "04-stiffness-strength-and-factor-of-safety.md"
+
+[[lessons]]
+title = "Quiz: Stiffness, strength and factor of safety"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does stiffness resist?"
+explanation = "Stiffness limits deflection; strength resists yielding or fracture."
+options = [
+  { text = "deformation under load", correct = true },
+  { text = "permanent failure only" },
+  { text = "corrosion" },
+  { text = "heat" },
+]
+
+[[lessons.quiz]]
+prompt = "Hooke's law in the elastic region is written as?"
+explanation = "Stress equals Young's modulus times strain in the linear-elastic range."
+options = [
+  { text = "sigma = E * eps", correct = true },
+  { text = "sigma = F * L" },
+  { text = "eps = m * a" },
+  { text = "sigma = rho * g" },
+]
+
+[[lessons.quiz]]
+prompt = "Factor of safety against yield is defined as?"
+explanation = "FoS = sigma_y / sigma_max; a value of 2 means half the yield stress is used."
+options = [
+  { text = "yield stress divided by maximum stress", correct = true },
+  { text = "maximum stress divided by yield stress" },
+  { text = "mass divided by volume" },
+  { text = "load divided by area" },
+]
+
+[[lessons]]
+title = "Design space, keep-out zones and boundary conditions"
+type = "text"
+duration = "10 min"
+body = "06-design-space-keep-out-zones-and-boundary-conditions.md"
+
+[[lessons]]
+title = "Quiz: Design space, keep-out zones and boundary conditions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which region must the optimizer leave empty?"
+explanation = "Keep-out zones reserve clearance and must stay void."
+options = [
+  { text = "a keep-out / obstacle region", correct = true },
+  { text = "the design space" },
+  { text = "a keep-in bolt boss" },
+  { text = "the load application point" },
+]
+
+[[lessons.quiz]]
+prompt = "Boundary conditions define which two things?"
+explanation = "Supports and applied loads anchor the physics of the problem."
+options = [
+  { text = "where the part is fixed and where loads are applied", correct = true },
+  { text = "the colour and the cost" },
+  { text = "the slicer and the firmware" },
+  { text = "the supplier and the lead time" },
+]
+
+[[lessons.quiz]]
+prompt = "A common beginner mistake with the design space is?"
+explanation = "Too little freedom prevents the optimizer from finding light load paths."
+options = [
+  { text = "making it too small, forcing inefficient layouts", correct = true },
+  { text = "making it perfectly cubic" },
+  { text = "painting it blue" },
+  { text = "naming it incorrectly" },
+]
+
+[[lessons]]
+title = "Why optimized parts look organic"
+type = "text"
+duration = "10 min"
+body = "08-why-optimized-parts-look-organic.md"
+
+[[lessons]]
+title = "Quiz: Why optimized parts look organic"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do optimized parts look bone-like?"
+explanation = "Material is kept only along load paths, matching how nature builds bone."
+options = [
+  { text = "material follows principal stress paths to minimise mass", correct = true },
+  { text = "designers prefer the aesthetic" },
+  { text = "printers can only make curves" },
+  { text = "it is a software bug" },
+]
+
+[[lessons.quiz]]
+prompt = "The Michell truss describes what?"
+explanation = "Michell trusses follow principal stress trajectories, like topology results."
+options = [
+  { text = "the theoretically lightest structure carrying a load to a support", correct = true },
+  { text = "a type of welded joint" },
+  { text = "a printer calibration pattern" },
+  { text = "a fatigue test rig" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do optimized organic shapes pair well with additive manufacturing?"
+explanation = "AM builds complex internal/branched geometry that machining cannot."
+options = [
+  { text = "hollow, branched geometry is hard to machine but natural to print", correct = true },
+  { text = "they are always flat plates" },
+  { text = "they require no support at all" },
+  { text = "they only use metal" },
+]
+
+[[lessons]]
+title = "The capstone arc: brief to printed part"
+type = "text"
+duration = "9 min"
+body = "10-the-capstone-arc-brief-to-printed-part.md"
+
+[[lessons]]
+title = "Quiz: The capstone arc: brief to printed part"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What comes immediately after topology optimization in the arc?"
+explanation = "Raw optimized geometry is refined and smoothed before FEA."
+options = [
+  { text = "generative refinement and smoothing", correct = true },
+  { text = "printing the part" },
+  { text = "writing the brief" },
+  { text = "billing the customer" },
+]
+
+[[lessons.quiz]]
+prompt = "If FEA validation fails, what happens?"
+explanation = "Failure sends you back to re-optimize or revise requirements."
+options = [
+  { text = "you loop back to adjust the optimization or problem statement", correct = true },
+  { text = "you print it anyway" },
+  { text = "you delete the project" },
+  { text = "you change the part colour" },
+]
+
+[[lessons.quiz]]
+prompt = "Optimization output should be treated as?"
+explanation = "Candidates almost always need FEA and manufacturability work."
+options = [
+  { text = "a candidate that still needs validation and DfAM", correct = true },
+  { text = "a finished, ready-to-ship part" },
+  { text = "a marketing render only" },
+  { text = "an unusable result" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the core idea of generative / topology optimization?"
+explanation = "It minimises mass while meeting stiffness and strength requirements."
+options = [
+  { text = "place material only where the load path needs it", correct = true },
+  { text = "fill the whole design space solid" },
+  { text = "randomly remove material" },
+  { text = "copy an existing part" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a properly framed requirement?"
+explanation = "Good requirements are measurable with a value, unit and direction."
+options = [
+  { text = "max mass <= 180 g", correct = true },
+  { text = "should be lightweight" },
+  { text = "looks modern" },
+  { text = "feels strong" },
+]
+
+[[lessons.quiz]]
+prompt = "Stiffness and strength differ how?"
+explanation = "A part can be stiff but weak, or strong but flexible."
+options = [
+  { text = "stiffness resists deflection; strength resists failure", correct = true },
+  { text = "they are identical" },
+  { text = "stiffness resists corrosion" },
+  { text = "strength resists deflection only" },
+]
+
+[[lessons.quiz]]
+prompt = "A factor of safety of 2.0 means?"
+explanation = "FoS = sigma_y / sigma_max = 2 implies sigma_max is half of yield."
+options = [
+  { text = "the worst load uses half the yield stress", correct = true },
+  { text = "the part is twice as heavy" },
+  { text = "there are two load cases" },
+  { text = "the cost doubled" },
+]
+
+[[lessons.quiz]]
+prompt = "Keep-in (preserve) regions are?"
+explanation = "Preserve regions are frozen and not removed by the optimizer."
+options = [
+  { text = "geometry that must stay, like bolt bosses and seats", correct = true },
+  { text = "volumes that must be empty" },
+  { text = "the optimizer's scratch space" },
+  { text = "printer support material" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the optimized-part workflow include a loop back from FEA?"
+explanation = "Iterating the brief, loads and design space is the real engineering."
+options = [
+  { text = "validation often reveals the problem statement must be revised", correct = true },
+  { text = "FEA always passes first time" },
+  { text = "printers require it" },
+  { text = "to slow the project down" },
+]

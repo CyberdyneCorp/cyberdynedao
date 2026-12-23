@@ -1,0 +1,314 @@
+title = "Technical English for Engineers — Advanced"
+description = "Communicate like a senior engineer in English: discuss architecture and design docs, present technical work and demos, disagree and negotiate decisions diplomatically, write precise specs and RFCs, use the tech idioms and phrasal verbs native speakers rely on, and handle system-design and behavioral interview questions in English."
+level = "Advanced"
+
+[[lessons]]
+title = "Architecture & design-doc discussions"
+type = "text"
+duration = "10 min"
+body = "00-architecture-design-doc-discussions.md"
+
+[[lessons]]
+title = "Quiz: Architecture & design-doc discussions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does [[keep]]a bottleneck[[/keep]] mean in a system?"
+explanation = "A bottleneck is the slowest stage that caps overall throughput."
+options = [
+  { text = "the slowest part that limits the whole system", correct = true },
+  { text = "a component that has no dependencies" },
+  { text = "the user interface layer" },
+  { text = "a backup server" },
+]
+
+[[lessons.quiz]]
+prompt = "Choose the correct word: \"The auth service ___ on the user database.\""
+explanation = "'depends on' expresses a dependency; you route requests and scale load."
+options = [
+  { text = "[[keep]]depends[[/keep]]", correct = true },
+  { text = "[[keep]]routes[[/keep]]" },
+  { text = "[[keep]]decouples[[/keep]]" },
+  { text = "[[keep]]scales[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which sentence states a design decision with its justification?"
+explanation = "A decision + 'so that...' gives both the choice and its reason."
+options = [
+  { text = "[[keep]]\"We chose an event-driven design so that services stay loosely coupled.\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"We chose an event-driven design.\"[[/keep]]" },
+  { text = "[[keep]]\"Event-driven design loosely coupled.\"[[/keep]]" },
+  { text = "[[keep]]\"So that services event-driven we chose.\"[[/keep]]" },
+]
+
+[[lessons]]
+title = "Presenting technical work & demos"
+type = "text"
+duration = "10 min"
+body = "02-presenting-technical-work-demos.md"
+
+[[lessons]]
+title = "Quiz: Presenting technical work & demos"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which phrase is a signpost that moves the audience to the next section?"
+explanation = "Signposting phrases like 'Now let's move on to...' tell listeners where you are."
+options = [
+  { text = "[[keep]]\"Now let's move on to the demo.\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"I don't know what to say.\"[[/keep]]" },
+  { text = "[[keep]]\"This is boring.\"[[/keep]]" },
+  { text = "[[keep]]\"Maybe later.\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "How should you narrate a live demo of actions you perform?"
+explanation = "Live narration uses the present simple to describe each action as it happens."
+options = [
+  { text = "in the present simple, e.g. [[keep]]\"I type a query and hit enter.\"[[/keep]]", correct = true },
+  { text = "in the past simple, e.g. \"I typed a query and hit enter.\"" },
+  { text = "in the future, e.g. \"I will type a query and will hit enter.\"" },
+  { text = "with no verbs at all" },
+]
+
+[[lessons.quiz]]
+prompt = "An audience member asks something you can't answer. What is a good response?"
+explanation = "It's fine not to know; promising to follow up keeps you credible and polite."
+options = [
+  { text = "[[keep]]\"Good point — I'll look into that and get back to you.\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"That's not important.\"[[/keep]]" },
+  { text = "[[keep]]\"I already said that.\"[[/keep]]" },
+  { text = "[[keep]]\"Ask someone else.\"[[/keep]]" },
+]
+
+[[lessons]]
+title = "Disagreeing & negotiating technical decisions"
+type = "text"
+duration = "10 min"
+body = "04-disagreeing-negotiating-technical-decisions.md"
+
+[[lessons]]
+title = "Quiz: Disagreeing & negotiating technical decisions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which sentence disagrees diplomatically?"
+explanation = "The polite pattern is acknowledge ('I see your point') + 'but' + your concern."
+options = [
+  { text = "[[keep]]\"I see your point, but I'm worried about the performance impact.\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"No, that's a bad idea.\"[[/keep]]" },
+  { text = "[[keep]]\"You're wrong.\"[[/keep]]" },
+  { text = "[[keep]]\"That will never work.\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the phrase [[keep]]\"disagree and commit\"[[/keep]] describe?"
+explanation = "'Disagree and commit' means once the group decides, you back it fully."
+options = [
+  { text = "supporting the team's decision fully even though you preferred another option", correct = true },
+  { text = "refusing to follow the decision" },
+  { text = "forcing your own opinion on the team" },
+  { text = "avoiding the discussion entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "Which phrase proposes a compromise (middle ground)?"
+explanation = "'What if we... first and ... later?' offers a middle path both sides can accept."
+options = [
+  { text = "[[keep]]\"What if we ship the simple version first and improve it later?\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"We'll do it my way.\"[[/keep]]" },
+  { text = "[[keep]]\"There's no other option.\"[[/keep]]" },
+  { text = "[[keep]]\"I refuse to change anything.\"[[/keep]]" },
+]
+
+[[lessons]]
+title = "Writing precise specs & RFCs"
+type = "text"
+duration = "10 min"
+body = "06-writing-precise-specs-rfcs.md"
+
+[[lessons]]
+title = "Quiz: Writing precise specs & RFCs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In RFC keywords, what does [[keep]]MUST[[/keep]] mean?"
+explanation = "MUST is an absolute requirement; SHOULD is recommended; MAY is optional."
+options = [
+  { text = "an absolute requirement", correct = true },
+  { text = "a recommendation with allowed exceptions" },
+  { text = "something completely optional" },
+  { text = "a suggestion for the future" },
+]
+
+[[lessons.quiz]]
+prompt = "Which requirement is precise enough for a spec?"
+explanation = "Precise specs use measurable terms ('under 200 ms at p99') instead of vague words."
+options = [
+  { text = "[[keep]]\"Responses MUST return in under 200 ms at p99.\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"Responses should be fast.\"[[/keep]]" },
+  { text = "[[keep]]\"It should handle a lot of users.\"[[/keep]]" },
+  { text = "[[keep]]\"It should be secure.\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Choose the correct keyword: \"Clients ___ retry on a 503 response.\" (recommended, but exceptions are allowed)"
+explanation = "SHOULD = recommended with allowed exceptions, which fits a retry guideline."
+options = [
+  { text = "[[keep]]SHOULD[[/keep]]", correct = true },
+  { text = "[[keep]]MUST[[/keep]]" },
+  { text = "[[keep]]MUST NOT[[/keep]]" },
+  { text = "[[keep]]MAY[[/keep]]" },
+]
+
+[[lessons]]
+title = "Tech idioms & phrasal verbs (\"spin up\", \"roll back\", \"ship it\")"
+type = "text"
+duration = "10 min"
+body = "08-tech-idioms-phrasal-verbs-spin-up-roll-back-ship-it.md"
+
+[[lessons]]
+title = "Quiz: Tech idioms & phrasal verbs (\"spin up\", \"roll back\", \"ship it\")"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the phrasal verb [[keep]]roll back[[/keep]] mean?"
+explanation = "'roll back' = revert to a previous version; 'roll out' = release gradually."
+options = [
+  { text = "return to a previous version", correct = true },
+  { text = "release gradually to users" },
+  { text = "start a new server" },
+  { text = "split a task into smaller parts" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the idiom [[keep]]\"Let's not reinvent the wheel\"[[/keep]] mean?"
+explanation = "It advises reusing an existing solution instead of building one from scratch."
+options = [
+  { text = "don't rebuild something that already exists", correct = true },
+  { text = "let's redesign the whole system" },
+  { text = "let's buy new hardware" },
+  { text = "let's roll back the release" },
+]
+
+[[lessons.quiz]]
+prompt = "With a pronoun, which word order is correct?"
+explanation = "A pronoun must go between the verb and particle: 'roll it back'."
+options = [
+  { text = "[[keep]]\"roll it back\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"roll back it\"[[/keep]]" },
+  { text = "[[keep]]\"back roll it\"[[/keep]]" },
+  { text = "[[keep]]\"it roll back\"[[/keep]]" },
+]
+
+[[lessons]]
+title = "Technical interview English (system design + behavioral)"
+type = "text"
+duration = "11 min"
+body = "10-technical-interview-english-system-design-behavioral.md"
+
+[[lessons]]
+title = "Quiz: Technical interview English (system design + behavioral)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a system-design interview, what should you usually do first?"
+explanation = "Clarifying requirements before designing shows structured thinking."
+options = [
+  { text = "clarify, e.g. [[keep]]\"Can I ask a few questions about the requirements?\"[[/keep]]", correct = true },
+  { text = "immediately start drawing the database" },
+  { text = "give the final answer in one sentence" },
+  { text = "say you need more time and stop" },
+]
+
+[[lessons.quiz]]
+prompt = "What do the letters in the [[keep]]STAR[[/keep]] method stand for?"
+explanation = "STAR = Situation, Task, Action, Result — a structure for behavioral answers."
+options = [
+  { text = "[[keep]]Situation, Task, Action, Result[[/keep]]", correct = true },
+  { text = "[[keep]]System, Test, API, Release[[/keep]]" },
+  { text = "[[keep]]Story, Topic, Answer, Reason[[/keep]]" },
+  { text = "[[keep]]Start, Try, Adjust, Repeat[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "How can you politely buy thinking time in an interview?"
+explanation = "A short phrase like 'Let me think for a moment' buys time without awkward silence."
+options = [
+  { text = "[[keep]]\"That's a good question. Let me think for a moment.\"[[/keep]]", correct = true },
+  { text = "stay completely silent for a minute" },
+  { text = "[[keep]]\"I have no idea.\"[[/keep]]" },
+  { text = "change the subject" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which word describes how tightly two components depend on each other?"
+explanation = "Coupling measures how tightly parts depend on each other; loose coupling is usually preferred."
+options = [
+  { text = "[[keep]]coupling[[/keep]]", correct = true },
+  { text = "[[keep]]scalability[[/keep]]" },
+  { text = "[[keep]]a layer[[/keep]]" },
+  { text = "[[keep]]a bottleneck[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a good signpost phrase for closing a presentation?"
+explanation = "'To sum up' / 'To wrap up' signals the closing summary."
+options = [
+  { text = "[[keep]]\"To sum up,\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"First, let me give you some context.\"[[/keep]]" },
+  { text = "[[keep]]\"Now let's move on to the demo.\"[[/keep]]" },
+  { text = "[[keep]]\"Let me give you some background.\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which sentence disagrees most diplomatically?"
+explanation = "Acknowledging first ('That's a fair point') before 'that said' softens the disagreement."
+options = [
+  { text = "[[keep]]\"That's a fair point. That said, I think there's a simpler option.\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"That's wrong.\"[[/keep]]" },
+  { text = "[[keep]]\"I don't like it.\"[[/keep]]" },
+  { text = "[[keep]]\"No.\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Choose the correct keyword for an absolute prohibition in a spec: \"The API ___ store passwords in plain text.\""
+explanation = "MUST NOT is an absolute prohibition, which fits a security rule."
+options = [
+  { text = "[[keep]]MUST NOT[[/keep]]", correct = true },
+  { text = "[[keep]]SHOULD[[/keep]]" },
+  { text = "[[keep]]MAY[[/keep]]" },
+  { text = "[[keep]]MIGHT[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the phrasal verb [[keep]]spin up[[/keep]] mean?"
+explanation = "'spin up' means to start a new server/service; 'look into' means to investigate."
+options = [
+  { text = "start a new server or service", correct = true },
+  { text = "shut a service down" },
+  { text = "return to a previous version" },
+  { text = "investigate a bug" },
+]
+
+[[lessons.quiz]]
+prompt = "Best way to answer a behavioral question with a clear structure:"
+explanation = "STAR (Situation, Task, Action, Result) gives a structured, concrete answer in the past tense."
+options = [
+  { text = "use the [[keep]]STAR[[/keep]] method and the past tense", correct = true },
+  { text = "describe the whole company history" },
+  { text = "answer only 'yes' or 'no'" },
+  { text = "talk about future plans only" },
+]

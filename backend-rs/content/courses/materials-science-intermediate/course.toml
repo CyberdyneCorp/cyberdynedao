@@ -1,0 +1,314 @@
+title = "Materials Science & Engineering — Intermediate"
+description = "The quantitative core that explains and controls properties: crystal defects and the dislocations that carry plastic flow, the strengthening mechanisms that obstruct them, diffusion and Fick's laws, binary phase diagrams and the lever rule, the iron-carbon system with TTT-driven heat treatment, and fracture/fatigue/creep failure. LaTeX, interactive plots and Python computation throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Crystal defects & dislocations"
+type = "text"
+duration = "12 min"
+body = "00-crystal-defects-dislocations.md"
+
+[[lessons]]
+title = "Quiz: Crystal defects & dislocations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Plastic deformation in crystals is carried mainly by:"
+explanation = "Dislocation glide lets crystals yield far below their theoretical strength."
+options = [
+  { text = "the glide of dislocations (1-D line defects)", correct = true },
+  { text = "vacancies hopping at random" },
+  { text = "breaking all bonds across a plane at once" },
+  { text = "grain boundaries melting" },
+]
+
+[[lessons.quiz]]
+prompt = "Real yield strengths are far below the theoretical bond-breaking strength because:"
+explanation = "Moving one dislocation needs far less stress than shearing a whole plane at once."
+options = [
+  { text = "dislocations let slip occur one line at a time", correct = true },
+  { text = "atoms are heavier than predicted" },
+  { text = "Young's modulus is overestimated" },
+  { text = "grains are too large" },
+]
+
+[[lessons.quiz]]
+prompt = "A vacancy is best classified as a:"
+explanation = "Vacancies are point (0-D) defects; dislocations are line defects."
+options = [
+  { text = "0-D (point) defect", correct = true },
+  { text = "1-D (line) defect" },
+  { text = "2-D (planar) defect" },
+  { text = "3-D (volume) defect" },
+]
+
+[[lessons]]
+title = "Strengthening mechanisms"
+type = "text"
+duration = "12 min"
+body = "02-strengthening-mechanisms.md"
+
+[[lessons]]
+title = "Quiz: Strengthening mechanisms"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Hall-Petch relation says yield strength increases as:"
+explanation = "Hall-Petch: sigma_y = sigma_0 + k_y / sqrt(d); finer grains are stronger."
+options = [
+  { text = "grain size decreases (sigma_y rises with 1/sqrt(d))", correct = true },
+  { text = "grain size increases" },
+  { text = "temperature increases" },
+  { text = "density decreases" },
+]
+
+[[lessons.quiz]]
+prompt = "Work (strain) hardening strengthens a metal by:"
+explanation = "Cold work raises dislocation density (flow stress ~ sqrt(rho)), impeding further slip."
+options = [
+  { text = "multiplying and tangling dislocations", correct = true },
+  { text = "dissolving the grain boundaries" },
+  { text = "reducing the dislocation density to zero" },
+  { text = "lowering the melting point" },
+]
+
+[[lessons.quiz]]
+prompt = "A common trade-off of nearly all strengthening mechanisms is:"
+explanation = "Stronger usually means less ductile, the central tension in alloy design."
+options = [
+  { text = "reduced ductility / formability", correct = true },
+  { text = "higher density" },
+  { text = "lower Young's modulus" },
+  { text = "increased electrical resistance only" },
+]
+
+[[lessons]]
+title = "Diffusion & Fick's laws"
+type = "text"
+duration = "12 min"
+body = "04-diffusion-fick-s-laws.md"
+
+[[lessons]]
+title = "Quiz: Diffusion & Fick's laws"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Fick's first law states that diffusion flux is proportional to:"
+explanation = "Fick's first law: J = -D dC/dx for steady-state diffusion."
+options = [
+  { text = "the concentration gradient, J = -D dC/dx", correct = true },
+  { text = "the square of temperature" },
+  { text = "the applied stress" },
+  { text = "the grain size" },
+]
+
+[[lessons.quiz]]
+prompt = "The diffusion coefficient depends on temperature as:"
+explanation = "D follows an Arrhenius law; ln D vs 1/T is a straight line of slope -Q/R."
+options = [
+  { text = "D = D0 exp(-Q/RT) (Arrhenius)", correct = true },
+  { text = "D proportional to T" },
+  { text = "D independent of temperature" },
+  { text = "D proportional to 1/T squared" },
+]
+
+[[lessons.quiz]]
+prompt = "In carburising, the case depth scales roughly as:"
+explanation = "The erf solution gives depth ~ sqrt(Dt), so 4x time only doubles depth."
+options = [
+  { text = "the square root of (D times time)", correct = true },
+  { text = "linearly with time" },
+  { text = "the square of time" },
+  { text = "independent of time" },
+]
+
+[[lessons]]
+title = "Phase diagrams & the lever rule"
+type = "text"
+duration = "12 min"
+body = "06-phase-diagrams-the-lever-rule.md"
+
+[[lessons]]
+title = "Quiz: Phase diagrams & the lever rule"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The lever rule is used to find:"
+explanation = "The lever rule gives phase fractions from the tie-line in a two-phase field."
+options = [
+  { text = "the relative amounts (fractions) of each phase present", correct = true },
+  { text = "the diffusion coefficient" },
+  { text = "the Young's modulus" },
+  { text = "the cooling rate" },
+]
+
+[[lessons.quiz]]
+prompt = "At a eutectic point, on cooling a single liquid transforms into:"
+explanation = "The eutectic reaction L -> alpha + beta occurs at the lowest melting point."
+options = [
+  { text = "two solid phases simultaneously (L -> alpha + beta)", correct = true },
+  { text = "a single solid phase only" },
+  { text = "a gas" },
+  { text = "austenite only" },
+]
+
+[[lessons.quiz]]
+prompt = "The two phase fractions computed by the lever rule must:"
+explanation = "W_L + W_alpha = 1; the lever rule conserves total mass."
+options = [
+  { text = "sum to one", correct = true },
+  { text = "each equal one" },
+  { text = "sum to the temperature" },
+  { text = "be negative" },
+]
+
+[[lessons]]
+title = "Iron-carbon & heat treatment"
+type = "text"
+duration = "12 min"
+body = "08-iron-carbon-heat-treatment.md"
+
+[[lessons]]
+title = "Quiz: Iron-carbon & heat treatment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Quenching steel rapidly from austenite produces:"
+explanation = "Fast cooling traps carbon into martensite by a diffusionless transformation."
+options = [
+  { text = "hard, brittle martensite", correct = true },
+  { text = "soft pearlite" },
+  { text = "pure ferrite" },
+  { text = "liquid iron" },
+]
+
+[[lessons.quiz]]
+prompt = "The eutectoid reaction in steel (0.76 wt% C, 727 C) forms:"
+explanation = "gamma -> alpha + Fe3C gives the lamellar pearlite microstructure."
+options = [
+  { text = "pearlite (alpha + Fe3C lamellae)", correct = true },
+  { text = "austenite" },
+  { text = "a single liquid" },
+  { text = "graphite" },
+]
+
+[[lessons.quiz]]
+prompt = "Tempering quenched martensite is done to:"
+explanation = "Tempering reheats martensite to trade some hardness for much-needed toughness."
+options = [
+  { text = "restore toughness (reduce brittleness)", correct = true },
+  { text = "make it fully austenitic" },
+  { text = "increase brittleness further" },
+  { text = "dissolve all carbon" },
+]
+
+[[lessons]]
+title = "Fracture, fatigue & creep"
+type = "text"
+duration = "12 min"
+body = "10-fracture-fatigue-creep.md"
+
+[[lessons]]
+title = "Quiz: Fracture, fatigue & creep"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A crack grows catastrophically when the stress intensity K reaches:"
+explanation = "LEFM: failure when K = Y*sigma*sqrt(pi*a) reaches K_IC."
+options = [
+  { text = "the fracture toughness K_IC", correct = true },
+  { text = "the Young's modulus" },
+  { text = "the Poisson's ratio" },
+  { text = "the melting point" },
+]
+
+[[lessons.quiz]]
+prompt = "An endurance limit on an S-N curve means:"
+explanation = "Steels show a stress amplitude below which fatigue life is essentially unlimited."
+options = [
+  { text = "below a stress amplitude, life is effectively infinite", correct = true },
+  { text = "the material fails on the first cycle" },
+  { text = "toughness is zero" },
+  { text = "creep dominates" },
+]
+
+[[lessons.quiz]]
+prompt = "Creep becomes important mainly when:"
+explanation = "Creep (time-dependent deformation) matters at high homologous temperature, T > 0.4 Tm."
+options = [
+  { text = "temperature exceeds about 0.4 of the melting temperature", correct = true },
+  { text = "the load is purely elastic and cold" },
+  { text = "the material is a brittle ceramic at room temperature" },
+  { text = "the stress is zero" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Dislocations are which dimensionality of defect?"
+explanation = "Dislocations are line (1-D) defects that carry plastic flow."
+options = [
+  { text = "1-D (line) defects", correct = true },
+  { text = "0-D (point) defects" },
+  { text = "2-D (planar) defects" },
+  { text = "3-D (volume) defects" },
+]
+
+[[lessons.quiz]]
+prompt = "Which strengthening mechanism uses fine second-phase particles to obstruct slip?"
+explanation = "Precipitates force dislocations to bow (Orowan) or cut through them."
+options = [
+  { text = "precipitation / dispersion strengthening", correct = true },
+  { text = "grain coarsening" },
+  { text = "annealing" },
+  { text = "recovery" },
+]
+
+[[lessons.quiz]]
+prompt = "Fick's second law governs:"
+explanation = "Fick's second law dC/dt = D d2C/dx2 describes transient diffusion."
+options = [
+  { text = "how concentration evolves in time (transient diffusion)", correct = true },
+  { text = "steady-state flux only" },
+  { text = "elastic stress" },
+  { text = "the lever rule" },
+]
+
+[[lessons.quiz]]
+prompt = "On a binary phase diagram, the tie line is used together with the lever rule to find:"
+explanation = "Tie-line ends give phase compositions; the lever rule gives their fractions."
+options = [
+  { text = "the compositions and amounts of the coexisting phases", correct = true },
+  { text = "the activation energy for diffusion" },
+  { text = "the fatigue limit" },
+  { text = "the Burgers vector" },
+]
+
+[[lessons.quiz]]
+prompt = "In the iron-carbon system, austenite is:"
+explanation = "Austenite (gamma) is FCC, stable above ~727 C, dissolving much more carbon than ferrite."
+options = [
+  { text = "the FCC high-temperature phase with high carbon solubility", correct = true },
+  { text = "the hard brittle iron carbide" },
+  { text = "the BCC low-carbon phase" },
+  { text = "a polymer phase" },
+]
+
+[[lessons.quiz]]
+prompt = "Fatigue failure is characterised by:"
+explanation = "Fatigue grows cracks over many cycles at stresses well below static yield."
+options = [
+  { text = "crack growth under cyclic loading below the yield strength", correct = true },
+  { text = "instantaneous overload fracture" },
+  { text = "slow deformation at high temperature under constant load" },
+  { text = "chemical corrosion only" },
+]

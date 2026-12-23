@@ -1,0 +1,314 @@
+title = "Introduction to Bioinformatics — Advanced"
+description = "State-of-the-art and applied bioinformatics: next-generation sequencing and read mapping with the Burrows-Wheeler transform, variant calling and the GATK best practices, RNA-seq and differential expression, reproducible workflows with Nextflow/Snakemake and containers, multi-omics data integration, and deep learning for genomics and protein structure (AlphaFold). Includes interactive plots of coverage, dispersion and model behaviour."
+level = "Advanced"
+
+[[lessons]]
+title = "NGS read mapping and the Burrows-Wheeler transform"
+type = "text"
+duration = "13 min"
+body = "00-ngs-read-mapping-and-the-burrows-wheeler-transform.md"
+
+[[lessons]]
+title = "Quiz: NGS read mapping and the Burrows-Wheeler transform"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do mappers like BWA and Bowtie2 use the Burrows-Wheeler transform?"
+explanation = "BWT + FM-index makes search scale with read length, not genome size."
+options = [
+  { text = "It enables fast substring search in a compact index of a huge reference", correct = true },
+  { text = "It improves base-calling quality" },
+  { text = "It removes PCR duplicates" },
+  { text = "It builds phylogenetic trees" },
+]
+
+[[lessons.quiz]]
+prompt = "Coverage of 30x primarily improves what?"
+explanation = "Under a Poisson model the uncovered fraction falls as exp(-coverage)."
+options = [
+  { text = "Sensitivity, leaving a negligible fraction of bases uncovered", correct = true },
+  { text = "The speed of the BWT" },
+  { text = "The reference genome length" },
+  { text = "The number of chromosomes" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the fraction of uncovered genome change as mean coverage rises?"
+explanation = "The Poisson miss probability is exp(-lambda)."
+options = [
+  { text = "It falls exponentially", correct = true },
+  { text = "It rises linearly" },
+  { text = "It stays constant" },
+  { text = "It rises exponentially" },
+]
+
+[[lessons]]
+title = "Variant calling and best practices"
+type = "text"
+duration = "13 min"
+body = "02-variant-calling-and-best-practices.md"
+
+[[lessons]]
+title = "Quiz: Variant calling and best practices"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the GATK workflow, what does HaplotypeCaller do differently from naive per-base calling?"
+explanation = "Local reassembly improves indel and SNP calls in complex regions."
+options = [
+  { text = "It locally reassembles reads into candidate haplotypes", correct = true },
+  { text = "It ignores read alignments" },
+  { text = "It only counts coverage" },
+  { text = "It builds a phylogenetic tree" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of base quality score recalibration (BQSR)?"
+explanation = "BQSR adjusts biased quality scores before calling."
+options = [
+  { text = "Correct systematic errors in per-base quality estimates", correct = true },
+  { text = "Remove the reference genome" },
+  { text = "Assemble the genome de novo" },
+  { text = "Translate DNA to protein" },
+]
+
+[[lessons.quiz]]
+prompt = "A variant QUAL of 30 implies the call-error probability is about what?"
+explanation = "QUAL is Phred-scaled: P = 10^(-QUAL/10)."
+options = [
+  { text = "0.001 (10^-3)", correct = true },
+  { text = "0.3" },
+  { text = "0.5" },
+  { text = "0.0" },
+]
+
+[[lessons]]
+title = "RNA-seq and differential expression"
+type = "text"
+duration = "13 min"
+body = "04-rna-seq-and-differential-expression.md"
+
+[[lessons]]
+title = "Quiz: RNA-seq and differential expression"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do DESeq2 and edgeR use the negative binomial distribution for counts?"
+explanation = "The negative binomial models variance = mu + alpha*mu^2."
+options = [
+  { text = "RNA-seq counts are over-dispersed (variance exceeds the mean)", correct = true },
+  { text = "Counts are always normally distributed" },
+  { text = "Counts have no variance" },
+  { text = "Counts are continuous percentages" },
+]
+
+[[lessons.quiz]]
+prompt = "Tools like Salmon and kallisto perform what step quickly?"
+explanation = "They assign reads to transcripts without full base-level alignment."
+options = [
+  { text = "Transcript quantification via pseudo-alignment", correct = true },
+  { text = "Variant calling" },
+  { text = "Phylogenetic inference" },
+  { text = "Protein folding" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is multiple-testing correction (e.g. Benjamini-Hochberg) needed in RNA-seq?"
+explanation = "FDR control limits false discoveries across many genes."
+options = [
+  { text = "Thousands of simultaneous tests inflate false positives", correct = true },
+  { text = "Only one gene is ever tested" },
+  { text = "It increases the raw p-values" },
+  { text = "It assembles the transcriptome" },
+]
+
+[[lessons]]
+title = "Reproducible pipelines and workflows"
+type = "text"
+duration = "12 min"
+body = "06-reproducible-pipelines-and-workflows.md"
+
+[[lessons]]
+title = "Quiz: Reproducible pipelines and workflows"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Workflow managers like Nextflow and Snakemake model a pipeline as what?"
+explanation = "A task DAG enables parallelism, resume and portability."
+options = [
+  { text = "A directed acyclic graph of tasks", correct = true },
+  { text = "A single monolithic script with no structure" },
+  { text = "A phylogenetic tree" },
+  { text = "A relational database" },
+]
+
+[[lessons.quiz]]
+prompt = "How do containers (Docker/Singularity) aid reproducibility?"
+explanation = "Pinned environments stop results from drifting across machines."
+options = [
+  { text = "They pin exact tool versions and environments", correct = true },
+  { text = "They speed up the BWT" },
+  { text = "They call variants" },
+  { text = "They generate sequence logos" },
+]
+
+[[lessons.quiz]]
+prompt = "What does FAIR stand for in data practice?"
+explanation = "FAIR principles guide good data stewardship."
+options = [
+  { text = "Findable, Accessible, Interoperable, Reusable", correct = true },
+  { text = "Fast, Accurate, Indexed, Robust" },
+  { text = "Filtered, Aligned, Indexed, Recalibrated" },
+  { text = "Final, Approved, Independent, Reviewed" },
+]
+
+[[lessons]]
+title = "Multi-omics data integration"
+type = "text"
+duration = "12 min"
+body = "08-multi-omics-data-integration.md"
+
+[[lessons]]
+title = "Quiz: Multi-omics data integration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the main challenge in multi-omics integration?"
+explanation = "Different omics layers differ in scale, noise and missingness."
+options = [
+  { text = "Heterogeneous scales, noise models and dimensionality across data types", correct = true },
+  { text = "Having too few data types" },
+  { text = "All omics data being identical" },
+  { text = "The absence of any computational tools" },
+]
+
+[[lessons.quiz]]
+prompt = "MOFA integrates omics by doing what?"
+explanation = "Multi-omics factor analysis finds latent factors spanning layers."
+options = [
+  { text = "Learning a shared latent factor space across data types", correct = true },
+  { text = "Calling variants from BAM files" },
+  { text = "Mapping reads with the BWT" },
+  { text = "Building phylogenetic trees" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the curse of dimensionality a core obstacle in multi-omics?"
+explanation = "High feature-to-sample ratios demand regularization and reduction."
+options = [
+  { text = "Features vastly outnumber samples, inflating spurious associations", correct = true },
+  { text = "There are too many samples" },
+  { text = "Data is always low-dimensional" },
+  { text = "Models cannot be regularized" },
+]
+
+[[lessons]]
+title = "Deep learning in genomics and structure"
+type = "text"
+duration = "13 min"
+body = "10-deep-learning-in-genomics-and-structure.md"
+
+[[lessons]]
+title = "Quiz: Deep learning in genomics and structure"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "AlphaFold predicts what from a protein sequence?"
+explanation = "AlphaFold predicts 3D structure using MSAs and learned representations."
+options = [
+  { text = "Its 3D structure at near-experimental accuracy", correct = true },
+  { text = "Its gene expression level" },
+  { text = "Its phylogenetic position" },
+  { text = "Its E-value" },
+]
+
+[[lessons.quiz]]
+prompt = "What does AlphaFold's pLDDT score report?"
+explanation = "pLDDT flags which regions of the prediction are reliable."
+options = [
+  { text = "Per-residue confidence in the predicted structure", correct = true },
+  { text = "The read coverage" },
+  { text = "The substitution matrix used" },
+  { text = "The number of training epochs" },
+]
+
+[[lessons.quiz]]
+prompt = "As training data grows, deep-learning accuracy typically shows what?"
+explanation = "Gains saturate, so diverse, curated data matters more than raw volume."
+options = [
+  { text = "Diminishing returns (saturating gains)", correct = true },
+  { text = "Unlimited linear improvement" },
+  { text = "A steady decline" },
+  { text = "No change at all" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The Burrows-Wheeler transform lets read mappers search in time that scales with what?"
+explanation = "The FM-index gives fast search regardless of reference size."
+options = [
+  { text = "Read length, largely independent of genome size", correct = true },
+  { text = "The square of the genome size" },
+  { text = "The number of chromosomes" },
+  { text = "The number of variants called" },
+]
+
+[[lessons.quiz]]
+prompt = "Which step locally reassembles reads to improve variant calls?"
+explanation = "GATK's HaplotypeCaller reassembles candidate haplotypes."
+options = [
+  { text = "HaplotypeCaller", correct = true },
+  { text = "FastQC" },
+  { text = "Salmon" },
+  { text = "MultiQC" },
+]
+
+[[lessons.quiz]]
+prompt = "The negative binomial model in RNA-seq accounts for what property of counts?"
+explanation = "Variance = mu + alpha*mu^2 captures over-dispersion."
+options = [
+  { text = "Over-dispersion (variance greater than the mean)", correct = true },
+  { text = "Perfect Poisson behaviour" },
+  { text = "Continuous Gaussian noise" },
+  { text = "Zero variance" },
+]
+
+[[lessons.quiz]]
+prompt = "A key benefit of workflow managers (Nextflow/Snakemake) is what?"
+explanation = "DAG-based managers parallelise, cache and resume pipelines."
+options = [
+  { text = "Resume-on-failure and automatic parallelism over a task DAG", correct = true },
+  { text = "Higher sequencing quality" },
+  { text = "Larger reference genomes" },
+  { text = "Eliminating the need for any tools" },
+]
+
+[[lessons.quiz]]
+prompt = "Multi-omics integration must contend with which statistical risk?"
+explanation = "High dimensionality relative to sample size inflates false discoveries."
+options = [
+  { text = "Spurious associations from far more features than samples", correct = true },
+  { text = "Too few features to model" },
+  { text = "Identical noise across all layers" },
+  { text = "No missing data ever" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must deep-learning genomics models be evaluated and interpreted carefully?"
+explanation = "Bias, calibration and rigorous held-out testing are essential."
+options = [
+  { text = "They can learn dataset biases and need calibrated confidence", correct = true },
+  { text = "They are always perfectly accurate" },
+  { text = "They never overfit" },
+  { text = "They require no held-out data" },
+]

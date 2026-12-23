@@ -1,0 +1,112 @@
+title = "Machine Learning — Basics"
+description = "Start here. What machine learning actually is, the supervised vs unsupervised split, and the two ideas everything else is built on: a cost function and gradient descent. You'll fit a line by hand in NumPy, watch gradient descent roll downhill, and train your first classifier."
+level = "Beginner"
+
+[[lessons]]
+title = "What is machine learning?"
+type = "text"
+duration = "10 min"
+body = "00-what-is-machine-learning.md"
+
+[[lessons]]
+title = "Regression vs classification"
+type = "text"
+duration = "9 min"
+body = "01-regression-vs-classification.md"
+
+[[lessons]]
+title = "The cost function (MSE)"
+type = "text"
+duration = "10 min"
+body = "02-the-cost-function-mse.md"
+
+[[lessons]]
+title = "Fit a line in NumPy"
+type = "code"
+duration = "12 min"
+body = "03-fit-a-line-in-numpy.md"
+
+[[lessons]]
+title = "Gradient descent"
+type = "text"
+duration = "11 min"
+body = "04-gradient-descent.md"
+
+[[lessons]]
+title = "Gradient descent from scratch"
+type = "code"
+duration = "13 min"
+body = "05-gradient-descent-from-scratch.md"
+
+[[lessons]]
+title = "Classification & the sigmoid"
+type = "text"
+duration = "9 min"
+body = "06-classification-the-sigmoid.md"
+
+[[lessons]]
+title = "Train a classifier (scikit-learn)"
+type = "code"
+duration = "12 min"
+body = "07-train-a-classifier-scikit-learn.md"
+
+[[lessons]]
+title = "Overfitting & generalisation"
+type = "text"
+duration = "10 min"
+body = "08-overfitting-generalisation.md"
+
+[[lessons]]
+title = "Quiz: Machine Learning Basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes supervised from unsupervised learning?"
+explanation = "Supervised learning fits a mapping from inputs to known labels; unsupervised finds structure with no labels."
+options = [
+  { text = "Supervised learns from labelled (x, y) examples; unsupervised has only inputs x", correct = true },
+  { text = "Supervised is always classification; unsupervised is always regression" },
+  { text = "Supervised needs a GPU; unsupervised does not" },
+  { text = "There is no real difference" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do we square the errors in Mean Squared Error?"
+explanation = "Squaring removes sign and grows quadratically, so big errors dominate the cost."
+options = [
+  { text = "To make every error positive and penalise large misses more", correct = true },
+  { text = "To make the cost negative" },
+  { text = "Because squaring is faster to compute than absolute value" },
+  { text = "To turn regression into classification" },
+]
+
+[[lessons.quiz]]
+prompt = "In the update w ← w − η·(∂J/∂w), what is η?"
+explanation = "η (eta) scales the step. Too small is slow; too large can overshoot or diverge."
+options = [
+  { text = "The learning rate — the size of each downhill step", correct = true },
+  { text = "The number of training examples" },
+  { text = "The final value of the weight" },
+  { text = "The model's accuracy" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the sigmoid σ(z) = 1/(1+e^−z) give you?"
+explanation = "The sigmoid squashes any real score into (0, 1), with σ(0) = 0.5 as the decision boundary."
+options = [
+  { text = "A value in (0, 1) usable as a probability", correct = true },
+  { text = "A value in (−1, 1)" },
+  { text = "An unbounded real number" },
+  { text = "Always exactly 0 or 1" },
+]
+
+[[lessons.quiz]]
+prompt = "Training error is near zero but test error is high. What's happening?"
+explanation = "A large train/test gap is the signature of overfitting; regularisation, more data, or early stopping help."
+options = [
+  { text = "Overfitting — the model memorised the training data, including noise", correct = true },
+  { text = "Underfitting — the model is too simple" },
+  { text = "The learning rate is too small" },
+  { text = "The data has too many features removed" },
+]

@@ -1,0 +1,116 @@
+title = "Aerial Robotics / UAVs — Advanced"
+description = "Knowing where you are and how to get there: UAV state estimation (IMU gyro/accel models, the complementary filter, the EKF for attitude/position, GPS+IMU fusion and drift), trajectory generation (waypoints and the minimum-snap idea), a brief on fixed-wing flight dynamics, and the GNC stack and sim-to-real gap. With runnable Python labs — a complementary attitude filter and a 1-D Kalman filter fusing IMU and GPS — and an estimate-vs-truth plot."
+level = "Advanced"
+
+[[lessons]]
+title = "UAV state estimation & IMU models"
+type = "text"
+duration = "12 min"
+body = "00-uav-state-estimation-imu-models.md"
+
+[[lessons]]
+title = "The complementary filter for attitude"
+type = "text"
+duration = "11 min"
+body = "01-the-complementary-filter-for-attitude.md"
+
+[[lessons]]
+title = "The EKF for attitude & position"
+type = "text"
+duration = "12 min"
+body = "02-the-ekf-for-attitude-position.md"
+
+[[lessons]]
+title = "GPS + IMU fusion & drift"
+type = "text"
+duration = "11 min"
+body = "03-gps-imu-fusion-drift.md"
+
+[[lessons]]
+title = "Complementary filter for tilt (gyro + accel)"
+type = "code"
+duration = "14 min"
+body = "04-complementary-filter-for-tilt-gyro-accel.md"
+
+[[lessons]]
+title = "GPS + IMU fusion: a 1-D Kalman filter"
+type = "code"
+duration = "15 min"
+body = "05-gps-imu-fusion-a-1-d-kalman-filter.md"
+
+[[lessons]]
+title = "Trajectory generation: waypoints & minimum snap"
+type = "text"
+duration = "11 min"
+body = "06-trajectory-generation-waypoints-minimum-snap.md"
+
+[[lessons]]
+title = "Fixed-wing dynamics, GNC & sim-to-real"
+type = "text"
+duration = "12 min"
+body = "07-fixed-wing-dynamics-gnc-sim-to-real.md"
+
+[[lessons]]
+title = "Quiz: UAV Estimation, Trajectories & Flight"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why must a UAV fuse its gyroscope and accelerometer for attitude?"
+explanation = "Gyro: ω+bias+noise → integrate → drifts (good short-term). Accel: gravity direction → angle, drift-free but noisy (good long-term). Complementary filter / EKF fuses them."
+options = [
+  { text = "Their errors are complementary: the integrated gyro is smooth but drifts (integrated bias), while the accel is drift-free (sees gravity) but noisy — fused, they're good at all timescales", correct = true },
+  { text = "Both sensors are perfect, so fusion is for redundancy only" },
+  { text = "The gyro measures position and the accelerometer measures heading" },
+  { text = "Fusion is only needed when GPS fails" },
+]
+
+[[lessons.quiz]]
+prompt = "In the complementary filter θ = α(θ + ω·dt) + (1−α)·θ_accel, what does α do?"
+explanation = "α (≈0.95–0.99) trusts the gyro short-term and the accel long-term; (1−α) acts as a fixed Kalman gain. A true KF would also estimate and remove the gyro bias."
+options = [
+  { text = "It sets the crossover: high-passes the drift-prone gyro and low-passes the noisy accel; α and (1−α) sum to one (≈ a fixed-gain Kalman filter)", correct = true },
+  { text = "It is the gyroscope bias" },
+  { text = "It converts radians to degrees" },
+  { text = "It must equal exactly 0.5 to work" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the EKF's key advantage over a complementary filter for UAV navigation?"
+explanation = "The EKF (predict via IMU, update via GPS/mag/baro) estimates biases — actively removing drift — and reports uncertainty P, at the cost of Jacobians and possible divergence if strongly nonlinear."
+options = [
+  { text = "It linearizes nonlinear models via Jacobians, fuses many sensors (IMU/GPS/mag), estimates sensor biases, and outputs an honest covariance P", correct = true },
+  { text = "It needs no sensors at all" },
+  { text = "It is simpler and uses no matrices" },
+  { text = "It only works for linear systems" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does pure IMU dead-reckoning for position drift so quickly, and how does GPS fusion fix it?"
+explanation = "Bias double-integrated → error ∝ t². GPS is absolute but noisy/slow; the EKF predicts with the IMU (smooth, high-rate) and updates with GPS (bounds drift) — better than either alone."
+options = [
+  { text = "Double-integrating accelerometer bias gives position error ~ ½·b·t² (grows quadratically); GPS provides absolute fixes that bound the drift and re-estimate the bias", correct = true },
+  { text = "The IMU is perfectly accurate; GPS adds the only error" },
+  { text = "Drift is linear and GPS makes it worse" },
+  { text = "IMU position never drifts" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are minimum-snap trajectories used for quadrotors instead of straight lines between waypoints?"
+explanation = "Body torque depends on snap, so continuous-snap polynomial trajectories (exploiting differential flatness) give smooth, feasible commands — the smoothest path is also the most flyable."
+options = [
+  { text = "Straight lines have corners (infinite curvature, infeasible); the quad is differentially flat, and minimizing snap (4th derivative of position) yields smooth, feasible motor commands", correct = true },
+  { text = "Straight lines are illegal in airspace" },
+  { text = "Minimum-snap trajectories are slower and that is the goal" },
+  { text = "Quadrotors cannot follow polynomials" },
+]
+
+[[lessons.quiz]]
+prompt = "What fundamentally distinguishes fixed-wing flight from a multirotor?"
+explanation = "A wing needs airspeed and stalls past a critical angle of attack, so a fixed-wing can't hover and must stay above stall speed; in return it's efficient, long-range, and often self-stabilizing."
+options = [
+  { text = "Lift comes from forward airspeed over a wing (L = ½ρV²S·C_L), so it must keep flying above stall speed and cannot hover — but it is efficient and often statically stable", correct = true },
+  { text = "Fixed-wing aircraft hover better than multirotors" },
+  { text = "Fixed-wing aircraft have no need for thrust" },
+  { text = "There is no difference in how they generate lift" },
+]

@@ -1,0 +1,273 @@
+title = "Structural Biology — Advanced"
+description = "State-of-the-art and applied structural biology. We connect structure to function and mechanism, model allostery and cooperativity with the MWC framework, study conformational dynamics by molecular dynamics, and turn structures into drugs through structure-based design and docking — closing with deep-learning structure prediction (AlphaFold) and generative design. Quantitative plots throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "Structure-function and active sites"
+type = "text"
+duration = "12 min"
+body = "00-structure-function-and-active-sites.md"
+
+[[lessons]]
+title = "Quiz: Structure-function and active sites"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Enzymes accelerate reactions primarily by:"
+explanation = "Catalysts lower delta-G-double-dagger by binding the transition state tightly."
+options = [
+  { text = "stabilising the transition state to lower the activation barrier", correct = true },
+  { text = "raising the activation barrier" },
+  { text = "heating the substrate" },
+  { text = "changing the equilibrium constant of the reaction" },
+]
+
+[[lessons.quiz]]
+prompt = "The catalytic triad of serine proteases such as chymotrypsin is:"
+explanation = "The classic Ser-His-Asp triad positions a nucleophilic serine."
+options = [
+  { text = "Ser-His-Asp", correct = true },
+  { text = "Ala-Gly-Val" },
+  { text = "Cys-Cys-Cys" },
+  { text = "Lys-Arg-His" },
+]
+
+[[lessons.quiz]]
+prompt = "Active-site residues are often:"
+explanation = "The 3D fold assembles residues that are far apart in the primary sequence."
+options = [
+  { text = "distant in sequence but brought together by the fold", correct = true },
+  { text = "always consecutive in the sequence" },
+  { text = "located outside the protein" },
+  { text = "identical for every enzyme" },
+]
+
+[[lessons]]
+title = "Allostery and cooperativity"
+type = "text"
+duration = "12 min"
+body = "02-allostery-and-cooperativity.md"
+
+[[lessons]]
+title = "Quiz: Allostery and cooperativity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Allostery is best described as:"
+explanation = "Allostery is regulation transmitted through structure to a distant site."
+options = [
+  { text = "binding at one site changing activity at a distant site", correct = true },
+  { text = "a covalent bond between subunits" },
+  { text = "the linear amino-acid sequence" },
+  { text = "the diffraction of X-rays" },
+]
+
+[[lessons.quiz]]
+prompt = "In the MWC (concerted) model, the oligomer switches between:"
+explanation = "MWC assumes a concerted T<->R transition of the whole assembly."
+options = [
+  { text = "T (tense) and R (relaxed) states in unison", correct = true },
+  { text = "folded and unfolded states only" },
+  { text = "crystalline and amorphous forms" },
+  { text = "parallel and antiparallel sheets" },
+]
+
+[[lessons.quiz]]
+prompt = "A Hill coefficient greater than 1 indicates:"
+explanation = "n_H > 1 means positive cooperativity, as in hemoglobin (~2.8)."
+options = [
+  { text = "positive cooperativity", correct = true },
+  { text = "no cooperativity" },
+  { text = "negative stability" },
+  { text = "an unfolded protein" },
+]
+
+[[lessons]]
+title = "Conformational dynamics and molecular dynamics"
+type = "text"
+duration = "12 min"
+body = "04-conformational-dynamics-and-molecular-dynamics.md"
+
+[[lessons]]
+title = "Quiz: Conformational dynamics and molecular dynamics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Molecular dynamics simulates motion by:"
+explanation = "MD numerically integrates Newtonian equations with an empirical force field."
+options = [
+  { text = "integrating Newton's equations for each atom under a force field", correct = true },
+  { text = "solving Bragg's law for each atom" },
+  { text = "measuring melting temperature" },
+  { text = "counting reflections" },
+]
+
+[[lessons.quiz]]
+prompt = "MD time steps are typically about:"
+explanation = "Steps of ~2 fs resolve fast bond vibrations."
+options = [
+  { text = "2 femtoseconds", correct = true },
+  { text = "2 seconds" },
+  { text = "2 minutes" },
+  { text = "2 hours" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is reaching biological timescales hard in MD?"
+explanation = "The femtosecond step versus millisecond events creates a vast sampling gap."
+options = [
+  { text = "many motions take micro- to milliseconds, needing billions of tiny steps", correct = true },
+  { text = "force fields are exact and need no sampling" },
+  { text = "atoms do not move at all" },
+  { text = "the simulation has no time step" },
+]
+
+[[lessons]]
+title = "Structure-based drug design and docking"
+type = "text"
+duration = "12 min"
+body = "06-structure-based-drug-design-and-docking.md"
+
+[[lessons]]
+title = "Quiz: Structure-based drug design and docking"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Molecular docking predicts:"
+explanation = "Docking samples and scores candidate binding poses of a ligand."
+options = [
+  { text = "how a small molecule binds and scores its poses in a pocket", correct = true },
+  { text = "the melting temperature of a protein" },
+  { text = "the number of reflections in a data set" },
+  { text = "the Hill coefficient" },
+]
+
+[[lessons.quiz]]
+prompt = "Virtual screening is used to:"
+explanation = "It docks large libraries to prioritise candidates cheaply."
+options = [
+  { text = "rank many library compounds computationally before synthesis", correct = true },
+  { text = "crystallise the target faster" },
+  { text = "replace all experimental validation" },
+  { text = "measure resolution" },
+]
+
+[[lessons.quiz]]
+prompt = "The central limitation of docking is:"
+explanation = "Scoring functions are approximate, so predictions need experimental confirmation."
+options = [
+  { text = "the approximate accuracy of scoring functions", correct = true },
+  { text = "that proteins have no pockets" },
+  { text = "that ligands cannot be drawn" },
+  { text = "that X-rays are too weak" },
+]
+
+[[lessons]]
+title = "Deep learning: AlphaFold and protein design"
+type = "text"
+duration = "13 min"
+body = "08-deep-learning-alphafold-and-protein-design.md"
+
+[[lessons]]
+title = "Quiz: Deep learning: AlphaFold and protein design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A key input that lets AlphaFold infer 3D contacts is:"
+explanation = "Co-evolution signals in MSAs hint at spatially close residue pairs."
+options = [
+  { text = "multiple sequence alignments revealing co-evolving residues", correct = true },
+  { text = "the crystal's space group" },
+  { text = "the melting temperature" },
+  { text = "the detector pixel size" },
+]
+
+[[lessons.quiz]]
+prompt = "AlphaFold's per-residue confidence score is called:"
+explanation = "pLDDT reports AlphaFold's per-residue confidence."
+options = [
+  { text = "pLDDT", correct = true },
+  { text = "R-free" },
+  { text = "FSC" },
+  { text = "Hill coefficient" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool designs an amino-acid sequence to fold to a given backbone?"
+explanation = "ProteinMPNN is an inverse-folding / sequence-design network."
+options = [
+  { text = "ProteinMPNN", correct = true },
+  { text = "AutoDock Vina" },
+  { text = "RELION" },
+  { text = "MolProbity" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Transition-state stabilisation by an enzyme:"
+explanation = "Binding the transition state tightly lowers delta-G-double-dagger."
+options = [
+  { text = "lowers the activation barrier and speeds the reaction", correct = true },
+  { text = "raises the barrier" },
+  { text = "has no effect on rate" },
+  { text = "changes the reaction's equilibrium constant" },
+]
+
+[[lessons.quiz]]
+prompt = "Hemoglobin's sigmoidal oxygen-binding curve reflects:"
+explanation = "Cooperative binding (Hill coefficient ~2.8) gives the S-shaped curve."
+options = [
+  { text = "positive cooperativity among subunits", correct = true },
+  { text = "no cooperativity" },
+  { text = "covalent oxygen bonding" },
+  { text = "denaturation" },
+]
+
+[[lessons.quiz]]
+prompt = "Molecular dynamics is fundamentally limited by:"
+explanation = "Sampling micro- to millisecond events with ~2 fs steps is the core challenge."
+options = [
+  { text = "the gap between femtosecond steps and slow biological motions", correct = true },
+  { text = "the absence of any force field" },
+  { text = "an inability to model solvent" },
+  { text = "the need for a crystal" },
+]
+
+[[lessons.quiz]]
+prompt = "Structure-based drug design uses the target structure to:"
+explanation = "SBDD designs ligands that fit a druggable pocket, then iterates."
+options = [
+  { text = "design or screen molecules complementary to a binding pocket", correct = true },
+  { text = "measure GC content" },
+  { text = "crystallise water" },
+  { text = "compute the Hill coefficient" },
+]
+
+[[lessons.quiz]]
+prompt = "AlphaFold 2's breakthrough at CASP14 was:"
+explanation = "AlphaFold 2 reached near-experimental accuracy on structure prediction."
+options = [
+  { text = "near-experimental accuracy in protein-structure prediction", correct = true },
+  { text = "the first protein crystal" },
+  { text = "a new force field for MD" },
+  { text = "a faster electron detector" },
+]
+
+[[lessons.quiz]]
+prompt = "Generative design tools such as RFdiffusion are used to:"
+explanation = "RFdiffusion generates new backbones; ProteinMPNN then designs sequences for them."
+options = [
+  { text = "create novel protein backbones for a desired function", correct = true },
+  { text = "solve the X-ray phase problem" },
+  { text = "measure resolution by FSC" },
+  { text = "compute denaturation midpoints" },
+]

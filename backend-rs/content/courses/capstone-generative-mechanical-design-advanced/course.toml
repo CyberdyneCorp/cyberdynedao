@@ -1,0 +1,314 @@
+title = "Capstone: AI-Optimised Organic Part — Advanced"
+description = "State-of-the-art and applied generative design. Handle multiple load cases and stress-constrained topology optimization; accelerate the loop with machine-learning surrogates and generative neural geometry; design conformal lattice infill; enforce additive-manufacturing constraints (overhangs, supports, anisotropy) in the optimizer; and verify the final printed part. Runnable Python for surrogates, lattices and DfAM checks."
+level = "Advanced"
+
+[[lessons]]
+title = "Multi-load-case and stress-constrained optimization"
+type = "text"
+duration = "13 min"
+body = "00-multi-load-case-and-stress-constrained-optimization.md"
+
+[[lessons]]
+title = "Quiz: Multi-load-case and stress-constrained optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How are multiple load cases handled in stiffness optimization?"
+explanation = "Weighted compliance with sum of weights = 1 balances the cases."
+options = [
+  { text = "a weighted sum of each case's compliance", correct = true },
+  { text = "optimize only the lightest case" },
+  { text = "ignore all but one case" },
+  { text = "average the geometries" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is stress-constrained topology optimization hard?"
+explanation = "Local, singular, non-linear stress makes the problem ill-behaved."
+options = [
+  { text = "stress is local, singular at low density, and highly non-linear", correct = true },
+  { text = "stress is trivial to compute" },
+  { text = "there is only one constraint" },
+  { text = "it needs no FEA" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a p-norm or KS aggregation of stresses?"
+explanation = "Aggregation approximates the max stress for tractable gradients."
+options = [
+  { text = "collapse many local constraints into a smooth global one", correct = true },
+  { text = "increase the number of constraints" },
+  { text = "remove the volume constraint" },
+  { text = "speed up printing" },
+]
+
+[[lessons]]
+title = "Machine-learning surrogates for the design loop"
+type = "text"
+duration = "13 min"
+body = "02-machine-learning-surrogates-for-the-design-loop.md"
+
+[[lessons]]
+title = "Quiz: Machine-learning surrogates for the design loop"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a surrogate model learn?"
+explanation = "It predicts compliance/stress/mass fast, replacing slow FEA."
+options = [
+  { text = "the map from design parameters to performance responses", correct = true },
+  { text = "the printer firmware" },
+  { text = "the invoice total" },
+  { text = "the room temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are Gaussian-process surrogates useful in Bayesian optimization?"
+explanation = "Predicted mean plus uncertainty guides where to sample next."
+options = [
+  { text = "they provide uncertainty used by the acquisition function", correct = true },
+  { text = "they need no data" },
+  { text = "they only work in 1D" },
+  { text = "they require no validation" },
+]
+
+[[lessons.quiz]]
+prompt = "A confident-but-wrong surrogate is avoided by?"
+explanation = "Hold-out validation plus a final high-fidelity check guards against it."
+options = [
+  { text = "validating and confirming the chosen design on real FEA", correct = true },
+  { text = "trusting it without checks" },
+  { text = "training on a single point" },
+  { text = "removing the test set" },
+]
+
+[[lessons]]
+title = "Generative neural methods for geometry"
+type = "text"
+duration = "12 min"
+body = "04-generative-neural-methods-for-geometry.md"
+
+[[lessons]]
+title = "Quiz: Generative neural methods for geometry"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What do deep-generative models output in this context?"
+explanation = "They propose density fields/shapes from conditioning inputs."
+options = [
+  { text = "candidate geometry conditioned on loads and constraints", correct = true },
+  { text = "the final G-code only" },
+  { text = "a bill of materials" },
+  { text = "a printer driver" },
+]
+
+[[lessons.quiz]]
+prompt = "Optimizing inside a VAE latent space turns shape search into?"
+explanation = "A smooth latent space lets you optimize a few continuous variables."
+options = [
+  { text = "low-dimensional continuous search", correct = true },
+  { text = "a discrete combinatorial explosion" },
+  { text = "a manual sketching task" },
+  { text = "a slicing problem" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must every generative candidate still be checked by FEA?"
+explanation = "Generated geometry can violate equilibrium or stress limits."
+options = [
+  { text = "the output is a prior, not a guarantee of feasibility", correct = true },
+  { text = "FEA is faster than the model" },
+  { text = "the model is always wrong" },
+  { text = "printers require it" },
+]
+
+[[lessons]]
+title = "Lattice infill and multiscale design"
+type = "text"
+duration = "12 min"
+body = "06-lattice-infill-and-multiscale-design.md"
+
+[[lessons]]
+title = "Quiz: Lattice infill and multiscale design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Lattice cell stiffness vs relative density follows which law?"
+explanation = "Cellular-solid scaling: modulus scales as a power of relative density."
+options = [
+  { text = "a Gibson-Ashby power law E*/Es = C*(rho)^n", correct = true },
+  { text = "a linear law independent of density" },
+  { text = "Hooke's law for water" },
+  { text = "the ideal gas law" },
+]
+
+[[lessons.quiz]]
+prompt = "Which cell type is stiffer per gram?"
+explanation = "Stretch-dominated cells (octet truss) give stiffness ~ linear in density."
+options = [
+  { text = "stretch-dominated (n ~ 1)", correct = true },
+  { text = "bending-dominated (n ~ 2)" },
+  { text = "they are identical" },
+  { text = "neither carries load" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are TPMS (gyroid) lattices attractive for additive manufacturing?"
+explanation = "Minimal surfaces are smooth, self-supporting and easy to grade."
+options = [
+  { text = "smooth, self-supporting, no stress-concentrating nodes", correct = true },
+  { text = "they need maximum supports" },
+  { text = "they trap powder by design" },
+  { text = "they can only be machined" },
+]
+
+[[lessons]]
+title = "Design for additive manufacturing constraints"
+type = "text"
+duration = "12 min"
+body = "08-design-for-additive-manufacturing-constraints.md"
+
+[[lessons]]
+title = "Quiz: Design for additive manufacturing constraints"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Surfaces shallower than the self-support angle (~45 deg) need?"
+explanation = "Steep overhangs cannot self-support in powder-bed fusion."
+options = [
+  { text = "support structures or a redesign", correct = true },
+  { text = "no action" },
+  { text = "a larger keep-out only" },
+  { text = "a colour change" },
+]
+
+[[lessons.quiz]]
+prompt = "Layer-by-layer building makes the build (Z) direction?"
+explanation = "Inter-layer bonding causes anisotropy; the Z direction is weakest."
+options = [
+  { text = "weaker, so FEA should use orthotropic properties", correct = true },
+  { text = "stronger than all others" },
+  { text = "perfectly isotropic" },
+  { text = "irrelevant to strength" },
+]
+
+[[lessons.quiz]]
+prompt = "Closed internal voids in a printed part require?"
+explanation = "Trapped powder/resin must escape, hence drain holes or lattices."
+options = [
+  { text = "drain holes to remove trapped powder or resin", correct = true },
+  { text = "extra paint" },
+  { text = "a thicker box" },
+  { text = "no consideration" },
+]
+
+[[lessons]]
+title = "Verification of the final printed part"
+type = "text"
+duration = "12 min"
+body = "10-verification-of-the-final-printed-part.md"
+
+[[lessons]]
+title = "Quiz: Verification of the final printed part"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why use a CT scan during verification?"
+explanation = "CT reveals lack-of-fusion voids that hurt fatigue performance."
+options = [
+  { text = "to detect internal porosity that lowers fatigue life", correct = true },
+  { text = "to choose the colour" },
+  { text = "to slice the model" },
+  { text = "to set the bolt torque" },
+]
+
+[[lessons.quiz]]
+prompt = "Comparing measured stiffness to FEA serves to?"
+explanation = "A stiffness gap exposes wrong material data or modelling error."
+options = [
+  { text = "validate the simulation model, not only the part", correct = true },
+  { text = "set the print speed" },
+  { text = "pick the supplier" },
+  { text = "decide the colour" },
+]
+
+[[lessons.quiz]]
+prompt = "As-built additive surfaces affect fatigue how?"
+explanation = "Surface roughness reduces fatigue strength versus machined surfaces."
+options = [
+  { text = "rough surfaces lower the S-N curve unless finished/HIP'd", correct = true },
+  { text = "they always improve fatigue" },
+  { text = "they have no effect" },
+  { text = "they eliminate cyclic loads" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Multiple load cases are typically combined into the objective via?"
+explanation = "Weighted compliance balances stiffness across all scenarios."
+options = [
+  { text = "a weighted sum of compliances", correct = true },
+  { text = "the single heaviest geometry" },
+  { text = "ignoring the worst case" },
+  { text = "a random pick" },
+]
+
+[[lessons.quiz]]
+prompt = "The main benefit of an ML surrogate in the design loop is?"
+explanation = "Surrogates accelerate search; the best design is confirmed on real FEA."
+options = [
+  { text = "millisecond predictions that replace slow FEA for exploration", correct = true },
+  { text = "guaranteed exact stresses" },
+  { text = "no need for any data" },
+  { text = "eliminating the need to print" },
+]
+
+[[lessons.quiz]]
+prompt = "Generative neural geometry should be regarded as?"
+explanation = "Its value is speed and diversity, not correctness."
+options = [
+  { text = "a fast, diverse prior that still needs FEA verification", correct = true },
+  { text = "a final guaranteed-feasible part" },
+  { text = "useless output" },
+  { text = "a replacement for the brief" },
+]
+
+[[lessons.quiz]]
+prompt = "To get the most stiffness per gram from a lattice you choose?"
+explanation = "Stretch-dominated, density-graded lattices put stiffness on the load path."
+options = [
+  { text = "stretch-dominated cells graded by the macro density field", correct = true },
+  { text = "bending-dominated cells at uniform density" },
+  { text = "solid bulk everywhere" },
+  { text = "random struts" },
+]
+
+[[lessons.quiz]]
+prompt = "Which DfAM concern is unique to layer-based metal printing?"
+explanation = "Fast thermal cycling builds residual stress, managed by orientation/supports."
+options = [
+  { text = "residual stress and distortion from thermal gradients", correct = true },
+  { text = "excessive part colour saturation" },
+  { text = "too few bolt holes" },
+  { text = "oversized packaging" },
+]
+
+[[lessons.quiz]]
+prompt = "Final sign-off of the printed part requires?"
+explanation = "Physical verification closes the loop; simulation alone is insufficient."
+options = [
+  { text = "dimensional, internal (CT) and mechanical checks against the brief", correct = true },
+  { text = "only a visual glance" },
+  { text = "trusting the FEA alone" },
+  { text = "matching the render colour" },
+]

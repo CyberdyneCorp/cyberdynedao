@@ -1,0 +1,104 @@
+title = "Mobile Robotics & Autonomy — Basics"
+description = "How wheeled robots move and sense: differential-drive, Ackermann, omni, tracked and legged platforms; unicycle and differential-drive kinematics (forward and inverse); odometry, dead-reckoning and why it drifts; and the sensor suite (encoders, IMU, LiDAR, cameras, GPS). With runnable Python labs, MATLAB equivalents, and an interactive trajectory plot."
+level = "Beginner"
+
+[[lessons]]
+title = "Types of mobile robots"
+type = "text"
+duration = "10 min"
+body = "00-types-of-mobile-robots.md"
+
+[[lessons]]
+title = "Unicycle & differential-drive kinematics"
+type = "text"
+duration = "12 min"
+body = "01-unicycle-differential-drive-kinematics.md"
+
+[[lessons]]
+title = "Differential-drive odometry"
+type = "code"
+duration = "13 min"
+body = "02-differential-drive-odometry.md"
+
+[[lessons]]
+title = "Unicycle model driven by (v, ω)"
+type = "code"
+duration = "12 min"
+body = "03-unicycle-model-driven-by-v.md"
+
+[[lessons]]
+title = "Odometry, dead-reckoning & drift"
+type = "text"
+duration = "11 min"
+body = "04-odometry-dead-reckoning-drift.md"
+
+[[lessons]]
+title = "Sensors for mobile robots"
+type = "text"
+duration = "11 min"
+body = "05-sensors-for-mobile-robots.md"
+
+[[lessons]]
+title = "Quiz: Robot Models, Odometry & Sensors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What makes a differential-drive robot non-holonomic?"
+explanation = "Non-holonomic = controllable DOF < total DOF: no sideways term in the kinematics. An omni (holonomic) robot can translate any direction; diff-drive cannot."
+options = [
+  { text = "It cannot move sideways — only forward/back and turn — so it reaches arbitrary (x,y,θ) only by combining motions", correct = true },
+  { text = "It has fewer than three wheels" },
+  { text = "It can slide in any direction instantly" },
+  { text = "It cannot rotate in place" },
+]
+
+[[lessons.quiz]]
+prompt = "In the differential-drive model, how are body speed v and turn rate ω formed from wheel speeds?"
+explanation = "The average of the wheel speeds is forward speed; their difference over the track width L is the turn rate. Equal speeds → straight; opposite → spin in place."
+options = [
+  { text = "v = (v_R + v_L)/2 and ω = (v_R − v_L)/L", correct = true },
+  { text = "v = v_R − v_L and ω = v_R + v_L" },
+  { text = "v = v_R · v_L and ω = v_R / v_L" },
+  { text = "v = L·(v_R + v_L) and ω = (v_R + v_L)/2" },
+]
+
+[[lessons.quiz]]
+prompt = "In the unicycle model, what path results from a constant (v, ω) with ω ≠ 0?"
+explanation = "ẋ=v cosθ, ẏ=v sinθ, θ̇=ω: constant v and ω turn the heading uniformly while moving at speed v → a circular arc of radius v/ω."
+options = [
+  { text = "A circle of radius v/ω", correct = true },
+  { text = "A straight line" },
+  { text = "A figure-eight" },
+  { text = "It stays in place" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does wheel odometry drift, and which error is worst?"
+explanation = "Dead-reckoning has no external reference, so uncertainty only grows. A small θ bias rotates every later step, so heading error dominates over distance."
+options = [
+  { text = "It integrates motion open-loop, so errors accumulate; a heading (θ) error is worst because it rotates all future displacement, growing position error with distance", correct = true },
+  { text = "It drifts only because of GPS interference" },
+  { text = "Position errors are worse than heading errors" },
+  { text = "It does not drift if wheels are calibrated" },
+]
+
+[[lessons.quiz]]
+prompt = "Why fuse encoders/IMU with LiDAR/camera/GPS instead of using one sensor?"
+explanation = "Complementary fusion: odometry predicts between fixes; exteroceptive sensors correct the drift. Pick sensors that fail differently for robustness."
+options = [
+  { text = "Encoders/IMU are smooth and fast but drift (relative); LiDAR/camera/GPS are slower/noisier but drift-free (absolute) — fusing gives smooth AND bounded estimates", correct = true },
+  { text = "Because more sensors always means less computation" },
+  { text = "GPS works perfectly everywhere, so the others are backups" },
+  { text = "A single camera already gives absolute, drift-free pose with scale" },
+]
+
+[[lessons.quiz]]
+prompt = "Which platform CAN translate sideways without first rotating?"
+explanation = "Only omnidirectional drives are holonomic in the plane; Ackermann, differential and tracked robots are all non-holonomic and cannot move directly sideways."
+options = [
+  { text = "An omnidirectional (mecanum/omni-wheel) robot — it is holonomic", correct = true },
+  { text = "An Ackermann (car-like) robot" },
+  { text = "A differential-drive robot" },
+  { text = "A tracked (skid-steer) robot" },
+]

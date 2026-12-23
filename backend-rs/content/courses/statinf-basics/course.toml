@@ -1,0 +1,222 @@
+title = "Statistical Inference — Basics"
+description = "From data to conclusions: populations vs samples, summarising data (mean, variance, quantiles), sampling distributions and the standard error, and confidence intervals. The groundwork for every experiment, poll and A/B test, with interactive distribution plots."
+level = "Beginner"
+
+[[lessons]]
+title = "Populations, samples & statistics"
+type = "text"
+duration = "11 min"
+body = "00-populations-samples-statistics.md"
+
+[[lessons]]
+title = "Quiz: Populations, samples & statistics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a parameter in this lesson's terminology?"
+explanation = "A parameter describes the population (the true mean or true proportion) and is usually unknown."
+options = [
+  { text = "A value computed from the sample, such as the sample mean" },
+  { text = "A quantity that describes the population, such as the true mean, usually unknown", correct = true },
+  { text = "The size of the sample we choose to measure" },
+  { text = "A random error introduced by biased sampling" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a statistic such as the sample mean itself random?"
+explanation = "A sample is random, so any statistic computed from it is random too and only lands near the parameter."
+options = [
+  { text = "Because the population mean changes over time" },
+  { text = "Because measurement instruments are always inaccurate" },
+  { text = "Because the sample it is computed from is random, so it lands near the true value but rarely exactly on it", correct = true },
+  { text = "Because parameters are defined to be random variables" },
+]
+
+[[lessons.quiz]]
+prompt = "What property must good sampling have to keep downstream inference valid?"
+explanation = "Sampling must be representative (ideally random); biased samples break inference no matter how much data you collect."
+options = [
+  { text = "It must be as large as the population itself" },
+  { text = "It must be measured with no rounding" },
+  { text = "It must be representative, ideally random, since biased samples break everything downstream", correct = true },
+  { text = "It must be collected from the most convenient subjects" },
+]
+
+[[lessons]]
+title = "Describing data: centre & spread"
+type = "text"
+duration = "11 min"
+body = "02-describing-data-centre-spread.md"
+
+[[lessons]]
+title = "Quiz: Describing data: centre & spread"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which measure of centre is described as robust to outliers?"
+explanation = "The median is the middle value and is robust to outliers, unlike the mean which is sensitive to them."
+options = [
+  { text = "The mean" },
+  { text = "The median", correct = true },
+  { text = "The variance" },
+  { text = "The standard error" },
+]
+
+[[lessons.quiz]]
+prompt = "For a Normal distribution, about what fraction of the data lies within one standard deviation of the mean?"
+explanation = "For a Normal, about 68% of the data lies within one standard deviation and about 95% within two."
+options = [
+  { text = "About 50%" },
+  { text = "About 68%", correct = true },
+  { text = "About 95%" },
+  { text = "About 99%" },
+]
+
+[[lessons.quiz]]
+prompt = "Which formula does the lesson give for the sample variance?"
+explanation = "Variance is the sum of squared deviations from the mean divided by n minus 1."
+options = [
+  { text = "The sum of the values divided by n" },
+  { text = "The most common value in the data set" },
+  { text = "The sum of squared deviations from the mean divided by n minus 1", correct = true },
+  { text = "The middle-50% range between quartiles" },
+]
+
+[[lessons]]
+title = "Sampling distributions & standard error"
+type = "text"
+duration = "11 min"
+body = "04-sampling-distributions-standard-error.md"
+
+[[lessons]]
+title = "Quiz: Sampling distributions & standard error"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the sampling distribution?"
+explanation = "Taking many samples of size n and computing the mean each time gives the sampling distribution of the mean."
+options = [
+  { text = "The distribution of a single sample's raw values" },
+  { text = "The distribution of the sample mean obtained from taking many samples of size n", correct = true },
+  { text = "The distribution of the population parameter" },
+  { text = "The distribution of the standard error across populations" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the formula for the standard error of the sample mean?"
+explanation = "The standard error is sigma divided by the square root of n."
+options = [
+  { text = "sigma times the square root of n" },
+  { text = "sigma divided by the square root of n", correct = true },
+  { text = "sigma divided by n" },
+  { text = "the square root of sigma divided by n" },
+]
+
+[[lessons.quiz]]
+prompt = "To halve the standard error, how much more data do you need?"
+explanation = "Because the error shrinks only as the square root of n, halving it requires four times the data."
+options = [
+  { text = "Twice as much data" },
+  { text = "Four times as much data", correct = true },
+  { text = "Half as much data" },
+  { text = "Ten times as much data" },
+]
+
+[[lessons]]
+title = "Confidence intervals"
+type = "text"
+duration = "12 min"
+body = "06-confidence-intervals.md"
+
+[[lessons]]
+title = "Quiz: Confidence intervals"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the formula given for a 95% confidence interval for the mean?"
+explanation = "A 95% confidence interval is the sample mean plus or minus 1.96 times sigma over the square root of n."
+options = [
+  { text = "the sample mean plus or minus sigma divided by n" },
+  { text = "the sample mean plus or minus 1.96 times sigma divided by the square root of n", correct = true },
+  { text = "the sample mean plus or minus the sample mean" },
+  { text = "the sample mean plus or minus 2.58 times sigma" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct interpretation of a 95% confidence interval?"
+explanation = "If you repeated the experiment many times, about 95% of the intervals constructed would cover the true mean."
+options = [
+  { text = "There is a 95% probability the sample mean equals the true mean" },
+  { text = "If the experiment were repeated many times, about 95% of the intervals built would cover the true mean", correct = true },
+  { text = "95% of the data points fall inside the interval" },
+  { text = "The interval is wrong 95% of the time" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to the width of a confidence interval as the sample size increases?"
+explanation = "More data tightens the interval, so it shrinks around the mean as the sample size increases."
+options = [
+  { text = "It stays the same regardless of n" },
+  { text = "It widens around the mean" },
+  { text = "It shrinks around the mean", correct = true },
+  { text = "It becomes centered on a different value" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between a parameter and a statistic?"
+explanation = "A parameter describes the population (usually unknown); a statistic is computed from the sample to estimate it."
+options = [
+  { text = "A parameter is random while a statistic is fixed" },
+  { text = "A parameter describes the population and is usually unknown, while a statistic is computed from the sample to estimate it", correct = true },
+  { text = "They are two names for the same quantity" },
+  { text = "A parameter comes from the sample and a statistic from the population" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pairing of centre and spread measures is correct?"
+explanation = "The median is robust to outliers, and variance and standard deviation are the spread measures."
+options = [
+  { text = "The mean is robust to outliers; the median is sensitive to them" },
+  { text = "The mode is a spread measure; the variance is a centre measure" },
+  { text = "The median is robust to outliers; the variance and standard deviation measure spread", correct = true },
+  { text = "The standard error measures centre; the mean measures spread" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a bigger sample give a tighter estimate of the mean?"
+explanation = "The standard error is sigma over the square root of n, so it decreases as the sample size grows."
+options = [
+  { text = "Because the population variance falls as n grows" },
+  { text = "Because the standard error is sigma over the square root of n, so it shrinks as n grows", correct = true },
+  { text = "Because larger samples remove all bias automatically" },
+  { text = "Because the true mean moves toward the sample mean" },
+]
+
+[[lessons.quiz]]
+prompt = "Which constant multiplies the standard error in a 95% confidence interval for a Normal?"
+explanation = "The 1.96 is the Normal's 95% cutoff used to build the confidence interval."
+options = [
+  { text = "1.0" },
+  { text = "1.96", correct = true },
+  { text = "2.58" },
+  { text = "3.0" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about confidence intervals and precision is correct?"
+explanation = "A wider interval means more confidence but less precision, and collecting more data tightens the interval."
+options = [
+  { text = "A wider interval gives both more confidence and more precision" },
+  { text = "A wider interval gives more confidence but less precision; more data tightens it", correct = true },
+  { text = "Interval width is unrelated to the amount of data collected" },
+  { text = "A narrower interval always means lower confidence in the estimate" },
+]

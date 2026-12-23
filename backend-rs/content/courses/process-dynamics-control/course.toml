@@ -1,0 +1,487 @@
+title = "Process Dynamics, Instrumentation & Control"
+description = "Keeping chemical processes stable and on-spec: process dynamics and transfer functions, measurement and instrumentation, feedback and PID control, cascade/ratio/feedforward schemes, advanced control (MPC), and modern distributed control systems and Industry 4.0 - with worked equations, tuning calculations and a diagram in every lesson."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the core goal of process control?"
+explanation = "Control holds the process on-spec and safe in the face of ever-present disturbances."
+options = [
+  { text = "To design the chemical reaction itself" },
+  { text = "To keep process variables (temperature, pressure, flow, level, composition) at target despite disturbances", correct = true },
+  { text = "To replace all human operators" },
+  { text = "To reduce the number of pipes in a plant" },
+]
+
+[[lessons.quiz]]
+prompt = "In what order does this course build the material?"
+explanation = "You cannot control what you do not understand or measure - so dynamics and instrumentation come first."
+options = [
+  { text = "Control first, then how the process responds" },
+  { text = "Dynamics (how a process responds), then measurement, then control, then advanced and digital systems", correct = true },
+  { text = "Only steady-state design, no dynamics" },
+  { text = "Purely economics with no equations" },
+]
+
+[[lessons]]
+title = "Process dynamics and transfer functions"
+type = "text"
+duration = "10 min"
+body = "02-process-dynamics-and-transfer-functions.md"
+
+[[lessons]]
+title = "Quiz: Process dynamics and transfer functions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a transfer function G(s) represent?"
+explanation = "G(s) = Y(s)/U(s) captures the dynamic input-output relationship in deviation variables."
+options = [
+  { text = "The steady-state cost of running a process" },
+  { text = "The ratio of output to input in the Laplace domain, describing how the output responds dynamically to the input", correct = true },
+  { text = "The number of pipes between two units" },
+  { text = "The chemical formula of the product" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is dead time (theta) especially troublesome for control?"
+explanation = "Pure delay means the controller is always acting on stale information - large theta forces slower, more cautious tuning."
+options = [
+  { text = "It increases the process gain" },
+  { text = "It delays the response, so feedback about a disturbance arrives late and the controller reacts behind the process", correct = true },
+  { text = "It has no effect on control" },
+  { text = "It makes the sensor cheaper" },
+]
+
+[[lessons.quiz]]
+prompt = "What three parameters define a first-order plus dead time (FOPDT) model?"
+explanation = "FOPDT is the workhorse identification model: K, tau, theta."
+options = [
+  { text = "Voltage, current, resistance" },
+  { text = "Process gain K, time constant tau, and dead time theta", correct = true },
+  { text = "Pressure, temperature, flow" },
+  { text = "Proportional, integral, derivative" },
+]
+
+[[lessons]]
+title = "First- and second-order process response"
+type = "text"
+duration = "11 min"
+body = "04-first-and-second-order-process-response.md"
+
+[[lessons]]
+title = "Quiz: First- and second-order process response"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "After a step change, how long until a first-order process reaches 63.2 percent of its final value?"
+explanation = "y(tau) = K*M*(1 - e^-1) = 0.632*K*M - reading tau off a step test."
+options = [
+  { text = "One time constant, tau", correct = true },
+  { text = "One dead time, theta" },
+  { text = "Five time constants" },
+  { text = "It reaches it instantly" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about a first-order step response is true?"
+explanation = "A single capacity only lags; overshoot needs second (or higher) order dynamics."
+options = [
+  { text = "It always overshoots the final value" },
+  { text = "It approaches the final value smoothly and never overshoots", correct = true },
+  { text = "It oscillates forever" },
+  { text = "It responds instantly with no lag" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a damping ratio zeta less than 1 produce?"
+explanation = "zeta < 1 is underdamped (rings); zeta = 1 critical; zeta > 1 overdamped."
+options = [
+  { text = "An overdamped, sluggish response" },
+  { text = "An underdamped response that overshoots and oscillates before settling", correct = true },
+  { text = "No response at all" },
+  { text = "A perfectly linear ramp" },
+]
+
+[[lessons]]
+title = "Measurement and instrumentation (flow, temperature, pressure, level)"
+type = "text"
+duration = "11 min"
+body = "06-measurement-and-instrumentation-flow-temperature-pressure-le.md"
+
+[[lessons]]
+title = "Quiz: Measurement and instrumentation (flow, temperature, pressure, level)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In an orifice-plate flow meter, how does volumetric flow Q relate to the differential pressure dP?"
+explanation = "Q = Cd*A*sqrt(2*dP/rho); the square-root law is why DP flow loses resolution at low flow."
+options = [
+  { text = "Q is proportional to dP" },
+  { text = "Q is proportional to the square root of dP", correct = true },
+  { text = "Q is inversely proportional to dP" },
+  { text = "Q does not depend on dP" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pair are common temperature-measuring elements?"
+explanation = "Thermocouples (Seebeck effect) and RTDs (resistance vs temperature) are the two workhorses; the others measure flow, level or pressure."
+options = [
+  { text = "Orifice plate and Coriolis meter" },
+  { text = "Thermocouple and RTD (Pt100)", correct = true },
+  { text = "Radar and ultrasonic" },
+  { text = "Capacitance and piezoresistive cells" },
+]
+
+[[lessons.quiz]]
+prompt = "For closed-loop control, why can repeatability matter more than absolute accuracy?"
+explanation = "The loop responds to deviations; a repeatable bias can be corrected, but a wandering (non-repeatable) reading destabilises control."
+options = [
+  { text = "Accuracy is never important" },
+  { text = "A consistently repeatable measurement can be trimmed or calibrated out, and control acts on changes, so consistency keeps the loop stable", correct = true },
+  { text = "Repeatability makes the sensor cheaper to buy" },
+  { text = "Because transmitters cannot be accurate" },
+]
+
+[[lessons]]
+title = "Feedback control and the control loop"
+type = "text"
+duration = "10 min"
+body = "08-feedback-control-and-the-control-loop.md"
+
+[[lessons]]
+title = "Quiz: Feedback control and the control loop"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is the control error defined?"
+explanation = "e(t) = SP - PV; the controller drives this error toward zero."
+options = [
+  { text = "Error equals process variable times setpoint" },
+  { text = "Error equals setpoint minus process variable", correct = true },
+  { text = "Error equals valve position minus flow" },
+  { text = "Error equals the disturbance magnitude" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the manipulated variable (MV) in a typical loop?"
+explanation = "The controller moves the MV (e.g. steam flow through a valve) to correct the PV."
+options = [
+  { text = "The setpoint the operator enters" },
+  { text = "The input the controller adjusts (via the final control element, usually a valve) to influence the PV", correct = true },
+  { text = "The disturbance entering the process" },
+  { text = "The historian record of past values" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must controller action (direct vs reverse acting) be set correctly?"
+explanation = "Action must match process and valve (fail-safe) so acting corrects, not worsens, the error."
+options = [
+  { text = "To choose the color of the faceplate" },
+  { text = "So that the controller's response reduces the error; the wrong action turns feedback into positive feedback and drives the loop unstable", correct = true },
+  { text = "It only affects the units displayed" },
+  { text = "It has no effect on stability" },
+]
+
+[[lessons]]
+title = "PID controllers and tuning"
+type = "text"
+duration = "12 min"
+body = "10-pid-controllers-and-tuning.md"
+
+[[lessons]]
+title = "Quiz: PID controllers and tuning"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which PID term eliminates steady-state offset?"
+explanation = "Integral action keeps accumulating error until PV equals SP, removing the offset that pure P leaves."
+options = [
+  { text = "Proportional" },
+  { text = "Integral", correct = true },
+  { text = "Derivative" },
+  { text = "None - offset cannot be removed" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main drawback of a pure proportional (P-only) controller?"
+explanation = "P alone balances at a nonzero error; integral action is needed to drive offset to zero."
+options = [
+  { text = "It always makes the loop unstable" },
+  { text = "It leaves a permanent steady-state offset from setpoint", correct = true },
+  { text = "It cannot respond to any error" },
+  { text = "It amplifies noise excessively" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is derivative action often filtered or omitted in practice?"
+explanation = "D amplifies noise; many loops run as PI, or filter the derivative."
+options = [
+  { text = "It removes offset too aggressively" },
+  { text = "It responds to the rate of change and is very sensitive to measurement noise, which it amplifies", correct = true },
+  { text = "It is illegal under ISA standards" },
+  { text = "It only works on flow loops" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a larger dead-time-to-time-constant (theta/tau) ratio affect tuning?"
+explanation = "More dead time relative to tau means slower, more cautious tuning to keep the loop stable."
+options = [
+  { text = "It allows a much higher controller gain" },
+  { text = "It forces a gentler, lower-gain controller because feedback arrives more delayed", correct = true },
+  { text = "It has no effect on tuning" },
+  { text = "It removes the need for integral action" },
+]
+
+[[lessons]]
+title = "Cascade, ratio and feedforward control"
+type = "text"
+duration = "11 min"
+body = "12-cascade-ratio-and-feedforward-control.md"
+
+[[lessons]]
+title = "Quiz: Cascade, ratio and feedforward control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In cascade control, what does the outer (primary) controller output?"
+explanation = "The primary sets the secondary's setpoint; the fast secondary loop moves the valve."
+options = [
+  { text = "The valve position directly" },
+  { text = "The setpoint for the inner (secondary) controller", correct = true },
+  { text = "The measured disturbance" },
+  { text = "The historian setpoint only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a key requirement for cascade control to help?"
+explanation = "A faster inner loop (roughly 3-5x) catches disturbances before they reach the primary variable."
+options = [
+  { text = "The inner loop must be much slower than the outer loop" },
+  { text = "The inner (secondary) loop must be significantly faster than the outer (primary) loop", correct = true },
+  { text = "Both loops must run at exactly the same speed" },
+  { text = "There must be no disturbances at all" },
+]
+
+[[lessons.quiz]]
+prompt = "How does feedforward control differ from feedback?"
+explanation = "Feedforward is proactive (needs a model); feedback is reactive but robust - so they are combined."
+options = [
+  { text = "Feedforward waits for an error to appear before acting" },
+  { text = "Feedforward measures the disturbance and acts before it affects the PV, whereas feedback reacts after an error appears", correct = true },
+  { text = "Feedforward ignores disturbances entirely" },
+  { text = "They are identical in behaviour" },
+]
+
+[[lessons]]
+title = "Advanced control (model predictive control)"
+type = "text"
+duration = "12 min"
+body = "14-advanced-control-model-predictive-control.md"
+
+[[lessons]]
+title = "Quiz: Advanced control (model predictive control)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What core capability defines model predictive control?"
+explanation = "MPC = model + prediction + constrained optimization each step."
+options = [
+  { text = "It uses no process model at all" },
+  { text = "It uses a dynamic model to predict future behaviour and optimizes control moves over a horizon subject to constraints", correct = true },
+  { text = "It only tunes a single PID gain" },
+  { text = "It replaces all sensors with cameras" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the 'receding horizon' principle in MPC?"
+explanation = "Applying only the first move and re-solving lets MPC correct for model error and new disturbances - feedback around prediction."
+options = [
+  { text = "Apply the entire computed move sequence and never re-solve" },
+  { text = "Compute an optimal sequence, apply only the first move, then measure and re-optimize at the next step", correct = true },
+  { text = "Ignore measurements once the horizon is set" },
+  { text = "Extend the horizon to infinity permanently" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is MPC especially valuable for multivariable, constrained units?"
+explanation = "Handling interaction and honoring constraints lets plants operate closer to optimal limits than independent PID loops."
+options = [
+  { text = "Because it needs no model or measurements" },
+  { text = "It coordinates many interacting inputs and outputs and can safely push the process against constraints, capturing the economic benefit near the limits", correct = true },
+  { text = "Because it is simpler to tune than a single PID" },
+  { text = "Because it eliminates the need for any feedback" },
+]
+
+[[lessons]]
+title = "Distributed control systems and Industry 4.0"
+type = "text"
+duration = "11 min"
+body = "16-distributed-control-systems-and-industry-4-0.md"
+
+[[lessons]]
+title = "Quiz: Distributed control systems and Industry 4.0"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a Distributed Control System (DCS)?"
+explanation = "Distributing control avoids a single point of failure and scales across the whole plant."
+options = [
+  { text = "A single PID controller on one valve" },
+  { text = "Control spread across many networked controllers, each handling a plant section, unified by a common network, HMI and historian", correct = true },
+  { text = "A spreadsheet of setpoints" },
+  { text = "The chemical reactor itself" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a Safety Instrumented System (SIS) kept independent of the control DCS?"
+explanation = "The SIS is a separate protection layer; sharing hardware with the DCS would defeat its purpose."
+options = [
+  { text = "To save money on wiring" },
+  { text = "So an independent layer can trip the process to a safe state even if the control system fails - a separation required by safety standards like IEC 61511", correct = true },
+  { text = "Because the DCS cannot read sensors" },
+  { text = "Independence has no safety benefit" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a 'soft sensor' in an Industry 4.0 context?"
+explanation = "Soft sensors predict a quantity that is expensive or slow to measure directly, from readily available measurements."
+options = [
+  { text = "A physical sensor made of soft plastic" },
+  { text = "A model that infers a hard-to-measure variable (like composition) from easy-to-measure ones using data or machine learning", correct = true },
+  { text = "A backup thermocouple" },
+  { text = "A valve with a rubber seat" },
+]
+
+[[lessons.quiz]]
+prompt = "What new risk does networking operational technology (OT) for Industry 4.0 introduce?"
+explanation = "Connectivity brings data value but also attack surface; OT cybersecurity becomes essential."
+options = [
+  { text = "Higher measurement accuracy" },
+  { text = "Cybersecurity exposure - connected OT must be defended with segmentation and standards like IEC 62443", correct = true },
+  { text = "Slower PID loops by law" },
+  { text = "The need to remove all sensors" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What do the three parameters of an FOPDT transfer function represent?"
+explanation = "FOPDT: K (how much), tau (how fast), theta (delay before response)."
+options = [
+  { text = "Proportional, integral, derivative gains" },
+  { text = "Process gain K, time constant tau, and dead time theta", correct = true },
+  { text = "Setpoint, process variable, error" },
+  { text = "Flow, temperature, pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "A first-order process reaches what fraction of its final value after one time constant?"
+explanation = "y(tau) = 0.632 of the total change; ~95 percent at 3*tau."
+options = [
+  { text = "About 63.2 percent", correct = true },
+  { text = "100 percent" },
+  { text = "About 5 percent" },
+  { text = "It overshoots to 120 percent" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a damping ratio zeta below 1 cause in a second-order response?"
+explanation = "zeta < 1 is underdamped - it rings; aggressive tuning can make a loop behave this way."
+options = [
+  { text = "A sluggish overdamped approach" },
+  { text = "Overshoot and oscillation before settling", correct = true },
+  { text = "No response at all" },
+  { text = "A permanent steady offset" },
+]
+
+[[lessons.quiz]]
+prompt = "In an orifice-plate flow meter, flow is proportional to what?"
+explanation = "Q = Cd*A*sqrt(2*dP/rho); the square-root law limits turndown at low flow."
+options = [
+  { text = "The differential pressure dP" },
+  { text = "The square root of the differential pressure dP", correct = true },
+  { text = "The square of the flow area" },
+  { text = "The fluid temperature only" },
+]
+
+[[lessons.quiz]]
+prompt = "How is control error defined and what drives it to zero?"
+explanation = "e = SP - PV; feedback moves the MV to reduce the error."
+options = [
+  { text = "Error = PV + SP; the disturbance drives it to zero" },
+  { text = "Error = SP - PV; the controller adjusts the manipulated variable to drive it toward zero", correct = true },
+  { text = "Error = valve position; the sensor drives it to zero" },
+  { text = "Error is always zero by design" },
+]
+
+[[lessons.quiz]]
+prompt = "Which PID term removes steady-state offset, and which adds damping?"
+explanation = "I eliminates offset (the past), D adds anticipation/damping (the future), P acts on the present."
+options = [
+  { text = "Proportional removes offset; integral adds damping" },
+  { text = "Integral removes offset; derivative adds damping", correct = true },
+  { text = "Derivative removes offset; proportional adds damping" },
+  { text = "None of the terms affect offset or damping" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the defining feature of cascade control?"
+explanation = "Cascade nests a fast secondary loop inside a slow primary to catch disturbances early (ratio and feedforward are different schemes)."
+options = [
+  { text = "Two independent valves controlled by one setpoint" },
+  { text = "A slow outer loop sets the setpoint of a faster inner loop, which acts on the valve", correct = true },
+  { text = "Holding two flows in a fixed ratio" },
+  { text = "Acting on a disturbance before it reaches the PV" },
+]
+
+[[lessons.quiz]]
+prompt = "How does feedforward control improve on feedback alone?"
+explanation = "Feedforward is proactive but model-dependent; feedback mops up the residual, so they pair well."
+options = [
+  { text = "It removes the need to measure the process variable" },
+  { text = "It measures a disturbance and acts before it affects the PV, rather than waiting for an error - usually combined with feedback", correct = true },
+  { text = "It makes the process respond instantly with no dynamics" },
+  { text = "It eliminates the need for any controller" },
+]
+
+[[lessons.quiz]]
+prompt = "What does model predictive control (MPC) do that single-loop PID cannot?"
+explanation = "MPC coordinates multivariable, constrained problems with a receding horizon - letting plants run near their limits."
+options = [
+  { text = "Run without any measurements" },
+  { text = "Use a dynamic model to predict and optimize moves for many interacting variables while explicitly respecting constraints", correct = true },
+  { text = "Eliminate the need for sensors and valves" },
+  { text = "Guarantee zero dead time in the process" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about a modern DCS and Industry 4.0 is correct?"
+explanation = "Distributed control plus an independent safety layer, with IIoT, digital twins and ML on top - and OT security as a real concern."
+options = [
+  { text = "A DCS is a single controller, and Industry 4.0 means removing all networking" },
+  { text = "A DCS distributes control across networked controllers, an independent SIS provides safety, and Industry 4.0 adds IIoT data, digital twins and machine learning (with new OT cybersecurity needs)", correct = true },
+  { text = "Industry 4.0 replaces all control loops with spreadsheets" },
+  { text = "A DCS and an SIS must always share the same hardware" },
+]

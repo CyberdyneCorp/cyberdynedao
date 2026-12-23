@@ -1,0 +1,116 @@
+title = "Concurrency & Parallelism — Advanced"
+description = "Massive parallelism on the GPU and beyond: the CUDA/SIMT model, the GPU memory hierarchy and coalescing, writing kernels, parallel scan and tiled reduction/matmul, lock-free programming, and multi-GPU/MPI. With runnable CUDA-index-mapping and parallel-scan labs."
+level = "Advanced"
+
+[[lessons]]
+title = "The GPU & the CUDA model"
+type = "text"
+duration = "12 min"
+body = "00-the-gpu-the-cuda-model.md"
+
+[[lessons]]
+title = "The GPU memory hierarchy"
+type = "text"
+duration = "11 min"
+body = "01-the-gpu-memory-hierarchy.md"
+
+[[lessons]]
+title = "CUDA thread indexing"
+type = "code"
+duration = "12 min"
+body = "02-cuda-thread-indexing.md"
+
+[[lessons]]
+title = "Writing a CUDA kernel"
+type = "text"
+duration = "11 min"
+body = "03-writing-a-cuda-kernel.md"
+
+[[lessons]]
+title = "Parallel prefix sum (scan)"
+type = "code"
+duration = "13 min"
+body = "04-parallel-prefix-sum-scan.md"
+
+[[lessons]]
+title = "Reduction & tiling on the GPU"
+type = "text"
+duration = "10 min"
+body = "05-reduction-tiling-on-the-gpu.md"
+
+[[lessons]]
+title = "Lock-free & wait-free programming"
+type = "text"
+duration = "10 min"
+body = "06-lock-free-wait-free-programming.md"
+
+[[lessons]]
+title = "Beyond one machine: multi-GPU, MPI & the landscape"
+type = "text"
+duration = "10 min"
+body = "07-beyond-one-machine-multi-gpu-mpi-the-landscape.md"
+
+[[lessons]]
+title = "Quiz: GPUs, CUDA & Massive Parallelism"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does SIMT (the CUDA execution model) mean?"
+explanation = "Single Instruction, Multiple Thread: one kernel over many threads, grouped into blocks/grids and executed 32-at-a-time as warps."
+options = [
+  { text = "You write a kernel for one thread; the GPU runs it across thousands of threads, executed in lockstep warps of 32", correct = true },
+  { text = "Each thread runs a different program" },
+  { text = "Only one thread runs at a time" },
+  { text = "It is the same as a CPU thread pool" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the GPU memory hierarchy the key to performance?"
+explanation = "GPU tuning is mostly memory movement: minimise host↔device copies, coalesce global access, and reuse data via shared memory."
+options = [
+  { text = "Feeding thousands of cores is the bottleneck; staging data into fast shared memory and coalescing global access keeps them fed", correct = true },
+  { text = "GPUs have no memory" },
+  { text = "Arithmetic is always the bottleneck" },
+  { text = "Memory speed is irrelevant on GPUs" },
+]
+
+[[lessons.quiz]]
+prompt = "What does each CUDA thread compute with idx = blockIdx*blockDim + threadIdx?"
+explanation = "It maps each thread to one element; neighbouring threads get neighbouring indices (coalesced), with 'if (idx < n)' guarding the tail."
+options = [
+  { text = "Its unique global index — which data element it processes — guarded by a boundary check", correct = true },
+  { text = "The total number of threads" },
+  { text = "The GPU temperature" },
+  { text = "A random number" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can a parallel prefix sum (scan) finish in log2(N) steps?"
+explanation = "Hillis-Steele scan does independent per-element adds at offsets 1,2,4,… → log2(N) parallel steps instead of N−1 sequential adds."
+options = [
+  { text = "At each step every element adds a neighbour an increasing offset back, and those additions are independent (parallel)", correct = true },
+  { text = "It only sums one element" },
+  { text = "It is actually sequential" },
+  { text = "Scan cannot be parallelised" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the ABA problem in lock-free programming?"
+explanation = "CAS only checks the value, not its history; A→B→A fools it. Tagged pointers / hazard pointers / epochs prevent it."
+options = [
+  { text = "A value changes A→B→A, so a CAS succeeds as if nothing changed even though state did — fixed with version tags or safe reclamation", correct = true },
+  { text = "A deadlock between two threads" },
+  { text = "Running out of GPU memory" },
+  { text = "A type of cache miss" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an all-reduce, and why does it matter for distributed training?"
+explanation = "All-reduce (MPI/NCCL) sums/averages each process's contribution and shares the result — the core op of data-parallel training."
+options = [
+  { text = "A collective that combines values from all processes and returns the result to everyone — used to average gradients across GPUs", correct = true },
+  { text = "A way to delete data" },
+  { text = "A single-threaded loop" },
+  { text = "A type of mutex" },
+]

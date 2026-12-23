@@ -1,0 +1,273 @@
+title = "ADMET & Toxicity Prediction — Advanced"
+description = "State-of-the-art toxicity and ADMET prediction. You'll cover cardiac hERG liability, hepatotoxicity and structural alerts, deep-learning models (graph neural nets, multitask, uncertainty), PBPK simulation, and how production in-silico ADMET pipelines integrate these to triage molecules before synthesis."
+level = "Advanced"
+
+[[lessons]]
+title = "hERG and cardiotoxicity prediction"
+type = "text"
+duration = "12 min"
+body = "00-herg-and-cardiotoxicity-prediction.md"
+
+[[lessons]]
+title = "Quiz: hERG and cardiotoxicity prediction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Blocking the hERG channel can lead to which dangerous outcome?"
+explanation = "hERG block prolongs cardiac repolarization, risking arrhythmia."
+options = [
+  { text = "QT prolongation and torsades de pointes", correct = true },
+  { text = "Increased solubility" },
+  { text = "Faster renal excretion" },
+  { text = "Stronger target binding" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the hERG safety margin usually expressed?"
+explanation = "Margins below about 30-fold raise cardiotoxicity concern."
+options = [
+  { text = "Ratio of hERG IC50 to free therapeutic concentration", correct = true },
+  { text = "Molecular weight over logP" },
+  { text = "Half-life times clearance" },
+  { text = "Number of rotatable bonds" },
+]
+
+[[lessons.quiz]]
+prompt = "Which property change commonly reduces hERG liability?"
+explanation = "hERG binds basic, lipophilic drugs; reducing these mitigates block."
+options = [
+  { text = "Lowering basicity (pKa) or lipophilicity", correct = true },
+  { text = "Increasing molecular weight" },
+  { text = "Adding more aromatic rings" },
+  { text = "Raising the number of H-bond donors only" },
+]
+
+[[lessons]]
+title = "Hepatotoxicity, mutagenicity and structural alerts"
+type = "text"
+duration = "12 min"
+body = "02-hepatotoxicity-mutagenicity-and-structural-alerts.md"
+
+[[lessons]]
+title = "Quiz: Hepatotoxicity, mutagenicity and structural alerts"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a key mechanism of drug-induced liver injury?"
+explanation = "Reactive metabolites covalently bind proteins/DNA, causing injury."
+options = [
+  { text = "Bioactivation to a reactive metabolite", correct = true },
+  { text = "Excess aqueous solubility" },
+  { text = "Strong target potency" },
+  { text = "Low molecular weight" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the regulatory standard test for mutagenicity?"
+explanation = "The Ames test is the standard for bacterial mutagenicity."
+options = [
+  { text = "The Ames bacterial reverse-mutation test", correct = true },
+  { text = "The Caco-2 assay" },
+  { text = "Equilibrium dialysis" },
+  { text = "PAMPA" },
+]
+
+[[lessons.quiz]]
+prompt = "How should structural alerts be interpreted?"
+explanation = "Many safe drugs contain alerting groups that are detoxified."
+options = [
+  { text = "Sensitive but not specific; they prioritize follow-up", correct = true },
+  { text = "As definitive proof a drug is toxic" },
+  { text = "As a measure of solubility" },
+  { text = "As irrelevant to safety" },
+]
+
+[[lessons]]
+title = "Deep learning for ADMET: graph nets, multitask, uncertainty"
+type = "text"
+duration = "13 min"
+body = "04-deep-learning-for-admet-graph-nets-multitask-uncertainty.md"
+
+[[lessons]]
+title = "Quiz: Deep learning for ADMET: graph nets, multitask, uncertainty"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a graph neural network represent a molecule?"
+explanation = "GNNs pass messages between neighbouring atoms to learn features."
+options = [
+  { text = "Atoms as nodes and bonds as edges with message passing", correct = true },
+  { text = "As a single scalar descriptor" },
+  { text = "As a fixed SMILES character count" },
+  { text = "As a 3D crystal lattice only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can multitask learning help data-poor ADMET endpoints?"
+explanation = "Sharing representations transfers signal from data-rich to data-poor tasks."
+options = [
+  { text = "Correlated tasks share a learned representation", correct = true },
+  { text = "It removes the need for any data" },
+  { text = "It guarantees zero error" },
+  { text = "It only works for one endpoint" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method gives calibrated prediction intervals with coverage guarantees?"
+explanation = "Conformal prediction provides intervals with formal coverage."
+options = [
+  { text = "Conformal prediction", correct = true },
+  { text = "Random splitting" },
+  { text = "One-hot encoding" },
+  { text = "Gradient descent alone" },
+]
+
+[[lessons]]
+title = "PBPK modelling: mechanistic whole-body simulation"
+type = "text"
+duration = "12 min"
+body = "06-pbpk-modelling-mechanistic-whole-body-simulation.md"
+
+[[lessons]]
+title = "Quiz: PBPK modelling: mechanistic whole-body simulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a PBPK model represent the body?"
+explanation = "PBPK uses organ compartments with mass-balance equations."
+options = [
+  { text = "Physiological compartments linked by blood flow", correct = true },
+  { text = "A single empirical regression line" },
+  { text = "A fixed lookup table of doses" },
+  { text = "Only the gut" },
+]
+
+[[lessons.quiz]]
+prompt = "A major advantage of PBPK is predicting:"
+explanation = "PBPK extrapolates to pediatric, impaired or interacting scenarios."
+options = [
+  { text = "Dosing for special populations and DDIs without new trials", correct = true },
+  { text = "The synthetic route to a molecule" },
+  { text = "The crystal structure of the target" },
+  { text = "The Tanimoto similarity of two drugs" },
+]
+
+[[lessons.quiz]]
+prompt = "What inputs does a PBPK model combine?"
+explanation = "Physiology data plus f_u, CL_int, P_app, logP drive the simulation."
+options = [
+  { text = "Physiology plus drug-specific ADMET parameters", correct = true },
+  { text = "Only the molecular weight" },
+  { text = "Only the SMILES string" },
+  { text = "Only clinical trial outcomes" },
+]
+
+[[lessons]]
+title = "In-silico ADMET pipelines and design triage"
+type = "text"
+duration = "12 min"
+body = "08-in-silico-admet-pipelines-and-design-triage.md"
+
+[[lessons]]
+title = "Quiz: In-silico ADMET pipelines and design triage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is multi-parameter optimization (MPO) in ADMET design?"
+explanation = "MPO scores balance many endpoints rather than pass/fail per axis."
+options = [
+  { text = "Combining endpoints into a single desirability that respects trade-offs", correct = true },
+  { text = "Optimizing only potency" },
+  { text = "Removing all filters" },
+  { text = "Ignoring toxicity endpoints" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes an in-silico ADMET pipeline trustworthy over time?"
+explanation = "Closing the loop with prospective validation keeps models honest."
+options = [
+  { text = "Tracking prospective accuracy as new assay data arrives", correct = true },
+  { text = "Never updating the models" },
+  { text = "Hiding the uncertainty" },
+  { text = "Using only one molecule for training" },
+]
+
+[[lessons.quiz]]
+prompt = "In the DMTA loop, when is ADMET prediction now applied?"
+explanation = "Predictions prioritize which molecules to make and test."
+options = [
+  { text = "Before synthesis, to triage designed molecules", correct = true },
+  { text = "Only after clinical trials" },
+  { text = "Only during manufacturing" },
+  { text = "Never, it is purely experimental" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The hERG channel carries which cardiac current?"
+explanation = "hERG conducts I_Kr, key to ventricular repolarization."
+options = [
+  { text = "The repolarizing potassium current I_Kr", correct = true },
+  { text = "The fast sodium current" },
+  { text = "The L-type calcium current" },
+  { text = "The pacemaker funny current" },
+]
+
+[[lessons.quiz]]
+prompt = "Under ICH M7, impurity mutagenicity can be assessed by:"
+explanation = "M7 allows an expert-rule plus a statistical QSAR in place of testing."
+options = [
+  { text = "Two complementary (Q)SAR systems", correct = true },
+  { text = "A single PBPK simulation" },
+  { text = "The Caco-2 assay" },
+  { text = "logP calculation alone" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a widely used directed message-passing model for ADMET?"
+explanation = "Chemprop is a strong D-MPNN baseline for molecular property prediction."
+options = [
+  { text = "Chemprop", correct = true },
+  { text = "BLAST" },
+  { text = "AlphaFold" },
+  { text = "Clustal" },
+]
+
+[[lessons.quiz]]
+prompt = "Which platform is an open-source PBPK tool?"
+explanation = "PK-Sim (Open Systems Pharmacology) is open-source PBPK software."
+options = [
+  { text = "PK-Sim / OSP", correct = true },
+  { text = "PyMOL" },
+  { text = "Excel only" },
+  { text = "ImageJ" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must ADMET predictions carry uncertainty estimates?"
+explanation = "Uncertainty tells chemists when to distrust a prediction."
+options = [
+  { text = "To flag molecules outside the applicability domain", correct = true },
+  { text = "To increase model size" },
+  { text = "To slow down inference" },
+  { text = "To avoid using any data" },
+]
+
+[[lessons.quiz]]
+prompt = "Benchmarks such as TDC and MoleculeNet provide:"
+explanation = "They standardize data and scaffold splits so methods compare fairly."
+options = [
+  { text = "Standardized ADMET datasets and splits for fair comparison", correct = true },
+  { text = "Patient clinical records" },
+  { text = "Synthetic chemistry recipes" },
+  { text = "Regulatory approval" },
+]

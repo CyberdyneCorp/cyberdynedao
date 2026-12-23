@@ -1,0 +1,304 @@
+title = "Optoelectronics & Photonics — Intermediate: Fibers & Optical Links"
+description = "Optical fibers and full optical links: step vs graded index and modes, fiber loss and dispersion, sources and detectors for comms and the link budget, optical modulation and detection, and passive/active components (WDM, isolators, EDFAs) - with dual MATLAB/Python, interactive plots, and a runnable dispersion / link-budget lab."
+level = "Intermediate"
+
+[[lessons]]
+title = "Optical fibers: modes and numerical aperture"
+type = "text"
+duration = "12 min"
+body = "00-optical-fibers-modes-and-numerical-aperture.md"
+
+[[lessons]]
+title = "Quiz: Optical fibers: modes and numerical aperture"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In an optical fiber, what traps light inside the core?"
+explanation = "The high-index core guides light by total internal reflection against the lower-index cladding."
+options = [
+  { text = "Diffraction off the cladding boundary" },
+  { text = "Total internal reflection at the core-cladding interface", correct = true },
+  { text = "Absorption by erbium ions" },
+  { text = "Avalanche multiplication" },
+]
+
+[[lessons.quiz]]
+prompt = "When the V-number is below 2.405, how many modes propagate?"
+explanation = "For V < 2.405 only one mode propagates, giving single-mode fiber with a tiny ~9 um core."
+options = [
+  { text = "Zero modes" },
+  { text = "Exactly one mode (single-mode fiber)", correct = true },
+  { text = "Two modes" },
+  { text = "Roughly V squared over two modes" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the numerical aperture (NA) of a fiber expressed?"
+explanation = "NA = sqrt(n_core^2 - n_clad^2) = sin(theta_max), the light-gathering acceptance cone."
+options = [
+  { text = "NA equals n_core times n_clad" },
+  { text = "NA equals the square root of n_core squared minus n_clad squared", correct = true },
+  { text = "NA equals 2 pi a over lambda" },
+  { text = "NA equals the difference of the indices divided by lambda" },
+]
+
+[[lessons]]
+title = "Fiber loss and dispersion"
+type = "text"
+duration = "12 min"
+body = "02-fiber-loss-and-dispersion.md"
+
+[[lessons]]
+title = "Quiz: Fiber loss and dispersion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Around which wavelength does modern silica fiber have its lowest loss (~0.2 dB/km)?"
+explanation = "The best low-loss window is around 1550 nm at ~0.2 dB/km, which is why long-haul systems live there."
+options = [
+  { text = "980 nm" },
+  { text = "1310 nm" },
+  { text = "1550 nm", correct = true },
+  { text = "850 nm" },
+]
+
+[[lessons.quiz]]
+prompt = "Which dispersion type occurs only in multimode fiber and is killed by going single-mode?"
+explanation = "Modal dispersion comes from different modes taking different path lengths; single-mode or graded-index removes it."
+options = [
+  { text = "Modal dispersion", correct = true },
+  { text = "Chromatic dispersion" },
+  { text = "Material absorption" },
+  { text = "Shot noise" },
+]
+
+[[lessons.quiz]]
+prompt = "A fiber rated at 500 MHz*km carries roughly what bandwidth over 2 km?"
+explanation = "The bandwidth-distance product is fixed: 500 MHz*km over 2 km gives about 250 MHz."
+options = [
+  { text = "500 MHz" },
+  { text = "1000 MHz" },
+  { text = "250 MHz", correct = true },
+  { text = "125 MHz" },
+]
+
+[[lessons]]
+title = "Sources and detectors for communications"
+type = "text"
+duration = "12 min"
+body = "04-sources-and-detectors-for-communications.md"
+
+[[lessons]]
+title = "Quiz: Sources and detectors for communications"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is a DFB laser preferred for long-haul DWDM links?"
+explanation = "A DFB laser builds a grating in so it emits one ultra-pure wavelength, ideal for packing WDM channels and fighting dispersion."
+options = [
+  { text = "It emits a broad ~50 nm spectrum" },
+  { text = "It emits a single, ultra-pure wavelength via a built-in grating", correct = true },
+  { text = "It has internal avalanche gain" },
+  { text = "It is the cheapest source available" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes an APD from a PIN photodiode?"
+explanation = "A high reverse bias makes each photo-electron trigger an avalanche, giving the APD internal gain (M of 10-100x)."
+options = [
+  { text = "The APD provides internal gain via avalanche multiplication", correct = true },
+  { text = "The APD emits light instead of detecting it" },
+  { text = "The PIN needs a very high reverse bias" },
+  { text = "The PIN has lower noise only at high power" },
+]
+
+[[lessons.quiz]]
+prompt = "In the link budget, what is the margin?"
+explanation = "Margin is P_rx minus the receiver sensitivity; keep a few dB spare for aging and repairs."
+options = [
+  { text = "The launch power minus the fiber loss only" },
+  { text = "The received power minus the receiver sensitivity", correct = true },
+  { text = "The connector loss plus the splice loss" },
+  { text = "The transmitter power minus the connector loss" },
+]
+
+[[lessons]]
+title = "Optical modulation and detection"
+type = "text"
+duration = "12 min"
+body = "06-optical-modulation-and-detection.md"
+
+[[lessons]]
+title = "Quiz: Optical modulation and detection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the main drawback of direct modulation of a laser?"
+explanation = "Turning a laser on/off fast smears its wavelength (chirp), worsening dispersion, so direct modulation suits shorter or slower links."
+options = [
+  { text = "It requires a separate Mach-Zehnder device" },
+  { text = "It cannot represent a 1 bit" },
+  { text = "Switching the drive current causes chirp that worsens dispersion", correct = true },
+  { text = "It eliminates all shot noise" },
+]
+
+[[lessons.quiz]]
+prompt = "In On-Off Keying (OOK), how does the detector photocurrent relate to optical power?"
+explanation = "The photocurrent follows the optical power as I = R*P, where R is the detector responsivity."
+options = [
+  { text = "I equals R times P, with R the responsivity", correct = true },
+  { text = "I equals P squared" },
+  { text = "I is independent of P" },
+  { text = "I equals the square root of P" },
+]
+
+[[lessons.quiz]]
+prompt = "Which noise source scales with the square root of the photocurrent?"
+explanation = "Shot noise arises because light arrives as discrete photons; it scales with the square root of the current."
+options = [
+  { text = "Thermal (Johnson) noise" },
+  { text = "Shot noise", correct = true },
+  { text = "Modal dispersion" },
+  { text = "Connector loss" },
+]
+
+[[lessons]]
+title = "Optical components: couplers, WDM, isolators and EDFAs"
+type = "text"
+duration = "11 min"
+body = "08-optical-components-couplers-wdm-isolators-and-edfas.md"
+
+[[lessons]]
+title = "Quiz: Optical components: couplers, WDM, isolators and EDFAs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does wavelength-division multiplexing (WDM) do?"
+explanation = "WDM sends independent channels at different wavelengths down a single fiber, multiplying its capacity."
+options = [
+  { text = "Sends many channels at different wavelengths down one fiber", correct = true },
+  { text = "Splits one fiber into many homes equally" },
+  { text = "Blocks reflections back into the laser" },
+  { text = "Converts the optical signal to electricity" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the function of an optical isolator?"
+explanation = "An isolator is a one-way valve for light, blocking reflections that would destabilize a laser."
+options = [
+  { text = "It amplifies all WDM channels at once" },
+  { text = "It passes the forward beam and blocks back-reflections", correct = true },
+  { text = "It splits one fiber into several" },
+  { text = "It separates colors at the receiver" },
+]
+
+[[lessons.quiz]]
+prompt = "How does an EDFA amplify a signal?"
+explanation = "A 980 or 1480 nm pump creates a population inversion in erbium-doped fiber; signal photons trigger stimulated emission and are amplified optically."
+options = [
+  { text = "By converting light to electricity and back" },
+  { text = "By pumping erbium-doped fiber so signal photons trigger stimulated emission", correct = true },
+  { text = "By using avalanche multiplication in a photodiode" },
+  { text = "By a 1:2 coupler that doubles the power" },
+]
+
+[[lessons]]
+title = "Lab: fiber pulse broadening and link budget"
+type = "code"
+duration = "13 min"
+body = "10-lab-fiber-pulse-broadening-and-link-budget.md"
+
+[[lessons]]
+title = "Quiz: Lab: fiber pulse broadening and link budget"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In Part A of the lab, how is the broadened pulse width computed?"
+explanation = "The lab uses width = sqrt(t0^2 + spread^2), where spread = D*L*dlam."
+options = [
+  { text = "As t0 plus D times L times dlam" },
+  { text = "As the square root of t0 squared plus spread squared", correct = true },
+  { text = "As D times L times dlam alone" },
+  { text = "As t0 times the distance" },
+]
+
+[[lessons.quiz]]
+prompt = "In Part B, how does the lab compute the maximum reach distance?"
+explanation = "reach = (Ptx - conn - sens) / alpha is the distance where received power equals the sensitivity."
+options = [
+  { text = "(Ptx - conn - sens) / alpha", correct = true },
+  { text = "Ptx times alpha minus sens" },
+  { text = "(Ptx + sens) / conn" },
+  { text = "alpha times L plus conn" },
+]
+
+[[lessons.quiz]]
+prompt = "Per the lab comments, what happens if you lower dlam to 0.01 nm (a DFB laser)?"
+explanation = "A narrow DFB linewidth (dlam = 0.01 nm) makes the chromatic-dispersion broadening nearly vanish."
+options = [
+  { text = "The link budget margin disappears" },
+  { text = "Dispersion broadening nearly vanishes", correct = true },
+  { text = "The fiber loss alpha doubles" },
+  { text = "The maximum reach drops to zero" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which condition produces a single-mode fiber?"
+explanation = "Single-mode propagation requires V < 2.405, achieved with a tiny ~9 um core."
+options = [
+  { text = "V-number above 10" },
+  { text = "V-number below 2.405", correct = true },
+  { text = "A 50-62.5 um core" },
+  { text = "A graded-index profile only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the 1550 nm window combined with EDFAs key to transoceanic links?"
+explanation = "The ~0.2 dB/km loss at 1550 nm plus EDFA optical gain across that band let one fiber span oceans without electrical repeaters."
+options = [
+  { text = "1550 nm has the lowest loss and EDFAs amplify all WDM channels optically there", correct = true },
+  { text = "1550 nm eliminates modal dispersion in multimode fiber" },
+  { text = "EDFAs convert the signal to electricity for regeneration" },
+  { text = "1550 nm needs no link budget" },
+]
+
+[[lessons.quiz]]
+prompt = "An external Mach-Zehnder modulator is preferred over direct modulation because it"
+explanation = "External modulation keeps a clean narrow CW line and gates it separately, giving low chirp suited to long-haul high-speed links."
+options = [
+  { text = "provides internal avalanche gain" },
+  { text = "keeps the laser running steadily with low chirp for long-haul high-speed", correct = true },
+  { text = "removes the need for a detector" },
+  { text = "increases the source linewidth" },
+]
+
+[[lessons.quiz]]
+prompt = "For a link with Ptx = 0 dBm, alpha = 0.22 dB/km over 80 km, and 2 dB connector loss, what is the received power?"
+explanation = "Prx = 0 - 0.22*80 - 2 = -19.6 dBm, comfortably above a -28 dBm sensitivity."
+options = [
+  { text = "-17.6 dBm" },
+  { text = "-19.6 dBm", correct = true },
+  { text = "-2 dBm" },
+  { text = "-28 dBm" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pairing of detector and noise source is correct?"
+explanation = "The APD provides internal avalanche gain, and shot noise (from discrete photon arrival) scales with the square root of the photocurrent."
+options = [
+  { text = "APD has internal gain; shot noise scales with sqrt of current", correct = true },
+  { text = "PIN has avalanche gain; thermal noise scales with sqrt of current" },
+  { text = "APD emits light; shot noise is from the load resistor" },
+  { text = "PIN provides 10-100x gain; chromatic dispersion adds noise" },
+]

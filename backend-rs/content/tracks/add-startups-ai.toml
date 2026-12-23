@@ -1,0 +1,16 @@
+extends = "computer-engineering"
+
+[[modules]]
+slug = "startups-in-the-age-of-ai"
+title = "Startups in the Age of AI"
+category = "Entrepreneurship"
+level = "Beginner"
+duration = "14 hr"
+icon = "🚀"
+description = "The Y Combinator Startup School playbook: ideas, co-founders, building with AI, launching, first customers, pricing, metrics and fundraising."
+topics = ["Startup Ideas", "Co-Founders & Equity", "Building with AI", "Launch & First Customers", "Pricing & Sales", "Metrics & Fundraising"]
+courseSlugs = ["startups-in-the-age-of-ai"]
+
+[modules.translations.pt-BR]
+title = "Startups na Era da IA"
+description = "O playbook da Startup School do Y Combinator: ideias, cofundadores, construção com IA, lançamento, primeiros clientes, precificação, métricas e captação de investimento."

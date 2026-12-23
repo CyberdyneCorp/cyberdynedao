@@ -1,0 +1,314 @@
+title = "Analytical & Instrumental Chemistry — Advanced"
+description = "State-of-the-art instrumental analysis and the data it produces: mass spectrometry from ionisation to the mass spectrum, hyphenated LC-MS/MS and quantitation, the physics and chemistry of NMR, and how these platforms generate metabolomics and proteomics datasets analysed with chemometrics and machine learning. Equations, pipelines and spectra throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "Mass spectrometry: ionisation & the mass spectrum"
+type = "text"
+duration = "12 min"
+body = "00-mass-spectrometry-ionisation-the-mass-spectrum.md"
+
+[[lessons]]
+title = "Quiz: Mass spectrometry: ionisation & the mass spectrum"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A mass spectrometer separates ions according to their:"
+explanation = "Ions are separated by m/z; intensity vs m/z gives the spectrum."
+options = [
+  { text = "mass-to-charge ratio m/z", correct = true },
+  { text = "boiling point" },
+  { text = "absorbance" },
+  { text = "pH" },
+]
+
+[[lessons.quiz]]
+prompt = "Electrospray (ESI) and MALDI are examples of:"
+explanation = "Soft methods transfer intact molecules; EI is the hard, fragmenting method."
+options = [
+  { text = "soft ionisation that preserves intact biomolecules", correct = true },
+  { text = "hard ionisation that always fragments analytes" },
+  { text = "chromatographic detectors" },
+  { text = "reference electrodes" },
+]
+
+[[lessons.quiz]]
+prompt = "Resolving power R = m/delta_m determines whether the instrument can:"
+explanation = "High R (Orbitrap, TOF) resolves close masses and enables formula assignment."
+options = [
+  { text = "distinguish two near-isobaric ions", correct = true },
+  { text = "change the pH" },
+  { text = "set the scan rate" },
+  { text = "increase the path length" },
+]
+
+[[lessons]]
+title = "Tandem MS & hyphenated LC-MS/MS"
+type = "text"
+duration = "12 min"
+body = "02-tandem-ms-hyphenated-lc-ms-ms.md"
+
+[[lessons]]
+title = "Quiz: Tandem MS & hyphenated LC-MS/MS"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In tandem MS (MS/MS), the sequence is:"
+explanation = "MS/MS isolates a precursor, fragments it (CID), and analyses the products."
+options = [
+  { text = "select a precursor, fragment it, then scan product ions", correct = true },
+  { text = "scan products, then select a precursor" },
+  { text = "measure absorbance, then current" },
+  { text = "dilute, then weigh" },
+]
+
+[[lessons.quiz]]
+prompt = "Multiple reaction monitoring (MRM) on a triple quadrupole gives:"
+explanation = "MRM records a chosen precursor->product transition, suppressing background."
+options = [
+  { text = "very low detection limits by recording a specific transition", correct = true },
+  { text = "a full untargeted survey of all ions" },
+  { text = "the NMR chemical shift" },
+  { text = "the pH of the eluent" },
+]
+
+[[lessons.quiz]]
+prompt = "A stable-isotope-labelled internal standard improves quantitation because it:"
+explanation = "A 13C/15N analogue behaves identically, correcting ion suppression."
+options = [
+  { text = "co-elutes and ionises identically, correcting matrix effects", correct = true },
+  { text = "has a completely different retention time" },
+  { text = "changes the column chemistry" },
+  { text = "eliminates the need for the mass analyzer" },
+]
+
+[[lessons]]
+title = "Nuclear magnetic resonance spectroscopy"
+type = "text"
+duration = "12 min"
+body = "04-nuclear-magnetic-resonance-spectroscopy.md"
+
+[[lessons]]
+title = "Quiz: Nuclear magnetic resonance spectroscopy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Larmor frequency of an NMR-active nucleus is proportional to:"
+explanation = "nu = (gamma/2pi) B0; resonance frequency scales with field strength."
+options = [
+  { text = "the static magnetic field B0", correct = true },
+  { text = "the sample concentration" },
+  { text = "the pH" },
+  { text = "the column length" },
+]
+
+[[lessons.quiz]]
+prompt = "The NMR spectrum is obtained from the free induction decay by:"
+explanation = "The time-domain FID is Fourier-transformed into the frequency spectrum."
+options = [
+  { text = "a Fourier transform", correct = true },
+  { text = "a calibration curve" },
+  { text = "a titration" },
+  { text = "a dilution" },
+]
+
+[[lessons.quiz]]
+prompt = "Chemical shift is reported in ppm so that it is:"
+explanation = "Normalising by spectrometer frequency makes delta field-independent."
+options = [
+  { text = "independent of the spectrometer field strength", correct = true },
+  { text = "equal to the molar mass" },
+  { text = "proportional to concentration" },
+  { text = "the same as the coupling constant J" },
+]
+
+[[lessons]]
+title = "Generating omics data: metabolomics & proteomics"
+type = "text"
+duration = "12 min"
+body = "06-generating-omics-data-metabolomics-proteomics.md"
+
+[[lessons]]
+title = "Quiz: Generating omics data: metabolomics & proteomics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Shotgun proteomics typically digests proteins into peptides using:"
+explanation = "Trypsin cleaves proteins into peptides for nano-LC-MS/MS analysis."
+options = [
+  { text = "trypsin", correct = true },
+  { text = "hydrochloric acid only" },
+  { text = "acetonitrile" },
+  { text = "a glass electrode" },
+]
+
+[[lessons.quiz]]
+prompt = "Omics feature matrices are described as 'large p, small n' meaning:"
+explanation = "Thousands of features but few samples is the hallmark omics regime."
+options = [
+  { text = "many more features than samples", correct = true },
+  { text = "many more samples than features" },
+  { text = "equal features and samples" },
+  { text = "no features at all" },
+]
+
+[[lessons.quiz]]
+prompt = "With thousands of features tested at once, the main statistical danger is:"
+explanation = "Multiple testing inflates false positives; FDR control (e.g. BH) is needed."
+options = [
+  { text = "false positives from multiple testing", correct = true },
+  { text = "too few significant figures" },
+  { text = "excessive path length" },
+  { text = "low pH" },
+]
+
+[[lessons]]
+title = "Chemometrics & machine learning for analytical data"
+type = "text"
+duration = "12 min"
+body = "08-chemometrics-machine-learning-for-analytical-data.md"
+
+[[lessons]]
+title = "Quiz: Chemometrics & machine learning for analytical data"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Principal component analysis (PCA) finds directions that maximise:"
+explanation = "PCA is unsupervised, maximising variance; PLS maximises covariance with y."
+options = [
+  { text = "variance in the data", correct = true },
+  { text = "covariance with the response" },
+  { text = "the molar mass" },
+  { text = "the retention time" },
+]
+
+[[lessons.quiz]]
+prompt = "Partial least squares (PLS) differs from PCA because it:"
+explanation = "PLS is supervised, building latent variables relevant to prediction."
+options = [
+  { text = "finds components that maximise covariance with the response", correct = true },
+  { text = "ignores the response variable" },
+  { text = "requires a mass spectrometer" },
+  { text = "only works on a single variable" },
+]
+
+[[lessons.quiz]]
+prompt = "The cardinal rule for modelling 'large p, small n' data is:"
+explanation = "Flexible models overfit; rigorous validation prevents confident nonsense."
+options = [
+  { text = "honest validation (nested CV, held-out test, permutation tests)", correct = true },
+  { text = "use as many components as features" },
+  { text = "never split the data" },
+  { text = "report only the training accuracy" },
+]
+
+[[lessons]]
+title = "Validation, QA/QC & reproducibility"
+type = "text"
+duration = "11 min"
+body = "10-validation-qa-qc-reproducibility.md"
+
+[[lessons]]
+title = "Quiz: Validation, QA/QC & reproducibility"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which is NOT a standard method-validation figure of merit?"
+explanation = "Validation covers accuracy, precision, linearity, LOD/LOQ, selectivity, robustness."
+options = [
+  { text = "brand of the manufacturer", correct = true },
+  { text = "accuracy" },
+  { text = "precision" },
+  { text = "limit of detection" },
+]
+
+[[lessons.quiz]]
+prompt = "On a control chart, a check standard beyond +/- 3 sigma usually means:"
+explanation = "The +/- 3 sigma action limit flags loss of control requiring action."
+options = [
+  { text = "the method is out of control and should be investigated", correct = true },
+  { text = "the result is perfectly fine" },
+  { text = "the molar mass changed" },
+  { text = "a new wavelength is needed" },
+]
+
+[[lessons.quiz]]
+prompt = "Reproducibility of omics/ML results is best supported by:"
+explanation = "Open data/code, batch correction and external validation underpin reproducibility."
+options = [
+  { text = "sharing raw data and code with independent-cohort validation", correct = true },
+  { text = "reporting only the best-performing fold" },
+  { text = "hiding the preprocessing steps" },
+  { text = "using a single sample" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "High-resolution accurate-mass measurement (a few ppm) is valuable because it:"
+explanation = "Accurate mass narrows candidate formulae for identification."
+options = [
+  { text = "helps assign molecular formulae", correct = true },
+  { text = "removes the need for chromatography" },
+  { text = "sets the pH" },
+  { text = "increases the scan rate only" },
+]
+
+[[lessons.quiz]]
+prompt = "Untargeted (full-scan DDA/DIA) acquisition is used primarily for:"
+explanation = "Untargeted scans catalogue many features; MRM is for targeted quantitation."
+options = [
+  { text = "discovery of unknown features", correct = true },
+  { text = "the lowest-possible targeted detection limits" },
+  { text = "measuring pH" },
+  { text = "calibrating a glass electrode" },
+]
+
+[[lessons.quiz]]
+prompt = "In an NMR spectrum, the peak integral is proportional to:"
+explanation = "Integrals count equivalent nuclei, making NMR inherently quantitative."
+options = [
+  { text = "the number of equivalent nuclei", correct = true },
+  { text = "the spectrometer field strength" },
+  { text = "the column length" },
+  { text = "the pH" },
+]
+
+[[lessons.quiz]]
+prompt = "Benjamini-Hochberg correction is applied in omics to control the:"
+explanation = "BH limits the expected proportion of false positives among discoveries."
+options = [
+  { text = "false discovery rate across many tests", correct = true },
+  { text = "retention factor" },
+  { text = "molar absorptivity" },
+  { text = "Larmor frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Deep learning is increasingly used in analytical chemistry to:"
+explanation = "CNNs/transformers learn from raw data and predict fragmentation, RT and shifts."
+options = [
+  { text = "predict spectra and learn features from raw chromatograms/spectra", correct = true },
+  { text = "replace the need for any sample" },
+  { text = "eliminate calibration entirely" },
+  { text = "set the oven temperature only" },
+]
+
+[[lessons.quiz]]
+prompt = "What separates a publishable analytical signal from an irreproducible artefact?"
+explanation = "Rigorous QA/QC and external validation are what make results trustworthy."
+options = [
+  { text = "disciplined QA/QC, reported uncertainty and independent validation", correct = true },
+  { text = "using the most expensive instrument" },
+  { text = "reporting more significant figures" },
+  { text = "avoiding any blanks or controls" },
+]

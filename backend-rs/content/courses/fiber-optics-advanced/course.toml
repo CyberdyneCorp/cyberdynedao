@@ -1,0 +1,314 @@
+title = "Optical Fiber Communications — Advanced"
+description = "Modern optical networks: wavelength-division multiplexing (WDM/DWDM), optical amplifiers (EDFA, Raman), coherent detection and DSP, fiber nonlinearities (SPM, XPM, FWM), passive optical networks (PON/FTTH) for access, and a worked long-haul and datacenter system-design example. The technologies behind the global backbone, with interactive plots and network diagrams."
+level = "Advanced"
+
+[[lessons]]
+title = "Wavelength-division multiplexing (WDM/DWDM)"
+type = "text"
+duration = "12 min"
+body = "00-wavelength-division-multiplexing-wdm-dwdm.md"
+
+[[lessons]]
+title = "Quiz: Wavelength-division multiplexing (WDM/DWDM)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does WDM do on a single fiber?"
+explanation = "WDM multiplexes several wavelengths onto one fiber, each carrying an independent channel."
+options = [
+  { text = "Sends one channel at the maximum possible power" },
+  { text = "Carries many independent channels, each on a different wavelength", correct = true },
+  { text = "Converts the optical signal to electrical at every span" },
+  { text = "Splits one signal among many homes" },
+]
+
+[[lessons.quiz]]
+prompt = "How does DWDM differ from CWDM?"
+explanation = "DWDM packs many closely spaced channels on the ITU grid; CWDM is coarse with wide 20 nm spacing."
+options = [
+  { text = "DWDM uses wide 20 nm spacing and no temperature control" },
+  { text = "DWDM uses tight ITU-grid spacing (e.g. 50/100 GHz), packing dozens to 100+ channels", correct = true },
+  { text = "DWDM carries only a single wavelength" },
+  { text = "DWDM works only with multi-mode fiber" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a ROADM do in a DWDM network?"
+explanation = "A ROADM adds, drops and routes individual wavelengths optically, without electronic conversion."
+options = [
+  { text = "Amplifies all channels at once" },
+  { text = "Routes individual wavelengths through a mesh without converting to electronics", correct = true },
+  { text = "Generates the local oscillator for coherent receivers" },
+  { text = "Splits one wavelength among many subscribers" },
+]
+
+[[lessons]]
+title = "Optical amplifiers: EDFA & Raman"
+type = "text"
+duration = "12 min"
+body = "02-optical-amplifiers-edfa-raman.md"
+
+[[lessons]]
+title = "Quiz: Optical amplifiers: EDFA & Raman"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What key advantage do optical amplifiers have over electrical repeaters?"
+explanation = "An optical amplifier boosts every wavelength at once optically, unlike per-channel electrical repeaters."
+options = [
+  { text = "They regenerate each channel digitally" },
+  { text = "They amplify all WDM channels together in the optical domain", correct = true },
+  { text = "They remove all noise from the signal" },
+  { text = "They eliminate chromatic dispersion" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the EDFA so well matched to DWDM long-haul systems?"
+explanation = "The EDFA provides high gain across the 1530-1565 nm C-band, the DWDM operating band."
+options = [
+  { text = "It amplifies across the C-band, exactly the DWDM band, with high gain", correct = true },
+  { text = "It works only at 850 nm" },
+  { text = "It adds no noise at all" },
+  { text = "It converts wavelengths to a single channel" },
+]
+
+[[lessons.quiz]]
+prompt = "What does each EDFA add that degrades the chain's OSNR?"
+explanation = "Every EDFA injects ASE noise, so OSNR degrades step by step along the amplifier chain."
+options = [
+  { text = "Chromatic dispersion" },
+  { text = "Amplified spontaneous emission (ASE) noise", correct = true },
+  { text = "Modal dispersion" },
+  { text = "Connector loss" },
+]
+
+[[lessons]]
+title = "Coherent optical communication & DSP"
+type = "text"
+duration = "13 min"
+body = "04-coherent-optical-communication-dsp.md"
+
+[[lessons]]
+title = "Quiz: Coherent optical communication & DSP"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does coherent detection recover that IM-DD discards?"
+explanation = "Mixing with a local oscillator recovers amplitude and phase on both polarizations."
+options = [
+  { text = "Only the optical power" },
+  { text = "The full complex field: amplitude and phase on both polarizations", correct = true },
+  { text = "Only the wavelength" },
+  { text = "Only the bit rate" },
+]
+
+[[lessons.quiz]]
+prompt = "Because the coherent receiver has the full field, what can the DSP do?"
+explanation = "DSP can undo CD and PMD and track laser phase noise, replacing optical dispersion compensation."
+options = [
+  { text = "Eliminate fiber attenuation" },
+  { text = "Equalize chromatic dispersion and PMD and recover carrier phase numerically", correct = true },
+  { text = "Increase the launch power automatically" },
+  { text = "Remove the need for any laser" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does higher-order QAM (e.g. 64-QAM) require a higher OSNR?"
+explanation = "Packing more points crowds the constellation, so a higher OSNR is needed to keep them separable."
+options = [
+  { text = "Because it uses more fiber" },
+  { text = "Because its constellation points sit closer together, so noise flips them more easily", correct = true },
+  { text = "Because it lowers the bit rate" },
+  { text = "Because it removes polarization multiplexing" },
+]
+
+[[lessons]]
+title = "Nonlinear effects: SPM, XPM & FWM"
+type = "text"
+duration = "12 min"
+body = "06-nonlinear-effects-spm-xpm-fwm.md"
+
+[[lessons]]
+title = "Quiz: Nonlinear effects: SPM, XPM & FWM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Fiber nonlinearity arises because the refractive index depends on what?"
+explanation = "The Kerr effect makes the index intensity-dependent, the root of SPM, XPM and FWM."
+options = [
+  { text = "Temperature only" },
+  { text = "Optical intensity (the Kerr effect, n = n0 + n2*I)", correct = true },
+  { text = "Fiber colour" },
+  { text = "Connector type" },
+]
+
+[[lessons.quiz]]
+prompt = "Which nonlinear effect generates new tones that land on other channels as crosstalk?"
+explanation = "FWM mixes wavelengths to create new tones (fi + fj - fk) that interfere with other channels."
+options = [
+  { text = "Self-phase modulation (SPM)" },
+  { text = "Cross-phase modulation (XPM)" },
+  { text = "Four-wave mixing (FWM)", correct = true },
+  { text = "Rayleigh scattering" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is there an optimal launch power per channel rather than just turning the laser up?"
+explanation = "Low power is noise-limited and high power is nonlinearity-limited, giving a U-shaped penalty with an optimum."
+options = [
+  { text = "Because more power always improves performance" },
+  { text = "Too little power means noise/OSNR dominates; too much triggers nonlinear penalties, so total penalty is U-shaped", correct = true },
+  { text = "Because launch power has no effect on performance" },
+  { text = "Because attenuation increases with power" },
+]
+
+[[lessons]]
+title = "Passive optical networks (PON) & FTTH access"
+type = "text"
+duration = "11 min"
+body = "08-passive-optical-networks-pon-ftth-access.md"
+
+[[lessons]]
+title = "Quiz: Passive optical networks (PON) & FTTH access"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What makes a PON 'passive'?"
+explanation = "A passive splitter (no power, no electronics) fans one feeder fiber out to many subscribers."
+options = [
+  { text = "It uses no fiber" },
+  { text = "It splits the signal with a passive optical splitter that needs no power or electronics", correct = true },
+  { text = "It carries no upstream traffic" },
+  { text = "It uses only electrical repeaters" },
+]
+
+[[lessons.quiz]]
+prompt = "How do multiple ONTs share the upstream wavelength without colliding?"
+explanation = "Upstream is shared by TDMA: the OLT schedules time slots so ONT bursts do not collide."
+options = [
+  { text = "Each broadcasts continuously" },
+  { text = "By TDMA, with the OLT granting each ONT a time slot", correct = true },
+  { text = "By using a different fiber each" },
+  { text = "By coherent detection only" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how much loss does a 1:N optical splitter impose?"
+explanation = "Splitting divides the light, costing about 10*log10(N) dB, which caps the split ratio and reach."
+options = [
+  { text = "Zero, since it is passive" },
+  { text = "About 10*log10(N) dB", correct = true },
+  { text = "Exactly N dB" },
+  { text = "It adds gain, not loss" },
+]
+
+[[lessons]]
+title = "System design: long-haul & datacenter examples"
+type = "text"
+duration = "12 min"
+body = "10-system-design-long-haul-datacenter-examples.md"
+
+[[lessons]]
+title = "Quiz: System design: long-haul & datacenter examples"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a 1500 km long-haul DWDM link, which technology set is appropriate?"
+explanation = "Long-haul uses C-band SMF, periodic EDFAs, and coherent/DSP/FEC to close both OSNR and dispersion budgets."
+options = [
+  { text = "MMF at 850 nm with IM-DD and no amplifiers" },
+  { text = "C-band SMF with EDFAs every ~80 km plus coherent detection, DSP and FEC", correct = true },
+  { text = "Plastic fiber with LEDs" },
+  { text = "A single unamplified span" },
+]
+
+[[lessons.quiz]]
+prompt = "What dominates the design of a short datacenter interconnect?"
+explanation = "Over hundreds of metres to a few km, dispersion is negligible; cost and power per bit drive IM-DD/PAM4 choices."
+options = [
+  { text = "Maximizing reach with coherent optics" },
+  { text = "Cost and power per bit, favouring cheap IM-DD with PAM4", correct = true },
+  { text = "Chromatic dispersion compensation" },
+  { text = "Raman amplification" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the common discipline behind both design examples?"
+explanation = "Both regimes sum gains and losses, verify worst-case margin, and choose the lowest-cost technology that closes the budgets."
+options = [
+  { text = "Always use the most expensive components" },
+  { text = "List every gain and loss, confirm the worst case still has margin, then pick the cheapest technology that closes both budgets", correct = true },
+  { text = "Ignore the power budget for short links" },
+  { text = "Use coherent detection everywhere" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the primary benefit of DWDM on a single fiber?"
+explanation = "DWDM packs many closely spaced channels onto one fiber, scaling capacity into the tens of Tb/s."
+options = [
+  { text = "Lower attenuation per kilometre" },
+  { text = "Multiplying capacity by carrying dozens to 100+ wavelength channels", correct = true },
+  { text = "Eliminating the need for any receiver" },
+  { text = "Removing all dispersion" },
+]
+
+[[lessons.quiz]]
+prompt = "Why did the EDFA revolutionise long-haul transmission?"
+explanation = "The EDFA boosts every C-band wavelength at once optically, replacing per-channel electrical repeaters."
+options = [
+  { text = "It detects and retimes each channel electrically" },
+  { text = "It amplifies all C-band DWDM channels together in the optical domain", correct = true },
+  { text = "It removes ASE noise from the link" },
+  { text = "It works only with multi-mode fiber" },
+]
+
+[[lessons.quiz]]
+prompt = "What capability does coherent detection plus DSP add over IM-DD?"
+explanation = "Coherent + DSP recovers the full field for high-order QAM and undoes CD/PMD numerically."
+options = [
+  { text = "It lowers the laser cost to near zero" },
+  { text = "It recovers amplitude and phase (enabling QAM) and equalizes dispersion/PMD in software", correct = true },
+  { text = "It removes the need for optical amplifiers" },
+  { text = "It eliminates fiber nonlinearity" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about launch power and nonlinearity is correct?"
+explanation = "Total penalty is U-shaped; nonlinearity sets an upper bound on usable launch power."
+options = [
+  { text = "Higher launch power always improves OSNR with no penalty" },
+  { text = "There is an optimum: too little power is noise-limited, too much triggers nonlinear penalties", correct = true },
+  { text = "Nonlinearity only matters in multi-mode fiber" },
+  { text = "Launch power has no effect on a DWDM line" },
+]
+
+[[lessons.quiz]]
+prompt = "In a PON, how is downstream traffic delivered to the ONTs?"
+explanation = "Downstream is a broadcast on one wavelength; each ONT filters out its own encrypted packets."
+options = [
+  { text = "Each ONT gets a dedicated fiber" },
+  { text = "The OLT broadcasts to all ONTs, which select their own (encrypted) packets", correct = true },
+  { text = "Upstream TDMA is used for downstream too" },
+  { text = "Coherent detection separates the homes" },
+]
+
+[[lessons.quiz]]
+prompt = "What single discipline closes both long-haul and datacenter link designs?"
+explanation = "Both designs reduce to closing the power and dispersion/OSNR budgets with margin at lowest cost."
+options = [
+  { text = "Maximizing bit rate regardless of cost" },
+  { text = "Summing all gains and losses, ensuring worst-case margin, and choosing the cheapest technology that closes the budgets", correct = true },
+  { text = "Always adding more amplifiers" },
+  { text = "Ignoring receiver sensitivity" },
+]

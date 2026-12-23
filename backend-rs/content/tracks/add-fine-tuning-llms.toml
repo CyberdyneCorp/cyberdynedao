@@ -1,0 +1,24 @@
+extends = "computer-engineering"
+
+[[modules]]
+slug = "fine-tuning-llms"
+title = "Fine-Tuning LLMs"
+category = "AI & Data"
+level = "Intermediate"
+duration = "3 hr"
+icon = "🎯"
+description = "Fine-tune models from the ground up: start with a small neural network in PyTorch, then scale to LLMs with transfer learning, LoRA and QLoRA, instruction-tuning data, evaluation and deployment - plus practitioner video lessons with summaries and mindmaps."
+topics = ["PyTorch fine-tuning", "LoRA & QLoRA", "Instruction tuning", "Evaluation & deployment"]
+courseSlugs = ["fine-tuning-llms"]
+
+[modules.translations.pt-BR]
+title = "Fine-Tuning de LLMs"
+description = "Faca fine-tuning do zero: comece com uma pequena rede neural em PyTorch e depois escale para LLMs com transfer learning, LoRA e QLoRA, dados de instruction tuning, avaliacao e implantacao - mais licoes em video de profissionais com resumos e mapas mentais."
+
+[modules.translations.es]
+title = "Fine-Tuning de LLMs"
+description = "Haz fine-tuning desde cero: empieza con una pequena red neuronal en PyTorch y luego escala a LLMs con transfer learning, LoRA y QLoRA, datos de instruction tuning, evaluacion y despliegue - mas lecciones en video de profesionales con resumenes y mapas mentales."
+
+[modules.translations.fr]
+title = "Fine-Tuning des LLM"
+description = "Faites du fine-tuning depuis zero : commencez par un petit reseau de neurones en PyTorch, puis passez aux LLM avec le transfer learning, LoRA et QLoRA, les donnees d'instruction tuning, l'evaluation et le deploiement - avec des lecons video de praticiens accompagnees de resumes et de cartes mentales."

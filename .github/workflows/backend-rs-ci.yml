@@ -1,0 +1,63 @@
+name: backend-rs-ci
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend-rs/**"
+      - ".github/workflows/backend-rs-ci.yml"
+  pull_request:
+    paths:
+      - "backend-rs/**"
+      - ".github/workflows/backend-rs-ci.yml"
+
+concurrency:
+  group: backend-rs-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: Quality gate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend-rs
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: cyberdyne
+          POSTGRES_PASSWORD: cyberdyne
+          POSTGRES_DB: cyberdyne
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cyberdyne"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal --component clippy,rustfmt
+          rustup default 1.95.0
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: backend-rs
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: Tests
+        env:
+          TEST_DATABASE_URL: postgresql://cyberdyne:cyberdyne@localhost:5432/cyberdyne
+        run: cargo test --workspace --locked -- --include-ignored --skip live_

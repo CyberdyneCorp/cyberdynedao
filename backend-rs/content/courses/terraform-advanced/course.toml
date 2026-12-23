@@ -1,0 +1,181 @@
+title = "Terraform — Advanced"
+description = "Run Terraform like a platform team: dependencies and lifecycle control, CI/CD with policy and drift detection, and production module/secret practices."
+level = "Advanced"
+
+[[lessons]]
+title = "Dependencies, lifecycle & dynamic blocks"
+type = "text"
+duration = "10 min"
+body = "00-dependencies-lifecycle-dynamic-blocks.md"
+
+[[lessons]]
+title = "Quiz: Dependencies, lifecycle & dynamic blocks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When two resources have no reference between them but order still matters, how do you force the dependency?"
+explanation = "depends_on forces an explicit ordering when Terraform cannot infer it from references."
+options = [
+  { text = "Add a count meta-argument to both resources" },
+  { text = "Use the depends_on meta-argument", correct = true },
+  { text = "Wrap them in a dynamic block" },
+  { text = "Set ignore_changes on the first resource" },
+]
+
+[[lessons.quiz]]
+prompt = "Which lifecycle setting creates the replacement resource before destroying the old one to avoid downtime?"
+explanation = "create_before_destroy builds the new resource first so replacement happens without downtime."
+options = [
+  { text = "prevent_destroy = true" },
+  { text = "ignore_changes = [tags]" },
+  { text = "create_before_destroy = true", correct = true },
+  { text = "depends_on = []" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a dynamic block such as a dynamic ingress block?"
+explanation = "A dynamic block generates nested blocks by iterating over a collection with for_each."
+options = [
+  { text = "To generate repeated nested blocks from a collection", correct = true },
+  { text = "To prevent a critical resource from being destroyed" },
+  { text = "To run Terraform commands inside a CI pipeline" },
+  { text = "To import existing resources under management" },
+]
+
+[[lessons]]
+title = "CI/CD, policy & drift"
+type = "text"
+duration = "9 min"
+body = "02-ci-cd-policy-drift.md"
+
+[[lessons]]
+title = "Quiz: CI/CD, policy & drift"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is the plan saved with terraform plan -out=tfplan before applying in CI?"
+explanation = "Saving the plan as an artifact lets apply execute exactly what was reviewed."
+options = [
+  { text = "So apply runs exactly the reviewed plan", correct = true },
+  { text = "Because apply cannot run without an internet connection" },
+  { text = "To skip the init step on later runs" },
+  { text = "To automatically approve the merge request" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tools are named for enforcing policy as code before apply?"
+explanation = "Policy as code is enforced with Sentinel or OPA/conftest, for example to block public S3 buckets."
+options = [
+  { text = "Terratest and tflint" },
+  { text = "Sentinel and OPA/conftest", correct = true },
+  { text = "import and validate" },
+  { text = "VPC and S3 modules" },
+]
+
+[[lessons.quiz]]
+prompt = "What does terraform plan -detailed-exitcode return when drift exists?"
+explanation = "With -detailed-exitcode an exit code of 2 signals that drift exists."
+options = [
+  { text = "Exit code 0" },
+  { text = "Exit code 1" },
+  { text = "Exit code 2", correct = true },
+  { text = "Exit code 5" },
+]
+
+[[lessons]]
+title = "Production practices"
+type = "text"
+duration = "9 min"
+body = "04-production-practices.md"
+
+[[lessons]]
+title = "Quiz: Production practices"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why should you pin module and provider versions?"
+explanation = "Pinning module and provider versions gives reproducible builds."
+options = [
+  { text = "For reproducible builds", correct = true },
+  { text = "To enable drift detection" },
+  { text = "To hide outputs from CLI output" },
+  { text = "To force create_before_destroy behaviour" },
+]
+
+[[lessons.quiz]]
+prompt = "How should secrets be handled according to the lesson?"
+explanation = "Never hard-code or commit secrets; pull from a secrets manager and mark outputs sensitive = true."
+options = [
+  { text = "Hard-code them directly in the resource block" },
+  { text = "Commit them in a *.tfvars file in the repo" },
+  { text = "Pull them from a secrets manager and mark outputs sensitive", correct = true },
+  { text = "Store them as module version pins" },
+]
+
+[[lessons.quiz]]
+prompt = "What does terraform import do?"
+explanation = "terraform import brings existing resources under Terraform management."
+options = [
+  { text = "Brings existing resources under Terraform management", correct = true },
+  { text = "Validates module syntax in CI" },
+  { text = "Detects drift between state and config" },
+  { text = "Generates nested blocks from a collection" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "Which lifecycle setting guards a critical resource from being destroyed?"
+explanation = "prevent_destroy guards critical resources from being destroyed."
+options = [
+  { text = "create_before_destroy" },
+  { text = "prevent_destroy", correct = true },
+  { text = "ignore_changes" },
+  { text = "depends_on" },
+]
+
+[[lessons.quiz]]
+prompt = "In a CI pipeline, what is the recommended control around the apply step?"
+explanation = "apply should be gated behind a merge or approval so changes are reviewed like code."
+options = [
+  { text = "Run apply automatically on every commit without review" },
+  { text = "Gate apply behind a merge or approval", correct = true },
+  { text = "Skip the plan step entirely" },
+  { text = "Run apply only from a developer laptop" },
+]
+
+[[lessons.quiz]]
+prompt = "What is drift in the Terraform sense?"
+explanation = "Drift is when real state diverges from config because infra was changed by hand."
+options = [
+  { text = "When real infrastructure diverges from the config after out-of-band changes", correct = true },
+  { text = "When a module version is upgraded automatically" },
+  { text = "When a secret is committed to the repository" },
+  { text = "When a dynamic block fails to render" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool is named for integration-testing Terraform modules in CI?"
+explanation = "Terratest is used for integration tests of modules in CI alongside validate and tflint."
+options = [
+  { text = "Terratest", correct = true },
+  { text = "Sentinel" },
+  { text = "Atlantis" },
+  { text = "conftest" },
+]
+
+[[lessons.quiz]]
+prompt = "Why separate state per environment and per blast-radius?"
+explanation = "Separating state per environment and blast-radius limits the damage of a bad apply."
+options = [
+  { text = "To enable dynamic blocks" },
+  { text = "So a bad apply cannot take everything down", correct = true },
+  { text = "To avoid having to pin versions" },
+  { text = "To make secrets visible in CLI output" },
+]

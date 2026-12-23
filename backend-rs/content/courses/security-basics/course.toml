@@ -1,0 +1,116 @@
+title = "Cybersecurity — Basics"
+description = "How to think about security: the CIA triad and threat models, the difference between encoding, encryption and hashing, the classic web vulnerabilities, and hands-on classical ciphers you'll build — and break — in code."
+level = "Beginner"
+
+[[lessons]]
+title = "What security means: the CIA triad"
+type = "text"
+duration = "9 min"
+body = "00-what-security-means-the-cia-triad.md"
+
+[[lessons]]
+title = "Authentication vs authorization"
+type = "text"
+duration = "8 min"
+body = "01-authentication-vs-authorization.md"
+
+[[lessons]]
+title = "Build a Caesar & XOR cipher"
+type = "code"
+duration = "12 min"
+body = "02-build-a-caesar-xor-cipher.md"
+
+[[lessons]]
+title = "Encoding vs encryption vs hashing"
+type = "text"
+duration = "10 min"
+body = "03-encoding-vs-encryption-vs-hashing.md"
+
+[[lessons]]
+title = "The web's classic vulnerabilities"
+type = "text"
+duration = "11 min"
+body = "04-the-web-s-classic-vulnerabilities.md"
+
+[[lessons]]
+title = "Break a Caesar cipher (frequency analysis)"
+type = "code"
+duration = "12 min"
+body = "05-break-a-caesar-cipher-frequency-analysis.md"
+
+[[lessons]]
+title = "Securing data in transit: TLS & certificates"
+type = "text"
+duration = "9 min"
+body = "06-securing-data-in-transit-tls-certificates.md"
+
+[[lessons]]
+title = "Everyday secure practices"
+type = "text"
+duration = "8 min"
+body = "07-everyday-secure-practices.md"
+
+[[lessons]]
+title = "Quiz: Security Basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the three goals of the CIA triad?"
+explanation = "CIA = Confidentiality, Integrity, Availability — the goals every control maps to."
+options = [
+  { text = "Confidentiality, Integrity, Availability", correct = true },
+  { text = "Cryptography, Identity, Access" },
+  { text = "Control, Inspection, Auditing" },
+  { text = "Confidentiality, Isolation, Authentication" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between authentication and authorization?"
+explanation = "You authenticate once (identity) and are authorized per action (permissions)."
+options = [
+  { text = "Authn proves who you are; authz decides what you may do", correct = true },
+  { text = "They are two words for the same thing" },
+  { text = "Authn is for admins, authz is for users" },
+  { text = "Authz happens first, then authn" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is Base64 not a form of security?"
+explanation = "Encoding just changes representation; encryption needs a key, hashing is one-way."
+options = [
+  { text = "It's reversible encoding anyone can decode — no key involved", correct = true },
+  { text = "It's a strong but slow cipher" },
+  { text = "It hashes data one-way" },
+  { text = "It requires a certificate" },
+]
+
+[[lessons.quiz]]
+prompt = "The XOR cipher restores plaintext when you apply the key twice because…"
+explanation = "XORing with the same key twice cancels out, recovering the original bytes."
+options = [
+  { text = "XOR is its own inverse: a ⊕ k ⊕ k = a", correct = true },
+  { text = "XOR sorts the bytes" },
+  { text = "XOR is a one-way hash" },
+  { text = "XOR doubles the key length" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the root cause shared by SQL injection, XSS, and command injection?"
+explanation = "All are injection: data crosses into a code/command context. Parameterise and escape."
+options = [
+  { text = "Untrusted input is treated as trusted code/commands", correct = true },
+  { text = "Weak encryption keys" },
+  { text = "Expired TLS certificates" },
+  { text = "Too much logging" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a TLS certificate let your browser verify?"
+explanation = "The CA-signed cert authenticates the server's identity; the browser checks the chain to a trusted root."
+options = [
+  { text = "That the site's public key is bound to its domain by a trusted CA", correct = true },
+  { text = "That the site has no bugs" },
+  { text = "That the password is strong" },
+  { text = "That the server is fast" },
+]

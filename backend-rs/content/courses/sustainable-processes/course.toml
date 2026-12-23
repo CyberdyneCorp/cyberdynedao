@@ -1,0 +1,477 @@
+title = "Sustainable & Advanced Processes"
+description = "The chemical industry's energy transition, end to end: green hydrogen from electrolysis, carbon capture utilization and storage, electrification and electrochemistry, process intensification, biorefineries and renewable feedstocks, circular-economy chemical recycling, and the techno-economic and life-cycle analysis that picks the winners - with worked equations, Python snippets, digital twins and ML optimization, and a diagram in every lesson."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Roughly what share of global CO2 emissions does the chemical industry account for, and why is it hard to abate?"
+explanation = "The sector's emissions come from both process energy and the feedstock carbon in its products - so no single fix covers it."
+options = [
+  { text = "About 50 percent, all from electricity use" },
+  { text = "About 8 percent, split between energy burned for heat and carbon locked into products as feedstock", correct = true },
+  { text = "Under 1 percent, so it is not a priority" },
+  { text = "About 30 percent, entirely from transport fuels" },
+]
+
+[[lessons.quiz]]
+prompt = "How is this course structured?"
+explanation = "Each lesson pairs a direct explanation with a concrete calculation and a mermaid diagram, then a short quiz."
+options = [
+  { text = "A single long reference with no exercises" },
+  { text = "One technology per lesson, each with a worked equation or Python snippet and a diagram, followed by a checkpoint quiz", correct = true },
+  { text = "Only multiple-choice questions, no explanations" },
+  { text = "It only covers hydrogen" },
+]
+
+[[lessons]]
+title = "The energy transition and the chemical industry"
+type = "text"
+duration = "10 min"
+body = "02-the-energy-transition-and-the-chemical-industry.md"
+
+[[lessons]]
+title = "Quiz: The energy transition and the chemical industry"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is the chemical industry harder to decarbonize than, say, electricity generation?"
+explanation = "Carbon serves double duty - fuel and feedstock - which is why a single lever is never enough."
+options = [
+  { text = "Its plants are simply older" },
+  { text = "It needs carbon both as an energy source and as the feedstock atoms in its products, so electrifying does not remove the product carbon", correct = true },
+  { text = "It uses no electricity at all" },
+  { text = "Its emissions are already zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Purchased-electricity emissions fall under which GHG Protocol scope?"
+explanation = "Scope 1 is direct on-site, Scope 2 is purchased energy, Scope 3 is the wider value chain."
+options = [
+  { text = "Scope 1" },
+  { text = "Scope 2", correct = true },
+  { text = "Scope 3" },
+  { text = "They are not counted" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the marginal abatement cost (MAC) of an option tell you?"
+explanation = "MAC = extra cost divided by tonnes avoided; if the carbon price exceeds it, the switch pays."
+options = [
+  { text = "The total capital cost of the plant" },
+  { text = "The cost to avoid one tonne of CO2, used to rank levers cheapest-first against a carbon price", correct = true },
+  { text = "The market price of the product" },
+  { text = "The number of employees needed" },
+]
+
+[[lessons]]
+title = "Green hydrogen production (electrolysis)"
+type = "text"
+duration = "11 min"
+body = "04-green-hydrogen-production-electrolysis.md"
+
+[[lessons]]
+title = "Quiz: Green hydrogen production (electrolysis)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes 'green' hydrogen from 'grey' and 'blue'?"
+explanation = "The colour tracks the CO2 footprint of the production route, not the gas itself."
+options = [
+  { text = "Green is just a marketing label with no technical meaning" },
+  { text = "Green is water electrolysis run on renewable electricity (no direct CO2); grey is SMR venting CO2; blue is SMR with carbon capture", correct = true },
+  { text = "Green means the hydrogen is coloured with a dye" },
+  { text = "Green uses coal, blue uses gas" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do real electrolyzers operate above the 1.48 V thermoneutral voltage?"
+explanation = "Voltage efficiency is roughly 1.23 V divided by the actual cell voltage; the excess becomes heat."
+options = [
+  { text = "To produce oxygen faster than hydrogen" },
+  { text = "Overpotentials from reaction kinetics and cell resistance require extra voltage; that excess sets the efficiency", correct = true },
+  { text = "Because water boils at that voltage" },
+  { text = "It is a safety regulation unrelated to physics" },
+]
+
+[[lessons.quiz]]
+prompt = "Which electrolyzer type is especially suited to pairing with variable renewable power?"
+explanation = "PEM electrolyzers ramp fast, matching intermittent renewable output; alkaline is cheaper but slower, SOEC is most efficient but hot. PEM's fast dynamic response is the key operational fit for wind and solar."
+options = [
+  { text = "PEM, because it responds quickly to changing load", correct = true },
+  { text = "None - electrolyzers cannot follow variable power" },
+  { text = "Only high-temperature units can ever be used" },
+  { text = "Grey SMR reactors" },
+]
+
+[[lessons]]
+title = "Carbon capture, utilization and storage (CCUS)"
+type = "text"
+duration = "11 min"
+body = "06-carbon-capture-utilization-and-storage-ccus.md"
+
+[[lessons]]
+title = "Quiz: Carbon capture, utilization and storage (CCUS)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In post-combustion amine capture, what is the main cost driver?"
+explanation = "Boiling the amine back to release CO2 diverts steam from the plant; MEA needs roughly 3.6 GJ per tonne captured."
+options = [
+  { text = "The price of the flue gas" },
+  { text = "The regeneration (reboiler) energy needed to heat the rich solvent and release the CO2 - the energy penalty", correct = true },
+  { text = "The cost of the absorber column steel only" },
+  { text = "There is no significant cost" },
+]
+
+[[lessons.quiz]]
+prompt = "How does oxy-fuel capture differ from post-combustion?"
+explanation = "Oxy-fuel changes the combustion so the CO2 is already concentrated; post-combustion scrubs dilute flue gas after normal burning."
+options = [
+  { text = "It captures no CO2 at all" },
+  { text = "It burns fuel in pure oxygen so the flue gas is mostly CO2 and water, making separation easy", correct = true },
+  { text = "It runs the reaction backwards to make fuel" },
+  { text = "It only works on hydrogen" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between the U and the S in CCUS?"
+explanation = "Use makes a product from the CO2; storage locks it underground under a caprock with monitoring."
+options = [
+  { text = "They are the same step" },
+  { text = "Utilization turns captured CO2 into products such as e-fuels or urea; Storage injects it into deep geology", correct = true },
+  { text = "Utilization stores it, storage sells it" },
+  { text = "Both mean venting it to the atmosphere" },
+]
+
+[[lessons]]
+title = "Electrification and electrochemical processes"
+type = "text"
+duration = "10 min"
+body = "08-electrification-and-electrochemical-processes.md"
+
+[[lessons]]
+title = "Quiz: Electrification and electrochemical processes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why can an industrial heat pump deliver more heat energy than the electricity it consumes?"
+explanation = "A COP of 3.6 means 1 kWh of electricity delivers about 3.6 kWh of process heat by pumping heat uphill."
+options = [
+  { text = "It creates energy from nothing" },
+  { text = "It moves existing low-grade heat to a higher temperature rather than generating heat, so its COP is well above 1", correct = true },
+  { text = "It secretly burns gas as well" },
+  { text = "Its COP is always below 1" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Faradaic efficiency measure in an electrochemical reactor?"
+explanation = "It is a selectivity metric: 80 percent Faradaic efficiency means 80 percent of the electrons made the target product."
+options = [
+  { text = "The temperature of the electrolyte" },
+  { text = "The fraction of the electrical charge that produced the desired product rather than a side reaction", correct = true },
+  { text = "The pressure inside the cell" },
+  { text = "The cost of the electricity" },
+]
+
+[[lessons.quiz]]
+prompt = "Electrifying process heat only reduces emissions when..."
+explanation = "Electrification shifts emissions to Scope 2, so a clean grid is the precondition for a real cut."
+options = [
+  { text = "the equipment is painted green" },
+  { text = "the electricity supplying it is low-carbon; on a dirty grid you can simply move the emissions upstream", correct = true },
+  { text = "the plant runs at night only" },
+  { text = "it is never actually beneficial" },
+]
+
+[[lessons]]
+title = "Process intensification"
+type = "text"
+duration = "10 min"
+body = "10-process-intensification.md"
+
+[[lessons]]
+title = "Quiz: Process intensification"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the core idea of process intensification?"
+explanation = "PI is about compact, sharper equipment and combined operations, not just making units bigger."
+options = [
+  { text = "Building the largest possible reactors for economies of scale" },
+  { text = "Redesigning processes to be far smaller, more efficient and safer - often by combining steps or intensifying heat and mass transfer", correct = true },
+  { text = "Running everything at higher pressure only" },
+  { text = "Adding more manual sampling steps" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does shrinking a reactor to microchannel scale improve heat transfer so dramatically?"
+explanation = "With Nu roughly constant, h scales as k/d and area/volume as 4/d - shrinking d multiplies both."
+options = [
+  { text = "Smaller channels hold more catalyst" },
+  { text = "The heat transfer coefficient scales inversely with channel size and the surface-area-to-volume ratio rises, so transfer per unit volume soars", correct = true },
+  { text = "Small channels change the chemistry of the reaction" },
+  { text = "It has no real effect on transfer" },
+]
+
+[[lessons.quiz]]
+prompt = "What does reactive distillation combine into one unit?"
+explanation = "Doing reaction and separation together cuts capital and pushes conversion past the equilibrium limit."
+options = [
+  { text = "Two separate distillation columns" },
+  { text = "Chemical reaction and separation in a single column, driving equilibrium by removing product continuously", correct = true },
+  { text = "Heating and cooling of a batch tank" },
+  { text = "Grinding and mixing of solids" },
+]
+
+[[lessons]]
+title = "Biorefineries and renewable feedstocks"
+type = "text"
+duration = "11 min"
+body = "12-biorefineries-and-renewable-feedstocks.md"
+
+[[lessons]]
+title = "Quiz: Biorefineries and renewable feedstocks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the defining purpose of a biorefinery in decarbonization?"
+explanation = "It addresses the carbon atoms in the product, not just process energy - biomass in place of crude oil."
+options = [
+  { text = "To burn biomass for electricity only" },
+  { text = "To change the feedstock carbon in products from fossil to biogenic, fractionating biomass into fuels, chemicals and materials", correct = true },
+  { text = "To replace all electrolysis" },
+  { text = "To store CO2 underground" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are second-generation (lignocellulosic) feedstocks preferred over first-generation ones?"
+explanation = "Lignocellulose avoids the food-versus-fuel problem; the trade-off is tougher pretreatment and hydrolysis."
+options = [
+  { text = "They are easier to break down chemically" },
+  { text = "They use residues like straw and wood that do not compete with food, though their recalcitrant structure is harder to convert", correct = true },
+  { text = "They contain no carbon" },
+  { text = "They require no pretreatment at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Glucose fermentation to ethanol has an atom economy near 51 percent. What does that imply?"
+explanation = "Atom economy caps carbon yield; pairing the capturable CO2 with CCUS can make the route net carbon-negative. It is a design-stage screen of how much reactant mass ends up in the product."
+options = [
+  { text = "Half the reactor is empty" },
+  { text = "About half the carbon mass leaves as CO2 - a hard yield ceiling - but that CO2 is a concentrated biogenic stream suited to capture", correct = true },
+  { text = "The reaction is 51 percent complete" },
+  { text = "Only 51 percent of the enzyme is active" },
+]
+
+[[lessons]]
+title = "Circular economy and chemical recycling"
+type = "text"
+duration = "11 min"
+body = "14-circular-economy-and-chemical-recycling.md"
+
+[[lessons]]
+title = "Quiz: Circular economy and chemical recycling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does chemical recycling differ from mechanical recycling?"
+explanation = "Mechanical recycling degrades chains each cycle (downcycling); chemical recycling rebuilds virgin-grade polymer."
+options = [
+  { text = "Chemical recycling just melts and re-moulds the plastic" },
+  { text = "Chemical recycling breaks the polymer back to monomers or feedstock molecules for virgin-grade material, handling mixed and contaminated streams", correct = true },
+  { text = "They are identical processes" },
+  { text = "Chemical recycling always uses less energy" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is glycolysis effective for recycling PET but not for polyethylene?"
+explanation = "Route choice follows the polymer chemistry: cleavable bonds favour solvolysis, inert C-C chains favour thermal pyrolysis."
+options = [
+  { text = "PET is more colourful" },
+  { text = "PET is a condensation polymer with cleavable ester bonds that solvolysis can reverse; polyolefins lack such linkages and are better suited to pyrolysis", correct = true },
+  { text = "Polyethylene dissolves instantly in water" },
+  { text = "PET cannot be recycled at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Where does chemical recycling sit in the waste hierarchy?"
+explanation = "Prevention and reuse come first; chemical recycling is a loop-closing step, not a licence for more single-use plastic."
+options = [
+  { text = "Above prevention and reuse - it should be the first choice" },
+  { text = "Below reduce and reuse; it closes the loop for what cannot be prevented or reused, above incineration and disposal", correct = true },
+  { text = "It is the same as landfill" },
+  { text = "It replaces the need to reduce plastic use" },
+]
+
+[[lessons]]
+title = "Techno-economic and life-cycle analysis of new processes"
+type = "text"
+duration = "11 min"
+body = "16-techno-economic-and-life-cycle-analysis-of-new-processes.md"
+
+[[lessons]]
+title = "Quiz: Techno-economic and life-cycle analysis of new processes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinct questions do TEA and LCA answer?"
+explanation = "A new process must pass both screens - money and true environmental benefit."
+options = [
+  { text = "Both answer whether the process is profitable" },
+  { text = "TEA asks whether it is economically viable (CAPEX, OPEX, revenue); LCA asks whether it is genuinely greener across its whole life cycle", correct = true },
+  { text = "Both only measure CO2" },
+  { text = "TEA measures water use, LCA measures profit" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must LCA be done cradle-to-grave rather than at the plant gate?"
+explanation = "Full-life accounting exposes hidden upstream emissions and stops one impact being fixed while another worsens."
+options = [
+  { text = "Regulators enjoy long reports" },
+  { text = "To capture upstream and downstream impacts and avoid burden-shifting - e.g. green hydrogen made on a coal grid can be worse than grey", correct = true },
+  { text = "Gate-only analysis is always identical to full LCA" },
+  { text = "It is only about the plant's own steel" },
+]
+
+[[lessons.quiz]]
+prompt = "In the levelized-cost calculation, what does the capital recovery factor do?"
+explanation = "CRF spreads the one-time capital cost into an equivalent annual charge for the levelized-cost comparison."
+options = [
+  { text = "It converts CO2 into dollars" },
+  { text = "It annualizes the up-front CAPEX over the project life at the discount rate, so it can be added to yearly OPEX", correct = true },
+  { text = "It measures the plant's efficiency" },
+  { text = "It sets the product's market price directly" },
+]
+
+[[lessons.quiz]]
+prompt = "How is machine learning used in modern process design here?"
+explanation = "ML surrogates and Bayesian/genetic optimizers search the design space far faster than manual case-by-case flowsheeting."
+options = [
+  { text = "To replace the laws of thermodynamics" },
+  { text = "As a surrogate/optimizer exploring thousands of design and operating cases, finding the Pareto frontier that trades cost against CO2", correct = true },
+  { text = "Only to write the final report" },
+  { text = "It is never used in this field" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "Why does the chemical industry need a portfolio of decarbonization levers rather than one fix?"
+explanation = "Fuel and feedstock carbon are different problems; levers are ranked by marginal abatement cost."
+options = [
+  { text = "Because chemists like variety" },
+  { text = "It needs carbon as both energy and feedstock, so different levers address heat, hydrogen, capture, and the carbon source separately", correct = true },
+  { text = "Because one plant can only use one machine" },
+  { text = "Because emissions are already zero" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes hydrogen 'green' rather than 'grey'?"
+explanation = "Green = renewable-powered electrolysis; grey = steam methane reforming venting roughly 9-10 kg CO2 per kg H2."
+options = [
+  { text = "It is stored at higher pressure" },
+  { text = "It is produced by water electrolysis on renewable electricity, with no direct CO2, versus SMR that vents CO2", correct = true },
+  { text = "It is a different element" },
+  { text = "It is cheaper to transport" },
+]
+
+[[lessons.quiz]]
+prompt = "In amine-based carbon capture, the dominant cost comes from..."
+explanation = "Regenerating the amine (about 3.6 GJ per tonne for MEA) is the capture energy penalty."
+options = [
+  { text = "buying the flue gas" },
+  { text = "the reboiler/regeneration energy that heats the solvent to release the CO2 - the energy penalty", correct = true },
+  { text = "painting the columns" },
+  { text = "the oxygen produced" },
+]
+
+[[lessons.quiz]]
+prompt = "An industrial heat pump with a COP of 4 means that..."
+explanation = "COP above 1 is possible because the pump relocates existing heat uphill in temperature."
+options = [
+  { text = "it wastes three-quarters of its energy" },
+  { text = "each kWh of electricity delivers about 4 kWh of process heat by moving heat rather than generating it", correct = true },
+  { text = "it runs at 4 times the pressure" },
+  { text = "it needs four times more electricity than a resistor" },
+]
+
+[[lessons.quiz]]
+prompt = "Faradaic efficiency in an electrochemical reactor describes..."
+explanation = "It is the electrochemical selectivity metric."
+options = [
+  { text = "the reactor temperature" },
+  { text = "the fraction of electrical charge that produced the desired product rather than a side reaction", correct = true },
+  { text = "the electricity price" },
+  { text = "the size of the electrodes" },
+]
+
+[[lessons.quiz]]
+prompt = "Shrinking a reactor to microchannel scale improves heat transfer because..."
+explanation = "This is why process intensification can safely run violently exothermic reactions in continuous flow."
+options = [
+  { text = "smaller reactors are always colder" },
+  { text = "the heat transfer coefficient scales as k/d and the surface-area-to-volume ratio as 4/d, so smaller channels multiply transfer per unit volume", correct = true },
+  { text = "microchannels change the reaction chemistry" },
+  { text = "it has no measurable effect" },
+]
+
+[[lessons.quiz]]
+prompt = "The ~51 percent atom economy of glucose-to-ethanol fermentation means..."
+explanation = "Atom economy caps carbon yield; fermentation-plus-CCUS can be net carbon-negative."
+options = [
+  { text = "the reactor is half full" },
+  { text = "about half the carbon mass leaves as CO2, a yield ceiling - but that CO2 is a concentrated biogenic stream that can be captured", correct = true },
+  { text = "the enzyme is half active" },
+  { text = "the process is half finished" },
+]
+
+[[lessons.quiz]]
+prompt = "The main advantage of chemical recycling over mechanical recycling is that it..."
+explanation = "Mechanical recycling downcycles; chemical recycling truly closes the loop, though it sits below reduce and reuse."
+options = [
+  { text = "always uses less energy" },
+  { text = "breaks plastics back to monomers or feedstock for virgin-grade material and can handle mixed, contaminated streams", correct = true },
+  { text = "requires no sorting at all" },
+  { text = "is free of any CO2 footprint" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can a full cradle-to-grave LCA reverse the verdict on a 'green' process?"
+explanation = "Plant-gate thinking misses burden-shifting; LCA per ISO 14040/44 catches it."
+options = [
+  { text = "LCA ignores upstream stages" },
+  { text = "It counts impacts across the whole life cycle, so upstream emissions - like a coal grid powering electrolysis - can make it worse than the incumbent", correct = true },
+  { text = "It only looks at the product colour" },
+  { text = "It never considers electricity" },
+]
+
+[[lessons.quiz]]
+prompt = "How are digital tools used to choose between these new processes?"
+explanation = "Digital twins and ML optimizers search the cost-versus-emissions trade-off far faster than manual case work."
+options = [
+  { text = "They are not used; decisions are made by intuition" },
+  { text = "Flowsheet models (Aspen/DWSIM) feed TEA and LCA, and ML surrogates or optimizers explore many cases to trade cost against CO2 on a Pareto frontier", correct = true },
+  { text = "Only to render marketing brochures" },
+  { text = "They replace thermodynamics entirely" },
+]

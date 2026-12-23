@@ -1,0 +1,314 @@
+title = "Analytical & Instrumental Chemistry — Intermediate"
+description = "The core quantitative instrumental methods: UV-Vis spectrophotometry and the Beer-Lambert law, the chromatographic theory of retention, resolution and the van Deemter equation, practical HPLC and GC, and electroanalytical methods from potentiometry to cyclic voltammetry. Worked equations, calibration and instrument diagrams throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Spectrophotometry & the Beer-Lambert law"
+type = "text"
+duration = "11 min"
+body = "00-spectrophotometry-the-beer-lambert-law.md"
+
+[[lessons]]
+title = "Quiz: Spectrophotometry & the Beer-Lambert law"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Beer-Lambert law states that absorbance A equals:"
+explanation = "A = epsilon*b*c, linear in path length and concentration."
+options = [
+  { text = "epsilon * b * c", correct = true },
+  { text = "epsilon / (b * c)" },
+  { text = "c / (epsilon * b)" },
+  { text = "b * c / epsilon" },
+]
+
+[[lessons.quiz]]
+prompt = "Absorbance is related to transmittance T by:"
+explanation = "A = -log10(I/I0) = -log10(T)."
+options = [
+  { text = "A = -log10(T)", correct = true },
+  { text = "A = T" },
+  { text = "A = 10^T" },
+  { text = "A = 1/T" },
+]
+
+[[lessons.quiz]]
+prompt = "Beer-Lambert linearity typically breaks down when:"
+explanation = "At high A, stray light and analyte association bend the curve downward."
+options = [
+  { text = "absorbance is high (roughly above 1)", correct = true },
+  { text = "the path length is exactly 1 cm" },
+  { text = "the wavelength equals lambda_max" },
+  { text = "the blank is subtracted" },
+]
+
+[[lessons]]
+title = "Chromatographic theory: retention & resolution"
+type = "text"
+duration = "12 min"
+body = "02-chromatographic-theory-retention-resolution.md"
+
+[[lessons]]
+title = "Quiz: Chromatographic theory: retention & resolution"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The retention factor k is defined as:"
+explanation = "k = (tR - tM)/tM measures retention relative to the dead time."
+options = [
+  { text = "(tR - tM) / tM", correct = true },
+  { text = "tR / tM only at the dead time" },
+  { text = "tM / tR" },
+  { text = "tR * tM" },
+]
+
+[[lessons.quiz]]
+prompt = "Baseline resolution of two peaks corresponds to Rs of about:"
+explanation = "Rs near 1.5 gives baseline separation."
+options = [
+  { text = "1.5", correct = true },
+  { text = "0.1" },
+  { text = "16" },
+  { text = "100" },
+]
+
+[[lessons.quiz]]
+prompt = "In the master resolution equation, the most powerful lever is usually:"
+explanation = "Changing selectivity moves peaks apart more efficiently than raising N."
+options = [
+  { text = "selectivity alpha (the chemistry of the phases)", correct = true },
+  { text = "the detector wavelength" },
+  { text = "the injector temperature" },
+  { text = "the sample volume only" },
+]
+
+[[lessons]]
+title = "Band broadening & the van Deemter equation"
+type = "text"
+duration = "11 min"
+body = "04-band-broadening-the-van-deemter-equation.md"
+
+[[lessons]]
+title = "Quiz: Band broadening & the van Deemter equation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The van Deemter equation is:"
+explanation = "H = A + B/u + C*u, the sum of three broadening contributions."
+options = [
+  { text = "H = A + B/u + C*u", correct = true },
+  { text = "H = A*u + B + C/u^2" },
+  { text = "H = (A + B + C)/u" },
+  { text = "H = A*B*C*u" },
+]
+
+[[lessons.quiz]]
+prompt = "The B/u term (longitudinal diffusion) dominates at:"
+explanation = "B/u grows as velocity drops because analyte sits longer and diffuses."
+options = [
+  { text = "low linear velocity", correct = true },
+  { text = "high linear velocity" },
+  { text = "zero concentration" },
+  { text = "high absorbance" },
+]
+
+[[lessons.quiz]]
+prompt = "Sub-2-micron (UHPLC) particles mainly improve efficiency by:"
+explanation = "Smaller particles reduce mass-transfer (C) resistance, at the cost of pressure."
+options = [
+  { text = "flattening the C term so columns stay efficient at high speed", correct = true },
+  { text = "eliminating the need for a pump" },
+  { text = "removing the B term entirely" },
+  { text = "lowering the backpressure" },
+]
+
+[[lessons]]
+title = "HPLC & GC in practice"
+type = "text"
+duration = "11 min"
+body = "06-hplc-gc-in-practice.md"
+
+[[lessons]]
+title = "Quiz: HPLC & GC in practice"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Reversed-phase HPLC uses:"
+explanation = "Reversed phase: nonpolar C18 stationary phase, polar aqueous/organic mobile phase."
+options = [
+  { text = "a nonpolar stationary phase (C18) with a polar mobile phase", correct = true },
+  { text = "a polar stationary phase with a nonpolar mobile phase" },
+  { text = "a gas mobile phase" },
+  { text = "no stationary phase" },
+]
+
+[[lessons.quiz]]
+prompt = "In GC, the role played by gradient elution in HPLC is filled by:"
+explanation = "GC ramps oven temperature; HPLC ramps mobile-phase strength."
+options = [
+  { text = "temperature programming of the oven", correct = true },
+  { text = "changing the detector" },
+  { text = "increasing the path length" },
+  { text = "adding a buffer" },
+]
+
+[[lessons.quiz]]
+prompt = "For quantitation, the integrated peak area is proportional to:"
+explanation = "Peak area scales with injected amount within the linear dynamic range."
+options = [
+  { text = "the amount of analyte (over the linear range)", correct = true },
+  { text = "the retention time" },
+  { text = "the column length" },
+  { text = "the dead time" },
+]
+
+[[lessons]]
+title = "Potentiometry & ion-selective electrodes"
+type = "text"
+duration = "11 min"
+body = "08-potentiometry-ion-selective-electrodes.md"
+
+[[lessons]]
+title = "Quiz: Potentiometry & ion-selective electrodes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Nernst equation makes electrode potential linear in:"
+explanation = "E = E0 - (0.0592/n) log Q, so E is linear in log(activity)."
+options = [
+  { text = "the logarithm of activity/concentration", correct = true },
+  { text = "the square of concentration" },
+  { text = "the concentration directly" },
+  { text = "the absorbance" },
+]
+
+[[lessons.quiz]]
+prompt = "A glass pH electrode changes potential by approximately:"
+explanation = "Near-Nernstian response is about -59 mV/pH at 25 C for n = 1."
+options = [
+  { text = "-59 mV per pH unit", correct = true },
+  { text = "-1 V per pH unit" },
+  { text = "+59 V per pH unit" },
+  { text = "0 mV per pH unit" },
+]
+
+[[lessons.quiz]]
+prompt = "An ionic-strength buffer such as TISAB is added so that potentiometry:"
+explanation = "Potentiometry senses activity; a fixed ionic strength makes it track concentration."
+options = [
+  { text = "keeps activity coefficients constant so readings track concentration", correct = true },
+  { text = "changes the analyte molar mass" },
+  { text = "eliminates the reference electrode" },
+  { text = "converts current to voltage" },
+]
+
+[[lessons]]
+title = "Voltammetry & cyclic voltammetry"
+type = "text"
+duration = "11 min"
+body = "10-voltammetry-cyclic-voltammetry.md"
+
+[[lessons]]
+title = "Quiz: Voltammetry & cyclic voltammetry"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In voltammetry the applied variable and the measured variable are:"
+explanation = "Voltammetry applies a potential and reads the resulting current."
+options = [
+  { text = "applied potential, measured current", correct = true },
+  { text = "applied current, measured mass" },
+  { text = "applied pH, measured absorbance" },
+  { text = "applied temperature, measured volume" },
+]
+
+[[lessons.quiz]]
+prompt = "The Randles-Sevcik equation says peak current scales with:"
+explanation = "For diffusion control, i_p is proportional to v^(1/2) and to concentration."
+options = [
+  { text = "the square root of the scan rate", correct = true },
+  { text = "the square of the scan rate" },
+  { text = "the inverse of concentration" },
+  { text = "the logarithm of potential" },
+]
+
+[[lessons.quiz]]
+prompt = "Stripping voltammetry achieves very low detection limits by:"
+explanation = "Pre-concentration before the sweep pushes detection into the ppt range."
+options = [
+  { text = "pre-concentrating the analyte onto the electrode before scanning", correct = true },
+  { text = "using a longer path length" },
+  { text = "raising the pH" },
+  { text = "removing the reference electrode" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "To maximise spectrophotometric sensitivity you measure at:"
+explanation = "lambda_max gives the largest, most stable absorbance signal."
+options = [
+  { text = "the wavelength of maximum absorption, lambda_max", correct = true },
+  { text = "the shortest available wavelength" },
+  { text = "a wavelength where absorbance is zero" },
+  { text = "any random wavelength" },
+]
+
+[[lessons.quiz]]
+prompt = "The plate number N is a measure of:"
+explanation = "N = 16(tR/w)^2; larger N means narrower, more efficient peaks."
+options = [
+  { text = "column efficiency (peak sharpness)", correct = true },
+  { text = "the partition coefficient" },
+  { text = "the detector wavelength" },
+  { text = "the buffer capacity" },
+]
+
+[[lessons.quiz]]
+prompt = "The optimum linear velocity in the van Deemter curve corresponds to:"
+explanation = "The B/u and C*u terms trade off to give a minimum H at u_opt."
+options = [
+  { text = "the minimum plate height H", correct = true },
+  { text = "the maximum backpressure" },
+  { text = "zero retention" },
+  { text = "the highest detector signal" },
+]
+
+[[lessons.quiz]]
+prompt = "LC-MS and GC-MS are powerful because mass spectrometry adds:"
+explanation = "Coupling MS to a separation gives both resolution and structural ID."
+options = [
+  { text = "identification on top of the chromatographic separation", correct = true },
+  { text = "a longer path length" },
+  { text = "a higher pH" },
+  { text = "a lower scan rate" },
+]
+
+[[lessons.quiz]]
+prompt = "Potentiometry is performed at essentially:"
+explanation = "Potentiometry reads equilibrium potential at negligible current."
+options = [
+  { text = "zero current, measuring a potential", correct = true },
+  { text = "high current, measuring mass" },
+  { text = "fixed potential, measuring absorbance" },
+  { text = "high temperature, measuring volume" },
+]
+
+[[lessons.quiz]]
+prompt = "A reversible redox couple in cyclic voltammetry shows peak separation of about:"
+explanation = "A reversible couple has peaks separated by roughly 59/n mV with equal heights."
+options = [
+  { text = "59/n mV between forward and reverse peaks", correct = true },
+  { text = "exactly 1 V regardless of n" },
+  { text = "no separation at all" },
+  { text = "several volts" },
+]

@@ -1,0 +1,273 @@
+title = "Hydraulics & Pneumatics — Basics"
+description = "Build physical intuition for fluid power: Pascal's law and pressure intensification, what flow and pressure each do, the main hydraulic and pneumatic components, the difference between hydraulics and pneumatics, and how to read a basic ISO circuit. Interactive plots and diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "What is fluid power? Pascal's law"
+type = "text"
+duration = "10 min"
+body = "00-what-is-fluid-power-pascal-s-law.md"
+
+[[lessons]]
+title = "Quiz: What is fluid power? Pascal's law"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Pascal's law states that pressure applied to a confined fluid:"
+explanation = "Pressure in a confined fluid is transmitted equally and undiminished in all directions."
+options = [
+  { text = "acts equally in all directions and transmits undiminished", correct = true },
+  { text = "acts only in the direction of the applied force" },
+  { text = "decreases with distance from the piston" },
+  { text = "is proportional to the fluid temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "In a hydraulic press, a small input force gives a large output force because:"
+explanation = "Equal pressure on a larger area means F2 = F1 * (A2/A1)."
+options = [
+  { text = "the output piston has a larger area at the same pressure", correct = true },
+  { text = "the fluid amplifies energy" },
+  { text = "pressure is higher on the large piston" },
+  { text = "the small piston moves slower" },
+]
+
+[[lessons.quiz]]
+prompt = "The force multiplication of a hydraulic jack is paid for by:"
+explanation = "Volume is conserved, so the large piston moves less - work is conserved."
+options = [
+  { text = "a shorter stroke at the large piston", correct = true },
+  { text = "a loss of total pressure" },
+  { text = "heating of the fluid" },
+  { text = "an increase in fluid density" },
+]
+
+[[lessons]]
+title = "Pressure and flow: the two currencies"
+type = "text"
+duration = "12 min"
+body = "02-pressure-and-flow-the-two-currencies.md"
+
+[[lessons]]
+title = "Quiz: Pressure and flow: the two currencies"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a fluid-power circuit, actuator force is set by pressure and speed by:"
+explanation = "Force F = p A; speed v = Q / A, so flow sets speed."
+options = [
+  { text = "flow rate", correct = true },
+  { text = "fluid density" },
+  { text = "pipe diameter only" },
+  { text = "temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about pumps is correct?"
+explanation = "A pump delivers flow; pressure builds when that flow is resisted by a load."
+options = [
+  { text = "Pumps create flow; pressure rises only when flow meets resistance", correct = true },
+  { text = "Pumps create pressure directly" },
+  { text = "Pumps create both flow and pressure independently" },
+  { text = "Pumps reduce the flow they receive" },
+]
+
+[[lessons.quiz]]
+prompt = "Hydraulic power delivered to a load equals:"
+explanation = "P = p Q (watts in SI)."
+options = [
+  { text = "pressure times flow rate", correct = true },
+  { text = "pressure divided by flow rate" },
+  { text = "pressure plus flow rate" },
+  { text = "flow rate squared" },
+]
+
+[[lessons]]
+title = "Components of a hydraulic system"
+type = "text"
+duration = "12 min"
+body = "04-components-of-a-hydraulic-system.md"
+
+[[lessons]]
+title = "Quiz: Components of a hydraulic system"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which component is the essential safety device in a hydraulic system?"
+explanation = "The relief valve caps system pressure so a dead-headed pump cannot spike to failure."
+options = [
+  { text = "the relief valve", correct = true },
+  { text = "the reservoir" },
+  { text = "the cooler" },
+  { text = "the directional valve" },
+]
+
+[[lessons.quiz]]
+prompt = "Besides storing oil, the reservoir also:"
+explanation = "The tank de-aerates, lets dirt settle and rejects heat."
+options = [
+  { text = "de-aerates, settles contaminants and dissipates heat", correct = true },
+  { text = "generates the system pressure" },
+  { text = "meters the actuator flow" },
+  { text = "multiplies the pump torque" },
+]
+
+[[lessons.quiz]]
+prompt = "The energy chain of a hydraulic system converts power as:"
+explanation = "A pump turns shaft power into fluid power; the actuator turns it back to motion."
+options = [
+  { text = "mechanical -> fluid (pump) -> mechanical (actuator)", correct = true },
+  { text = "electrical -> chemical -> mechanical" },
+  { text = "fluid -> electrical -> fluid" },
+  { text = "thermal -> fluid -> thermal" },
+]
+
+[[lessons]]
+title = "Pneumatics fundamentals: compressed air"
+type = "text"
+duration = "11 min"
+body = "06-pneumatics-fundamentals-compressed-air.md"
+
+[[lessons]]
+title = "Quiz: Pneumatics fundamentals: compressed air"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The defining difference of pneumatics versus hydraulics is that air is:"
+explanation = "Air compressibility makes pneumatic actuators behave like stiff springs."
+options = [
+  { text = "highly compressible, giving a springy response", correct = true },
+  { text = "incompressible and very stiff" },
+  { text = "denser than oil" },
+  { text = "unable to transmit pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "What does an FRL unit do in a pneumatic system?"
+explanation = "FRL = Filter, Regulator, Lubricator - the air preparation unit."
+options = [
+  { text = "filters, regulates and lubricates the air", correct = true },
+  { text = "flushes, refills and levels the reservoir" },
+  { text = "rectifies and limits the current" },
+  { text = "filters, recovers and liquefies the air" },
+]
+
+[[lessons.quiz]]
+prompt = "Typical pneumatic working pressure is around:"
+explanation = "Pneumatics works at roughly 6-8 bar, far below hydraulics."
+options = [
+  { text = "6 to 8 bar", correct = true },
+  { text = "60 to 80 bar" },
+  { text = "200 to 350 bar" },
+  { text = "0.5 to 1 bar" },
+]
+
+[[lessons]]
+title = "Reading ISO 1219 circuit diagrams"
+type = "text"
+duration = "11 min"
+body = "08-reading-iso-1219-circuit-diagrams.md"
+
+[[lessons]]
+title = "Quiz: Reading ISO 1219 circuit diagrams"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In ISO 1219 symbols, a dashed line represents:"
+explanation = "Solid lines are working lines; dashed lines are pilot/control lines."
+options = [
+  { text = "a pilot or control line", correct = true },
+  { text = "a working pressure line" },
+  { text = "the reservoir return" },
+  { text = "an electrical wire" },
+]
+
+[[lessons.quiz]]
+prompt = "A valve described as 4/3 has:"
+explanation = "The naming is ports/positions: 4 ports, 3 switching positions."
+options = [
+  { text = "4 ports and 3 positions", correct = true },
+  { text = "3 ports and 4 positions" },
+  { text = "4 spools and 3 springs" },
+  { text = "4 bar at 3 L/min" },
+]
+
+[[lessons.quiz]]
+prompt = "In a pump symbol, a triangle pointing out of the circle indicates:"
+explanation = "Triangle out = pump; triangle in = motor."
+options = [
+  { text = "a pump (flow leaving)", correct = true },
+  { text = "a motor (flow entering)" },
+  { text = "a relief valve" },
+  { text = "a filter" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Pascal's law is the basis of which device?"
+explanation = "Equal pressure over a larger area multiplies force in a hydraulic press."
+options = [
+  { text = "the hydraulic press / jack force multiplier", correct = true },
+  { text = "the centrifugal compressor" },
+  { text = "the heat exchanger" },
+  { text = "the electric motor" },
+]
+
+[[lessons.quiz]]
+prompt = "In a fluid-power system, flow rate primarily controls:"
+explanation = "Speed v = Q/A; pressure sets force."
+options = [
+  { text = "actuator speed", correct = true },
+  { text = "actuator force" },
+  { text = "fluid density" },
+  { text = "oil cleanliness" },
+]
+
+[[lessons.quiz]]
+prompt = "Which device protects a hydraulic system from overpressure?"
+explanation = "The relief valve dumps excess flow to tank above its cracking pressure."
+options = [
+  { text = "the relief valve", correct = true },
+  { text = "the lubricator" },
+  { text = "the accumulator only" },
+  { text = "the rod seal" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with hydraulics, pneumatics is best described as:"
+explanation = "Air is compressible: clean, fast, compliant, moderate force."
+options = [
+  { text = "clean and fast but springy and lower force", correct = true },
+  { text = "higher force and perfectly stiff" },
+  { text = "incompressible and oil-based" },
+  { text = "only suitable for very high pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "Hydraulic power equals:"
+explanation = "P = p Q."
+options = [
+  { text = "pressure times flow", correct = true },
+  { text = "pressure minus flow" },
+  { text = "flow divided by pressure" },
+  { text = "pressure squared" },
+]
+
+[[lessons.quiz]]
+prompt = "A 3/2 directional valve has:"
+explanation = "Valve naming is ports/positions."
+options = [
+  { text = "3 ports and 2 positions", correct = true },
+  { text = "2 ports and 3 positions" },
+  { text = "3 spools and 2 lands" },
+  { text = "3 bar and 2 L/min rating" },
+]

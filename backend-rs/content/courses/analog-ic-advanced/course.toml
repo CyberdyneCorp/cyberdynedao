@@ -1,0 +1,345 @@
+title = "Analog & Mixed-Signal IC Design -- Advanced: Data Converters & PLLs"
+description = "The mixed-signal frontier: sampling and quantization, DAC architectures (binary-weighted, R-2R, current-steering, INL/DNL), Nyquist ADCs (flash, SAR, pipeline), delta-sigma converters (oversampling, noise shaping, decimation), and PLLs / frequency synthesis - with dual SPICE/Python, interactive plots, a runnable ADC/ENOB lab, and real-world use cases."
+level = "Advanced"
+
+[[lessons]]
+title = "Sampling and quantization for converters"
+type = "text"
+duration = "13 min"
+body = "00-sampling-and-quantization-for-converters.md"
+
+[[lessons]]
+title = "Quiz: Sampling and quantization for converters"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Nyquist criterion require for a signal to be sampled exactly?"
+explanation = "Sampling at fs captures a signal exactly only if its bandwidth is below fs/2, the Nyquist frequency."
+options = [
+  { text = "Its bandwidth is below fs/2", correct = true },
+  { text = "Its bandwidth is above fs/2" },
+  { text = "Its bandwidth equals fs" },
+  { text = "It has no anti-alias filter" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the ideal SNR of an N-bit converter?"
+explanation = "Modeling quantization as uniform white noise gives the ideal SNR = 6.02 N + 1.76 dB, about 6 dB per bit."
+options = [
+  { text = "6.02 N + 1.76 dB", correct = true },
+  { text = "1.76 N + 6.02 dB" },
+  { text = "3 N dB" },
+  { text = "10 log10(N) dB" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the effective number of bits (ENOB) computed from a measured SNDR?"
+explanation = "ENOB inverts the ideal formula on the measured SNDR: ENOB = (SNDR - 1.76) / 6.02."
+options = [
+  { text = "(SNDR - 1.76) / 6.02", correct = true },
+  { text = "(SNDR + 1.76) / 6.02" },
+  { text = "6.02 SNDR + 1.76" },
+  { text = "SNDR / 2" },
+]
+
+[[lessons]]
+title = "DAC architectures"
+type = "text"
+duration = "13 min"
+body = "02-dac-architectures.md"
+
+[[lessons]]
+title = "Quiz: DAC architectures"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the main weakness of a binary-weighted DAC?"
+explanation = "Binary-weighted DACs sum currents or charges of 1, 2, 4, ... which gives a huge element spread and poor matching."
+options = [
+  { text = "Huge element spread and poor matching", correct = true },
+  { text = "It needs three resistor values" },
+  { text = "It is the slowest architecture" },
+  { text = "It cannot drive a load resistor" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a DNL worse than -1 LSB indicate?"
+explanation = "DNL worse than -1 LSB means a missing code and possible non-monotonicity, which is fatal in a feedback loop."
+options = [
+  { text = "A missing code and possible non-monotonicity", correct = true },
+  { text = "Perfect monotonicity" },
+  { text = "Zero integral nonlinearity" },
+  { text = "A faster conversion rate" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are most high-resolution DACs segmented?"
+explanation = "Segmented DACs use thermometer-coded MSBs for monotonicity and low glitch plus binary LSBs for area efficiency."
+options = [
+  { text = "Thermometer MSBs give monotonicity and low glitch while binary LSBs save area", correct = true },
+  { text = "To use only two resistor values" },
+  { text = "To eliminate the need for current sources" },
+  { text = "To avoid any digital decoding" },
+]
+
+[[lessons]]
+title = "Nyquist-rate ADCs"
+type = "text"
+duration = "13 min"
+body = "04-nyquist-rate-adcs.md"
+
+[[lessons]]
+title = "Quiz: Nyquist-rate ADCs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is a flash ADC practical only to about 6-8 bits?"
+explanation = "A flash ADC compares against all 2^N-1 thresholds at once, so comparator count, power, and area grow as 2^N."
+options = [
+  { text = "Comparator count, power, and area grow as 2^N", correct = true },
+  { text = "It needs N clock cycles per sample" },
+  { text = "It cannot resolve the MSB" },
+  { text = "It requires oversampling" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a SAR ADC perform a conversion?"
+explanation = "A successive-approximation ADC does a binary search, halving the uncertainty each step over N clock cycles."
+options = [
+  { text = "A binary search testing the MSB then each lower bit over N clock cycles", correct = true },
+  { text = "It compares all thresholds in one clock" },
+  { text = "It oversamples and shapes noise" },
+  { text = "It amplifies a residue through pipeline stages" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes a pipeline ADC sustain high throughput at 12-14 bits?"
+explanation = "A pipeline ADC splits conversion into stages that work concurrently, each resolving a few bits and passing the amplified residue down."
+options = [
+  { text = "Stages work concurrently on different samples, each resolving a few bits and amplifying the residue", correct = true },
+  { text = "A single comparator tests every bit" },
+  { text = "It uses a 1-bit quantizer in a feedback loop" },
+  { text = "It has no digital alignment or correction" },
+]
+
+[[lessons]]
+title = "Delta-sigma converters"
+type = "text"
+duration = "13 min"
+body = "06-delta-sigma-converters.md"
+
+[[lessons]]
+title = "Quiz: Delta-sigma converters"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the two key mechanisms of a delta-sigma converter?"
+explanation = "Delta-sigma wins resolution by oversampling massively and noise shaping to push quantization noise out of the signal band."
+options = [
+  { text = "Oversampling and noise shaping", correct = true },
+  { text = "Binary search and residue amplification" },
+  { text = "Thermometer decoding and segmentation" },
+  { text = "Anti-aliasing and decimation only" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the decimation filter do to the modulator output?"
+explanation = "The decimation filter low-pass-filters and downsamples the fast coarse bitstream into slow high-resolution words at the Nyquist rate."
+options = [
+  { text = "Low-pass-filters and downsamples the fast coarse stream into slow high-resolution words", correct = true },
+  { text = "High-pass-filters the signal band" },
+  { text = "Adds quantization noise to the signal" },
+  { text = "Converts words back into a 1-bit stream" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a 1-bit DAC in a delta-sigma loop inherently linear?"
+explanation = "A 1-bit DAC is inherently linear because two points always define a straight line, enabling 20-24 bit resolution with simple analog."
+options = [
+  { text = "It has only two points", correct = true },
+  { text = "It uses thermometer coding" },
+  { text = "It oversamples its own output" },
+  { text = "It has perfectly matched current sources" },
+]
+
+[[lessons]]
+title = "PLLs and frequency synthesis"
+type = "text"
+duration = "13 min"
+body = "08-plls-and-frequency-synthesis.md"
+
+[[lessons]]
+title = "Quiz: PLLs and frequency synthesis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the divide-by-N block in the feedback path enable?"
+explanation = "The /N divider in feedback makes the loop synthesize fout = N fref, the basis of frequency synthesis."
+options = [
+  { text = "Synthesizing fout = N fref, the basis of frequency synthesis", correct = true },
+  { text = "Removing the need for a loop filter" },
+  { text = "Doubling the reference phase" },
+  { text = "Eliminating jitter entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "What sets the loop bandwidth and stability in a PLL?"
+explanation = "The loop filter (an RC network) integrates the charge into the control voltage, setting loop bandwidth and stability."
+options = [
+  { text = "The loop filter integrating the charge-pump current into the control voltage", correct = true },
+  { text = "The VCO gain alone" },
+  { text = "The divider modulus alone" },
+  { text = "The phase detector output frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the consequence of too-high PLL loop bandwidth?"
+explanation = "Too-high loop bandwidth lets reference noise through and can ring, while too-low bandwidth tracks slowly and lets VCO noise through."
+options = [
+  { text = "Reference noise passes through and the loop can ring", correct = true },
+  { text = "The VCO noise passes through and tracking is slow" },
+  { text = "The divider stops working" },
+  { text = "Quantization noise is shaped to high frequency" },
+]
+
+[[lessons]]
+title = "Lab: ADC ENOB and delta-sigma noise shaping"
+type = "code"
+duration = "15 min"
+body = "10-lab-adc-enob-and-delta-sigma-noise-shaping.md"
+
+[[lessons]]
+title = "Quiz: Lab: ADC ENOB and delta-sigma noise shaping"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What method does the lab use to measure the ADC SNDR and ENOB?"
+explanation = "The lab quantizes a coherent sine and uses an FFT (Hanning-windowed) to split signal and noise power, then computes SNDR and ENOB."
+options = [
+  { text = "A coherent FFT of the quantized sine", correct = true },
+  { text = "A time-domain step response" },
+  { text = "A DC sweep of the input" },
+  { text = "A binary search on the residue" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lab, what happens if you raise N_bits from 10 to 14?"
+explanation = "Raising N_bits to 14 drops the noise floor about 24 dB and raises ENOB about 4 bits, consistent with 6 dB per bit."
+options = [
+  { text = "The noise floor drops about 24 dB and ENOB rises about 4 bits", correct = true },
+  { text = "The noise floor rises 24 dB and ENOB falls 4 bits" },
+  { text = "Nothing changes because it is coherent" },
+  { text = "The delta-sigma noise stops shaping" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab, how does the first-order delta-sigma modulator distribute quantization noise?"
+explanation = "The delta-sigma noise rises with frequency (shaping); a real decimator low-pass-filters it away to leave high in-band resolution."
+options = [
+  { text = "Noise rises with frequency, shaped toward high frequency", correct = true },
+  { text = "Noise is flat across the band" },
+  { text = "Noise concentrates near DC" },
+  { text = "Noise is removed without a decimator" },
+]
+
+[[lessons]]
+title = "Applications and the throughline"
+type = "text"
+duration = "12 min"
+body = "12-applications-and-the-throughline.md"
+
+[[lessons]]
+title = "Quiz: Applications and the throughline"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which converter does the worked sensor-to-digital chain use to set resolution?"
+explanation = "The sensor-to-digital chain uses a delta-sigma ADC to oversample and noise-shape, followed by a decimation filter for 24-bit words."
+options = [
+  { text = "A delta-sigma ADC that oversamples and noise-shapes", correct = true },
+  { text = "A flash ADC" },
+  { text = "A binary-weighted DAC" },
+  { text = "A pipeline ADC" },
+]
+
+[[lessons.quiz]]
+prompt = "What do the Walden and Schreier figures-of-merit capture?"
+explanation = "The Walden and Schreier ADC figures-of-merit express energy per conversion-step and SNR-bandwidth per watt as a comparable number."
+options = [
+  { text = "Energy per conversion-step and SNR-bandwidth per watt", correct = true },
+  { text = "Only the chip die area" },
+  { text = "The number of resistor values used" },
+  { text = "The PLL lock time" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the unifying throughline from a single transistor to a 24-bit audio chip?"
+explanation = "From a MOSFET transconductor up to a converter, it is the same ideas composed repeatedly: gm ro, feedback, matching, noise, and sampling."
+options = [
+  { text = "The same handful of ideas: gm ro, feedback, matching, noise, and sampling", correct = true },
+  { text = "A new physical principle at every level" },
+  { text = "Only digital decimation filtering" },
+  { text = "Only the Nyquist criterion" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "By how much does each extra bit of resolution improve the ideal converter SNR?"
+explanation = "From SNR = 6.02 N + 1.76 dB, every extra bit buys about 6 dB."
+options = [
+  { text = "About 6 dB", correct = true },
+  { text = "About 1.76 dB" },
+  { text = "About 3 dB" },
+  { text = "About 10 dB" },
+]
+
+[[lessons.quiz]]
+prompt = "Which ADC architecture is fastest but limited to roughly 6-8 bits by its 2^N comparator count?"
+explanation = "Flash ADCs compare against all 2^N-1 thresholds in one clock, the fastest but practical only to about 6-8 bits."
+options = [
+  { text = "Flash", correct = true },
+  { text = "SAR" },
+  { text = "Pipeline" },
+  { text = "Delta-sigma" },
+]
+
+[[lessons.quiz]]
+prompt = "What two techniques let a delta-sigma converter reach 20-24 bits with simple analog?"
+explanation = "Delta-sigma oversamples and noise-shapes, and its 1-bit DAC is inherently linear, enabling 20-24 bits with robust analog."
+options = [
+  { text = "Oversampling and noise shaping", correct = true },
+  { text = "Thermometer coding and segmentation" },
+  { text = "Binary search and residue amplification" },
+  { text = "Charge pumping and frequency division" },
+]
+
+[[lessons.quiz]]
+prompt = "In a PLL, what relationship does the feedback divider set between output and reference frequency?"
+explanation = "A /N divider in feedback makes the loop synthesize fout = N fref, the basis of frequency synthesis."
+options = [
+  { text = "fout = N fref", correct = true },
+  { text = "fout = fref / N" },
+  { text = "fout = fref + N" },
+  { text = "fout = Kvco fref" },
+]
+
+[[lessons.quiz]]
+prompt = "How is ENOB derived from a converter's measured SNDR?"
+explanation = "Inverting the ideal SNR formula on the measured SNDR gives ENOB = (SNDR - 1.76) / 6.02."
+options = [
+  { text = "ENOB = (SNDR - 1.76) / 6.02", correct = true },
+  { text = "ENOB = 6.02 SNDR + 1.76" },
+  { text = "ENOB = (SNDR + 1.76) / 6.02" },
+  { text = "ENOB = SNDR / 6.02" },
+]

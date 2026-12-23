@@ -1,0 +1,314 @@
+title = "Smart Grid, HVDC & Power Quality — Intermediate"
+description = "Engineering the modern distribution grid: harmonic sources and passive/active filters, voltage regulation, flicker and unbalance, FACTS devices (SVC, STATCOM, UPFC), distributed generation and microgrids, grid-scale storage, and the SCADA/AMI/communications stack. With interactive plots and a STATCOM diagram."
+level = "Intermediate"
+
+[[lessons]]
+title = "Harmonic sources & mitigation"
+type = "text"
+duration = "11 min"
+body = "00-harmonic-sources-mitigation.md"
+
+[[lessons]]
+title = "Quiz: Harmonic sources & mitigation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A passive harmonic filter is essentially a:"
+explanation = "Tuned to shunt a specific harmonic."
+options = [
+  { text = "tuned LC trap for a harmonic", correct = true },
+  { text = "large resistor" },
+  { text = "fuse" },
+  { text = "battery" },
+]
+
+[[lessons.quiz]]
+prompt = "An active power filter mitigates harmonics by:"
+explanation = "It cancels harmonics dynamically."
+options = [
+  { text = "injecting compensating currents", correct = true },
+  { text = "adding capacitors only" },
+  { text = "disconnecting the load" },
+  { text = "raising voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "Harmonics are worsened by:"
+explanation = "Resonance can amplify harmonics."
+options = [
+  { text = "resonance between system L and C", correct = true },
+  { text = "pure resistance" },
+  { text = "short cables" },
+  { text = "DC loads" },
+]
+
+[[lessons]]
+title = "Voltage regulation, flicker & unbalance"
+type = "text"
+duration = "11 min"
+body = "02-voltage-regulation-flicker-unbalance.md"
+
+[[lessons]]
+title = "Quiz: Voltage regulation, flicker & unbalance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Voltage flicker is typically caused by:"
+explanation = "Rapid load changes modulate voltage."
+options = [
+  { text = "fluctuating loads (e.g. arc furnaces)", correct = true },
+  { text = "steady loads" },
+  { text = "DC offsets" },
+  { text = "harmonics only" },
+]
+
+[[lessons.quiz]]
+prompt = "Voltage unbalance in three-phase systems causes:"
+explanation = "Unbalance overheats motors."
+options = [
+  { text = "negative-sequence currents and motor heating", correct = true },
+  { text = "no effect" },
+  { text = "higher efficiency" },
+  { text = "DC current" },
+]
+
+[[lessons.quiz]]
+prompt = "Voltage is regulated using:"
+explanation = "Devices hold voltage within limits."
+options = [
+  { text = "tap-changers, capacitors and regulators", correct = true },
+  { text = "paint" },
+  { text = "fuses only" },
+  { text = "encoders" },
+]
+
+[[lessons]]
+title = "FACTS devices: SVC, STATCOM & UPFC"
+type = "text"
+duration = "12 min"
+body = "04-facts-devices-svc-statcom-upfc.md"
+
+[[lessons]]
+title = "Quiz: FACTS devices: SVC, STATCOM & UPFC"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "FACTS devices are used to:"
+explanation = "Flexible AC Transmission Systems."
+options = [
+  { text = "control power flow and voltage with power electronics", correct = true },
+  { text = "measure temperature" },
+  { text = "store data" },
+  { text = "replace breakers" },
+]
+
+[[lessons.quiz]]
+prompt = "A STATCOM provides:"
+explanation = "Inverter-based VAR control."
+options = [
+  { text = "fast dynamic reactive power support", correct = true },
+  { text = "only real power" },
+  { text = "DC only" },
+  { text = "mechanical switching only" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with an SVC, a STATCOM:"
+explanation = "Voltage-source converter advantages."
+options = [
+  { text = "responds faster and works better at low voltage", correct = true },
+  { text = "is slower" },
+  { text = "cannot control VARs" },
+  { text = "is mechanical" },
+]
+
+[[lessons]]
+title = "Distributed generation & microgrids"
+type = "text"
+duration = "11 min"
+body = "06-distributed-generation-microgrids.md"
+
+[[lessons]]
+title = "Quiz: Distributed generation & microgrids"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A microgrid can:"
+explanation = "Islanding capability is a key feature."
+options = [
+  { text = "operate connected or islanded from the main grid", correct = true },
+  { text = "only stay connected" },
+  { text = "never island" },
+  { text = "only run on coal" },
+]
+
+[[lessons.quiz]]
+prompt = "Distributed generation is located:"
+explanation = "DG is close to consumption."
+options = [
+  { text = "near the loads / distribution level", correct = true },
+  { text = "only at central plants" },
+  { text = "offshore only" },
+  { text = "underground only" },
+]
+
+[[lessons.quiz]]
+prompt = "A challenge of high DG penetration is:"
+explanation = "Two-way flow complicates protection/voltage."
+options = [
+  { text = "reverse power flow and voltage rise", correct = true },
+  { text = "lower complexity" },
+  { text = "no protection issues" },
+  { text = "fixed flow" },
+]
+
+[[lessons]]
+title = "Grid-scale energy storage"
+type = "text"
+duration = "10 min"
+body = "08-grid-scale-energy-storage.md"
+
+[[lessons]]
+title = "Quiz: Grid-scale energy storage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Grid storage helps by:"
+explanation = "Stores surplus, supplies at peak."
+options = [
+  { text = "time-shifting energy and smoothing renewables", correct = true },
+  { text = "only adding load" },
+  { text = "removing inertia" },
+  { text = "fixing frequency at zero" },
+]
+
+[[lessons.quiz]]
+prompt = "A fast-responding storage technology is:"
+explanation = "BESS responds in milliseconds."
+options = [
+  { text = "batteries (BESS)", correct = true },
+  { text = "pumped hydro only (slow start)" },
+  { text = "coal" },
+  { text = "none" },
+]
+
+[[lessons.quiz]]
+prompt = "Storage can provide ancillary services such as:"
+explanation = "Fast response aids frequency/voltage."
+options = [
+  { text = "frequency regulation", correct = true },
+  { text = "painting" },
+  { text = "metering only" },
+  { text = "billing" },
+]
+
+[[lessons]]
+title = "SCADA, AMI & grid communications"
+type = "text"
+duration = "11 min"
+body = "10-scada-ami-grid-communications.md"
+
+[[lessons]]
+title = "Quiz: SCADA, AMI & grid communications"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "SCADA systems provide:"
+explanation = "Supervisory Control and Data Acquisition."
+options = [
+  { text = "supervisory monitoring and control of the grid", correct = true },
+  { text = "billing only" },
+  { text = "paint" },
+  { text = "HR records" },
+]
+
+[[lessons.quiz]]
+prompt = "AMI refers to:"
+explanation = "Smart metering networks."
+options = [
+  { text = "Advanced Metering Infrastructure", correct = true },
+  { text = "Analog Meter Interface" },
+  { text = "Auto Motor Inverter" },
+  { text = "Ambient Monitor Index" },
+]
+
+[[lessons.quiz]]
+prompt = "Grid communications increasingly must address:"
+explanation = "Connected grids face cyber risk."
+options = [
+  { text = "cybersecurity", correct = true },
+  { text = "paint durability" },
+  { text = "font choice" },
+  { text = "seating" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A passive harmonic filter is a:"
+explanation = "Tuned trap."
+options = [
+  { text = "tuned LC trap", correct = true },
+  { text = "resistor" },
+  { text = "fuse" },
+  { text = "battery" },
+]
+
+[[lessons.quiz]]
+prompt = "Flicker is caused by:"
+explanation = "Rapid load changes."
+options = [
+  { text = "fluctuating loads", correct = true },
+  { text = "steady loads" },
+  { text = "DC" },
+  { text = "harmonics only" },
+]
+
+[[lessons.quiz]]
+prompt = "A STATCOM provides:"
+explanation = "VAR control."
+options = [
+  { text = "fast reactive support", correct = true },
+  { text = "real power only" },
+  { text = "DC" },
+  { text = "mechanical switching" },
+]
+
+[[lessons.quiz]]
+prompt = "A microgrid can:"
+explanation = "Islanding."
+options = [
+  { text = "island", correct = true },
+  { text = "never island" },
+  { text = "only stay connected" },
+  { text = "run on coal only" },
+]
+
+[[lessons.quiz]]
+prompt = "Grid batteries provide:"
+explanation = "Fast response."
+options = [
+  { text = "fast frequency regulation", correct = true },
+  { text = "painting" },
+  { text = "billing" },
+  { text = "metering only" },
+]
+
+[[lessons.quiz]]
+prompt = "AMI means:"
+explanation = "Smart metering."
+options = [
+  { text = "Advanced Metering Infrastructure", correct = true },
+  { text = "Analog Meter Interface" },
+  { text = "Auto Motor Inverter" },
+  { text = "Ambient Index" },
+]

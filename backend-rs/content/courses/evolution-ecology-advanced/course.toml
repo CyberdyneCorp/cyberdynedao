@@ -1,0 +1,273 @@
+title = "Evolution & Ecology — Advanced"
+description = "State-of-the-art and applied evolutionary biology: the molecular clock and tests for selection from genomes, coalescent and demographic inference, coevolution and the Red Queen, evolutionary medicine and antibiotic resistance, and machine-learning approaches to ecological and evolutionary genomics. Real tools, equations and pipelines."
+level = "Advanced"
+
+[[lessons]]
+title = "Molecular evolution and detecting selection"
+type = "text"
+duration = "13 min"
+body = "00-molecular-evolution-and-detecting-selection.md"
+
+[[lessons]]
+title = "Quiz: Molecular evolution and detecting selection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Under the neutral theory, most fixed substitutions are:"
+explanation = "Kimura's neutral theory attributes most molecular evolution to drift of neutral variants."
+options = [
+  { text = "Selectively neutral, fixed by drift", correct = true },
+  { text = "Strongly advantageous" },
+  { text = "Strongly deleterious" },
+  { text = "Caused by gene flow" },
+]
+
+[[lessons.quiz]]
+prompt = "A dN/dS ratio (omega) greater than 1 indicates:"
+explanation = "omega > 1 means amino-acid changes are favoured over silent changes."
+options = [
+  { text = "Positive (diversifying) selection", correct = true },
+  { text = "Purifying selection" },
+  { text = "Strict neutrality" },
+  { text = "No substitutions occurred" },
+]
+
+[[lessons.quiz]]
+prompt = "The molecular clock predicts that substitutions accumulate:"
+explanation = "Under a clock, neutral substitutions accrue at a roughly constant rate over time."
+options = [
+  { text = "Approximately linearly with time", correct = true },
+  { text = "Exponentially with time" },
+  { text = "Only during speciation events" },
+  { text = "Never in conserved genes" },
+]
+
+[[lessons]]
+title = "Coalescent theory and demographic inference"
+type = "text"
+duration = "13 min"
+body = "02-coalescent-theory-and-demographic-inference.md"
+
+[[lessons]]
+title = "Quiz: Coalescent theory and demographic inference"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The coalescent models evolution by:"
+explanation = "The coalescent runs backward, merging lineages into common ancestors."
+options = [
+  { text = "Tracing sampled lineages backward until they merge", correct = true },
+  { text = "Simulating every individual forward in time" },
+  { text = "Ignoring genealogy entirely" },
+  { text = "Assuming infinite recombination" },
+]
+
+[[lessons.quiz]]
+prompt = "Expected pairwise coalescence time scales with:"
+explanation = "E[T2] = 2 Ne, so larger Ne means deeper genealogies and more diversity."
+options = [
+  { text = "Effective population size Ne", correct = true },
+  { text = "The mutation rate only" },
+  { text = "The number of chromosomes" },
+  { text = "The recombination rate only" },
+]
+
+[[lessons.quiz]]
+prompt = "Methods like PSMC/MSMC and dadi are used to infer:"
+explanation = "These read genomic patterns to reconstruct demographic history."
+options = [
+  { text = "Ancestral population size history (demography)", correct = true },
+  { text = "Protein 3D structure" },
+  { text = "The genetic code" },
+  { text = "Carrying capacity in ecosystems" },
+]
+
+[[lessons]]
+title = "Coevolution and the Red Queen"
+type = "text"
+duration = "12 min"
+body = "04-coevolution-and-the-red-queen.md"
+
+[[lessons]]
+title = "Quiz: Coevolution and the Red Queen"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Coevolution is best described as:"
+explanation = "Each species acts as a selective pressure on the other."
+options = [
+  { text = "Reciprocal evolutionary change between interacting species", correct = true },
+  { text = "Evolution of one species in isolation" },
+  { text = "Random drift in a single population" },
+  { text = "Convergence of unrelated traits" },
+]
+
+[[lessons.quiz]]
+prompt = "The Red Queen hypothesis is a leading explanation for:"
+explanation = "Sex generates novelty needed to keep pace with coevolving parasites."
+options = [
+  { text = "The maintenance of sexual reproduction", correct = true },
+  { text = "The origin of the genetic code" },
+  { text = "Carrying capacity in ecosystems" },
+  { text = "The molecular clock" },
+]
+
+[[lessons.quiz]]
+prompt = "Under negative frequency-dependent selection, a host genotype is favoured when it is:"
+explanation = "Common genotypes are tracked by parasites, so rare ones have higher fitness."
+options = [
+  { text = "Rare", correct = true },
+  { text = "Common" },
+  { text = "Fixed" },
+  { text = "Extinct" },
+]
+
+[[lessons]]
+title = "Evolutionary medicine and antibiotic resistance"
+type = "text"
+duration = "13 min"
+body = "06-evolutionary-medicine-and-antibiotic-resistance.md"
+
+[[lessons]]
+title = "Quiz: Evolutionary medicine and antibiotic resistance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Antibiotic resistance spreads rapidly between bacteria mainly through:"
+explanation = "Plasmid-borne resistance genes transfer horizontally across bacteria."
+options = [
+  { text = "Horizontal gene transfer (e.g. plasmids)", correct = true },
+  { text = "Vertical inheritance only" },
+  { text = "Sexual reproduction" },
+  { text = "Random genetic drift only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is combination therapy often used against resistance?"
+explanation = "Requiring multiple independent mutations at once makes resistance far less likely."
+options = [
+  { text = "Simultaneous resistance to multiple drugs is improbable", correct = true },
+  { text = "It is always cheaper" },
+  { text = "It eliminates the need for dosing" },
+  { text = "It prevents any mutation from occurring" },
+]
+
+[[lessons.quiz]]
+prompt = "Antibiotic resistance is a clear example of:"
+explanation = "The drug imposes strong selection favouring pre-existing resistant variants."
+options = [
+  { text = "Natural selection acting in real time", correct = true },
+  { text = "Lamarckian inheritance of acquired traits" },
+  { text = "Random drift with no selection" },
+  { text = "Gene flow between species only" },
+]
+
+[[lessons]]
+title = "Machine learning in evolution and ecology"
+type = "text"
+duration = "13 min"
+body = "08-machine-learning-in-evolution-and-ecology.md"
+
+[[lessons]]
+title = "Quiz: Machine learning in evolution and ecology"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Simulation-based inference is valuable when:"
+explanation = "SBI/ABC train on simulations to bypass intractable likelihoods."
+options = [
+  { text = "The likelihood is intractable but the model can be simulated", correct = true },
+  { text = "There is no model at all" },
+  { text = "Data are unavailable" },
+  { text = "Only linear regression is needed" },
+]
+
+[[lessons.quiz]]
+prompt = "Convolutional neural networks are applied in population genomics to:"
+explanation = "CNNs read genotype matrices directly to localize sweeps and hotspots."
+options = [
+  { text = "Detect selective sweeps and recombination from alignments", correct = true },
+  { text = "Replace DNA sequencing" },
+  { text = "Eliminate the need for any data" },
+  { text = "Compute carrying capacity" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must ML inference methods be validated on held-out simulations?"
+explanation = "Held-out simulations give an honest estimate of generalization performance."
+options = [
+  { text = "To check accuracy and avoid overfitting to the training set", correct = true },
+  { text = "Because training data are always perfect" },
+  { text = "To increase the mutation rate" },
+  { text = "Validation is unnecessary for ML" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Tools such as PAML and HyPhy are primarily used to:"
+explanation = "These codon-model packages estimate omega per site or branch."
+options = [
+  { text = "Estimate dN/dS and detect selection on sequences", correct = true },
+  { text = "Assemble genomes from reads" },
+  { text = "Predict protein structure" },
+  { text = "Measure carrying capacity" },
+]
+
+[[lessons.quiz]]
+prompt = "In the coalescent, the rate of coalescence increases when:"
+explanation = "Coalescence rate scales with the number of pairs, ~ k choose 2."
+options = [
+  { text = "Many lineages remain in the sample", correct = true },
+  { text = "Only two lineages remain" },
+  { text = "Effective population size is very large" },
+  { text = "Mutation rate is zero" },
+]
+
+[[lessons.quiz]]
+prompt = "A bottleneck in a population's history leaves what signature in genealogies?"
+explanation = "Small size during a bottleneck accelerates coalescence and reduces diversity."
+options = [
+  { text = "Compressed coalescence times during the bottleneck", correct = true },
+  { text = "Stretched coalescence times" },
+  { text = "No effect on genealogies" },
+  { text = "Increased heterozygosity" },
+]
+
+[[lessons.quiz]]
+prompt = "The Red Queen dynamic between hosts and parasites typically maintains diversity through:"
+explanation = "Rare-advantage selection cycles genotype frequencies and preserves variation."
+options = [
+  { text = "Negative frequency-dependent selection", correct = true },
+  { text = "Positive frequency-dependent selection" },
+  { text = "Directional selection to fixation" },
+  { text = "Complete absence of selection" },
+]
+
+[[lessons.quiz]]
+prompt = "A clinical strategy that exploits the fitness cost of resistance is:"
+explanation = "When the drug is removed, costly resistant strains can lose ground to susceptible ones."
+options = [
+  { text = "Cycling or withdrawing the antibiotic", correct = true },
+  { text = "Permanent low-dose exposure" },
+  { text = "Using a single drug forever" },
+  { text = "Stopping treatment as soon as symptoms ease" },
+]
+
+[[lessons.quiz]]
+prompt = "Protein language models like ESM and structure predictors like AlphaFold contribute to molecular evolution by:"
+explanation = "Learned representations of sequence and structure help predict mutational consequences."
+options = [
+  { text = "Informing predictions of fitness effects of mutations", correct = true },
+  { text = "Replacing phylogenetic trees entirely" },
+  { text = "Measuring population density" },
+  { text = "Setting carrying capacity" },
+]

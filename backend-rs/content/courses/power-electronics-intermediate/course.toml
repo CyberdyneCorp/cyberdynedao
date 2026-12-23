@@ -1,0 +1,304 @@
+title = "Power Electronics — Intermediate: DC-DC Converters & Control"
+description = "The DC-DC converters in depth: buck/boost/buck-boost and their volt-second derivations, inductor/capacitor (ripple) design, synchronous rectification and efficiency, controlled rectifiers and thyristors, and closed-loop control - dual MATLAB/Python, interactive plots, and a runnable buck-converter simulation."
+level = "Intermediate"
+
+[[lessons]]
+title = "Buck, boost & buck-boost converters"
+type = "text"
+duration = "12 min"
+body = "00-buck-boost-buck-boost-converters.md"
+
+[[lessons]]
+title = "Quiz: Buck, boost & buck-boost converters"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does volt-second balance state about a converter inductor in steady state?"
+explanation = "In steady state the inductor average voltage over a period is zero, otherwise its current would ramp forever."
+options = [
+  { text = "Its average current over a switching period is zero" },
+  { text = "Its average voltage over a switching period is zero", correct = true },
+  { text = "Its peak voltage equals the input voltage" },
+  { text = "Its stored energy doubles each cycle" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the boost converter output voltage in terms of Vin and duty cycle D?"
+explanation = "Boost steps up: Vout equals Vin over (1 minus D), derived from volt-second balance."
+options = [
+  { text = "D times Vin" },
+  { text = "Vin divided by (1 minus D)", correct = true },
+  { text = "minus D over (1 minus D) times Vin" },
+  { text = "Vin times (1 minus D)" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can you not boost arbitrarily high as D approaches 1?"
+explanation = "The ideal boost ratio runs away as D approaches 1, but parasitic resistances cap it and efficiency collapses."
+options = [
+  { text = "Volt-second balance no longer applies" },
+  { text = "The diode stops conducting entirely" },
+  { text = "Parasitic resistances cap the ratio and efficiency collapses", correct = true },
+  { text = "The inductor current reaches zero" },
+]
+
+[[lessons]]
+title = "Inductor & capacitor design (ripple)"
+type = "text"
+duration = "12 min"
+body = "02-inductor-capacitor-design-ripple.md"
+
+[[lessons]]
+title = "Quiz: Inductor & capacitor design (ripple)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a buck, the inductor ripple current diL is proportional to which combination?"
+explanation = "The buck inductor ripple is diL equals (Vin minus Vout) times D divided by (L times fsw)."
+options = [
+  { text = "(Vin minus Vout) times D divided by (L times fsw)", correct = true },
+  { text = "(Vin plus Vout) times L times fsw" },
+  { text = "Vout times D divided by ESR" },
+  { text = "(Vin minus Vout) times L divided by D" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes discontinuous conduction mode (DCM) from CCM?"
+explanation = "In DCM the inductor current reaches zero each cycle at light load, making the conversion ratio load-dependent."
+options = [
+  { text = "The inductor current never reaches zero" },
+  { text = "The inductor current hits zero each cycle and the ratio becomes load-dependent", correct = true },
+  { text = "The output voltage ripple disappears" },
+  { text = "The switching frequency must double" },
+]
+
+[[lessons.quiz]]
+prompt = "In real output capacitors, what often dominates the output voltage ripple?"
+explanation = "ESR often dominates the output ripple, which is why low-ESR ceramics and polymer caps matter."
+options = [
+  { text = "The capacitor equivalent series resistance (ESR)", correct = true },
+  { text = "The inductor DCR" },
+  { text = "The diode forward voltage" },
+  { text = "The gate-charge loss" },
+]
+
+[[lessons]]
+title = "Synchronous rectification & efficiency"
+type = "text"
+duration = "11 min"
+body = "04-synchronous-rectification-efficiency.md"
+
+[[lessons]]
+title = "Quiz: Synchronous rectification & efficiency"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does synchronous rectification replace the freewheeling diode with?"
+explanation = "Synchronous rectification swaps the diode for a low-side MOSFET, dropping only I times Rdson instead of 0.5 to 0.7 V."
+options = [
+  { text = "A second MOSFET driven on when the diode would conduct", correct = true },
+  { text = "A larger reservoir capacitor" },
+  { text = "A thyristor fired at angle alpha" },
+  { text = "A second inductor in series" },
+]
+
+[[lessons.quiz]]
+prompt = "Which loss dominates at high load in a synchronous buck?"
+explanation = "Conduction loss scales with current squared, so it dominates at high load while switching loss dominates at light load."
+options = [
+  { text = "Quiescent controller bias loss" },
+  { text = "Switching and gate-charge loss" },
+  { text = "Conduction loss (I squared times Rdson)", correct = true },
+  { text = "Diode reverse-recovery loss" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the gate driver insert dead time between the two MOSFETs?"
+explanation = "If both MOSFETs are on together the input is shorted (shoot-through); dead time is a small gap that prevents it."
+options = [
+  { text = "To increase the switching frequency" },
+  { text = "To prevent shoot-through that would short the input", correct = true },
+  { text = "To raise the output voltage ripple" },
+  { text = "To eliminate conduction loss" },
+]
+
+[[lessons]]
+title = "Controlled rectifiers & thyristors"
+type = "text"
+duration = "11 min"
+body = "06-controlled-rectifiers-thyristors.md"
+
+[[lessons]]
+title = "Quiz: Controlled rectifiers & thyristors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What controls the DC output of a thyristor controlled rectifier?"
+explanation = "Phase control sets the DC by choosing when in each half-cycle to fire the thyristors, the firing angle alpha."
+options = [
+  { text = "The firing angle alpha, choosing when to turn the SCRs on", correct = true },
+  { text = "The duty cycle of a high-frequency PWM" },
+  { text = "The inductor ripple current" },
+  { text = "The dead time between switches" },
+]
+
+[[lessons.quiz]]
+prompt = "For a single-phase controlled rectifier, what is the average output Vavg?"
+explanation = "Vavg equals (Vm over pi) times (1 plus cos alpha): full output near alpha 0, near zero near alpha pi."
+options = [
+  { text = "(Vm over pi) times (1 plus cos alpha)", correct = true },
+  { text = "(Vm over pi) times (1 minus cos alpha)" },
+  { text = "Vm times D" },
+  { text = "Vm over (1 minus alpha)" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a thyristor (SCR) behave once a gate pulse turns it on?"
+explanation = "A thyristor latches: a gate pulse turns it on and it stays on until current falls to zero, e.g. at the AC zero-crossing."
+options = [
+  { text = "It turns off immediately when the gate pulse ends" },
+  { text = "It latches on until its current drops to zero", correct = true },
+  { text = "It oscillates at the switching frequency" },
+  { text = "It conducts only while the gate is held high" },
+]
+
+[[lessons]]
+title = "Closed-loop control of converters"
+type = "text"
+duration = "11 min"
+body = "08-closed-loop-control-of-converters.md"
+
+[[lessons]]
+title = "Quiz: Closed-loop control of converters"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the main difference between current-mode and voltage-mode control?"
+explanation = "Current-mode adds an inner inductor-current loop that tames the LC pole and gives inherent current limiting."
+options = [
+  { text = "Voltage-mode adds an inner loop regulating inductor current" },
+  { text = "Current-mode adds an inner loop regulating the inductor current each cycle", correct = true },
+  { text = "Current-mode ignores the output voltage entirely" },
+  { text = "Voltage-mode requires slope compensation above 50% duty" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly where should the loop crossover frequency be targeted?"
+explanation = "A common target is a crossover near fsw over 10 while keeping about 45 to 60 degrees of phase margin."
+options = [
+  { text = "Equal to fsw" },
+  { text = "Near fsw divided by 10", correct = true },
+  { text = "Near 10 times fsw" },
+  { text = "At the line frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does voltage-mode control make the loop harder to stabilise?"
+explanation = "In voltage-mode the LC filter's resonant double pole makes the loop harder to stabilise than current-mode."
+options = [
+  { text = "The LC filter's resonant double pole complicates the loop", correct = true },
+  { text = "It has no compensator at all" },
+  { text = "It needs slope compensation below 50% duty" },
+  { text = "It cannot measure the output voltage" },
+]
+
+[[lessons]]
+title = "Lab: simulate a buck converter"
+type = "code"
+duration = "13 min"
+body = "10-lab-simulate-a-buck-converter.md"
+
+[[lessons]]
+title = "Quiz: Lab: simulate a buck converter"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the buck simulation, what value should the settled Vout approach?"
+explanation = "The buck settles near Vout equals D times Vin, e.g. D 0.42 at Vin 12 gives about 5 V."
+options = [
+  { text = "Vin divided by (1 minus D)" },
+  { text = "D times Vin", correct = true },
+  { text = "minus D over (1 minus D) times Vin" },
+  { text = "Vin minus Vout" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab, halving the inductance L from 47e-6 to 22e-6 does what to the inductor current?"
+explanation = "Smaller L gives a larger triangular ripple, since diL is inversely proportional to L."
+options = [
+  { text = "Produces a larger inductor-current ripple", correct = true },
+  { text = "Eliminates the ripple entirely" },
+  { text = "Lowers the settled output voltage" },
+  { text = "Doubles the switching frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the simulation clamp the inductor current iL to zero when it goes negative?"
+explanation = "The freewheeling diode blocks reverse current, so iL is clamped at zero, capturing the CCM to DCM transition."
+options = [
+  { text = "To model the diode blocking reverse current (CCM/DCM behaviour)", correct = true },
+  { text = "To model shoot-through in the switches" },
+  { text = "To enforce volt-second balance" },
+  { text = "To set the crossover frequency" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which conversion ratio belongs to the buck-boost converter?"
+explanation = "Buck-boost gives an inverted output: minus D over (1 minus D) times Vin."
+options = [
+  { text = "D times Vin" },
+  { text = "Vin divided by (1 minus D)" },
+  { text = "minus D over (1 minus D) times Vin", correct = true },
+  { text = "Vin times (1 minus D)" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the key analytical tool used to derive converter conversion ratios?"
+explanation = "Volt-second balance (zero average inductor voltage in steady state) yields buck, boost, and buck-boost ratios."
+options = [
+  { text = "Volt-second balance on the inductor", correct = true },
+  { text = "The firing angle alpha" },
+  { text = "ESR of the output capacitor" },
+  { text = "The modulation index" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about losses in a synchronous buck is correct?"
+explanation = "Conduction loss (I squared Rdson) dominates at high load; switching loss (proportional to fsw) dominates at light/medium load."
+options = [
+  { text = "Conduction loss dominates at high load and switching loss at light load", correct = true },
+  { text = "Switching loss is independent of frequency" },
+  { text = "Quiescent loss dominates at high load" },
+  { text = "Conduction loss scales linearly with current" },
+]
+
+[[lessons.quiz]]
+prompt = "For a single-phase controlled rectifier, as the firing angle alpha increases toward pi, the average output Vavg does what?"
+explanation = "Vavg equals (Vm over pi)(1 plus cos alpha), so firing late (alpha toward pi) drives the output near zero."
+options = [
+  { text = "Rises toward its maximum" },
+  { text = "Falls toward zero", correct = true },
+  { text = "Stays constant" },
+  { text = "Becomes negative and latches" },
+]
+
+[[lessons.quiz]]
+prompt = "Which closed-loop choice is the industry default and provides inherent current limiting?"
+explanation = "Current-mode control regulates inductor current each cycle, taming the LC pole and giving inherent current limiting."
+options = [
+  { text = "Voltage-mode control" },
+  { text = "Current-mode control", correct = true },
+  { text = "Open-loop control" },
+  { text = "Phase control with thyristors" },
+]

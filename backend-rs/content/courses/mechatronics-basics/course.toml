@@ -1,0 +1,273 @@
+title = "Mechatronics — Basics"
+description = "What mechatronics is and why it matters: the synergistic union of mechanical, electrical, control and computer engineering. Build intuition for the signal chain — physical quantity, sensor, signal conditioning, controller, actuator — with plenty of diagrams and worked numbers and minimal heavy math."
+level = "Beginner"
+
+[[lessons]]
+title = "What is mechatronics?"
+type = "text"
+duration = "10 min"
+body = "00-what-is-mechatronics.md"
+
+[[lessons]]
+title = "Quiz: What is mechatronics?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Mechatronics is best described as the integration of which disciplines?"
+explanation = "Mechatronics is the synergistic integration of mechanics, electronics, control and computing."
+options = [
+  { text = "Mechanical, electronic, control and computer engineering", correct = true },
+  { text = "Only mechanical and electrical engineering" },
+  { text = "Chemistry, biology and physics" },
+  { text = "Software engineering alone" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the defining structure of a mechatronic system?"
+explanation = "Sensor -> controller -> actuator -> plant -> back to sensor is the core closed loop."
+options = [
+  { text = "A closed feedback loop: sense, decide, actuate", correct = true },
+  { text = "A one-way open chain with no measurement" },
+  { text = "A purely mechanical linkage" },
+  { text = "A database with no moving parts" },
+]
+
+[[lessons.quiz]]
+prompt = "A key advantage of the mechatronic approach over a purely mechanical one is?"
+explanation = "Software can compensate for imperfect hardware and be updated without new parts."
+options = [
+  { text = "Complexity moves into software, lowering cost and adding flexibility", correct = true },
+  { text = "It removes the need for any sensors" },
+  { text = "It always uses less software" },
+  { text = "It requires no control theory" },
+]
+
+[[lessons]]
+title = "The four domains and the V-model"
+type = "text"
+duration = "11 min"
+body = "02-the-four-domains-and-the-v-model.md"
+
+[[lessons]]
+title = "Quiz: The four domains and the V-model"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The V-model (VDI 2206) organises mechatronic development how?"
+explanation = "The left arm decomposes to domain design, the bottom implements, the right arm integrates and verifies."
+options = [
+  { text = "Decompose requirements down the left arm, integrate and verify up the right arm", correct = true },
+  { text = "Build all hardware first, then add software" },
+  { text = "Skip system design and start coding" },
+  { text = "Test only at the very end with no plan" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a motor mount considered a cross-domain concern?"
+explanation = "Mechanical design choices directly constrain the control design - they intersect."
+options = [
+  { text = "Its mechanical stiffness sets a resonance the controller must handle", correct = true },
+  { text = "It is purely an electrical component" },
+  { text = "It has nothing to do with control" },
+  { text = "It is only relevant to software" },
+]
+
+[[lessons.quiz]]
+prompt = "The main lesson of the V-model is that integration should be?"
+explanation = "Interfaces, signal ranges and timing are agreed in system design so domains integrate cleanly."
+options = [
+  { text = "Designed in from the start via agreed interfaces and budgets", correct = true },
+  { text = "Bolted on at the end" },
+  { text = "Avoided entirely" },
+  { text = "Handled only by the mechanical team" },
+]
+
+[[lessons]]
+title = "Signals: analog, digital and sampling"
+type = "text"
+duration = "12 min"
+body = "04-signals-analog-digital-and-sampling.md"
+
+[[lessons]]
+title = "Quiz: Signals: analog, digital and sampling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Nyquist-Shannon theorem requires a sampling rate fs that is?"
+explanation = "You must sample faster than 2*f_max to reconstruct the signal."
+options = [
+  { text = "Greater than twice the highest frequency in the signal", correct = true },
+  { text = "Exactly equal to the signal frequency" },
+  { text = "Half the highest frequency" },
+  { text = "Independent of signal bandwidth" },
+]
+
+[[lessons.quiz]]
+prompt = "Aliasing occurs when?"
+explanation = "Under-sampling folds high frequencies into low ones; an anti-aliasing filter prevents it."
+options = [
+  { text = "A signal is sampled too slowly and high frequencies appear as low ones", correct = true },
+  { text = "The ADC has too many bits" },
+  { text = "The signal is perfectly band-limited" },
+  { text = "An anti-aliasing filter is used" },
+]
+
+[[lessons.quiz]]
+prompt = "For an N-bit ADC over full-scale range Vfs, the quantisation step q is?"
+explanation = "Each LSB spans q = Vfs / 2^N volts."
+options = [
+  { text = "Vfs / 2^N", correct = true },
+  { text = "Vfs * 2^N" },
+  { text = "2^N / Vfs" },
+  { text = "N / Vfs" },
+]
+
+[[lessons]]
+title = "Sensors: turning physics into voltage"
+type = "text"
+duration = "12 min"
+body = "06-sensors-turning-physics-into-voltage.md"
+
+[[lessons]]
+title = "Quiz: Sensors: turning physics into voltage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A sensor's sensitivity is?"
+explanation = "Sensitivity S is output per unit measurand; range and resolution are separate specs."
+options = [
+  { text = "The output change per unit input - the slope of its response", correct = true },
+  { text = "The largest input it can measure" },
+  { text = "Its smallest detectable change" },
+  { text = "The time it takes to respond" },
+]
+
+[[lessons.quiz]]
+prompt = "A strain gauge produces a signal because?"
+explanation = "Gauge factor GF (about 2) relates fractional resistance change to strain."
+options = [
+  { text = "Its resistance changes with strain, dR/R = GF * strain", correct = true },
+  { text = "It generates a voltage from temperature only" },
+  { text = "It emits light under load" },
+  { text = "Its capacitance is fixed" },
+]
+
+[[lessons.quiz]]
+prompt = "A linear calibration y = S x + b is found by?"
+explanation = "Fitting a line to calibration data gives sensitivity S and offset b."
+options = [
+  { text = "Least-squares fitting measured output-versus-input points", correct = true },
+  { text = "Guessing the offset" },
+  { text = "Ignoring the offset entirely" },
+  { text = "Measuring a single point only" },
+]
+
+[[lessons]]
+title = "Actuators: moving the world"
+type = "text"
+duration = "11 min"
+body = "08-actuators-moving-the-world.md"
+
+[[lessons]]
+title = "Quiz: Actuators: moving the world"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a DC motor, the produced torque is?"
+explanation = "Torque is kt times current; back-EMF e = ke * omega opposes motion."
+options = [
+  { text = "Proportional to armature current, tau = kt * i", correct = true },
+  { text = "Proportional to voltage squared" },
+  { text = "Independent of current" },
+  { text = "Proportional to temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "A stepper motor's main advantage is?"
+explanation = "Steppers move in discrete steps, enabling open-loop position control."
+options = [
+  { text = "Open-loop positioning in fixed steps without an encoder", correct = true },
+  { text = "Highest possible top speed of any motor" },
+  { text = "It never loses steps under any load" },
+  { text = "It requires no driver" },
+]
+
+[[lessons.quiz]]
+prompt = "A gearbox of ratio n changes output torque and speed how?"
+explanation = "A reduction trades speed for torque: tau_out = n*tau_in, omega_out = omega_in/n."
+options = [
+  { text = "Torque multiplied by n, speed divided by n", correct = true },
+  { text = "Both torque and speed multiplied by n" },
+  { text = "Torque divided by n, speed multiplied by n" },
+  { text = "Neither changes" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which best captures the core idea of mechatronics?"
+explanation = "It is the synergistic, feedback-driven integration of the four domains."
+options = [
+  { text = "Closed-loop integration of mechanics, electronics, control and computing", correct = true },
+  { text = "Building bigger mechanical gears" },
+  { text = "Writing software with no hardware" },
+  { text = "Eliminating all sensors" },
+]
+
+[[lessons.quiz]]
+prompt = "To sample a signal with content up to 1 kHz without aliasing, fs must be?"
+explanation = "Nyquist requires fs > 2*f_max = 2 kHz."
+options = [
+  { text = "More than 2 kHz", correct = true },
+  { text = "Exactly 1 kHz" },
+  { text = "500 Hz" },
+  { text = "Any value works" },
+]
+
+[[lessons.quiz]]
+prompt = "Which component converts a control signal into physical motion?"
+explanation = "Actuators (motors, solenoids) act on the world; sensors measure it."
+options = [
+  { text = "An actuator", correct = true },
+  { text = "A sensor" },
+  { text = "An ADC" },
+  { text = "A resistor divider" },
+]
+
+[[lessons.quiz]]
+prompt = "A 12-bit ADC over 3.3 V has an LSB of approximately?"
+explanation = "q = 3.3 / 4096 ~= 0.806 mV."
+options = [
+  { text = "About 0.8 mV", correct = true },
+  { text = "About 80 mV" },
+  { text = "About 3.3 V" },
+  { text = "About 12 mV" },
+]
+
+[[lessons.quiz]]
+prompt = "The V-model emphasises that integration and verification should be?"
+explanation = "Each right-arm step verifies a corresponding left-arm design level."
+options = [
+  { text = "Planned at system design and verified against each requirement level", correct = true },
+  { text = "Done only after everything is built" },
+  { text = "Skipped to save time" },
+  { text = "The job of one domain alone" },
+]
+
+[[lessons.quiz]]
+prompt = "Back-EMF in a DC motor does what?"
+explanation = "Back-EMF grows with speed and limits the no-load speed."
+options = [
+  { text = "Opposes the applied voltage and rises with speed (e = ke*omega)", correct = true },
+  { text = "Adds to the applied voltage" },
+  { text = "Is independent of speed" },
+  { text = "Only appears at standstill" },
+]

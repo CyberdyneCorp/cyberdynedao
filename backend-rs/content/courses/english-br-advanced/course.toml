@@ -1,0 +1,314 @@
+title = "English for Brazilians — Advanced"
+description = "Polish your English to a professional, near-native level. Stop translating idioms literally, build real fluency with fillers and hedging, master the minimal pairs Brazilians confuse (ship/sheep), use conditionals and reported speech, handle meetings, presentations and interviews in English, and fix the persistent grammar mistakes that survive into advanced speech."
+level = "Advanced"
+
+[[lessons]]
+title = "Don't translate literally: idioms & natural phrasing"
+type = "text"
+duration = "11 min"
+body = "00-don-t-translate-literally-idioms-natural-phrasing.md"
+
+[[lessons]]
+title = "Quiz: Don't translate literally: idioms & natural phrasing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the natural English for \"colocar a mão na massa\"?"
+explanation = "Idioms don't translate literally; the English equivalent is 'roll up your sleeves'."
+options = [
+  { text = "[[keep]]to put the hand in the dough[[/keep]]" },
+  { text = "[[keep]]to roll up your sleeves / get your hands dirty[[/keep]]", correct = true },
+  { text = "[[keep]]to put hands in the mass[[/keep]]" },
+  { text = "[[keep]]to make the dough[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "When a program \"travou\", a natural English sentence is:"
+explanation = "'travar' is not 'to lock'; say 'it froze', 'it hung', or 'it crashed'."
+options = [
+  { text = "[[keep]]It locked.[[/keep]]" },
+  { text = "[[keep]]It froze / it hung / it crashed.[[/keep]]", correct = true },
+  { text = "[[keep]]It blocked itself.[[/keep]]" },
+  { text = "[[keep]]It trapped.[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "To say you \"cobrou alguém por uma resposta\", you say:"
+explanation = "'cobrar' someone is 'to follow up / chase for an update', not 'to charge'."
+options = [
+  { text = "[[keep]]I charged him for an answer.[[/keep]]" },
+  { text = "[[keep]]I followed up with him for an update.[[/keep]]", correct = true },
+  { text = "[[keep]]I collected him.[[/keep]]" },
+  { text = "[[keep]]I billed him an answer.[[/keep]]" },
+]
+
+[[lessons]]
+title = "Fluency: thinking in English, fillers & hedging"
+type = "text"
+duration = "10 min"
+body = "02-fluency-thinking-in-english-fillers-hedging.md"
+
+[[lessons]]
+title = "Quiz: Fluency: thinking in English, fillers & hedging"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which is a hedged, professional way to disagree?"
+explanation = "English prefers indirectness; hedging keeps the disagreement collaborative."
+options = [
+  { text = "[[keep]]You are wrong.[[/keep]]" },
+  { text = "[[keep]]I'm not sure that's quite right — could we double-check?[[/keep]]", correct = true },
+  { text = "[[keep]]That is incorrect, obviously.[[/keep]]" },
+  { text = "[[keep]]No.[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Your goal when you can't remember a word mid-sentence is to:"
+explanation = "Fluency means keeping the conversation flowing — describe around a missing word."
+options = [
+  { text = "stop and apologize for your English" },
+  { text = "describe around it ('the thing that schedules jobs…')", correct = true },
+  { text = "switch entirely to Portuguese" },
+  { text = "stay silent until it comes back" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a useful filler to buy thinking time?"
+explanation = "Fillers like 'That's a good question' buy time instead of an awkward silence."
+options = [
+  { text = "[[keep]]That's a good question.[[/keep]]", correct = true },
+  { text = "[[keep]]Wait, I translate.[[/keep]]" },
+  { text = "[[keep]]I don't know nothing.[[/keep]]" },
+  { text = "(silence)" },
+]
+
+[[lessons]]
+title = "Minimal pairs & intonation (ship/sheep, live/leave)"
+type = "text"
+duration = "10 min"
+body = "04-minimal-pairs-intonation-ship-sheep-live-leave.md"
+
+[[lessons]]
+title = "Quiz: Minimal pairs & intonation (ship/sheep, live/leave)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In \"Let's ship it\", the word \"ship\" has which vowel?"
+explanation = "'ship' (release it) uses the short /ɪ/; 'sheep' uses the long /iː/."
+options = [
+  { text = "the short [[keep]]/ɪ/[[/keep]] (ship)", correct = true },
+  { text = "the long [[keep]]/iː/[[/keep]] (sheep)" },
+  { text = "the same as in [[keep]]eat[[/keep]]" },
+  { text = "the same as in [[keep]]bean[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pair are different words a Brazilian might merge?"
+explanation = "'live' /ɪ/ vs 'leave' /iː/ is a classic minimal pair Brazilians merge."
+options = [
+  { text = "[[keep]]live[[/keep]] and [[keep]]leave[[/keep]]", correct = true },
+  { text = "[[keep]]code[[/keep]] and [[keep]]code[[/keep]]" },
+  { text = "[[keep]]push[[/keep]] and [[keep]]push[[/keep]]" },
+  { text = "[[keep]]run[[/keep]] and [[keep]]ran[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "A rising tone at the end of a sentence usually signals:"
+explanation = "Rising intonation ↗ marks a yes/no question: 'The build passed?'"
+options = [
+  { text = "a yes/no question", correct = true },
+  { text = "a finished statement" },
+  { text = "a wh-question" },
+  { text = "an order" },
+]
+
+[[lessons]]
+title = "Conditionals & reported speech"
+type = "text"
+duration = "10 min"
+body = "06-conditionals-reported-speech.md"
+
+[[lessons]]
+title = "Quiz: Conditionals & reported speech"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which sentence is correct?"
+explanation = "Don't use 'will' inside the if-clause: 'If it fails, I will retry.'"
+options = [
+  { text = "[[keep]]If it fails, I will retry.[[/keep]]", correct = true },
+  { text = "[[keep]]If it will fail, I will retry.[[/keep]]" },
+  { text = "[[keep]]If it will fail, I retry.[[/keep]]" },
+  { text = "[[keep]]If it fail, I will retry.[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Report this: \"I fixed it\" (she said)."
+explanation = "Reported speech shifts the tense back: 'She said she had fixed it.'"
+options = [
+  { text = "[[keep]]She said she had fixed it.[[/keep]]", correct = true },
+  { text = "[[keep]]She said she fix it.[[/keep]]" },
+  { text = "[[keep]]She told she had fixed it.[[/keep]]" },
+  { text = "[[keep]]She said me she fixed it.[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Report this question: \"Is the server up?\" (he asked)."
+explanation = "Reported questions use statement order and no question mark: 'asked if the server was up'."
+options = [
+  { text = "[[keep]]He asked if the server was up.[[/keep]]", correct = true },
+  { text = "[[keep]]He asked is the server up.[[/keep]]" },
+  { text = "[[keep]]He asked if was the server up?[[/keep]]" },
+  { text = "[[keep]]He asked the server is up.[[/keep]]" },
+]
+
+[[lessons]]
+title = "Meetings, presentations & interviews in English"
+type = "text"
+duration = "11 min"
+body = "08-meetings-presentations-interviews-in-english.md"
+
+[[lessons]]
+title = "Quiz: Meetings, presentations & interviews in English"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does STAR stand for in a behavioral interview?"
+explanation = "STAR = Situation, Task, Action, Result — a structure for behavioral answers."
+options = [
+  { text = "[[keep]]Situation, Task, Action, Result[[/keep]]", correct = true },
+  { text = "[[keep]]Story, Topic, Answer, Review[[/keep]]" },
+  { text = "[[keep]]Start, Test, Apply, Report[[/keep]]" },
+  { text = "[[keep]]System, Tools, Architecture, Run[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "In many English-speaking teams, staying silent in a meeting is read as:"
+explanation = "Silence is often read as agreement; if you disagree, say so politely but clearly."
+options = [
+  { text = "disagreement" },
+  { text = "agreement", correct = true },
+  { text = "confusion" },
+  { text = "respect" },
+]
+
+[[lessons.quiz]]
+prompt = "Which phrase politely takes a turn to speak?"
+explanation = "'Can I jump in here?' is a polite way to take a turn."
+options = [
+  { text = "[[keep]]Can I jump in here?[[/keep]]", correct = true },
+  { text = "[[keep]]Stop, my turn.[[/keep]]" },
+  { text = "[[keep]]Listen to me now.[[/keep]]" },
+  { text = "[[keep]]I will talk.[[/keep]]" },
+]
+
+[[lessons]]
+title = "Fixing the classic mistakes (people is, I have 30 years)"
+type = "text"
+duration = "10 min"
+body = "10-fixing-the-classic-mistakes-people-is-i-have-30-years.md"
+
+[[lessons]]
+title = "Quiz: Fixing the classic mistakes (people is, I have 30 years)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do you say your age in English?"
+explanation = "English uses 'be ... years old': 'I am 30 years old' (not 'have')."
+options = [
+  { text = "[[keep]]I have 30 years.[[/keep]]" },
+  { text = "[[keep]]I am 30 years old.[[/keep]]", correct = true },
+  { text = "[[keep]]I have 30 years old.[[/keep]]" },
+  { text = "[[keep]]I am 30 years.[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which sentence is correct?"
+explanation = "English uses a single negative: 'I didn't see anything.'"
+options = [
+  { text = "[[keep]]I didn't see anything.[[/keep]]", correct = true },
+  { text = "[[keep]]I didn't see nothing.[[/keep]]" },
+  { text = "[[keep]]I not saw nothing.[[/keep]]" },
+  { text = "[[keep]]I didn't saw anything.[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which sentence is correct?"
+explanation = "'explain' takes 'to + person': 'explain this to me' (not 'explain me this')."
+options = [
+  { text = "[[keep]]Can you explain this to me?[[/keep]]", correct = true },
+  { text = "[[keep]]Can you explain me this?[[/keep]]" },
+  { text = "[[keep]]Can you me explain this?[[/keep]]" },
+  { text = "[[keep]]Can you explain to me this?[[/keep]] (best order)" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which sentence is correct?"
+explanation = "'people' is plural: 'People are ready.'"
+options = [
+  { text = "[[keep]]People are ready to deploy.[[/keep]]", correct = true },
+  { text = "[[keep]]People is ready to deploy.[[/keep]]" },
+  { text = "[[keep]]The people is ready to deploy.[[/keep]]" },
+  { text = "[[keep]]People ready is to deploy.[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "The natural English for \"deixa comigo\" is:"
+explanation = "Don't translate literally; say 'I'll take care of it' or 'I've got this'."
+options = [
+  { text = "[[keep]]Leave with me.[[/keep]]" },
+  { text = "[[keep]]I'll take care of it. / I've got this.[[/keep]]", correct = true },
+  { text = "[[keep]]Let with me.[[/keep]]" },
+  { text = "[[keep]]Stay with me.[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is correct?"
+explanation = "Third conditional (past regret): 'If we had tested..., we wouldn't have shipped...'."
+options = [
+  { text = "[[keep]]If we had tested it, we wouldn't have shipped the bug.[[/keep]]", correct = true },
+  { text = "[[keep]]If we would test it, we wouldn't ship the bug.[[/keep]]" },
+  { text = "[[keep]]If we tested it, we wouldn't have shipped the bug.[[/keep]]" },
+  { text = "[[keep]]If we had test it, we wouldn't shipped the bug.[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "In \"live\" vs \"leave\", which has the long /iː/ sound?"
+explanation = "'leave' = long /iː/; 'live' (verb) = short /ɪ/."
+options = [
+  { text = "[[keep]]leave[[/keep]]", correct = true },
+  { text = "[[keep]]live[[/keep]] (verb)" },
+  { text = "both the same" },
+  { text = "neither" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you correctly ask a question?"
+explanation = "You 'ask a question' in English, never 'make a question'."
+options = [
+  { text = "[[keep]]Can I ask a question?[[/keep]]", correct = true },
+  { text = "[[keep]]Can I make a question?[[/keep]]" },
+  { text = "[[keep]]Can I do a question?[[/keep]]" },
+  { text = "[[keep]]Can I take a question?[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Report this: \"We will deploy\" (they said)."
+explanation = "Reported speech shifts 'will' → 'would': 'They said they would deploy.'"
+options = [
+  { text = "[[keep]]They said they would deploy.[[/keep]]", correct = true },
+  { text = "[[keep]]They said they will deploy.[[/keep]]" },
+  { text = "[[keep]]They told they would deploy.[[/keep]]" },
+  { text = "[[keep]]They said us they deploy.[[/keep]]" },
+]

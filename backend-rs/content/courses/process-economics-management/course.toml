@@ -1,0 +1,467 @@
+title = "Process Economics & Project Management"
+description = "The money and management of chemical projects: capital and operating cost estimation, profitability analysis (NPV, IRR, payback), sensitivity and risk, project management (PMBOK, stage-gate, Agile), and operational excellence (Lean, Six Sigma, TPM) - with worked cost, cash-flow and discounting calculations and a diagram in every lesson."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What two questions does this course help you answer?"
+explanation = "Economics answers 'worth doing'; project and operations management answer 'can we deliver and run it'."
+options = [
+  { text = "Which programming language and which cloud" },
+  { text = "Is the project worth doing (economics) and can we deliver it (project management)", correct = true },
+  { text = "Who to hire and where to build the office" },
+  { text = "Which reactor and which distillation column" },
+]
+
+[[lessons.quiz]]
+prompt = "How is each content lesson structured?"
+explanation = "Explain, show a worked number, draw the idea, then check understanding with a quiz."
+options = [
+  { text = "A long theory dump with no examples" },
+  { text = "A direct explanation, one worked calculation, and a mermaid diagram, followed by a short quiz", correct = true },
+  { text = "Only multiple-choice questions" },
+  { text = "A video with no text" },
+]
+
+[[lessons]]
+title = "Capital cost estimation (CAPEX)"
+type = "text"
+duration = "10 min"
+body = "02-capital-cost-estimation-capex.md"
+
+[[lessons]]
+title = "Quiz: Capital cost estimation (CAPEX)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the six-tenths rule let you do?"
+explanation = "Cost_2 = Cost_1 * (Cap_2/Cap_1)^0.6; the sub-linear exponent captures economy of scale."
+options = [
+  { text = "Convert costs between currencies" },
+  { text = "Scale a known plant cost to a different capacity using the capacity ratio raised to about 0.6", correct = true },
+  { text = "Estimate annual operating labour" },
+  { text = "Compute the internal rate of return" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a Lang (or Hand) factor used for?"
+explanation = "Factored estimates: equipment cost times installation and Lang factors gives total installed and total capital."
+options = [
+  { text = "Discounting future cash flows" },
+  { text = "Multiplying purchased-equipment cost up to total capital investment, accounting for installation and indirects", correct = true },
+  { text = "Converting mass to moles" },
+  { text = "Setting the depreciation schedule" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do AACE estimate classes matter?"
+explanation = "Class 5 is plus or minus 30 to 50 percent for screening; Class 1 is plus or minus 5 to 10 percent for sanction."
+options = [
+  { text = "They set the plant's selling price" },
+  { text = "They tell you the accuracy and effort - a Class 5 screen is rough, a Class 1 definitive estimate is tight", correct = true },
+  { text = "They are legal safety limits" },
+  { text = "They fix the exchange rate" },
+]
+
+[[lessons]]
+title = "Operating cost estimation (OPEX)"
+type = "text"
+duration = "10 min"
+body = "04-operating-cost-estimation-opex.md"
+
+[[lessons]]
+title = "Quiz: Operating cost estimation (OPEX)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which item is usually the largest single OPEX component in a chemical process?"
+explanation = "Feedstock cost, set by the mass balance and yield, typically dominates the cash cost of production."
+options = [
+  { text = "Operating labour" },
+  { text = "Raw materials", correct = true },
+  { text = "Insurance" },
+  { text = "Local property taxes" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes a variable cost from a fixed cost?"
+explanation = "Raw materials and utilities scale with rate; labour and maintenance are largely fixed."
+options = [
+  { text = "Variable costs are paid once, fixed costs recur" },
+  { text = "Variable costs scale with production rate; fixed costs are incurred regardless of output", correct = true },
+  { text = "Fixed costs only apply to imported materials" },
+  { text = "There is no real difference" },
+]
+
+[[lessons.quiz]]
+prompt = "Maintenance cost is often estimated as..."
+explanation = "A percent-of-CAPEX rule of thumb gives a defensible fixed maintenance figure early in a study."
+options = [
+  { text = "a fixed 1 USD per tonne of product" },
+  { text = "the same as raw-material cost" },
+  { text = "a percentage of the capital investment, commonly 3 to 5 percent per year", correct = true },
+  { text = "zero until the plant is ten years old" },
+]
+
+[[lessons]]
+title = "Time value of money and cash flow"
+type = "text"
+duration = "10 min"
+body = "06-time-value-of-money-and-cash-flow.md"
+
+[[lessons]]
+title = "Quiz: Time value of money and cash flow"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is a dollar today worth more than a dollar next year?"
+explanation = "Opportunity to earn a return plus inflation gives money a time value."
+options = [
+  { text = "Because banks charge fees" },
+  { text = "Today's dollar can be invested to earn a return, and inflation erodes the future dollar's value", correct = true },
+  { text = "Because coins wear out over time" },
+  { text = "It is not - they are always equal" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the present value of a future cash flow F, n years out, at discount rate i?"
+explanation = "Discounting divides by (1+i)^n; compounding would multiply by it."
+options = [
+  { text = "F * (1 + i)^n" },
+  { text = "F / (1 + i)^n", correct = true },
+  { text = "F * i * n" },
+  { text = "F - i * n" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the discount rate usually represent?"
+explanation = "The discount rate encodes the required return / cost of capital used to value future money today."
+options = [
+  { text = "The plant's electricity tariff" },
+  { text = "The return the company requires, often the weighted average cost of capital", correct = true },
+  { text = "The corporate tax rate" },
+  { text = "The rate of product price inflation only" },
+]
+
+[[lessons]]
+title = "Profitability metrics (NPV, IRR, payback)"
+type = "text"
+duration = "11 min"
+body = "08-profitability-metrics-npv-irr-payback.md"
+
+[[lessons]]
+title = "Quiz: Profitability metrics (NPV, IRR, payback)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a positive NPV tell you?"
+explanation = "NPV > 0 means the discounted inflows exceed the outflows at the required return."
+options = [
+  { text = "The project pays back in under a year" },
+  { text = "The project earns more than the discount rate requires - it creates value", correct = true },
+  { text = "The IRR is exactly zero" },
+  { text = "The plant will never lose money in any year" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the internal rate of return (IRR) defined?"
+explanation = "IRR is the break-even discount rate; accept if it exceeds the hurdle rate."
+options = [
+  { text = "The plant's gross margin" },
+  { text = "The average annual profit" },
+  { text = "The discount rate at which NPV equals zero", correct = true },
+  { text = "The payback period in years" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should payback period never be the sole decision metric?"
+explanation = "Payback is a liquidity/risk gauge; it says nothing about total value created, so anchor on NPV."
+options = [
+  { text = "It is too hard to calculate" },
+  { text = "It ignores all cash flows after break-even and (in simple form) the time value of money", correct = true },
+  { text = "It always gives a negative number" },
+  { text = "It requires the IRR first" },
+]
+
+[[lessons]]
+title = "Sensitivity and risk analysis"
+type = "text"
+duration = "10 min"
+body = "10-sensitivity-and-risk-analysis.md"
+
+[[lessons]]
+title = "Quiz: Sensitivity and risk analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a sensitivity (tornado) analysis reveal?"
+explanation = "Vary one input at a time; the steepest responses (widest tornado bars) are the dominant drivers."
+options = [
+  { text = "The exact future price of the product" },
+  { text = "Which input variables the NPV is most sensitive to, ranked by their impact", correct = true },
+  { text = "The plant's maintenance schedule" },
+  { text = "The number of operators required" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Monte Carlo simulation give you that a single base-case NPV does not?"
+explanation = "Sampling distributions for uncertain inputs yields a spread of NPVs and a probability of loss."
+options = [
+  { text = "A lower CAPEX" },
+  { text = "A distribution of NPV outcomes and the probability the project loses money", correct = true },
+  { text = "The correct discount rate" },
+  { text = "A guaranteed profit" },
+]
+
+[[lessons.quiz]]
+prompt = "In a typical chemical project, which inputs most often dominate the NPV?"
+explanation = "Big revenue and variable-cost levers dominate; small fixed line items rarely swing the decision."
+options = [
+  { text = "Insurance premiums and office supplies" },
+  { text = "Product price, feedstock cost, and plant capacity/utilisation", correct = true },
+  { text = "The colour of the paint and the fence height" },
+  { text = "The number of car-park spaces" },
+]
+
+[[lessons]]
+title = "Project management (PMBOK, stage-gate, Agile)"
+type = "text"
+duration = "11 min"
+body = "12-project-management-pmbok-stage-gate-agile.md"
+
+[[lessons]]
+title = "Quiz: Project management (PMBOK, stage-gate, Agile)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the 'triple constraint' of project management?"
+explanation = "Change scope, schedule or budget and the others must move; they jointly constrain quality."
+options = [
+  { text = "Design, build, test" },
+  { text = "Scope, time and cost - which together bound quality", correct = true },
+  { text = "People, process, technology" },
+  { text = "Plan, do, check" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a stage-gate (phase-gate) process?"
+explanation = "Gates let management kill weak projects cheaply as spending grows and uncertainty falls."
+options = [
+  { text = "To skip planning and start building" },
+  { text = "To review the project at defined gates and decide go, no-go or recycle before committing more money", correct = true },
+  { text = "To fix the product price" },
+  { text = "To replace the mass balance" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the critical path of a schedule represent?"
+explanation = "Delaying any task on the critical path delays the whole project; off-path tasks have slack."
+options = [
+  { text = "The cheapest set of tasks" },
+  { text = "The longest chain of dependent tasks, which sets the shortest possible project duration", correct = true },
+  { text = "The tasks with the most slack" },
+  { text = "The order tasks were written down" },
+]
+
+[[lessons]]
+title = "Operational excellence (Lean, Six Sigma, TPM)"
+type = "text"
+duration = "10 min"
+body = "14-operational-excellence-lean-six-sigma-tpm.md"
+
+[[lessons]]
+title = "Quiz: Operational excellence (Lean, Six Sigma, TPM)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Lean primarily target?"
+explanation = "Lean maximises customer value by eliminating the eight wastes (DOWNTIME); Six Sigma tackles variation."
+options = [
+  { text = "Process variation" },
+  { text = "Waste (muda) in all its forms", correct = true },
+  { text = "Equipment breakdowns only" },
+  { text = "The discount rate" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Six Sigma DMAIC cycle stand for?"
+explanation = "DMAIC is the data-driven improvement cycle aiming at 3.4 defects per million opportunities."
+options = [
+  { text = "Design, Make, Assemble, Inspect, Close" },
+  { text = "Define, Measure, Analyze, Improve, Control", correct = true },
+  { text = "Do, Monitor, Act, Iterate, Confirm" },
+  { text = "Deliver, Maintain, Audit, Inspect, Certify" },
+]
+
+[[lessons.quiz]]
+prompt = "How is Overall Equipment Effectiveness (OEE) calculated?"
+explanation = "OEE multiplies the three loss factors; 0.833 * 0.900 * 0.950 = 0.71, versus world-class ~0.85."
+options = [
+  { text = "Availability plus Performance plus Quality" },
+  { text = "Availability times Performance times Quality", correct = true },
+  { text = "Run time divided by defects" },
+  { text = "Revenue minus operating cost" },
+]
+
+[[lessons]]
+title = "Techno-economic decision-making"
+type = "text"
+duration = "11 min"
+body = "16-techno-economic-decision-making.md"
+
+[[lessons]]
+title = "Quiz: Techno-economic decision-making"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a techno-economic assessment (TEA)?"
+explanation = "A TEA is the bridge from simulation (mass/energy balances) to CAPEX, OPEX, cash flow and profitability metrics."
+options = [
+  { text = "To design the piping isometrics" },
+  { text = "To link the technical process design to the economic outcome so a decision can be made", correct = true },
+  { text = "To schedule operator shifts" },
+  { text = "To choose the paint colour" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a 'minimum selling price' (levelised cost) tell you?"
+explanation = "It is the break-even price; compare technologies on one axis and against the market price."
+options = [
+  { text = "The maximum price the market will ever pay" },
+  { text = "The product price at which NPV equals zero at the hurdle rate - the price needed to just clear the required return", correct = true },
+  { text = "The raw-material cost per tonne" },
+  { text = "The plant's OEE" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct order of a techno-economic assessment?"
+explanation = "Balances feed costs, costs feed the cash flow, the cash flow feeds the metrics, and uncertainty stresses the result."
+options = [
+  { text = "Metrics, then OPEX, then simulation" },
+  { text = "Process model, then CAPEX and OPEX, then cash-flow model, then NPV/IRR, then uncertainty", correct = true },
+  { text = "Payback first, then design the flowsheet" },
+  { text = "Monte Carlo before any cost estimate" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What is CAPEX?"
+explanation = "CAPEX is the one-off capital investment; OPEX is the recurring annual operating cost."
+options = [
+  { text = "The annual cost of raw materials and utilities" },
+  { text = "The one-time capital cost to design, build and commission the plant", correct = true },
+  { text = "The discount rate used in NPV" },
+  { text = "The product selling price" },
+]
+
+[[lessons.quiz]]
+prompt = "The six-tenths rule scales cost by the capacity ratio raised to about..."
+explanation = "Cost_2 = Cost_1 * (Cap_2/Cap_1)^0.6; the sub-linear exponent is economy of scale."
+options = [
+  { text = "0.1" },
+  { text = "0.6", correct = true },
+  { text = "1.0" },
+  { text = "6.0" },
+]
+
+[[lessons.quiz]]
+prompt = "Which OPEX item usually dominates a chemical process?"
+explanation = "Feedstock cost, set by the mass balance and yield, is normally the largest single operating cost."
+options = [
+  { text = "Raw materials", correct = true },
+  { text = "Insurance" },
+  { text = "Property tax" },
+  { text = "Paint and signage" },
+]
+
+[[lessons.quiz]]
+prompt = "The present value of a future cash flow F at rate i after n years is..."
+explanation = "Discounting divides by (1+i)^n to bring future money to today."
+options = [
+  { text = "F * (1 + i)^n" },
+  { text = "F / (1 + i)^n", correct = true },
+  { text = "F * i * n" },
+  { text = "F + i * n" },
+]
+
+[[lessons.quiz]]
+prompt = "A project with a positive NPV at the required discount rate..."
+explanation = "NPV > 0 means the discounted inflows exceed the outflows at the required return."
+options = [
+  { text = "should be rejected" },
+  { text = "creates value and should be accepted", correct = true },
+  { text = "has an IRR of zero" },
+  { text = "pays back instantly" },
+]
+
+[[lessons.quiz]]
+prompt = "The internal rate of return (IRR) is..."
+explanation = "Accept when IRR exceeds the hurdle rate; beware multiple IRRs with unconventional cash flows."
+options = [
+  { text = "the average yearly profit" },
+  { text = "the discount rate that makes NPV equal to zero", correct = true },
+  { text = "the payback period" },
+  { text = "the raw-material cost" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Monte Carlo economic simulation produce?"
+explanation = "Sampling input distributions gives a spread of NPVs and a probability the project loses money."
+options = [
+  { text = "A single guaranteed NPV" },
+  { text = "A distribution of NPV outcomes and the probability of loss", correct = true },
+  { text = "The exact future product price" },
+  { text = "The critical path" },
+]
+
+[[lessons.quiz]]
+prompt = "In project management, what does the critical path determine?"
+explanation = "Delays on the critical path delay the whole project; off-path tasks carry slack."
+options = [
+  { text = "The cheapest tasks" },
+  { text = "The shortest possible project duration, via the longest chain of dependent tasks", correct = true },
+  { text = "The number of operators" },
+  { text = "The discount rate" },
+]
+
+[[lessons.quiz]]
+prompt = "Overall Equipment Effectiveness (OEE) is the product of..."
+explanation = "OEE = Availability * Performance * Quality; world-class is about 85 percent."
+options = [
+  { text = "scope, time and cost" },
+  { text = "availability, performance and quality", correct = true },
+  { text = "NPV, IRR and payback" },
+  { text = "raw materials, utilities and labour" },
+]
+
+[[lessons.quiz]]
+prompt = "A 'minimum selling price' from a techno-economic assessment is the price at which..."
+explanation = "It is the levelised break-even price; compare it against the market price and competing technologies."
+options = [
+  { text = "the plant runs at full capacity" },
+  { text = "NPV equals zero at the hurdle rate - the break-even price to clear the required return", correct = true },
+  { text = "OPEX equals CAPEX" },
+  { text = "the OEE reaches 100 percent" },
+]

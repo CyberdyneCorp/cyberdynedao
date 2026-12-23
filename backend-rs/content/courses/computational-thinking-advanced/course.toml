@@ -1,0 +1,314 @@
+title = "Programming Logic & Computational Thinking — Advanced"
+description = "Plan and verify before you code: read and draw flowcharts and pseudocode, follow a repeatable problem-solving methodology, recognise and debug the most common errors, trace a loop by hand with a desk-check, solve a full exam-style problem (the kilowatt bill), and turn working logic into clean, maintainable code."
+level = "Advanced"
+
+[[lessons]]
+title = "Flowcharts & pseudocode"
+type = "text"
+duration = "10 min"
+body = "00-flowcharts-pseudocode.md"
+
+[[lessons]]
+title = "Quiz: Flowcharts & pseudocode"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which flowchart symbol represents a yes/no question that branches the flow?"
+explanation = "A diamond is the decision symbol that splits the flow into branches."
+options = [
+  { text = "A rectangle (process)" },
+  { text = "A diamond (decision)", correct = true },
+  { text = "A parallelogram (input/output)" },
+  { text = "A rounded terminator" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a parallelogram symbol mean in a flowchart?"
+explanation = "The parallelogram is the input/output symbol."
+options = [
+  { text = "Start or end of the algorithm" },
+  { text = "Input or output (read or display data)", correct = true },
+  { text = "A calculation" },
+  { text = "A decision" },
+]
+
+[[lessons.quiz]]
+prompt = "How do a flowchart and its matching pseudocode relate?"
+explanation = "Both express the same algorithm; the diagram just makes control flow visual."
+options = [
+  { text = "They describe completely different algorithms" },
+  { text = "They describe the SAME algorithm in different notations", correct = true },
+  { text = "Pseudocode is always wrong" },
+  { text = "A flowchart can only show input, never logic" },
+]
+
+[[lessons]]
+title = "A problem-solving methodology"
+type = "text"
+duration = "10 min"
+body = "02-a-problem-solving-methodology.md"
+
+[[lessons]]
+title = "Quiz: A problem-solving methodology"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the FIRST step of the five-step methodology?"
+explanation = "Start by identifying the inputs from the problem statement."
+options = [
+  { text = "Write the code" },
+  { text = "Read the statement and underline the inputs", correct = true },
+  { text = "Pick a programming language" },
+  { text = "Optimise for speed" },
+]
+
+[[lessons.quiz]]
+prompt = "When should you actually write the code in this methodology?"
+explanation = "Coding is the final step, once the reasoning is settled."
+options = [
+  { text = "First, before anything else" },
+  { text = "Last, after finding the formula, defining variables and desk-checking", correct = true },
+  { text = "Right after reading the inputs" },
+  { text = "Only if the program is large" },
+]
+
+[[lessons.quiz]]
+prompt = "Why desk-check with simple numbers before coding?"
+explanation = "A hand trace with easy values reveals logic mistakes before any code exists."
+options = [
+  { text = "To make the program run faster" },
+  { text = "To catch logic errors while they are still cheap to fix", correct = true },
+  { text = "Because the computer requires it" },
+  { text = "To increase code coverage" },
+]
+
+[[lessons]]
+title = "Common errors & debugging"
+type = "code"
+duration = "10 min"
+body = "04-common-errors-debugging.md"
+
+[[lessons]]
+title = "Quiz: Common errors & debugging"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Calling age = input(...) then doing age + 1 fails because input() returns what?"
+explanation = "input() always returns text; you must convert with int()/float() before arithmetic."
+options = [
+  { text = "A float" },
+  { text = "A string (text), which can't be added to a number", correct = true },
+  { text = "A boolean" },
+  { text = "Nothing at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a ZeroDivisionError tell you?"
+explanation = "Dividing by zero raises ZeroDivisionError; guard with a count > 0 check."
+options = [
+  { text = "A variable name was misspelled" },
+  { text = "A denominator was 0; validate it before dividing", correct = true },
+  { text = "Indentation is inconsistent" },
+  { text = "A string was used as a number" },
+]
+
+[[lessons.quiz]]
+prompt = "What's a sensible FIRST debugging move when a program errors?"
+explanation = "The error type and line are most of the answer; print() shows the real values."
+options = [
+  { text = "Rewrite the whole program from scratch" },
+  { text = "Read the error message and the line it points to, then print variables", correct = true },
+  { text = "Delete the failing line" },
+  { text = "Assume the computer is broken" },
+]
+
+[[lessons]]
+title = "CODE LAB: desk-check a loop (trace variables)"
+type = "code"
+duration = "12 min"
+body = "06-code-lab-desk-check-a-loop-trace-variables.md"
+
+[[lessons]]
+title = "Quiz: CODE LAB: desk-check a loop (trace variables)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a desk-check (teste de mesa)?"
+explanation = "A desk-check traces variable values by hand to verify the logic."
+options = [
+  { text = "Running the program on a faster machine" },
+  { text = "Simulating execution by hand, tracking each variable step by step", correct = true },
+  { text = "A type of unit test framework" },
+  { text = "Automatically formatting the code" },
+]
+
+[[lessons.quiz]]
+prompt = "Tracing soma = soma + i for i in range(1, 4) starting at soma = 0, what is the final soma?"
+explanation = "0+1=1, 1+2=3, 3+3=6, so the final soma is 6."
+options = [
+  { text = "3" },
+  { text = "6", correct = true },
+  { text = "10" },
+  { text = "4" },
+]
+
+[[lessons.quiz]]
+prompt = "In the trace table, what is 'soma before' at the step where i = 2?"
+explanation = "After i=1 soma became 1, so before the i=2 step soma is 1."
+options = [
+  { text = "0" },
+  { text = "1", correct = true },
+  { text = "3" },
+  { text = "2" },
+]
+
+[[lessons]]
+title = "CODE LAB: worked problem — the kilowatt bill"
+type = "code"
+duration = "13 min"
+body = "08-code-lab-worked-problem-the-kilowatt-bill.md"
+
+[[lessons]]
+title = "Quiz: CODE LAB: worked problem — the kilowatt bill"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Given that 100 kWh cost salary/7, what is the price of 1 kWh?"
+explanation = "1 kWh = (salary / 7) / 100 = salary / 700."
+options = [
+  { text = "salary / 7" },
+  { text = "salary / 700", correct = true },
+  { text = "salary / 100" },
+  { text = "salary * 0.10" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab, salary = 1400 makes the price per kWh equal to what?"
+explanation = "1400 / 700 = 2.00 per kWh."
+options = [
+  { text = "R$ 1.00" },
+  { text = "R$ 2.00", correct = true },
+  { text = "R$ 7.00" },
+  { text = "R$ 14.00" },
+]
+
+[[lessons.quiz]]
+prompt = "A total of 300.00 with a 10% discount applied becomes what?"
+explanation = "300 * 0.90 = 270.00 (a 10% discount)."
+options = [
+  { text = "R$ 330.00" },
+  { text = "R$ 270.00", correct = true },
+  { text = "R$ 290.00" },
+  { text = "R$ 30.00" },
+]
+
+[[lessons]]
+title = "From logic to clean, maintainable code"
+type = "text"
+duration = "10 min"
+body = "10-from-logic-to-clean-maintainable-code.md"
+
+[[lessons]]
+title = "Quiz: From logic to clean, maintainable code"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the DRY principle stand for?"
+explanation = "DRY means avoid duplicated logic; extract it into one reusable place."
+options = [
+  { text = "Don't Repeat Yourself", correct = true },
+  { text = "Do Repeat Yearly" },
+  { text = "Data Reads Yield" },
+  { text = "Define, Run, Yield" },
+]
+
+[[lessons.quiz]]
+prompt = "Why prefer clear variable names like price_per_kwh over c?"
+explanation = "Readable names make code self-documenting and easier to maintain."
+options = [
+  { text = "Longer names run faster" },
+  { text = "A good name conveys intent and removes the need for a comment", correct = true },
+  { text = "Short names cause syntax errors" },
+  { text = "The interpreter requires long names" },
+]
+
+[[lessons.quiz]]
+prompt = "Reducing deep nesting of if statements primarily lowers what?"
+explanation = "Shallow nesting and guard clauses lower cognitive complexity for human readers."
+options = [
+  { text = "The file size on disk" },
+  { text = "Cognitive complexity — how hard the code is to follow", correct = true },
+  { text = "The number of variables" },
+  { text = "The program's memory usage only" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which flowchart symbol is the rounded terminator used for?"
+explanation = "The rounded terminator marks Start and End."
+options = [
+  { text = "A decision" },
+  { text = "Start and End of the algorithm", correct = true },
+  { text = "A calculation" },
+  { text = "Reading input" },
+]
+
+[[lessons.quiz]]
+prompt = "In the problem-solving methodology, which comes BEFORE writing code?"
+explanation = "Reasoning, variable definition and a desk-check all precede coding."
+options = [
+  { text = "Deploying to production" },
+  { text = "Finding the formula, defining variables and desk-checking", correct = true },
+  { text = "Measuring performance" },
+  { text = "Nothing; code comes first" },
+]
+
+[[lessons.quiz]]
+prompt = "Using = instead of == inside an if condition is an example of what?"
+explanation = "= assigns; == compares — confusing them is a classic beginner bug."
+options = [
+  { text = "A correct comparison" },
+  { text = "A common error: assignment where a comparison was meant", correct = true },
+  { text = "An indentation error" },
+  { text = "A division-by-zero error" },
+]
+
+[[lessons.quiz]]
+prompt = "A desk-check of soma = soma + i for i in 1..3 (from 0) ends at which value?"
+explanation = "0+1+2+3 = 6."
+options = [
+  { text = "3" },
+  { text = "6", correct = true },
+  { text = "9" },
+  { text = "1" },
+]
+
+[[lessons.quiz]]
+prompt = "If 100 kWh cost salary/7, the price of a single kWh is:"
+explanation = "Dividing salary/7 across 100 kWh gives salary/700 per kWh."
+options = [
+  { text = "salary / 700", correct = true },
+  { text = "salary / 7" },
+  { text = "salary * 7" },
+  { text = "salary / 70" },
+]
+
+[[lessons.quiz]]
+prompt = "Which practice most improves maintainability of correct code?"
+explanation = "Clear names, decomposition and DRY turn working logic into maintainable code."
+options = [
+  { text = "Copy-pasting logic wherever it's needed" },
+  { text = "Clear names, small single-purpose functions, and no repetition", correct = true },
+  { text = "Using single-letter names to save space" },
+  { text = "Nesting conditionals as deeply as possible" },
+]

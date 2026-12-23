@@ -1,0 +1,273 @@
+title = "ADMET & Toxicity Prediction — Basics"
+description = "What ADME means and why so many drug candidates fail. You'll meet the journey of a molecule through the body — absorption, distribution, metabolism, excretion — plus toxicity, and build intuition for drug-likeness rules, solubility, and the concentration-time curve that ties it all together."
+level = "Beginner"
+
+[[lessons]]
+title = "What is ADMET and why molecules fail"
+type = "text"
+duration = "10 min"
+body = "00-what-is-admet-and-why-molecules-fail.md"
+
+[[lessons]]
+title = "Quiz: What is ADMET and why molecules fail"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What do the letters ADMET stand for?"
+explanation = "ADMET = Absorption, Distribution, Metabolism, Excretion and Toxicity."
+options = [
+  { text = "Absorption, Distribution, Metabolism, Excretion, Toxicity", correct = true },
+  { text = "Activity, Dosing, Metabolism, Efficacy, Targeting" },
+  { text = "Affinity, Delivery, Molarity, Elimination, Tolerance" },
+  { text = "Absorption, Diffusion, Mutation, Excretion, Transport" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is predicting ADMET problems early so valuable?"
+explanation = "Catching ADMET liabilities early avoids costly late failures."
+options = [
+  { text = "Late-stage clinical failures are extremely expensive", correct = true },
+  { text = "It guarantees the molecule will be approved" },
+  { text = "It removes the need for any biological target" },
+  { text = "It makes the molecule more potent at its target" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the central tension in ADMET optimization?"
+explanation = "A greasy molecule absorbs well but is less soluble and more metabolized."
+options = [
+  { text = "Improving one property often worsens another", correct = true },
+  { text = "All ADMET properties improve together" },
+  { text = "Potency and ADMET are unrelated" },
+  { text = "Solubility has no effect on absorption" },
+]
+
+[[lessons]]
+title = "The ADME journey through the body"
+type = "text"
+duration = "11 min"
+body = "02-the-adme-journey-through-the-body.md"
+
+[[lessons]]
+title = "Quiz: The ADME journey through the body"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which organ performs most drug metabolism?"
+explanation = "The liver, mainly via cytochrome P450 enzymes, dominates metabolism."
+options = [
+  { text = "The liver", correct = true },
+  { text = "The spleen" },
+  { text = "The lungs" },
+  { text = "The pancreas" },
+]
+
+[[lessons.quiz]]
+prompt = "What is first-pass metabolism?"
+explanation = "Gut-absorbed drug passes through the liver first, where much can be metabolized."
+options = [
+  { text = "Loss of orally absorbed drug in the liver before reaching circulation", correct = true },
+  { text = "Drug binding to plasma proteins" },
+  { text = "The first dose given to a patient" },
+  { text = "Filtration of drug by the kidneys" },
+]
+
+[[lessons.quiz]]
+prompt = "Only what portion of a distributed drug is pharmacologically active?"
+explanation = "Only unbound drug can leave blood and act at the target."
+options = [
+  { text = "The free (unbound) fraction", correct = true },
+  { text = "The protein-bound fraction" },
+  { text = "The fraction stored in fat" },
+  { text = "The fraction already excreted" },
+]
+
+[[lessons]]
+title = "The concentration-time curve and key PK parameters"
+type = "text"
+duration = "11 min"
+body = "04-the-concentration-time-curve-and-key-pk-parameters.md"
+
+[[lessons]]
+title = "Quiz: The concentration-time curve and key PK parameters"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does AUC represent?"
+explanation = "AUC is the area under the concentration-time curve, total exposure."
+options = [
+  { text = "Total drug exposure over time", correct = true },
+  { text = "The peak concentration only" },
+  { text = "The time to peak concentration" },
+  { text = "The volume of distribution" },
+]
+
+[[lessons.quiz]]
+prompt = "Half-life relates to elimination rate constant k how?"
+explanation = "For first-order elimination, half-life equals ln(2) divided by k."
+options = [
+  { text = "t_1/2 = ln(2)/k", correct = true },
+  { text = "t_1/2 = k/ln(2)" },
+  { text = "t_1/2 = k * ln(2)" },
+  { text = "t_1/2 = 1/k^2" },
+]
+
+[[lessons.quiz]]
+prompt = "What does clearance (CL) measure?"
+explanation = "Clearance is the volume cleared per unit time; CL = k * Vd."
+options = [
+  { text = "Volume of blood cleared of drug per unit time", correct = true },
+  { text = "The total mass of drug in the body" },
+  { text = "The fraction of drug bound to protein" },
+  { text = "The time of peak concentration" },
+]
+
+[[lessons]]
+title = "Drug-likeness and Lipinski's Rule of Five"
+type = "text"
+duration = "10 min"
+body = "06-drug-likeness-and-lipinski-s-rule-of-five.md"
+
+[[lessons]]
+title = "Quiz: Drug-likeness and Lipinski's Rule of Five"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which is NOT one of Lipinski's Rule of Five limits?"
+explanation = "The rule covers MW, logP, H-bond donors and acceptors, not melting point."
+options = [
+  { text = "Melting point <= 200 C", correct = true },
+  { text = "Molecular weight <= 500 Da" },
+  { text = "logP <= 5" },
+  { text = "Hydrogen-bond donors <= 5" },
+]
+
+[[lessons.quiz]]
+prompt = "How many rule violations flag likely poor absorption?"
+explanation = "Poor absorption is more likely with two or more violations."
+options = [
+  { text = "Two or more", correct = true },
+  { text = "Any single violation" },
+  { text = "Five or more" },
+  { text = "Only all four together" },
+]
+
+[[lessons.quiz]]
+prompt = "How should the Rule of Five be treated?"
+explanation = "Many successful drugs break it; it is a guideline for early triage."
+options = [
+  { text = "As a cheap early filter, not an absolute law", correct = true },
+  { text = "As a strict requirement no drug may break" },
+  { text = "As a measure of target potency" },
+  { text = "As a rule that applies only to biologics" },
+]
+
+[[lessons]]
+title = "Solubility, logP and the absorption gatekeeper"
+type = "text"
+duration = "10 min"
+body = "08-solubility-logp-and-the-absorption-gatekeeper.md"
+
+[[lessons]]
+title = "Quiz: Solubility, logP and the absorption gatekeeper"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is aqueous solubility called the gatekeeper of absorption?"
+explanation = "If a drug cannot dissolve it cannot cross the gut wall."
+options = [
+  { text = "A drug must dissolve before it can be absorbed", correct = true },
+  { text = "Solubility determines target potency" },
+  { text = "Solubility sets the half-life directly" },
+  { text = "Insoluble drugs are absorbed faster" },
+]
+
+[[lessons.quiz]]
+prompt = "What does logP measure?"
+explanation = "logP is the octanol-water partition coefficient, a lipophilicity measure."
+options = [
+  { text = "Octanol-water partition (lipophilicity)", correct = true },
+  { text = "The acid dissociation constant" },
+  { text = "Molecular weight" },
+  { text = "Plasma half-life" },
+]
+
+[[lessons.quiz]]
+prompt = "As logP increases, what is the typical trade-off?"
+explanation = "Higher lipophilicity aids membrane crossing but hurts solubility."
+options = [
+  { text = "Permeability rises but solubility tends to fall", correct = true },
+  { text = "Both solubility and permeability rise" },
+  { text = "Both solubility and permeability fall" },
+  { text = "Neither property changes" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which ADMET dimension concerns chemical modification of the drug?"
+explanation = "Metabolism is the chemical transformation, mostly by liver enzymes."
+options = [
+  { text = "Metabolism", correct = true },
+  { text = "Absorption" },
+  { text = "Distribution" },
+  { text = "Excretion" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a large volume of distribution typically indicate?"
+explanation = "Lipophilic drugs distribute widely into tissues, giving a large Vd."
+options = [
+  { text = "Extensive partitioning into tissues", correct = true },
+  { text = "The drug stays only in plasma" },
+  { text = "Very rapid renal excretion" },
+  { text = "High aqueous solubility" },
+]
+
+[[lessons.quiz]]
+prompt = "After an IV bolus, first-order elimination gives a concentration curve that is roughly:"
+explanation = "First-order clearance produces an exponential decline in concentration."
+options = [
+  { text = "Exponentially decaying", correct = true },
+  { text = "Linearly increasing" },
+  { text = "Constant over time" },
+  { text = "A step function" },
+]
+
+[[lessons.quiz]]
+prompt = "Veber's rules add which extra descriptors for oral bioavailability?"
+explanation = "Veber added rotatable bonds <= 10 and PSA <= 140 sq angstrom."
+options = [
+  { text = "Rotatable bonds and polar surface area", correct = true },
+  { text = "Melting point and density" },
+  { text = "Charge and spin state" },
+  { text = "Boiling point and viscosity" },
+]
+
+[[lessons.quiz]]
+prompt = "Which classification system groups drugs by solubility and permeability?"
+explanation = "The BCS sorts drugs into four classes by solubility and permeability."
+options = [
+  { text = "BCS (Biopharmaceutics Classification System)", correct = true },
+  { text = "ATC therapeutic classes" },
+  { text = "The periodic table" },
+  { text = "ICH stability classes" },
+]
+
+[[lessons.quiz]]
+prompt = "Why did poor pharmacokinetics drive fewer clinical failures after the 1990s?"
+explanation = "Early ADMET screening reduced PK-driven failures; toxicity and efficacy now dominate."
+options = [
+  { text = "ADMET began to be screened early in discovery", correct = true },
+  { text = "Drugs became inherently more soluble" },
+  { text = "Clinical trials were abolished" },
+  { text = "Targets stopped mattering" },
+]

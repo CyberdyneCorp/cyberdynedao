@@ -1,0 +1,314 @@
+title = "Wireless & Mobile Communications — Advanced"
+description = "The techniques behind modern mobile capacity: diversity and combining, MIMO and spatial multiplexing, massive MIMO and beamforming, LTE/4G architecture and resource blocks, 5G NR (numerology, mmWave, slicing), and a worked link-budget/throughput case study. With MIMO and capacity plots and architecture diagrams."
+level = "Advanced"
+
+[[lessons]]
+title = "Diversity & combining"
+type = "text"
+duration = "12 min"
+body = "00-diversity-combining.md"
+
+[[lessons]]
+title = "Quiz: Diversity & combining"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the core idea behind diversity?"
+explanation = "Diversity sends information over independent channels (time, frequency or space) that rarely fade simultaneously."
+options = [
+  { text = "Transmitting at the highest possible power" },
+  { text = "Sending the same information over independent channels so they are unlikely to all fade at once", correct = true },
+  { text = "Using a single antenna with a narrow beam" },
+  { text = "Lowering the data rate until errors vanish" },
+]
+
+[[lessons.quiz]]
+prompt = "Which combining method weights each branch by its SNR and is optimal?"
+explanation = "MRC weights branches by their SNR and sums them; the combined SNR is the sum of branch SNRs, which is optimal."
+options = [
+  { text = "Selection combining" },
+  { text = "Maximal-ratio combining (MRC)", correct = true },
+  { text = "Equal-loss combining" },
+  { text = "Zero-forcing combining" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how far apart must antennas be to give independent space diversity?"
+explanation = "Antennas separated by more than about half a wavelength see decorrelated fades, providing space diversity."
+options = [
+  { text = "Less than a tenth of a wavelength" },
+  { text = "More than about half a wavelength", correct = true },
+  { text = "Exactly one full wavelength only" },
+  { text = "Several kilometres" },
+]
+
+[[lessons]]
+title = "MIMO & spatial multiplexing"
+type = "text"
+duration = "12 min"
+body = "02-mimo-spatial-multiplexing.md"
+
+[[lessons]]
+title = "Quiz: MIMO & spatial multiplexing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does spatial multiplexing differ from diversity?"
+explanation = "Spatial multiplexing uses the antennas to carry independent parallel streams, raising throughput rather than reliability."
+options = [
+  { text = "It uses the extra antennas for reliability rather than throughput" },
+  { text = "It sends independent data streams over the same time and frequency for more throughput", correct = true },
+  { text = "It uses only one antenna at each end" },
+  { text = "It lowers the SNR on purpose" },
+]
+
+[[lessons.quiz]]
+prompt = "Up to how many independent streams can a MIMO channel carry?"
+explanation = "The number of streams is the channel rank, at most min(Nt, Nr)."
+options = [
+  { text = "Always exactly one" },
+  { text = "Up to the minimum of the transmit and receive antenna counts", correct = true },
+  { text = "Up to the sum of transmit and receive antennas" },
+  { text = "Unlimited, regardless of antennas" },
+]
+
+[[lessons.quiz]]
+prompt = "How does MIMO capacity scale with the number of streams?"
+explanation = "Capacity grows roughly linearly with the number of streams min(Nt, Nr), without extra bandwidth or power."
+options = [
+  { text = "Logarithmically with the stream count" },
+  { text = "It does not change with streams" },
+  { text = "Roughly linearly with min(Nt, Nr), for no extra bandwidth or power", correct = true },
+  { text = "It falls as streams are added" },
+]
+
+[[lessons]]
+title = "Massive MIMO & beamforming"
+type = "text"
+duration = "12 min"
+body = "04-massive-mimo-beamforming.md"
+
+[[lessons]]
+title = "Quiz: Massive MIMO & beamforming"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does beamforming focus energy toward a user?"
+explanation = "Beamforming sets per-antenna phases so the array steers a focused beam toward the user and creates nulls elsewhere."
+options = [
+  { text = "By increasing the carrier frequency" },
+  { text = "By adjusting the phase at each antenna so wavefronts add constructively toward the user and cancel elsewhere", correct = true },
+  { text = "By using only a single antenna" },
+  { text = "By lowering the transmit power everywhere" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is beamforming essential for mmWave?"
+explanation = "mmWave suffers severe path loss, so the high gain of a focused beam is needed to recover usable range."
+options = [
+  { text = "Because mmWave has unlimited range" },
+  { text = "Because the focused beam recovers range lost to the severe path loss at high frequencies", correct = true },
+  { text = "Because mmWave penetrates walls easily" },
+  { text = "Because mmWave needs no antennas" },
+]
+
+[[lessons.quiz]]
+prompt = "How does massive MIMO estimate the downlink channel efficiently in TDD?"
+explanation = "TDD reciprocity lets the base station estimate the downlink from uplink pilots, avoiding crippling feedback overhead."
+options = [
+  { text = "By guessing it randomly" },
+  { text = "By exploiting channel reciprocity to infer the downlink from uplink pilots, avoiding huge feedback overhead", correct = true },
+  { text = "By assuming the channel never changes" },
+  { text = "By using a separate frequency band for every antenna" },
+]
+
+[[lessons]]
+title = "LTE/4G architecture & resource blocks"
+type = "text"
+duration = "11 min"
+body = "06-lte-4g-architecture-resource-blocks.md"
+
+[[lessons]]
+title = "Quiz: LTE/4G architecture & resource blocks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which LTE element handles mobility and signalling?"
+explanation = "The MME (Mobility Management Entity) handles signalling and mobility in the Evolved Packet Core."
+options = [
+  { text = "The eNodeB" },
+  { text = "The MME", correct = true },
+  { text = "The P-GW" },
+  { text = "The HSS" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an LTE resource block?"
+explanation = "A resource block is 12 subcarriers (180 kHz) over a 0.5 ms slot, the basic scheduling unit."
+options = [
+  { text = "A single subcarrier over the whole frame" },
+  { text = "12 subcarriers (180 kHz) over a 0.5 ms slot, the unit the scheduler allocates", correct = true },
+  { text = "The entire 20 MHz channel for one user" },
+  { text = "A block of spreading codes" },
+]
+
+[[lessons.quiz]]
+prompt = "On what basis does the LTE scheduler assign resource blocks each millisecond?"
+explanation = "The scheduler uses reported CQI to allocate RBs opportunistically in both frequency and time."
+options = [
+  { text = "Alphabetical order of the users" },
+  { text = "Each user's reported channel quality (CQI), for opportunistic sharing in frequency and time", correct = true },
+  { text = "A fixed permanent assignment per user" },
+  { text = "The transmit power of the handset only" },
+]
+
+[[lessons]]
+title = "5G NR: numerology, mmWave & slicing"
+type = "text"
+duration = "12 min"
+body = "08-5g-nr-numerology-mmwave-slicing.md"
+
+[[lessons]]
+title = "Quiz: 5G NR: numerology, mmWave & slicing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does 5G NR numerology allow that LTE did not?"
+explanation = "NR numerology allows scalable spacing (15 x 2^mu kHz), unlike LTE's fixed 15 kHz, to trade latency against robustness."
+options = [
+  { text = "A single fixed 15 kHz subcarrier spacing" },
+  { text = "Scalable subcarrier spacing of 15 x 2^mu kHz, chosen to fit the band and service", correct = true },
+  { text = "Analog modulation of the carrier" },
+  { text = "Removal of OFDMA" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does mmWave in 5G require beamforming and dense small cells?"
+explanation = "mmWave's high path loss and blockage force the use of beamforming and dense small cells to maintain coverage."
+options = [
+  { text = "Because mmWave travels extremely far" },
+  { text = "Because mmWave suffers severe path loss and blockage, so focused beams and short ranges are needed", correct = true },
+  { text = "Because mmWave has very little bandwidth" },
+  { text = "Because mmWave cannot carry data" },
+]
+
+[[lessons.quiz]]
+prompt = "What is network slicing?"
+explanation = "Slicing partitions a single physical 5G network into virtual networks (eMBB, URLLC, mMTC) tuned per use case."
+options = [
+  { text = "Splitting the spectrum into licensed and unlicensed bands" },
+  { text = "Partitioning one physical 5G network into multiple virtual networks, each tuned to a use case", correct = true },
+  { text = "Cutting cells into smaller cells" },
+  { text = "Dividing a symbol into a cyclic prefix" },
+]
+
+[[lessons]]
+title = "Case study: link budget & throughput"
+type = "text"
+duration = "12 min"
+body = "10-case-study-link-budget-throughput.md"
+
+[[lessons]]
+title = "Quiz: Case study: link budget & throughput"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the case study, how is the downlink SNR obtained?"
+explanation = "SNR (in dB) is received power minus the noise floor; in the example -69 - (-94) = 25 dB."
+options = [
+  { text = "By adding received power to the noise floor" },
+  { text = "By subtracting the noise floor from the received power, both in dBm", correct = true },
+  { text = "By dividing transmit power by bandwidth" },
+  { text = "By multiplying the antenna gains" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does adding MIMO streams beat simply raising SNR for throughput?"
+explanation = "Capacity grows only logarithmically with SNR but linearly with the number of MIMO streams, so streams scale better."
+options = [
+  { text = "Because higher SNR reduces capacity" },
+  { text = "Because SNR buys only a logarithmic gain, while extra streams multiply capacity linearly", correct = true },
+  { text = "Because MIMO streams need no antennas" },
+  { text = "Because SNR has no effect on capacity" },
+]
+
+[[lessons.quiz]]
+prompt = "Which three levers does 5G combine to maximise throughput?"
+explanation = "5G chases more streams (massive MIMO), better SNR (beamforming) and more bandwidth (mmWave) together."
+options = [
+  { text = "Lower power, fewer antennas, narrower bandwidth" },
+  { text = "Massive MIMO (more streams), beamforming (better SNR) and wide mmWave bandwidth", correct = true },
+  { text = "Analog voice, single carrier and FDMA" },
+  { text = "Only raising the transmit power" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes diversity from spatial multiplexing in a multi-antenna system?"
+explanation = "Diversity spends antennas on reliability against fading; spatial multiplexing spends them on parallel streams for throughput."
+options = [
+  { text = "Diversity adds streams for throughput; multiplexing adds reliability" },
+  { text = "Diversity uses the antennas for reliability against fading; multiplexing sends independent streams for throughput", correct = true },
+  { text = "Both reduce the number of antennas to one" },
+  { text = "Neither depends on the number of antennas" },
+]
+
+[[lessons.quiz]]
+prompt = "A 4x4 MIMO link in rich scattering can approach how many independent streams?"
+explanation = "With 4 transmit and 4 receive antennas, the channel can support up to min(4, 4) = 4 streams."
+options = [
+  { text = "1" },
+  { text = "2" },
+  { text = "4", correct = true },
+  { text = "8" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes massive MIMO and beamforming the headline capacity tools of 5G?"
+explanation = "With many antennas, the base station forms focused beams (high SNR, low interference) and serves many users at once (MU-MIMO)."
+options = [
+  { text = "They lower the bandwidth and power needed to near zero" },
+  { text = "Many antennas let the base station steer focused beams and serve many users simultaneously on the same time and frequency", correct = true },
+  { text = "They remove the need for cells" },
+  { text = "They make the channel matrix singular" },
+]
+
+[[lessons.quiz]]
+prompt = "Which LTE structure does 5G NR keep but make configurable via numerology?"
+explanation = "5G keeps the OFDMA/resource-block structure of LTE but adds scalable numerology to make it flexible."
+options = [
+  { text = "Analog FM voice" },
+  { text = "CDMA spreading codes" },
+  { text = "The OFDMA resource-block grid", correct = true },
+  { text = "The 1G frequency plan" },
+]
+
+[[lessons.quiz]]
+prompt = "Which slice type targets ultra-reliable low-latency communication?"
+explanation = "URLLC is the 5G slice tuned for ultra-reliable low-latency control (e.g. vehicles, automation)."
+options = [
+  { text = "eMBB" },
+  { text = "URLLC", correct = true },
+  { text = "mMTC" },
+  { text = "FDMA" },
+]
+
+[[lessons.quiz]]
+prompt = "The link-budget/throughput case study concludes that 5G boosts throughput mainly by..."
+explanation = "Because capacity is only logarithmic in SNR, 5G multiplies it with more streams (massive MIMO) and more bandwidth (mmWave)."
+options = [
+  { text = "raising SNR alone, since capacity grows linearly with SNR" },
+  { text = "combining more MIMO streams and more mmWave bandwidth, since SNR only gives logarithmic gains", correct = true },
+  { text = "switching back to analog modulation" },
+  { text = "reducing the number of antennas and cells" },
+]

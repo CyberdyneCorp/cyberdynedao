@@ -1,0 +1,314 @@
+title = "Image & Video Processing — Intermediate"
+description = "The frequency domain and beyond: the 2-D Fourier transform and frequency-domain filtering, image restoration and the Wiener filter, morphological operations, segmentation (thresholding, region growing, watershed), feature detection (corners, blobs, SIFT) and geometric transforms with interpolation — with interactive frequency-response plots."
+level = "Intermediate"
+
+[[lessons]]
+title = "The 2-D Fourier transform & frequency-domain filtering"
+type = "text"
+duration = "12 min"
+body = "00-the-2-d-fourier-transform-frequency-domain-filtering.md"
+
+[[lessons]]
+title = "Quiz: The 2-D Fourier transform & frequency-domain filtering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a centred 2-D Fourier spectrum, what lives near the centre?"
+explanation = "The centre holds the DC term and low frequencies (smooth areas); high frequencies (detail) sit toward the edges."
+options = [
+  { text = "High frequencies and fine edge detail" },
+  { text = "Low frequencies and smooth regions (with DC at the centre)", correct = true },
+  { text = "Only the noise" },
+  { text = "The colour channels" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the convolution theorem let you do?"
+explanation = "Convolution in space equals multiplication in frequency, so large filters can be applied efficiently via the FFT."
+options = [
+  { text = "Replace convolution in space with multiplication in the frequency domain", correct = true },
+  { text = "Replace the histogram with its CDF" },
+  { text = "Convert RGB to YCbCr instantly" },
+  { text = "Avoid quantisation in JPEG" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does an ideal (sharp-cutoff) low-pass filter cause ringing?"
+explanation = "A hard frequency cutoff yields a sinc-like spatial kernel that oscillates, producing ringing; Butterworth rolls off gradually."
+options = [
+  { text = "Because it adds noise to the centre" },
+  { text = "Because its abrupt cutoff corresponds to oscillations in the spatial domain", correct = true },
+  { text = "Because it removes the DC term" },
+  { text = "Because it operates only on the colour channels" },
+]
+
+[[lessons]]
+title = "Image restoration & the Wiener filter"
+type = "text"
+duration = "11 min"
+body = "02-image-restoration-the-wiener-filter.md"
+
+[[lessons]]
+title = "Quiz: Image restoration & the Wiener filter"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does restoration differ from enhancement?"
+explanation = "Restoration inverts a known degradation (blur + noise) to recover the original; enhancement only improves appearance."
+options = [
+  { text = "Restoration only changes colour, enhancement changes brightness" },
+  { text = "Restoration recovers the original using a known degradation model, enhancement just makes images look better", correct = true },
+  { text = "They are identical operations" },
+  { text = "Restoration always discards high frequencies" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does naive inverse filtering fail in the presence of noise?"
+explanation = "Inverse filtering divides spectra by H; where H is near zero the gain blows up and noise is amplified."
+options = [
+  { text = "It blurs the image too much" },
+  { text = "Dividing by H explodes where H is near zero, amplifying noise catastrophically", correct = true },
+  { text = "It removes the DC term" },
+  { text = "It only works on binary images" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Wiener filter balance via its term K?"
+explanation = "The Wiener filter uses K (noise-to-signal ratio) so its gain stays bounded where the inverse would explode."
+options = [
+  { text = "Brightness against contrast" },
+  { text = "Deblurring against noise amplification (using the noise/signal ratio)", correct = true },
+  { text = "Spatial resolution against frame rate" },
+  { text = "Hue against saturation" },
+]
+
+[[lessons]]
+title = "Morphological operations"
+type = "text"
+duration = "10 min"
+body = "04-morphological-operations.md"
+
+[[lessons]]
+title = "Quiz: Morphological operations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does erosion do to foreground objects in a binary image?"
+explanation = "Erosion keeps a pixel only if the structuring element fits entirely inside the foreground, shrinking objects."
+options = [
+  { text = "Grows them and fills holes" },
+  { text = "Shrinks them and removes thin protrusions and small specks", correct = true },
+  { text = "Detects their edges in colour" },
+  { text = "Equalises their histogram" },
+]
+
+[[lessons.quiz]]
+prompt = "Opening is defined as which sequence of operations?"
+explanation = "Opening is erosion followed by dilation; it removes small bright specks while keeping overall object size."
+options = [
+  { text = "Dilation then erosion" },
+  { text = "Erosion then dilation", correct = true },
+  { text = "Two erosions" },
+  { text = "A gradient then a threshold" },
+]
+
+[[lessons.quiz]]
+prompt = "Which operation fills small dark holes and joins nearby blobs?"
+explanation = "Closing (dilation then erosion) fills small holes and bridges small gaps between nearby foreground regions."
+options = [
+  { text = "Opening" },
+  { text = "Closing", correct = true },
+  { text = "Erosion" },
+  { text = "Thresholding" },
+]
+
+[[lessons]]
+title = "Segmentation: thresholding, region growing & watershed"
+type = "text"
+duration = "11 min"
+body = "06-segmentation-thresholding-region-growing-watershed.md"
+
+[[lessons]]
+title = "Quiz: Segmentation: thresholding, region growing & watershed"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Otsu's method choose automatically?"
+explanation = "Otsu picks the threshold that minimises within-class variance (equivalently maximises between-class variance)."
+options = [
+  { text = "A kernel size for blurring" },
+  { text = "A threshold that minimises within-class variance (separates the two histogram peaks)", correct = true },
+  { text = "The number of segments via clustering" },
+  { text = "The gamma value for display" },
+]
+
+[[lessons.quiz]]
+prompt = "How does region growing form a segment?"
+explanation = "Region growing starts at seeds and adds neighbouring pixels that are similar enough until growth stops."
+options = [
+  { text = "By thresholding the whole image at once" },
+  { text = "By starting from seed pixels and absorbing similar neighbours until a criterion stops it", correct = true },
+  { text = "By computing the Fourier transform" },
+  { text = "By eroding the foreground repeatedly" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a common drawback of the watershed transform?"
+explanation = "Watershed floods from every minimum and is prone to over-segmentation unless seeded with markers."
+options = [
+  { text = "It cannot handle greyscale images" },
+  { text = "It tends to over-segment unless guided by markers", correct = true },
+  { text = "It only works on binary images" },
+  { text = "It requires a bimodal histogram" },
+]
+
+[[lessons]]
+title = "Feature detection: corners, blobs & SIFT"
+type = "text"
+duration = "11 min"
+body = "08-feature-detection-corners-blobs-sift.md"
+
+[[lessons]]
+title = "Quiz: Feature detection: corners, blobs & SIFT"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a corner differ from an edge in terms of intensity change?"
+explanation = "A corner shows strong intensity variation in two directions (both structure-tensor eigenvalues large); an edge in one."
+options = [
+  { text = "A corner changes in two directions; an edge changes in one", correct = true },
+  { text = "A corner has no intensity change at all" },
+  { text = "An edge changes in two directions; a corner in one" },
+  { text = "They change identically" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes a SIFT descriptor robust across very different photos?"
+explanation = "SIFT detects features across scales, assigns an orientation, and describes them with gradient histograms, giving scale/rotation invariance."
+options = [
+  { text = "It uses only the raw RGB values" },
+  { text = "Scale-space detection plus an orientation and a gradient-histogram descriptor give invariance to scale and rotation", correct = true },
+  { text = "It thresholds the histogram" },
+  { text = "It applies the Wiener filter first" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Laplacian-of-Gaussian response across scales reveal about a blob?"
+explanation = "Searching LoG (or DoG) across scales finds blobs and the scale of the peak response indicates the blob's size."
+options = [
+  { text = "Its colour" },
+  { text = "Its characteristic size (the scale of peak response)", correct = true },
+  { text = "Its motion vector" },
+  { text = "Its compression ratio" },
+]
+
+[[lessons]]
+title = "Geometric transforms & interpolation"
+type = "text"
+duration = "10 min"
+body = "10-geometric-transforms-interpolation.md"
+
+[[lessons]]
+title = "Quiz: Geometric transforms & interpolation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do geometric transforms use inverse mapping?"
+explanation = "Inverse mapping asks where each output pixel came from, guaranteeing every output pixel is filled (no holes)."
+options = [
+  { text = "Because it is faster to compute the forward matrix" },
+  { text = "So every output pixel finds a source location, avoiding holes in the result", correct = true },
+  { text = "Because forward mapping cannot rotate images" },
+  { text = "To skip interpolation entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "Which interpolation method averages the 4 surrounding pixels?"
+explanation = "Bilinear interpolation takes a weighted average of the 4 nearest pixels; nearest-neighbour copies just one."
+options = [
+  { text = "Nearest-neighbour" },
+  { text = "Bilinear", correct = true },
+  { text = "Bicubic" },
+  { text = "Lanczos" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should downscaling pre-filter (blur) the image first?"
+explanation = "Reducing resolution discards high frequencies; blurring first prevents those from aliasing into the downscaled image."
+options = [
+  { text = "To increase the bit depth" },
+  { text = "To avoid aliasing from removed high frequencies", correct = true },
+  { text = "To equalise the histogram" },
+  { text = "To convert it to YCbCr" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the key advantage of filtering in the frequency domain?"
+explanation = "By the convolution theorem, spatial convolution becomes multiplication in frequency, so filtering is masking the spectrum."
+options = [
+  { text = "It needs no Fourier transform" },
+  { text = "Convolution becomes a simple multiplication of the spectrum by a mask", correct = true },
+  { text = "It removes all colour information" },
+  { text = "It avoids any loss of detail" },
+]
+
+[[lessons.quiz]]
+prompt = "The Wiener filter improves on the inverse filter mainly because it does what?"
+explanation = "The Wiener term K keeps the restoration gain bounded where H is small, preventing the noise blow-up of inverse filtering."
+options = [
+  { text = "Keeps its gain bounded where the blur response is near zero", correct = true },
+  { text = "Ignores the noise entirely" },
+  { text = "Works only on binary images" },
+  { text = "Doubles the resolution" },
+]
+
+[[lessons.quiz]]
+prompt = "Which composite morphological operation removes small bright specks while preserving object size?"
+explanation = "Opening (erosion then dilation) clears small bright noise while keeping the overall size of larger objects."
+options = [
+  { text = "Closing" },
+  { text = "Opening", correct = true },
+  { text = "Dilation" },
+  { text = "Morphological gradient" },
+]
+
+[[lessons.quiz]]
+prompt = "Otsu's thresholding works best when the histogram is shaped how?"
+explanation = "Otsu separates two classes, so it works best on a bimodal histogram where the threshold sits in the valley."
+options = [
+  { text = "Flat / uniform" },
+  { text = "Bimodal (two clear peaks)", correct = true },
+  { text = "A single sharp spike" },
+  { text = "Monotonically increasing" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the defining property a good feature detector aims for?"
+explanation = "Features must be repeatable and distinctive so the same physical point can be matched across images."
+options = [
+  { text = "Maximum brightness" },
+  { text = "Repeatability: the same point is found again under scale, rotation and lighting changes", correct = true },
+  { text = "Minimum file size" },
+  { text = "A flat region of constant intensity" },
+]
+
+[[lessons.quiz]]
+prompt = "When resampling during a geometric transform, what does bilinear interpolation use?"
+explanation = "Bilinear interpolation blends the 4 surrounding pixels, giving smoother results than nearest-neighbour."
+options = [
+  { text = "Only the single nearest pixel" },
+  { text = "A weighted average of the 4 nearest pixels", correct = true },
+  { text = "The full image histogram" },
+  { text = "The Fourier spectrum" },
+]

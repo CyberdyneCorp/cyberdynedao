@@ -1,0 +1,110 @@
+title = "Hardware Verification — Advanced"
+description = "Closing the loop and proving correctness: assertion-based verification and formal methods, coverage closure and coverage-driven verification at scale, regression/CI, emulation and gate-level/low-power/DFT, and verification planning & sign-off. With runnable assertion-check and coverage-closure labs."
+level = "Advanced"
+
+[[lessons]]
+title = "Assertion-based verification & formal"
+type = "text"
+duration = "11 min"
+body = "00-assertion-based-verification-formal.md"
+
+[[lessons]]
+title = "Assertion / property check"
+type = "code"
+duration = "12 min"
+body = "01-assertion-property-check.md"
+
+[[lessons]]
+title = "Coverage closure & CDV at scale"
+type = "text"
+duration = "10 min"
+body = "02-coverage-closure-cdv-at-scale.md"
+
+[[lessons]]
+title = "Coverage-driven closure loop"
+type = "code"
+duration = "13 min"
+body = "03-coverage-driven-closure-loop.md"
+
+[[lessons]]
+title = "Regression, CI & verification at scale"
+type = "text"
+duration = "10 min"
+body = "04-regression-ci-verification-at-scale.md"
+
+[[lessons]]
+title = "Emulation, gate-level, low-power & DFT"
+type = "text"
+duration = "10 min"
+body = "05-emulation-gate-level-low-power-dft.md"
+
+[[lessons]]
+title = "Verification planning & sign-off"
+type = "text"
+duration = "10 min"
+body = "06-verification-planning-sign-off.md"
+
+[[lessons]]
+title = "Quiz: Assertions, Closure & Sign-off"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What advantage do concurrent (temporal) assertions provide?"
+explanation = "SVA concurrent assertions express temporal properties (req |-> ##[1:3] grant); they catch violations at the source and document protocol intent."
+options = [
+  { text = "They check rules across clock cycles and fire AT the offending cycle, localizing bugs to their source", correct = true },
+  { text = "They make simulation faster" },
+  { text = "They replace the need for a clock" },
+  { text = "They only work after tape-out" },
+]
+
+[[lessons.quiz]]
+prompt = "How does formal verification differ from simulation?"
+explanation = "Formal model-checking is exhaustive (proves absence of a violation) but limited by state-space explosion; great for control logic/protocols."
+options = [
+  { text = "It mathematically proves a property holds for ALL inputs/states (or gives a counterexample) — exhaustive within scope, no test vectors", correct = true },
+  { text = "It just runs more random tests" },
+  { text = "It needs no properties" },
+  { text = "It can verify any size design easily" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must you not confuse coverage with correctness?"
+explanation = "You need BOTH: hit the scenario (coverage) AND verify the output (scoreboard/assertions). Coverage with no checking proves nothing."
+options = [
+  { text = "Coverage shows a scenario was exercised, not that its result was checked — high coverage with weak checking gives false confidence", correct = true },
+  { text = "Coverage always implies correctness" },
+  { text = "Checking is unnecessary" },
+  { text = "They mean the same thing" },
+]
+
+[[lessons.quiz]]
+prompt = "What are coverage waivers?"
+explanation = "Some bins can't be hit (illegal combos, dead defaults); they're waived with justification and reviewed at sign-off — the rest must be covered."
+options = [
+  { text = "Documented justifications for bins that are legitimately unreachable (illegal/dead), so you don't chase 100% forever", correct = true },
+  { text = "A way to ignore failing tests" },
+  { text = "Tests that always pass" },
+  { text = "A type of assertion" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are random-test seeds important in regression?"
+explanation = "Many seeds widen exploration; reproducibility (re-run the failing seed/config) is essential to debug and fix the exact failure."
+options = [
+  { text = "Each seed explores a different slice of the space, and a failing seed reproduces the exact failure deterministically for debugging", correct = true },
+  { text = "Seeds make tests run slower" },
+  { text = "Seeds are irrelevant" },
+  { text = "They replace the reference model" },
+]
+
+[[lessons.quiz]]
+prompt = "Besides coverage at goal, what is a key sign-off maturity signal?"
+explanation = "Closed coverage PLUS a flattening cumulative-bug curve (and all tests passing, no critical bugs) is the strongest evidence verification has converged."
+options = [
+  { text = "A flattened bug-discovery curve — few new bugs found despite heavy testing", correct = true },
+  { text = "The number of lines of testbench code" },
+  { text = "Running exactly one test" },
+  { text = "Disabling assertions" },
+]

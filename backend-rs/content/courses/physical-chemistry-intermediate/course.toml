@@ -1,0 +1,314 @@
+title = "Physical Chemistry & Thermodynamics — Intermediate"
+description = "The core quantitative machinery: chemical potential and the reaction quotient, the equilibrium constant and its temperature dependence, rate laws and reaction orders, the Arrhenius equation and transition state theory, reaction mechanisms, and an introduction to electrochemistry. Worked equations with interactive kinetics and equilibrium plots."
+level = "Intermediate"
+
+[[lessons]]
+title = "Chemical potential & the equilibrium constant"
+type = "text"
+duration = "12 min"
+body = "00-chemical-potential-the-equilibrium-constant.md"
+
+[[lessons]]
+title = "Quiz: Chemical potential & the equilibrium constant"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The relation between standard reaction Gibbs energy and the equilibrium constant is:"
+explanation = "At equilibrium dG = 0 and Q = K, giving dG0 = -RT ln K."
+options = [
+  { text = "dG0 = -RT ln K", correct = true },
+  { text = "dG0 = RT ln K" },
+  { text = "dG0 = -RT K" },
+  { text = "dG0 = K / RT" },
+]
+
+[[lessons.quiz]]
+prompt = "A reaction is product-favoured (K > 1) when:"
+explanation = "K > 1 corresponds to dG0 < 0."
+options = [
+  { text = "the standard reaction Gibbs energy is negative", correct = true },
+  { text = "the standard reaction Gibbs energy is positive" },
+  { text = "the enthalpy is zero" },
+  { text = "the temperature is zero" },
+]
+
+[[lessons.quiz]]
+prompt = "The reaction quotient Q at equilibrium:"
+explanation = "At equilibrium Q = K and the driving force vanishes."
+options = [
+  { text = "equals the equilibrium constant K", correct = true },
+  { text = "is always greater than K" },
+  { text = "is always zero" },
+  { text = "equals 1 always" },
+]
+
+[[lessons]]
+title = "Le Chatelier & the van 't Hoff equation"
+type = "text"
+duration = "11 min"
+body = "02-le-chatelier-the-van-t-hoff-equation.md"
+
+[[lessons]]
+title = "Quiz: Le Chatelier & the van 't Hoff equation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Le Chatelier's principle predicts that a disturbed equilibrium shifts to:"
+explanation = "The system responds to counteract the imposed change."
+options = [
+  { text = "partly oppose the disturbance", correct = true },
+  { text = "amplify the disturbance" },
+  { text = "stop reacting entirely" },
+  { text = "change the value of K at constant T" },
+]
+
+[[lessons.quiz]]
+prompt = "A van 't Hoff plot graphs:"
+explanation = "ln K vs 1/T is linear with slope -dH0/R."
+options = [
+  { text = "ln K against 1/T, with slope -dH0/R", correct = true },
+  { text = "K against T linearly" },
+  { text = "ln K against T squared" },
+  { text = "1/K against T" },
+]
+
+[[lessons.quiz]]
+prompt = "For an exothermic reaction, raising the temperature:"
+explanation = "Heating an exothermic reaction lowers K (Le Chatelier and van 't Hoff agree)."
+options = [
+  { text = "decreases K, disfavouring products", correct = true },
+  { text = "increases K" },
+  { text = "leaves K unchanged" },
+  { text = "makes the reaction first order" },
+]
+
+[[lessons]]
+title = "Rate laws & reaction order"
+type = "text"
+duration = "12 min"
+body = "04-rate-laws-reaction-order.md"
+
+[[lessons]]
+title = "Quiz: Rate laws & reaction order"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Reaction orders in a rate law are determined by:"
+explanation = "Orders are found experimentally and need not match stoichiometry."
+options = [
+  { text = "experiment, not the balanced stoichiometry", correct = true },
+  { text = "the coefficients of the overall equation" },
+  { text = "the sign of dG" },
+  { text = "the equilibrium constant" },
+]
+
+[[lessons.quiz]]
+prompt = "A first-order reaction has a half-life that is:"
+explanation = "For first order, t_half = ln 2 / k, independent of [A]0."
+options = [
+  { text = "independent of the starting concentration", correct = true },
+  { text = "proportional to the starting concentration" },
+  { text = "inversely proportional to the rate constant squared" },
+  { text = "zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Which plot is linear for a first-order reaction?"
+explanation = "First-order integrated law makes ln[A] linear in time."
+options = [
+  { text = "ln[A] versus time", correct = true },
+  { text = "[A] versus time" },
+  { text = "1/[A] versus time" },
+  { text = "[A] squared versus time" },
+]
+
+[[lessons]]
+title = "Arrhenius equation & transition state theory"
+type = "text"
+duration = "12 min"
+body = "06-arrhenius-equation-transition-state-theory.md"
+
+[[lessons]]
+title = "Quiz: Arrhenius equation & transition state theory"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Arrhenius equation expresses the rate constant as:"
+explanation = "k = A exp(-Ea/RT); ln k vs 1/T has slope -Ea/R."
+options = [
+  { text = "k = A exp(-Ea/RT)", correct = true },
+  { text = "k = A exp(Ea/RT)" },
+  { text = "k = A / (Ea RT)" },
+  { text = "k = Ea exp(-A/RT)" },
+]
+
+[[lessons.quiz]]
+prompt = "A catalyst speeds a reaction by:"
+explanation = "Catalysts lower Ea but do not change dG or K."
+options = [
+  { text = "lowering the activation energy via a new pathway", correct = true },
+  { text = "increasing the equilibrium constant" },
+  { text = "making the reaction more exothermic" },
+  { text = "raising the activation energy" },
+]
+
+[[lessons.quiz]]
+prompt = "Transition state theory describes reactants passing through:"
+explanation = "The transition state is the saddle point on the potential energy surface."
+options = [
+  { text = "an activated complex at a saddle point of the PES", correct = true },
+  { text = "a stable intermediate minimum" },
+  { text = "a vacuum with no interactions" },
+  { text = "the product geometry directly" },
+]
+
+[[lessons]]
+title = "Reaction mechanisms & rate-determining steps"
+type = "text"
+duration = "11 min"
+body = "08-reaction-mechanisms-rate-determining-steps.md"
+
+[[lessons]]
+title = "Quiz: Reaction mechanisms & rate-determining steps"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The rate-determining step of a mechanism is:"
+explanation = "The slowest step is the bottleneck controlling the overall rate."
+options = [
+  { text = "the slowest elementary step", correct = true },
+  { text = "the fastest elementary step" },
+  { text = "always the first step" },
+  { text = "the step with the largest dG0" },
+]
+
+[[lessons.quiz]]
+prompt = "The steady-state approximation assumes that:"
+explanation = "Reactive intermediates are consumed about as fast as they form."
+options = [
+  { text = "the net rate of change of a reactive intermediate is about zero", correct = true },
+  { text = "all concentrations are constant" },
+  { text = "the reaction never reaches equilibrium" },
+  { text = "the rate constant is zero" },
+]
+
+[[lessons.quiz]]
+prompt = "The Michaelis-Menten rate law produces a curve that:"
+explanation = "v = Vmax[S]/(Km+[S]) saturates as [S] grows large."
+options = [
+  { text = "saturates toward Vmax at high substrate", correct = true },
+  { text = "grows without limit" },
+  { text = "decreases with substrate" },
+  { text = "is a straight line through the origin" },
+]
+
+[[lessons]]
+title = "Electrochemistry & the Nernst equation"
+type = "text"
+duration = "11 min"
+body = "10-electrochemistry-the-nernst-equation.md"
+
+[[lessons]]
+title = "Quiz: Electrochemistry & the Nernst equation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Cell potential and Gibbs energy are related by:"
+explanation = "dG = -nFE; a spontaneous galvanic cell has E > 0."
+options = [
+  { text = "dG = -n F E", correct = true },
+  { text = "dG = n F E" },
+  { text = "dG = -E / (n F)" },
+  { text = "dG = n F / E" },
+]
+
+[[lessons.quiz]]
+prompt = "The Nernst equation gives the cell potential as:"
+explanation = "E = E0 - (RT/nF) ln Q describes potential away from standard conditions."
+options = [
+  { text = "E = E0 - (RT/nF) ln Q", correct = true },
+  { text = "E = E0 + (RT/nF) ln Q always increasing" },
+  { text = "E = E0 ln Q" },
+  { text = "E = nF / Q" },
+]
+
+[[lessons.quiz]]
+prompt = "As a battery discharges toward equilibrium, the cell potential:"
+explanation = "When Q reaches K, E = 0 (a dead battery)."
+options = [
+  { text = "falls toward zero as Q approaches K", correct = true },
+  { text = "rises without limit" },
+  { text = "stays at E0 forever" },
+  { text = "becomes infinite" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The cornerstone link between thermodynamics and equilibrium is:"
+explanation = "dG0 = -RT ln K connects standard Gibbs energy to the equilibrium constant."
+options = [
+  { text = "dG0 = -RT ln K", correct = true },
+  { text = "dG0 = RT K" },
+  { text = "dG0 = -nFE only" },
+  { text = "dG0 = dH0 always" },
+]
+
+[[lessons.quiz]]
+prompt = "For an exothermic reaction, the van 't Hoff plot of ln K vs 1/T has:"
+explanation = "Slope is -dH0/R, positive for exothermic, so K decreases with T."
+options = [
+  { text = "positive slope, so K falls as T rises", correct = true },
+  { text = "negative slope, so K rises as T rises" },
+  { text = "zero slope" },
+  { text = "a vertical asymptote" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about kinetics is correct?"
+explanation = "Orders are experimental; catalysts lower Ea; the slowest step limits the rate."
+options = [
+  { text = "reaction orders are measured experimentally", correct = true },
+  { text = "orders always equal the stoichiometric coefficients" },
+  { text = "a catalyst increases K" },
+  { text = "the fastest step is rate-determining" },
+]
+
+[[lessons.quiz]]
+prompt = "The Arrhenius activation energy can be obtained from:"
+explanation = "ln k = ln A - Ea/RT, so slope of ln k vs 1/T is -Ea/R."
+options = [
+  { text = "the slope of ln k versus 1/T", correct = true },
+  { text = "the intercept of [A] versus t" },
+  { text = "the value of K at one temperature" },
+  { text = "the cell potential" },
+]
+
+[[lessons.quiz]]
+prompt = "A reactive intermediate treated with the steady-state approximation has:"
+explanation = "Its formation and consumption rates nearly balance."
+options = [
+  { text = "a net rate of change of about zero", correct = true },
+  { text = "a constant large concentration" },
+  { text = "zero rate of formation" },
+  { text = "an order of two" },
+]
+
+[[lessons.quiz]]
+prompt = "In an electrochemical cell, a positive standard cell potential means:"
+explanation = "dG0 = -nFE0; positive E0 gives negative dG0, a spontaneous galvanic cell."
+options = [
+  { text = "the reaction is spontaneous as written, dG0 < 0", correct = true },
+  { text = "the reaction is non-spontaneous" },
+  { text = "Q must equal K" },
+  { text = "n equals zero" },
+]

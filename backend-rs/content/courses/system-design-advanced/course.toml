@@ -1,0 +1,116 @@
+title = "System Design — Advanced"
+description = "Designing real systems end to end: the scaling playbook, database scaling and CQRS, consistency models and distributed transactions, quorum reads/writes, Bloom filters, SLOs and the math of reliability, and a full case study — with runnable quorum and Bloom-filter labs."
+level = "Advanced"
+
+[[lessons]]
+title = "The scaling playbook"
+type = "text"
+duration = "11 min"
+body = "00-the-scaling-playbook.md"
+
+[[lessons]]
+title = "Database scaling & CQRS"
+type = "text"
+duration = "10 min"
+body = "01-database-scaling-cqrs.md"
+
+[[lessons]]
+title = "Consistency models & transactions"
+type = "text"
+duration = "11 min"
+body = "02-consistency-models-transactions.md"
+
+[[lessons]]
+title = "Quorum consistency (W + R > N)"
+type = "code"
+duration = "12 min"
+body = "03-quorum-consistency-w-r-n.md"
+
+[[lessons]]
+title = "Bloom filters & probabilistic structures"
+type = "text"
+duration = "10 min"
+body = "04-bloom-filters-probabilistic-structures.md"
+
+[[lessons]]
+title = "Build a Bloom filter"
+type = "code"
+duration = "14 min"
+body = "05-build-a-bloom-filter.md"
+
+[[lessons]]
+title = "Reliability, SLOs & the math of nines"
+type = "text"
+duration = "10 min"
+body = "06-reliability-slos-the-math-of-nines.md"
+
+[[lessons]]
+title = "Case study: design a URL shortener"
+type = "text"
+duration = "12 min"
+body = "07-case-study-design-a-url-shortener.md"
+
+[[lessons]]
+title = "Quiz: Designing Real Systems"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the standard scaling playbook, which is usually the highest-leverage early step?"
+explanation = "A cache gives the biggest win for the least effort; premature sharding/microservices add complexity before it's needed."
+options = [
+  { text = "Adding a cache to eliminate repeated reads", correct = true },
+  { text = "Sharding the database immediately" },
+  { text = "Rewriting everything as microservices" },
+  { text = "Removing the load balancer" },
+]
+
+[[lessons.quiz]]
+prompt = "What does CQRS separate?"
+explanation = "CQRS splits commands (writes) from queries (reads), letting each side be optimised separately — at the cost of eventual consistency between them."
+options = [
+  { text = "The write model (normalised, correct) from the read model (denormalised, fast)", correct = true },
+  { text = "The frontend from the backend" },
+  { text = "Encryption from compression" },
+  { text = "Users from administrators" },
+]
+
+[[lessons.quiz]]
+prompt = "Why prefer a Saga over Two-Phase Commit for cross-service transactions?"
+explanation = "2PC blocks and holds locks if the coordinator fails; a saga runs local steps with compensations, trading global atomicity for availability."
+options = [
+  { text = "Sagas use local transactions with compensating actions, avoiding 2PC's global locks and blocking on coordinator failure", correct = true },
+  { text = "Sagas guarantee linearizable consistency" },
+  { text = "2PC is impossible to implement" },
+  { text = "Sagas require no error handling" },
+]
+
+[[lessons.quiz]]
+prompt = "In quorum replication, what does W + R > N guarantee?"
+explanation = "Overlapping quorums mean at least one replica in any read set has the newest write — the basis of tunable consistency."
+options = [
+  { text = "The read and write quorums overlap, so a read sees the latest write (strong reads)", correct = true },
+  { text = "Writes are always faster" },
+  { text = "No replicas can ever fail" },
+  { text = "The data is encrypted" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the defining property of a Bloom filter?"
+explanation = "If any of the k bits is 0 the item is definitely absent; all-1 means probably present (collisions cause false positives)."
+options = [
+  { text = "No false negatives, but possible false positives — 'definitely not present' or 'probably present'", correct = true },
+  { text = "It stores the full items exactly" },
+  { text = "It has false negatives but no false positives" },
+  { text = "It can delete items for free" },
+]
+
+[[lessons.quiz]]
+prompt = "Three services each at 99.9% availability are called in sequence for one request. The combined availability is…"
+explanation = "Serial dependencies multiply (0.999³ ≈ 0.997); reduce serial deps and add parallel redundancy to raise availability."
+options = [
+  { text = "Lower — ~99.7% (0.999³); serial dependencies multiply", correct = true },
+  { text = "Higher — 99.99%" },
+  { text = "Exactly 99.9%" },
+  { text = "100%" },
+]

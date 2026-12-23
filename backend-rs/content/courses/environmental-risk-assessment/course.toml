@@ -1,0 +1,467 @@
+title = "Environmental & Health Risk Assessment"
+description = "Quantifying environmental and health risk: hazard versus risk, environmental toxicology, dose-response and exposure assessment, carcinogenic and non-carcinogenic risk, ecological risk, and risk characterization, communication and management - grounded in EPA, WHO and CONAMA/ABNT practice with a worked calculation and a diagram in every lesson."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the purpose of risk assessment?"
+explanation = "Risk assessment quantifies potential harm to inform decisions; it is not a pass/fail safety certificate."
+options = [
+  { text = "To prove a chemical is completely safe" },
+  { text = "To turn the presence of a hazard into an estimate of how much harm it could cause, to whom, and with what uncertainty - to support decisions", correct = true },
+  { text = "To measure only the concentration of a pollutant" },
+  { text = "To replace environmental monitoring entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "Which framework does this course follow?"
+explanation = "The four steps used by EPA, WHO and CONAMA/ABNT are the spine of the whole field."
+options = [
+  { text = "A single-step pass/fail checklist" },
+  { text = "The four-step framework: hazard identification, dose-response, exposure assessment, risk characterization", correct = true },
+  { text = "Only laboratory toxicity testing" },
+  { text = "Only economic cost-benefit analysis" },
+]
+
+[[lessons]]
+title = "Hazard versus risk"
+type = "text"
+duration = "9 min"
+body = "02-hazard-versus-risk.md"
+
+[[lessons]]
+title = "Quiz: Hazard versus risk"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between a hazard and a risk?"
+explanation = "Hazard is a property of the substance; risk depends on exposure to that hazard."
+options = [
+  { text = "They mean exactly the same thing" },
+  { text = "A hazard is the intrinsic ability of an agent to cause harm; a risk is the probability harm actually occurs given real exposure", correct = true },
+  { text = "A hazard applies to people, a risk only to ecosystems" },
+  { text = "A risk is measured in the lab, a hazard in the field" },
+]
+
+[[lessons.quiz]]
+prompt = "Which relationship best captures how risk arises?"
+explanation = "A hazardous agent with near-zero exposure poses little risk; both factors must be present."
+options = [
+  { text = "Risk = Hazard only" },
+  { text = "Risk = Exposure only" },
+  { text = "Risk = Hazard x Exposure", correct = true },
+  { text = "Risk = Hazard minus Exposure" },
+]
+
+[[lessons.quiz]]
+prompt = "A highly toxic substance sealed in an inaccessible container poses what level of risk?"
+explanation = "No exposure, no risk - regardless of how hazardous the agent is."
+options = [
+  { text = "Very high, because it is toxic" },
+  { text = "Low, because exposure is near zero even though the hazard is high", correct = true },
+  { text = "Exactly the same as its hazard rating" },
+  { text = "Impossible to estimate under any framework" },
+]
+
+[[lessons]]
+title = "Environmental toxicology"
+type = "text"
+duration = "10 min"
+body = "04-environmental-toxicology.md"
+
+[[lessons]]
+title = "Quiz: Environmental toxicology"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What do the letters ADME stand for in toxicokinetics?"
+explanation = "ADME determines the internal dose that actually reaches target tissue."
+options = [
+  { text = "Analysis, Detection, Measurement, Evaluation" },
+  { text = "Absorption, Distribution, Metabolism, Excretion - what the body does to a substance", correct = true },
+  { text = "Acute, Delayed, Mutagenic, Ecological" },
+  { text = "Air, Dust, Moisture, Effluent" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a high Bioconcentration Factor (BCF) indicate?"
+explanation = "BCF = C_organism / C_water; a large value means diet-based exposure pathways may dominate risk."
+options = [
+  { text = "The substance breaks down quickly in water" },
+  { text = "The organism concentrates the substance far above the water concentration, signalling strong bioaccumulation", correct = true },
+  { text = "The substance is not toxic" },
+  { text = "Exposure through water is the only pathway" },
+]
+
+[[lessons.quiz]]
+prompt = "What does 'the dose makes the poison' mean?"
+explanation = "Paracelsus' principle: magnitude of exposure, not mere presence, determines effect."
+options = [
+  { text = "Only synthetic chemicals are toxic" },
+  { text = "Toxicity depends on the amount - almost anything can be harmful above some level, and some essentials harm in excess or deficiency", correct = true },
+  { text = "Poisons have no safe level ever" },
+  { text = "Dose is irrelevant to toxicity" },
+]
+
+[[lessons]]
+title = "Dose-response assessment"
+type = "text"
+duration = "11 min"
+body = "06-dose-response-assessment.md"
+
+[[lessons]]
+title = "Quiz: Dose-response assessment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is a Reference Dose (RfD) derived from a NOAEL?"
+explanation = "RfD = POD / (UF1 x UF2 x ...); uncertainty factors account for interspecies and human variability."
+options = [
+  { text = "By multiplying the NOAEL by uncertainty factors" },
+  { text = "By dividing the point of departure (NOAEL or BMD) by the product of uncertainty factors", correct = true },
+  { text = "By taking the highest tested dose directly" },
+  { text = "By fitting a linear slope through the origin" },
+]
+
+[[lessons.quiz]]
+prompt = "How do threshold and non-threshold (carcinogenic) effects differ in dose-response?"
+explanation = "Non-carcinogens get an RfD below a threshold; carcinogens get a slope factor with no assumed safe dose."
+options = [
+  { text = "Threshold effects have no safe dose" },
+  { text = "Threshold effects have a dose below which no harm is observed; non-threshold effects are assumed to carry risk at any dose", correct = true },
+  { text = "Non-threshold effects only occur in animals" },
+  { text = "There is no practical difference" },
+]
+
+[[lessons.quiz]]
+prompt = "What advantage does the benchmark dose (BMD) approach have over using a raw NOAEL?"
+explanation = "The BMDL uses the whole curve rather than depending on which doses happened to be tested."
+options = [
+  { text = "It ignores the experimental data" },
+  { text = "It fits a model to all the data and uses a lower confidence bound, making it more statistically robust than one tested dose", correct = true },
+  { text = "It always gives a higher, less protective value" },
+  { text = "It removes the need for any toxicity study" },
+]
+
+[[lessons]]
+title = "Exposure assessment"
+type = "text"
+duration = "11 min"
+body = "08-exposure-assessment.md"
+
+[[lessons]]
+title = "Quiz: Exposure assessment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Chronic Daily Intake equation, what does the numerator (C x IR x EF x ED) represent?"
+explanation = "The numerator is total contact; dividing by body weight and averaging time normalizes it to a daily dose."
+options = [
+  { text = "The toxicity of the substance" },
+  { text = "The total amount contacted - concentration times intake rate, frequency and duration", correct = true },
+  { text = "The uncertainty factor" },
+  { text = "The slope factor" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the averaging time (AT) differ between carcinogens and non-carcinogens?"
+explanation = "Cancer dose is averaged over a lifetime; non-cancer dose over the actual exposure period."
+options = [
+  { text = "It is always the same" },
+  { text = "For non-carcinogens AT equals the exposure duration; for carcinogens AT equals a full lifetime", correct = true },
+  { text = "For carcinogens AT is one year" },
+  { text = "AT is never used for carcinogens" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a completed exposure pathway?"
+explanation = "If any link is missing the pathway is incomplete and contributes no exposure."
+options = [
+  { text = "Any place a chemical is detected" },
+  { text = "A pathway with all links present: source, release, medium, point of contact and an exposed population", correct = true },
+  { text = "A pathway that has been remediated" },
+  { text = "Only an inhalation route" },
+]
+
+[[lessons]]
+title = "Carcinogenic and non-carcinogenic risk"
+type = "text"
+duration = "11 min"
+body = "10-carcinogenic-and-non-carcinogenic-risk.md"
+
+[[lessons]]
+title = "Quiz: Carcinogenic and non-carcinogenic risk"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is the non-carcinogenic Hazard Quotient calculated and interpreted?"
+explanation = "The hazard quotient compares the estimated dose to the safe reference dose."
+options = [
+  { text = "CDI times RfD; any value is acceptable" },
+  { text = "HQ = CDI / RfD; an HQ at or below 1 suggests unlikely harm, above 1 flags potential concern", correct = true },
+  { text = "RfD divided by CDI; higher is safer" },
+  { text = "CDI times the slope factor" },
+]
+
+[[lessons.quiz]]
+prompt = "How is incremental carcinogenic risk estimated?"
+explanation = "The slope factor converts lifetime dose into an added cancer probability."
+options = [
+  { text = "By dividing the dose by the RfD" },
+  { text = "Risk = lifetime average daily dose x slope factor, giving an incremental lifetime probability of cancer", correct = true },
+  { text = "By counting detected molecules" },
+  { text = "By summing hazard quotients" },
+]
+
+[[lessons.quiz]]
+prompt = "What cancer-risk range do regulators commonly treat as acceptable?"
+explanation = "This target range underlies EPA and CONAMA intervention values."
+options = [
+  { text = "1 x 10^-1 to 1 x 10^0" },
+  { text = "Exactly zero, always" },
+  { text = "About 1 x 10^-6 to 1 x 10^-4 - one extra case per million to per ten thousand exposed", correct = true },
+  { text = "Any value below 1.0" },
+]
+
+[[lessons]]
+title = "Ecological risk assessment"
+type = "text"
+duration = "10 min"
+body = "12-ecological-risk-assessment.md"
+
+[[lessons]]
+title = "Quiz: Ecological risk assessment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the screening-level Risk Quotient in ecological risk assessment?"
+explanation = "The RQ mirrors the human-health hazard quotient at the ecosystem level."
+options = [
+  { text = "The lethal dose to a single organism" },
+  { text = "RQ = PEC / PNEC - predicted environmental concentration over predicted no-effect concentration; above 1 indicates potential risk", correct = true },
+  { text = "The number of species in the ecosystem" },
+  { text = "The slope factor for wildlife" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an assessment endpoint?"
+explanation = "Measurement endpoints are the measurable proxies for the assessment endpoints we want to protect."
+options = [
+  { text = "The last chemical measured in a survey" },
+  { text = "The valued ecological attribute to be protected, such as a fish population or water quality", correct = true },
+  { text = "The concentration lethal to half the organisms" },
+  { text = "The end of the exposure pathway" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the HC5 from a Species Sensitivity Distribution represent?"
+explanation = "The SSD fits many species' toxicity data and reads off a hazardous concentration for a small, protected fraction."
+options = [
+  { text = "The concentration lethal to all species" },
+  { text = "The concentration protective of 95 percent of species - a more realistic, community-level benchmark", correct = true },
+  { text = "The average body weight of test organisms" },
+  { text = "The highest measured concentration in the field" },
+]
+
+[[lessons]]
+title = "Risk characterization and uncertainty"
+type = "text"
+duration = "11 min"
+body = "14-risk-characterization-and-uncertainty.md"
+
+[[lessons]]
+title = "Quiz: Risk characterization and uncertainty"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between variability and uncertainty?"
+explanation = "More data describes variability better but only reduces uncertainty."
+options = [
+  { text = "They are synonyms" },
+  { text = "Variability is real, irreducible population difference; uncertainty is lack of knowledge that better data can reduce", correct = true },
+  { text = "Variability applies only to carcinogens" },
+  { text = "Uncertainty can never be reduced" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use probabilistic (Monte Carlo) methods instead of stacking conservative point estimates?"
+explanation = "Monte Carlo shows the spread and lets you report percentiles rather than one compounded worst case."
+options = [
+  { text = "They are faster to compute by hand" },
+  { text = "Multiplying several upper-bound values compounds conservatism; sampling input distributions yields a realistic distribution of risk", correct = true },
+  { text = "They remove the need for toxicity data" },
+  { text = "They always give a lower, less protective answer" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a sensitivity analysis tell the assessor?"
+explanation = "It ranks inputs by influence, guiding where to invest in reducing uncertainty."
+options = [
+  { text = "The exact true risk with no error" },
+  { text = "Which input variables drive the result most, so you know where better data would matter most", correct = true },
+  { text = "The legal acceptable risk level" },
+  { text = "The body weight of the population" },
+]
+
+[[lessons]]
+title = "Risk communication and management"
+type = "text"
+duration = "10 min"
+body = "16-risk-communication-and-management.md"
+
+[[lessons]]
+title = "Quiz: Risk communication and management"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are risk assessment and risk management kept separate?"
+explanation = "Keeping the science objective and the decision explicit about values improves both."
+options = [
+  { text = "Because they use different software" },
+  { text = "Assessment describes risk objectively; management weighs that science against costs, feasibility, law and values to decide action", correct = true },
+  { text = "Because management ignores the science" },
+  { text = "They are not separate; they are the same step" },
+]
+
+[[lessons.quiz]]
+prompt = "In risk communication, what does 'perceived risk = hazard + outrage' capture?"
+explanation = "A small involuntary, dreaded risk can alarm more than a larger voluntary one; address outrage, not only numbers."
+options = [
+  { text = "That perception depends only on the hazard number" },
+  { text = "That people also react to outrage factors - voluntariness, control, fairness, dread - not only the calculated hazard", correct = true },
+  { text = "That outrage can be ignored" },
+  { text = "That hazard is irrelevant to the public" },
+]
+
+[[lessons.quiz]]
+prompt = "In the hierarchy of controls, which approach is most effective?"
+explanation = "Reducing hazard or exposure at the source is more effective than controls that depend on human behavior."
+options = [
+  { text = "Personal protective equipment first" },
+  { text = "Administrative controls first" },
+  { text = "Eliminate or substitute the hazard first, before relying on engineering, administrative controls or personal protection", correct = true },
+  { text = "Accept the risk and monitor only" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What is the essential difference between hazard and risk?"
+explanation = "No exposure, no risk - however hazardous the agent."
+options = [
+  { text = "They are identical concepts" },
+  { text = "Hazard is the intrinsic ability to cause harm; risk is the probability of harm given real exposure (Risk = Hazard x Exposure)", correct = true },
+  { text = "Hazard is a probability, risk is a property" },
+  { text = "Risk applies only to carcinogens" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the four steps of the risk assessment framework?"
+explanation = "These four steps are used by EPA, WHO and CONAMA/ABNT alike."
+options = [
+  { text = "Sampling, testing, reporting, archiving" },
+  { text = "Hazard identification, dose-response assessment, exposure assessment, risk characterization", correct = true },
+  { text = "Plan, do, check, act" },
+  { text = "Detect, measure, model, publish" },
+]
+
+[[lessons.quiz]]
+prompt = "How is a Reference Dose (RfD) obtained for a threshold effect?"
+explanation = "Uncertainty factors cover interspecies and human variability and data gaps."
+options = [
+  { text = "NOAEL multiplied by the slope factor" },
+  { text = "Point of departure (NOAEL or BMD) divided by the product of uncertainty factors", correct = true },
+  { text = "The highest tested dose, unadjusted" },
+  { text = "The lifetime average daily dose" },
+]
+
+[[lessons.quiz]]
+prompt = "Which equation gives the chronic daily intake from drinking water?"
+explanation = "Concentration times contact, normalized by body weight and averaging time."
+options = [
+  { text = "CDI = RfD / SF" },
+  { text = "CDI = (C x IR x EF x ED) / (BW x AT)", correct = true },
+  { text = "CDI = PEC / PNEC" },
+  { text = "CDI = NOAEL x uncertainty factor" },
+]
+
+[[lessons.quiz]]
+prompt = "How is non-carcinogenic risk expressed and interpreted?"
+explanation = "Multiple HQs on the same target sum into a hazard index."
+options = [
+  { text = "As a slope factor; higher is safer" },
+  { text = "As a hazard quotient HQ = CDI / RfD; at or below 1 is unlikely to harm, above 1 flags concern", correct = true },
+  { text = "As a lifetime cancer probability" },
+  { text = "As a bioconcentration factor" },
+]
+
+[[lessons.quiz]]
+prompt = "How is incremental lifetime carcinogenic risk estimated?"
+explanation = "The slope factor turns lifetime dose into an added cancer probability."
+options = [
+  { text = "CDI divided by the RfD" },
+  { text = "Lifetime average daily dose multiplied by the slope factor, judged against about 1e-6 to 1e-4", correct = true },
+  { text = "The LC50 of the most sensitive species" },
+  { text = "The hazard index summed across chemicals" },
+]
+
+[[lessons.quiz]]
+prompt = "In ecological risk assessment, what is the screening Risk Quotient?"
+explanation = "PNEC comes from a toxicity endpoint (LC50, NOEC) divided by an assessment factor."
+options = [
+  { text = "The number of exposed people" },
+  { text = "RQ = PEC / PNEC; above 1 indicates potential ecological risk", correct = true },
+  { text = "The RfD divided by the CDI" },
+  { text = "The cost per cancer case avoided" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Species Sensitivity Distribution HC5 protect?"
+explanation = "The SSD uses many species' data rather than a single test species."
+options = [
+  { text = "The single most sensitive individual organism" },
+  { text = "95 percent of species - a community-level protective concentration", correct = true },
+  { text = "Only the test species used in the lab" },
+  { text = "The top predator alone" },
+]
+
+[[lessons.quiz]]
+prompt = "In risk characterization, how do variability and uncertainty differ?"
+explanation = "Monte Carlo methods represent both and report a distribution of risk rather than false precision."
+options = [
+  { text = "They are the same and both irreducible" },
+  { text = "Variability is real population difference (irreducible); uncertainty is lack of knowledge that better data can reduce", correct = true },
+  { text = "Uncertainty is real difference; variability is ignorance" },
+  { text = "Neither affects the risk estimate" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the framing 'perceived risk = hazard + outrage' mean for risk communication?"
+explanation = "Managing a controversy often means addressing outrage as well as the hazard, with honest two-way dialogue."
+options = [
+  { text = "Only the hazard number matters to the public" },
+  { text = "People also react to outrage factors like fairness, control and dread, so communication must address these, not only the calculated hazard", correct = true },
+  { text = "Outrage should be dismissed as irrational" },
+  { text = "Communication should hide uncertainty" },
+]

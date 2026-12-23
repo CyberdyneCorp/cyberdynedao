@@ -1,0 +1,314 @@
+title = "Renewable Energy & EV Powertrains — Intermediate"
+description = "Designing real systems: PV strings and MPPT, wind generators (DFIG, PMSG), power converters for grid integration, and the EV powertrain end to end — battery to inverter to motor, AC/DC charging standards, and the battery management system. With block diagrams and an interactive efficiency map."
+level = "Intermediate"
+
+[[lessons]]
+title = "PV system design: modules, strings & MPPT"
+type = "text"
+duration = "12 min"
+body = "00-pv-system-design-modules-strings-mppt.md"
+
+[[lessons]]
+title = "Quiz: PV system design: modules, strings & MPPT"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Connecting PV modules in series increases the:"
+explanation = "Series adds voltage; parallel adds current."
+options = [
+  { text = "string voltage", correct = true },
+  { text = "current only" },
+  { text = "temperature" },
+  { text = "color" },
+]
+
+[[lessons.quiz]]
+prompt = "An MPPT algorithm (e.g. perturb-and-observe) adjusts operating point to:"
+explanation = "It hunts for the MPP."
+options = [
+  { text = "track the maximum power point as conditions change", correct = true },
+  { text = "fix the voltage forever" },
+  { text = "minimize power" },
+  { text = "disconnect" },
+]
+
+[[lessons.quiz]]
+prompt = "Partial shading of a string can cause:"
+explanation = "Bypass diodes and global MPPT help."
+options = [
+  { text = "multiple local maxima on the P-V curve", correct = true },
+  { text = "higher output" },
+  { text = "no effect" },
+  { text = "constant power" },
+]
+
+[[lessons]]
+title = "Wind turbine systems & generators (DFIG, PMSG)"
+type = "text"
+duration = "12 min"
+body = "02-wind-turbine-systems-generators-dfig-pmsg.md"
+
+[[lessons]]
+title = "Quiz: Wind turbine systems & generators (DFIG, PMSG)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A DFIG wind turbine uses a:"
+explanation = "DFIG needs only a fractional-rated converter."
+options = [
+  { text = "doubly-fed induction generator with a partial converter", correct = true },
+  { text = "full converter always" },
+  { text = "DC generator" },
+  { text = "no generator" },
+]
+
+[[lessons.quiz]]
+prompt = "A PMSG-based turbine typically uses:"
+explanation = "Permanent-magnet synchronous generator, full converter."
+options = [
+  { text = "a full-scale power converter", correct = true },
+  { text = "no converter" },
+  { text = "a gearbox only" },
+  { text = "a battery only" },
+]
+
+[[lessons.quiz]]
+prompt = "Variable-speed turbines improve:"
+explanation = "They track optimal tip-speed ratio."
+options = [
+  { text = "energy capture and reduce mechanical stress", correct = true },
+  { text = "nothing" },
+  { text = "only noise" },
+  { text = "only color" },
+]
+
+[[lessons]]
+title = "Power converters for renewable integration"
+type = "text"
+duration = "11 min"
+body = "04-power-converters-for-renewable-integration.md"
+
+[[lessons]]
+title = "Quiz: Power converters for renewable integration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A grid-following inverter relies on:"
+explanation = "Most PV inverters are grid-following."
+options = [
+  { text = "an existing grid voltage to synchronize", correct = true },
+  { text = "its own reference only" },
+  { text = "DC only" },
+  { text = "no grid" },
+]
+
+[[lessons.quiz]]
+prompt = "DC-DC converters in PV systems are used for:"
+explanation = "Stage the voltage and track MPP."
+options = [
+  { text = "boosting/MPPT before the inverter", correct = true },
+  { text = "AC conversion" },
+  { text = "metering" },
+  { text = "painting" },
+]
+
+[[lessons.quiz]]
+prompt = "Converters must meet grid codes for:"
+explanation = "Harmonics, reactive support, ride-through."
+options = [
+  { text = "power quality and ride-through", correct = true },
+  { text = "color" },
+  { text = "weight" },
+  { text = "font" },
+]
+
+[[lessons]]
+title = "The EV powertrain architecture"
+type = "text"
+duration = "12 min"
+body = "06-the-ev-powertrain-architecture.md"
+
+[[lessons]]
+title = "Quiz: The EV powertrain architecture"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The core EV powertrain chain is:"
+explanation = "Battery DC to inverter to traction motor."
+options = [
+  { text = "battery -> inverter -> motor", correct = true },
+  { text = "engine -> gearbox -> wheels only" },
+  { text = "solar -> grid" },
+  { text = "fuel -> tank" },
+]
+
+[[lessons.quiz]]
+prompt = "The traction inverter's job is to:"
+explanation = "Drives the AC traction motor."
+options = [
+  { text = "convert battery DC to AC for the motor", correct = true },
+  { text = "store energy" },
+  { text = "charge from the grid only" },
+  { text = "measure speed" },
+]
+
+[[lessons.quiz]]
+prompt = "Most modern EV traction motors are:"
+explanation = "PMSM/induction dominate."
+options = [
+  { text = "permanent-magnet synchronous or induction", correct = true },
+  { text = "brushed DC only" },
+  { text = "stepper motors" },
+  { text = "universal motors" },
+]
+
+[[lessons]]
+title = "EV charging: AC/DC levels & fast charging"
+type = "text"
+duration = "11 min"
+body = "08-ev-charging-ac-dc-levels-fast-charging.md"
+
+[[lessons]]
+title = "Quiz: EV charging: AC/DC levels & fast charging"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "AC (onboard) charging is limited by:"
+explanation = "Onboard charger sets AC charge rate."
+options = [
+  { text = "the onboard charger's power rating", correct = true },
+  { text = "the battery color" },
+  { text = "the motor size" },
+  { text = "nothing" },
+]
+
+[[lessons.quiz]]
+prompt = "DC fast charging bypasses the onboard charger by:"
+explanation = "Off-board converter supplies DC."
+options = [
+  { text = "feeding DC directly to the battery", correct = true },
+  { text = "using AC to the motor" },
+  { text = "charging the inverter" },
+  { text = "using the grid AC directly" },
+]
+
+[[lessons.quiz]]
+prompt = "Charging standards include:"
+explanation = "EV charging connector standards."
+options = [
+  { text = "CCS, CHAdeMO and NACS", correct = true },
+  { text = "HTTP and FTP" },
+  { text = "USB only" },
+  { text = "none" },
+]
+
+[[lessons]]
+title = "Battery management systems: SoC & SoH"
+type = "text"
+duration = "11 min"
+body = "10-battery-management-systems-soc-soh.md"
+
+[[lessons]]
+title = "Quiz: Battery management systems: SoC & SoH"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A BMS primarily ensures:"
+explanation = "Safety and longevity management."
+options = [
+  { text = "safe operation within voltage/current/temperature limits", correct = true },
+  { text = "faster charging only" },
+  { text = "more range only" },
+  { text = "paint quality" },
+]
+
+[[lessons.quiz]]
+prompt = "State of Charge (SoC) represents:"
+explanation = "Available charge fraction."
+options = [
+  { text = "remaining capacity (like a fuel gauge)", correct = true },
+  { text = "total lifetime" },
+  { text = "temperature" },
+  { text = "voltage only" },
+]
+
+[[lessons.quiz]]
+prompt = "Cell balancing is needed because:"
+explanation = "Keeps series cells matched."
+options = [
+  { text = "cells drift apart in charge over time", correct = true },
+  { text = "all cells are identical forever" },
+  { text = "balancing wastes range only" },
+  { text = "it is illegal" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Series PV modules increase:"
+explanation = "Series adds voltage."
+options = [
+  { text = "voltage", correct = true },
+  { text = "current" },
+  { text = "temperature" },
+  { text = "color" },
+]
+
+[[lessons.quiz]]
+prompt = "A DFIG uses a:"
+explanation = "Fractional converter."
+options = [
+  { text = "partial converter", correct = true },
+  { text = "full converter" },
+  { text = "DC generator" },
+  { text = "no generator" },
+]
+
+[[lessons.quiz]]
+prompt = "Most PV inverters are:"
+explanation = "Synchronize to grid."
+options = [
+  { text = "grid-following", correct = true },
+  { text = "grid-forming" },
+  { text = "DC-only" },
+  { text = "off-grid only" },
+]
+
+[[lessons.quiz]]
+prompt = "EV powertrain chain:"
+explanation = "DC to AC to motor."
+options = [
+  { text = "battery->inverter->motor", correct = true },
+  { text = "engine->gearbox" },
+  { text = "solar->grid" },
+  { text = "fuel->tank" },
+]
+
+[[lessons.quiz]]
+prompt = "DC fast charging:"
+explanation = "Bypasses onboard charger."
+options = [
+  { text = "feeds DC to the battery", correct = true },
+  { text = "uses AC to motor" },
+  { text = "charges inverter" },
+  { text = "uses grid AC" },
+]
+
+[[lessons.quiz]]
+prompt = "SoC represents:"
+explanation = "Fuel-gauge equivalent."
+options = [
+  { text = "remaining capacity", correct = true },
+  { text = "lifetime" },
+  { text = "temperature" },
+  { text = "voltage only" },
+]

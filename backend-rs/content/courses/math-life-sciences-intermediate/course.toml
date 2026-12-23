@@ -1,0 +1,314 @@
+title = "Mathematics for Life Sciences — Intermediate"
+description = "The core quantitative toolkit: integration and accumulated change, vectors and matrices for stage-structured populations and compartment models, probability and the distributions behind biological data, linear regression and nonlinear curve fitting, and first-order differential equations. Plots and diagrams throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Integration: accumulating change"
+type = "text"
+duration = "12 min"
+body = "00-integration-accumulating-change.md"
+
+[[lessons]]
+title = "Quiz: Integration: accumulating change"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the definite integral of a function over an interval represent?"
+explanation = "A definite integral is the signed area under the curve."
+options = [
+  { text = "The signed area under the curve over that interval", correct = true },
+  { text = "The slope of the curve" },
+  { text = "The maximum value of the curve" },
+  { text = "The number of roots of the function" },
+]
+
+[[lessons.quiz]]
+prompt = "In pharmacokinetics, what does the AUC of a plasma concentration curve measure?"
+explanation = "AUC, the integral of concentration over time, measures total exposure."
+options = [
+  { text = "Total systemic drug exposure over time", correct = true },
+  { text = "The peak concentration" },
+  { text = "The half-life" },
+  { text = "The volume of distribution" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Fundamental Theorem of Calculus connect?"
+explanation = "The theorem ties the integral to the antiderivative F(b) - F(a)."
+options = [
+  { text = "Integration and differentiation as inverse operations", correct = true },
+  { text = "Addition and multiplication" },
+  { text = "Vectors and matrices" },
+  { text = "Mean and variance" },
+]
+
+[[lessons]]
+title = "Vectors and matrices for biological systems"
+type = "text"
+duration = "12 min"
+body = "02-vectors-and-matrices-for-biological-systems.md"
+
+[[lessons]]
+title = "Quiz: Vectors and matrices for biological systems"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a Leslie/Lefkovitch matrix model, what does Mn (matrix times vector) compute?"
+explanation = "The projection matrix maps the current stage vector to the next."
+options = [
+  { text = "The population stage vector at the next time step", correct = true },
+  { text = "The total area under a curve" },
+  { text = "A single scalar growth rate" },
+  { text = "The variance of the data" },
+]
+
+[[lessons.quiz]]
+prompt = "What do the sub-diagonal entries of a Leslie matrix typically encode?"
+explanation = "Sub-diagonal entries are stage-to-stage survival; the top row is fecundity."
+options = [
+  { text = "Survival probabilities between stages", correct = true },
+  { text = "Fecundities only" },
+  { text = "Drug clearance" },
+  { text = "Random noise" },
+]
+
+[[lessons.quiz]]
+prompt = "A vector in a stage-structured model holds what?"
+explanation = "A vector collects the abundances of each stage."
+options = [
+  { text = "The abundances of several life stages at once", correct = true },
+  { text = "A single number" },
+  { text = "Only the growth rate" },
+  { text = "The carrying capacity" },
+]
+
+[[lessons]]
+title = "Eigenvalues and long-run population growth"
+type = "text"
+duration = "12 min"
+body = "04-eigenvalues-and-long-run-population-growth.md"
+
+[[lessons]]
+title = "Quiz: Eigenvalues and long-run population growth"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For an eigenvector v of matrix A, what is true?"
+explanation = "An eigenvector is only stretched by its eigenvalue, not rotated."
+options = [
+  { text = "A v = lambda v: A only rescales v by the eigenvalue lambda", correct = true },
+  { text = "A v is always zero" },
+  { text = "A rotates v by 90 degrees" },
+  { text = "v has no relation to A" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the dominant eigenvalue of a Leslie matrix give?"
+explanation = "The dominant eigenvalue is the long-run multiplicative growth rate."
+options = [
+  { text = "The asymptotic (long-run) growth rate per time step", correct = true },
+  { text = "The carrying capacity" },
+  { text = "The half-life" },
+  { text = "The variance" },
+]
+
+[[lessons.quiz]]
+prompt = "An equilibrium of an ODE system is stable when the Jacobian eigenvalues satisfy what?"
+explanation = "Negative real parts mean perturbations decay, so the equilibrium is stable."
+options = [
+  { text = "All have negative real part", correct = true },
+  { text = "All are positive" },
+  { text = "They sum to one" },
+  { text = "They are all complex" },
+]
+
+[[lessons]]
+title = "Probability and distributions in biology"
+type = "text"
+duration = "12 min"
+body = "06-probability-and-distributions-in-biology.md"
+
+[[lessons]]
+title = "Quiz: Probability and distributions in biology"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which distribution best models counts of rare independent events, like mutations per genome?"
+explanation = "The Poisson distribution models counts of rare independent events."
+options = [
+  { text = "Poisson", correct = true },
+  { text = "Normal" },
+  { text = "Uniform" },
+  { text = "Exponential" },
+]
+
+[[lessons.quiz]]
+prompt = "For a Poisson distribution, the variance equals what?"
+explanation = "A defining property of the Poisson is that variance equals the mean."
+options = [
+  { text = "Its mean lambda", correct = true },
+  { text = "Zero" },
+  { text = "The square of the mean" },
+  { text = "One always" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the normal distribution arise so often for continuous traits?"
+explanation = "The CLT makes sums/averages of many small independent effects approximately normal."
+options = [
+  { text = "By the Central Limit Theorem, sums of many small effects tend to be normal", correct = true },
+  { text = "Because all biology is exactly Gaussian" },
+  { text = "Because it has no variance" },
+  { text = "Because counts are always normal" },
+]
+
+[[lessons]]
+title = "Linear regression and curve fitting"
+type = "text"
+duration = "12 min"
+body = "08-linear-regression-and-curve-fitting.md"
+
+[[lessons]]
+title = "Quiz: Linear regression and curve fitting"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does ordinary least-squares regression minimise?"
+explanation = "Least squares minimises the sum of squared residuals."
+options = [
+  { text = "The sum of squared residuals between data and the line", correct = true },
+  { text = "The number of data points" },
+  { text = "The slope of the line" },
+  { text = "The maximum residual only" },
+]
+
+[[lessons.quiz]]
+prompt = "What does R-squared report?"
+explanation = "R-squared is the proportion of variance explained."
+options = [
+  { text = "The fraction of variance in y explained by the model", correct = true },
+  { text = "The slope of the regression line" },
+  { text = "The number of parameters" },
+  { text = "The mean of x" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is fitting Michaelis-Menten by nonlinear least squares preferred over a Lineweaver-Burk plot?"
+explanation = "Double-reciprocal plots distort errors; direct nonlinear fitting is unbiased."
+options = [
+  { text = "The reciprocal transform distorts the error structure and biases estimates", correct = true },
+  { text = "Nonlinear fitting is always less accurate" },
+  { text = "Lineweaver-Burk needs no data" },
+  { text = "Nonlinear fitting ignores the data" },
+]
+
+[[lessons]]
+title = "First-order differential equations"
+type = "text"
+duration = "12 min"
+body = "10-first-order-differential-equations.md"
+
+[[lessons]]
+title = "Quiz: First-order differential equations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A differential equation specifies what about a quantity?"
+explanation = "A differential equation describes how fast a quantity changes."
+options = [
+  { text = "Its rate of change rather than its value directly", correct = true },
+  { text = "Only its final value" },
+  { text = "Its variance" },
+  { text = "Its units" },
+]
+
+[[lessons.quiz]]
+prompt = "In the logistic equation dN/dt = r N (1 - N/K), what is K?"
+explanation = "K is the carrying capacity at which growth stops."
+options = [
+  { text = "The carrying capacity, the ceiling the population approaches", correct = true },
+  { text = "The growth rate" },
+  { text = "The doubling time" },
+  { text = "The initial population" },
+]
+
+[[lessons.quiz]]
+prompt = "The solution of dC/dt = -k C is which function?"
+explanation = "First-order decay gives an exponential solution."
+options = [
+  { text = "C(t) = C0 exp(-k t), first-order exponential decay", correct = true },
+  { text = "C(t) = C0 + k t, linear growth" },
+  { text = "C(t) = C0 t squared" },
+  { text = "A constant" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The AUC of a single-dose curve C0 exp(-k t) integrated from 0 to infinity equals what?"
+explanation = "Integrating C0 exp(-k t) from 0 to infinity gives C0/k."
+options = [
+  { text = "C0 / k", correct = true },
+  { text = "C0 times k" },
+  { text = "k / C0" },
+  { text = "C0 only" },
+]
+
+[[lessons.quiz]]
+prompt = "The dominant eigenvalue of a projection matrix being greater than 1 implies what?"
+explanation = "A dominant eigenvalue above 1 means the population grows in the long run."
+options = [
+  { text = "Long-run population growth", correct = true },
+  { text = "Long-run decline" },
+  { text = "A stationary population" },
+  { text = "Extinction immediately" },
+]
+
+[[lessons.quiz]]
+prompt = "Count data such as colonies per plate are best modelled with which distribution?"
+explanation = "Counts of rare events fit a Poisson (or negative binomial) model."
+options = [
+  { text = "Poisson", correct = true },
+  { text = "Normal" },
+  { text = "Uniform" },
+  { text = "Binomial with n = 1" },
+]
+
+[[lessons.quiz]]
+prompt = "Nonlinear least squares fits a model by minimising what?"
+explanation = "It minimises squared residuals, like linear least squares but for nonlinear models."
+options = [
+  { text = "The sum of squared residuals between data and model", correct = true },
+  { text = "The number of parameters" },
+  { text = "The mean of the predictors" },
+  { text = "The maximum of the data" },
+]
+
+[[lessons.quiz]]
+prompt = "The logistic differential equation produces what shape of solution?"
+explanation = "Logistic growth gives an S-shaped curve leveling off at K."
+options = [
+  { text = "An S-shaped curve approaching the carrying capacity", correct = true },
+  { text = "A straight line" },
+  { text = "An unbounded exponential" },
+  { text = "A decaying exponential" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the eigenvector associated with the dominant eigenvalue of a Leslie matrix called?"
+explanation = "The dominant eigenvector gives the stable stage distribution."
+options = [
+  { text = "The stable stage distribution", correct = true },
+  { text = "The carrying capacity" },
+  { text = "The Jacobian" },
+  { text = "The residual vector" },
+]

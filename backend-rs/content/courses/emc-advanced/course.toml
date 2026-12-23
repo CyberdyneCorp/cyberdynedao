@@ -1,0 +1,110 @@
+title = "EMC / EMI — Advanced"
+description = "Designing for compliance and debugging failures: EMC-driven PCB/stackup design, spread-spectrum clocking, cable and connector EMC with common-mode chokes, pre-compliance debugging technique, and the regulatory landscape. With runnable spread-spectrum and emissions-budget labs."
+level = "Advanced"
+
+[[lessons]]
+title = "EMC by design: layout & stackup"
+type = "text"
+duration = "11 min"
+body = "00-emc-by-design-layout-stackup.md"
+
+[[lessons]]
+title = "Spread-spectrum clocking"
+type = "text"
+duration = "9 min"
+body = "01-spread-spectrum-clocking.md"
+
+[[lessons]]
+title = "Spread-spectrum peak reduction"
+type = "code"
+duration = "12 min"
+body = "02-spread-spectrum-peak-reduction.md"
+
+[[lessons]]
+title = "Cables, connectors & common-mode chokes"
+type = "text"
+duration = "10 min"
+body = "03-cables-connectors-common-mode-chokes.md"
+
+[[lessons]]
+title = "Pre-compliance testing & debugging"
+type = "text"
+duration = "10 min"
+body = "04-pre-compliance-testing-debugging.md"
+
+[[lessons]]
+title = "Emissions margin budget"
+type = "code"
+duration = "12 min"
+body = "05-emissions-margin-budget.md"
+
+[[lessons]]
+title = "The regulatory landscape & systems EMC"
+type = "text"
+duration = "9 min"
+body = "06-the-regulatory-landscape-systems-emc.md"
+
+[[lessons]]
+title = "Quiz: Design, Spread Spectrum & Compliance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the single highest-impact EMC layout rule?"
+explanation = "A break in the return path forces a large radiating/susceptible loop; continuous planes and small loops prevent most EMC failures."
+options = [
+  { text = "Keep reference planes continuous / control return paths — never route high-speed signals across a plane split", correct = true },
+  { text = "Use the thickest possible traces" },
+  { text = "Add a shield over everything" },
+  { text = "Maximise loop areas" },
+]
+
+[[lessons.quiz]]
+prompt = "What does spread-spectrum clocking actually do to emissions?"
+explanation = "SSC redistributes harmonic energy to lower the measured peak (7–15 dB), helping narrowband limits — but it adds timing jitter, so avoid it on critical clocks."
+options = [
+  { text = "Spreads the same energy over a frequency band, lowering the peak in any measurement bin (it doesn't reduce total energy) — and adds jitter", correct = true },
+  { text = "Eliminates all emitted energy" },
+  { text = "Increases the clock frequency" },
+  { text = "Removes the need for filtering" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are cables usually the dominant source of radiated emissions?"
+explanation = "A bare PCB is electrically small; an attached cable is a long antenna driven by common-mode voltage from ground noise — hence chokes/filters/360° bonds."
+options = [
+  { text = "Common-mode current driven onto a long cable makes it an efficient antenna — even millivolts of CM voltage can exceed limits", correct = true },
+  { text = "Cables carry the most differential signal" },
+  { text = "PCBs cannot radiate at all" },
+  { text = "Cables are always shielded" },
+]
+
+[[lessons.quiz]]
+prompt = "In EMC debugging, what is a near-field probe used for?"
+explanation = "H-field/E-field probes swept over the board pinpoint the source of a failing peak so you can apply a matched fix and re-measure."
+options = [
+  { text = "Localising WHERE a failing frequency radiates (which trace, IC, cable, or seam)", correct = true },
+  { text = "Measuring the final certified limit" },
+  { text = "Generating ESD" },
+  { text = "Cooling the board" },
+]
+
+[[lessons.quiz]]
+prompt = "When combining multiple emission sources for a margin budget, how should their fields be summed?"
+explanation = "dB are logarithmic ratios; to combine contributions you convert to linear field, sum, then convert back — adding dB would be wrong."
+options = [
+  { text = "In linear field units (worst case), not by adding dB values directly", correct = true },
+  { text = "By adding the dB numbers together" },
+  { text = "By taking the maximum only" },
+  { text = "They never combine" },
+]
+
+[[lessons.quiz]]
+prompt = "Which regulatory regime is generally the strictest?"
+explanation = "Requirements scale with environment and criticality; military/aerospace and medical immunity are far stricter than consumer Class A/B."
+options = [
+  { text = "Military/aerospace (MIL-STD-461, DO-160) — broad frequency range, tight limits, harsh/mission-critical environments", correct = true },
+  { text = "Consumer FCC Class B" },
+  { text = "There are no differences between regimes" },
+  { text = "Industrial only" },
+]

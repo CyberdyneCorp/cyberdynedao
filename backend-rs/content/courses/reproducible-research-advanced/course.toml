@@ -1,0 +1,314 @@
+title = "Reproducible Research & Scientific Software — Advanced"
+description = "State-of-the-art reproducibility: containers and Docker, fully captured environments with Nix and lock files, the FAIR principles, computational provenance, reproducibility for machine learning, and open-science publishing."
+level = "Advanced"
+
+[[lessons]]
+title = "Containers for reproducibility"
+type = "text"
+duration = "11 min"
+body = "00-containers-for-reproducibility.md"
+
+[[lessons]]
+title = "Quiz: Containers for reproducibility"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a container package beyond your application code?"
+explanation = "A container bundles the app with its full user-space environment for portability."
+options = [
+  { text = "Only the source files" },
+  { text = "The entire user-space environment (OS libs, runtime, deps)", correct = true },
+  { text = "The host operating system kernel" },
+  { text = "Just the Python interpreter" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use Apptainer/Singularity on a shared HPC cluster?"
+explanation = "Apptainer/Singularity runs containers without root, suiting multi-user HPC."
+options = [
+  { text = "It requires root access to run" },
+  { text = "It runs the same image without a privileged daemon", correct = true },
+  { text = "It only works on Windows" },
+  { text = "It deletes the image after each run" },
+]
+
+[[lessons.quiz]]
+prompt = "How should a base image be pinned for reproducibility?"
+explanation = "Pinning by digest fixes the exact image; moving tags can change underneath you."
+options = [
+  { text = "By a moving tag like 'latest'" },
+  { text = "By its content digest (sha256), not a moving tag", correct = true },
+  { text = "By the date it was downloaded" },
+  { text = "By the number of layers it has" },
+]
+
+[[lessons]]
+title = "Reproducible environments with Nix"
+type = "text"
+duration = "10 min"
+body = "02-reproducible-environments-with-nix.md"
+
+[[lessons]]
+title = "Quiz: Reproducible environments with Nix"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What makes Nix builds more reproducible than apt-get in a Dockerfile?"
+explanation = "Nix pins all sources by content hash, yielding bit-for-bit identical environments."
+options = [
+  { text = "Nix uses the newest packages available each day" },
+  { text = "Nix builds from a pinned, content-hashed set of sources", correct = true },
+  { text = "Nix skips dependencies entirely" },
+  { text = "Nix only runs on a single machine" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a committed flake.lock pin?"
+explanation = "flake.lock records the exact revision of every input, the key to reproducibility."
+options = [
+  { text = "Only the top-level packages requested" },
+  { text = "The exact revision of all input sources", correct = true },
+  { text = "The output figures of the analysis" },
+  { text = "The CI server configuration" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the broader principle illustrated by uv.lock, renv.lock and conda-lock?"
+explanation = "Lock files everywhere capture the complete resolved graph for reproducibility."
+options = [
+  { text = "Record a fully resolved dependency graph, not just top-level requests", correct = true },
+  { text = "Avoid recording any versions" },
+  { text = "Always install the newest packages" },
+  { text = "Delete dependencies after install" },
+]
+
+[[lessons]]
+title = "FAIR principles & open science"
+type = "text"
+duration = "11 min"
+body = "04-fair-principles-open-science.md"
+
+[[lessons]]
+title = "Quiz: FAIR principles & open science"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the 'F' in FAIR stand for?"
+explanation = "FAIR = Findable, Accessible, Interoperable, Reusable."
+options = [
+  { text = "Fast" },
+  { text = "Findable", correct = true },
+  { text = "Free" },
+  { text = "Formatted" },
+]
+
+[[lessons.quiz]]
+prompt = "Is FAIR the same as 'open'?"
+explanation = "FAIR is not the same as open: access can be controlled while still being FAIR."
+options = [
+  { text = "Yes, FAIR data must always be fully open" },
+  { text = "No, sensitive data can be FAIR while access is controlled", correct = true },
+  { text = "Yes, the terms are interchangeable" },
+  { text = "No, FAIR applies only to software" },
+]
+
+[[lessons.quiz]]
+prompt = "How can software be made citable under FAIR4RS?"
+explanation = "A Zenodo DOI per release plus CITATION.cff makes code findable and citable."
+options = [
+  { text = "By deleting its version history" },
+  { text = "By minting a DOI (e.g. Zenodo) and adding a CITATION.cff", correct = true },
+  { text = "By keeping it private" },
+  { text = "By removing its licence" },
+]
+
+[[lessons]]
+title = "Computational provenance"
+type = "text"
+duration = "10 min"
+body = "06-computational-provenance.md"
+
+[[lessons]]
+title = "Quiz: Computational provenance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does computational provenance record?"
+explanation = "Provenance is the recorded lineage of how a result was produced."
+options = [
+  { text = "Only the final figure" },
+  { text = "The lineage: inputs, code version, parameters and environment", correct = true },
+  { text = "Just the file size of outputs" },
+  { text = "The reviewer's comments" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool automatically logs an ML run's parameters, metrics and artifacts?"
+explanation = "MLflow (and W&B) log params, metrics and artifacts per run for provenance."
+options = [
+  { text = "MLflow", correct = true },
+  { text = "grep" },
+  { text = "tar" },
+  { text = "ssh" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the W3C PROV model provide?"
+explanation = "PROV gives a standard, machine-readable vocabulary for expressing provenance."
+options = [
+  { text = "A compression algorithm" },
+  { text = "A standard vocabulary (Entity, Activity, Agent) for lineage", correct = true },
+  { text = "A container runtime" },
+  { text = "A random number generator" },
+]
+
+[[lessons]]
+title = "Reproducible machine learning"
+type = "text"
+duration = "11 min"
+body = "08-reproducible-machine-learning.md"
+
+[[lessons]]
+title = "Quiz: Reproducible machine learning"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which four things must a reproducible ML project version?"
+explanation = "Reproducible ML versions all of code, data, environment and model."
+options = [
+  { text = "Only the code" },
+  { text = "Code, data, environment, and the trained model", correct = true },
+  { text = "Only the data and the paper" },
+  { text = "Only the hyperparameters" },
+]
+
+[[lessons.quiz]]
+prompt = "What does DVC (Data Version Control) do?"
+explanation = "DVC keeps big data/models in remote storage with Git-tracked pointers."
+options = [
+  { text = "Trains the model on a GPU" },
+  { text = "Stores large data/models remotely while Git tracks lightweight pointers", correct = true },
+  { text = "Replaces Git entirely" },
+  { text = "Writes the research paper" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the spread of reported accuracy scale with the number of seeds averaged?"
+explanation = "The std of the mean shrinks about as 1/sqrt(n), so report mean over several runs."
+options = [
+  { text = "It grows linearly with the number of seeds" },
+  { text = "It shrinks roughly as 1 over the square root of the number of seeds", correct = true },
+  { text = "It stays constant regardless of seeds" },
+  { text = "It doubles with each extra seed" },
+]
+
+[[lessons]]
+title = "Publishing reproducible research"
+type = "text"
+duration = "10 min"
+body = "10-publishing-reproducible-research.md"
+
+[[lessons]]
+title = "Quiz: Publishing reproducible research"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a reproducibility bundle?"
+explanation = "A bundle ties code, environment and data together with persistent identifiers."
+options = [
+  { text = "A single PDF of the paper" },
+  { text = "Code, environment, and data archived and cross-linked by DOIs", correct = true },
+  { text = "A list of authors" },
+  { text = "A folder of unversioned scripts" },
+]
+
+[[lessons.quiz]]
+prompt = "What do Binder and CodeOcean enable for reviewers?"
+explanation = "Executable artifacts let reviewers re-run the analysis without installing anything."
+options = [
+  { text = "Encrypting the manuscript" },
+  { text = "Re-running the analysis in the browser without local setup", correct = true },
+  { text = "Deleting the data after review" },
+  { text = "Skipping peer review" },
+]
+
+[[lessons.quiz]]
+prompt = "When should reproducibility be addressed?"
+explanation = "Reproducibility is a way of working throughout, making the final bundle easy."
+options = [
+  { text = "Only at submission time" },
+  { text = "Throughout the work, so publishing is the easy last step", correct = true },
+  { text = "Never, if the result looks correct" },
+  { text = "Only after the paper is rejected" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the main reproducibility advantage of a container over pinned packages alone?"
+explanation = "A container bundles OS libraries and runtime, so it runs identically anywhere."
+options = [
+  { text = "It runs faster on every machine" },
+  { text = "It packages the entire user-space environment, not just Python deps", correct = true },
+  { text = "It removes the need for version control" },
+  { text = "It encrypts the source code" },
+]
+
+[[lessons.quiz]]
+prompt = "What does committing a lock file (flake.lock, uv.lock, renv.lock) capture?"
+explanation = "Lock files record the complete resolved dependency graph for reproducibility."
+options = [
+  { text = "Only the top-level package names" },
+  { text = "The fully resolved dependency graph", correct = true },
+  { text = "The output figures" },
+  { text = "The reviewer comments" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is true of the FAIR principles?"
+explanation = "FAIR is not the same as open; controlled-access data can still be FAIR."
+options = [
+  { text = "FAIR data must always be fully open" },
+  { text = "Data can be FAIR even while access is controlled", correct = true },
+  { text = "FAIR applies only to hardware" },
+  { text = "FAIR forbids the use of DOIs" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of provenance versus reproducibility?"
+explanation = "Provenance is the recorded lineage; reproducibility is getting the same answer again."
+options = [
+  { text = "They are identical concepts" },
+  { text = "Provenance records how a result was made; reproducibility re-creates it", correct = true },
+  { text = "Provenance only applies to hardware" },
+  { text = "Reproducibility is unrelated to lineage" },
+]
+
+[[lessons.quiz]]
+prompt = "In reproducible ML, what does DVC let `git checkout` restore?"
+explanation = "DVC pointers in Git mean a checkout restores the matching data and model."
+options = [
+  { text = "Nothing beyond the code" },
+  { text = "The matching data and model alongside the code", correct = true },
+  { text = "Only the README" },
+  { text = "The CI logs" },
+]
+
+[[lessons.quiz]]
+prompt = "What ties a published reproducibility bundle together?"
+explanation = "Persistent identifiers for code, data and paper, cross-linked, form the bundle."
+options = [
+  { text = "A single uncited zip file" },
+  { text = "Cross-linked persistent identifiers (DOIs) for code, data and paper", correct = true },
+  { text = "A list of email addresses" },
+  { text = "An unversioned notebook" },
+]

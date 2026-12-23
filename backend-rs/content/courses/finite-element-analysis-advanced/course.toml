@@ -1,0 +1,314 @@
+title = "Finite Element Analysis — Advanced"
+description = "State-of-the-art and applied FEM: convergence theory and a-posteriori error estimation with adaptive refinement, geometric and material nonlinearity with Newton-Raphson, dynamic and modal analysis, validation and verification against theory and tests, and contemporary acceleration via reduced-order models, machine-learning surrogates and topology optimization. Worked equations, plots and Python/MATLAB code throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "Convergence, consistency and error estimation"
+type = "text"
+duration = "13 min"
+body = "00-convergence-consistency-and-error-estimation.md"
+
+[[lessons]]
+title = "Quiz: Convergence, consistency and error estimation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For an order-p element on a mesh of size h, the a-priori energy error scales like:"
+explanation = "The energy-norm error bound is C h^p |u|, so finer h lowers error."
+options = [
+  { text = "h^p", correct = true },
+  { text = "h^(-p)" },
+  { text = "p^h" },
+  { text = "a constant independent of h" },
+]
+
+[[lessons.quiz]]
+prompt = "An a-posteriori error estimator (e.g. Zienkiewicz-Zhu) is used to:"
+explanation = "A-posteriori estimates guide where to refine since the exact error is unknown."
+options = [
+  { text = "flag where error is large and drive adaptive refinement", correct = true },
+  { text = "compute the exact solution" },
+  { text = "remove all boundary conditions" },
+  { text = "replace the mesh with one element" },
+]
+
+[[lessons.quiz]]
+prompt = "The patch test checks that an element can reproduce a:"
+explanation = "Passing the patch test (constant-strain reproduction) is needed for convergence."
+options = [
+  { text = "constant strain (consistency/completeness)", correct = true },
+  { text = "singular stress field" },
+  { text = "negative Jacobian" },
+  { text = "zero-energy mode" },
+]
+
+[[lessons]]
+title = "Nonlinear FEM and Newton-Raphson"
+type = "text"
+duration = "13 min"
+body = "02-nonlinear-fem-and-newton-raphson.md"
+
+[[lessons]]
+title = "Quiz: Nonlinear FEM and Newton-Raphson"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Newton-Raphson drives which quantity to zero?"
+explanation = "Equilibrium is reached when the residual vanishes."
+options = [
+  { text = "the residual r = F_int - F_ext", correct = true },
+  { text = "the mass matrix" },
+  { text = "the Jacobian determinant" },
+  { text = "the number of elements" },
+]
+
+[[lessons.quiz]]
+prompt = "The matrix updated each Newton iteration is the:"
+explanation = "K_T = d F_int / d u is the tangent stiffness."
+options = [
+  { text = "tangent stiffness matrix", correct = true },
+  { text = "identity matrix" },
+  { text = "damping matrix" },
+  { text = "permutation matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "With an exact tangent, Newton-Raphson converges:"
+explanation = "Quadratic convergence: the residual norm roughly squares each iteration."
+options = [
+  { text = "quadratically", correct = true },
+  { text = "linearly" },
+  { text = "never" },
+  { text = "only after one step always" },
+]
+
+[[lessons]]
+title = "Dynamic and modal analysis"
+type = "text"
+duration = "13 min"
+body = "04-dynamic-and-modal-analysis.md"
+
+[[lessons]]
+title = "Quiz: Dynamic and modal analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Modal analysis solves which type of problem?"
+explanation = "Natural frequencies and mode shapes come from the K-M eigenproblem."
+options = [
+  { text = "a generalized eigenvalue problem K phi = w^2 M phi", correct = true },
+  { text = "a single linear static solve" },
+  { text = "a topology optimization loop" },
+  { text = "a Gauss quadrature sum" },
+]
+
+[[lessons.quiz]]
+prompt = "The equation of motion in dynamic FEM adds which matrices to K?"
+explanation = "M u'' + C u' + K u = F(t)."
+options = [
+  { text = "mass M and damping C", correct = true },
+  { text = "only the Jacobian" },
+  { text = "only the B-matrix" },
+  { text = "the conductivity matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "Resonance occurs when the forcing frequency approaches the:"
+explanation = "Dynamic amplification peaks near a natural frequency."
+options = [
+  { text = "natural frequency", correct = true },
+  { text = "zero frequency" },
+  { text = "Gauss point" },
+  { text = "aspect ratio" },
+]
+
+[[lessons]]
+title = "Verification, validation and result interpretation"
+type = "text"
+duration = "12 min"
+body = "06-verification-validation-and-result-interpretation.md"
+
+[[lessons]]
+title = "Quiz: Verification, validation and result interpretation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Verification asks whether you:"
+explanation = "Verification = solving the equations right; validation = solving the right equations."
+options = [
+  { text = "solved the equations correctly", correct = true },
+  { text = "chose the right physical model" },
+  { text = "matched a physical experiment" },
+  { text = "used the prettiest colour map" },
+]
+
+[[lessons.quiz]]
+prompt = "At a sharp re-entrant corner, the reported peak stress:"
+explanation = "Stress singularities do not converge; use a fillet or a structural-stress method."
+options = [
+  { text = "diverges as the mesh is refined (singularity)", correct = true },
+  { text = "converges to a finite value quickly" },
+  { text = "is always zero" },
+  { text = "equals the yield strength exactly" },
+]
+
+[[lessons.quiz]]
+prompt = "Large stress jumps between adjacent elements usually indicate:"
+explanation = "Big inter-element discontinuities flag insufficient mesh resolution."
+options = [
+  { text = "an under-resolved mesh", correct = true },
+  { text = "a perfectly converged result" },
+  { text = "a correct singular field" },
+  { text = "an error-free solution" },
+]
+
+[[lessons]]
+title = "Reduced-order models and ML surrogates"
+type = "text"
+duration = "13 min"
+body = "08-reduced-order-models-and-ml-surrogates.md"
+
+[[lessons]]
+title = "Quiz: Reduced-order models and ML surrogates"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Proper orthogonal decomposition (POD) builds a reduced basis from:"
+explanation = "POD takes the dominant SVD modes of snapshot solutions."
+options = [
+  { text = "snapshots of full solutions via the SVD", correct = true },
+  { text = "random noise only" },
+  { text = "the mass matrix inverse" },
+  { text = "a single coarse mesh" },
+]
+
+[[lessons.quiz]]
+prompt = "Reduced-order models are most valuable for:"
+explanation = "ROMs pay off when the model is evaluated many times."
+options = [
+  { text = "many-query tasks like optimization and digital twins", correct = true },
+  { text = "a single one-off linear solve" },
+  { text = "eliminating the need for any FEM data" },
+  { text = "increasing the number of DOFs" },
+]
+
+[[lessons.quiz]]
+prompt = "Machine-learning surrogates and PINNs in FEM are best described as:"
+explanation = "Surrogates are trained on FEM results and must be validated against them."
+options = [
+  { text = "complements trained on and validated against FEM", correct = true },
+  { text = "exact replacements that never need FEM data" },
+  { text = "unrelated to the governing physics" },
+  { text = "methods that remove all boundary conditions" },
+]
+
+[[lessons]]
+title = "Topology optimization and design-driven FEM"
+type = "text"
+duration = "14 min"
+body = "10-topology-optimization-and-design-driven-fem.md"
+
+[[lessons]]
+title = "Quiz: Topology optimization and design-driven FEM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The SIMP method assigns each element a:"
+explanation = "SIMP uses E = rho^p E0 to push densities to black-and-white designs."
+options = [
+  { text = "density between 0 and 1, penalised toward 0 or 1", correct = true },
+  { text = "fixed unit density always" },
+  { text = "negative stiffness" },
+  { text = "random temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "The typical topology optimization objective is to minimise:"
+explanation = "Minimum compliance for a fixed volume fraction is the classic problem."
+options = [
+  { text = "compliance (maximise stiffness) under a mass constraint", correct = true },
+  { text = "the number of nodes" },
+  { text = "the Jacobian determinant" },
+  { text = "the convergence rate" },
+]
+
+[[lessons.quiz]]
+prompt = "A density filter is applied in topology optimization to:"
+explanation = "Filtering suppresses checkerboard patterns and mesh dependence."
+options = [
+  { text = "avoid checkerboarding artifacts", correct = true },
+  { text = "increase the residual" },
+  { text = "make the Jacobian negative" },
+  { text = "remove the load vector" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Higher-order elements improve the convergence rate because the error scales as:"
+explanation = "The exponent p in h^p grows with element order."
+options = [
+  { text = "h^p with larger p", correct = true },
+  { text = "h regardless of order" },
+  { text = "1/h" },
+  { text = "a constant" },
+]
+
+[[lessons.quiz]]
+prompt = "Geometric nonlinearity, plasticity and contact require:"
+explanation = "Nonlinear problems need iteration because stiffness depends on the solution."
+options = [
+  { text = "iterative solution, e.g. Newton-Raphson", correct = true },
+  { text = "a single linear solve" },
+  { text = "removing the stiffness matrix" },
+  { text = "only modal analysis" },
+]
+
+[[lessons.quiz]]
+prompt = "Natural frequencies and mode shapes come from:"
+explanation = "Solve K phi = w^2 M phi for frequencies and modes."
+options = [
+  { text = "the generalized eigenvalue problem with K and M", correct = true },
+  { text = "a topology optimization loop" },
+  { text = "Gauss quadrature" },
+  { text = "the load vector alone" },
+]
+
+[[lessons.quiz]]
+prompt = "A stress singularity at a sharp corner should be handled by:"
+explanation = "The singular peak never converges; model the real geometry instead."
+options = [
+  { text = "adding a realistic fillet or using a structural-stress method", correct = true },
+  { text = "refining until the peak is reported" },
+  { text = "ignoring all boundary conditions" },
+  { text = "multiplying by the factor of safety" },
+]
+
+[[lessons.quiz]]
+prompt = "A reduced-order model accelerates analysis by:"
+explanation = "ROMs solve a tiny reduced system instead of the full one."
+options = [
+  { text = "projecting the system onto a small basis", correct = true },
+  { text = "adding more degrees of freedom" },
+  { text = "refining the mesh everywhere" },
+  { text = "removing the physics" },
+]
+
+[[lessons.quiz]]
+prompt = "Topology optimization coupled with additive manufacturing enables:"
+explanation = "Optimized free-form geometries are realised by additive manufacturing."
+options = [
+  { text = "lightweight, organically shaped, production-ready parts", correct = true },
+  { text = "only rectangular blocks" },
+  { text = "parts that cannot be manufactured at all" },
+  { text = "removal of the FEM solve" },
+]

@@ -1,0 +1,110 @@
+title = "Antennas & Propagation — Intermediate"
+description = "Building gain and surviving the real channel: common antenna types, antenna arrays and the array factor, beamforming and phased arrays, propagation mechanisms (reflection/diffraction/scattering/multipath), fading, and practical link budgets. With an interactive array-factor plot and runnable array-steering and two-ray labs."
+level = "Intermediate"
+
+[[lessons]]
+title = "Antenna types"
+type = "text"
+duration = "10 min"
+body = "00-antenna-types.md"
+
+[[lessons]]
+title = "Antenna arrays & the array factor"
+type = "text"
+duration = "12 min"
+body = "01-antenna-arrays-the-array-factor.md"
+
+[[lessons]]
+title = "Array factor & beam steering"
+type = "code"
+duration = "13 min"
+body = "02-array-factor-beam-steering.md"
+
+[[lessons]]
+title = "Beamforming & phased arrays"
+type = "text"
+duration = "11 min"
+body = "03-beamforming-phased-arrays.md"
+
+[[lessons]]
+title = "Propagation mechanisms"
+type = "text"
+duration = "11 min"
+body = "04-propagation-mechanisms.md"
+
+[[lessons]]
+title = "Two-ray ground reflection model"
+type = "code"
+duration = "12 min"
+body = "05-two-ray-ground-reflection-model.md"
+
+[[lessons]]
+title = "Fading & multipath"
+type = "text"
+duration = "10 min"
+body = "06-fading-multipath.md"
+
+[[lessons]]
+title = "Quiz: Arrays, Beamforming & Propagation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does pattern multiplication state for an array of identical elements?"
+explanation = "The AF (interference from positions/phases) multiplies the single-element pattern; analyzing the AF reveals the beam."
+options = [
+  { text = "Total pattern = element pattern × array factor (the AF captures element positions and phases)", correct = true },
+  { text = "Total pattern = element pattern + array factor" },
+  { text = "The array factor is irrelevant" },
+  { text = "Only the element pattern matters" },
+]
+
+[[lessons.quiz]]
+prompt = "In a uniform linear array, what happens as you add more elements (N)?"
+explanation = "More elements = more interference nulls = narrower beam and higher gain (≈N). Spacing >λ/2 introduces grating lobes."
+options = [
+  { text = "The main beam narrows and gain rises (~N, +3 dB per doubling), with more nulls/side lobes", correct = true },
+  { text = "The beam widens" },
+  { text = "Gain decreases" },
+  { text = "Nothing changes" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a phased array steer its beam?"
+explanation = "Progressive phase β steers the main lobe in microseconds; amplitude taper shapes side lobes; spacing ≤λ/2 avoids grating lobes."
+options = [
+  { text = "By applying a progressive phase shift across elements — tilting the wavefront electronically, no moving parts", correct = true },
+  { text = "By physically rotating the antenna" },
+  { text = "By changing the frequency" },
+  { text = "By turning elements off" },
+]
+
+[[lessons.quiz]]
+prompt = "Which propagation mechanism lets signals reach into the shadow behind an obstacle?"
+explanation = "Diffraction bends waves around edges/over hilltops (knife-edge, Fresnel zones), filling shadows; reflection/scattering/absorption are the other mechanisms."
+options = [
+  { text = "Diffraction — waves bend around edges (Huygens' principle), more so at lower frequencies", correct = true },
+  { text = "Absorption" },
+  { text = "Polarization" },
+  { text = "Impedance matching" },
+]
+
+[[lessons.quiz]]
+prompt = "Beyond the breakpoint, how does two-ray ground-reflection path loss behave?"
+explanation = "The ground-reflected ray interferes with the direct ray; far out, PL ~ 40log10(d), and raising antenna heights reduces it."
+options = [
+  { text = "Loss ∝ d⁴ (≈40 dB/decade) — doubling distance loses ~12 dB, faster than free space", correct = true },
+  { text = "Loss ∝ d² like free space" },
+  { text = "Loss is constant" },
+  { text = "Signal increases with distance" },
+]
+
+[[lessons.quiz]]
+prompt = "What is Rayleigh fading?"
+explanation = "Rayleigh = NLOS multipath (deep fades); Rician adds a dominant LOS component (K-factor). Diversity combats both."
+options = [
+  { text = "Fast fading with NO dominant line-of-sight — many random multipath components sum to a Rayleigh-distributed envelope (deep fades common)", correct = true },
+  { text = "Fading caused only by distance" },
+  { text = "A type of antenna" },
+  { text = "Fading with a strong LOS component" },
+]

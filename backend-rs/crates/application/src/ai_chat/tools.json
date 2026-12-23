@@ -1,0 +1,574 @@
+[
+  {
+    "name": "list_projects",
+    "description": "List Cyberdyne's projects and products. Use this to answer questions about what Cyberdyne builds.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "lookup_module",
+    "description": "Look up a single learning module by its slug. Useful when the user asks about a specific course.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "description": "Module slug, e.g. 'mcp-servers'"
+        }
+      },
+      "required": [
+        "slug"
+      ]
+    }
+  },
+  {
+    "name": "list_paths",
+    "description": "List the learning paths Cyberdyne Academy offers. Use this to answer 'what training do you offer?'.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "lookup_product",
+    "description": "Look up a single marketplace product (service, training, or license) by slug.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug"
+      ]
+    }
+  },
+  {
+    "name": "search_cyberdyne_knowledge",
+    "description": "Semantic search across Cyberdyne's documentation, blog, and project descriptions. Use when the user asks something open-ended that isn't a slug-keyed lookup.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "create_ask_for_handoff",
+    "description": "Open a generic lead so a human follows up. Use this for vague 'please contact me' requests where the user hasn't shared concrete project details. Always confirm the email address with the user before calling. If the user has shared project specifics (scope, budget, timeline), prefer ``capture_project_idea`` instead.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "product_slug": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "body"
+      ]
+    }
+  },
+  {
+    "name": "capture_project_idea",
+    "description": "Structured lead capture for project ideas. Use this when the user has shared any of: project title, scope (one-time / ongoing), budget range, timeline, domain (geospatial / AI / web3 / dev-tooling / identity). Confirm the email back to the user in plain text BEFORE calling. The result lands as an Ask with channel ``chat_agent_handoff`` and the structured details in the body.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "project_title": {
+          "type": "string",
+          "description": "Short title — e.g. 'Geospatial risk dashboard for orchards'"
+        },
+        "description": {
+          "type": "string",
+          "description": "What the project is. Plain language, 1-3 sentences."
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "one_time",
+            "ongoing",
+            "unknown"
+          ],
+          "description": "One-time engagement vs. ongoing retainer."
+        },
+        "budget_range": {
+          "type": "string",
+          "description": "User-stated budget — free-form, e.g. '$5k-15k' or 'tbd'"
+        },
+        "timeline": {
+          "type": "string",
+          "description": "Desired start / completion timing — free-form."
+        },
+        "domain": {
+          "type": "string",
+          "enum": [
+            "geospatial",
+            "ai_knowledge_graphs",
+            "web3_defi",
+            "developer_tooling",
+            "identity",
+            "other"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "project_title",
+        "description"
+      ]
+    }
+  },
+  {
+    "name": "matlab_repl",
+    "description": "Execute MATLAB source on the live MATLAB-LLVM engine and return stdout/stderr. The session is stateful across calls in this conversation — variables defined in one call persist to the next. Use for computation, defining variables, inspecting results. If the code draws a figure, prefer ``matlab_plot`` so the image is captured.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "MATLAB source to run."
+        }
+      },
+      "required": [
+        "source"
+      ]
+    }
+  },
+  {
+    "name": "matlab_plot",
+    "description": "Run MATLAB source that produces a figure and capture it as a PNG so it renders inline in the chat. Use whenever the user wants to see a plot/chart/figure. Shares the same stateful session as ``matlab_repl`` (variables carry over). You don't need to call saveas — the engine captures the current figure automatically.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "MATLAB plotting source, e.g. \"x = linspace(0,2*pi,200); plot(x, sin(x))\"."
+        }
+      },
+      "required": [
+        "source"
+      ]
+    }
+  },
+  {
+    "name": "matlab_check",
+    "description": "Lint / type-check MATLAB source without running it. Returns diagnostics (errors/warnings with line numbers). Use when the user asks what's wrong with some MATLAB code or to validate before running.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ]
+    }
+  },
+  {
+    "name": "matlab_codegen",
+    "description": "Compile MATLAB source to a target language (e.g. 'c' or 'hdl') and return the generated code. Use when the user wants C / HDL / Verilog generated from MATLAB. Present the returned code in a fenced code block tagged with the language.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string",
+          "description": "Codegen target, e.g. 'c' or 'hdl'. Defaults to 'c'."
+        }
+      },
+      "required": [
+        "source"
+      ]
+    }
+  },
+  {
+    "name": "python_exec",
+    "description": "Execute Python source on the live interpreter sandbox and return stdout/stderr. Each call is an isolated execution: FILES written to the workspace persist and are visible to later calls, but VARIABLES, imports and definitions do NOT carry over — redefine what you need in every call, or persist intermediate state to a file and re-read it. Use for computation, data analysis, generating and running plots (matplotlib etc.), or any general Python the user asks for. Always show the Python source you ran in a fenced ```python block in your reply. Matplotlib figures are captured automatically and render inline — you do NOT need to call plt.savefig, and plt.show() alone is fine.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Python source to run."
+        }
+      },
+      "required": [
+        "code"
+      ]
+    }
+  },
+  {
+    "name": "render_manim",
+    "description": "Render a mathematical animation with Manim (Community Edition) and show it inline in the chat. Use this WHENEVER the user asks you to explain, visualize, animate, or demonstrate a concept visually — math, physics, algorithms, geometry, data structures, transformations. Write a complete Manim `Scene` subclass in `code` (it MUST start with `from manim import *` and define one `class <Name>(Scene): def construct(self): ...`), and pass that class name as `scene`. Build the animation from `self.play(...)` calls (Create, Write, Transform, FadeIn, FadeOut, .animate, etc.). Keep scenes short and focused (a handful of plays) so they render quickly. The animation renders as a looping GIF that displays automatically below your message — do NOT embed a markdown image, a path, or a filename. ALWAYS also show the Manim source you wrote in a fenced ```python block, then describe what the animation shows in one or two sentences. Shares the same workspace as python_exec (rendered files persist between them), but like python_exec each call is an isolated execution — Python variables do not carry over.\nAUTHORING RULES (follow exactly — most render failures come from breaking these):\n• Use Text(\"...\") for ALL words, labels, titles and sentences. Use MathTex(...) ONLY for real mathematical formulas (e.g. MathTex(r\"F = ma\")). NEVER put prose/sentences inside MathTex.\n• Inside MathTex never use \\text{}, \\textbf{}, \\textquotesingle, or \\\\ line breaks — those are the #1 cause of LaTeX render failures here. Keep formulas short.\n• ALWAYS write LaTeX as a raw string: MathTex(r\"\\frac{1}{2} m v^2\") — a plain \"\\frac\" string corrupts the LaTeX (\\f, \\t etc. become control chars).\n• Use Manim Community names: Create, Write, FadeIn, FadeOut, Transform, GrowArrow, and obj.animate.<method>() for moves/scales. Position with .shift(), .next_to(), .to_edge().\n• This is Manim Community Edition, NOT 3b1b/ManimGL — the APIs differ. Shade under a curve with axes.get_area(graph, x_range=[a, b], color=..., opacity=...); there is NO x_min/x_max kwarg (that's the old API and raises TypeError). Plot with axes.plot(func, x_range=[a, b]). `np` is available without importing numpy.\n• Keep it to ~6-8 self.play calls. If a render comes back failed, read the returned stdout/stderr (the Python traceback names the exact error), fix that line — or replace any MathTex prose with Text — and retry once.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Full Manim scene source: `from manim import *` then a single `class <Name>(Scene)` with a `construct(self)` method."
+        },
+        "scene": {
+          "type": "string",
+          "description": "The Scene subclass name to render, e.g. 'PythagoreanProof'."
+        },
+        "quality": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Render quality. Default 'low' (fast and reliable for chat); pass 'medium'/'high' only when the user wants a more polished clip."
+        }
+      },
+      "required": [
+        "code",
+        "scene"
+      ]
+    }
+  },
+  {
+    "name": "ask_meetings",
+    "description": "Answer a question about the signed-in user's recorded meetings (Cyberflies). Use for anything about what was said, decided, or discussed in their meetings — summaries, action items, 'what did we decide about X'. It searches the user's transcripts and returns an answer.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string",
+          "description": "The user's question about their meetings."
+        }
+      },
+      "required": [
+        "question"
+      ]
+    }
+  },
+  {
+    "name": "list_meetings",
+    "description": "List the user's recent recorded meetings (id, headline, status, date). Use to enumerate meetings or before asking about a specific one.",
+    "parameters": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "get_meeting",
+    "description": "Fetch ONE meeting in full: its AI summary (headline, abstract, key points) AND the transcript text. Use this when the user wants to work WITH a specific meeting — summarize it, pull out action items / decisions, or draft a follow-up email — because you get the actual content to ground your answer. Get the meeting id from `list_meetings` first. For a cross-meeting or fuzzy question, prefer `ask_meetings`. To make the result downloadable, pass your summary to `create_document`; to hand action items to a human, use a lead tool.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "meeting_id": {
+          "type": "string",
+          "description": "Recording/meeting id from list_meetings."
+        }
+      },
+      "required": [
+        "meeting_id"
+      ]
+    }
+  },
+  {
+    "name": "create_document",
+    "description": "Create a downloadable document for the user and return its filename. Use whenever the user asks to export, save, or download something (a summary, report, notes, diagram, mind map). Put the FULL document in `content`. Formats: 'markdown' (.md), 'mermaid' (a Mermaid diagram definition, .mmd), 'xmind' (markdown headings/bullets for XMind import, .md), 'pdf' (rendered from markdown). After calling, tell the user the file is ready to download — do NOT paste the whole content again.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "filename": {
+          "type": "string",
+          "description": "Desired filename, e.g. 'meeting-summary'. Extension optional."
+        },
+        "content": {
+          "type": "string",
+          "description": "Full document content (markdown, or a Mermaid definition)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "markdown",
+            "mermaid",
+            "xmind",
+            "pdf"
+          ]
+        }
+      },
+      "required": [
+        "filename",
+        "content",
+        "format"
+      ]
+    }
+  },
+  {
+    "name": "get_dao_treasury",
+    "description": "Fetch the Cyberdyne DAO treasury snapshot on Base: token balances, AAVE v3 supply/borrow positions and APYs, Uniswap v4 LP positions, total USD value, and holder count. Use for any question about the treasury, yields, or LP positions.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "list_blog_posts",
+    "description": "List recent published Cyberdyne blog posts. Optionally filter by category or tag.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "lookup_blog_post",
+    "description": "Fetch a single blog post by slug, including its full body, so you can summarize it.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug"
+      ]
+    }
+  },
+  {
+    "name": "enroll_in_path",
+    "description": "Enroll the SIGNED-IN user in a learning path (idempotent). Requires authentication. Use `list_paths` first to get the path slug.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path_slug": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path_slug"
+      ]
+    }
+  },
+  {
+    "name": "get_my_learning",
+    "description": "Get the signed-in user's learning state: enrolled paths, per-module progress, and earned certificates. Requires authentication.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "set_module_progress",
+    "description": "Set the signed-in user's progress on a module to an absolute percent (0-100). Pass 100 to mark a module complete. Requires authentication.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "module_slug": {
+          "type": "string"
+        },
+        "percent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "module_slug",
+        "percent"
+      ]
+    }
+  },
+  {
+    "name": "list_courses",
+    "description": "List the published courses in Cyberdyne Academy (title, level, lesson count). Use to answer 'what courses are there?' or to recommend a course.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "Beginner",
+            "Intermediate",
+            "Advanced"
+          ],
+          "description": "Optional level filter."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "get_course",
+    "description": "Get a single published course by slug with its ordered lessons (title + type). Use to discuss a course's contents or guide a learner through it. Lesson types include quiz lessons — use ``get_lesson_quiz`` for the questions.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug"
+      ]
+    }
+  },
+  {
+    "name": "get_my_deadlines",
+    "description": "Get the signed-in user's enrollment deadlines with status (overdue / urgent / upcoming / none) and days remaining. Use to nudge the learner about what's due. Requires authentication.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "get_path_gating",
+    "description": "For the signed-in user, get per-module lock state in a learning path: which modules are unlocked vs locked, and why (level / sequential prerequisites). Use to explain what to do next or why something is locked. Requires authentication.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path_slug": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path_slug"
+      ]
+    }
+  },
+  {
+    "name": "get_lesson_quiz",
+    "description": "Get the quiz attached to a lesson, as the learner sees it BEFORE submitting: questions and option texts only. It deliberately does NOT include which option is correct or the explanations — so you can help a learner think through the questions without giving away answers. Get the lesson id from ``get_course``.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "lesson_id": {
+          "type": "string",
+          "description": "Lesson UUID from get_course."
+        }
+      },
+      "required": [
+        "lesson_id"
+      ]
+    }
+  },
+  {
+    "name": "get_my_dashboard",
+    "description": "Get the signed-in learner's analytics dashboard: enrolled / completed / active paths, completed + in-progress modules, completed + in-progress courses, average module percent, quizzes attempted/passed + pass rate + average score, and certificate count. Use to give a narrative progress summary or decide what to recommend next. Requires authentication.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "get_my_course_progress",
+    "description": "Get the signed-in learner's progress through a single course: per-lesson completion, completed-lesson count, overall percent, and whether the course is finished. Use when the learner asks how they're doing in a specific course. Get the course slug from ``get_course`` / ``list_courses``. Requires authentication.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "description": "Course slug from get_course."
+        }
+      },
+      "required": [
+        "slug"
+      ]
+    }
+  },
+  {
+    "name": "get_my_courses",
+    "description": "The signed-in learner's progress across ALL published Cyberdyne Academy courses: each course's title, level, percent complete, and whether it's finished. This is the canonical answer to 'what am I studying?', 'what's my progress?', or 'which courses have I started?'. Prefer this over the legacy learning-paths tools. Requires authentication.",
+    "parameters": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "get_my_notes",
+    "description": "The signed-in learner's own course notes — the notes they wrote on course lessons. Each note has its course slug, lesson id, the note body, and any highlighted quote. Use this for 'what notes did I take?', 'show my notes', or 'what did I write on <course>?'. Pass course_slug to filter to one course. Requires authentication.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "course_slug": {
+          "type": "string",
+          "description": "Optional: only return notes for this course slug."
+        }
+      }
+    }
+  },
+  {
+    "name": "get_my_notebook",
+    "description": "The signed-in learner's Notebook — their standalone study notes (markdown title + body, a type, optional course/lesson link, and any saved-from-the-Lab code) together with the flashcards on each note. Use this for 'what's in my notebook?', 'show my flashcards', 'search my notes for X', or 'quiz me on what's due'. Optional filters: query (free-text search), due (only notes/cards due for spaced review), type (one of lesson/lab/code/simulation/theory/problem). Distinct from get_my_notes, which is the notes pinned to course lessons. Requires authentication.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Optional free-text search."
+        },
+        "due": {
+          "type": "boolean",
+          "description": "Optional: only notes due for spaced review."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "lesson",
+            "lab",
+            "code",
+            "simulation",
+            "theory",
+            "problem"
+          ],
+          "description": "Optional: filter by note type."
+        }
+      }
+    }
+  },
+  {
+    "name": "get_user_tier",
+    "description": "The signed-in user's CyberdyneAccessNFT access tier — whether they hold an access NFT and which capabilities it grants (learning, frontend, backend, blog creator, admin, marketplace selling). Use this when the user asks what access / tier / permissions / NFT perks they have. Reads the wallet linked to their account; if no wallet is linked it returns no_wallet_linked — tell them to connect their wallet. Requires authentication.",
+    "parameters": {
+      "type": "object",
+      "properties": {}
+    }
+  }
+]

@@ -1,0 +1,304 @@
+title = "FPGA & Reconfigurable Computing -- Basics"
+description = "What an FPGA is and how its fabric works (LUTs, flip-flops, CLBs, routing), the design flow (RTL, synthesis, place-and-route, the bitstream, toolchains), writing RTL that synthesizes, on-chip primitives (block RAM, DSP, clocks, I/O), and constraints with a first project - with side-by-side SystemVerilog and Python, interactive plots, and a runnable resource-utilization lab."
+level = "Beginner"
+
+[[lessons]]
+title = "What an FPGA is: LUTs, flip-flops & the fabric"
+type = "text"
+duration = "11 min"
+body = "00-what-an-fpga-is-luts-flip-flops-the-fabric.md"
+
+[[lessons]]
+title = "Quiz: What an FPGA is: LUTs, flip-flops & the fabric"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a k-input LUT, fundamentally?"
+explanation = "A k-input LUT is a 2^k-bit memory: the inputs form the address and the stored bit is the output, so it can implement any truth table."
+options = [
+  { text = "A dedicated hardware multiplier" },
+  { text = "A tiny 2^k-bit memory addressed by its k inputs", correct = true },
+  { text = "A programmable clock generator" },
+  { text = "A bank of configurable I/O pins" },
+]
+
+[[lessons.quiz]]
+prompt = "How many distinct logic functions can a k-input LUT be programmed into?"
+explanation = "A k-input LUT can realize 2^(2^k) distinct functions; a 6-input LUT is one of 2^64, which is why the 6-LUT is the universal building block."
+options = [
+  { text = "2^(2^k)", correct = true },
+  { text = "2^k" },
+  { text = "k^2" },
+  { text = "2*k" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lesson, what is the key advantage of an FPGA over a CPU?"
+explanation = "Unlike a CPU running instructions on fixed hardware, an FPGA becomes the hardware: it is reconfigurable, massively parallel, and low-latency."
+options = [
+  { text = "It always runs at a higher clock speed" },
+  { text = "It is cheaper than an ASIC at high volume" },
+  { text = "The hardware itself is programmable and massively parallel", correct = true },
+  { text = "It needs no configuration after power-up" },
+]
+
+[[lessons]]
+title = "The FPGA design flow: RTL to bitstream"
+type = "text"
+duration = "12 min"
+body = "02-the-fpga-design-flow-rtl-to-bitstream.md"
+
+[[lessons]]
+title = "Quiz: The FPGA design flow: RTL to bitstream"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does synthesis produce from RTL in the design flow?"
+explanation = "Synthesis translates RTL into a netlist of generic gates, then maps it onto the chip LUTs, flip-flops, block RAM, and DSP slices."
+options = [
+  { text = "A placed-and-routed layout" },
+  { text = "A netlist of generic gates mapped onto the chip primitives", correct = true },
+  { text = "The final bitstream" },
+  { text = "A static timing report" },
+]
+
+[[lessons.quiz]]
+prompt = "Which step of the flow is described as the slow, NP-hard part?"
+explanation = "Place-and-route decides where each LUT/FF goes and wires them; the lesson calls it the slow, NP-hard part of the flow."
+options = [
+  { text = "Synthesis" },
+  { text = "Place-and-route", correct = true },
+  { text = "Bitstream generation" },
+  { text = "Static timing analysis" },
+]
+
+[[lessons.quiz]]
+prompt = "Which toolchain belongs to the open-source FPGA flow named in the lesson?"
+explanation = "The open-source flow uses Yosys for synthesis and nextpnr for place-and-route, targeting devices like the iCE40 and ECP5."
+options = [
+  { text = "Vivado" },
+  { text = "Quartus" },
+  { text = "Yosys + nextpnr", correct = true },
+  { text = "Vitis" },
+]
+
+[[lessons]]
+title = "RTL for FPGA: combinational vs sequential logic"
+type = "text"
+duration = "12 min"
+body = "04-rtl-for-fpga-combinational-vs-sequential-logic.md"
+
+[[lessons]]
+title = "Quiz: RTL for FPGA: combinational vs sequential logic"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which assignment operator should be used inside a clocked always_ff block?"
+explanation = "The golden rule is non-blocking <= in clocked blocks and blocking = in combinational blocks."
+options = [
+  { text = "Blocking =" },
+  { text = "Non-blocking <=", correct = true },
+  { text = "Either, they are equivalent" },
+  { text = "The continuous assign keyword" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens if a combinational block fails to assign its output for every input case?"
+explanation = "A combinational block must drive its output for every input case, otherwise the tool infers an unwanted latch (a memory element)."
+options = [
+  { text = "The synthesizer infers an unwanted latch", correct = true },
+  { text = "It infers a block RAM" },
+  { text = "It raises a clock-domain-crossing error" },
+  { text = "It automatically adds a flip-flop" },
+]
+
+[[lessons.quiz]]
+prompt = "What sets the maximum clock speed of a synchronous design?"
+explanation = "The longest path of combinational logic between two flip-flops sets the longest delay, which sets Fmax; this is why deep logic is pipelined."
+options = [
+  { text = "The number of I/O pins used" },
+  { text = "The amount of combinational logic between two flip-flops", correct = true },
+  { text = "The total number of flip-flops" },
+  { text = "The size of the bitstream file" },
+]
+
+[[lessons]]
+title = "FPGA primitives & resources: block RAM, DSP & clocks"
+type = "text"
+duration = "11 min"
+body = "06-fpga-primitives-resources-block-ram-dsp-clocks.md"
+
+[[lessons]]
+title = "Quiz: FPGA primitives & resources: block RAM, DSP & clocks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a DSP slice used for?"
+explanation = "A DSP slice is a hardened multiply-accumulate block (e.g. 18x18 then add), used for filters, FFTs, matrix multiply, and ML."
+options = [
+  { text = "Distributing low-skew clocks" },
+  { text = "A hardened multiply-accumulate operation", correct = true },
+  { text = "Driving configurable I/O pins" },
+  { text = "Multi-gigabit serial links" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you get the tool to infer a block RAM rather than build memory from flip-flops?"
+explanation = "Writing memory with a registered read makes the tool infer BRAM instead of building it from flip-flops."
+options = [
+  { text = "Use a combinational read" },
+  { text = "Use a registered read", correct = true },
+  { text = "Instantiate a DSP slice" },
+  { text = "Add a clock constraint" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how does the LUT cost of an N-bit multiplier built from logic grow?"
+explanation = "An N-bit multiply built from LUTs costs on the order of N^2 logic, whereas a DSP slice does the multiply in one hardened block."
+options = [
+  { text = "On the order of N^2", correct = true },
+  { text = "On the order of log N" },
+  { text = "Linearly with N" },
+  { text = "It stays constant" },
+]
+
+[[lessons]]
+title = "Constraints & getting started: pins, clocks & a first project"
+type = "text"
+duration = "11 min"
+body = "08-constraints-getting-started-pins-clocks-a-first-project.md"
+
+[[lessons]]
+title = "Quiz: Constraints & getting started: pins, clocks & a first project"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a clock-period constraint enable the tool to do?"
+explanation = "A clock-period constraint is what STA measures every path against; no clock constraint means no timing check."
+options = [
+  { text = "Place I/O on the correct package pins" },
+  { text = "Check timing on every path via static timing analysis", correct = true },
+  { text = "Generate the bitstream faster" },
+  { text = "Infer block RAM automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the traditional first FPGA project, and why?"
+explanation = "The blinky LED is every FPGA hello-world: it proves the toolchain, the clock, the pin map, and the board all work."
+options = [
+  { text = "A UART, because it proves I/O timing" },
+  { text = "A blinking LED, because it proves the toolchain, clock, pin map, and board", correct = true },
+  { text = "A DSP filter, because it exercises the DSP slices" },
+  { text = "A soft processor, because it runs software" },
+]
+
+[[lessons.quiz]]
+prompt = "Using counter bit b to drive an LED from clock f_clk, what is the blink frequency?"
+explanation = "The blink frequency is f_clk divided by 2^(b+1); you pick the bit so the blink lands near 1 Hz to be visible."
+options = [
+  { text = "f_clk / 2^(b+1)", correct = true },
+  { text = "f_clk * 2^b" },
+  { text = "f_clk / b" },
+  { text = "f_clk * b / 2" },
+]
+
+[[lessons]]
+title = "Lab: LUT logic & resource utilization vs design size"
+type = "code"
+duration = "13 min"
+body = "10-lab-lut-logic-resource-utilization-vs-design-size.md"
+
+[[lessons]]
+title = "Quiz: Lab: LUT logic & resource utilization vs design size"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, why is a 4-input LUT equal to its 16-bit truth table?"
+explanation = "The 4 inputs are the address into a 2^4 = 16 entry table, so the 16 stored config bits fully define the function."
+options = [
+  { text = "Because 4 inputs form a 16-entry address space (2^4 = 16)", correct = true },
+  { text = "Because each input needs 4 config bits" },
+  { text = "Because a LUT has 16 physical pins" },
+  { text = "Because 4 times 4 equals 16" },
+]
+
+[[lessons.quiz]]
+prompt = "What utilization threshold does the lab flag as where timing closure gets hard?"
+explanation = "The lab marks 80% utilization as the line where timing closure gets hard, with 100% being a fully used device."
+options = [
+  { text = "50%" },
+  { text = "80%", correct = true },
+  { text = "95%" },
+  { text = "100%" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab heuristic, what happens to achievable Fmax as the device fills up?"
+explanation = "The lab uses a heuristic where Fmax sags as the device fills, modeling routing congestion as utilization rises."
+options = [
+  { text = "It rises due to shorter routes" },
+  { text = "It stays constant regardless of utilization" },
+  { text = "It sags because of congestion", correct = true },
+  { text = "It becomes undefined above 50%" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which three ingredients make up the FPGA fabric described in the course?"
+explanation = "An FPGA is built from LUTs (implementing logic), flip-flops (storing state), and a programmable routing fabric wiring them together."
+options = [
+  { text = "CPUs, caches, and buses" },
+  { text = "LUTs, flip-flops, and the routing fabric", correct = true },
+  { text = "Transistors, resistors, and capacitors" },
+  { text = "Synthesis, place-and-route, and bitstream" },
+]
+
+[[lessons.quiz]]
+prompt = "Put the design-flow steps in order from source to programmed chip."
+explanation = "You write RTL, synthesis maps it to a netlist of primitives, place-and-route assigns and wires them, then a bitstream programs the chip."
+options = [
+  { text = "Bitstream, place-and-route, synthesis, RTL" },
+  { text = "RTL, synthesis, place-and-route, bitstream", correct = true },
+  { text = "Synthesis, RTL, bitstream, place-and-route" },
+  { text = "RTL, place-and-route, synthesis, bitstream" },
+]
+
+[[lessons.quiz]]
+prompt = "To keep an arithmetic-heavy design small and fast, what should you map operations onto?"
+explanation = "Mapping multiplies onto DSP slices and memories onto BRAM is most of FPGA performance engineering; a design that ran out of LUTs often just failed to use the hardened blocks."
+options = [
+  { text = "More LUTs and flip-flops" },
+  { text = "DSP slices for arithmetic and BRAM for memory", correct = true },
+  { text = "Additional I/O banks" },
+  { text = "The routing fabric only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does deep combinational logic between flip-flops hurt a design?"
+explanation = "More logic levels between registers lengthen the path delay, which lowers the maximum clock frequency Fmax; the fix is pipelining."
+options = [
+  { text = "It increases the bitstream size" },
+  { text = "It lengthens the path delay and lowers Fmax", correct = true },
+  { text = "It infers extra block RAM" },
+  { text = "It violates pin constraints" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two constraints does the course say you cannot skip?"
+explanation = "RTL says nothing about physical pins or clock speed, so the pin (location plus I/O standard) and clock-period constraints are mandatory."
+options = [
+  { text = "Power budget and temperature limits" },
+  { text = "Pin location with I/O standard, and the clock period", correct = true },
+  { text = "Synthesis effort and routing effort" },
+  { text = "FIFO depth and burst length" },
+]

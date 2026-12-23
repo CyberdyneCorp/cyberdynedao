@@ -1,0 +1,314 @@
+title = "Actuators & Motion Systems — Advanced"
+description = "State-of-the-art motion engineering: sensorless field-oriented control with observers, time-optimal and jerk-limited trajectory generation, input shaping and resonance suppression, model-based and learning iterative learning control, optimization-based actuator sizing and co-design, and a full precision nano-positioning case study. Includes Python/SciPy optimization and trajectory code."
+level = "Advanced"
+
+[[lessons]]
+title = "Sensorless FOC and observers"
+type = "text"
+duration = "13 min"
+body = "00-sensorless-foc-and-observers.md"
+
+[[lessons]]
+title = "Quiz: Sensorless FOC and observers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does field-oriented control decouple for independent control?"
+explanation = "FOC works in the d-q frame so i_q controls torque and i_d controls flux independently."
+options = [
+  { text = "Torque (i_q) and flux (i_d) in the rotating d-q frame", correct = true },
+  { text = "Voltage and current magnitude only" },
+  { text = "Temperature and speed" },
+  { text = "Resistance and inductance" },
+]
+
+[[lessons.quiz]]
+prompt = "At medium and high speed, sensorless FOC commonly estimates rotor angle from:"
+explanation = "Back-EMF carries the angle; a sliding-mode or Luenberger observer reconstructs it."
+options = [
+  { text = "The back-EMF via an observer", correct = true },
+  { text = "A resolver" },
+  { text = "Counting steps" },
+  { text = "DC bus ripple" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does back-EMF estimation fail near zero speed, requiring another method?"
+explanation = "Back-EMF = ke*omega vanishes at standstill, so high-frequency injection using saliency takes over."
+options = [
+  { text = "Back-EMF amplitude vanishes as speed goes to zero", correct = true },
+  { text = "The inverter shuts off" },
+  { text = "Resistance becomes infinite" },
+  { text = "Current cannot flow" },
+]
+
+[[lessons]]
+title = "Time-optimal jerk-limited trajectories"
+type = "text"
+duration = "13 min"
+body = "02-time-optimal-jerk-limited-trajectories.md"
+
+[[lessons]]
+title = "Quiz: Time-optimal jerk-limited trajectories"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "With bounded jerk, a time-optimal point-to-point velocity profile becomes:"
+explanation = "Bounding jerk yields the classic 7-segment S-curve profile."
+options = [
+  { text = "A single rectangular pulse" },
+  { text = "A 7-segment S-curve", correct = true },
+  { text = "A pure sinusoid" },
+  { text = "A constant" },
+]
+
+[[lessons.quiz]]
+prompt = "The general time-optimal planning problem is posed as:"
+explanation = "It minimizes T subject to the system dynamics and bounds on u, a, and jerk."
+options = [
+  { text = "An optimal control problem minimizing move time subject to dynamics and bounds", correct = true },
+  { text = "A linear regression" },
+  { text = "A sorting algorithm" },
+  { text = "A Fourier transform" },
+]
+
+[[lessons.quiz]]
+prompt = "What speeds up convergence of the trajectory optimizer?"
+explanation = "A warm start near the analytic S-curve gives fast convergence."
+options = [
+  { text = "Random restarts only" },
+  { text = "Warm-starting near the analytic S-curve", correct = true },
+  { text = "Removing all constraints" },
+  { text = "Using zero initial guess far from optimum" },
+]
+
+[[lessons]]
+title = "Input shaping and resonance suppression"
+type = "text"
+duration = "12 min"
+body = "04-input-shaping-and-resonance-suppression.md"
+
+[[lessons]]
+title = "Quiz: Input shaping and resonance suppression"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Input shaping suppresses residual vibration by:"
+explanation = "Shaping convolves the reference with impulses timed so their vibrations cancel."
+options = [
+  { text = "Convolving the command with designed impulses that cancel vibration", correct = true },
+  { text = "Adding a heavier motor" },
+  { text = "Increasing the encoder resolution" },
+  { text = "Removing the controller" },
+]
+
+[[lessons.quiz]]
+prompt = "A Zero-Vibration (ZV) shaper uses how many impulses?"
+explanation = "The ZV shaper uses two impulses separated by half the damped period."
+options = [
+  { text = "One" },
+  { text = "Two", correct = true },
+  { text = "Five" },
+  { text = "Ten" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a ZVD shaper add compared to a ZV shaper?"
+explanation = "ZVD adds a third impulse, widening the notch for robustness to frequency error."
+options = [
+  { text = "Lower cost" },
+  { text = "Robustness to errors in the estimated natural frequency", correct = true },
+  { text = "Faster moves" },
+  { text = "Higher resolution" },
+]
+
+[[lessons]]
+title = "Iterative learning control"
+type = "text"
+duration = "12 min"
+body = "06-iterative-learning-control.md"
+
+[[lessons]]
+title = "Quiz: Iterative learning control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Iterative learning control is best suited to systems that:"
+explanation = "ILC learns from one run to improve the next, ideal for repetitive trajectories."
+options = [
+  { text = "Repeat the same trajectory many times", correct = true },
+  { text = "Never repeat a motion" },
+  { text = "Have no sensors" },
+  { text = "Run open loop only" },
+]
+
+[[lessons.quiz]]
+prompt = "In the ILC update u_{k+1} = Q(u_k + L*e_k), what is the role of Q?"
+explanation = "Q is a low-pass filter that limits learning to the band where the model is reliable."
+options = [
+  { text = "A low-pass filter bounding learning to trustworthy frequencies", correct = true },
+  { text = "The learning gain" },
+  { text = "The plant inverse" },
+  { text = "A random number" },
+]
+
+[[lessons.quiz]]
+prompt = "The ILC convergence condition over the passband of Q is:"
+explanation = "Monotonic convergence requires |1 - L*G(jw)| < 1 across Q's passband."
+options = [
+  { text = "|1 - L*G(jw)| < 1", correct = true },
+  { text = "L*G = 0" },
+  { text = "G = infinity" },
+  { text = "Q = 0" },
+]
+
+[[lessons]]
+title = "Optimization-based actuator sizing"
+type = "text"
+duration = "12 min"
+body = "08-optimization-based-actuator-sizing.md"
+
+[[lessons]]
+title = "Quiz: Optimization-based actuator sizing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Optimization-based sizing differs from classical sizing by:"
+explanation = "It optimizes mass/cost/energy over motor and ratio choices subject to RMS, peak and inertia limits."
+options = [
+  { text = "Searching the catalog and ratio to minimize an objective under constraints", correct = true },
+  { text = "Ignoring torque limits" },
+  { text = "Checking only one fixed motor" },
+  { text = "Removing the gearbox" },
+]
+
+[[lessons.quiz]]
+prompt = "What is co-design in this context?"
+explanation = "Co-design optimizes the motion profile and hardware jointly, often shrinking the motor."
+options = [
+  { text = "Optimizing the trajectory and the actuator together", correct = true },
+  { text = "Designing only the controller" },
+  { text = "Picking colors for the housing" },
+  { text = "Outsourcing the design" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can a gentler trajectory allow a smaller motor?"
+explanation = "A gentler profile reduces peak torque, relaxing the peak rating and enabling mass savings."
+options = [
+  { text = "It lowers the peak torque demand", correct = true },
+  { text = "It raises RMS torque" },
+  { text = "It increases inertia" },
+  { text = "It removes the load" },
+]
+
+[[lessons]]
+title = "Case study: precision nano-positioning"
+type = "text"
+duration = "13 min"
+body = "10-case-study-precision-nano-positioning.md"
+
+[[lessons]]
+title = "Quiz: Case study: precision nano-positioning"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does a precision wafer stage use a dual-stage design?"
+explanation = "A coarse long-travel stage carries a short-travel high-bandwidth fine stage."
+options = [
+  { text = "No single actuator gives both long travel and nm precision", correct = true },
+  { text = "To use two power supplies" },
+  { text = "To double the cost" },
+  { text = "To avoid using feedback" },
+]
+
+[[lessons.quiz]]
+prompt = "What sets the achievable accuracy in the nano-positioning stage?"
+explanation = "The encoder/interferometer, not the motor, sets achievable accuracy at the nm scale."
+options = [
+  { text = "The motor torque" },
+  { text = "The metrology / interferometric feedback resolution", correct = true },
+  { text = "The DC bus voltage" },
+  { text = "The cable length" },
+]
+
+[[lessons.quiz]]
+prompt = "The fine stage in the case study is typically a:"
+explanation = "A piezo fine stage provides the high bandwidth and sub-micron stroke for residual error rejection."
+options = [
+  { text = "Piezoelectric actuator with kHz bandwidth", correct = true },
+  { text = "Large induction motor" },
+  { text = "Hydraulic ram" },
+  { text = "Stepper with a belt" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Sensorless FOC at standstill relies on which technique instead of back-EMF?"
+explanation = "At zero speed back-EMF vanishes, so saliency-based HF injection estimates the angle."
+options = [
+  { text = "High-frequency injection exploiting magnetic saliency", correct = true },
+  { text = "Counting encoder lines" },
+  { text = "Measuring the DC bus only" },
+  { text = "Open-loop voltage ramp forever" },
+]
+
+[[lessons.quiz]]
+prompt = "Jerk-limited time-optimal planning is formulated as:"
+explanation = "It minimizes move time subject to dynamics and velocity/acceleration/jerk bounds."
+options = [
+  { text = "An optimal control problem under dynamics and bounds", correct = true },
+  { text = "A linear least-squares fit" },
+  { text = "A Fourier series" },
+  { text = "A lookup table only" },
+]
+
+[[lessons.quiz]]
+prompt = "The deepest vibration cancellation of a ZV shaper occurs:"
+explanation = "The ZV shaper places a notch exactly at the resonant natural frequency."
+options = [
+  { text = "At the structure's natural frequency", correct = true },
+  { text = "At DC" },
+  { text = "At twice the sample rate" },
+  { text = "At infinite frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "ILC improves performance over iterations by using:"
+explanation = "ILC stores past error and command and updates the feedforward each iteration."
+options = [
+  { text = "The previous run's tracking error to update the feedforward", correct = true },
+  { text = "A random feedforward each run" },
+  { text = "Only feedback gains" },
+  { text = "No memory" },
+]
+
+[[lessons.quiz]]
+prompt = "Actuator co-design can save mass mainly because it:"
+explanation = "Jointly tuning the profile and hardware lowers peak torque, allowing a smaller, lighter motor."
+options = [
+  { text = "Optimizes trajectory and hardware jointly, lowering peak torque", correct = true },
+  { text = "Uses a larger gearbox always" },
+  { text = "Ignores constraints" },
+  { text = "Removes feedback" },
+]
+
+[[lessons.quiz]]
+prompt = "The recurring lesson of precision motion engineering is that accuracy comes from:"
+explanation = "Precision is a system property - metrology, mechanics, trajectory and control together."
+options = [
+  { text = "The co-designed system: metrology, mechanics, trajectory and control", correct = true },
+  { text = "One heroic high-torque motor" },
+  { text = "A faster CPU alone" },
+  { text = "More current" },
+]

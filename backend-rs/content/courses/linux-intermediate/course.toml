@@ -1,0 +1,345 @@
+title = "Linux — Intermediate: System Programming & Kernel Modules"
+description = "Go under the hood: how the kernel and user space split work, the system calls behind file and process operations, sockets and I/O multiplexing, and then cross into kernel space — build, load and debug your first loadable kernel module and a character device driver."
+level = "Intermediate"
+
+[[lessons]]
+title = "Kernel space vs. user space"
+type = "text"
+duration = "9 min"
+body = "00-kernel-space-vs-user-space.md"
+
+[[lessons]]
+title = "Quiz: Kernel space vs. user space"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a user-space program get the kernel to do something privileged like opening a file or sending a packet?"
+explanation = "A system call switches the CPU into kernel mode, runs the kernel handler, and switches back."
+options = [
+  { text = "By writing directly to the hardware registers" },
+  { text = "By making a system call, which switches the CPU into kernel mode", correct = true },
+  { text = "By loading a kernel module for each request" },
+  { text = "By sending a message to another user process" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the Linux kernel described as monolithic?"
+explanation = "Linux is monolithic because all its core subsystems share a single kernel address space, avoiding inter-subsystem message passing."
+options = [
+  { text = "Because the scheduler, memory manager, filesystems, network stack and drivers all run in one kernel address space", correct = true },
+  { text = "Because it cannot load or unload any code at runtime" },
+  { text = "Because each subsystem runs in its own isolated process" },
+  { text = "Because it passes messages between subsystems for every operation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool shows the exact system calls a program makes, with -c giving a summary count?"
+explanation = "strace traces the system calls a program makes, and strace -c prints a summary count of each syscall."
+options = [
+  { text = "lsmod" },
+  { text = "dmesg" },
+  { text = "strace", correct = true },
+  { text = "printk" },
+]
+
+[[lessons]]
+title = "System calls & file I/O in C"
+type = "text"
+duration = "11 min"
+body = "02-system-calls-file-i-o-in-c.md"
+
+[[lessons]]
+title = "Quiz: System calls & file I/O in C"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "By convention, which file descriptor numbers are stdin, stdout and stderr?"
+explanation = "By convention 0 is stdin, 1 is stdout and 2 is stderr."
+options = [
+  { text = "1, 2, 3" },
+  { text = "0, 1, 2", correct = true },
+  { text = "2, 1, 0" },
+  { text = "0, 2, 4" },
+]
+
+[[lessons.quiz]]
+prompt = "What does open() return on success, and how is an error reported?"
+explanation = "open returns the lowest free descriptor, or -1 on error with the reason left in errno."
+options = [
+  { text = "The lowest free file descriptor on success, or -1 on error with the reason in errno", correct = true },
+  { text = "Always file descriptor 3, with errors printed to stderr" },
+  { text = "A pointer to a FILE struct, or NULL on error" },
+  { text = "The size of the file, or 0 on error" },
+]
+
+[[lessons.quiz]]
+prompt = "What does read() return when it reaches end of file?"
+explanation = "read returns the number of bytes read, and 0 at end of file."
+options = [
+  { text = "-1" },
+  { text = "0", correct = true },
+  { text = "EOF as a negative errno" },
+  { text = "The total file size" },
+]
+
+[[lessons]]
+title = "Processes: fork, exec & signals"
+type = "text"
+duration = "11 min"
+body = "04-processes-fork-exec-signals.md"
+
+[[lessons]]
+title = "Quiz: Processes: fork, exec & signals"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does fork() return in the child versus the parent process?"
+explanation = "fork returns twice: 0 in the child and the child's PID in the parent."
+options = [
+  { text = "0 in the child, the child's PID in the parent", correct = true },
+  { text = "The child's PID in the child, 0 in the parent" },
+  { text = "-1 in both on success" },
+  { text = "The parent's PID in the child, 0 in the parent" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to the current process image when an exec* call succeeds?"
+explanation = "exec* replaces the process image with a new program under the same PID and, on success, never returns."
+options = [
+  { text = "It is replaced with the new program, keeping the same PID, and exec never returns", correct = true },
+  { text = "A new child process is spawned while the parent continues" },
+  { text = "The process forks and then runs the new program in the child" },
+  { text = "Control returns to the caller after the new program exits" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two signals cannot be caught or ignored, explaining why kill -9 always works?"
+explanation = "SIGKILL (9) and SIGSTOP cannot be caught or ignored, which is why kill -9 always works."
+options = [
+  { text = "SIGINT and SIGTERM" },
+  { text = "SIGKILL and SIGSTOP", correct = true },
+  { text = "SIGCHLD and SIGINT" },
+  { text = "SIGTERM and SIGSTOP" },
+]
+
+[[lessons]]
+title = "Sockets & I/O multiplexing"
+type = "text"
+duration = "11 min"
+body = "06-sockets-i-o-multiplexing.md"
+
+[[lessons]]
+title = "Quiz: Sockets & I/O multiplexing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which four calls does a TCP server walk through to start accepting connections?"
+explanation = "A TCP server walks socket, bind, listen and accept."
+options = [
+  { text = "open, read, write, close" },
+  { text = "socket, bind, listen, accept", correct = true },
+  { text = "socket, connect, send, recv" },
+  { text = "create, bind, poll, accept" },
+]
+
+[[lessons.quiz]]
+prompt = "Which readiness API scales to tens of thousands of descriptors with O(1) readiness and underlies high-performance servers?"
+explanation = "epoll offers O(1) readiness and scales to tens of thousands of descriptors, the basis of high-performance servers."
+options = [
+  { text = "select" },
+  { text = "poll" },
+  { text = "epoll", correct = true },
+  { text = "accept" },
+]
+
+[[lessons.quiz]]
+prompt = "In the epoll example, what does passing -1 as the timeout to epoll_wait do?"
+explanation = "A timeout of -1 makes epoll_wait block forever until a descriptor becomes ready."
+options = [
+  { text = "Returns immediately without blocking" },
+  { text = "Blocks forever until a descriptor is ready", correct = true },
+  { text = "Waits exactly one second" },
+  { text = "Signals an error condition" },
+]
+
+[[lessons]]
+title = "Your first kernel module"
+type = "text"
+duration = "11 min"
+body = "08-your-first-kernel-module.md"
+
+[[lessons]]
+title = "Quiz: Your first kernel module"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which pair of macros registers a kernel module's entry and exit points?"
+explanation = "module_init and module_exit register the module's entry and exit functions."
+options = [
+  { text = "module_init and module_exit", correct = true },
+  { text = "insmod and rmmod" },
+  { text = "kmalloc and kfree" },
+  { text = "printk and dmesg" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you allocate and then release memory inside a kernel module, given there is no malloc?"
+explanation = "Kernel code allocates with kmalloc and must release it with kfree."
+options = [
+  { text = "Use malloc and free as in user space" },
+  { text = "Use kmalloc to allocate and kfree to release it", correct = true },
+  { text = "Use copy_to_user and copy_from_user" },
+  { text = "Use printk with GFP_KERNEL" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must a kernel module declare MODULE_LICENSE(\"GPL\")?"
+explanation = "MODULE_LICENSE is required because a non-GPL license taints the kernel."
+options = [
+  { text = "Because a non-GPL license taints the kernel", correct = true },
+  { text = "Because it sets the module's memory allocation flags" },
+  { text = "Because it registers the module's init function" },
+  { text = "Because insmod refuses to load any module without a version" },
+]
+
+[[lessons]]
+title = "Kernel APIs: lists, locking & deferred work"
+type = "text"
+duration = "11 min"
+body = "10-kernel-apis-lists-locking-deferred-work.md"
+
+[[lessons]]
+title = "Quiz: Kernel APIs: lists, locking & deferred work"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When choosing between a spinlock and a mutex, which is correct?"
+explanation = "A spinlock busy-waits and cannot sleep, so it fits very short critical sections or interrupt context, while a mutex may sleep."
+options = [
+  { text = "A spinlock busy-waits and cannot sleep, suiting very short or interrupt-context sections", correct = true },
+  { text = "A spinlock may sleep, suiting long process-context sections" },
+  { text = "A mutex busy-waits and is used in interrupt context" },
+  { text = "Both may sleep and are interchangeable" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is slow or sleepy work pushed from an interrupt handler to a workqueue?"
+explanation = "An interrupt handler must be fast and cannot sleep, so slow work is deferred to a workqueue running in a kernel thread that can sleep."
+options = [
+  { text = "Because an interrupt handler must be fast and cannot sleep, while a workqueue runs in a kernel thread in process context that can sleep", correct = true },
+  { text = "Because workqueues run with interrupts disabled for speed" },
+  { text = "Because interrupt handlers cannot allocate memory at all" },
+  { text = "Because a workqueue holds a spinlock for the whole task" },
+]
+
+[[lessons.quiz]]
+prompt = "In the timer example, what does mod_timer(&t, jiffies + HZ) schedule?"
+explanation = "HZ ticks equal one second, so jiffies + HZ schedules the timer to fire in about one second."
+options = [
+  { text = "The timer to fire in about one second", correct = true },
+  { text = "The timer to fire immediately" },
+  { text = "The timer to fire after HZ minutes" },
+  { text = "The timer to be deleted synchronously" },
+]
+
+[[lessons]]
+title = "Writing a character device driver"
+type = "text"
+duration = "12 min"
+body = "12-writing-a-character-device-driver.md"
+
+[[lessons]]
+title = "Quiz: Writing a character device driver"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do open, read, write and close on a /dev file reach a character driver's code?"
+explanation = "Operations on the /dev file are routed by the VFS into the driver's file_operations callbacks."
+options = [
+  { text = "Through the driver's file_operations table via the VFS", correct = true },
+  { text = "By calling the driver's module_init function each time" },
+  { text = "Directly through kmalloc and kfree" },
+  { text = "Through the epoll readiness interface" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must a user pointer marked __user never be dereferenced directly in the kernel?"
+explanation = "A __user pointer belongs to another address space and may be malicious or unmapped, so the safe copy_to_user and copy_from_user helpers are used."
+options = [
+  { text = "Because it belongs to another address space and may be malicious or unmapped, so copy_to_user and copy_from_user are used", correct = true },
+  { text = "Because it always points to read-only memory" },
+  { text = "Because dereferencing it would taint the kernel license" },
+  { text = "Because it must first be passed through kmalloc" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of ioctl in a character device driver?"
+explanation = "Reads and writes move data, while ioctl issues out-of-band commands such as reset or setting a mode."
+options = [
+  { text = "To move a stream of bytes in and out of the device" },
+  { text = "To issue out-of-band commands such as reset or set a mode", correct = true },
+  { text = "To allocate the device's major and minor numbers" },
+  { text = "To create the /dev node for the device" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the defining difference between user space and kernel space?"
+explanation = "Kernel space is the privileged core that owns and arbitrates the hardware, while user-space programs are unprivileged and isolated."
+options = [
+  { text = "User space is privileged and owns the hardware, while kernel space is isolated" },
+  { text = "Kernel space is the privileged core that owns the hardware, while user space is unprivileged and isolated", correct = true },
+  { text = "Both run at the same privilege level but in different files" },
+  { text = "User space runs drivers while kernel space runs applications" },
+]
+
+[[lessons.quiz]]
+prompt = "Which set of four system calls drives files, pipes, sockets and device files alike because everything is a file?"
+explanation = "Because everything is a file, the same open, read, write and close calls drive regular files, pipes, sockets and device files."
+options = [
+  { text = "open, read, write, close", correct = true },
+  { text = "socket, bind, listen, accept" },
+  { text = "fork, exec, wait, kill" },
+  { text = "kmalloc, kfree, copy_to_user, copy_from_user" },
+]
+
+[[lessons.quiz]]
+prompt = "Which classic pattern lets a shell run a typed command in a new process?"
+explanation = "The shell forks and then the child execs the command, the classic fork-then-exec pattern."
+options = [
+  { text = "exec then fork" },
+  { text = "fork then exec, where the shell forks and the child execs the command", correct = true },
+  { text = "Two forks with no exec" },
+  { text = "A single exec that spawns a child" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can a single Nginx process hold tens of thousands of connections?"
+explanation = "epoll's O(1) readiness lets a single process watch tens of thousands of descriptors, which is why one Nginx process scales so far."
+options = [
+  { text = "Because it spawns one thread blocked in recv per client" },
+  { text = "Because it relies on epoll's O(1) readiness to watch many descriptors at once", correct = true },
+  { text = "Because select rescans a fixed-size set on every call" },
+  { text = "Because it loads a kernel module per connection" },
+]
+
+[[lessons.quiz]]
+prompt = "In a character driver, how is data safely moved between the kernel and a user buffer?"
+explanation = "copy_to_user moves data from kernel to user and copy_from_user moves it from user to kernel, safely crossing the address-space boundary."
+options = [
+  { text = "By dereferencing the __user pointer directly" },
+  { text = "With copy_to_user to send kernel data out and copy_from_user to bring user data in", correct = true },
+  { text = "With kmalloc and kfree on the user pointer" },
+  { text = "By calling printk with the user buffer" },
+]

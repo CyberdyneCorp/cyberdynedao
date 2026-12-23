@@ -1,0 +1,273 @@
+title = "Python Programming for Biologists — Intermediate"
+description = "Move from scripting to real analysis: write reusable functions and modules, read and write biological file formats, and master the NumPy/pandas stack for fast numerical arrays and tabular data. The quantitative core every downstream model and figure depends on."
+level = "Intermediate"
+
+[[lessons]]
+title = "Functions, modules & docstrings"
+type = "text"
+duration = "11 min"
+body = "00-functions-modules-docstrings.md"
+
+[[lessons]]
+title = "Quiz: Functions, modules & docstrings"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a docstring?"
+explanation = "A triple-quoted docstring documents the function for humans and tools."
+options = [
+  { text = "To document what a function does", correct = true },
+  { text = "To speed up the function" },
+  { text = "To define the return type at runtime" },
+  { text = "To import a module" },
+]
+
+[[lessons.quiz]]
+prompt = "A 'pure' function is one that:"
+explanation = "Pure functions are deterministic and easy to test in isolation."
+options = [
+  { text = "Returns output depending only on its inputs, with no hidden state", correct = true },
+  { text = "Always prints to the screen" },
+  { text = "Modifies global variables" },
+  { text = "Reads from a file each call" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you bring gc_content from seqtools.py into another script?"
+explanation = "The from-import statement pulls a name out of a module."
+options = [
+  { text = "from seqtools import gc_content", correct = true },
+  { text = "include seqtools.gc_content" },
+  { text = "load gc_content" },
+  { text = "require('seqtools')" },
+]
+
+[[lessons]]
+title = "Files & biological formats"
+type = "text"
+duration = "12 min"
+body = "02-files-biological-formats.md"
+
+[[lessons]]
+title = "Quiz: Files & biological formats"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why open files with a 'with' (context manager) block?"
+explanation = "The context manager guarantees the file is closed when the block exits."
+options = [
+  { text = "It closes the file automatically, even on error", correct = true },
+  { text = "It makes reading faster" },
+  { text = "It compresses the file" },
+  { text = "It converts text to binary" },
+]
+
+[[lessons.quiz]]
+prompt = "How many lines does each read occupy in a FASTQ file?"
+explanation = "FASTQ stores four lines per read; FASTA uses header plus sequence."
+options = [
+  { text = "Four: id, sequence, '+', quality", correct = true },
+  { text = "One" },
+  { text = "Two: header and sequence" },
+  { text = "Three" },
+]
+
+[[lessons.quiz]]
+prompt = "Phred quality is defined as Q = -10 log10(P). As Q rises, the error probability:"
+explanation = "Higher Phred Q means exponentially lower probability of a base-call error."
+options = [
+  { text = "Falls steeply", correct = true },
+  { text = "Rises" },
+  { text = "Stays constant" },
+  { text = "Becomes negative" },
+]
+
+[[lessons]]
+title = "NumPy arrays & vectorisation"
+type = "text"
+duration = "13 min"
+body = "04-numpy-arrays-vectorisation.md"
+
+[[lessons]]
+title = "Quiz: NumPy arrays & vectorisation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Compared with a Python list, a NumPy ndarray is:"
+explanation = "ndarrays are homogeneous, contiguous and enable fast vectorised math."
+options = [
+  { text = "Fixed-type, contiguous and faster for numbers", correct = true },
+  { text = "Slower but uses less code" },
+  { text = "Able to mix any types freely with no speed cost" },
+  { text = "Only one-dimensional" },
+]
+
+[[lessons.quiz]]
+prompt = "What does 'vectorisation' mean in NumPy?"
+explanation = "Vectorised operations run in C with no per-element Python loop."
+options = [
+  { text = "Applying an operation to a whole array at once in compiled C", correct = true },
+  { text = "Converting arrays to Python lists" },
+  { text = "Looping in pure Python over each element" },
+  { text = "Drawing arrows on a plot" },
+]
+
+[[lessons.quiz]]
+prompt = "log_fc > 1 on a NumPy array produces:"
+explanation = "Comparisons give a boolean array usable for masking/fancy indexing."
+options = [
+  { text = "A boolean mask for selecting elements", correct = true },
+  { text = "A single number" },
+  { text = "A syntax error" },
+  { text = "A new sorted array" },
+]
+
+[[lessons]]
+title = "pandas DataFrames"
+type = "text"
+duration = "13 min"
+body = "06-pandas-dataframes.md"
+
+[[lessons]]
+title = "Quiz: pandas DataFrames"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A pandas DataFrame is best described as:"
+explanation = "A DataFrame is a labelled, columnar table, like a spreadsheet."
+options = [
+  { text = "A labelled 2-D table backed by NumPy", correct = true },
+  { text = "A single column of numbers" },
+  { text = "A plain Python dictionary" },
+  { text = "An image format" },
+]
+
+[[lessons.quiz]]
+prompt = "Which accessor selects rows/columns by label?"
+explanation = ".loc selects by label; .iloc selects by integer position."
+options = [
+  { text = ".loc", correct = true },
+  { text = ".iloc" },
+  { text = ".index" },
+  { text = ".values" },
+]
+
+[[lessons.quiz]]
+prompt = "The split-apply-combine pattern in pandas is implemented by:"
+explanation = "groupby splits by a key, applies a function, and combines results."
+options = [
+  { text = "groupby followed by an aggregation", correct = true },
+  { text = "read_csv" },
+  { text = "sort_values" },
+  { text = "to_csv" },
+]
+
+[[lessons]]
+title = "From data to a tidy analysis"
+type = "text"
+duration = "11 min"
+body = "08-from-data-to-a-tidy-analysis.md"
+
+[[lessons]]
+title = "Quiz: From data to a tidy analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why normalise raw counts to CPM before comparing samples?"
+explanation = "CPM scales by total counts so samples sequenced to different depths compare fairly."
+options = [
+  { text = "To remove differences in library (sequencing depth) size", correct = true },
+  { text = "To increase the number of genes" },
+  { text = "To convert counts to integers" },
+  { text = "To sort the genes alphabetically" },
+]
+
+[[lessons.quiz]]
+prompt = "Selecting highly variable genes before clustering helps because it:"
+explanation = "High-variance genes carry the structure; low-variance ones add mostly noise."
+options = [
+  { text = "Focuses on real biological signal rather than noise", correct = true },
+  { text = "Removes all the data" },
+  { text = "Guarantees no false positives" },
+  { text = "Converts genes to samples" },
+]
+
+[[lessons.quiz]]
+prompt = "Building the pipeline from small named functions mainly improves:"
+explanation = "Small functions can each be tested and rerun, aiding reproducibility."
+options = [
+  { text = "Testability and reproducibility", correct = true },
+  { text = "File size on disk" },
+  { text = "The colour of plots" },
+  { text = "Internet speed" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Type hints such as 'seq: str -> float' primarily:"
+explanation = "Hints aid readability and static checkers like mypy; they are optional."
+options = [
+  { text = "Document intent and let tools catch type errors", correct = true },
+  { text = "Make code run faster at runtime" },
+  { text = "Are required by Python" },
+  { text = "Encrypt the function" },
+]
+
+[[lessons.quiz]]
+prompt = "Which format stores genomic feature coordinates?"
+explanation = "BED and GFF describe feature intervals on a genome."
+options = [
+  { text = "BED / GFF", correct = true },
+  { text = "FASTQ" },
+  { text = "FASTA" },
+  { text = "PNG" },
+]
+
+[[lessons.quiz]]
+prompt = "What does broadcasting let NumPy do?"
+explanation = "Broadcasting stretches a smaller array across a larger one without copying."
+options = [
+  { text = "Combine arrays of different but compatible shapes", correct = true },
+  { text = "Send arrays over the network" },
+  { text = "Convert arrays to strings" },
+  { text = "Always require identical shapes" },
+]
+
+[[lessons.quiz]]
+prompt = "df.loc[df['sample1'] > 100] returns:"
+explanation = "A boolean mask inside .loc filters rows."
+options = [
+  { text = "Rows where sample1 exceeds 100", correct = true },
+  { text = "The number 100" },
+  { text = "Only the column names" },
+  { text = "A transposed table" },
+]
+
+[[lessons.quiz]]
+prompt = "A 'tidy' table has:"
+explanation = "Tidy data makes plotting, modelling and statistics straightforward."
+options = [
+  { text = "One observation per row and one variable per column", correct = true },
+  { text = "All data in a single cell" },
+  { text = "One column only" },
+  { text = "No headers" },
+]
+
+[[lessons.quiz]]
+prompt = "Why prefer vectorised NumPy/pandas operations over Python loops on large arrays?"
+explanation = "Vectorised operations avoid per-element Python overhead."
+options = [
+  { text = "They run in compiled C and are far faster", correct = true },
+  { text = "They use more memory deliberately" },
+  { text = "They are required to read files" },
+  { text = "They change the data type to string" },
+]

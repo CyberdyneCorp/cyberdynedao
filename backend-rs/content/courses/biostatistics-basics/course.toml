@@ -1,0 +1,273 @@
+title = "Statistics & Biostatistics — Basics"
+description = "Build the foundations: kinds of data and study designs, summarising data with centre and spread, probability and the key distributions, the Normal curve and the Central Limit Theorem. The intuition every experiment, clinical trial and genomics analysis rests on, with interactive distribution plots."
+level = "Beginner"
+
+[[lessons]]
+title = "Data types & study designs"
+type = "text"
+duration = "10 min"
+body = "00-data-types-study-designs.md"
+
+[[lessons]]
+title = "Quiz: Data types & study designs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Tumour grade recorded as I, II, III, IV is what kind of variable?"
+explanation = "The grades have a meaningful order but are categories, not measured quantities."
+options = [
+  { text = "Ordinal categorical", correct = true },
+  { text = "Nominal categorical" },
+  { text = "Continuous numerical" },
+  { text = "Discrete count" },
+]
+
+[[lessons.quiz]]
+prompt = "Which design best supports a causal claim about a treatment?"
+explanation = "Randomisation and intervention break confounding, so the RCT supports causal inference."
+options = [
+  { text = "Randomised controlled trial", correct = true },
+  { text = "Cross-sectional survey" },
+  { text = "Retrospective case-control study" },
+  { text = "Observational cohort study" },
+]
+
+[[lessons.quiz]]
+prompt = "The main threat to causal interpretation in observational studies is:"
+explanation = "Observed associations may be driven by an unmeasured common cause (confounder)."
+options = [
+  { text = "Confounding", correct = true },
+  { text = "Rounding error" },
+  { text = "Too large a sample" },
+  { text = "Using the median" },
+]
+
+[[lessons]]
+title = "Describing data: centre & spread"
+type = "text"
+duration = "11 min"
+body = "02-describing-data-centre-spread.md"
+
+[[lessons]]
+title = "Quiz: Describing data: centre & spread"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which summary of centre is most robust to outliers?"
+explanation = "The median depends only on the middle value, so extreme points barely move it."
+options = [
+  { text = "Median", correct = true },
+  { text = "Mean" },
+  { text = "Sum" },
+  { text = "Range" },
+]
+
+[[lessons.quiz]]
+prompt = "For strongly right-skewed incubation times, the best centre+spread pair is:"
+explanation = "Skew pulls the mean and SD around; median + IQR are robust to skew."
+options = [
+  { text = "Median and IQR", correct = true },
+  { text = "Mean and standard deviation" },
+  { text = "Mode and range" },
+  { text = "Mean and variance" },
+]
+
+[[lessons.quiz]]
+prompt = "The sample variance uses a divisor of:"
+explanation = "Dividing by n-1 (Bessel's correction) gives an unbiased estimate of the variance."
+options = [
+  { text = "n minus 1", correct = true },
+  { text = "n" },
+  { text = "n plus 1" },
+  { text = "the square root of n" },
+]
+
+[[lessons]]
+title = "Probability essentials"
+type = "text"
+duration = "11 min"
+body = "04-probability-essentials.md"
+
+[[lessons]]
+title = "Quiz: Probability essentials"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Events A and B are independent when:"
+explanation = "Independence means the joint probability factorises into the product."
+options = [
+  { text = "P(A and B) = P(A) times P(B)", correct = true },
+  { text = "P(A and B) = P(A) + P(B)" },
+  { text = "P(A) = P(B)" },
+  { text = "P(A or B) = 1" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does an accurate test for a rare disease still give many false positives?"
+explanation = "With a low base rate, even a small false-positive rate produces many positives among the healthy majority."
+options = [
+  { text = "The low prevalence makes false positives numerous relative to true positives", correct = true },
+  { text = "Sensitivity is always low" },
+  { text = "Specificity cannot exceed prevalence" },
+  { text = "Bayes' theorem does not apply to medicine" },
+]
+
+[[lessons.quiz]]
+prompt = "Sensitivity of a diagnostic test is defined as:"
+explanation = "Sensitivity is the true-positive rate among those who have the disease."
+options = [
+  { text = "P(test positive | disease)", correct = true },
+  { text = "P(disease | test positive)" },
+  { text = "P(test negative | no disease)" },
+  { text = "P(no disease)" },
+]
+
+[[lessons]]
+title = "Discrete distributions: Binomial & Poisson"
+type = "text"
+duration = "11 min"
+body = "06-discrete-distributions-binomial-poisson.md"
+
+[[lessons]]
+title = "Quiz: Discrete distributions: Binomial & Poisson"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The number of patients responding out of 20, each independently with probability p, follows a:"
+explanation = "A fixed number of independent yes/no trials with constant p is Binomial."
+options = [
+  { text = "Binomial distribution", correct = true },
+  { text = "Poisson distribution" },
+  { text = "Normal distribution" },
+  { text = "Uniform distribution" },
+]
+
+[[lessons.quiz]]
+prompt = "For a Poisson distribution, the mean and variance are:"
+explanation = "A defining property of the Poisson is mean = variance = lambda."
+options = [
+  { text = "Equal (both lambda)", correct = true },
+  { text = "Mean lambda, variance lambda squared" },
+  { text = "Mean np, variance np(1-p)" },
+  { text = "Unrelated" },
+]
+
+[[lessons.quiz]]
+prompt = "RNA-seq counts with variance much larger than the mean are called:"
+explanation = "Variance exceeding the mean is overdispersion, often modelled by the negative binomial."
+options = [
+  { text = "Overdispersed", correct = true },
+  { text = "Underdispersed" },
+  { text = "Perfectly Poisson" },
+  { text = "Normally distributed" },
+]
+
+[[lessons]]
+title = "The Normal distribution & the CLT"
+type = "text"
+duration = "11 min"
+body = "08-the-normal-distribution-the-clt.md"
+
+[[lessons]]
+title = "Quiz: The Normal distribution & the CLT"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Approximately what fraction of a Normal distribution lies within one standard deviation of the mean?"
+explanation = "The 68-95-99.7 rule: ~68% within 1 SD, ~95% within 2 SD."
+options = [
+  { text = "About 68%", correct = true },
+  { text = "About 50%" },
+  { text = "About 95%" },
+  { text = "About 99.7%" },
+]
+
+[[lessons.quiz]]
+prompt = "The Central Limit Theorem says the sample mean is approximately Normal:"
+explanation = "The CLT holds regardless of population shape once n is moderately large."
+options = [
+  { text = "For almost any population shape, given large enough n", correct = true },
+  { text = "Only if the population is already Normal" },
+  { text = "Only for proportions" },
+  { text = "Only when n is very small" },
+]
+
+[[lessons.quiz]]
+prompt = "A z-score is computed as:"
+explanation = "Standardising subtracts the mean and divides by the standard deviation."
+options = [
+  { text = "(x minus mu) divided by sigma", correct = true },
+  { text = "(x minus mu) times sigma" },
+  { text = "x divided by sigma" },
+  { text = "mu divided by x" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A case-control study is best described as:"
+explanation = "Case-control studies observe groups defined by outcome; they do not intervene."
+options = [
+  { text = "Observational", correct = true },
+  { text = "Experimental" },
+  { text = "A randomised trial" },
+  { text = "A power calculation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pair correctly matches a measure of centre with a measure of spread?"
+explanation = "The median naturally pairs with the IQR; the mean pairs with the standard deviation."
+options = [
+  { text = "Median with IQR", correct = true },
+  { text = "Mean with IQR" },
+  { text = "Median with standard deviation" },
+  { text = "Mode with variance" },
+]
+
+[[lessons.quiz]]
+prompt = "Bayes' theorem is used to compute:"
+explanation = "Bayes combines the prior and likelihood (via the evidence) into the posterior."
+options = [
+  { text = "A posterior probability from a prior and likelihood", correct = true },
+  { text = "The mean of a sample" },
+  { text = "The variance of a Poisson" },
+  { text = "A confidence interval width" },
+]
+
+[[lessons.quiz]]
+prompt = "The Poisson distribution is a good model for:"
+explanation = "Poisson counts independent rare events over a fixed exposure (mutations, arrivals)."
+options = [
+  { text = "Counts of rare events in a fixed window", correct = true },
+  { text = "Continuous blood pressure" },
+  { text = "The proportion responding to therapy" },
+  { text = "A categorical blood type" },
+]
+
+[[lessons.quiz]]
+prompt = "As sample size n increases, the standard error of the mean:"
+explanation = "Standard error is sigma / sqrt(n), so it shrinks only as the square root of n."
+options = [
+  { text = "Decreases as 1 over the square root of n", correct = true },
+  { text = "Increases linearly with n" },
+  { text = "Stays constant" },
+  { text = "Decreases as 1 over n" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about the Normal distribution is correct?"
+explanation = "By the empirical rule, ~95% of a Normal lies within 2 SD of the mean."
+options = [
+  { text = "About 95% of values lie within two standard deviations of the mean", correct = true },
+  { text = "It is defined only for counts" },
+  { text = "Its mean and median always differ" },
+  { text = "It has no standard deviation" },
+]

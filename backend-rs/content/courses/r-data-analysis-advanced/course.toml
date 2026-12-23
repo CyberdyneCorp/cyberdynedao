@@ -1,0 +1,273 @@
+title = "R & Data Analysis — Advanced"
+description = "Apply R to high-throughput biology with Bioconductor: the core S4 data containers, the RNA-seq differential-expression workflow with DESeq2, multiple-testing correction at genome scale, single-cell analysis, and machine learning on omics data with tidymodels."
+level = "Advanced"
+
+[[lessons]]
+title = "Bioconductor and S4 data containers"
+type = "text"
+duration = "12 min"
+body = "00-bioconductor-and-s4-data-containers.md"
+
+[[lessons]]
+title = "Quiz: Bioconductor and S4 data containers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How are Bioconductor packages installed?"
+explanation = "BiocManager coordinates Bioconductor's versioned releases."
+options = [
+  { text = "With BiocManager::install()", correct = true },
+  { text = "With pip install" },
+  { text = "By copying files manually only" },
+  { text = "They cannot be installed" },
+]
+
+[[lessons.quiz]]
+prompt = "A SummarizedExperiment binds an assay matrix together with:"
+explanation = "The container keeps counts, gene annotation and sample metadata aligned."
+options = [
+  { text = "rowData (feature annotation) and colData (sample metadata)", correct = true },
+  { text = "Only a list of file paths" },
+  { text = "A single p-value" },
+  { text = "Nothing else" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does keeping data and metadata in one S4 object help?"
+explanation = "Coordinated subsetting prevents the sample-swap errors of loose spreadsheets."
+options = [
+  { text = "Subsetting keeps samples and metadata aligned, avoiding mix-ups", correct = true },
+  { text = "It makes the file smaller than a CSV always" },
+  { text = "It removes the need for normalisation" },
+  { text = "It guarantees significance" },
+]
+
+[[lessons]]
+title = "RNA-seq differential expression with DESeq2"
+type = "text"
+duration = "13 min"
+body = "02-rna-seq-differential-expression-with-deseq2.md"
+
+[[lessons]]
+title = "Quiz: RNA-seq differential expression with DESeq2"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "DESeq2 models RNA-seq counts with which distribution?"
+explanation = "Counts are over-dispersed, so DESeq2 uses a negative-binomial GLM."
+options = [
+  { text = "Negative binomial", correct = true },
+  { text = "Normal (Gaussian)" },
+  { text = "Uniform" },
+  { text = "Exponential" },
+]
+
+[[lessons.quiz]]
+prompt = "Size-factor estimation in DESeq2 corrects for:"
+explanation = "Size factors normalise sequencing depth and composition across samples."
+options = [
+  { text = "Differences in library size and composition between samples", correct = true },
+  { text = "Gene length only" },
+  { text = "The number of replicates" },
+  { text = "The colour of the plot" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the Poisson model too tight for RNA-seq counts?"
+explanation = "Poisson forces var = mean; biological counts show var > mean, hence the NB model."
+options = [
+  { text = "Its variance equals the mean, but real counts are over-dispersed", correct = true },
+  { text = "It cannot handle integers" },
+  { text = "It requires continuous data only" },
+  { text = "It ignores the design formula" },
+]
+
+[[lessons]]
+title = "Multiple testing at genome scale"
+type = "text"
+duration = "12 min"
+body = "04-multiple-testing-at-genome-scale.md"
+
+[[lessons]]
+title = "Quiz: Multiple testing at genome scale"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Testing 20,000 genes at alpha = 0.05 with no correction yields roughly:"
+explanation = "0.05 x 20000 = 1000 expected false positives without correction."
+options = [
+  { text = "About 1000 false positives by chance", correct = true },
+  { text = "Zero false positives" },
+  { text = "Exactly one false positive" },
+  { text = "All genes significant" },
+]
+
+[[lessons.quiz]]
+prompt = "Benjamini-Hochberg controls the:"
+explanation = "BH bounds the expected proportion of false positives among the calls."
+options = [
+  { text = "False discovery rate (expected fraction of false positives)", correct = true },
+  { text = "Family-wise error rate" },
+  { text = "Type II error rate exactly" },
+  { text = "Effect size" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with Bonferroni, FDR control is preferred in genomics because it:"
+explanation = "FDR trades a controlled fraction of false positives for much greater power than FWER control."
+options = [
+  { text = "Keeps more power across tens of thousands of tests", correct = true },
+  { text = "Guarantees no false positives at all" },
+  { text = "Requires fewer samples" },
+  { text = "Ignores the p-values" },
+]
+
+[[lessons]]
+title = "Single-cell RNA-seq analysis"
+type = "text"
+duration = "13 min"
+body = "06-single-cell-rna-seq-analysis.md"
+
+[[lessons]]
+title = "Quiz: Single-cell RNA-seq analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A common single-cell QC filter removes cells with:"
+explanation = "Low gene counts and high mito fraction flag empty droplets or dying cells."
+options = [
+  { text = "Very few detected genes or high mitochondrial fraction", correct = true },
+  { text = "Exactly the median number of genes" },
+  { text = "Any expression of housekeeping genes" },
+  { text = "Names starting with a vowel" },
+]
+
+[[lessons.quiz]]
+prompt = "Which step is used to visualise cells in 2-D after PCA?"
+explanation = "Nonlinear embeddings like UMAP/t-SNE place cells in 2-D for visualisation."
+options = [
+  { text = "UMAP or t-SNE", correct = true },
+  { text = "A t-test" },
+  { text = "A pivot_longer call" },
+  { text = "A Bonferroni correction" },
+]
+
+[[lessons.quiz]]
+prompt = "Cell-type identity of a cluster is determined from its:"
+explanation = "Marker genes that are up in a cluster name its cell type."
+options = [
+  { text = "Marker genes (differentially expressed vs other cells)", correct = true },
+  { text = "Total read count alone" },
+  { text = "Alphabetical cluster label" },
+  { text = "Number of principal components" },
+]
+
+[[lessons]]
+title = "Machine learning on omics with tidymodels"
+type = "text"
+duration = "13 min"
+body = "08-machine-learning-on-omics-with-tidymodels.md"
+
+[[lessons]]
+title = "Quiz: Machine learning on omics with tidymodels"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The 'p >> n' regime in omics means:"
+explanation = "Thousands of predictors with few samples make regularisation essential."
+options = [
+  { text = "Far more features than samples, so models easily overfit", correct = true },
+  { text = "More samples than features" },
+  { text = "Exactly equal features and samples" },
+  { text = "No features at all" },
+]
+
+[[lessons.quiz]]
+prompt = "The lasso penalty (L1) is special because it:"
+explanation = "The L1 penalty performs feature selection by zeroing out coefficients."
+options = [
+  { text = "Drives many coefficients to exactly zero, selecting features", correct = true },
+  { text = "Never shrinks coefficients" },
+  { text = "Adds new features automatically" },
+  { text = "Requires a Gaussian response" },
+]
+
+[[lessons.quiz]]
+prompt = "How should model performance be estimated to avoid optimism?"
+explanation = "Held-out folds and a separate test set give an honest performance estimate."
+options = [
+  { text = "Cross-validation on held-out folds, with a final untouched test set", correct = true },
+  { text = "On the same data used to train" },
+  { text = "By picking the lowest training error" },
+  { text = "By the number of features alone" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The workhorse Bioconductor container for assay + metadata is:"
+explanation = "It binds the assay matrix to rowData and colData."
+options = [
+  { text = "SummarizedExperiment", correct = true },
+  { text = "data.frame" },
+  { text = "tibble" },
+  { text = "matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "DESeq2's per-gene effect size is reported as:"
+explanation = "log2 fold change is the effect; the adjusted p-value is the evidence."
+options = [
+  { text = "A log2 fold change", correct = true },
+  { text = "A raw read count" },
+  { text = "A p-value only" },
+  { text = "A size factor" },
+]
+
+[[lessons.quiz]]
+prompt = "p.adjust(p, method = 'BH') controls the:"
+explanation = "BH is the genomics default for FDR control."
+options = [
+  { text = "False discovery rate", correct = true },
+  { text = "Family-wise error rate" },
+  { text = "Mean squared error" },
+  { text = "Library size" },
+]
+
+[[lessons.quiz]]
+prompt = "In single-cell analysis, graph-based clustering (Louvain/Leiden) is used to:"
+explanation = "Shared-nearest-neighbour graphs plus community detection call clusters."
+options = [
+  { text = "Group similar cells into putative cell types", correct = true },
+  { text = "Normalise read depth" },
+  { text = "Render a UMAP" },
+  { text = "Estimate size factors" },
+]
+
+[[lessons.quiz]]
+prompt = "Regularisation in p >> n omics models exists to:"
+explanation = "Penalties control variance when predictors vastly outnumber samples."
+options = [
+  { text = "Reduce overfitting by shrinking or zeroing coefficients", correct = true },
+  { text = "Increase the number of features" },
+  { text = "Remove the need for cross-validation" },
+  { text = "Guarantee a perfect fit on training data" },
+]
+
+[[lessons.quiz]]
+prompt = "As model complexity increases, test error typically:"
+explanation = "Beyond a point, added complexity overfits and test error climbs again."
+options = [
+  { text = "Falls then rises (a U-shaped overfitting curve)", correct = true },
+  { text = "Always decreases monotonically" },
+  { text = "Stays exactly constant" },
+  { text = "Always increases from the start" },
+]

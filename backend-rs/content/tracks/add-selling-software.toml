@@ -1,0 +1,16 @@
+extends = "computer-engineering"
+
+[[modules]]
+slug = "selling-software-in-the-age-of-ai"
+title = "Surviving & Selling Software in the Age of AI"
+category = "Entrepreneurship"
+level = "Beginner"
+duration = "2.5 hr"
+icon = "💰"
+description = "When the cost of building software goes to zero: the coder → developer identity shift, the economics of near-free code, and how to sell what AI can't generate — trust, judgment, outcomes."
+topics = ["Clarity as the New Programming Language", "Economics of Near-Free Code", "What Still Commands a Price", "Selling Outcomes & Trust"]
+courseSlugs = ["selling-software-in-the-age-of-ai"]
+
+[modules.translations.pt-BR]
+title = "Sobrevivendo e Vendendo Software na Era da IA"
+description = "Quando o custo de construir software vai a zero: a mudança de identidade de programador para desenvolvedor, a economia do código quase gratuito e como vender o que a IA não consegue gerar — confiança, julgamento e resultados."

@@ -1,0 +1,314 @@
+title = "Scientific Computing & Linux — Intermediate"
+description = "Turn ad-hoc commands into reliable software: Bash scripting, reproducible Python environments with conda and virtualenv, Git version control, process and resource management, and the package/build tooling that makes an analysis re-runnable by anyone."
+level = "Intermediate"
+
+[[lessons]]
+title = "Bash scripting fundamentals"
+type = "text"
+duration = "11 min"
+body = "00-bash-scripting-fundamentals.md"
+
+[[lessons]]
+title = "Quiz: Bash scripting fundamentals"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does `set -euo pipefail` do?"
+explanation = "It exits on errors, undefined variables and failed pipeline stages."
+options = [
+  { text = "Makes the script fail fast on errors, unset vars and pipe failures", correct = true },
+  { text = "Enables verbose colour output" },
+  { text = "Runs the script in the background" },
+  { text = "Disables all error checking" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the shebang `#!/usr/bin/env bash` for?"
+explanation = "The shebang tells the OS which interpreter to use."
+options = [
+  { text = "It names the interpreter that runs the script", correct = true },
+  { text = "It is a comment ignored by everything" },
+  { text = "It deletes the file after running" },
+  { text = "It sets file permissions" },
+]
+
+[[lessons.quiz]]
+prompt = "Why quote variables like \"$s\" in scripts?"
+explanation = "Unquoted variables word-split on spaces, a common bug."
+options = [
+  { text = "To stop spaces in values from splitting into multiple arguments", correct = true },
+  { text = "To make them uppercase" },
+  { text = "To export them globally" },
+  { text = "Quoting has no effect in Bash" },
+]
+
+[[lessons]]
+title = "Reproducible environments: conda and venv"
+type = "text"
+duration = "11 min"
+body = "02-reproducible-environments-conda-and-venv.md"
+
+[[lessons]]
+title = "Quiz: Reproducible environments: conda and venv"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are isolated environments important in science?"
+explanation = "Pinned dependencies give identical, reproducible numbers."
+options = [
+  { text = "Different package versions can change results; isolation pins them", correct = true },
+  { text = "They make the terminal prettier" },
+  { text = "They speed up the CPU" },
+  { text = "They are required to use SSH" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is conda (with bioconda) common in bioinformatics?"
+explanation = "conda handles compiled tools like samtools, not just Python packages."
+options = [
+  { text = "It installs non-Python tools and their C libraries too", correct = true },
+  { text = "It only installs pure-Python packages" },
+  { text = "It is the system package manager" },
+  { text = "It replaces Git" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command captures pinned Python versions for sharing?"
+explanation = "pip freeze records exact versions to reproduce the env."
+options = [
+  { text = "pip freeze > requirements.txt", correct = true },
+  { text = "pip list --outdated" },
+  { text = "python --version" },
+  { text = "conda clean" },
+]
+
+[[lessons]]
+title = "Version control with Git"
+type = "text"
+duration = "11 min"
+body = "04-version-control-with-git.md"
+
+[[lessons]]
+title = "Quiz: Version control with Git"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a Git commit?"
+explanation = "Commits are snapshots linked into a history graph."
+options = [
+  { text = "A recorded snapshot of the project pointing to its parent", correct = true },
+  { text = "A live copy of the working directory only" },
+  { text = "A backup on a USB drive" },
+  { text = "A remote server" },
+]
+
+[[lessons.quiz]]
+prompt = "What do branches enable?"
+explanation = "Branches isolate work until you merge it back."
+options = [
+  { text = "Developing a feature without disturbing the working version", correct = true },
+  { text = "Deleting the repository history" },
+  { text = "Compressing files" },
+  { text = "Logging into remote servers" },
+]
+
+[[lessons.quiz]]
+prompt = "What belongs in .gitignore for a data project?"
+explanation = "Version the code, not gigabytes of data or outputs."
+options = [
+  { text = "Large data and generated outputs", correct = true },
+  { text = "Your source code" },
+  { text = "The README" },
+  { text = "The commit messages" },
+]
+
+[[lessons]]
+title = "Processes, jobs and resource monitoring"
+type = "text"
+duration = "10 min"
+body = "06-processes-jobs-and-resource-monitoring.md"
+
+[[lessons]]
+title = "Quiz: Processes, jobs and resource monitoring"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What identifies a running process?"
+explanation = "Each process has a numeric PID."
+options = [
+  { text = "Its PID (process id)", correct = true },
+  { text = "Its file extension" },
+  { text = "Its IP address" },
+  { text = "Its permission bits" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the kernel's OOM killer do?"
+explanation = "Out-Of-Memory killer terminates processes under memory pressure."
+options = [
+  { text = "Kills processes when the system runs out of memory", correct = true },
+  { text = "Optimises output ordering" },
+  { text = "Restarts the network" },
+  { text = "Cleans up old files" },
+]
+
+[[lessons.quiz]]
+prompt = "What does appending `&` to a command do?"
+explanation = "& launches the job in the background."
+options = [
+  { text = "Runs it in the background", correct = true },
+  { text = "Forces it to fail" },
+  { text = "Pipes it to another command" },
+  { text = "Redirects its output to a file" },
+]
+
+[[lessons]]
+title = "Scheduling and automation with cron"
+type = "text"
+duration = "9 min"
+body = "08-scheduling-and-automation-with-cron.md"
+
+[[lessons]]
+title = "Quiz: Scheduling and automation with cron"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many time fields does a cron schedule line have?"
+explanation = "Cron uses five time fields then the command."
+options = [
+  { text = "Five (minute, hour, day-of-month, month, day-of-week)", correct = true },
+  { text = "Three" },
+  { text = "Seven" },
+  { text = "One" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must cron scripts use absolute paths and activate their env?"
+explanation = "The cron environment is minimal, so be explicit."
+options = [
+  { text = "Cron runs with a minimal environment and bare PATH", correct = true },
+  { text = "Cron deletes relative paths" },
+  { text = "Absolute paths run faster" },
+  { text = "Cron cannot read variables at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `0 2 * * *` mean?"
+explanation = "Minute 0, hour 2, every day."
+options = [
+  { text = "Run every day at 02:00", correct = true },
+  { text = "Run every 2 minutes" },
+  { text = "Run on the 2nd of every month" },
+  { text = "Run twice a year" },
+]
+
+[[lessons]]
+title = "Package and build tooling"
+type = "text"
+duration = "10 min"
+body = "10-package-and-build-tooling.md"
+
+[[lessons]]
+title = "Quiz: Package and build tooling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does `make` use to decide what to rebuild?"
+explanation = "make tracks dependencies and skips unchanged targets."
+options = [
+  { text = "A dependency graph of targets and prerequisites, rebuilding only what changed", correct = true },
+  { text = "It always rebuilds everything from scratch" },
+  { text = "Random selection" },
+  { text = "The current time of day" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `make -j4` do?"
+explanation = "-j4 runs four compilation jobs in parallel."
+options = [
+  { text = "Builds using 4 parallel jobs", correct = true },
+  { text = "Jumps to target 4" },
+  { text = "Installs 4 packages" },
+  { text = "Limits memory to 4 GB" },
+]
+
+[[lessons.quiz]]
+prompt = "Where do modern Python projects declare their build config?"
+explanation = "pyproject.toml is the standard build/declaration file."
+options = [
+  { text = "pyproject.toml", correct = true },
+  { text = "Makefile" },
+  { text = "requirements.lock only" },
+  { text = ".gitignore" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which habit makes a Bash script fail fast?"
+explanation = "It stops on errors, unset vars and pipe failures."
+options = [
+  { text = "set -euo pipefail", correct = true },
+  { text = "echo everything" },
+  { text = "running as root" },
+  { text = "removing the shebang" },
+]
+
+[[lessons.quiz]]
+prompt = "What does sharing environment.yml accomplish?"
+explanation = "It is a reproducible spec of the conda environment."
+options = [
+  { text = "Lets a collaborator recreate your exact dependency stack", correct = true },
+  { text = "Encrypts the project" },
+  { text = "Speeds up the GPU" },
+  { text = "Submits a cluster job" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command stages a file for the next Git commit?"
+explanation = "git add stages changes for committing."
+options = [
+  { text = "git add file.py", correct = true },
+  { text = "git commit" },
+  { text = "git log" },
+  { text = "git push" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command shows live per-process CPU and memory?"
+explanation = "top/htop give a live process view."
+options = [
+  { text = "top (or htop)", correct = true },
+  { text = "ls -l" },
+  { text = "df -h" },
+  { text = "git status" },
+]
+
+[[lessons.quiz]]
+prompt = "cron is best described as a:"
+explanation = "cron runs commands on a schedule."
+options = [
+  { text = "time-based job scheduler", correct = true },
+  { text = "version control system" },
+  { text = "text editor" },
+  { text = "package manager" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the unifying idea behind make and modern build tools?"
+explanation = "Declarative dependency graphs drive incremental builds and pipelines."
+options = [
+  { text = "A declarative spec: state inputs/outputs and let the tool order and skip work", correct = true },
+  { text = "Always recompile from scratch" },
+  { text = "Avoid dependencies entirely" },
+  { text = "Manual step-by-step execution" },
+]

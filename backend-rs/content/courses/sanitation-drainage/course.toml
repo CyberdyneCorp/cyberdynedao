@@ -1,0 +1,467 @@
+title = "Sanitation & Urban Drainage"
+description = "The infrastructure of public health - water supply, sewage collection and treatment, and sustainable urban drainage to manage stormwater and floods. You walk a city's whole water cycle: captation, treatment and distribution of drinking water; collection and multi-stage treatment of wastewater; sludge and effluent handling; and micro and macro drainage with modern sustainable techniques - with a diagram and a sizing example in every lesson."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What three services does 'basic sanitation' cover in this course?"
+explanation = "The course treats supply, sewage, and drainage as one connected urban water system."
+options = [
+  { text = "Roads, bridges, and tunnels" },
+  { text = "Water supply, sewage collection and treatment, and urban drainage", correct = true },
+  { text = "Electricity, gas, and telecommunications" },
+  { text = "Only drinking water treatment" },
+]
+
+[[lessons.quiz]]
+prompt = "What does each content lesson include?"
+explanation = "Explanation + diagram + a quantitative example + checkpoint quiz is the pattern in every lesson."
+options = [
+  { text = "Only a long historical narrative" },
+  { text = "A direct explanation, a mermaid diagram, and a worked sizing example, followed by a quiz", correct = true },
+  { text = "A quiz only, with no explanation" },
+  { text = "A video with no text" },
+]
+
+[[lessons]]
+title = "Water supply systems"
+type = "text"
+duration = "10 min"
+body = "02-water-supply-systems.md"
+
+[[lessons]]
+title = "Quiz: Water supply systems"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the correct order of the main water supply stages?"
+explanation = "Raw water is captured, transmitted, treated, stored, then distributed to taps."
+options = [
+  { text = "Distribution, treatment, captation, source" },
+  { text = "Captation, adduction, treatment, reservation, distribution", correct = true },
+  { text = "Treatment, captation, distribution, adduction" },
+  { text = "Reservation, source, distribution, treatment" },
+]
+
+[[lessons.quiz]]
+prompt = "The coefficient k1 in water-demand design represents what?"
+explanation = "k1 (typically 1.2) scales the average day to the peak day; k2 (1.5) scales to the peak hour."
+options = [
+  { text = "The pipe roughness" },
+  { text = "The maximum daily demand factor over the yearly average", correct = true },
+  { text = "The population growth rate" },
+  { text = "The chlorine dose" },
+]
+
+[[lessons.quiz]]
+prompt = "Which flow is used to size the distribution network?"
+explanation = "The network must meet the peak-hour demand; treatment and mains use the max-day flow."
+options = [
+  { text = "The average daily flow" },
+  { text = "The maximum hourly flow, Qavg times k1 times k2", correct = true },
+  { text = "The minimum night flow" },
+  { text = "The fire flow only" },
+]
+
+[[lessons]]
+title = "Water distribution network modeling"
+type = "text"
+duration = "11 min"
+body = "04-water-distribution-network-modeling.md"
+
+[[lessons]]
+title = "Quiz: Water distribution network modeling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a hydraulic network model, what are the two conservation laws solved together?"
+explanation = "Flow balances at each node; head loss follows a friction law along each pipe - EPANET iterates both to consistency."
+options = [
+  { text = "Mass of chlorine and mass of fluoride" },
+  { text = "Continuity at each node and energy (head loss) along each pipe", correct = true },
+  { text = "Ohm's law and Kirchhoff's law" },
+  { text = "Momentum and temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Hazen-Williams equation, a higher coefficient C means what?"
+explanation = "C rises with smoothness (new PVC ~150, old iron ~100); higher C gives lower hf."
+options = [
+  { text = "A rougher pipe with more head loss" },
+  { text = "A smoother pipe with less head loss for the same flow", correct = true },
+  { text = "A larger diameter" },
+  { text = "A longer pipe" },
+]
+
+[[lessons.quiz]]
+prompt = "Why keep pipe velocity within roughly 0.6 to 3.0 m/s?"
+explanation = "The velocity window balances self-cleansing against pipe wear and surge - a standard design check."
+options = [
+  { text = "It has no engineering effect" },
+  { text = "Too slow lets sediment settle; too fast causes erosion and water hammer", correct = true },
+  { text = "To make the water colder" },
+  { text = "Only to reduce cost" },
+]
+
+[[lessons]]
+title = "Sewage collection systems"
+type = "text"
+duration = "10 min"
+body = "06-sewage-collection-systems.md"
+
+[[lessons]]
+title = "Quiz: Sewage collection systems"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a sanitary sewer network differ hydraulically from a water distribution network?"
+explanation = "Gravity, part-full flow, converging to the plant is the sewer pattern; supply is pressurized and diverging."
+options = [
+  { text = "Both are pressurized and branch outward" },
+  { text = "Sewers run by gravity, part-full, converging inward; the supply network is pressurized and branches outward", correct = true },
+  { text = "Sewers are always pumped along their whole length" },
+  { text = "There is no difference" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the 'separate system' principle?"
+explanation = "Keeping rain out of the sanitary network prevents the treatment plant from being overwhelmed by storms."
+options = [
+  { text = "Each house has its own treatment plant" },
+  { text = "Sanitary sewage and stormwater are carried in entirely different pipe networks", correct = true },
+  { text = "Men's and women's sewage are separated" },
+  { text = "Treated and raw water share a pipe" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a minimum self-cleansing velocity (about 0.6 m/s) required?"
+explanation = "Below the self-cleansing velocity, solids settle and the sewer silts up; a matching tractive force criterion is also used."
+options = [
+  { text = "To cool the sewage" },
+  { text = "To keep solids in suspension so they do not deposit and clog", correct = true },
+  { text = "To increase the pipe diameter" },
+  { text = "To raise the water table" },
+]
+
+[[lessons]]
+title = "Wastewater treatment processes"
+type = "text"
+duration = "11 min"
+body = "08-wastewater-treatment-processes.md"
+
+[[lessons]]
+title = "Quiz: Wastewater treatment processes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which sequence lists the treatment levels in the correct order?"
+explanation = "Coarse physical (preliminary), settling (primary), biological (secondary), polishing (tertiary)."
+options = [
+  { text = "Secondary, primary, preliminary, tertiary" },
+  { text = "Preliminary, primary, secondary, tertiary", correct = true },
+  { text = "Tertiary, secondary, primary, preliminary" },
+  { text = "Primary, preliminary, tertiary, secondary" },
+]
+
+[[lessons.quiz]]
+prompt = "What does secondary (biological) treatment mainly remove?"
+explanation = "Activated sludge or a UASB reactor uses microbes to consume the organic load, cutting BOD by 85 to 95%."
+options = [
+  { text = "Coarse rags and grit" },
+  { text = "Dissolved and colloidal organic matter, via microorganisms", correct = true },
+  { text = "Only heavy metals" },
+  { text = "Nothing - it is decorative" },
+]
+
+[[lessons.quiz]]
+prompt = "What does BOD measure?"
+explanation = "Biochemical Oxygen Demand is the master indicator of organic load; discharge standards are written around it."
+options = [
+  { text = "The pipe diameter" },
+  { text = "The oxygen microorganisms need to break down the organic matter - the organic pollution load", correct = true },
+  { text = "The chlorine residual" },
+  { text = "The water temperature" },
+]
+
+[[lessons]]
+title = "Sludge and effluent management"
+type = "text"
+duration = "10 min"
+body = "10-sludge-and-effluent-management.md"
+
+[[lessons]]
+title = "Quiz: Sludge and effluent management"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does treating sewage still leave a disposal problem?"
+explanation = "Pollutants are moved and concentrated, not made to vanish; both the liquid and solid outputs need handling."
+options = [
+  { text = "Treatment destroys all matter completely" },
+  { text = "It concentrates pollutants into two streams - treated effluent and sludge - that must themselves be managed", correct = true },
+  { text = "Effluent needs no permit" },
+  { text = "Sludge evaporates on its own" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct order of the sludge processing train?"
+explanation = "Concentrate (thicken), stabilize (digest), remove water (dewater), then dispose or reuse."
+options = [
+  { text = "Dewatering, thickening, digestion, disposal" },
+  { text = "Thickening, digestion/stabilization, dewatering, disposal", correct = true },
+  { text = "Disposal, digestion, thickening, dewatering" },
+  { text = "Digestion, disposal, thickening, dewatering" },
+]
+
+[[lessons.quiz]]
+prompt = "A useful by-product of anaerobic sludge digestion is:"
+explanation = "Anaerobic digestion reduces volatile solids and yields methane-rich biogas usable for energy."
+options = [
+  { text = "Chlorine gas" },
+  { text = "Biogas (methane) that can power the plant", correct = true },
+  { text = "Drinking water" },
+  { text = "Grit" },
+]
+
+[[lessons]]
+title = "Urban micro- and macro-drainage"
+type = "text"
+duration = "11 min"
+body = "12-urban-micro-and-macro-drainage.md"
+
+[[lessons]]
+title = "Quiz: Urban micro- and macro-drainage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes microdrainage from macrodrainage?"
+explanation = "Scale and return period set them apart: streets/inlets/pipes (T~2 to 10 yr) versus channels/rivers/basins (T~25 to 100 yr)."
+options = [
+  { text = "Micro is for sewage, macro is for water supply" },
+  { text = "Micro is the local in-street system for frequent storms; macro is the catchment-scale channel and river system for rarer, larger storms", correct = true },
+  { text = "They are the same thing at different times of day" },
+  { text = "Micro uses pumps, macro never does" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Rational Method Q = C i A / 3.6, what is the coefficient C?"
+explanation = "C is the runoff coefficient; paved surfaces (~0.9) run off far more than lawns (~0.15), so urbanization raises it."
+options = [
+  { text = "The pipe roughness" },
+  { text = "The fraction of rainfall that becomes runoff (0 to 1)", correct = true },
+  { text = "The rainfall duration" },
+  { text = "The channel slope" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does urbanization increase peak stormwater runoff?"
+explanation = "Sealing the ground raises both the runoff coefficient and the speed of concentration, enlarging the flood peak."
+options = [
+  { text = "Rain falls harder over cities" },
+  { text = "Impervious roofs and pavement stop water soaking in, so more runs off, faster", correct = true },
+  { text = "Cities have fewer people" },
+  { text = "Pipes create extra rain" },
+]
+
+[[lessons]]
+title = "Sustainable urban drainage"
+type = "text"
+duration = "10 min"
+body = "14-sustainable-urban-drainage.md"
+
+[[lessons]]
+title = "Quiz: Sustainable urban drainage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the core principle behind SUDS / LID?"
+explanation = "Source control that restores infiltration and storage, rather than rapid conveyance that shifts the flood downstream."
+options = [
+  { text = "Move stormwater away as fast as possible" },
+  { text = "Hold water where it falls, slow it down, and let it soak in, mimicking pre-development hydrology", correct = true },
+  { text = "Pipe all rain directly into rivers" },
+  { text = "Treat stormwater like sewage" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a permeable pavement reduce runoff?"
+explanation = "Porous surface plus a stone sub-base stores and infiltrates the rain at source."
+options = [
+  { text = "It heats the water so it evaporates instantly" },
+  { text = "It lets rain infiltrate through the surface into a stone reservoir below instead of running off", correct = true },
+  { text = "It pumps water uphill" },
+  { text = "It seals the ground more tightly" },
+]
+
+[[lessons.quiz]]
+prompt = "Besides cutting peak flow, what extra benefit do SUDS measures give?"
+explanation = "Water quality, groundwater recharge, and urban cooling are co-benefits of source control."
+options = [
+  { text = "They increase impervious area" },
+  { text = "They treat the water (removing pollutants), recharge groundwater, and cool and green the city", correct = true },
+  { text = "They eliminate the need for any drainage" },
+  { text = "They raise the runoff coefficient" },
+]
+
+[[lessons]]
+title = "Flood modeling and stormwater management plans"
+type = "text"
+duration = "11 min"
+body = "16-flood-modeling-and-stormwater-management-plans.md"
+
+[[lessons]]
+title = "Quiz: Flood modeling and stormwater management plans"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the two coupled parts of a flood model?"
+explanation = "Hydrology produces the hydrograph; hydraulics routes it through pipes, channels, and floodplains (tools like SWMM, HEC-RAS)."
+options = [
+  { text = "Water supply and sewage" },
+  { text = "Hydrology (rainfall to a flow hydrograph) and hydraulics (routing flows to get water depth and extent)", correct = true },
+  { text = "Coagulation and disinfection" },
+  { text = "Thickening and dewatering" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a detention basin reduce downstream flooding?"
+explanation = "Detention flattens the hydrograph: same volume, lower peak, so the receiving channel is not overwhelmed."
+options = [
+  { text = "It makes the total rainfall volume disappear" },
+  { text = "It stores the peak and releases it slowly, cutting the peak flow while total volume is unchanged", correct = true },
+  { text = "It speeds the water downstream faster" },
+  { text = "It treats the water chemically" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Stormwater / Drainage Master Plan typically require of new development?"
+explanation = "Master plans set return periods, map flood risk, protect floodplains, and mandate on-site storage to hold the peak constant."
+options = [
+  { text = "That it pave over all green space" },
+  { text = "On-site detention so the development does not increase the peak flow leaving its lot", correct = true },
+  { text = "That it discharge sewage into the storm drain" },
+  { text = "That it ignore return periods" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "Which flow governs the sizing of a water distribution network?"
+explanation = "The network must satisfy the peak hour; treatment and mains use the max-day flow (k1 only)."
+options = [
+  { text = "The average daily flow" },
+  { text = "The maximum hourly flow (Qavg times k1 times k2)", correct = true },
+  { text = "The minimum night flow" },
+  { text = "The sludge flow" },
+]
+
+[[lessons.quiz]]
+prompt = "In a hydraulic network model, head loss along a pipe is computed with:"
+explanation = "Continuity at nodes plus a friction head-loss law per pipe - what EPANET solves iteratively."
+options = [
+  { text = "Ohm's law" },
+  { text = "A friction equation such as Hazen-Williams or Darcy-Weisbach", correct = true },
+  { text = "The Rational Method" },
+  { text = "Manning's equation for BOD" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are sanitary sewers designed to flow only part-full by gravity?"
+explanation = "Part-full gravity flow ventilates gases and, on the right slope, keeps velocity self-cleansing but below the erosion limit."
+options = [
+  { text = "To save on pipe cost only" },
+  { text = "To keep a ventilated air space above the flow and stay above the self-cleansing velocity", correct = true },
+  { text = "Because they are pressurized" },
+  { text = "To mix in stormwater" },
+]
+
+[[lessons.quiz]]
+prompt = "What does secondary wastewater treatment remove, and how?"
+explanation = "Biological secondary treatment cuts BOD by 85 to 95% after preliminary and primary stages."
+options = [
+  { text = "Grit, using bar screens" },
+  { text = "Dissolved and colloidal organic matter, using microorganisms (activated sludge or a UASB reactor)", correct = true },
+  { text = "Heavy metals, using magnets" },
+  { text = "Nothing measurable" },
+]
+
+[[lessons.quiz]]
+prompt = "Raw domestic sewage has a BOD around 300 mg/L. If the discharge limit is 30 mg/L, roughly what overall removal is needed?"
+explanation = "(300 - 30)/300 = 0.90, so about 90% removal - primary plus secondary treatment."
+options = [
+  { text = "About 10%" },
+  { text = "About 50%" },
+  { text = "About 90%", correct = true },
+  { text = "About 99.9%" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct order of the sludge processing train?"
+explanation = "Concentrate, stabilize, remove water, then landfill or reuse as biosolids."
+options = [
+  { text = "Disposal, dewatering, digestion, thickening" },
+  { text = "Thickening, digestion/stabilization, dewatering, disposal", correct = true },
+  { text = "Digestion, disposal, thickening, dewatering" },
+  { text = "Dewatering, disposal, thickening, digestion" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Rational Method Q = C i A / 3.6, a fully paved catchment versus a grassed one has:"
+explanation = "Impervious paving has C ~0.9 versus lawn ~0.15, so it produces a much larger peak - the core reason urbanization worsens floods."
+options = [
+  { text = "A lower runoff coefficient C" },
+  { text = "A higher runoff coefficient C and thus a larger peak flow", correct = true },
+  { text = "The same C" },
+  { text = "No runoff at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the unifying goal of SUDS / LID / sponge-city drainage?"
+explanation = "Source control restores infiltration and storage, cutting the peak and treating the water instead of shifting the flood downstream."
+options = [
+  { text = "Convey stormwater away as fast as possible" },
+  { text = "Manage stormwater at source - infiltrate, detain, and slowly release - mimicking pre-development hydrology", correct = true },
+  { text = "Combine sewage and stormwater in one pipe" },
+  { text = "Increase impervious cover" },
+]
+
+[[lessons.quiz]]
+prompt = "A detention basin reduces downstream flooding by:"
+explanation = "It flattens the hydrograph - same volume, lower peak - protecting the receiving channel."
+options = [
+  { text = "Removing the rainfall volume entirely" },
+  { text = "Storing the peak and releasing it slowly, so peak flow drops while total volume stays the same", correct = true },
+  { text = "Speeding water to the river" },
+  { text = "Disinfecting the runoff" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does modern practice keep sanitary sewage and stormwater in separate networks?"
+explanation = "The separate system keeps the treatment plant sized for sewage, not for every storm - a foundational sanitation principle."
+options = [
+  { text = "To use more pipe for its own sake" },
+  { text = "So rain does not flood and overwhelm the sewage treatment plant", correct = true },
+  { text = "Because stormwater is more polluted than sewage" },
+  { text = "To mix the two before the river" },
+]

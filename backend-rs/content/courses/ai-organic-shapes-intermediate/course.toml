@@ -1,0 +1,273 @@
+title = "AI-Driven Organic & Biomimetic Shapes — Intermediate"
+description = "The core quantitative methods for generating organic geometry. Covers signed distance fields and constructive modelling, TPMS and lattice mathematics, procedural growth (L-systems, reaction-diffusion, space colonisation), marching cubes and mesh extraction, and an introduction to learned shape representations. Plots, pipeline diagrams and Python/MATLAB code throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Signed distance fields and implicit modelling"
+type = "text"
+duration = "12 min"
+body = "00-signed-distance-fields-and-implicit-modelling.md"
+
+[[lessons]]
+title = "Quiz: Signed distance fields and implicit modelling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Two SDFs are combined into a union by taking the:"
+explanation = "Union is min(f1, f2); intersection is max; subtraction is max(f1, -f2)."
+options = [
+  { text = "minimum of the two fields", correct = true },
+  { text = "maximum of the two fields" },
+  { text = "sum of the two fields" },
+  { text = "product of the two fields" },
+]
+
+[[lessons.quiz]]
+prompt = "A true signed distance field satisfies the eikonal equation, meaning:"
+explanation = "||grad f|| = 1 for a true SDF, so the gradient gives the exact surface normal."
+options = [
+  { text = "the gradient magnitude equals 1 everywhere", correct = true },
+  { text = "the field is always zero" },
+  { text = "the field has no gradient" },
+  { text = "the field equals the colour" },
+]
+
+[[lessons.quiz]]
+prompt = "Increasing the smooth-union parameter k produces:"
+explanation = "Larger k swells a more generous, organic fillet (more mass); small k keeps a sharp seam."
+options = [
+  { text = "a larger fillet, adding material at the junction", correct = true },
+  { text = "a sharper seam" },
+  { text = "no change to the junction" },
+  { text = "a hole in the part" },
+]
+
+[[lessons]]
+title = "TPMS and lattice mathematics"
+type = "text"
+duration = "13 min"
+body = "02-tpms-and-lattice-mathematics.md"
+
+[[lessons]]
+title = "Quiz: TPMS and lattice mathematics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The implicit equation sin(x)cos(y) + sin(y)cos(z) + sin(z)cos(x) = c defines a:"
+explanation = "That is the standard gyroid approximation; Schwarz-P uses cos(x)+cos(y)+cos(z)."
+options = [
+  { text = "gyroid", correct = true },
+  { text = "sphere" },
+  { text = "cube" },
+  { text = "cylinder" },
+]
+
+[[lessons.quiz]]
+prompt = "To make a TPMS lattice denser in high-stress regions you can:"
+explanation = "Spatially varying a (cell size) or t (thickness) grades density, mimicking bone."
+options = [
+  { text = "grade the cell size or thickness offset with position", correct = true },
+  { text = "change only the colour" },
+  { text = "rotate the whole part 90 degrees" },
+  { text = "lower the print temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "A gyroid lattice's stiffness scales with relative density approximately as:"
+explanation = "Gyroids behave close to bending-dominated, E*/Es ~ rho^2."
+options = [
+  { text = "rho squared (bending-dominated)", correct = true },
+  { text = "rho cubed" },
+  { text = "independent of density" },
+  { text = "inversely with density" },
+]
+
+[[lessons]]
+title = "Procedural growth: L-systems and reaction-diffusion"
+type = "text"
+duration = "13 min"
+body = "04-procedural-growth-l-systems-and-reaction-diffusion.md"
+
+[[lessons]]
+title = "Quiz: Procedural growth: L-systems and reaction-diffusion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An L-system generates plant-like geometry by:"
+explanation = "L-systems are grammar rewriting systems interpreted as turtle graphics / branches."
+options = [
+  { text = "rewriting a string of symbols with production rules, then interpreting it", correct = true },
+  { text = "solving a finite-element problem" },
+  { text = "denoising random noise" },
+  { text = "subtracting two SDFs" },
+]
+
+[[lessons.quiz]]
+prompt = "Gray-Scott reaction-diffusion produces:"
+explanation = "Two reacting, diffusing species form Turing spot/stripe patterns seen in animal coats and coral."
+options = [
+  { text = "Turing patterns such as spots and stripes", correct = true },
+  { text = "perfectly straight lines only" },
+  { text = "a uniform field" },
+  { text = "topology-optimised brackets" },
+]
+
+[[lessons.quiz]]
+prompt = "Murray's law for a symmetric bifurcation states that:"
+explanation = "r0^3 = r1^3 + r2^3 minimises pumping cost; symmetric daughters shrink by 2^(-1/3)."
+options = [
+  { text = "the parent radius cubed equals the sum of daughter radii cubed", correct = true },
+  { text = "all radii are equal" },
+  { text = "radius grows with each generation" },
+  { text = "radius is unrelated to branching" },
+]
+
+[[lessons]]
+title = "Marching cubes and mesh extraction"
+type = "text"
+duration = "12 min"
+body = "06-marching-cubes-and-mesh-extraction.md"
+
+[[lessons]]
+title = "Quiz: Marching cubes and mesh extraction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Marching cubes converts a scalar field into a mesh by:"
+explanation = "Each cube's inside/outside corner pattern indexes an edge/triangle lookup table."
+options = [
+  { text = "classifying each cube's 8 corners and looking up triangle patterns", correct = true },
+  { text = "ray-tracing the field for colour" },
+  { text = "solving the heat equation" },
+  { text = "sorting the voxels by value" },
+]
+
+[[lessons.quiz]]
+prompt = "Where on a crossed cube edge is the vertex placed?"
+explanation = "t = (c - f_a)/(f_b - f_a) interpolates the crossing point along the edge."
+options = [
+  { text = "by linear interpolation to where the field equals the isolevel", correct = true },
+  { text = "always at the edge midpoint" },
+  { text = "at a random point" },
+  { text = "at the cube centre" },
+]
+
+[[lessons.quiz]]
+prompt = "Halving the voxel spacing roughly multiplies the triangle count by:"
+explanation = "Triangle count tracks surface area divided by h^2, so halving h quadruples triangles."
+options = [
+  { text = "4 (triangles ~ area / h^2)", correct = true },
+  { text = "2" },
+  { text = "no change" },
+  { text = "8" },
+]
+
+[[lessons]]
+title = "Learned shape representations"
+type = "text"
+duration = "13 min"
+body = "08-learned-shape-representations.md"
+
+[[lessons]]
+title = "Quiz: Learned shape representations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A neural implicit field (e.g. DeepSDF) represents a shape as:"
+explanation = "DeepSDF is an MLP f_theta(p, z) predicting signed distance, queryable at any point."
+options = [
+  { text = "an MLP that outputs SDF or occupancy at any query point", correct = true },
+  { text = "a fixed list of triangles" },
+  { text = "a 2D photograph" },
+  { text = "a G-code program" },
+]
+
+[[lessons.quiz]]
+prompt = "Interpolating between two DeepSDF latent codes produces:"
+explanation = "A continuous latent space lets you interpolate codes to morph smoothly between shapes."
+options = [
+  { text = "a smooth morph between the two shapes", correct = true },
+  { text = "two disconnected shapes" },
+  { text = "random noise" },
+  { text = "a flat plane" },
+]
+
+[[lessons.quiz]]
+prompt = "A key advantage of neural implicit representations is that they are:"
+explanation = "They can be sampled at arbitrary resolution and stored compactly as network weights."
+options = [
+  { text = "resolution-free (query any point) and compact", correct = true },
+  { text = "limited to a single fixed grid size" },
+  { text = "unable to be meshed" },
+  { text = "always larger than voxel grids" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "In SDF modelling, an offset that thickens a shell is implemented by:"
+explanation = "Offsetting the level set by t uniformly grows or shrinks the surface."
+options = [
+  { text = "subtracting a constant from the field, f -> f - t", correct = true },
+  { text = "multiplying the field by t" },
+  { text = "taking the maximum with t" },
+  { text = "squaring the field" },
+]
+
+[[lessons.quiz]]
+prompt = "Which equation approximates a Schwarz-P minimal surface?"
+explanation = "Schwarz-P uses the cosine sum; the sin-cos cyclic sum is the gyroid."
+options = [
+  { text = "cos(x) + cos(y) + cos(z) = c", correct = true },
+  { text = "x^2 + y^2 + z^2 = r^2" },
+  { text = "sin(x)*cos(y) + sin(y)*cos(z) + sin(z)*cos(x) = c" },
+  { text = "x + y + z = c" },
+]
+
+[[lessons.quiz]]
+prompt = "Space-colonisation growth is especially suited to generating:"
+explanation = "Branches grow toward attractor points, producing organic venation-like networks."
+options = [
+  { text = "branching networks like leaf veins or lungs", correct = true },
+  { text = "perfectly smooth spheres" },
+  { text = "flat plates" },
+  { text = "regular cubes" },
+]
+
+[[lessons.quiz]]
+prompt = "Marching cubes outputs a mesh that is, by construction:"
+explanation = "Marching cubes extracts a closed (watertight) triangle isosurface."
+options = [
+  { text = "watertight, suitable for printing", correct = true },
+  { text = "a point cloud only" },
+  { text = "a 2D image" },
+  { text = "a NURBS solid" },
+]
+
+[[lessons.quiz]]
+prompt = "The DeepSDF training loss is typically a clamped L1 between predicted and true:"
+explanation = "It minimises a clamped L1 over sampled SDF values, learning the shape and its latent code."
+options = [
+  { text = "signed distance samples", correct = true },
+  { text = "RGB colours" },
+  { text = "triangle counts" },
+  { text = "print temperatures" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are TPMS lattices attractive for additive manufacturing?"
+explanation = "Near-zero mean curvature means no stress raisers, and they print without internal supports."
+options = [
+  { text = "they are smooth, self-supporting, and have near-zero mean curvature", correct = true },
+  { text = "they have many sharp stress-concentrating corners" },
+  { text = "they cannot be parameterised" },
+  { text = "they require solid infill only" },
+]

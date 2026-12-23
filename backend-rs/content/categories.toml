@@ -1,0 +1,640 @@
+# Built-in categories, parents first, and the rules that give one to a course by its slug.
+# The first rule with an equal slug or a matching prefix wins.
+
+[[categories]]
+slug = "mechanical-engineering"
+name = "Mechanical Engineering"
+icon = "⚙️"
+sort_order = 7
+
+[[categories]]
+slug = "life-sciences"
+name = "Life Sciences"
+icon = "🧬"
+sort_order = 6
+
+[[categories]]
+slug = "programming"
+name = "Programming"
+icon = "🧑‍💻"
+sort_order = 0
+
+[[categories]]
+slug = "software-systems"
+name = "Software & Systems"
+icon = "🧰"
+sort_order = 1
+
+[[categories]]
+slug = "ai-data"
+name = "AI & Data"
+icon = "🧠"
+sort_order = 2
+
+[[categories]]
+slug = "engineering-robotics"
+name = "Engineering & Robotics"
+icon = "🔬"
+sort_order = 4
+
+[[categories]]
+slug = "web3"
+name = "Web3"
+icon = "⛓️"
+sort_order = 5
+
+[[categories]]
+slug = "mechanical-foundations"
+name = "Mechanical Foundations"
+icon = "📐"
+sort_order = 0
+parent = "mechanical-engineering"
+
+[[categories]]
+slug = "mechatronics-robotics"
+name = "Mechatronics & Robotics"
+icon = "🤖"
+sort_order = 1
+parent = "mechanical-engineering"
+
+[[categories]]
+slug = "generative-design-ai"
+name = "Generative Design & AI"
+icon = "✨"
+sort_order = 2
+parent = "mechanical-engineering"
+
+[[categories]]
+slug = "biology-foundations"
+name = "Biology Foundations"
+icon = "🧫"
+sort_order = 0
+parent = "life-sciences"
+
+[[categories]]
+slug = "bioinformatics-omics"
+name = "Bioinformatics & Omics"
+icon = "🧪"
+sort_order = 1
+parent = "life-sciences"
+
+[[categories]]
+slug = "drug-design-ai"
+name = "Drug Design & AI"
+icon = "💊"
+sort_order = 2
+parent = "life-sciences"
+
+[[categories]]
+slug = "foundations"
+name = "Foundations"
+icon = "🎯"
+sort_order = 0
+parent = "programming"
+
+[[categories]]
+slug = "languages"
+name = "Languages"
+icon = "💻"
+sort_order = 1
+parent = "programming"
+
+[[categories]]
+slug = "web-development"
+name = "Web Development"
+icon = "🌍"
+sort_order = 2
+parent = "programming"
+
+[[categories]]
+slug = "algorithms"
+name = "Algorithms"
+icon = "🧮"
+sort_order = 3
+parent = "programming"
+
+[[categories]]
+slug = "software-engineering"
+name = "Software Engineering"
+icon = "🧰"
+sort_order = 0
+parent = "software-systems"
+
+[[categories]]
+slug = "devops"
+name = "DevOps"
+icon = "⚙️"
+sort_order = 1
+parent = "software-systems"
+
+[[categories]]
+slug = "databases"
+name = "Databases"
+icon = "🗄️"
+sort_order = 2
+parent = "software-systems"
+
+[[categories]]
+slug = "operating-systems"
+name = "Operating Systems"
+icon = "🖥️"
+sort_order = 3
+parent = "software-systems"
+
+[[categories]]
+slug = "networking"
+name = "Networking"
+icon = "🌐"
+sort_order = 4
+parent = "software-systems"
+
+[[categories]]
+slug = "system-design"
+name = "System Design"
+icon = "🏗️"
+sort_order = 5
+parent = "software-systems"
+
+[[categories]]
+slug = "distributed-systems"
+name = "Distributed Systems"
+icon = "🕸️"
+sort_order = 6
+parent = "software-systems"
+
+[[categories]]
+slug = "concurrency-parallelism"
+name = "Concurrency & Parallelism"
+icon = "⚡"
+sort_order = 7
+parent = "software-systems"
+
+[[categories]]
+slug = "cybersecurity"
+name = "Cybersecurity"
+icon = "🔒"
+sort_order = 8
+parent = "software-systems"
+
+[[categories]]
+slug = "ai-machine-learning"
+name = "AI / Machine Learning"
+icon = "🧠"
+sort_order = 0
+parent = "ai-data"
+
+[[categories]]
+slug = "data-engineering"
+name = "Data Engineering"
+icon = "🏭"
+sort_order = 1
+parent = "ai-data"
+
+[[categories]]
+slug = "mathematics"
+name = "Mathematics"
+icon = "➗"
+sort_order = 3
+
+[[categories]]
+slug = "physics"
+name = "Physics"
+icon = "⚛️"
+sort_order = 0
+parent = "engineering-robotics"
+
+[[categories]]
+slug = "computer-architecture"
+name = "Computer Architecture"
+icon = "🏛️"
+sort_order = 1
+parent = "engineering-robotics"
+
+[[categories]]
+slug = "electronic-engineering"
+name = "Electronic Engineering"
+icon = "🔌"
+sort_order = 2
+parent = "engineering-robotics"
+
+[[categories]]
+slug = "robotics"
+name = "Robotics"
+icon = "🤖"
+sort_order = 3
+parent = "engineering-robotics"
+
+[[categories]]
+slug = "blockchain"
+name = "Blockchain"
+icon = "⛓️"
+sort_order = 0
+parent = "web3"
+
+[[rules]]
+category = "biology-foundations"
+slugs = [
+  "math-life-sciences",
+  "biostatistics",
+  "physics-life-sciences",
+  "scientific-computing",
+  "general-chemistry",
+  "organic-chemistry",
+  "physical-chemistry",
+  "analytical-chemistry",
+  "cell-biology",
+  "biochemistry",
+  "molecular-biology",
+  "genetics",
+  "microbiology",
+  "physiology",
+  "immunology",
+  "evolution-ecology",
+  "programming-biology-python",
+  "r-data-analysis",
+  "bio-databases",
+  "data-visualization-bio",
+]
+prefixes = [
+  "math-life-sciences-",
+  "biostatistics-",
+  "physics-life-sciences-",
+  "scientific-computing-",
+  "general-chemistry-",
+  "organic-chemistry-",
+  "physical-chemistry-",
+  "analytical-chemistry-",
+  "cell-biology-",
+  "biochemistry-",
+  "molecular-biology-",
+  "genetics-",
+  "microbiology-",
+  "physiology-",
+  "immunology-",
+  "evolution-ecology-",
+  "programming-biology-python-",
+  "r-data-analysis-",
+  "bio-databases-",
+  "data-visualization-bio-",
+]
+
+[[rules]]
+category = "bioinformatics-omics"
+slugs = [
+  "structural-biology",
+  "protein-science",
+  "genomics",
+  "pharmacology",
+  "medicinal-chemistry",
+  "bioinformatics",
+  "sequence-analysis",
+  "phylogenetics",
+  "ngs-analysis",
+  "transcriptomics",
+  "proteomics-metabolomics",
+  "systems-biology",
+  "single-cell-omics",
+]
+prefixes = [
+  "structural-biology-",
+  "protein-science-",
+  "genomics-",
+  "pharmacology-",
+  "medicinal-chemistry-",
+  "bioinformatics-",
+  "sequence-analysis-",
+  "phylogenetics-",
+  "ngs-analysis-",
+  "transcriptomics-",
+  "proteomics-metabolomics-",
+  "systems-biology-",
+  "single-cell-omics-",
+]
+
+[[rules]]
+category = "drug-design-ai"
+slugs = [
+  "molecular-modeling",
+  "molecular-dynamics",
+  "protein-structure-prediction",
+  "cheminformatics",
+  "computer-aided-drug-design",
+  "docking-virtual-screening",
+  "qsar-modeling",
+  "ml-life-sciences",
+  "deep-learning-biology",
+  "ai-drug-discovery",
+  "generative-molecular-design",
+  "target-identification",
+  "admet-prediction",
+  "protein-ligand-binding",
+  "drug-development-regulatory",
+  "reproducible-research",
+  "capstone-ai-drug-design",
+]
+prefixes = [
+  "molecular-modeling-",
+  "molecular-dynamics-",
+  "protein-structure-prediction-",
+  "cheminformatics-",
+  "computer-aided-drug-design-",
+  "docking-virtual-screening-",
+  "qsar-modeling-",
+  "ml-life-sciences-",
+  "deep-learning-biology-",
+  "ai-drug-discovery-",
+  "generative-molecular-design-",
+  "target-identification-",
+  "admet-prediction-",
+  "protein-ligand-binding-",
+  "drug-development-regulatory-",
+  "reproducible-research-",
+  "capstone-ai-drug-design-",
+]
+
+[[rules]]
+category = "mechanical-foundations"
+slugs = [
+  "engineering-statics",
+  "engineering-dynamics",
+  "mechanics-of-materials",
+  "engineering-graphics-cad",
+  "engineering-thermodynamics",
+  "fluid-mechanics",
+  "heat-transfer",
+  "materials-science",
+  "manufacturing-processes",
+  "additive-manufacturing",
+  "machine-design",
+  "kinematics-of-machinery",
+  "mechanical-vibrations",
+]
+prefixes = [
+  "engineering-statics-",
+  "engineering-dynamics-",
+  "mechanics-of-materials-",
+  "engineering-graphics-cad-",
+  "engineering-thermodynamics-",
+  "fluid-mechanics-",
+  "heat-transfer-",
+  "materials-science-",
+  "manufacturing-processes-",
+  "additive-manufacturing-",
+  "machine-design-",
+  "kinematics-of-machinery-",
+  "mechanical-vibrations-",
+]
+
+[[rules]]
+category = "mechatronics-robotics"
+slugs = [
+  "finite-element-analysis",
+  "computational-fluid-dynamics",
+  "multibody-dynamics",
+  "cad-cae-parametric",
+  "mechatronics",
+  "actuators-motion-systems",
+  "hydraulics-pneumatics",
+  "robot-manipulators",
+]
+prefixes = [
+  "finite-element-analysis-",
+  "computational-fluid-dynamics-",
+  "multibody-dynamics-",
+  "cad-cae-parametric-",
+  "mechatronics-",
+  "actuators-motion-systems-",
+  "hydraulics-pneumatics-",
+  "robot-manipulators-",
+]
+
+[[rules]]
+category = "generative-design-ai"
+slugs = [
+  "design-optimization",
+  "topology-optimization",
+  "ml-for-engineering",
+  "generative-design",
+  "ai-organic-shapes",
+  "capstone-generative-mechanical-design",
+]
+prefixes = [
+  "design-optimization-",
+  "topology-optimization-",
+  "ml-for-engineering-",
+  "generative-design-",
+  "ai-organic-shapes-",
+  "capstone-generative-mechanical-design-",
+]
+
+[[rules]]
+category = "foundations"
+slugs = [
+  "algorithms-logic-computing",
+]
+
+[[rules]]
+category = "computer-architecture"
+prefixes = [
+  "comparch-",
+  "sysverilog-",
+]
+
+[[rules]]
+category = "ai-machine-learning"
+prefixes = [
+  "ml-",
+  "transformers",
+]
+
+[[rules]]
+category = "cybersecurity"
+prefixes = [
+  "security-",
+]
+
+[[rules]]
+category = "operating-systems"
+prefixes = [
+  "os-",
+]
+
+[[rules]]
+category = "networking"
+prefixes = [
+  "networking-",
+]
+
+[[rules]]
+category = "system-design"
+prefixes = [
+  "system-design-",
+]
+
+[[rules]]
+category = "distributed-systems"
+prefixes = [
+  "distributed-",
+]
+
+[[rules]]
+category = "web-development"
+prefixes = [
+  "webdev-",
+  "django-",
+  "rails-",
+]
+
+[[rules]]
+category = "data-engineering"
+prefixes = [
+  "dataeng-",
+]
+
+[[rules]]
+category = "concurrency-parallelism"
+prefixes = [
+  "concurrency-",
+]
+
+[[rules]]
+category = "software-engineering"
+prefixes = [
+  "git-",
+  "testing-",
+  "software-quality-",
+  "software-architecture-",
+]
+
+[[rules]]
+category = "foundations"
+prefixes = [
+  "computational-thinking-",
+]
+
+[[rules]]
+category = "languages"
+prefixes = [
+  "c-",
+  "cpp-",
+  "swift-",
+  "go-",
+  "rust-",
+  "javascript-",
+  "typescript-",
+]
+
+[[rules]]
+category = "databases"
+slugs = [
+  "sql-basics",
+  "sql-intermediate",
+  "mongodb",
+  "postgresql",
+]
+
+[[rules]]
+category = "devops"
+prefixes = [
+  "docker-",
+  "kubernetes-",
+  "terraform-",
+  "ansible-",
+]
+
+[[rules]]
+category = "blockchain"
+prefixes = [
+  "blockchain",
+]
+
+[[rules]]
+category = "physics"
+prefixes = [
+  "physics",
+]
+
+[[rules]]
+category = "mathematics"
+prefixes = [
+  "vectorcalc",
+  "statinf",
+  "math",
+  "prob-stats-python-",
+  "stochastic-processes-",
+]
+
+[[rules]]
+category = "robotics"
+prefixes = [
+  "robotics",
+  "aerial-",
+  "mobile-robotics-",
+  "estimation-",
+]
+
+[[rules]]
+category = "algorithms"
+prefixes = [
+  "algorithms",
+]
+
+[[rules]]
+category = "electronic-engineering"
+prefixes = [
+  "electronics-",
+  "analog-ic-",
+  "antennas-",
+  "power-electronics-",
+  "pcb-",
+  "semiconductor-",
+  "embedded-",
+  "signals-",
+  "signal-integrity-",
+  "control-",
+  "dsp-",
+  "rf-comms-",
+  "microwave-",
+  "digital-comms-",
+  "digital-logic-",
+  "fpga-",
+  "electromagnetics-",
+  "emc-",
+  "test-measurement-",
+  "hw-verification-",
+  "vlsi-",
+  "photonics-",
+  "power-systems-",
+  "battery-",
+  "sensors-",
+  "machines-",
+  "circuit-analysis-",
+  "filter-design-",
+  "data-converters-",
+  "rfic-",
+  "coding-theory-",
+  "analog-comms-",
+  "wireless-comms-",
+  "fiber-optics-",
+  "radar-",
+  "image-processing-",
+  "audio-processing-",
+  "adaptive-dsp-",
+  "advanced-control-",
+  "electric-drives-",
+  "high-voltage-",
+  "power-protection-",
+  "smart-grid-",
+  "renewable-ev-",
+]
+
+[[rules]]
+category = "foundations"
+slugs = [
+  "matlab-basics",
+  "python-course",
+]
+prefixes = [
+  "technical-english-",
+  "english-br-",
+]

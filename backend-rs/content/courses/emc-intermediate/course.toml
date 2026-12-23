@@ -1,0 +1,104 @@
+title = "EMC / EMI — Intermediate"
+description = "Controlling emissions and surviving disturbances: how PCBs radiate (loops, harmonics), conducted-emissions filtering, shielding with real apertures, grounding/partitioning, and ESD protection. With runnable loop-emission and LC-filter labs."
+level = "Intermediate"
+
+[[lessons]]
+title = "How PCBs radiate"
+type = "text"
+duration = "11 min"
+body = "00-how-pcbs-radiate.md"
+
+[[lessons]]
+title = "Estimate radiated emission from a loop"
+type = "code"
+duration = "12 min"
+body = "01-estimate-radiated-emission-from-a-loop.md"
+
+[[lessons]]
+title = "Conducted emissions & filtering"
+type = "text"
+duration = "11 min"
+body = "02-conducted-emissions-filtering.md"
+
+[[lessons]]
+title = "LC filter attenuation"
+type = "code"
+duration = "12 min"
+body = "03-lc-filter-attenuation.md"
+
+[[lessons]]
+title = "Shielding in depth"
+type = "text"
+duration = "10 min"
+body = "04-shielding-in-depth.md"
+
+[[lessons]]
+title = "ESD: electrostatic discharge"
+type = "text"
+duration = "10 min"
+body = "05-esd-electrostatic-discharge.md"
+
+[[lessons]]
+title = "Quiz: Emissions, Filtering & ESD"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do a clock's high harmonics often fail radiated emissions before the fundamental?"
+explanation = "The f² law means the 5th/7th harmonic radiates much more than the fundamental for the same loop; shrink loop area and slow edges."
+options = [
+  { text = "Loop radiation scales with frequency² (E ∝ f²·A·I), so higher-frequency harmonics radiate far more efficiently", correct = true },
+  { text = "Harmonics carry more current than the fundamental" },
+  { text = "Low frequencies always fail first" },
+  { text = "Harmonics don't exist" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a common-mode choke used for?"
+explanation = "Wound so DM fields cancel (low impedance to wanted current) but CM current sees high impedance — key for cable/common-mode emissions."
+options = [
+  { text = "Presenting high impedance to common-mode noise (both lines together) while passing differential signal/power", correct = true },
+  { text = "Blocking all current" },
+  { text = "Increasing emissions" },
+  { text = "Shielding light" },
+]
+
+[[lessons.quiz]]
+prompt = "Above an LC low-pass filter's corner frequency, attenuation rolls off at roughly…"
+explanation = "A 2nd-order LC gives ~−40 dB/decade above f_c=1/(2π√(LC)); place f_c below the noise band and above the wanted band."
+options = [
+  { text = "−40 dB/decade (a 2nd-order filter)", correct = true },
+  { text = "0 dB/decade" },
+  { text = "+20 dB/decade" },
+  { text = "−6 dB/octave only, forever flat after" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do many small holes in a shield leak less than one large hole of the same total area?"
+explanation = "A slot radiates based on its longest dimension vs wavelength; keep the max opening ≪ λ/2. A long seam is worse than a round hole."
+options = [
+  { text = "Aperture leakage depends on the longest dimension (slot-antenna effect), not total area — small holes have small max dimension", correct = true },
+  { text = "Small holes have more total area" },
+  { text = "Large holes reflect more" },
+  { text = "Area is all that matters" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the best way to bond a shielded cable to an enclosure for high-frequency shielding?"
+explanation = "A pigtail adds inductance and ruins HF shielding; a 360° bond carries shield current cleanly so the cable doesn't defeat the enclosure."
+options = [
+  { text = "A 360° bond of the shield to the chassis at the entry point", correct = true },
+  { text = "A long pigtail ground wire" },
+  { text = "Leave it floating" },
+  { text = "Connect only the center conductor" },
+]
+
+[[lessons.quiz]]
+prompt = "What's the core strategy for ESD immunity at an exposed port?"
+explanation = "ESD is a fast transient seeking a return path; TVS/clamps at the boundary with short ground paths route it away from the ICs."
+options = [
+  { text = "Provide a safe, low-inductance path (TVS to ground at the connector) that shunts the surge before it reaches sensitive circuitry", correct = true },
+  { text = "Make traces as thin as possible" },
+  { text = "Remove all grounding" },
+  { text = "Slow the system clock" },
+]

@@ -1,0 +1,263 @@
+title = "Algorithms — Greedy, DP & Shortest Paths"
+description = "Design techniques for hard problems: greedy algorithms, dynamic programming, shortest paths (Dijkstra & Bellman-Ford), and the limits of computation (P vs NP). Animated greedy/DP/Dijkstra visuals, with MATLAB and Python code and a runnable Dijkstra lab."
+level = "Advanced"
+
+[[lessons]]
+title = "Greedy algorithms"
+type = "text"
+duration = "12 min"
+body = "00-greedy-algorithms.md"
+
+[[lessons]]
+title = "Quiz: Greedy algorithms"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When is a greedy algorithm provably optimal according to the lesson?"
+explanation = "Greedy is provably optimal only when the problem has the greedy-choice property and optimal substructure."
+options = [
+  { text = "Whenever it runs faster than dynamic programming" },
+  { text = "When the problem has the greedy-choice property and optimal substructure", correct = true },
+  { text = "Only when all inputs are sorted in advance" },
+  { text = "When the problem has overlapping subproblems" },
+]
+
+[[lessons.quiz]]
+prompt = "In activity selection, which greedy rule is optimal?"
+explanation = "The optimal rule is to always take the next activity that finishes earliest, leaving room for more later."
+options = [
+  { text = "Always take the activity that starts earliest" },
+  { text = "Always take the shortest activity" },
+  { text = "Always take the next activity that finishes earliest", correct = true },
+  { text = "Always take the activity with the fewest overlaps" },
+]
+
+[[lessons.quiz]]
+prompt = "On which problems does the lesson say greedy fails, requiring dynamic programming instead?"
+explanation = "Greedy fails on arbitrary coin systems or the 0/1 knapsack, where dynamic programming is needed."
+options = [
+  { text = "Arbitrary coin systems or 0/1 knapsack", correct = true },
+  { text = "Minimum spanning trees built by Kruskal or Prim" },
+  { text = "Huffman coding of symbols" },
+  { text = "Dijkstra shortest paths" },
+]
+
+[[lessons]]
+title = "Dynamic programming"
+type = "text"
+duration = "14 min"
+body = "02-dynamic-programming.md"
+
+[[lessons]]
+title = "Quiz: Dynamic programming"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which two properties must a problem have for dynamic programming to apply?"
+explanation = "DP applies to problems with overlapping subproblems and optimal substructure, solving each subproblem once."
+options = [
+  { text = "Greedy-choice property and non-negative weights" },
+  { text = "Overlapping subproblems and optimal substructure", correct = true },
+  { text = "Polynomial time and bounded recursion depth" },
+  { text = "Sorted input and a single base case" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the two DP styles named in the lesson?"
+explanation = "The two styles are memoization, a top-down cache, and tabulation, a bottom-up fill of a table."
+options = [
+  { text = "Recursion and iteration" },
+  { text = "Memoization (top-down cache) and tabulation (bottom-up fill)", correct = true },
+  { text = "Divide and conquer and backtracking" },
+  { text = "Relaxation and settling" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of these is listed as a famous dynamic programming problem?"
+explanation = "Longest common subsequence (used in diff tools) is listed among the famous DPs."
+options = [
+  { text = "Breadth-first search" },
+  { text = "Activity selection" },
+  { text = "Longest common subsequence", correct = true },
+  { text = "Hashing with key mod m" },
+]
+
+[[lessons]]
+title = "Shortest paths: Dijkstra & Bellman-Ford"
+type = "text"
+duration = "13 min"
+body = "04-shortest-paths-dijkstra-bellman-ford.md"
+
+[[lessons]]
+title = "Quiz: Shortest paths: Dijkstra & Bellman-Ford"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the core operation shared by shortest-path algorithms?"
+explanation = "The core operation is relaxation: if going through u improves the distance to v, update it."
+options = [
+  { text = "Relaxation: update the distance to v if going through u improves it", correct = true },
+  { text = "Partitioning the graph around a pivot node" },
+  { text = "Hashing each node into a bucket" },
+  { text = "Memoizing the distance table top-down" },
+]
+
+[[lessons.quiz]]
+prompt = "What requirement does Dijkstra impose that Bellman-Ford does not?"
+explanation = "Dijkstra needs non-negative weights, while Bellman-Ford handles negative weights and detects negative cycles."
+options = [
+  { text = "The graph must be undirected" },
+  { text = "Edge weights must be non-negative", correct = true },
+  { text = "The graph must contain a negative cycle" },
+  { text = "All edges must have equal weight" },
+]
+
+[[lessons.quiz]]
+prompt = "Which data structure lets Dijkstra repeatedly settle the nearest unsettled node?"
+explanation = "Dijkstra uses a priority queue / heap to repeatedly settle the nearest unsettled node."
+options = [
+  { text = "A hash map" },
+  { text = "A binary search tree" },
+  { text = "A priority queue / heap", correct = true },
+  { text = "A FIFO queue" },
+]
+
+[[lessons]]
+title = "Complexity classes: P, NP & intractability"
+type = "text"
+duration = "12 min"
+body = "06-complexity-classes-p-np-intractability.md"
+
+[[lessons]]
+title = "Quiz: Complexity classes: P, NP & intractability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does the lesson define the class NP?"
+explanation = "NP is the class where a proposed solution can be verified in polynomial time."
+options = [
+  { text = "Problems solvable in polynomial time" },
+  { text = "Problems where a proposed solution can be verified in polynomial time", correct = true },
+  { text = "Problems that require factorial time to solve" },
+  { text = "Problems with no known verification method" },
+]
+
+[[lessons.quiz]]
+prompt = "What is true of NP-complete problems like travelling salesman or SAT?"
+explanation = "NP-complete problems are the hardest in NP; a fast algorithm for one would crack them all."
+options = [
+  { text = "They are the easiest problems in P" },
+  { text = "A fast algorithm for one would crack them all", correct = true },
+  { text = "They can always be solved greedily" },
+  { text = "They are verifiable only in exponential time" },
+]
+
+[[lessons.quiz]]
+prompt = "What practical approaches does the lesson recommend for NP-hard problems?"
+explanation = "In practice we use heuristics, approximation algorithms, and SAT/ILP solvers, trading guaranteed optimality for tractable runtime."
+options = [
+  { text = "Heuristics, approximation algorithms, and solvers like SAT/ILP", correct = true },
+  { text = "Always running brute force over all n items" },
+  { text = "Switching the input to a sorted order" },
+  { text = "Refusing to solve them at all" },
+]
+
+[[lessons]]
+title = "Lab: Dijkstra's shortest paths"
+type = "code"
+duration = "13 min"
+body = "08-lab-dijkstra-s-shortest-paths.md"
+
+[[lessons]]
+title = "Quiz: Lab: Dijkstra's shortest paths"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how is the weighted graph represented?"
+explanation = "The lab stores the graph as an adjacency list: each node maps to a list of (neighbour, weight) pairs."
+options = [
+  { text = "As a matrix of all pairwise distances" },
+  { text = "As an adjacency list mapping each node to a list of (neighbour, weight) pairs", correct = true },
+  { text = "As a binary heap of edges" },
+  { text = "As a flat array indexed by node number" },
+]
+
+[[lessons.quiz]]
+prompt = "What does each iteration of the main loop do after selecting node u?"
+explanation = "Each step settles the nearest unsettled node u (marks it done) and then relaxes its edges."
+options = [
+  { text = "Marks u done, then relaxes its outgoing edges", correct = true },
+  { text = "Removes u from the graph entirely" },
+  { text = "Pushes all of u's neighbours onto a stack" },
+  { text = "Resets every distance back to INF" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lab, what is the settle order produced from start A?"
+explanation = "The lab notes the settle order is A, C, B, D, E, F - by increasing distance from A."
+options = [
+  { text = "A, B, C, D, E, F" },
+  { text = "A, C, B, D, E, F", correct = true },
+  { text = "A, B, D, F, E, C" },
+  { text = "F, E, D, C, B, A" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which design technique solves overlapping subproblems by storing each result once?"
+explanation = "Dynamic programming solves overlapping subproblems once and stores the results, turning exponential recursion into polynomial time."
+options = [
+  { text = "Greedy" },
+  { text = "Dynamic programming", correct = true },
+  { text = "Divide and conquer" },
+  { text = "Brute force" },
+]
+
+[[lessons.quiz]]
+prompt = "Which shortest-path algorithm requires non-negative edge weights?"
+explanation = "Dijkstra requires non-negative weights, whereas Bellman-Ford can handle negative weights."
+options = [
+  { text = "Bellman-Ford" },
+  { text = "Dijkstra", correct = true },
+  { text = "Breadth-first search" },
+  { text = "Floyd-Warshall" },
+]
+
+[[lessons.quiz]]
+prompt = "What greedy rule optimally solves activity selection?"
+explanation = "Choosing the next activity that finishes earliest is the optimal greedy rule for activity selection."
+options = [
+  { text = "Pick the activity that finishes earliest", correct = true },
+  { text = "Pick the longest activity" },
+  { text = "Pick the activity that starts latest" },
+  { text = "Pick the activity with the most overlaps" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the P vs NP question ask?"
+explanation = "P vs NP asks whether every problem whose solution can be verified quickly (NP) can also be solved quickly (P)."
+options = [
+  { text = "Whether every problem can be brute-forced in factorial time" },
+  { text = "Whether problems verifiable in polynomial time can also be solved in polynomial time", correct = true },
+  { text = "Whether greedy always beats dynamic programming" },
+  { text = "Whether Dijkstra is faster than Bellman-Ford" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does brute force fail on NP-hard problems as input size grows?"
+explanation = "Brute force over n items costs O(2^n) or O(n!), which explodes quickly - at n=20, n! already exceeds 10^18."
+options = [
+  { text = "It runs in O(n log n) time" },
+  { text = "It needs O(2^n) or O(n!) operations, a wall hit fast", correct = true },
+  { text = "It always returns the wrong answer" },
+  { text = "It requires non-negative edge weights" },
+]

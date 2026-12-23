@@ -1,0 +1,314 @@
+title = "High-Voltage Engineering — Advanced"
+description = "Modern HV practice: standardised testing under IEC, partial-discharge measurement and diagnostics, gas-insulated switchgear and SF6, HVDC insulation and converter stations, and the insulation of cables, bushings and transformers. Ends with condition monitoring and a worked HV test case study, with diagnostic plots and apparatus diagrams."
+level = "Advanced"
+
+[[lessons]]
+title = "HV testing techniques & standards"
+type = "text"
+duration = "12 min"
+body = "00-hv-testing-techniques-standards.md"
+
+[[lessons]]
+title = "Quiz: HV testing techniques & standards"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "HV type tests follow standards such as:"
+explanation = "International HV test standards (IEC 60060 etc.)."
+options = [
+  { text = "IEC / IEEE", correct = true },
+  { text = "HTTP" },
+  { text = "USB" },
+  { text = "JSON" },
+]
+
+[[lessons.quiz]]
+prompt = "A withstand test confirms insulation:"
+explanation = "Pass = no breakdown at the test level."
+options = [
+  { text = "survives a specified voltage without breakdown", correct = true },
+  { text = "fails immediately" },
+  { text = "heats up" },
+  { text = "changes color" },
+]
+
+[[lessons.quiz]]
+prompt = "Test voltages are usually expressed relative to:"
+explanation = "Multiples of rated voltage."
+options = [
+  { text = "rated/system voltage", correct = true },
+  { text = "ambient temperature" },
+  { text = "the encoder" },
+  { text = "the bus current" },
+]
+
+[[lessons]]
+title = "Partial discharge measurement & diagnostics"
+type = "text"
+duration = "12 min"
+body = "02-partial-discharge-measurement-diagnostics.md"
+
+[[lessons]]
+title = "Quiz: Partial discharge measurement & diagnostics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Partial discharge (PD) is:"
+explanation = "PD bridges only part of the gap."
+options = [
+  { text = "a localized breakdown that does not fully bridge the insulation", correct = true },
+  { text = "a full flashover" },
+  { text = "steady leakage current" },
+  { text = "thermal expansion" },
+]
+
+[[lessons.quiz]]
+prompt = "PD is harmful because it:"
+explanation = "Cumulative damage leads to failure."
+options = [
+  { text = "gradually degrades insulation", correct = true },
+  { text = "improves insulation" },
+  { text = "cools the device" },
+  { text = "adds capacitance" },
+]
+
+[[lessons.quiz]]
+prompt = "PD is commonly detected via:"
+explanation = "PD emits HF pulses, sound, and UHF."
+options = [
+  { text = "high-frequency current/acoustic/UHF sensing", correct = true },
+  { text = "a voltmeter only" },
+  { text = "weight" },
+  { text = "color" },
+]
+
+[[lessons]]
+title = "Gas-insulated switchgear (GIS) & SF6"
+type = "text"
+duration = "12 min"
+body = "04-gas-insulated-switchgear-gis-sf6.md"
+
+[[lessons]]
+title = "Quiz: Gas-insulated switchgear (GIS) & SF6"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "GIS uses SF6 gas because it has:"
+explanation = "SF6 is an excellent insulator/arc quencher."
+options = [
+  { text = "high dielectric strength", correct = true },
+  { text = "low cost only" },
+  { text = "high conductivity" },
+  { text = "no insulating ability" },
+]
+
+[[lessons.quiz]]
+prompt = "A major drawback of SF6 is:"
+explanation = "High global-warming potential drives alternatives."
+options = [
+  { text = "it is a potent greenhouse gas", correct = true },
+  { text = "it conducts electricity" },
+  { text = "it is flammable" },
+  { text = "it is radioactive" },
+]
+
+[[lessons.quiz]]
+prompt = "GIS is favored where:"
+explanation = "Compact and weather-sealed."
+options = [
+  { text = "space is limited / harsh environments", correct = true },
+  { text = "cost is the only factor" },
+  { text = "no insulation needed" },
+  { text = "outdoors only" },
+]
+
+[[lessons]]
+title = "HVDC insulation & converter stations"
+type = "text"
+duration = "12 min"
+body = "06-hvdc-insulation-converter-stations.md"
+
+[[lessons]]
+title = "Quiz: HVDC insulation & converter stations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "HVDC insulation differs from AC because field distribution is governed by:"
+explanation = "DC fields follow resistivity, sensitive to temperature."
+options = [
+  { text = "conductivity (resistive) rather than permittivity", correct = true },
+  { text = "frequency" },
+  { text = "color" },
+  { text = "inductance" },
+]
+
+[[lessons.quiz]]
+prompt = "A converter station's core component is the:"
+explanation = "Converters change AC<->DC."
+options = [
+  { text = "power-electronic converter (LCC/VSC)", correct = true },
+  { text = "a simple transformer only" },
+  { text = "an encoder" },
+  { text = "a fuse" },
+]
+
+[[lessons.quiz]]
+prompt = "HVDC is chosen for:"
+explanation = "Lower losses over long distances."
+options = [
+  { text = "long-distance / submarine bulk transmission", correct = true },
+  { text = "short urban feeders only" },
+  { text = "lighting" },
+  { text = "logic circuits" },
+]
+
+[[lessons]]
+title = "Cable, bushing & transformer insulation"
+type = "text"
+duration = "11 min"
+body = "08-cable-bushing-transformer-insulation.md"
+
+[[lessons]]
+title = "Quiz: Cable, bushing & transformer insulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Modern HV cables commonly use insulation of:"
+explanation = "XLPE is the standard solid dielectric."
+options = [
+  { text = "cross-linked polyethylene (XLPE)", correct = true },
+  { text = "bare air" },
+  { text = "cotton" },
+  { text = "water" },
+]
+
+[[lessons.quiz]]
+prompt = "A bushing's job is to:"
+explanation = "Insulated feedthrough."
+options = [
+  { text = "bring a conductor through a grounded barrier safely", correct = true },
+  { text = "store energy" },
+  { text = "switch current" },
+  { text = "measure speed" },
+]
+
+[[lessons.quiz]]
+prompt = "Transformer insulation health is monitored by:"
+explanation = "DGA detects incipient faults."
+options = [
+  { text = "dissolved gas analysis (DGA) of the oil", correct = true },
+  { text = "paint inspection" },
+  { text = "weighing it" },
+  { text = "listening for music" },
+]
+
+[[lessons]]
+title = "Condition monitoring & a HV test case study"
+type = "text"
+duration = "11 min"
+body = "10-condition-monitoring-a-hv-test-case-study.md"
+
+[[lessons]]
+title = "Quiz: Condition monitoring & a HV test case study"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Condition monitoring aims to:"
+explanation = "Predictive maintenance."
+options = [
+  { text = "detect degradation before failure", correct = true },
+  { text = "wait for failure" },
+  { text = "increase voltage" },
+  { text = "reduce ratings" },
+]
+
+[[lessons.quiz]]
+prompt = "A common online diagnostic is:"
+explanation = "PD trends indicate insulation health."
+options = [
+  { text = "partial-discharge monitoring", correct = true },
+  { text = "repainting" },
+  { text = "manual disconnection" },
+  { text = "guesswork" },
+]
+
+[[lessons.quiz]]
+prompt = "Commissioning tests are performed:"
+explanation = "Verify integrity before service."
+options = [
+  { text = "before energizing new equipment", correct = true },
+  { text = "only after failure" },
+  { text = "never" },
+  { text = "randomly during operation" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "HV tests follow:"
+explanation = "International standards."
+options = [
+  { text = "IEC/IEEE standards", correct = true },
+  { text = "HTTP" },
+  { text = "USB" },
+  { text = "JSON" },
+]
+
+[[lessons.quiz]]
+prompt = "Partial discharge is:"
+explanation = "Does not fully bridge."
+options = [
+  { text = "partial localized breakdown", correct = true },
+  { text = "full flashover" },
+  { text = "steady leakage" },
+  { text = "expansion" },
+]
+
+[[lessons.quiz]]
+prompt = "GIS uses SF6 for its:"
+explanation = "Strong insulator."
+options = [
+  { text = "high dielectric strength", correct = true },
+  { text = "conductivity" },
+  { text = "flammability" },
+  { text = "weight" },
+]
+
+[[lessons.quiz]]
+prompt = "HVDC insulation fields follow:"
+explanation = "Resistive field grading."
+options = [
+  { text = "conductivity (resistive)", correct = true },
+  { text = "permittivity" },
+  { text = "color" },
+  { text = "frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "HV cables use:"
+explanation = "Cross-linked PE."
+options = [
+  { text = "XLPE", correct = true },
+  { text = "bare air" },
+  { text = "cotton" },
+  { text = "water" },
+]
+
+[[lessons.quiz]]
+prompt = "Transformer oil is monitored by:"
+explanation = "DGA."
+options = [
+  { text = "dissolved gas analysis", correct = true },
+  { text = "painting" },
+  { text = "weighing" },
+  { text = "listening" },
+]

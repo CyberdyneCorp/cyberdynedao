@@ -1,0 +1,314 @@
+title = "Information Theory & Coding — Advanced"
+description = "The capacity-approaching frontier: convolutional codes and the trellis, Viterbi decoding, turbo codes and iterative decoding, LDPC codes with belief propagation on the Tanner graph, polar codes, and how all of it lands in 5G, Wi-Fi and storage (soft vs hard decision). Trellis and Tanner-graph diagrams plus BER and capacity-gap plots."
+level = "Advanced"
+
+[[lessons]]
+title = "Convolutional codes & the trellis"
+type = "text"
+duration = "13 min"
+body = "00-convolutional-codes-the-trellis.md"
+
+[[lessons]]
+title = "Quiz: Convolutional codes & the trellis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a convolutional code differ from a block code?"
+explanation = "A convolutional encoder is a finite-state machine with memory, so outputs depend on recent inputs."
+options = [
+  { text = "It has no redundancy" },
+  { text = "It has memory: each output depends on the current and recent past inputs", correct = true },
+  { text = "It works only on whole files at once" },
+  { text = "It can only detect, never correct" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the constraint length K of a convolutional code measure?"
+explanation = "Constraint length K is how many input bits affect each encoder output."
+options = [
+  { text = "The number of parity bits per block" },
+  { text = "How many input bits influence each output", correct = true },
+  { text = "The total length of the message" },
+  { text = "The code's minimum distance" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a path through the trellis represent?"
+explanation = "Every codeword corresponds to a path through the trellis; decoding seeks the best-matching path."
+options = [
+  { text = "A single bit error" },
+  { text = "A possible codeword (sequence of states/outputs)", correct = true },
+  { text = "The parity-check matrix" },
+  { text = "A syndrome value" },
+]
+
+[[lessons]]
+title = "Viterbi decoding"
+type = "text"
+duration = "12 min"
+body = "02-viterbi-decoding.md"
+
+[[lessons]]
+title = "Quiz: Viterbi decoding"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Viterbi algorithm find?"
+explanation = "Viterbi is dynamic programming that finds the maximum-likelihood path without enumerating all of them."
+options = [
+  { text = "A random valid codeword" },
+  { text = "The single most likely path through the trellis (the ML codeword)", correct = true },
+  { text = "Every possible codeword exhaustively" },
+  { text = "The shortest codeword" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Viterbi avoid exponential work?"
+explanation = "By keeping just the best survivor per state at each step, the work stays linear in message length."
+options = [
+  { text = "It ignores most of the received symbols" },
+  { text = "At each state it keeps only the best surviving path (add–compare–select)", correct = true },
+  { text = "It tries paths at random until one fits" },
+  { text = "It decodes only the first bit" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how much coding gain does soft-decision Viterbi buy over hard decision?"
+explanation = "Feeding the decoder analog confidence (soft decision) is worth roughly 2 dB of coding gain."
+options = [
+  { text = "About 2 dB", correct = true },
+  { text = "About 20 dB" },
+  { text = "None at all" },
+  { text = "It is always worse than hard decision" },
+]
+
+[[lessons]]
+title = "Turbo codes & iterative decoding"
+type = "text"
+duration = "12 min"
+body = "04-turbo-codes-iterative-decoding.md"
+
+[[lessons]]
+title = "Quiz: Turbo codes & iterative decoding"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What was remarkable about turbo codes when introduced in 1993?"
+explanation = "Turbo codes closed most of the long-standing gap to the Shannon limit."
+options = [
+  { text = "They needed no redundancy" },
+  { text = "They got within a fraction of a dB of the Shannon limit", correct = true },
+  { text = "They could not be decoded in practice" },
+  { text = "They worked only at very high SNR" },
+]
+
+[[lessons.quiz]]
+prompt = "How do the two decoders in a turbo decoder cooperate?"
+explanation = "Each soft-in/soft-out decoder passes extrinsic LLRs to the other and they iterate until they agree."
+options = [
+  { text = "They vote and take the majority" },
+  { text = "They exchange soft extrinsic information iteratively, each refining the other's prior", correct = true },
+  { text = "Only one decoder is ever used" },
+  { text = "They run independently and never communicate" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the 'turbo cliff'?"
+explanation = "The BER falls sharply near a threshold SNR (the cliff), then flattens into an error floor."
+options = [
+  { text = "A region where the code stops working entirely" },
+  { text = "A steep drop in BER near a threshold SNR, followed by a gentler error floor", correct = true },
+  { text = "The point where the code rate becomes 1" },
+  { text = "A hardware failure mode" },
+]
+
+[[lessons]]
+title = "LDPC codes & belief propagation"
+type = "text"
+duration = "13 min"
+body = "06-ldpc-codes-belief-propagation.md"
+
+[[lessons]]
+title = "Quiz: LDPC codes & belief propagation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What makes a parity-check matrix 'low-density'?"
+explanation = "LDPC codes have a sparse H, which is what makes iterative decoding cheap and effective."
+options = [
+  { text = "It has very few rows" },
+  { text = "It is sparse — only a few 1s per row/column", correct = true },
+  { text = "It contains only zeros" },
+  { text = "It is square" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a Tanner graph?"
+explanation = "The Tanner graph links variable nodes (code bits) to check nodes (parity equations) per the 1s of H."
+options = [
+  { text = "A plot of BER versus SNR" },
+  { text = "A bipartite graph of variable nodes and check nodes linked where H has a 1", correct = true },
+  { text = "The trellis of a convolutional code" },
+  { text = "A Huffman tree" },
+]
+
+[[lessons.quiz]]
+prompt = "How does belief propagation decode an LDPC code?"
+explanation = "The sum–product algorithm passes soft messages between nodes, converging via local updates."
+options = [
+  { text = "By inverting the parity-check matrix" },
+  { text = "Variable and check nodes exchange soft messages (LLRs) along edges and iterate", correct = true },
+  { text = "By trying every codeword in turn" },
+  { text = "By a single matrix multiplication" },
+]
+
+[[lessons]]
+title = "Polar codes & the capacity frontier"
+type = "text"
+duration = "12 min"
+body = "08-polar-codes-the-capacity-frontier.md"
+
+[[lessons]]
+title = "Quiz: Polar codes & the capacity frontier"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is unique about polar codes?"
+explanation = "Polar codes (Arıkan, 2009) are provably capacity-achieving with low-complexity encode/decode."
+options = [
+  { text = "They are the first codes proven to achieve capacity with low complexity", correct = true },
+  { text = "They cannot be decoded" },
+  { text = "They only work at zero rate" },
+  { text = "They require no encoder" },
+]
+
+[[lessons.quiz]]
+prompt = "What is channel polarisation?"
+explanation = "Combining channels recursively makes sub-channels polarise toward capacity 1 or capacity 0."
+options = [
+  { text = "Aligning antenna polarisation" },
+  { text = "Synthesised sub-channels split into nearly perfect and nearly useless ones", correct = true },
+  { text = "Inverting the sign of every bit" },
+  { text = "Doubling the transmit power" },
+]
+
+[[lessons.quiz]]
+prompt = "Where does a polar encoder place the data bits?"
+explanation = "Data goes on the good sub-channels; the bad ones are fixed to known frozen bits."
+options = [
+  { text = "On the useless sub-channels" },
+  { text = "On the good (near-noiseless) sub-channels, freezing the bad ones", correct = true },
+  { text = "Randomly across all sub-channels" },
+  { text = "Only on the parity sub-channels" },
+]
+
+[[lessons]]
+title = "Coding in practice"
+type = "text"
+duration = "12 min"
+body = "10-coding-in-practice.md"
+
+[[lessons]]
+title = "Quiz: Coding in practice"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is code concatenation?"
+explanation = "Concatenation pairs an inner code (e.g. convolutional/LDPC) with an outer code (often RS) for residual cleanup."
+options = [
+  { text = "Using a single code twice in a row" },
+  { text = "An inner code cleans the raw channel and an outer code mops up residual errors", correct = true },
+  { text = "Joining two messages into one" },
+  { text = "Removing all parity bits" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is soft-decision decoding preferred over hard decision?"
+explanation = "Soft decision keeps the channel's confidence rather than quantising early, buying about 2 dB."
+options = [
+  { text = "It is simpler to implement" },
+  { text = "It keeps the analog confidence (LLR), worth roughly 2 dB of gain", correct = true },
+  { text = "It uses fewer bits on the wire" },
+  { text = "It removes the need for any code" },
+]
+
+[[lessons.quiz]]
+prompt = "Which codes does 5G NR use for data versus control channels?"
+explanation = "5G NR uses LDPC on the data channel and polar codes on the control channel."
+options = [
+  { text = "RS for data, Hamming for control" },
+  { text = "LDPC for data, polar for control", correct = true },
+  { text = "Polar for data, turbo for control" },
+  { text = "Repetition codes for both" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Both Viterbi and belief propagation share which underlying idea?"
+explanation = "Viterbi (trellis DP) and BP (message passing on a Tanner graph) both avoid exhaustive search via graph inference."
+options = [
+  { text = "Inverting a large matrix" },
+  { text = "Efficient inference on a graph/trellis rather than brute-force enumeration", correct = true },
+  { text = "Ignoring the channel's soft information" },
+  { text = "Adding redundancy after transmission" },
+]
+
+[[lessons.quiz]]
+prompt = "What do turbo, LDPC and polar codes have in common?"
+explanation = "All three are capacity-approaching (polar provably capacity-achieving), closing the gap classical codes left open."
+options = [
+  { text = "They are all block codes with d_min = 1" },
+  { text = "They approach or achieve channel capacity, unlike classical codes", correct = true },
+  { text = "They cannot use soft information" },
+  { text = "They are only used for compression" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does interleaving appear inside turbo codes as well as in burst-error handling?"
+explanation = "The interleaver decorrelates: in turbo codes it makes the two parity streams independent; against bursts it scatters errors."
+options = [
+  { text = "It compresses the data" },
+  { text = "It decorrelates information — separating parity streams in turbo, and spreading bursts elsewhere", correct = true },
+  { text = "It increases the code rate to 1" },
+  { text = "It replaces the need for any decoder" },
+]
+
+[[lessons.quiz]]
+prompt = "In a concatenated system, what role does the outer Reed–Solomon code typically play?"
+explanation = "The inner code handles the raw channel; the outer RS code corrects the residual (often bursty) errors that remain."
+options = [
+  { text = "It does the initial soft demodulation" },
+  { text = "It cleans up the residual errors that the inner decoder lets through", correct = true },
+  { text = "It compresses the source" },
+  { text = "It generates the carrier signal" },
+]
+
+[[lessons.quiz]]
+prompt = "What does channel polarisation guarantee as the block length grows?"
+explanation = "As N grows, the fraction of near-perfect sub-channels approaches C, so data on them transmits reliably below capacity."
+options = [
+  { text = "Every sub-channel becomes identical" },
+  { text = "The fraction of good sub-channels converges to the channel capacity C", correct = true },
+  { text = "The code rate must drop to zero" },
+  { text = "All sub-channels become useless" },
+]
+
+[[lessons.quiz]]
+prompt = "Across the decades, what is the recurring story of channel coding?"
+explanation = "The field's arc is progressively narrowing the gap to capacity: Hamming/RS, then turbo, then LDPC and polar."
+options = [
+  { text = "Codes have gotten steadily worse" },
+  { text = "Successively closing the gap to the Shannon limit, from Hamming/RS to turbo to LDPC/polar", correct = true },
+  { text = "Abandoning redundancy entirely" },
+  { text = "Replacing capacity with raw transmit power" },
+]

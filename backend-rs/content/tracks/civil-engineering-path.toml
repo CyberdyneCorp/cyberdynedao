@@ -1,0 +1,295 @@
+[[paths]]
+slug = "civil-engineering"
+title = "Civil Engineering"
+description = "A full civil-engineering curriculum, from scientific foundations to the design of structures, geotechnics, water and transportation systems, and construction management - closing with the digital and AI technologies (BIM, digital twins, machine learning, computer vision) reshaping the field."
+moduleSlugs = ["civ-foundations", "civ-computing", "civ-intro", "civ-graphics-bim", "civ-mechanics", "civ-materials", "civ-geotechnics", "civ-structures", "civ-hydraulics", "civ-transportation", "civ-construction", "civ-digital"]
+estimatedTime = "48-60 weeks"
+icon = "🌉"
+
+[paths.translations.pt-BR]
+title = "Engenharia Civil"
+description = "Um curriculo completo de engenharia civil, dos fundamentos cientificos ao projeto de estruturas, geotecnia, sistemas de agua e transportes e gestao de obras - encerrando com as tecnologias digitais e de IA (BIM, gemeos digitais, aprendizado de maquina, visao computacional) que estao transformando a area."
+
+[paths.translations.es]
+title = "Ingenieria Civil"
+description = "Un curriculo completo de ingenieria civil, desde los fundamentos cientificos hasta el diseno de estructuras, geotecnia, sistemas de agua y transporte y gestion de obras - cerrando con las tecnologias digitales y de IA (BIM, gemelos digitales, aprendizaje automatico, vision por computador) que estan transformando el campo."
+
+[paths.translations.fr]
+title = "Genie Civil"
+description = "Un cursus complet de genie civil, des fondements scientifiques a la conception des structures, la geotechnique, les systemes d'eau et de transport et la gestion de chantier - en terminant par les technologies numeriques et d'IA (BIM, jumeaux numeriques, apprentissage automatique, vision par ordinateur) qui transforment le domaine."
+
+[[modules]]
+slug = "civ-foundations"
+title = "Scientific Foundations"
+category = "Civil Engineering"
+level = "Beginner"
+duration = "40 hr"
+icon = "📐"
+description = "The math, physics, chemistry and statistics every civil engineer builds on."
+topics = ["Calculus", "Linear algebra", "Physics", "Chemistry", "Statistics"]
+courseSlugs = ["math-basics", "math-intermediate", "physics-basics", "general-chemistry-basics", "math-probability"]
+
+[modules.translations.pt-BR]
+title = "Fundamentos Cientificos"
+description = "A matematica, fisica, quimica e estatistica que todo engenheiro civil usa."
+
+[modules.translations.es]
+title = "Fundamentos Cientificos"
+description = "Las matematicas, la fisica, la quimica y la estadistica que todo ingeniero civil usa."
+
+[modules.translations.fr]
+title = "Fondements Scientifiques"
+description = "Les mathematiques, la physique, la chimie et les statistiques de base de l'ingenieur civil."
+
+[[modules]]
+slug = "civ-computing"
+title = "Computing and Data for Engineers"
+category = "Civil Engineering"
+level = "Beginner"
+duration = "28 hr"
+icon = "💻"
+description = "Programming, version control and numerical methods for engineering computation."
+topics = ["Python", "Computational thinking", "Git", "Numerical methods"]
+courseSlugs = ["python-course", "computational-thinking-basics", "git-basics", "math-numerical"]
+
+[modules.translations.pt-BR]
+title = "Computacao e Dados para Engenheiros"
+description = "Programacao, controle de versao e metodos numericos para calculo em engenharia."
+
+[modules.translations.es]
+title = "Computacion y Datos para Ingenieros"
+description = "Programacion, control de versiones y metodos numericos para el calculo en ingenieria."
+
+[modules.translations.fr]
+title = "Informatique et Donnees pour Ingenieurs"
+description = "Programmation, gestion de versions et methodes numeriques pour le calcul en ingenierie."
+
+[[modules]]
+slug = "civ-intro"
+title = "Introduction to Civil Engineering"
+category = "Civil Engineering"
+level = "Beginner"
+duration = "8 hr"
+icon = "🏗"
+description = "The profession, the lifecycle of a built asset, regulation, ethics and digital practice."
+topics = ["Profession", "Asset lifecycle", "Ethics", "Digital transformation"]
+courseSlugs = ["intro-civil-engineering"]
+
+[modules.translations.pt-BR]
+title = "Introducao a Engenharia Civil"
+description = "A profissao, o ciclo de vida da obra, regulamentacao, etica e pratica digital."
+
+[modules.translations.es]
+title = "Introduccion a la Ingenieria Civil"
+description = "La profesion, el ciclo de vida de la obra, la regulacion, la etica y la practica digital."
+
+[modules.translations.fr]
+title = "Introduction au Genie Civil"
+description = "La profession, le cycle de vie de l'ouvrage, la reglementation, l'ethique et la pratique numerique."
+
+[[modules]]
+slug = "civ-graphics-bim"
+title = "Graphics, CAD and BIM"
+category = "Civil Engineering"
+level = "Intermediate"
+duration = "20 hr"
+icon = "📐"
+description = "Technical drawing, CAD and Building Information Modeling for civil projects."
+topics = ["Technical drawing", "CAD", "BIM", "IFC"]
+courseSlugs = ["engineering-graphics-cad-basics", "bim-for-civil"]
+
+[modules.translations.pt-BR]
+title = "Desenho, CAD e BIM"
+description = "Desenho tecnico, CAD e Modelagem da Informacao da Construcao em projetos civis."
+
+[modules.translations.es]
+title = "Dibujo, CAD y BIM"
+description = "Dibujo tecnico, CAD y Modelado de Informacion de la Construccion en proyectos civiles."
+
+[modules.translations.fr]
+title = "Dessin, CAO et BIM"
+description = "Dessin technique, CAO et modelisation des donnees du batiment pour les projets civils."
+
+[[modules]]
+slug = "civ-mechanics"
+title = "Engineering Mechanics"
+category = "Civil Engineering"
+level = "Intermediate"
+duration = "36 hr"
+icon = "⚙️"
+description = "Statics and mechanics of materials: forces, stresses, strains and deformations."
+topics = ["Statics", "Mechanics of materials", "Stress and strain"]
+courseSlugs = ["engineering-statics-basics", "engineering-statics-intermediate", "mechanics-of-materials-basics", "mechanics-of-materials-intermediate"]
+
+[modules.translations.pt-BR]
+title = "Mecanica das Estruturas"
+description = "Estatica e resistencia dos materiais: forcas, tensoes, deformacoes."
+
+[modules.translations.es]
+title = "Mecanica Estructural"
+description = "Estatica y resistencia de materiales: fuerzas, tensiones y deformaciones."
+
+[modules.translations.fr]
+title = "Mecanique des Structures"
+description = "Statique et resistance des materiaux : forces, contraintes et deformations."
+
+[[modules]]
+slug = "civ-materials"
+title = "Materials and Concrete Technology"
+category = "Civil Engineering"
+level = "Intermediate"
+duration = "28 hr"
+icon = "🧱"
+description = "Construction materials and the science and practice of concrete."
+topics = ["Materials science", "Construction materials", "Concrete technology"]
+courseSlugs = ["materials-science-basics", "construction-materials", "concrete-technology"]
+
+[modules.translations.pt-BR]
+title = "Materiais e Tecnologia do Concreto"
+description = "Materiais de construcao e a ciencia e pratica do concreto."
+
+[modules.translations.es]
+title = "Materiales y Tecnologia del Hormigon"
+description = "Materiales de construccion y la ciencia y practica del hormigon."
+
+[modules.translations.fr]
+title = "Materiaux et Technologie du Beton"
+description = "Materiaux de construction et science et pratique du beton."
+
+[[modules]]
+slug = "civ-geotechnics"
+title = "Geotechnics"
+category = "Civil Engineering"
+level = "Intermediate"
+duration = "30 hr"
+icon = "🪨"
+description = "Engineering geology, soil mechanics and the design of foundations and retaining works."
+topics = ["Engineering geology", "Soil mechanics", "Foundations", "Retaining structures"]
+courseSlugs = ["engineering-geology", "soil-mechanics", "foundations-retaining"]
+
+[modules.translations.pt-BR]
+title = "Geotecnia"
+description = "Geologia de engenharia, mecanica dos solos e projeto de fundacoes e contencoes."
+
+[modules.translations.es]
+title = "Geotecnia"
+description = "Geologia de ingenieria, mecanica de suelos y diseno de cimentaciones y contenciones."
+
+[modules.translations.fr]
+title = "Geotechnique"
+description = "Geologie de l'ingenieur, mecanique des sols et conception des fondations et soutenements."
+
+[[modules]]
+slug = "civ-structures"
+title = "Structural Engineering"
+category = "Civil Engineering"
+level = "Advanced"
+duration = "44 hr"
+icon = "🌉"
+description = "Structural analysis and the design of reinforced-concrete, steel and timber structures."
+topics = ["Structural analysis", "Reinforced concrete", "Steel and timber", "FEA"]
+courseSlugs = ["structural-analysis", "reinforced-concrete-design", "steel-timber-structures", "finite-element-analysis-basics"]
+
+[modules.translations.pt-BR]
+title = "Engenharia de Estruturas"
+description = "Analise estrutural e projeto de estruturas de concreto armado, aco e madeira."
+
+[modules.translations.es]
+title = "Ingenieria Estructural"
+description = "Analisis estructural y diseno de estructuras de hormigon armado, acero y madera."
+
+[modules.translations.fr]
+title = "Ingenierie des Structures"
+description = "Analyse structurale et conception de structures en beton arme, acier et bois."
+
+[[modules]]
+slug = "civ-hydraulics"
+title = "Hydraulics, Water and Sanitation"
+category = "Civil Engineering"
+level = "Intermediate"
+duration = "40 hr"
+icon = "🚰"
+description = "Fluid mechanics, hydrology, water supply, sanitation, drainage and building systems."
+topics = ["Fluid mechanics", "Hydrology", "Sanitation", "Drainage"]
+courseSlugs = ["fluid-mechanics-basics", "fluid-mechanics-intermediate", "hydrology-water-resources", "sanitation-drainage", "building-hydraulic-systems"]
+
+[modules.translations.pt-BR]
+title = "Hidraulica, Agua e Saneamento"
+description = "Mecanica dos fluidos, hidrologia, abastecimento, saneamento, drenagem e instalacoes prediais."
+
+[modules.translations.es]
+title = "Hidraulica, Agua y Saneamiento"
+description = "Mecanica de fluidos, hidrologia, abastecimiento, saneamiento, drenaje e instalaciones."
+
+[modules.translations.fr]
+title = "Hydraulique, Eau et Assainissement"
+description = "Mecanique des fluides, hydrologie, alimentation, assainissement, drainage et installations."
+
+[[modules]]
+slug = "civ-transportation"
+title = "Surveying, Transportation and Infrastructure"
+category = "Civil Engineering"
+level = "Intermediate"
+duration = "24 hr"
+icon = "🛣"
+description = "Surveying and geoprocessing, highway and pavement design, traffic and mobility."
+topics = ["Surveying", "Geoprocessing", "Highways", "Pavement", "Mobility"]
+courseSlugs = ["surveying-geoprocessing", "highways-pavement-mobility"]
+
+[modules.translations.pt-BR]
+title = "Topografia, Transportes e Infraestrutura"
+description = "Topografia e geoprocessamento, projeto de estradas e pavimentos, trafego e mobilidade."
+
+[modules.translations.es]
+title = "Topografia, Transporte e Infraestructura"
+description = "Topografia y geoprocesamiento, diseno de carreteras y pavimentos, trafico y movilidad."
+
+[modules.translations.fr]
+title = "Topographie, Transports et Infrastructure"
+description = "Topographie et geotraitement, conception routiere et de chaussees, trafic et mobilite."
+
+[[modules]]
+slug = "civ-construction"
+title = "Construction Management and Sustainability"
+category = "Civil Engineering"
+level = "Advanced"
+duration = "24 hr"
+icon = "👷"
+description = "Planning, cost engineering, quality and safety, and sustainable, low-carbon construction."
+topics = ["Planning", "Cost engineering", "Safety", "Sustainability"]
+courseSlugs = ["construction-management-cost", "sustainable-construction"]
+
+[modules.translations.pt-BR]
+title = "Gestao de Obras e Sustentabilidade"
+description = "Planejamento, engenharia de custos, qualidade e seguranca, e construcao sustentavel de baixo carbono."
+
+[modules.translations.es]
+title = "Gestion de Obras y Sostenibilidad"
+description = "Planificacion, ingenieria de costos, calidad y seguridad, y construccion sostenible de bajo carbono."
+
+[modules.translations.fr]
+title = "Gestion de Chantier et Durabilite"
+description = "Planification, ingenierie des couts, qualite et securite, et construction durable bas carbone."
+
+[[modules]]
+slug = "civ-digital"
+title = "Digital and AI in Civil Engineering"
+category = "Civil Engineering"
+level = "Advanced"
+duration = "30 hr"
+icon = "🧠"
+description = "Digital twins, machine learning, computer vision and generative design for infrastructure."
+topics = ["Digital twins", "Machine learning", "Computer vision", "Generative design"]
+courseSlugs = ["digital-twins-ai-construction", "ml-for-engineering-basics", "generative-design-basics", "dataeng-basics"]
+
+[modules.translations.pt-BR]
+title = "Digital e IA na Engenharia Civil"
+description = "Gemeos digitais, aprendizado de maquina, visao computacional e projeto generativo para infraestrutura."
+
+[modules.translations.es]
+title = "Digital e IA en Ingenieria Civil"
+description = "Gemelos digitales, aprendizaje automatico, vision por computador y diseno generativo para infraestructura."
+
+[modules.translations.fr]
+title = "Numerique et IA en Genie Civil"
+description = "Jumeaux numeriques, apprentissage automatique, vision par ordinateur et conception generative pour l'infrastructure."

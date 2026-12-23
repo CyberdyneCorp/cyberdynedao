@@ -1,0 +1,467 @@
+title = "Process Safety Engineering"
+description = "Preventing catastrophic incidents in plants that handle hazardous materials and energy: process safety management, hazard identification and HAZOP, layers of protection analysis, safety instrumented systems and SIL, fire and explosion and ATEX, relief systems and flares, toxic release and dispersion, and building a strong safety culture - with risk matrices, LOPA tables and worked calculations, plus a diagram in every lesson."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does process safety differ from occupational safety?"
+explanation = "A site can have an excellent personal-injury record and still be at high risk of a catastrophic process incident - they are measured and managed separately."
+options = [
+  { text = "They are the same thing measured differently" },
+  { text = "Process safety targets low-frequency high-consequence loss of containment (fires, explosions, toxic releases); occupational safety targets everyday personal injuries", correct = true },
+  { text = "Process safety only applies to office buildings" },
+  { text = "Occupational safety covers explosions and toxic clouds" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the core strategy this course teaches for preventing catastrophe?"
+explanation = "No single barrier is trusted; independent layers of protection are the defining idea of modern process safety."
+options = [
+  { text = "Rely on a single very reliable safety device" },
+  { text = "Train operators to never make mistakes" },
+  { text = "Identify hazards, quantify how bad and how likely, and stack independent protection layers so no single failure is enough", correct = true },
+  { text = "Keep the plant paperwork up to date" },
+]
+
+[[lessons]]
+title = "Process safety management and inherent safety"
+type = "text"
+duration = "11 min"
+body = "02-process-safety-management-and-inherent-safety.md"
+
+[[lessons]]
+title = "Quiz: Process safety management and inherent safety"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which best describes Process Safety Management?"
+explanation = "PSM (OSHA 1910.119, Seveso, CCPS RBPS) is a lifecycle system of elements, not a device or a one-off check."
+options = [
+  { text = "A single relief valve on the main reactor" },
+  { text = "A management system of interlocking elements (hazard analysis, management of change, mechanical integrity, and more) that controls a hazardous process over its life", correct = true },
+  { text = "Personal protective equipment for operators" },
+  { text = "A one-time inspection before startup only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the central idea of inherent safety?"
+explanation = "Inherent safety reduces or removes the hazard itself (minimize, substitute, moderate, simplify) rather than adding protection."
+options = [
+  { text = "Add more alarms and interlocks to a dangerous process" },
+  { text = "Write more detailed operating procedures" },
+  { text = "Make the process less dangerous by design so the hazard is smaller or absent - what you do not have cannot leak", correct = true },
+  { text = "Buy more insurance for the site" },
+]
+
+[[lessons.quiz]]
+prompt = "In the hierarchy of controls, why is an inherent measure preferred over a procedural control?"
+explanation = "Reliability decreases down the hierarchy: inherent and passive measures do not rely on people or active systems working on demand."
+options = [
+  { text = "It is always cheaper to install" },
+  { text = "Procedures are illegal in most plants" },
+  { text = "Inherent measures cannot be defeated or forgotten, while procedural controls depend on a person acting correctly every single time", correct = true },
+  { text = "Procedures cannot be written down" },
+]
+
+[[lessons]]
+title = "Hazard identification and HAZOP"
+type = "text"
+duration = "12 min"
+body = "04-hazard-identification-and-hazop.md"
+
+[[lessons]]
+title = "Quiz: Hazard identification and HAZOP"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What drives the systematic search in a HAZOP study?"
+explanation = "Guide word plus parameter yields a deviation; the team then works out causes, consequences, safeguards and actions."
+options = [
+  { text = "A random selection of past incidents" },
+  { text = "Guide words (NO, MORE, LESS, REVERSE, ...) applied to process parameters at each node to generate deviations", correct = true },
+  { text = "The plant manager's intuition alone" },
+  { text = "A software model that needs no team" },
+]
+
+[[lessons.quiz]]
+prompt = "The guide word REVERSE applied to Flow prompts the team to consider…"
+explanation = "REVERSE + Flow = backflow, which can carry contaminants upstream or over-pressure equipment not rated for it."
+options = [
+  { text = "Higher than normal flow" },
+  { text = "No flow at all" },
+  { text = "Backflow - fluid flowing in the opposite direction into upstream equipment", correct = true },
+  { text = "A change in fluid composition" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is HAZOP alone not sufficient to decide if a risk is acceptable?"
+explanation = "HAZOP finds the scenarios; a semi-quantitative method like LOPA then tests whether protection is enough."
+options = [
+  { text = "Because it is fully automated and untrustworthy" },
+  { text = "It is qualitative - it identifies deviations and consequences but does not quantify likelihood against a tolerable risk target", correct = true },
+  { text = "Because it ignores safeguards entirely" },
+  { text = "Because it can only be used on batch processes" },
+]
+
+[[lessons]]
+title = "Layers of protection analysis (LOPA)"
+type = "text"
+duration = "12 min"
+body = "06-layers-of-protection-analysis-lopa.md"
+
+[[lessons]]
+title = "Quiz: Layers of protection analysis (LOPA)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does LOPA arrive at a mitigated event frequency?"
+explanation = "Mitigated frequency = initiating frequency times the product of the IPL PFDs; compare that to the tolerable frequency. Order-of-magnitude multiplication is the whole method."
+options = [
+  { text = "It adds up the PFDs of every safeguard" },
+  { text = "It multiplies the initiating cause frequency by the probability of failure on demand (PFD) of each independent protection layer", correct = true },
+  { text = "It takes the largest single PFD only" },
+  { text = "It ignores the initiating frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a required property of an Independent Protection Layer?"
+explanation = "Independence is what lets you multiply PFDs; a layer that shares a failure with another cannot be credited separately."
+options = [
+  { text = "It must share components with the initiating cause" },
+  { text = "It must be operated by the same control loop that failed" },
+  { text = "It must be independent of the initiating cause and other layers, effective, and auditable", correct = true },
+  { text = "It must be procedural rather than engineered" },
+]
+
+[[lessons.quiz]]
+prompt = "In the worked example the mitigated frequency was 1e-4/yr against a tolerable 1e-5/yr. What does LOPA conclude?"
+explanation = "The factor-of-10 gap becomes the required risk reduction, which sets the SIL target for the new safety instrumented function."
+options = [
+  { text = "The risk is already tolerable, do nothing" },
+  { text = "There is a 10x shortfall, so add one more IPL giving at least 10x reduction - here a SIL 1 safety function", correct = true },
+  { text = "Remove the relief valve to simplify" },
+  { text = "The plant must be shut down permanently" },
+]
+
+[[lessons]]
+title = "Safety instrumented systems and SIL"
+type = "text"
+duration = "12 min"
+body = "08-safety-instrumented-systems-and-sil.md"
+
+[[lessons]]
+title = "Quiz: Safety instrumented systems and SIL"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the three parts of a Safety Instrumented Function loop?"
+explanation = "A SIF senses the demand, decides, and acts on a final element to reach a safe state."
+options = [
+  { text = "Operator, procedure, and alarm" },
+  { text = "Sensor, logic solver, and final element (for example transmitter, safety PLC, and shutdown valve)", correct = true },
+  { text = "Relief valve, dike, and flare" },
+  { text = "Pump, heat exchanger, and reactor" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must the Safety Instrumented System be independent of the BPCS?"
+explanation = "Shared equipment would mean one failure defeats both control and protection, breaking the LOPA independence assumption."
+options = [
+  { text = "To reduce the cost of instrumentation" },
+  { text = "Because IEC 61511 forbids using any PLCs" },
+  { text = "So a control-system failure that causes the upset cannot also disable the protection - preserving independence", correct = true },
+  { text = "So operators cannot see the alarms" },
+]
+
+[[lessons.quiz]]
+prompt = "A SIF must achieve a PFDavg of about 2e-3 (RRF around 500). Which SIL does that meet?"
+explanation = "PFDavg of 1e-2 to 1e-3 (RRF 100 to 1000) is SIL 2; 2e-3 with RRF about 500 sits squarely in that band."
+options = [
+  { text = "SIL 1" },
+  { text = "SIL 2", correct = true },
+  { text = "SIL 3" },
+  { text = "SIL 4" },
+]
+
+[[lessons]]
+title = "Fire, explosion and ATEX"
+type = "text"
+duration = "12 min"
+body = "10-fire-explosion-and-atex.md"
+
+[[lessons]]
+title = "Quiz: Fire, explosion and ATEX"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A vapor concentration is above its Upper Flammable Limit (UFL). Can it burn as a premixed flame in air?"
+explanation = "Flammability exists only between the LFL and UFL; too lean or too rich will not propagate, but dilution of a rich cloud is dangerous."
+options = [
+  { text = "Yes, richer is always more flammable" },
+  { text = "No - above the UFL the mixture is too rich (too little oxygen) to propagate a flame, though it can become flammable if diluted back into range", correct = true },
+  { text = "Only if the pressure is below atmospheric" },
+  { text = "Only inside a Zone 2 area" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes a BLEVE from a simple pool fire?"
+explanation = "BLEVE = Boiling Liquid Expanding Vapor Explosion: sudden vessel rupture and flashing produce a fireball and blast."
+options = [
+  { text = "A BLEVE produces no heat" },
+  { text = "A BLEVE is the catastrophic failure of a pressurized vessel of liquid above its atmospheric boiling point, flashing to a large fireball, often triggered by an engulfing fire", correct = true },
+  { text = "A BLEVE only happens with non-flammable liquids" },
+  { text = "A pool fire always causes more overpressure" },
+]
+
+[[lessons.quiz]]
+prompt = "What does ATEX / IEC 60079 hazardous area zoning determine?"
+explanation = "Zones classify likelihood of a flammable atmosphere; only certified Ex equipment suited to the zone may be installed."
+options = [
+  { text = "The colour the pipes must be painted" },
+  { text = "The maximum number of operators on site" },
+  { text = "How often a flammable atmosphere is expected in a location (Zone 0/1/2), which sets the ignition-protection rating of equipment allowed there", correct = true },
+  { text = "The tolerable financial loss from a fire" },
+]
+
+[[lessons]]
+title = "Relief systems and flares"
+type = "text"
+duration = "12 min"
+body = "12-relief-systems-and-flares.md"
+
+[[lessons]]
+title = "Quiz: Relief systems and flares"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a pressure relief valve in a process plant?"
+explanation = "A PRV/PSV is the last line of defence for the equipment, sized to API 520/521 for the worst credible overpressure scenario."
+options = [
+  { text = "To control the normal operating flow rate" },
+  { text = "To open at a set pressure and vent excess material to a safe location, protecting equipment from overpressure failure", correct = true },
+  { text = "To measure the temperature of the vessel" },
+  { text = "To ignite the flare pilot" },
+]
+
+[[lessons.quiz]]
+prompt = "When sizing relief, why do you first find the governing scenario?"
+explanation = "Different upsets give different required rates; you size for the largest credible one, commonly the API 521 fire case."
+options = [
+  { text = "Because every scenario needs the same orifice" },
+  { text = "Because the worst-case relieving rate (for example the external fire case) determines the required orifice size", correct = true },
+  { text = "To decide the paint colour of the valve" },
+  { text = "Scenarios are irrelevant to sizing" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a flare system need a knockout drum and continuous purge gas?"
+explanation = "Safe flaring needs liquid removal, a reliable pilot, and purge to exclude air from forming a flammable mix inside the header."
+options = [
+  { text = "To cool the gas below its freezing point" },
+  { text = "The knockout drum removes liquid so burning droplets do not rain out, and purge gas keeps air out of the header to prevent an explosive mixture", correct = true },
+  { text = "To increase the pressure in the relief header" },
+  { text = "They are decorative and not required" },
+]
+
+[[lessons]]
+title = "Toxic release and dispersion"
+type = "text"
+duration = "12 min"
+body = "14-toxic-release-and-dispersion.md"
+
+[[lessons]]
+title = "Quiz: Toxic release and dispersion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the two stages of modelling a toxic release consequence?"
+explanation = "First quantify the release, then predict where it goes and at what concentration."
+options = [
+  { text = "Ignition and combustion" },
+  { text = "The source term (how much escapes and how) and the dispersion (how the cloud spreads and dilutes downwind)", correct = true },
+  { text = "Relief sizing and flare design" },
+  { text = "HAZOP and LOPA" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a stable atmosphere (Pasquill class F, light wind) often give the worst toxic reach?"
+explanation = "Stable, low-wind conditions minimize dilution; unstable sunny conditions (class A) mix and dilute the cloud quickly."
+options = [
+  { text = "It disperses the cloud instantly" },
+  { text = "Little vertical mixing keeps the cloud tight and concentrated, so harmful concentrations extend farther downwind", correct = true },
+  { text = "It converts the gas to a liquid" },
+  { text = "It always ignites the cloud" },
+]
+
+[[lessons.quiz]]
+prompt = "What are ERPG, AEGL and IDLH used for in dispersion analysis?"
+explanation = "These benchmarks define concentrations at which health effects occur, setting the distance to a harmful endpoint."
+options = [
+  { text = "They are wind-speed categories" },
+  { text = "They are types of relief valve" },
+  { text = "They are toxic exposure endpoints - concentration and duration thresholds you compare the predicted cloud against to judge harm", correct = true },
+  { text = "They are flare emission standards" },
+]
+
+[[lessons]]
+title = "Incident investigation and safety culture"
+type = "text"
+duration = "11 min"
+body = "16-incident-investigation-and-safety-culture.md"
+
+[[lessons]]
+title = "Quiz: Incident investigation and safety culture"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the goal of a proper incident investigation?"
+explanation = "Techniques like 5 Whys and fault trees drive past the trigger to root causes; major accidents almost always trace to system and culture failures."
+options = [
+  { text = "To identify which operator to discipline" },
+  { text = "To find the underlying systemic and management root causes, not just the immediate trigger, so the system can be fixed", correct = true },
+  { text = "To close the case as quickly as possible" },
+  { text = "To prove the equipment was faulty" },
+]
+
+[[lessons.quiz]]
+prompt = "What does James Reason's Swiss cheese model illustrate?"
+explanation = "It explains why layered defences work most of the time yet fail catastrophically when weaknesses align - reinforcing the value of independent layers."
+options = [
+  { text = "That one perfect barrier is enough" },
+  { text = "That defences have latent holes, and an accident happens only when holes in multiple layers line up", correct = true },
+  { text = "That cheese should not be stored near reactors" },
+  { text = "That procedures are always the strongest layer" },
+]
+
+[[lessons.quiz]]
+prompt = "Why track leading indicators rather than only lagging ones?"
+explanation = "Waiting for injuries or releases is too late; leading indicators warn while there is still time to act."
+options = [
+  { text = "Leading indicators are cheaper to ignore" },
+  { text = "Lagging indicators are illegal to record" },
+  { text = "Leading indicators (overdue PSV tests, bypassed interlocks) predict trouble before harm occurs, whereas lagging indicators only count harm after the fact", correct = true },
+  { text = "They are the same measurement" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What primarily distinguishes process safety from occupational safety?"
+explanation = "A clean injury record does not mean the catastrophic risk is controlled - they are managed separately."
+options = [
+  { text = "Process safety is only about paperwork" },
+  { text = "Process safety prevents low-frequency high-consequence loss of containment (fires, explosions, toxic releases), not everyday personal injuries", correct = true },
+  { text = "Occupational safety covers reactor runaways" },
+  { text = "There is no real difference" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is the most reliable place to control a hazard in the hierarchy of controls?"
+explanation = "Inherent and passive measures sit at the top; procedures depend on people every time and are weakest."
+options = [
+  { text = "A procedural checklist" },
+  { text = "An active engineered trip" },
+  { text = "An inherent measure that removes or reduces the hazard by design, since it cannot be defeated or forgotten", correct = true },
+  { text = "Extra personal protective equipment" },
+]
+
+[[lessons.quiz]]
+prompt = "In a HAZOP, the guide word MORE applied to Pressure prompts the team to consider…"
+explanation = "MORE + Pressure = overpressure deviation; the team then works out causes, consequences and safeguards."
+options = [
+  { text = "Loss of feed to the unit" },
+  { text = "A contaminant in the stream" },
+  { text = "Overpressure - for example a blocked outlet or a runaway raising pressure beyond the design limit", correct = true },
+  { text = "Backflow into upstream equipment" },
+]
+
+[[lessons.quiz]]
+prompt = "How does LOPA compute whether protection is adequate?"
+explanation = "Any shortfall becomes the required risk reduction, which sets the SIL target for a safety instrumented function. The gap between achieved and tolerable frequency drives the design."
+options = [
+  { text = "It sums the consequences in dollars" },
+  { text = "It multiplies the initiating cause frequency by each independent layer's PFD and compares the result to a tolerable frequency", correct = true },
+  { text = "It counts the number of valves on the P&ID" },
+  { text = "It uses the single worst PFD only" },
+]
+
+[[lessons.quiz]]
+prompt = "A safety instrumented function must achieve PFDavg of 1e-3 to 1e-4 (RRF 1000 to 10000). What SIL is that?"
+explanation = "PFDavg 1e-3 to 1e-4 corresponds to SIL 3; SIL rises as PFDavg falls and risk reduction increases."
+options = [
+  { text = "SIL 1" },
+  { text = "SIL 2" },
+  { text = "SIL 3", correct = true },
+  { text = "SIL 4" },
+]
+
+[[lessons.quiz]]
+prompt = "A flammable vapor concentration must be where, to ignite as a premixed flame in air?"
+explanation = "Only the LFL-to-UFL range is flammable; ATEX zoning keeps ignition sources out of areas where such a cloud can form."
+options = [
+  { text = "Below the Lower Flammable Limit" },
+  { text = "Above the Upper Flammable Limit" },
+  { text = "Between the Lower and Upper Flammable Limits - too lean or too rich will not propagate", correct = true },
+  { text = "At exactly atmospheric pressure only" },
+]
+
+[[lessons.quiz]]
+prompt = "What determines the required orifice size of a pressure relief valve?"
+explanation = "You find the governing scenario, compute the required rate, then size the orifice to ASME VIII and API standards."
+options = [
+  { text = "The colour of the process fluid" },
+  { text = "The worst credible relieving scenario (often the external fire case), which sets the required relief rate per API 520/521", correct = true },
+  { text = "The number of operators on shift" },
+  { text = "The length of the flare header only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a knockout drum placed before a flare stack?"
+explanation = "Liquid carryover to a flare produces burning rain; the knockout drum separates it, alongside purge gas and reliable ignition."
+options = [
+  { text = "To increase the flare's smoke output" },
+  { text = "To remove liquid from the relief stream so burning droplets do not rain out of the flare", correct = true },
+  { text = "To store the relieved gas permanently" },
+  { text = "To measure the wind speed" },
+]
+
+[[lessons.quiz]]
+prompt = "In Gaussian dispersion, why is a stable low-wind night often the worst case for a toxic release?"
+explanation = "Pasquill class F with light wind minimizes dilution; the distance to a toxic endpoint (ERPG/AEGL/IDLH) is greatest."
+options = [
+  { text = "The gas cannot disperse at night ever" },
+  { text = "Little atmospheric mixing keeps the cloud concentrated, so harmful concentrations reach farther downwind", correct = true },
+  { text = "Wind speed does not affect concentration" },
+  { text = "Stable air always ignites the cloud" },
+]
+
+[[lessons.quiz]]
+prompt = "Investigations of Bhopal, Piper Alpha and Texas City most often trace the root cause to…"
+explanation = "The Swiss cheese pattern of aligned latent weaknesses is why safety culture and management systems are treated as core engineering, and why leading indicators are tracked."
+options = [
+  { text = "A single mechanical part that could not be improved" },
+  { text = "Bad luck with no preventable cause" },
+  { text = "Failures of management systems and safety culture (such as weak management of change), not just the last technical trigger", correct = true },
+  { text = "Operators who were simply careless" },
+]

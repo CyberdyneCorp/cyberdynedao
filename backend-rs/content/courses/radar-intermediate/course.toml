@@ -1,0 +1,314 @@
+title = "Radar & Remote Sensing — Intermediate"
+description = "Measuring motion and squeezing performance: the Doppler effect and moving targets, CW & FMCW ranging from beat frequency, pulse compression and the matched filter, range and velocity resolution, the radar equation with clutter, noise and losses, and detection theory (threshold, Pd/Pfa, CFAR). Interactive waveform and spectrum plots throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "The Doppler effect & moving targets"
+type = "text"
+duration = "12 min"
+body = "00-the-doppler-effect-moving-targets.md"
+
+[[lessons]]
+title = "Quiz: The Doppler effect & moving targets"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the round-trip Doppler shift for a radial velocity v at wavelength λ?"
+explanation = "The Doppler shift is 2v/λ; the factor of 2 comes from the two-way path."
+options = [
+  { text = "fd = v/λ" },
+  { text = "fd = 2v/λ", correct = true },
+  { text = "fd = v/(2λ)" },
+  { text = "fd = λ/v" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the factor of 2 appear in the radar Doppler formula?"
+explanation = "The target receives an already-shifted wave and re-radiates it shifted again, doubling the shift on the round trip."
+options = [
+  { text = "Because two antennas are always used" },
+  { text = "Because the moving target both receives a shifted wave and re-radiates a further-shifted one", correct = true },
+  { text = "Because the radar transmits two pulses" },
+  { text = "Because velocity is always measured twice" },
+]
+
+[[lessons.quiz]]
+prompt = "Where does stationary ground clutter appear in the Doppler spectrum?"
+explanation = "Stationary clutter sits at zero Doppler, so a moving target can be separated from it by its nonzero shift."
+options = [
+  { text = "At the highest Doppler frequency" },
+  { text = "At zero Doppler", correct = true },
+  { text = "Spread evenly across all frequencies" },
+  { text = "At the PRF frequency" },
+]
+
+[[lessons]]
+title = "CW & FMCW radar"
+type = "text"
+duration = "12 min"
+body = "02-cw-fmcw-radar.md"
+
+[[lessons]]
+title = "Quiz: CW & FMCW radar"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why can a plain CW radar not measure range?"
+explanation = "An unmodulated CW tone has no time reference, so there is no way to extract the round-trip delay."
+options = [
+  { text = "Because it has no timing marker on its continuous tone", correct = true },
+  { text = "Because its power is too low" },
+  { text = "Because its antenna is too small" },
+  { text = "Because it cannot detect Doppler" },
+]
+
+[[lessons.quiz]]
+prompt = "In FMCW radar, the beat frequency obtained by mixing transmit and echo is proportional to what?"
+explanation = "The delayed echo is offset from the transmit ramp by a beat frequency proportional to range: fb = (2B/cTc)·R."
+options = [
+  { text = "The target's RCS" },
+  { text = "The target's range", correct = true },
+  { text = "The antenna gain" },
+  { text = "The transmit power" },
+]
+
+[[lessons.quiz]]
+prompt = "How does an FMCW radar separate range and velocity for a moving target?"
+explanation = "A moving target adds a Doppler term to the beat; multiple chirps (a fast/slow-time grid) separate range from velocity."
+options = [
+  { text = "It cannot; only range is measurable" },
+  { text = "It uses two or more chirps so the Doppler term can be separated from the range beat", correct = true },
+  { text = "It increases transmit power" },
+  { text = "It narrows the antenna beam" },
+]
+
+[[lessons]]
+title = "Pulse compression & the matched filter"
+type = "text"
+duration = "12 min"
+body = "04-pulse-compression-the-matched-filter.md"
+
+[[lessons]]
+title = "Quiz: Pulse compression & the matched filter"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does pulse compression achieve?"
+explanation = "Transmitting a long chirp and matched-filtering it gives long-pulse energy and short-pulse (bandwidth-set) resolution."
+options = [
+  { text = "The energy of a long pulse with the range resolution of a short one", correct = true },
+  { text = "Higher transmit frequency" },
+  { text = "A narrower antenna beam" },
+  { text = "Elimination of all clutter" },
+]
+
+[[lessons.quiz]]
+prompt = "After pulse compression, what sets the range resolution?"
+explanation = "Compressed range resolution is c/(2B), determined by bandwidth rather than pulse length."
+options = [
+  { text = "The pulse length tau" },
+  { text = "The waveform bandwidth B, via ΔR = c/(2B)", correct = true },
+  { text = "The PRF" },
+  { text = "The antenna aperture" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a transmitted chirp usually windowed (tapered) before the matched filter?"
+explanation = "Windowing trades a slightly wider main lobe for much lower range sidelobes, preventing strong returns from masking weak ones."
+options = [
+  { text = "To increase the transmitted energy" },
+  { text = "To suppress range sidelobes that could mask a weak target near a strong one", correct = true },
+  { text = "To shorten the pulse" },
+  { text = "To raise the PRF" },
+]
+
+[[lessons]]
+title = "Range & velocity resolution"
+type = "text"
+duration = "11 min"
+body = "06-range-velocity-resolution.md"
+
+[[lessons]]
+title = "Quiz: Range & velocity resolution"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Range resolution depends on which waveform property?"
+explanation = "Range resolution is c/(2B); more bandwidth gives finer range cells."
+options = [
+  { text = "Pulse repetition frequency" },
+  { text = "Bandwidth B, via ΔR = c/(2B)", correct = true },
+  { text = "Carrier frequency only" },
+  { text = "Transmit power" },
+]
+
+[[lessons.quiz]]
+prompt = "Velocity (Doppler) resolution depends on which quantity?"
+explanation = "Doppler resolution is 1/Td, so velocity resolution Δv = λ/(2·Td) improves with longer coherent dwell."
+options = [
+  { text = "The coherent dwell time Td, via Δv = λ/(2·Td)", correct = true },
+  { text = "The bandwidth" },
+  { text = "The radar cross-section" },
+  { text = "The antenna sidelobe level" },
+]
+
+[[lessons.quiz]]
+prompt = "What general Fourier principle ties both resolutions together?"
+explanation = "Resolution is the reciprocal of the observation extent: bandwidth for range, dwell time for velocity."
+options = [
+  { text = "Resolution equals the square of the observation extent" },
+  { text = "Resolution is the reciprocal of the observation extent (frequency for range, time for velocity)", correct = true },
+  { text = "Resolution is independent of observation extent" },
+  { text = "Resolution grows linearly with transmit power" },
+]
+
+[[lessons]]
+title = "Clutter, noise & the radar equation with losses"
+type = "text"
+duration = "11 min"
+body = "08-clutter-noise-the-radar-equation-with-losses.md"
+
+[[lessons]]
+title = "Quiz: Clutter, noise & the radar equation with losses"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the loss factor L in the SNR equation collect?"
+explanation = "L lumps together atmospheric attenuation, waveguide/radome, beam-shape, integration and processing losses."
+options = [
+  { text = "Only the target's RCS" },
+  { text = "Atmospheric, hardware, beam-shape, integration and processing losses", correct = true },
+  { text = "Only thermal noise" },
+  { text = "The Doppler shift" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does raising transmit power not help a clutter-limited target?"
+explanation = "Power raises both target and clutter equally, so the signal-to-clutter ratio (not SNR) is unchanged."
+options = [
+  { text = "Because power has no effect on echoes" },
+  { text = "Because more power lifts the target and the clutter together, leaving their ratio unchanged", correct = true },
+  { text = "Because clutter scales as R⁴ and target as R²" },
+  { text = "Because clutter is always at the carrier frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main way radar discriminates a moving target from strong stationary clutter?"
+explanation = "Doppler discrimination filters out the zero-Doppler clutter while passing the moving target's shifted echo."
+options = [
+  { text = "Raising transmit power" },
+  { text = "Doppler filtering, since stationary clutter sits at zero Doppler", correct = true },
+  { text = "Lowering the antenna gain" },
+  { text = "Increasing the pulse length" },
+]
+
+[[lessons]]
+title = "Detection theory: threshold, Pd/Pfa & CFAR"
+type = "text"
+duration = "12 min"
+body = "10-detection-theory-threshold-pd-pfa-cfar.md"
+
+[[lessons]]
+title = "Quiz: Detection theory: threshold, Pd/Pfa & CFAR"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the probability of false alarm Pfa describe?"
+explanation = "Pfa is the probability that noise by itself crosses the threshold and is mistaken for a target."
+options = [
+  { text = "A real target falling below the threshold" },
+  { text = "Noise alone exceeding the detection threshold", correct = true },
+  { text = "The probability the radar is switched off" },
+  { text = "The Doppler shift of clutter" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the consequence of lowering the detection threshold?"
+explanation = "A lower threshold catches more weak targets (higher Pd) but lets more noise through (higher Pfa)."
+options = [
+  { text = "Both Pd and Pfa fall" },
+  { text = "Pd rises but Pfa also rises (more false alarms)", correct = true },
+  { text = "Pd falls and Pfa rises" },
+  { text = "Neither Pd nor Pfa changes" },
+]
+
+[[lessons.quiz]]
+prompt = "What does CFAR processing accomplish?"
+explanation = "CFAR estimates the local background from reference cells and sets an adaptive threshold to hold Pfa constant."
+options = [
+  { text = "It keeps the false-alarm rate constant as the background level varies", correct = true },
+  { text = "It increases the transmit power adaptively" },
+  { text = "It eliminates the need for a threshold" },
+  { text = "It removes the Doppler shift" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A target closing at radial velocity v produces a Doppler shift of:"
+explanation = "The round-trip Doppler shift is 2v/λ, the factor of 2 coming from the two-way geometry."
+options = [
+  { text = "v/λ" },
+  { text = "2v/λ", correct = true },
+  { text = "λ/(2v)" },
+  { text = "v·λ" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is FMCW used instead of plain CW radar?"
+explanation = "FMCW ramps the frequency, so the echo's delay produces a beat frequency proportional to range, which CW cannot provide."
+options = [
+  { text = "FMCW transmits more power" },
+  { text = "Sweeping the frequency provides a timing marker so range can be measured from the beat frequency", correct = true },
+  { text = "FMCW needs no antenna" },
+  { text = "FMCW eliminates Doppler" },
+]
+
+[[lessons.quiz]]
+prompt = "Pulse compression lets a radar simultaneously achieve:"
+explanation = "A long chirp carries energy while the matched filter compresses it to a resolution set by bandwidth (ΔR = c/2B)."
+options = [
+  { text = "Long-pulse energy and short-pulse (bandwidth-set) range resolution", correct = true },
+  { text = "Higher carrier frequency and lower noise" },
+  { text = "A narrower beam and lower PRF" },
+  { text = "Zero clutter and infinite range" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pairing of resolution to its governing quantity is correct?"
+explanation = "Range resolution comes from bandwidth and velocity resolution from coherent dwell time."
+options = [
+  { text = "Range ← dwell time; velocity ← bandwidth" },
+  { text = "Range ← bandwidth (ΔR = c/2B); velocity ← dwell time (Δv = λ/2Td)", correct = true },
+  { text = "Both depend only on transmit power" },
+  { text = "Both depend only on the PRF" },
+]
+
+[[lessons.quiz]]
+prompt = "At short range a target is often clutter-limited rather than noise-limited because:"
+explanation = "Clutter scales as about R² (or less) while target SNR falls as R⁴, so near the radar clutter, not noise, limits detection."
+options = [
+  { text = "Clutter usually grows more slowly with range than the target's R⁴ fall-off, so clutter dominates close in", correct = true },
+  { text = "Thermal noise vanishes at short range" },
+  { text = "The target's RCS becomes negative" },
+  { text = "Doppler shift disappears at short range" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem does CFAR solve in the detection stage?"
+explanation = "CFAR estimates the local noise/clutter from reference cells and adapts the threshold, keeping the false-alarm rate constant."
+options = [
+  { text = "It boosts the transmit power" },
+  { text = "A fixed threshold gives a varying false-alarm rate when background level changes; CFAR adapts to hold Pfa constant", correct = true },
+  { text = "It removes the matched filter" },
+  { text = "It widens the antenna beam" },
+]

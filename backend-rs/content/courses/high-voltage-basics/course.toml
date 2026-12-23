@@ -1,0 +1,314 @@
+title = "High-Voltage Engineering — Basics"
+description = "Why electric power is transmitted at high voltage, the physics of electric fields and dielectric stress, and how insulation breaks down in gases (Paschen's law), liquids and solids. Closes with HV in the real grid and the safety rules — clearances and creepage — that keep people alive, with interactive plots and one-line diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "Why high voltage: transmission efficiency"
+type = "text"
+duration = "10 min"
+body = "00-why-high-voltage-transmission-efficiency.md"
+
+[[lessons]]
+title = "Quiz: Why high voltage: transmission efficiency"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a fixed delivered power, how does line loss change if the transmission voltage is increased ten times?"
+explanation = "Loss is proportional to 1/V², so a ten-times higher voltage cuts the loss by one hundred."
+options = [
+  { text = "It drops to one tenth" },
+  { text = "It drops to one hundredth", correct = true },
+  { text = "It stays the same" },
+  { text = "It increases one hundred times" },
+]
+
+[[lessons.quiz]]
+prompt = "Which expression gives the power lost as heat in a transmission line?"
+explanation = "Line loss is I²R, the resistive heating in the conductors."
+options = [
+  { text = "V times I" },
+  { text = "I squared times R", correct = true },
+  { text = "V squared times R" },
+  { text = "R divided by I squared" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main cost paid for raising the transmission voltage?"
+explanation = "Higher voltage means stronger fields, so more insulation (material or distance) is needed."
+options = [
+  { text = "Higher conductor resistance" },
+  { text = "More insulation, because the electric field is stronger", correct = true },
+  { text = "Lower delivered power" },
+  { text = "Greater line current" },
+]
+
+[[lessons]]
+title = "Electric fields, stress & insulation"
+type = "text"
+duration = "11 min"
+body = "02-electric-fields-stress-insulation.md"
+
+[[lessons]]
+title = "Quiz: Electric fields, stress & insulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What actually causes a dielectric to break down?"
+explanation = "Insulation fails when the field strength (V/m) exceeds the material's breakdown strength, not from voltage alone."
+options = [
+  { text = "The applied voltage alone, regardless of geometry" },
+  { text = "The electric field strength (dielectric stress) exceeding the breakdown strength", correct = true },
+  { text = "The current flowing through it" },
+  { text = "The temperature of the surrounding air" },
+]
+
+[[lessons.quiz]]
+prompt = "For a uniform field between parallel plates a distance d apart at voltage V, the field is:"
+explanation = "In a uniform gap the field is E = V/d."
+options = [
+  { text = "V times d" },
+  { text = "V divided by d", correct = true },
+  { text = "d divided by V" },
+  { text = "V squared divided by d" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a sharp point or thin wire weaken an insulation design?"
+explanation = "Curvature concentrates the field (E ∝ 1/x near the surface), so the peak stress is highest at the conductor."
+options = [
+  { text = "It lowers the breakdown strength of the whole material" },
+  { text = "It concentrates the field, raising the peak stress at the surface", correct = true },
+  { text = "It increases the average field uniformly" },
+  { text = "It reduces the voltage across the gap" },
+]
+
+[[lessons]]
+title = "Breakdown in gases & Paschen's law"
+type = "text"
+duration = "12 min"
+body = "04-breakdown-in-gases-paschen-s-law.md"
+
+[[lessons]]
+title = "Quiz: Breakdown in gases & Paschen's law"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Paschen's law states that the breakdown voltage of a gas gap depends on:"
+explanation = "Paschen's law makes breakdown voltage a function of the product p·d."
+options = [
+  { text = "the gap distance d alone" },
+  { text = "the gas pressure p alone" },
+  { text = "the product of pressure and distance, p·d", correct = true },
+  { text = "the applied current" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the self-sustaining multiplication of electrons that triggers gas breakdown called?"
+explanation = "A free electron knocks out more electrons in collisions, forming a self-sustaining avalanche."
+options = [
+  { text = "An electron avalanche", correct = true },
+  { text = "Dielectric absorption" },
+  { text = "A water tree" },
+  { text = "Thermal runaway" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does breakdown voltage rise again at very small p·d (left of the Paschen minimum)?"
+explanation = "At small p·d there are too few collisions to build an avalanche, so a higher voltage is needed."
+options = [
+  { text = "The gas becomes a perfect conductor" },
+  { text = "Electrons rarely collide with molecules, so an avalanche cannot start", correct = true },
+  { text = "Pressure becomes infinite" },
+  { text = "The field reverses direction" },
+]
+
+[[lessons]]
+title = "Breakdown in liquid & solid dielectrics"
+type = "text"
+duration = "11 min"
+body = "06-breakdown-in-liquid-solid-dielectrics.md"
+
+[[lessons]]
+title = "Quiz: Breakdown in liquid & solid dielectrics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does breakdown in solid dielectrics differ from breakdown in gases?"
+explanation = "Gases recover after a flashover, but breakdown in solids is permanent damage."
+options = [
+  { text = "Solids recover instantly, gases do not" },
+  { text = "Solid breakdown causes permanent damage, while gases recover", correct = true },
+  { text = "Solids never break down" },
+  { text = "Gas breakdown is always permanent" },
+]
+
+[[lessons.quiz]]
+prompt = "What most commonly causes real transformer oil to break down well below its pure strength?"
+explanation = "Moisture, particles and bubbles align with the field and bridge the gap, lowering oil strength."
+options = [
+  { text = "Excess hydrostatic pressure" },
+  { text = "Impurities, moisture and suspended particles bridging the gap", correct = true },
+  { text = "Too low a temperature" },
+  { text = "The colour of the oil" },
+]
+
+[[lessons.quiz]]
+prompt = "What is electrical 'treeing' in a solid dielectric?"
+explanation = "Treeing is the slow growth of conducting 'trees' from partial discharges in voids, an ageing failure mechanism."
+options = [
+  { text = "A repair technique for damaged insulation" },
+  { text = "Partial discharges in voids slowly carving conducting paths until failure", correct = true },
+  { text = "The cooling of the dielectric under load" },
+  { text = "A method of grading the field" },
+]
+
+[[lessons]]
+title = "High voltage in the power grid"
+type = "text"
+duration = "10 min"
+body = "08-high-voltage-in-the-power-grid.md"
+
+[[lessons]]
+title = "Quiz: High voltage in the power grid"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which voltage range is described as EHV (extra-high voltage)?"
+explanation = "EHV covers roughly 345, 400, 500 and 765 kV for bulk transmission."
+options = [
+  { text = "230 V to 400 V" },
+  { text = "11 kV to 33 kV" },
+  { text = "345 kV to 765 kV", correct = true },
+  { text = "under 1 kV" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do EHV lines above about 345 kV use bundled conductors?"
+explanation = "Bundling lowers the surface field, reducing corona noise, interference and loss."
+options = [
+  { text = "To carry direct current" },
+  { text = "To lower the conductor surface field and reduce corona", correct = true },
+  { text = "To increase the line resistance" },
+  { text = "To make the towers shorter" },
+]
+
+[[lessons.quiz]]
+prompt = "What sets each grid voltage level?"
+explanation = "Each level balances lower losses against the higher cost of insulation and corridors."
+options = [
+  { text = "Only the colour code of the cables" },
+  { text = "A trade-off between line losses and the cost of insulation, towers and right-of-way", correct = true },
+  { text = "The frequency of the supply" },
+  { text = "The number of customers" },
+]
+
+[[lessons]]
+title = "Safety, clearances & creepage"
+type = "text"
+duration = "10 min"
+body = "10-safety-clearances-creepage.md"
+
+[[lessons]]
+title = "Quiz: Safety, clearances & creepage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between clearance and creepage?"
+explanation = "Clearance is the shortest path through air; creepage is the shortest path along a solid surface."
+options = [
+  { text = "Clearance is along a surface; creepage is through air" },
+  { text = "Clearance is the shortest distance through air; creepage is along an insulator surface", correct = true },
+  { text = "They are two names for the same distance" },
+  { text = "Clearance applies only to DC, creepage only to AC" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must creepage distance generally be longer than clearance?"
+explanation = "Pollution, salt and moisture on a surface allow tracking, so creepage must exceed clearance, especially in dirty environments."
+options = [
+  { text = "Surfaces collect pollution and moisture that let current track along them", correct = true },
+  { text = "Air is a better insulator than vacuum" },
+  { text = "Surfaces are always at a higher voltage" },
+  { text = "Clearance does not matter outdoors" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct safe sequence before working on a de-energised HV line?"
+explanation = "The rule is isolate, lock-out/tag-out, test for dead, then earth before touching, because stored charge and induction remain dangerous."
+options = [
+  { text = "Touch it first to check it is dead" },
+  { text = "Isolate, lock-out, test for dead, then apply earths", correct = true },
+  { text = "Apply earths only after starting work" },
+  { text = "Energise it briefly to confirm the source" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Why is bulk electric power transmitted at high voltage?"
+explanation = "For fixed power, current is P/V and loss is I²R ∝ 1/V², so raising voltage sharply reduces losses."
+options = [
+  { text = "Because high voltage is safer to touch" },
+  { text = "Because line loss is proportional to 1/V², so higher voltage drastically cuts I²R loss", correct = true },
+  { text = "Because it lowers the conductor resistance" },
+  { text = "Because transformers only work at high voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "What determines whether a dielectric breaks down?"
+explanation = "Breakdown is governed by field strength (dielectric stress) exceeding E_b, concentrated at the weakest point."
+options = [
+  { text = "The applied voltage alone" },
+  { text = "The peak electric field strength exceeding the material's breakdown strength", correct = true },
+  { text = "The colour of the insulator" },
+  { text = "The frequency of the supply only" },
+]
+
+[[lessons.quiz]]
+prompt = "Paschen's law expresses the breakdown voltage of a gas gap as a function of:"
+explanation = "Paschen's law is V_b = f(p·d), and the curve has a minimum below which voltage rises again."
+options = [
+  { text = "distance only" },
+  { text = "the product of pressure and distance, p·d, with a characteristic minimum", correct = true },
+  { text = "current only" },
+  { text = "temperature only" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about breakdown in liquids and solids is correct?"
+explanation = "Solid breakdown is permanent damage; partial discharges in voids cause treeing that ages insulation toward failure."
+options = [
+  { text = "Both recover fully like gases after a flashover" },
+  { text = "Solid breakdown is permanent, and treeing from void discharges ages solids over time", correct = true },
+  { text = "Liquids are immune to moisture and particles" },
+  { text = "Solids fail only from the colour of the material" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is an example of an EHV transmission voltage?"
+explanation = "EHV levels are around 345 to 765 kV; 400 kV is a typical example."
+options = [
+  { text = "230 V" },
+  { text = "11 kV" },
+  { text = "400 kV", correct = true },
+  { text = "48 V" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does creepage distance usually need to exceed clearance?"
+explanation = "Contaminated, moist surfaces permit tracking, so the surface path (creepage) must be longer than the air path (clearance)."
+options = [
+  { text = "Because air conducts better than the insulator surface" },
+  { text = "Because surface pollution and moisture allow current to track along the insulator", correct = true },
+  { text = "Because clearance is irrelevant indoors" },
+  { text = "Because creepage applies only to DC" },
+]

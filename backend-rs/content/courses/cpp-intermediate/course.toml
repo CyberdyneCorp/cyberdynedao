@@ -1,0 +1,181 @@
+title = "Modern C++ — Intermediate"
+description = "The C++ that separates beginners from pros: RAII and ownership, smart pointers and move semantics, and templates with the STL."
+level = "Intermediate"
+
+[[lessons]]
+title = "Memory & RAII"
+type = "text"
+duration = "9 min"
+body = "00-memory-raii.md"
+
+[[lessons]]
+title = "Quiz: Memory & RAII"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does RAII (Resource Acquisition Is Initialization) tie a resource's lifetime to?"
+explanation = "RAII ties a resource's lifetime to an object's scope so its destructor frees it automatically, even when exceptions fire."
+options = [
+  { text = "The lifetime of the program" },
+  { text = "An object's scope, so the destructor frees it automatically", correct = true },
+  { text = "A manual call to delete at program exit" },
+  { text = "The garbage collector's next cycle" },
+]
+
+[[lessons.quiz]]
+prompt = "Where is a variable like int a = 5; allocated, and when is it freed?"
+explanation = "Stack memory is automatic and fast, and it is freed when the scope ends."
+options = [
+  { text = "On the heap, freed when you call delete" },
+  { text = "On the stack, freed automatically when scope ends", correct = true },
+  { text = "On the heap, freed by the garbage collector" },
+  { text = "In static storage, never freed" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the lesson's takeaway about raw new and delete?"
+explanation = "The takeaway is to avoid raw new/delete and let RAII objects own their resources to prevent leaks."
+options = [
+  { text = "Use new and delete everywhere for full control" },
+  { text = "Do not write raw new/delete; let objects own their resources", correct = true },
+  { text = "Replace new with malloc for safety" },
+  { text = "Only call delete inside the main function" },
+]
+
+[[lessons]]
+title = "Smart pointers & move semantics"
+type = "text"
+duration = "10 min"
+body = "02-smart-pointers-move-semantics.md"
+
+[[lessons]]
+title = "Quiz: Smart pointers & move semantics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which smart pointer represents exclusive ownership with zero overhead and is recommended as the default?"
+explanation = "unique_ptr provides exclusive ownership with zero overhead and is the recommended default."
+options = [
+  { text = "shared_ptr" },
+  { text = "unique_ptr", correct = true },
+  { text = "weak_ptr" },
+  { text = "auto_ptr" },
+]
+
+[[lessons.quiz]]
+prompt = "After std::vector<int> b = std::move(a); what happens to a and b?"
+explanation = "Moving transfers ownership of the buffer, so b takes a's guts without a copy and a is left empty."
+options = [
+  { text = "a and b both hold copies of the same buffer" },
+  { text = "b steals a's buffer with no copy, and a is now empty", correct = true },
+  { text = "a keeps its buffer and b is empty" },
+  { text = "Both a and b become empty" },
+]
+
+[[lessons.quiz]]
+prompt = "What does std::move actually do to enable a move?"
+explanation = "std::move casts to an rvalue so the move constructor runs instead of the copy constructor."
+options = [
+  { text = "It immediately frees the object's memory" },
+  { text = "It casts to an rvalue so the move constructor runs", correct = true },
+  { text = "It deep-copies the object into a new location" },
+  { text = "It increments a reference count" },
+]
+
+[[lessons]]
+title = "Templates & the STL"
+type = "text"
+duration = "10 min"
+body = "04-templates-the-stl.md"
+
+[[lessons]]
+title = "Quiz: Templates & the STL"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a template let you do in C++?"
+explanation = "Templates let you write generic code once and the compiler generates a version per type used."
+options = [
+  { text = "Run code without compiling it" },
+  { text = "Write code once that works for any type, with the compiler stamping out a version per type", correct = true },
+  { text = "Convert all types to a single base type at runtime" },
+  { text = "Disable type checking entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "Which STL call sorts a vector v in place?"
+explanation = "std::sort(v.begin(), v.end()) sorts the elements of the vector in place."
+options = [
+  { text = "v.order()" },
+  { text = "std::sort(v.begin(), v.end())", correct = true },
+  { text = "std::find(v.begin(), v.end())" },
+  { text = "v.sorted()" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lesson, what should you do before hand-rolling your own containers and algorithms?"
+explanation = "The STL's battle-tested containers and algorithms cover most needs, so reach for them before hand-rolling."
+options = [
+  { text = "Write your own linked list first" },
+  { text = "Reach for STL containers and algorithms, which cover most day-to-day needs", correct = true },
+  { text = "Avoid the STL because it is too slow" },
+  { text = "Copy code from another language" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "What core C++ idea ensures resources are freed automatically when an object's scope ends?"
+explanation = "RAII ties a resource's lifetime to an object's scope so the destructor frees it automatically."
+options = [
+  { text = "Garbage collection" },
+  { text = "RAII", correct = true },
+  { text = "Manual reference counting by the programmer" },
+  { text = "Static analysis at compile time" },
+]
+
+[[lessons.quiz]]
+prompt = "Which smart pointer is reference-counted and freed only when the last owner drops it?"
+explanation = "shared_ptr is reference-counted shared ownership and is freed when the last owner drops it."
+options = [
+  { text = "unique_ptr" },
+  { text = "shared_ptr", correct = true },
+  { text = "raw pointer" },
+  { text = "scoped_ptr" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is moving often preferred over copying for objects like vectors?"
+explanation = "Copying can be expensive, while moving transfers ownership of the internal buffer without duplicating it."
+options = [
+  { text = "Moving duplicates the data for safety" },
+  { text = "Moving transfers ownership of the guts instead of duplicating them", correct = true },
+  { text = "Moving always allocates new heap memory" },
+  { text = "Moving increases the reference count" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the recommended default choice between stack and heap allocation?"
+explanation = "The stack is automatic, fast, and freed at end of scope, making it the default choice."
+options = [
+  { text = "Heap, because it lives until you free it" },
+  { text = "Stack, because it is automatic, fast, and freed when scope ends", correct = true },
+  { text = "Static storage, because it never changes" },
+  { text = "Whichever the garbage collector chooses" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the compiler handle a template like max_of used with both int and double?"
+explanation = "Templates let the compiler generate a version of the code for each type the template is used with."
+options = [
+  { text = "It throws a type error and requires one type" },
+  { text = "It stamps out a separate version of the code per type used", correct = true },
+  { text = "It converts both calls to use double" },
+  { text = "It defers type resolution to runtime" },
+]

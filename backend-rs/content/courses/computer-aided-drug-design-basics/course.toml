@@ -1,0 +1,314 @@
+title = "Computer-Aided Drug Design (CADD) — Basics"
+description = "An intuitive introduction to rational drug discovery: the long pipeline from target to approved medicine, what makes a good drug target, how small molecules bind receptors and the thermodynamics of affinity, dose-response and the meaning of potency, drug-likeness rules, and the ADMET properties that decide whether a hit ever becomes a drug. Interactive binding and dose-response plots and pipeline diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "The drug discovery pipeline"
+type = "text"
+duration = "10 min"
+body = "00-the-drug-discovery-pipeline.md"
+
+[[lessons]]
+title = "Quiz: The drug discovery pipeline"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the main goal of computer-aided drug design (CADD) in the pipeline?"
+explanation = "CADD prioritises which molecules to synthesise and test, improving early-stage efficiency."
+options = [
+  { text = "Make early stages faster and more rational by predicting useful molecules", correct = true },
+  { text = "Replace all clinical trials with simulations" },
+  { text = "Eliminate the need for a biological target" },
+  { text = "Guarantee that every candidate becomes a drug" },
+]
+
+[[lessons.quiz]]
+prompt = "Which stage comes immediately after target identification and validation?"
+explanation = "After choosing a validated target, hit discovery finds molecules that bind it."
+options = [
+  { text = "Hit discovery", correct = true },
+  { text = "Clinical trials" },
+  { text = "Regulatory approval" },
+  { text = "Lead optimisation" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is attrition important in drug discovery?"
+explanation = "Survival probability multiplies across stages, so small improvements have large cumulative effects."
+options = [
+  { text = "Most screened molecules fail, so per-stage gains compound", correct = true },
+  { text = "All molecules survive equally to market" },
+  { text = "It only matters in the manufacturing step" },
+  { text = "It means trials are unnecessary" },
+]
+
+[[lessons]]
+title = "Drug targets and druggability"
+type = "text"
+duration = "10 min"
+body = "02-drug-targets-and-druggability.md"
+
+[[lessons]]
+title = "Quiz: Drug targets and druggability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which protein family is a common class of drug targets?"
+explanation = "Enzymes, GPCRs, ion channels and nuclear receptors dominate the druggable target space."
+options = [
+  { text = "G-protein-coupled receptors (GPCRs)", correct = true },
+  { text = "Structural collagen fibres only" },
+  { text = "Ribosomal RNA exclusively" },
+  { text = "Storage proteins like ferritin only" },
+]
+
+[[lessons.quiz]]
+prompt = "What does 'druggability' primarily refer to?"
+explanation = "Druggability concerns a well-defined, partly hydrophobic pocket suited to small-molecule binding."
+options = [
+  { text = "Whether the target has a pocket a small molecule can bind with high affinity", correct = true },
+  { text = "Whether the target is expensive to purify" },
+  { text = "Whether the target is found only in bacteria" },
+  { text = "Whether the protein has been crystallised" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are flat protein-protein interfaces hard to drug?"
+explanation = "Small molecules need an enclosed pocket; flat surfaces give few high-affinity contacts."
+options = [
+  { text = "They lack a well-defined concave pocket for a small molecule", correct = true },
+  { text = "They are always located outside the cell" },
+  { text = "They cannot be expressed in the lab" },
+  { text = "They are never disease-relevant" },
+]
+
+[[lessons]]
+title = "Ligand-receptor binding and affinity"
+type = "text"
+duration = "11 min"
+body = "04-ligand-receptor-binding-and-affinity.md"
+
+[[lessons]]
+title = "Quiz: Ligand-receptor binding and affinity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A smaller dissociation constant Kd means:"
+explanation = "Kd is the ligand concentration for half-occupancy; lower Kd means higher affinity."
+options = [
+  { text = "tighter binding between ligand and receptor", correct = true },
+  { text = "weaker binding" },
+  { text = "no binding at all" },
+  { text = "a covalent bond has formed" },
+]
+
+[[lessons.quiz]]
+prompt = "At what ligand concentration is the receptor half-occupied?"
+explanation = "The Langmuir isotherm gives 50% occupancy exactly at [L] = Kd."
+options = [
+  { text = "when [L] equals Kd", correct = true },
+  { text = "when [L] equals zero" },
+  { text = "when [L] is twice Kd" },
+  { text = "never, occupancy is always full" },
+]
+
+[[lessons.quiz]]
+prompt = "Binding free energy is decomposed as:"
+explanation = "Gibbs free energy combines enthalpic and entropic contributions to affinity."
+options = [
+  { text = "delta G = delta H - T delta S", correct = true },
+  { text = "delta G = delta H + T delta S squared" },
+  { text = "delta G = T delta S - delta H always positive" },
+  { text = "delta G depends only on temperature" },
+]
+
+[[lessons]]
+title = "Dose-response, potency and efficacy"
+type = "text"
+duration = "11 min"
+body = "06-dose-response-potency-and-efficacy.md"
+
+[[lessons]]
+title = "Quiz: Dose-response, potency and efficacy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does EC50 measure?"
+explanation = "EC50 (or IC50 for inhibitors) is the standard potency measure."
+options = [
+  { text = "the concentration giving half-maximal effect (potency)", correct = true },
+  { text = "the maximal possible response" },
+  { text = "the molecular weight of the drug" },
+  { text = "the number of hydrogen-bond donors" },
+]
+
+[[lessons.quiz]]
+prompt = "A partial agonist is best described as a drug that is:"
+explanation = "A partial agonist may bind well yet cannot reach the full Emax."
+options = [
+  { text = "potent but with low maximal efficacy", correct = true },
+  { text = "always more efficacious than a full agonist" },
+  { text = "incapable of binding the receptor" },
+  { text = "identical to an antagonist in every way" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Hill coefficient n describe in a dose-response curve?"
+explanation = "The Hill coefficient governs how steeply response rises with dose."
+options = [
+  { text = "the steepness / cooperativity of the curve", correct = true },
+  { text = "the molecular weight of the ligand" },
+  { text = "the half-life of the drug" },
+  { text = "the absolute toxicity" },
+]
+
+[[lessons]]
+title = "Drug-likeness and Lipinski's rules"
+type = "text"
+duration = "10 min"
+body = "08-drug-likeness-and-lipinski-s-rules.md"
+
+[[lessons]]
+title = "Quiz: Drug-likeness and Lipinski's rules"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Lipinski's Rule of Five flags poor absorption when a molecule violates two or more of which set?"
+explanation = "The Ro5 sets thresholds on weight, lipophilicity and hydrogen-bonding capacity."
+options = [
+  { text = "MW <= 500, logP <= 5, donors <= 5, acceptors <= 10", correct = true },
+  { text = "MW <= 100, logP <= 1, donors <= 1, acceptors <= 1" },
+  { text = "charge, colour, melting point, density" },
+  { text = "number of rings, atoms, bonds and angles only" },
+]
+
+[[lessons.quiz]]
+prompt = "Veber's rules add limits on which two properties?"
+explanation = "Veber added rotatable bonds (<=10) and PSA (<=140 square angstrom) for bioavailability."
+options = [
+  { text = "rotatable bonds and polar surface area", correct = true },
+  { text = "boiling point and density" },
+  { text = "colour and odour" },
+  { text = "price and shelf life" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does too-high lipophilicity become a problem?"
+explanation = "Permeability saturates while excessive logP brings solubility and toxicity liabilities."
+options = [
+  { text = "it causes poor solubility and toxicity despite good permeation", correct = true },
+  { text = "it makes the molecule too small to bind" },
+  { text = "it always lowers binding affinity to zero" },
+  { text = "it prevents any membrane crossing" },
+]
+
+[[lessons]]
+title = "ADMET: from molecule to medicine"
+type = "text"
+duration = "11 min"
+body = "10-admet-from-molecule-to-medicine.md"
+
+[[lessons]]
+title = "Quiz: ADMET: from molecule to medicine"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does ADMET stand for?"
+explanation = "ADMET summarises a drug's pharmacokinetic and safety fate in the body."
+options = [
+  { text = "Absorption, Distribution, Metabolism, Excretion, Toxicity", correct = true },
+  { text = "Affinity, Docking, Modelling, Energy, Targeting" },
+  { text = "Activity, Dose, Mass, Entropy, Temperature" },
+  { text = "Assay, Database, Method, Enzyme, Test" },
+]
+
+[[lessons.quiz]]
+prompt = "Which enzyme family dominates drug metabolism in the liver?"
+explanation = "CYP enzymes such as CYP3A4 and CYP2D6 metabolise most small-molecule drugs."
+options = [
+  { text = "cytochrome P450 (e.g. CYP3A4)", correct = true },
+  { text = "DNA polymerase" },
+  { text = "ATP synthase" },
+  { text = "ribosomal peptidyl transferase" },
+]
+
+[[lessons.quiz]]
+prompt = "First-order elimination implies plasma concentration over time follows:"
+explanation = "C(t) = C0 exp(-ke t), so half-life is constant regardless of starting dose."
+options = [
+  { text = "an exponential decay with constant half-life", correct = true },
+  { text = "a linear increase forever" },
+  { text = "a constant flat line" },
+  { text = "a parabola opening upward" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Roughly how long and costly is bringing a new drug to market?"
+explanation = "Development is famously long and expensive, motivating CADD efficiency gains."
+options = [
+  { text = "10-15 years and often over a billion US dollars", correct = true },
+  { text = "a few months and under a thousand dollars" },
+  { text = "exactly one year, fixed cost" },
+  { text = "decades but essentially free" },
+]
+
+[[lessons.quiz]]
+prompt = "A validated drug target must be both:"
+explanation = "Modulating it must affect disease, and it must have a bindable pocket."
+options = [
+  { text = "disease-relevant and druggable", correct = true },
+  { text = "colourful and water-soluble" },
+  { text = "large and negatively charged" },
+  { text = "rare and structurally unknown" },
+]
+
+[[lessons.quiz]]
+prompt = "The dissociation constant Kd equals the ligand concentration at which:"
+explanation = "Half-maximal occupancy occurs at [L] = Kd in the Langmuir isotherm."
+options = [
+  { text = "the receptor is half-occupied", correct = true },
+  { text = "the receptor is fully saturated" },
+  { text = "no ligand is bound" },
+  { text = "the drug is fully metabolised" },
+]
+
+[[lessons.quiz]]
+prompt = "Potency and efficacy of a drug correspond respectively to:"
+explanation = "Potency is the half-maximal concentration; efficacy is the maximal response."
+options = [
+  { text = "EC50 and Emax", correct = true },
+  { text = "molecular weight and logP" },
+  { text = "half-life and clearance" },
+  { text = "donors and acceptors" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a Lipinski Rule-of-Five threshold?"
+explanation = "Ro5 limits MW to 500, logP to 5, donors to 5 and acceptors to 10."
+options = [
+  { text = "molecular weight <= 500 Da", correct = true },
+  { text = "molecular weight >= 2000 Da" },
+  { text = "logP >= 12" },
+  { text = "hydrogen-bond donors >= 50" },
+]
+
+[[lessons.quiz]]
+prompt = "Why did poor ADMET historically cause most clinical failures?"
+explanation = "Affinity is necessary but not sufficient; pharmacokinetics and safety decide success."
+options = [
+  { text = "Molecules can be potent yet have poor absorption, metabolism or toxicity", correct = true },
+  { text = "Because potency is the only thing that ever matters" },
+  { text = "Because targets were always wrong" },
+  { text = "Because trials never test safety" },
+]

@@ -1,0 +1,314 @@
+title = "Adaptive & Array Signal Processing — Basics"
+description = "The foundations of filters that learn. A focused recap of correlation, the FFT and random signals & power spectra, then optimal Wiener filtering via the normal equations, the mean-square-error surface and gradient descent, and finally why and where we make filters adaptive (noise / echo cancellation, equalization). Interactive error-surface and convergence plots plus an adaptive-loop block diagram."
+level = "Beginner"
+
+[[lessons]]
+title = "DSP, correlation & the FFT recap"
+type = "text"
+duration = "10 min"
+body = "00-dsp-correlation-the-fft-recap.md"
+
+[[lessons]]
+title = "Quiz: DSP, correlation & the FFT recap"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What completely describes a linear time-invariant (LTI) filter?"
+explanation = "An LTI filter is fully characterized by its impulse response h[n]; its output is the input convolved with h[n]."
+options = [
+  { text = "Its largest output sample" },
+  { text = "Its impulse response h[n]", correct = true },
+  { text = "Its sampling rate alone" },
+  { text = "The number of bits per sample" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are adaptive filters almost always implemented as FIR filters?"
+explanation = "FIR filters expose their tap weights directly (and are always stable), so the adaptive algorithm can learn them safely."
+options = [
+  { text = "Because IIR filters cannot be sampled" },
+  { text = "Because the FIR weights are exactly the quantities being learned, and FIR is unconditionally stable", correct = true },
+  { text = "Because FIR filters need no input" },
+  { text = "Because FIR filters have infinite impulse responses" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the cross-correlation r_xy[l] measure?"
+explanation = "Cross-correlation measures how well two signals align at a given lag; autocorrelation is a signal with itself."
+options = [
+  { text = "The total energy of a single signal" },
+  { text = "How much two signals line up at lag l", correct = true },
+  { text = "The sampling rate of the FFT" },
+  { text = "The number of filter taps" },
+]
+
+[[lessons]]
+title = "Random signals & power spectra recap"
+type = "text"
+duration = "10 min"
+body = "02-random-signals-power-spectra-recap.md"
+
+[[lessons]]
+title = "Quiz: Random signals & power spectra recap"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A wide-sense stationary (WSS) signal has which property?"
+explanation = "WSS means a constant mean and an autocorrelation that depends only on the lag between samples."
+options = [
+  { text = "Its values are identical at every time instant" },
+  { text = "Its mean is constant and its autocorrelation depends only on the lag, not absolute time", correct = true },
+  { text = "It has zero power" },
+  { text = "Its spectrum is always a single spike" },
+]
+
+[[lessons.quiz]]
+prompt = "By the Wiener-Khinchin theorem, the power spectral density is the Fourier transform of what?"
+explanation = "The PSD is the Fourier transform of the autocorrelation r_xx[l]."
+options = [
+  { text = "The impulse response" },
+  { text = "The autocorrelation function", correct = true },
+  { text = "The step response" },
+  { text = "The number of samples" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the power spectral density of white noise?"
+explanation = "White noise has a flat PSD because its autocorrelation is an impulse, so there is no structure to exploit."
+options = [
+  { text = "A single sharp spike" },
+  { text = "Flat (constant) across all frequencies", correct = true },
+  { text = "A smooth low-pass shape" },
+  { text = "Zero everywhere" },
+]
+
+[[lessons]]
+title = "Optimal Wiener filtering & the normal equations"
+type = "text"
+duration = "11 min"
+body = "04-optimal-wiener-filtering-the-normal-equations.md"
+
+[[lessons]]
+title = "Quiz: Optimal Wiener filtering & the normal equations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the Wiener (Wiener-Hopf) solution for the optimal FIR weights?"
+explanation = "Setting the MSE gradient to zero gives the normal equations R w = p, so w_o = R^{-1} p."
+options = [
+  { text = "w = R p" },
+  { text = "w = R^{-1} p, the inverse autocorrelation matrix times the cross-correlation vector", correct = true },
+  { text = "w = p - R" },
+  { text = "w = p / sigma_d^2" },
+]
+
+[[lessons.quiz]]
+prompt = "What kind of function is the mean-square error J(w) in the filter weights?"
+explanation = "J(w) is a quadratic in w, so its surface is a paraboloid with one global minimum at the Wiener solution."
+options = [
+  { text = "Linear" },
+  { text = "Quadratic, giving a single bowl-shaped minimum", correct = true },
+  { text = "Periodic" },
+  { text = "Discontinuous" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do we still need adaptive algorithms if the Wiener solution is optimal?"
+explanation = "The Wiener solution needs known statistics and a matrix inverse; adaptive methods find it online from data without inverting anything."
+options = [
+  { text = "Because the Wiener solution is always wrong" },
+  { text = "Because the statistics R and p are usually unknown and changing, and inverting R online is costly", correct = true },
+  { text = "Because adaptive filters are slower" },
+  { text = "Because the Wiener solution needs no data" },
+]
+
+[[lessons]]
+title = "The mean-square-error surface & gradient descent"
+type = "text"
+duration = "11 min"
+body = "06-the-mean-square-error-surface-gradient-descent.md"
+
+[[lessons]]
+title = "Quiz: The mean-square-error surface & gradient descent"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the geometric shape of the MSE surface for a two-weight filter?"
+explanation = "Because J(w) is quadratic, the surface is an elliptical bowl whose single minimum is the Wiener solution."
+options = [
+  { text = "A flat plane" },
+  { text = "An elliptical bowl (paraboloid) with a single minimum", correct = true },
+  { text = "A saddle with no minimum" },
+  { text = "A staircase" },
+]
+
+[[lessons.quiz]]
+prompt = "In steepest descent, what role does the step size mu play?"
+explanation = "mu controls speed and stability: too small is slow, too large diverges, and stability requires mu below 1/lambda_max."
+options = [
+  { text = "It has no effect on convergence" },
+  { text = "Too small crawls; too large overshoots and diverges; stability needs mu < 1/lambda_max", correct = true },
+  { text = "It only changes the final minimum location" },
+  { text = "It must always equal 1" },
+]
+
+[[lessons.quiz]]
+prompt = "What sets the convergence rate of the slowest mode of steepest descent?"
+explanation = "The slowest mode is governed by the eigenvalue spread of R; coloured inputs (large spread) converge slowly."
+options = [
+  { text = "The number of output samples" },
+  { text = "The eigenvalue spread lambda_max/lambda_min of R (how coloured the input is)", correct = true },
+  { text = "The sign of the desired signal" },
+  { text = "The filter's output power only" },
+]
+
+[[lessons]]
+title = "Introduction to adaptive filtering"
+type = "text"
+duration = "10 min"
+body = "08-introduction-to-adaptive-filtering.md"
+
+[[lessons]]
+title = "Quiz: Introduction to adaptive filtering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the defining feature of an adaptive filter?"
+explanation = "An adaptive filter updates its weights online from the data to minimise an error, no preset statistics required."
+options = [
+  { text = "It uses a fixed set of weights chosen offline" },
+  { text = "It adjusts its own weights sample by sample to minimise an error, without preset statistics", correct = true },
+  { text = "It never uses feedback" },
+  { text = "It requires a matrix inversion every sample" },
+]
+
+[[lessons.quiz]]
+prompt = "In the canonical adaptive loop, how is the error e[n] formed?"
+explanation = "The error is the desired signal minus the filter output; it is fed back to update the weights."
+options = [
+  { text = "As the sum of input and output" },
+  { text = "As the desired signal minus the filter output, e[n] = d[n] - y[n]", correct = true },
+  { text = "As the product of input and weights" },
+  { text = "As the autocorrelation of the input" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a large step size trade away?"
+explanation = "Large mu speeds acquisition and tracking but increases misadjustment; small mu is precise but slow."
+options = [
+  { text = "Nothing; large mu is always best" },
+  { text = "It acquires and tracks fast but leaves more residual error (misadjustment)", correct = true },
+  { text = "It guarantees zero error" },
+  { text = "It removes the need for a desired signal" },
+]
+
+[[lessons]]
+title = "Applications map: where adaptive filters live"
+type = "text"
+duration = "10 min"
+body = "10-applications-map-where-adaptive-filters-live.md"
+
+[[lessons]]
+title = "Quiz: Applications map: where adaptive filters live"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In adaptive noise cancellation, what serves as the input to the filter?"
+explanation = "The reference input is a noise-correlated signal; the primary (signal + noise) is the desired d[n]."
+options = [
+  { text = "The clean signal" },
+  { text = "A reference sensor carrying a correlated copy of the noise alone", correct = true },
+  { text = "The filter's own output" },
+  { text = "A random training sequence" },
+]
+
+[[lessons.quiz]]
+prompt = "In system identification, what plays the role of the desired signal d[n]?"
+explanation = "Driving the unknown system and the filter with the same input and using the system's output as d[n] makes the filter converge to a model of the system."
+options = [
+  { text = "The probe input itself" },
+  { text = "The unknown system's output", correct = true },
+  { text = "The filter's error" },
+  { text = "A delayed copy of the weights" },
+]
+
+[[lessons.quiz]]
+prompt = "During the training phase of an adaptive equalizer, what is used as the desired signal?"
+explanation = "A known training sequence supplies d[n] so the equalizer can converge to the channel inverse before switching to decision-directed mode."
+options = [
+  { text = "The received noisy samples" },
+  { text = "A known transmitted training sequence", correct = true },
+  { text = "The channel's impulse response" },
+  { text = "White noise" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What do the matrices/vectors R and p in the normal equations represent?"
+explanation = "R = E{x x^T} is the input autocorrelation matrix and p = E{d x} is the cross-correlation vector; w_o = R^{-1} p."
+options = [
+  { text = "R is the cross-correlation vector and p the autocorrelation matrix" },
+  { text = "R is the input autocorrelation matrix and p the cross-correlation between desired and input", correct = true },
+  { text = "R is the step size and p the error" },
+  { text = "They are both the filter output" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a more coloured (correlated) input slow down a gradient-descent adaptive filter?"
+explanation = "Coloured inputs have a large eigenvalue spread in R, and the slowest convergence mode is set by that spread."
+options = [
+  { text = "It increases the filter length" },
+  { text = "It increases the eigenvalue spread of R, slowing the slowest mode", correct = true },
+  { text = "It removes the minimum of the MSE surface" },
+  { text = "It makes the input white" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about the standard error / step-size stability bound is correct?"
+explanation = "Convergence of steepest descent requires the step size to stay below the inverse of the largest eigenvalue of R."
+options = [
+  { text = "Any positive mu converges" },
+  { text = "Stability of steepest descent requires roughly 0 < mu < 1/lambda_max", correct = true },
+  { text = "Larger mu always reduces the final error" },
+  { text = "mu must exceed lambda_max" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the unifying objective shared by noise cancellation, echo cancellation and equalization?"
+explanation = "All adaptive applications reduce to minimising the mean-square error online by adjusting the weights."
+options = [
+  { text = "Maximising the output power" },
+  { text = "Minimising the mean-square error E{e^2[n]} online", correct = true },
+  { text = "Inverting R offline once" },
+  { text = "Keeping the weights fixed" },
+]
+
+[[lessons.quiz]]
+prompt = "In adaptive noise cancellation, why does minimising e^2 leave the signal intact?"
+explanation = "Since the signal is uncorrelated with the reference noise, the filter cannot reduce error by touching the signal; it can only cancel the correlated noise."
+options = [
+  { text = "Because the signal is added back afterwards" },
+  { text = "Because the signal is uncorrelated with the noise, so the only way to reduce error is to cancel the noise", correct = true },
+  { text = "Because the filter ignores the reference" },
+  { text = "Because the desired signal is the noise" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the power spectral density of a signal, per the Wiener-Khinchin theorem?"
+explanation = "The PSD is the Fourier transform of the autocorrelation; white noise gives a flat PSD, coloured signals give peaked ones."
+options = [
+  { text = "The Fourier transform of the impulse response" },
+  { text = "The Fourier transform of the autocorrelation function", correct = true },
+  { text = "The square of the sampling rate" },
+  { text = "The inverse of the step size" },
+]

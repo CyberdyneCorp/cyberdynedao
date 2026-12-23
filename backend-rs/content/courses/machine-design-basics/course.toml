@@ -1,0 +1,314 @@
+title = "Machine Design & Elements — Basics"
+description = "The intuition and fundamentals of machine design: the iterative design process, loads and the static stresses they cause, the factor of safety and the design equation, why stress concentrations and fluctuating loads matter, how materials and standards are selected, and the common machine elements (shafts, bearings, gears, fasteners, springs, joints). Interactive plots and diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "The machine design process"
+type = "text"
+duration = "10 min"
+body = "00-the-machine-design-process.md"
+
+[[lessons]]
+title = "Quiz: The machine design process"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The machine design process is best described as:"
+explanation = "Design loops repeatedly: synthesise, analyse, evaluate, then iterate."
+options = [
+  { text = "iterative, cycling between synthesis, analysis and evaluation", correct = true },
+  { text = "a single forward pass from concept to drawing" },
+  { text = "purely analytical with no concept stage" },
+  { text = "only about minimizing material cost" },
+]
+
+[[lessons.quiz]]
+prompt = "Two threads run through every design loop. They are:"
+explanation = "Designers balance whether the part will fail against its mass and cost."
+options = [
+  { text = "failure prevention and economics", correct = true },
+  { text = "painting and packaging" },
+  { text = "marketing and branding" },
+  { text = "welding and machining only" },
+]
+
+[[lessons.quiz]]
+prompt = "Engineering standards (ISO, ASME, AGMA) are used to:"
+explanation = "Standards capture hard-won practice for bolts, gears, shafts and more."
+options = [
+  { text = "encode proven practice so safe proportions are not reinvented", correct = true },
+  { text = "forbid any analysis" },
+  { text = "increase the part weight on purpose" },
+  { text = "replace the need for a specification" },
+]
+
+[[lessons]]
+title = "Loads and static stress"
+type = "text"
+duration = "11 min"
+body = "02-loads-and-static-stress.md"
+
+[[lessons]]
+title = "Quiz: Loads and static stress"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Bending of a beam produces a stress given by:"
+explanation = "Bending stress is M c / I, largest at the extreme fibre."
+options = [
+  { text = "sigma = M c / I", correct = true },
+  { text = "sigma = F / A only" },
+  { text = "tau = T r / J" },
+  { text = "sigma = E times strain squared" },
+]
+
+[[lessons.quiz]]
+prompt = "When several loads act together within linear elasticity, the stresses are:"
+explanation = "Superposition then a von Mises equivalent stress handles combined loading."
+options = [
+  { text = "superposed at a point, then combined into an equivalent stress", correct = true },
+  { text = "ignored except the largest one" },
+  { text = "multiplied together" },
+  { text = "always equal to the yield strength" },
+]
+
+[[lessons.quiz]]
+prompt = "The key design insight about loads is that:"
+explanation = "The same force is dangerous in a thin section and safe in a stout one."
+options = [
+  { text = "stress, not force, is what the material feels", correct = true },
+  { text = "force alone determines failure regardless of area" },
+  { text = "area never matters" },
+  { text = "torsion produces no stress" },
+]
+
+[[lessons]]
+title = "Factor of safety and the design equation"
+type = "text"
+duration = "10 min"
+body = "04-factor-of-safety-and-the-design-equation.md"
+
+[[lessons]]
+title = "Quiz: Factor of safety and the design equation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The factor of safety is defined as:"
+explanation = "n = S / sigma, so the allowable stress is S / n."
+options = [
+  { text = "strength divided by the actual stress", correct = true },
+  { text = "actual stress divided by strength" },
+  { text = "load divided by deflection" },
+  { text = "strain divided by stress" },
+]
+
+[[lessons.quiz]]
+prompt = "A larger factor of safety generally results in a part that is:"
+explanation = "Higher n lowers allowable stress, demanding more material."
+options = [
+  { text = "bigger, heavier and more costly", correct = true },
+  { text = "smaller and lighter" },
+  { text = "identical in size" },
+  { text = "guaranteed to be cheaper" },
+]
+
+[[lessons.quiz]]
+prompt = "Modern codes refine a single lumped factor of safety by:"
+explanation = "LRFD applies distinct load and resistance factors."
+options = [
+  { text = "using separate partial factors on loads and on resistance", correct = true },
+  { text = "setting n exactly to 1" },
+  { text = "ignoring material scatter" },
+  { text = "using only the ultimate strength" },
+]
+
+[[lessons]]
+title = "Stress concentration and notches"
+type = "text"
+duration = "10 min"
+body = "06-stress-concentration-and-notches.md"
+
+[[lessons]]
+title = "Quiz: Stress concentration and notches"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The stress concentration factor Kt relates:"
+explanation = "sigma_max = Kt * sigma_nom; Kt depends only on geometry."
+options = [
+  { text = "maximum local stress to nominal stress at a discontinuity", correct = true },
+  { text = "strength to stress" },
+  { text = "strain to stress" },
+  { text = "load to deflection" },
+]
+
+[[lessons.quiz]]
+prompt = "A small hole in a wide plate gives a Kt of about:"
+explanation = "The classic small-hole-in-wide-plate result is Kt close to 3."
+options = [
+  { text = "3", correct = true },
+  { text = "0.3" },
+  { text = "1" },
+  { text = "100" },
+]
+
+[[lessons.quiz]]
+prompt = "For a ductile material under static load, the stress concentration is often:"
+explanation = "Static ductile yielding relieves the peak; fatigue and brittle cases do not."
+options = [
+  { text = "ignored because local yielding redistributes the peak", correct = true },
+  { text = "the only thing that matters" },
+  { text = "multiplied by 10" },
+  { text = "larger for bigger fillet radii" },
+]
+
+[[lessons]]
+title = "Fluctuating loads and fatigue intuition"
+type = "text"
+duration = "11 min"
+body = "08-fluctuating-loads-and-fatigue-intuition.md"
+
+[[lessons]]
+title = "Quiz: Fluctuating loads and fatigue intuition"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The stress amplitude of a fluctuating load is:"
+explanation = "sigma_a = (sigma_max - sigma_min)/2; sigma_m is the mean."
+options = [
+  { text = "half the difference between max and min stress", correct = true },
+  { text = "the sum of max and min stress" },
+  { text = "the mean stress" },
+  { text = "the yield strength" },
+]
+
+[[lessons.quiz]]
+prompt = "On an S-N curve for steel, the endurance limit is:"
+explanation = "Steels show a flat endurance limit (about half Sut); aluminium does not."
+options = [
+  { text = "a stress amplitude below which life is effectively infinite", correct = true },
+  { text = "the static yield strength" },
+  { text = "the stress at one cycle" },
+  { text = "always zero" },
+]
+
+[[lessons.quiz]]
+prompt = "The leading cause of in-service mechanical failure is:"
+explanation = "Most failures accumulate fatigue damage below the static strength."
+options = [
+  { text = "fatigue from fluctuating loads", correct = true },
+  { text = "a single static overload" },
+  { text = "painting defects" },
+  { text = "excess stiffness" },
+]
+
+[[lessons]]
+title = "Machine elements: shafts, bearings, gears, fasteners"
+type = "text"
+duration = "10 min"
+body = "10-machine-elements-shafts-bearings-gears-fasteners.md"
+
+[[lessons]]
+title = "Quiz: Machine elements: shafts, bearings, gears, fasteners"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Rolling-element bearings are typically selected by their:"
+explanation = "Bearings are chosen from catalogue dynamic ratings and L10 life."
+options = [
+  { text = "rated life such as L10", correct = true },
+  { text = "color" },
+  { text = "Poisson ratio" },
+  { text = "melting point" },
+]
+
+[[lessons.quiz]]
+prompt = "Gears are designed against which two failure modes?"
+explanation = "Spur gears are checked for root bending and Hertzian contact stress."
+options = [
+  { text = "tooth bending and surface contact (pitting)", correct = true },
+  { text = "buckling and corrosion only" },
+  { text = "preload and surge" },
+  { text = "hoop and longitudinal stress" },
+]
+
+[[lessons.quiz]]
+prompt = "For a solid shaft transmitting torque, the required diameter scales roughly as the:"
+explanation = "Since tau ~ T/d^3, diameter grows as the cube root of torque."
+options = [
+  { text = "cube root of the torque", correct = true },
+  { text = "square of the torque" },
+  { text = "torque to the first power" },
+  { text = "inverse of the torque" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The factor of safety n equals:"
+explanation = "n = S / sigma; the allowable stress is S / n."
+options = [
+  { text = "strength S divided by stress sigma", correct = true },
+  { text = "stress divided by strength" },
+  { text = "load times area" },
+  { text = "strain times modulus" },
+]
+
+[[lessons.quiz]]
+prompt = "A stress concentration factor Kt of 3 at a hole means the local stress is:"
+explanation = "sigma_max = Kt * sigma_nom, so a tripling at the hole edge."
+options = [
+  { text = "three times the nominal stress", correct = true },
+  { text = "one third of the nominal stress" },
+  { text = "equal to the nominal stress" },
+  { text = "zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Fatigue failure is driven mainly by the load's:"
+explanation = "Cyclic loading accumulates damage even below the static strength."
+options = [
+  { text = "repeated fluctuation over many cycles", correct = true },
+  { text = "single peak value only" },
+  { text = "color" },
+  { text = "static mean with no cycling" },
+]
+
+[[lessons.quiz]]
+prompt = "Bending stress in a beam is given by:"
+explanation = "Bending stress is M c / I; torsion uses T r / J."
+options = [
+  { text = "M c / I", correct = true },
+  { text = "F / A" },
+  { text = "T r / J" },
+  { text = "p r / t" },
+]
+
+[[lessons.quiz]]
+prompt = "Bolted joints carry external load reliably because of:"
+explanation = "Preload makes the much-stiffer members carry most of the external load."
+options = [
+  { text = "preload that keeps the joint clamped", correct = true },
+  { text = "the weight of the bolt" },
+  { text = "painting the threads" },
+  { text = "removing all clamp force" },
+]
+
+[[lessons.quiz]]
+prompt = "The machine design process is fundamentally:"
+explanation = "Designs loop through synthesis, analysis and evaluation until they meet specs."
+options = [
+  { text = "iterative", correct = true },
+  { text = "a single non-repeating step" },
+  { text = "free of any analysis" },
+  { text = "independent of cost" },
+]

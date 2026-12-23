@@ -1,0 +1,304 @@
+title = "Mathematics — Matrices in Practice"
+description = "A hands-on tour of matrices for engineers & programmers: what they represent, the core operations side-by-side in MATLAB and Python (NumPy), matrices as geometric transformations, solving linear systems, and where matrices power machine learning (data, layers, PCA, attention). Runnable Python lab included."
+level = "Intermediate"
+
+[[lessons]]
+title = "What a matrix is (and represents)"
+type = "text"
+duration = "11 min"
+body = "00-what-a-matrix-is-and-represents.md"
+
+[[lessons]]
+title = "Quiz: What a matrix is (and represents)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the shape m x n of a matrix refer to?"
+explanation = "The lesson defines a matrix as a grid with m rows and n columns, its shape m x n."
+options = [
+  { text = "m columns and n rows" },
+  { text = "m rows and n columns", correct = true },
+  { text = "the number of nonzero entries" },
+  { text = "the determinant times the trace" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lesson, where do the basis vectors land under a matrix?"
+explanation = "The key fact is that the columns of a matrix are where the basis vectors land."
+options = [
+  { text = "on the rows of the matrix" },
+  { text = "on the diagonal of the matrix" },
+  { text = "on the columns of the matrix", correct = true },
+  { text = "at the origin" },
+]
+
+[[lessons.quiz]]
+prompt = "Which special matrix leaves vectors unchanged?"
+explanation = "The lesson states the identity I leaves vectors unchanged."
+options = [
+  { text = "the zero matrix" },
+  { text = "a diagonal matrix" },
+  { text = "the identity matrix I", correct = true },
+  { text = "an orthogonal matrix" },
+]
+
+[[lessons]]
+title = "Core operations in MATLAB & Python"
+type = "text"
+duration = "13 min"
+body = "02-core-operations-in-matlab-python.md"
+
+[[lessons]]
+title = "Quiz: Core operations in MATLAB & Python"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does indexing differ between MATLAB and NumPy?"
+explanation = "The lesson warns that MATLAB is 1-indexed while NumPy is 0-indexed."
+options = [
+  { text = "MATLAB is 1-indexed, NumPy is 0-indexed", correct = true },
+  { text = "MATLAB is 0-indexed, NumPy is 1-indexed" },
+  { text = "both are 0-indexed" },
+  { text = "both are 1-indexed" },
+]
+
+[[lessons.quiz]]
+prompt = "In NumPy, which operator performs the matrix product?"
+explanation = "In NumPy @ is the matrix product while * is element-wise; in MATLAB they are flipped."
+options = [
+  { text = "the * operator" },
+  { text = "the @ operator", correct = true },
+  { text = "the .* operator" },
+  { text = "the backslash operator" },
+]
+
+[[lessons.quiz]]
+prompt = "For a matrix product (m x n)(n x p), what must hold?"
+explanation = "The lesson states the inner dimensions must match, giving an m x p result."
+options = [
+  { text = "the outer dimensions must match" },
+  { text = "both matrices must be square" },
+  { text = "the inner dimensions must match", correct = true },
+  { text = "the determinants must be equal" },
+]
+
+[[lessons]]
+title = "Matrices as transformations"
+type = "text"
+duration = "12 min"
+body = "04-matrices-as-transformations.md"
+
+[[lessons]]
+title = "Quiz: Matrices as transformations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do you compose two transformations?"
+explanation = "Composing transformations is multiplying their matrices, applied right-to-left."
+options = [
+  { text = "by adding their matrices" },
+  { text = "by multiplying their matrices", correct = true },
+  { text = "by taking their determinants" },
+  { text = "by transposing one of them" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a determinant of 0 mean for a transformation?"
+explanation = "A determinant of 0 means space is squashed flat, so the matrix is non-invertible."
+options = [
+  { text = "space is rotated without distortion" },
+  { text = "space is squashed flat and the matrix is non-invertible", correct = true },
+  { text = "the matrix is the identity" },
+  { text = "areas are doubled" },
+]
+
+[[lessons.quiz]]
+prompt = "A 2 x 2 matrix maps the unit circle to what shape?"
+explanation = "Because a matrix is defined by where it sends the basis, it maps the unit circle to an ellipse."
+options = [
+  { text = "a square" },
+  { text = "a line" },
+  { text = "an ellipse", correct = true },
+  { text = "a parabola" },
+]
+
+[[lessons]]
+title = "Solving linear systems"
+type = "text"
+duration = "12 min"
+body = "06-solving-linear-systems.md"
+
+[[lessons]]
+title = "Quiz: Solving linear systems"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Geometrically, what is the solution of a 2 x 2 linear system?"
+explanation = "Each row is a line and the solution is where they meet, the crossing point."
+options = [
+  { text = "the point where the two lines cross", correct = true },
+  { text = "the sum of the two lines" },
+  { text = "the area between the lines" },
+  { text = "the slope of the first line" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens when det A = 0 for a system?"
+explanation = "When det A = 0 the matrix is singular, giving no or infinite solutions."
+options = [
+  { text = "there is always a unique solution" },
+  { text = "the matrix is singular with no or infinite solutions", correct = true },
+  { text = "the system is always overdetermined" },
+  { text = "the lines always cross at the origin" },
+]
+
+[[lessons.quiz]]
+prompt = "For an overdetermined noisy system, which approach is used?"
+explanation = "Overdetermined systems have no exact solution, so we take the least-squares best fit."
+options = [
+  { text = "matrix inversion" },
+  { text = "the least-squares best fit", correct = true },
+  { text = "eigenvalue decomposition" },
+  { text = "the identity transform" },
+]
+
+[[lessons]]
+title = "Eigenvalues & where ML uses matrices"
+type = "text"
+duration = "14 min"
+body = "08-eigenvalues-where-ml-uses-matrices.md"
+
+[[lessons]]
+title = "Quiz: Eigenvalues & where ML uses matrices"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What defines an eigenvector of a matrix A?"
+explanation = "Eigenvectors stay on their own line and are merely scaled by the eigenvalue lambda."
+options = [
+  { text = "it is sent to the zero vector" },
+  { text = "it stays on its own line and is merely scaled", correct = true },
+  { text = "it is always a column of the identity" },
+  { text = "it changes direction by 90 degrees" },
+]
+
+[[lessons.quiz]]
+prompt = "In machine learning, how is a dataset typically represented as a matrix X?"
+explanation = "The lesson says data is a matrix X with rows as samples and columns as features."
+options = [
+  { text = "rows are features, columns are samples" },
+  { text = "rows are samples, columns are features", correct = true },
+  { text = "rows and columns are both weights" },
+  { text = "it is always a single column vector" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a dense fully-connected layer compute?"
+explanation = "A dense layer computes y = W x + b, a matrix-vector product with learned weights W."
+options = [
+  { text = "the determinant of the inputs" },
+  { text = "the matrix-vector product y = W x + b", correct = true },
+  { text = "the inverse of the weights" },
+  { text = "an element-wise product only" },
+]
+
+[[lessons]]
+title = "Lab: matrix operations from scratch"
+type = "code"
+duration = "12 min"
+body = "10-lab-matrix-operations-from-scratch.md"
+
+[[lessons]]
+title = "Quiz: Lab: matrix operations from scratch"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how is each entry of the product C = A * B computed?"
+explanation = "Each entry is a row of A dotted with a column of B."
+options = [
+  { text = "by multiplying matching entries element by element" },
+  { text = "as a row of A dotted with a column of B", correct = true },
+  { text = "by adding a row of A to a column of B" },
+  { text = "as the determinant of a 2 x 2 block" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lab compute the determinant of the 2 x 2 matrix A?"
+explanation = "The lab computes det as A[0][0]*A[1][1] - A[0][1]*A[1][0]."
+options = [
+  { text = "A[0][0] * A[1][1] - A[0][1] * A[1][0]", correct = true },
+  { text = "A[0][0] + A[1][1]" },
+  { text = "A[0][0] * A[0][1] - A[1][0] * A[1][1]" },
+  { text = "A[0][1] * A[1][0]" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the lab note happens if you make A singular with rows [1,2] and [2,4]?"
+explanation = "The lab notes that making A singular gives det = 0, so there is no unique solution."
+options = [
+  { text = "the product A * B becomes the identity" },
+  { text = "det = 0, so there is no unique solution", correct = true },
+  { text = "the transpose equals A" },
+  { text = "the solver returns two distinct solutions" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which of the three roles of a matrix unlocks the others according to the course?"
+explanation = "The transformation view is described as the one that unlocks everything else."
+options = [
+  { text = "a table of data" },
+  { text = "a system of equations" },
+  { text = "a linear transformation", correct = true },
+  { text = "a determinant value" },
+]
+
+[[lessons.quiz]]
+prompt = "Which operator pairing is correct for the matrix product?"
+explanation = "In MATLAB * is the matrix product; in NumPy @ is the matrix product."
+options = [
+  { text = "MATLAB uses .* and NumPy uses *" },
+  { text = "MATLAB uses * and NumPy uses @", correct = true },
+  { text = "both use @" },
+  { text = "MATLAB uses @ and NumPy uses .*" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a zero determinant indicate about a matrix?"
+explanation = "A determinant of 0 means the matrix squashes space flat and is singular, hence non-invertible."
+options = [
+  { text = "it is orthogonal" },
+  { text = "it is the identity" },
+  { text = "it is singular and non-invertible", correct = true },
+  { text = "it doubles all areas" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technique generalises eigen-analysis to any matrix?"
+explanation = "The lesson states the SVD generalises eigen-analysis to any matrix."
+options = [
+  { text = "the determinant" },
+  { text = "the SVD", correct = true },
+  { text = "Gaussian elimination" },
+  { text = "the transpose" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do GPUs and TPUs matter for machine learning per the course?"
+explanation = "The course explains GPUs and TPUs exist because they are giant matrix-multiply engines."
+options = [
+  { text = "they store data as spreadsheets" },
+  { text = "they are giant matrix-multiply engines", correct = true },
+  { text = "they compute determinants in parallel" },
+  { text = "they invert matrices faster than solvers" },
+]

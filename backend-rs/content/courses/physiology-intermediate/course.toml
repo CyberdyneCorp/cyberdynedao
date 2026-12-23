@@ -1,0 +1,273 @@
+title = "Human Physiology — Intermediate"
+description = "Core quantitative physiology of the excitable, cardiovascular and renal systems: the action potential and Hodgkin–Huxley framework, synaptic transmission and muscle, cardiac output and the pressure–volume loop, vascular haemodynamics, and glomerular filtration and clearance. Rich with equations, plots and system diagrams."
+level = "Intermediate"
+
+[[lessons]]
+title = "The action potential and Hodgkin–Huxley"
+type = "text"
+duration = "12 min"
+body = "00-the-action-potential-and-hodgkin-huxley.md"
+
+[[lessons]]
+title = "Quiz: The action potential and Hodgkin–Huxley"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What drives the rapid upstroke of the action potential?"
+explanation = "Voltage-gated Na+ channels open at threshold, driving a regenerative depolarisation."
+options = [
+  { text = "Influx of Na+ through voltage-gated Na+ channels", correct = true },
+  { text = "Efflux of K+ through leak channels" },
+  { text = "Active pumping by the Na+/K+-ATPase" },
+  { text = "Cl- entry through aquaporins" },
+]
+
+[[lessons.quiz]]
+prompt = "What ends the upstroke and begins repolarisation?"
+explanation = "Na+ channels inactivate while slower K+ channels open to repolarise the cell."
+options = [
+  { text = "Na+ channel inactivation plus delayed K+ channel opening", correct = true },
+  { text = "Closure of all K+ channels" },
+  { text = "A sudden rise in extracellular Ca2+" },
+  { text = "Loss of the resting potential" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Hodgkin-Huxley model, what are m, h and n?"
+explanation = "m, h and n are gating variables with first-order kinetics governing conductances."
+options = [
+  { text = "Voltage- and time-dependent gating variables", correct = true },
+  { text = "Fixed membrane capacitances" },
+  { text = "Constant ion concentrations" },
+  { text = "Names of three neurotransmitters" },
+]
+
+[[lessons]]
+title = "Synaptic transmission and muscle"
+type = "text"
+duration = "12 min"
+body = "02-synaptic-transmission-and-muscle.md"
+
+[[lessons]]
+title = "Quiz: Synaptic transmission and muscle"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What triggers neurotransmitter vesicle fusion at the presynaptic terminal?"
+explanation = "The AP opens Ca2+ channels; Ca2+ triggers SNARE-mediated vesicle fusion."
+options = [
+  { text = "Ca2+ entry through voltage-gated Ca2+ channels", correct = true },
+  { text = "K+ leaving the terminal" },
+  { text = "ATP binding to actin" },
+  { text = "Cooling of the membrane" },
+]
+
+[[lessons.quiz]]
+prompt = "Which protein does Ca2+ bind to initiate skeletal-muscle contraction?"
+explanation = "Ca2+ binds troponin C, shifting tropomyosin to expose actin-binding sites."
+options = [
+  { text = "Troponin C", correct = true },
+  { text = "Myosin heavy chain" },
+  { text = "Acetylcholinesterase" },
+  { text = "Aquaporin-2" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does muscle force depend on sarcomere length?"
+explanation = "The length-tension curve peaks at optimal overlap of thick and thin filaments."
+options = [
+  { text = "Length sets the degree of actin-myosin filament overlap", correct = true },
+  { text = "Length changes the resting membrane potential" },
+  { text = "Length alters the speed of acetylcholinesterase" },
+  { text = "Length determines blood pressure" },
+]
+
+[[lessons]]
+title = "Cardiac output and the pressure–volume loop"
+type = "text"
+duration = "12 min"
+body = "04-cardiac-output-and-the-pressure-volume-loop.md"
+
+[[lessons]]
+title = "Quiz: Cardiac output and the pressure–volume loop"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is cardiac output calculated?"
+explanation = "CO = HR x SV."
+options = [
+  { text = "Heart rate multiplied by stroke volume", correct = true },
+  { text = "Heart rate divided by stroke volume" },
+  { text = "Stroke volume minus heart rate" },
+  { text = "Mean pressure times resistance" },
+]
+
+[[lessons.quiz]]
+prompt = "The Frank-Starling mechanism states that increased preload does what?"
+explanation = "Greater end-diastolic stretch yields greater contractile force and stroke volume."
+options = [
+  { text = "Increases stroke volume through greater stretch and force", correct = true },
+  { text = "Decreases stroke volume" },
+  { text = "Has no effect on the ventricle" },
+  { text = "Stops the heart from filling" },
+]
+
+[[lessons.quiz]]
+prompt = "Which factor is NOT a primary determinant of stroke volume?"
+explanation = "Stroke volume is set by preload, afterload and contractility."
+options = [
+  { text = "Plasma sodium concentration", correct = true },
+  { text = "Preload" },
+  { text = "Afterload" },
+  { text = "Contractility" },
+]
+
+[[lessons]]
+title = "Vascular haemodynamics and blood pressure"
+type = "text"
+duration = "11 min"
+body = "06-vascular-haemodynamics-and-blood-pressure.md"
+
+[[lessons]]
+title = "Quiz: Vascular haemodynamics and blood pressure"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Mean arterial pressure is approximately the product of which two quantities?"
+explanation = "MAP is approximately CO x TPR."
+options = [
+  { text = "Cardiac output and total peripheral resistance", correct = true },
+  { text = "Heart rate and respiratory rate" },
+  { text = "Stroke volume and plasma pH" },
+  { text = "Preload and afterload" },
+]
+
+[[lessons.quiz]]
+prompt = "By Poiseuille's law, resistance depends most strongly on what?"
+explanation = "Resistance scales with 1/r^4, so arterioles dominate as resistance vessels."
+options = [
+  { text = "Vessel radius, as 1/r^4", correct = true },
+  { text = "Vessel length, as length squared" },
+  { text = "Blood pH" },
+  { text = "Heart rate" },
+]
+
+[[lessons.quiz]]
+prompt = "Which reflex provides fast, beat-to-beat blood-pressure control?"
+explanation = "Baroreceptors signal the medulla, which adjusts autonomic outflow within seconds."
+options = [
+  { text = "The baroreceptor reflex", correct = true },
+  { text = "The renin-angiotensin system alone" },
+  { text = "The length-tension reflex" },
+  { text = "The myotatic reflex" },
+]
+
+[[lessons]]
+title = "Renal filtration and clearance"
+type = "text"
+duration = "12 min"
+body = "08-renal-filtration-and-clearance.md"
+
+[[lessons]]
+title = "Quiz: Renal filtration and clearance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a normal glomerular filtration rate in a healthy adult?"
+explanation = "GFR is normally around 125 mL/min and is tightly autoregulated."
+options = [
+  { text = "About 125 mL/min", correct = true },
+  { text = "About 5 mL/min" },
+  { text = "About 1000 mL/min" },
+  { text = "About 12 L/min" },
+]
+
+[[lessons.quiz]]
+prompt = "Which substance's clearance best estimates GFR because it is filtered but not reabsorbed or secreted?"
+explanation = "Inulin clearance equals GFR; creatinine is the clinical surrogate."
+options = [
+  { text = "Inulin (or clinically, creatinine)", correct = true },
+  { text = "Glucose" },
+  { text = "Albumin" },
+  { text = "Para-aminohippurate at low load" },
+]
+
+[[lessons.quiz]]
+prompt = "If a solute's clearance exceeds GFR, what must be occurring?"
+explanation = "Clearance above GFR means the tubule adds the solute by secretion."
+options = [
+  { text = "Net tubular secretion", correct = true },
+  { text = "Net tubular reabsorption" },
+  { text = "No handling beyond filtration" },
+  { text = "Complete blockade of filtration" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The all-or-none action-potential upstroke is an example of what control?"
+explanation = "Na+ entry depolarises further, opening more Na+ channels - positive feedback."
+options = [
+  { text = "Positive feedback via voltage-gated Na+ channels", correct = true },
+  { text = "Negative feedback via K+ leak" },
+  { text = "Feedforward inhibition only" },
+  { text = "Passive diffusion of glucose" },
+]
+
+[[lessons.quiz]]
+prompt = "Excitation-contraction coupling links the T-tubule signal to Ca2+ release from where?"
+explanation = "The DHP receptor couples to the ryanodine receptor, releasing SR Ca2+."
+options = [
+  { text = "The sarcoplasmic reticulum", correct = true },
+  { text = "The mitochondrial matrix" },
+  { text = "The nucleus" },
+  { text = "The extracellular fluid only" },
+]
+
+[[lessons.quiz]]
+prompt = "Stroke volume rises with increased preload because of which mechanism?"
+explanation = "Frank-Starling: greater filling stretches fibres and increases contractile force."
+options = [
+  { text = "Frank-Starling", correct = true },
+  { text = "Poiseuille's law" },
+  { text = "The Nernst relation" },
+  { text = "First-order elimination" },
+]
+
+[[lessons.quiz]]
+prompt = "Arterioles are the chief resistance vessels mainly because resistance scales as what?"
+explanation = "Poiseuille's 1/r^4 means small radius changes greatly change resistance."
+options = [
+  { text = "1/r^4 (strong dependence on radius)", correct = true },
+  { text = "r^4 (rising with radius)" },
+  { text = "Linear in vessel length only" },
+  { text = "Independent of radius" },
+]
+
+[[lessons.quiz]]
+prompt = "Renal clearance C_x is defined by which expression?"
+explanation = "C_x = (U_x x V) / P_x, the plasma volume cleared per unit time."
+options = [
+  { text = "(urine concentration x urine flow) / plasma concentration", correct = true },
+  { text = "plasma concentration / urine flow" },
+  { text = "GFR times plasma volume squared" },
+  { text = "heart rate times stroke volume" },
+]
+
+[[lessons.quiz]]
+prompt = "Which hormone, via aquaporin-2, lets the collecting duct fine-tune water reabsorption?"
+explanation = "ADH inserts aquaporin-2 channels, increasing water reabsorption in the collecting duct."
+options = [
+  { text = "Antidiuretic hormone (ADH/vasopressin)", correct = true },
+  { text = "Insulin" },
+  { text = "Acetylcholine" },
+  { text = "Troponin" },
+]

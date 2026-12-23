@@ -1,0 +1,273 @@
+title = "Genomics — Intermediate"
+description = "The quantitative core of turning reads into biology: genome assembly with de Bruijn and overlap graphs, structural and functional annotation, sequence alignment algorithms, variant calling and filtering, and the statistics of GWAS. Worked equations, real tools, interactive plots and pipeline diagrams."
+level = "Intermediate"
+
+[[lessons]]
+title = "Genome assembly: de Bruijn and overlap graphs"
+type = "text"
+duration = "12 min"
+body = "00-genome-assembly-de-bruijn-and-overlap-graphs.md"
+
+[[lessons]]
+title = "Quiz: Genome assembly: de Bruijn and overlap graphs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a de Bruijn graph assembler, what are the nodes typically?"
+explanation = "DBG nodes are (k-1)-mers; finding a genome path is an Eulerian problem."
+options = [
+  { text = "Length-(k-1) words, with k-mers as edges", correct = true },
+  { text = "Whole reads, with overlaps as edges" },
+  { text = "Individual chromosomes" },
+  { text = "Single nucleotides only" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the N50 statistic measure?"
+explanation = "N50 summarizes assembly contiguity."
+options = [
+  { text = "The contig length at which 50% of the assembly is in contigs that long or longer", correct = true },
+  { text = "The total number of reads" },
+  { text = "The average sequencing error rate" },
+  { text = "The GC content of the assembly" },
+]
+
+[[lessons.quiz]]
+prompt = "Which assembly paradigm is most associated with long-read data?"
+explanation = "OLC (Canu, hifiasm) suits long, noisier reads; DBG suits short reads."
+options = [
+  { text = "Overlap-Layout-Consensus (OLC)", correct = true },
+  { text = "De Bruijn graphs only" },
+  { text = "Smith-Waterman alignment" },
+  { text = "Bonferroni correction" },
+]
+
+[[lessons]]
+title = "Genome annotation"
+type = "text"
+duration = "11 min"
+body = "02-genome-annotation.md"
+
+[[lessons]]
+title = "Quiz: Genome annotation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes structural from functional annotation?"
+explanation = "Structural = where features are; functional = what they do (GO, pathways)."
+options = [
+  { text = "Structural locates features; functional assigns roles/identities", correct = true },
+  { text = "They are the same thing" },
+  { text = "Structural is only for proteins" },
+  { text = "Functional only masks repeats" },
+]
+
+[[lessons.quiz]]
+prompt = "What statistical model underlies ab initio gene predictors like AUGUSTUS?"
+explanation = "HMMs model signal sequences and codon bias."
+options = [
+  { text = "Hidden Markov Models of splice sites and codons", correct = true },
+  { text = "Linear regression on coverage" },
+  { text = "k-means clustering of reads" },
+  { text = "Bonferroni correction" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are repeats masked before gene prediction?"
+explanation = "RepeatMasker masks repeats so predictors do not call false genes."
+options = [
+  { text = "To avoid spurious gene calls in repetitive DNA", correct = true },
+  { text = "To delete all genes" },
+  { text = "To increase the error rate" },
+  { text = "To translate them into proteins" },
+]
+
+[[lessons]]
+title = "Sequence alignment algorithms"
+type = "text"
+duration = "12 min"
+body = "04-sequence-alignment-algorithms.md"
+
+[[lessons]]
+title = "Quiz: Sequence alignment algorithms"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which algorithm performs optimal local alignment?"
+explanation = "Smith-Waterman finds the best local subsequence; Needleman-Wunsch is global."
+options = [
+  { text = "Smith-Waterman", correct = true },
+  { text = "Needleman-Wunsch" },
+  { text = "BWA-MEM indexing" },
+  { text = "k-means" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of an affine gap penalty?"
+explanation = "w(g) = o + e*g favours one long indel over many short ones."
+options = [
+  { text = "Charge a larger opening cost and smaller extension cost", correct = true },
+  { text = "Forbid all gaps" },
+  { text = "Make every gap free" },
+  { text = "Penalize matches" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the time complexity of dynamic-programming alignment of two sequences?"
+explanation = "Filling the m-by-n scoring matrix is quadratic."
+options = [
+  { text = "O(mn)", correct = true },
+  { text = "O(1)" },
+  { text = "O(log n)" },
+  { text = "O(n!)" },
+]
+
+[[lessons]]
+title = "Variant calling and filtering"
+type = "text"
+duration = "12 min"
+body = "06-variant-calling-and-filtering.md"
+
+[[lessons]]
+title = "Quiz: Variant calling and filtering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does GATK HaplotypeCaller do that simple pileup callers do not?"
+explanation = "Local reassembly improves indel and SNP calling near variants."
+options = [
+  { text = "Locally reassembles reads into candidate haplotypes", correct = true },
+  { text = "Skips genotype likelihoods entirely" },
+  { text = "Aligns to a graph genome only" },
+  { text = "Performs RNA-seq quantification" },
+]
+
+[[lessons.quiz]]
+prompt = "Which file format stores called variants?"
+explanation = "VCF holds variants with QUAL, DP and genotype fields."
+options = [
+  { text = "VCF", correct = true },
+  { text = "FASTQ" },
+  { text = "BAM only" },
+  { text = "FASTA" },
+]
+
+[[lessons.quiz]]
+prompt = "The genotype posterior P(G|D) is proportional to:"
+explanation = "Bayes' rule combines the read likelihood with a genotype prior."
+options = [
+  { text = "P(D|G) * P(G), the likelihood times the prior", correct = true },
+  { text = "P(G) only" },
+  { text = "The read length" },
+  { text = "The Bonferroni threshold" },
+]
+
+[[lessons]]
+title = "Genome-wide association studies"
+type = "text"
+duration = "12 min"
+body = "08-genome-wide-association-studies.md"
+
+[[lessons]]
+title = "Quiz: Genome-wide association studies"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the conventional genome-wide significance threshold?"
+explanation = "Bonferroni for ~1 million independent tests gives 5e-8."
+options = [
+  { text = "p < 5e-8", correct = true },
+  { text = "p < 0.05" },
+  { text = "p < 0.5" },
+  { text = "p < 1" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must GWAS adjust for population structure?"
+explanation = "PCs or mixed models control for confounding by structure."
+options = [
+  { text = "To avoid spurious associations from ancestry differences", correct = true },
+  { text = "To increase the number of SNPs" },
+  { text = "To shorten the reads" },
+  { text = "To remove the phenotype" },
+]
+
+[[lessons.quiz]]
+prompt = "An associated SNP is often not causal because it:"
+explanation = "LD makes the lead SNP a marker for the true causal variant nearby."
+options = [
+  { text = "Tags a region through linkage disequilibrium", correct = true },
+  { text = "Has no genomic position" },
+  { text = "Is always in a repeat" },
+  { text = "Cannot be genotyped" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which assemblers use de Bruijn graphs for short reads?"
+explanation = "DBG assemblers (SPAdes, Velvet) target short reads; OLC targets long reads."
+options = [
+  { text = "SPAdes and Velvet", correct = true },
+  { text = "Canu and hifiasm" },
+  { text = "BLAST and BWA" },
+  { text = "DESeq2 and edgeR" },
+]
+
+[[lessons.quiz]]
+prompt = "Functional annotation typically assigns:"
+explanation = "Functional annotation gives biological identity and roles."
+options = [
+  { text = "GO terms, gene names and pathway roles", correct = true },
+  { text = "Only the chromosome number" },
+  { text = "Only the read length" },
+  { text = "Only the Phred score" },
+]
+
+[[lessons.quiz]]
+prompt = "Needleman-Wunsch versus Smith-Waterman differ in that:"
+explanation = "NW aligns full sequences; SW finds the best local region."
+options = [
+  { text = "NW is global (end-to-end), SW is local", correct = true },
+  { text = "NW is local, SW is global" },
+  { text = "Both are heuristics like BLAST" },
+  { text = "Neither uses dynamic programming" },
+]
+
+[[lessons.quiz]]
+prompt = "What is VQSR used for in GATK workflows?"
+explanation = "Variant Quality Score Recalibration filters raw calls."
+options = [
+  { text = "Modelling true vs artifactual variants to filter calls", correct = true },
+  { text = "Aligning reads to the reference" },
+  { text = "Assembling contigs" },
+  { text = "Calling cell types in scRNA-seq" },
+]
+
+[[lessons.quiz]]
+prompt = "In GWAS, the effect of a SNP on a binary disease is usually reported as:"
+explanation = "Logistic regression yields odds ratios for case/control traits."
+options = [
+  { text = "An odds ratio from logistic regression", correct = true },
+  { text = "An N50" },
+  { text = "A CIGAR string" },
+  { text = "A Phred score" },
+]
+
+[[lessons.quiz]]
+prompt = "Variant detection sensitivity as a function of depth tends to:"
+explanation = "Past ~30x, extra depth adds little SNP sensitivity."
+options = [
+  { text = "Rise and then saturate (diminishing returns)", correct = true },
+  { text = "Fall to zero with more depth" },
+  { text = "Stay perfectly flat" },
+  { text = "Oscillate forever" },
+]

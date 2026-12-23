@@ -1,0 +1,304 @@
+title = "Mathematics — Discrete Mathematics"
+description = "The mathematics of computer science: logic and proofs, sets and relations, combinatorics (counting), recurrences and induction, and number theory with modular arithmetic. The foundation under algorithms, data structures, databases and cryptography — with a pure-Python lab."
+level = "Intermediate"
+
+[[lessons]]
+title = "Logic & proofs"
+type = "text"
+duration = "12 min"
+body = "00-logic-proofs.md"
+
+[[lessons]]
+title = "Quiz: Logic & proofs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When is the implication P implies Q false?"
+explanation = "An implication is only false when the hypothesis P is true and the conclusion Q is false."
+options = [
+  { text = "When both P and Q are true" },
+  { text = "When P is true but Q is false", correct = true },
+  { text = "When P is false but Q is true" },
+  { text = "When both P and Q are false" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement is logically equivalent to P implies Q?"
+explanation = "The contrapositive not Q implies not P is logically equivalent and is the basis of proof by contrapositive."
+options = [
+  { text = "Its converse Q implies P" },
+  { text = "Its inverse not P implies not Q" },
+  { text = "Its contrapositive not Q implies not P", correct = true },
+  { text = "Its negation P and not Q" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can a single perceptron not learn the XOR function?"
+explanation = "Plotting XOR's four inputs shows no single line separates the 1s from the 0s, which is why hidden layers are needed."
+options = [
+  { text = "XOR has too many inputs to enumerate" },
+  { text = "XOR is not linearly separable, so no single straight line splits the 1s from the 0s", correct = true },
+  { text = "XOR requires real-valued inputs" },
+  { text = "XOR is undefined when both inputs are equal" },
+]
+
+[[lessons]]
+title = "Sets, relations & functions"
+type = "text"
+duration = "11 min"
+body = "02-sets-relations-functions.md"
+
+[[lessons]]
+title = "Quiz: Sets, relations & functions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which three properties define an equivalence relation?"
+explanation = "An equivalence relation is reflexive, symmetric, and transitive, partitioning a set into classes."
+options = [
+  { text = "Reflexive, symmetric, transitive", correct = true },
+  { text = "Reflexive, antisymmetric, transitive" },
+  { text = "Symmetric, antisymmetric, transitive" },
+  { text = "Injective, surjective, bijective" },
+]
+
+[[lessons.quiz]]
+prompt = "A function that maps distinct inputs to distinct outputs is called what?"
+explanation = "Injective (one-to-one) means distinct inputs give distinct outputs."
+options = [
+  { text = "Surjective" },
+  { text = "Injective", correct = true },
+  { text = "Bijective" },
+  { text = "Reflexive" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is f(x) = x squared over the reals not injective?"
+explanation = "Since -2 and 2 both map to 4, distinct inputs share an output, so it is not injective and has no inverse without restricting the domain."
+options = [
+  { text = "It never reaches negative outputs" },
+  { text = "It is not defined at x equals 0" },
+  { text = "Both -2 and 2 map to the output 4", correct = true },
+  { text = "It hits every output exactly once" },
+]
+
+[[lessons]]
+title = "Combinatorics: counting"
+type = "text"
+duration = "12 min"
+body = "04-combinatorics-counting.md"
+
+[[lessons]]
+title = "Quiz: Combinatorics: counting"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which counting tool is used when order matters?"
+explanation = "Permutations P(n,k) count arrangements where order matters."
+options = [
+  { text = "Combinations" },
+  { text = "Permutations", correct = true },
+  { text = "Inclusion-exclusion" },
+  { text = "The product rule alone" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the inclusion-exclusion formula for the size of A union B equal?"
+explanation = "Inclusion-exclusion corrects for overlap: the size of A union B is the size of A plus the size of B minus the size of A intersect B."
+options = [
+  { text = "Size of A plus size of B" },
+  { text = "Size of A plus size of B minus size of A intersect B", correct = true },
+  { text = "Size of A times size of B" },
+  { text = "Size of A intersect B" },
+]
+
+[[lessons.quiz]]
+prompt = "What shape do the binomial coefficients C(10, k) trace when plotted?"
+explanation = "The rows of Pascal's triangle plotted for n=10 trace a bell shape, the discrete root of the Normal distribution."
+options = [
+  { text = "A straight line" },
+  { text = "A bell shape, the discrete root of the Normal distribution", correct = true },
+  { text = "A sawtooth wave" },
+  { text = "An exponential curve" },
+]
+
+[[lessons]]
+title = "Recurrences & induction"
+type = "text"
+duration = "12 min"
+body = "06-recurrences-induction.md"
+
+[[lessons]]
+title = "Quiz: Recurrences & induction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a proof by induction, after establishing the base case, what must you show?"
+explanation = "Induction proves a base case and then that n implies n+1, like falling dominoes."
+options = [
+  { text = "That the statement holds for n minus 1" },
+  { text = "That n implies n+1", correct = true },
+  { text = "That the statement is false for some n" },
+  { text = "That every case is independent" },
+]
+
+[[lessons.quiz]]
+prompt = "Approximately how fast does the Fibonacci sequence grow according to Binet's formula?"
+explanation = "Binet's formula shows Fibonacci grows like phi to the n over the square root of 5, with phi the golden ratio about 1.618."
+options = [
+  { text = "Linearly with n" },
+  { text = "Like the golden ratio to the power n divided by the square root of 5", correct = true },
+  { text = "Like n times log n" },
+  { text = "Like n squared" },
+]
+
+[[lessons.quiz]]
+prompt = "Using the Master theorem, what is the runtime of T(n) = 2 T(n/2) + n?"
+explanation = "The Master theorem gives Theta of n log n for this recurrence, which is merge sort."
+options = [
+  { text = "Theta of n" },
+  { text = "Theta of n squared" },
+  { text = "Theta of n log n", correct = true },
+  { text = "Theta of 2 to the n" },
+]
+
+[[lessons]]
+title = "Number theory & modular arithmetic"
+type = "text"
+duration = "12 min"
+body = "08-number-theory-modular-arithmetic.md"
+
+[[lessons]]
+title = "Quiz: Number theory & modular arithmetic"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a mod m compute?"
+explanation = "a mod m is the remainder after dividing by m, wrapping around like a clock."
+options = [
+  { text = "The quotient after dividing a by m" },
+  { text = "The remainder after dividing a by m, which wraps around like a clock", correct = true },
+  { text = "The product of a and m" },
+  { text = "The greatest common divisor of a and m" },
+]
+
+[[lessons.quiz]]
+prompt = "Which algorithm finds the greatest common divisor of two numbers very fast?"
+explanation = "Euclid's algorithm finds gcd(a, b) astonishingly fast."
+options = [
+  { text = "Euclid's algorithm", correct = true },
+  { text = "The sieve of Eratosthenes" },
+  { text = "Modular exponentiation" },
+  { text = "The Master theorem" },
+]
+
+[[lessons.quiz]]
+prompt = "What asymmetry makes RSA secure?"
+explanation = "RSA relies on the asymmetry that multiplying two big primes is easy while factoring the product back is brutally hard."
+options = [
+  { text = "Adding two numbers is easy but subtracting is hard" },
+  { text = "Multiplying two big primes is easy but factoring the product back is brutally hard", correct = true },
+  { text = "Finding remainders is easy but finding quotients is hard" },
+  { text = "Listing primes is easy but counting them is hard" },
+]
+
+[[lessons]]
+title = "Lab: Euclid, modular power, primes & Fibonacci"
+type = "code"
+duration = "12 min"
+body = "10-lab-euclid-modular-power-primes-fibonacci.md"
+
+[[lessons]]
+title = "Quiz: Lab: Euclid, modular power, primes & Fibonacci"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In Euclid's algorithm as coded, what is the loop's stopping condition?"
+explanation = "The while loop runs until b is 0, at which point a holds the gcd."
+options = [
+  { text = "When a equals b" },
+  { text = "When b becomes 0", correct = true },
+  { text = "When the remainder exceeds b" },
+  { text = "When a becomes 1" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the fast modular exponentiation in the lab never build the giant value 7 to the 128?"
+explanation = "The code keeps results and the base reduced mod 13 throughout, so it never builds the giant power."
+options = [
+  { text = "It uses floating point to approximate the result" },
+  { text = "It reduces modulo 13 at every step, keeping numbers small", correct = true },
+  { text = "It skips even exponents entirely" },
+  { text = "It precomputes the answer from a table" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lab decide whether a number is prime?"
+explanation = "Trial division tests divisors d while d times d is at most num, marking the number not prime if any divides it."
+options = [
+  { text = "By checking divisors d while d times d is at most the number", correct = true },
+  { text = "By using Euclid's algorithm on each candidate" },
+  { text = "By computing its Fibonacci index" },
+  { text = "By taking the number mod 2 only" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which proof technique relies on showing a base case and then that n implies n+1?"
+explanation = "Induction establishes a base case and the step that n implies n+1."
+options = [
+  { text = "Proof by contradiction" },
+  { text = "Proof by contrapositive" },
+  { text = "Proof by induction", correct = true },
+  { text = "Direct proof" },
+]
+
+[[lessons.quiz]]
+prompt = "A function that is both injective and surjective is called what?"
+explanation = "A bijective function is both injective and surjective, a perfect pairing."
+options = [
+  { text = "Reflexive" },
+  { text = "Bijective", correct = true },
+  { text = "Transitive" },
+  { text = "Symmetric" },
+]
+
+[[lessons.quiz]]
+prompt = "Which formula gives the number of combinations of k items chosen from n?"
+explanation = "Combinations, where order does not matter, equal n factorial over k factorial times (n minus k) factorial."
+options = [
+  { text = "n factorial over (n minus k) factorial" },
+  { text = "n factorial over k factorial times (n minus k) factorial", correct = true },
+  { text = "n times m" },
+  { text = "n factorial times k factorial" },
+]
+
+[[lessons.quiz]]
+prompt = "What underlies the security of RSA?"
+explanation = "RSA's security comes from the asymmetry between easy multiplication of primes and hard factoring of the product."
+options = [
+  { text = "That gcd is slow to compute" },
+  { text = "That multiplying primes is easy but factoring the product is hard", correct = true },
+  { text = "That XOR is not linearly separable" },
+  { text = "That Fibonacci grows exponentially" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a mod m do as you increase x along a number line?"
+explanation = "a mod m wraps around like clock arithmetic, producing a repeating sawtooth."
+options = [
+  { text = "Grows linearly without bound" },
+  { text = "Wraps around like a clock, producing a sawtooth pattern", correct = true },
+  { text = "Traces a bell shape" },
+  { text = "Stays constant" },
+]

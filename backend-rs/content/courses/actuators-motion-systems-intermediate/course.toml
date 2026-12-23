@@ -1,0 +1,314 @@
+title = "Actuators & Motion Systems — Intermediate"
+description = "The core quantitative methods of motion engineering: the motor electrical and mechanical dynamic model, trapezoidal and S-curve velocity profiling, inertia matching and reflected-load calculations, the RMS-torque thermal sizing method, the cascaded PI velocity/current loops with bandwidth separation, and feedback resolution and encoders. Worked NumPy/Matplotlib code for profiling and sizing."
+level = "Intermediate"
+
+[[lessons]]
+title = "Modeling the actuator dynamics"
+type = "text"
+duration = "12 min"
+body = "00-modeling-the-actuator-dynamics.md"
+
+[[lessons]]
+title = "Quiz: Modeling the actuator dynamics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The actuator dynamic model couples which two equations?"
+explanation = "L di/dt = V - Ri - ke*w (electrical) couples to J dw/dt = kt*i - b*w - tau_L (mechanical)."
+options = [
+  { text = "An electrical (voltage) and a mechanical (Newton/torque) equation", correct = true },
+  { text = "Two purely electrical equations" },
+  { text = "Two purely thermal equations" },
+  { text = "A chemical and an optical equation" },
+]
+
+[[lessons.quiz]]
+prompt = "The electrical time constant of the winding is given by:"
+explanation = "The electrical time constant is tau_e = L/R, usually milliseconds."
+options = [
+  { text = "R/L" },
+  { text = "L/R", correct = true },
+  { text = "J*R" },
+  { text = "kt*ke" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can the current loop and speed loop be designed separately?"
+explanation = "Time-scale separation between tau_e and tau_m lets the loops be tuned independently."
+options = [
+  { text = "They share the same time constant" },
+  { text = "The electrical and mechanical time constants differ by about an order of magnitude", correct = true },
+  { text = "The motor has no inertia" },
+  { text = "Voltage and torque are unrelated" },
+]
+
+[[lessons]]
+title = "Trapezoidal and S-curve motion profiles"
+type = "text"
+duration = "12 min"
+body = "02-trapezoidal-and-s-curve-motion-profiles.md"
+
+[[lessons]]
+title = "Quiz: Trapezoidal and S-curve motion profiles"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the main drawback of a pure trapezoidal velocity profile?"
+explanation = "The trapezoid steps acceleration, giving infinite jerk that excites vibration."
+options = [
+  { text = "It is never time-optimal" },
+  { text = "Its instantaneous acceleration jumps give infinite jerk", correct = true },
+  { text = "It cannot reach the target" },
+  { text = "It requires an encoder" },
+]
+
+[[lessons.quiz]]
+prompt = "What does an S-curve profile bound that a trapezoid does not?"
+explanation = "The S-curve limits jerk, smoothing acceleration at the cost of slightly longer moves."
+options = [
+  { text = "Velocity" },
+  { text = "Acceleration" },
+  { text = "Jerk (rate of change of acceleration)", correct = true },
+  { text = "Distance" },
+]
+
+[[lessons.quiz]]
+prompt = "If a trapezoidal move never reaches vmax, the profile becomes:"
+explanation = "For short moves the cruise phase vanishes and the velocity profile is triangular."
+options = [
+  { text = "Triangular", correct = true },
+  { text = "Rectangular" },
+  { text = "Sinusoidal" },
+  { text = "Constant" },
+]
+
+[[lessons]]
+title = "Inertia matching and reflected load"
+type = "text"
+duration = "11 min"
+body = "04-inertia-matching-and-reflected-load.md"
+
+[[lessons]]
+title = "Quiz: Inertia matching and reflected load"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A common rule of thumb keeps the reflected inertia ratio below about:"
+explanation = "Responsive servos typically keep load-to-motor reflected inertia under 5-10:1."
+options = [
+  { text = "0.1:1" },
+  { text = "5 to 10:1", correct = true },
+  { text = "100:1" },
+  { text = "1000:1" },
+]
+
+[[lessons.quiz]]
+prompt = "The gear ratio that minimizes acceleration torque for a given load is:"
+explanation = "Optimal matching sets N* = sqrt(J_load/J_motor), matching reflected load inertia to motor inertia."
+options = [
+  { text = "N = J_load / J_motor" },
+  { text = "N = sqrt(J_load / J_motor)", correct = true },
+  { text = "N = 1" },
+  { text = "N = J_motor / J_load" },
+]
+
+[[lessons.quiz]]
+prompt = "A load mass m on a screw of lead L reflects to the motor as inertia:"
+explanation = "Reflected rotary inertia of a translating mass on a screw is m*(L/2pi)^2."
+options = [
+  { text = "m * (L / (2*pi))^2", correct = true },
+  { text = "m * L" },
+  { text = "m / L" },
+  { text = "m * (2*pi*L)^2" },
+]
+
+[[lessons]]
+title = "RMS torque and thermal sizing"
+type = "text"
+duration = "12 min"
+body = "06-rms-torque-and-thermal-sizing.md"
+
+[[lessons]]
+title = "Quiz: RMS torque and thermal sizing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which torque value governs the continuous (thermal) motor rating?"
+explanation = "Heating depends on i^2*R averaged over the cycle, captured by the RMS torque."
+options = [
+  { text = "Peak torque" },
+  { text = "RMS torque over the duty cycle", correct = true },
+  { text = "Stall torque" },
+  { text = "No-load torque" },
+]
+
+[[lessons.quiz]]
+prompt = "When sizing, the peak torque rating must exceed:"
+explanation = "Peak rating must cover the worst instant; RMS covers heating - both checks are needed."
+options = [
+  { text = "The average torque" },
+  { text = "The worst instantaneous torque, usually during acceleration", correct = true },
+  { text = "The RMS torque only" },
+  { text = "Zero" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a long dwell in the cycle affect required motor size?"
+explanation = "Adding idle time lowers the RMS value, so a smaller continuous rating can suffice."
+options = [
+  { text = "It raises RMS torque" },
+  { text = "It lowers RMS torque, possibly allowing a smaller motor", correct = true },
+  { text = "It has no effect" },
+  { text = "It raises peak torque" },
+]
+
+[[lessons]]
+title = "Cascaded velocity and current loops"
+type = "text"
+duration = "12 min"
+body = "08-cascaded-velocity-and-current-loops.md"
+
+[[lessons]]
+title = "Quiz: Cascaded velocity and current loops"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which loop should be tuned first in a cascaded servo drive?"
+explanation = "Tune the innermost current loop first; it sets the torque bandwidth the outer loops rely on."
+options = [
+  { text = "The position loop" },
+  { text = "The inner current (torque) loop", correct = true },
+  { text = "The velocity loop" },
+  { text = "They are tuned simultaneously" },
+]
+
+[[lessons.quiz]]
+prompt = "Typical bandwidth separation between current and velocity loops is about:"
+explanation = "The current loop is usually 5-10x faster so the velocity loop sees an ideal torque source."
+options = [
+  { text = "Equal bandwidth" },
+  { text = "Current loop 5-10x faster than velocity loop", correct = true },
+  { text = "Velocity loop 100x faster" },
+  { text = "No separation needed" },
+]
+
+[[lessons.quiz]]
+prompt = "What feature prevents the PI integrator from overshooting when actuators saturate?"
+explanation = "Anti-windup limits integrator buildup during saturation, avoiding large overshoot."
+options = [
+  { text = "Anti-windup", correct = true },
+  { text = "Higher proportional gain" },
+  { text = "Removing the integrator" },
+  { text = "Lower sampling rate" },
+]
+
+[[lessons]]
+title = "Feedback devices and resolution"
+type = "text"
+duration = "11 min"
+body = "10-feedback-devices-and-resolution.md"
+
+[[lessons]]
+title = "Quiz: Feedback devices and resolution"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "With N encoder lines, quadrature decoding yields how many counts per revolution?"
+explanation = "Quadrature decoding of A/B channels gives 4N counts per revolution."
+options = [
+  { text = "N" },
+  { text = "2N" },
+  { text = "4N", correct = true },
+  { text = "N/4" },
+]
+
+[[lessons.quiz]]
+prompt = "Which feedback device reports true angle at power-up with no homing?"
+explanation = "An absolute encoder knows the true position immediately at power-up."
+options = [
+  { text = "Incremental encoder" },
+  { text = "Absolute encoder", correct = true },
+  { text = "Tachometer" },
+  { text = "Open-loop step counter" },
+]
+
+[[lessons.quiz]]
+prompt = "A high-resolution encoder behind a backlashed gear is best described as:"
+explanation = "Resolution, accuracy and repeatability differ; backlash hurts accuracy despite fine resolution."
+options = [
+  { text = "Precise but possibly inaccurate", correct = true },
+  { text = "Both accurate and repeatable" },
+  { text = "Low resolution" },
+  { text = "Impossible to read" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The mechanical time constant tau_m of a DC motor is approximately:"
+explanation = "tau_m = J*R/(kt*ke), typically tens of milliseconds."
+options = [
+  { text = "L/R" },
+  { text = "J*R/(kt*ke)", correct = true },
+  { text = "kt*ke" },
+  { text = "1/(J*b)" },
+]
+
+[[lessons.quiz]]
+prompt = "Which profile is preferred when minimizing vibration and noise matters?"
+explanation = "The jerk-limited S-curve reduces vibration and noise versus a trapezoid."
+options = [
+  { text = "Pure trapezoidal" },
+  { text = "S-curve (jerk-limited)", correct = true },
+  { text = "Step input" },
+  { text = "Random profile" },
+]
+
+[[lessons.quiz]]
+prompt = "Optimal inertia matching occurs at gear ratio:"
+explanation = "N* = sqrt(J_load/J_motor) minimizes acceleration torque."
+options = [
+  { text = "N = sqrt(J_load/J_motor)", correct = true },
+  { text = "N = J_load*J_motor" },
+  { text = "N = 1 always" },
+  { text = "N = J_load + J_motor" },
+]
+
+[[lessons.quiz]]
+prompt = "A motor selection passes thermal sizing when:"
+explanation = "Continuous rating must exceed RMS torque, and peak rating must exceed peak torque, with margin."
+options = [
+  { text = "Peak torque exceeds RMS torque" },
+  { text = "Continuous rating exceeds RMS torque (with margin)", correct = true },
+  { text = "No-load speed exceeds command" },
+  { text = "Inductance is high" },
+]
+
+[[lessons.quiz]]
+prompt = "In a cascaded drive, the innermost loop controls:"
+explanation = "The innermost loop regulates current, hence torque, and is the fastest loop."
+options = [
+  { text = "Position" },
+  { text = "Velocity" },
+  { text = "Current (torque)", correct = true },
+  { text = "Temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Linear resolution of a 2000-line encoder on a 5 mm-lead ball screw is about:"
+explanation = "resolution = lead/(4N) = 5 mm / 8000 = 0.625 um."
+options = [
+  { text = "0.625 um", correct = true },
+  { text = "5 um" },
+  { text = "62.5 um" },
+  { text = "0.05 um" },
+]

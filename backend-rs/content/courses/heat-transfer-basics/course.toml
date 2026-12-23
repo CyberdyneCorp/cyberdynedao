@@ -1,0 +1,314 @@
+title = "Heat Transfer — Basics"
+description = "The physical foundations of heat transfer: how thermal energy moves by conduction, convection and radiation. Covers Fourier's law and thermal conductivity, Newton's law of cooling and convection coefficients, the Stefan-Boltzmann law for radiation, the energy balance, and steady-state conduction through plane walls. Interactive plots and diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "The three modes of heat transfer"
+type = "text"
+duration = "10 min"
+body = "00-the-three-modes-of-heat-transfer.md"
+
+[[lessons]]
+title = "Quiz: The three modes of heat transfer"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which mode of heat transfer does NOT require a material medium?"
+explanation = "Radiation travels as electromagnetic waves and works across a vacuum."
+options = [
+  { text = "Radiation", correct = true },
+  { text = "Conduction" },
+  { text = "Convection" },
+  { text = "All three need a medium" },
+]
+
+[[lessons.quiz]]
+prompt = "Convection differs from conduction primarily because it involves:"
+explanation = "Convection combines conduction at the wall with advection by a moving fluid."
+options = [
+  { text = "bulk motion of a fluid", correct = true },
+  { text = "electromagnetic waves" },
+  { text = "only solids" },
+  { text = "no temperature difference" },
+]
+
+[[lessons.quiz]]
+prompt = "Heat always flows spontaneously from:"
+explanation = "The second law of thermodynamics drives heat from high to low temperature."
+options = [
+  { text = "hot to cold", correct = true },
+  { text = "cold to hot" },
+  { text = "high pressure to low pressure" },
+  { text = "large to small bodies" },
+]
+
+[[lessons]]
+title = "Conduction and Fourier's law"
+type = "text"
+duration = "12 min"
+body = "02-conduction-and-fourier-s-law.md"
+
+[[lessons]]
+title = "Quiz: Conduction and Fourier's law"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Fourier's law states the conduction heat flux is proportional to the:"
+explanation = "q'' = -k dT/dx; flux is proportional to the temperature gradient."
+options = [
+  { text = "temperature gradient", correct = true },
+  { text = "absolute temperature" },
+  { text = "fourth power of temperature" },
+  { text = "flow velocity" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does Fourier's law carry a minus sign?"
+explanation = "The minus sign encodes that heat flows toward lower temperature."
+options = [
+  { text = "Heat flows down the temperature gradient, toward lower T", correct = true },
+  { text = "Thermal conductivity is negative" },
+  { text = "Area is measured backward" },
+  { text = "It corrects for radiation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which material has the highest thermal conductivity?"
+explanation = "Copper conducts via free electrons at ~400 W/m-K, far above water or air."
+options = [
+  { text = "Copper" },
+  { text = "Air" },
+  { text = "Water" },
+  { text = "Copper among these (~400 W/m-K)", correct = true },
+]
+
+[[lessons]]
+title = "Convection and Newton's law of cooling"
+type = "text"
+duration = "11 min"
+body = "04-convection-and-newton-s-law-of-cooling.md"
+
+[[lessons]]
+title = "Quiz: Convection and Newton's law of cooling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Newton's law of cooling is written as:"
+explanation = "Newton's law of cooling: q = h A (T_s - T_inf)."
+options = [
+  { text = "q = h A (T_s - T_inf)", correct = true },
+  { text = "q = k A dT/dx" },
+  { text = "q = sigma A T^4" },
+  { text = "q = m cp dT" },
+]
+
+[[lessons.quiz]]
+prompt = "The convection coefficient h is best described as:"
+explanation = "Unlike k, h depends on fluid properties, flow speed and geometry."
+options = [
+  { text = "a quantity lumping fluid, flow and geometry effects", correct = true },
+  { text = "a pure material property like k" },
+  { text = "always constant for a given fluid" },
+  { text = "independent of flow speed" },
+]
+
+[[lessons.quiz]]
+prompt = "Which situation gives the largest convection coefficient?"
+explanation = "Phase-change processes like boiling have the highest h values."
+options = [
+  { text = "Boiling (phase change)", correct = true },
+  { text = "Natural convection in air" },
+  { text = "Still air" },
+  { text = "Forced convection of a gas" },
+]
+
+[[lessons]]
+title = "Radiation and the Stefan-Boltzmann law"
+type = "text"
+duration = "11 min"
+body = "06-radiation-and-the-stefan-boltzmann-law.md"
+
+[[lessons]]
+title = "Quiz: Radiation and the Stefan-Boltzmann law"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Blackbody emissive power scales with temperature as:"
+explanation = "The Stefan-Boltzmann law gives E_b = sigma T^4."
+options = [
+  { text = "T^4", correct = true },
+  { text = "T" },
+  { text = "T^2" },
+  { text = "ln T" },
+]
+
+[[lessons.quiz]]
+prompt = "In radiation formulas the temperature must be expressed in:"
+explanation = "T^4 requires absolute temperature in kelvin."
+options = [
+  { text = "kelvin (absolute)", correct = true },
+  { text = "degrees Celsius" },
+  { text = "degrees Fahrenheit" },
+  { text = "any unit" },
+]
+
+[[lessons.quiz]]
+prompt = "A polished metal surface stays cooler by radiation because it has:"
+explanation = "Low emissivity (~0.05) means it emits little radiation."
+options = [
+  { text = "low emissivity", correct = true },
+  { text = "high emissivity" },
+  { text = "high conductivity only" },
+  { text = "a large area" },
+]
+
+[[lessons]]
+title = "Energy balance and steady-state"
+type = "text"
+duration = "10 min"
+body = "08-energy-balance-and-steady-state.md"
+
+[[lessons]]
+title = "Quiz: Energy balance and steady-state"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The general energy balance for a control volume is:"
+explanation = "Conservation of energy: inflow minus outflow plus generation equals storage rate."
+options = [
+  { text = "E_in - E_out + E_gen = E_st", correct = true },
+  { text = "E_in + E_out = E_gen" },
+  { text = "E_st = E_gen only" },
+  { text = "E_in = E_out always" },
+]
+
+[[lessons.quiz]]
+prompt = "At steady state, the storage term E_st is:"
+explanation = "Steady state means nothing accumulates, so E_st = 0."
+options = [
+  { text = "zero", correct = true },
+  { text = "maximum" },
+  { text = "equal to E_gen" },
+  { text = "negative" },
+]
+
+[[lessons.quiz]]
+prompt = "A surface energy balance has no:"
+explanation = "A surface has no volume, so storage and generation vanish: heat in equals heat out."
+options = [
+  { text = "storage or generation term", correct = true },
+  { text = "conduction term" },
+  { text = "convection term" },
+  { text = "temperature" },
+]
+
+[[lessons]]
+title = "The plane wall and composite walls"
+type = "text"
+duration = "11 min"
+body = "10-the-plane-wall-and-composite-walls.md"
+
+[[lessons]]
+title = "Quiz: The plane wall and composite walls"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Conduction resistance of a plane wall is:"
+explanation = "R_cond = L/(kA); thicker or lower-k walls have higher resistance."
+options = [
+  { text = "L/(k A)", correct = true },
+  { text = "k A / L" },
+  { text = "1/(h A)" },
+  { text = "h A" },
+]
+
+[[lessons.quiz]]
+prompt = "In a series thermal circuit, the resistances:"
+explanation = "Series resistances add, just like electrical resistors."
+options = [
+  { text = "add", correct = true },
+  { text = "combine reciprocally" },
+  { text = "cancel" },
+  { text = "multiply" },
+]
+
+[[lessons.quiz]]
+prompt = "Across layers in series, the temperature drop on each layer is proportional to its:"
+explanation = "The same heat rate flows through each layer, so dT is proportional to R."
+options = [
+  { text = "thermal resistance", correct = true },
+  { text = "thickness only" },
+  { text = "area" },
+  { text = "conductivity" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which rate law governs conduction?"
+explanation = "Fourier's law is the conduction rate law."
+options = [
+  { text = "q'' = -k dT/dx (Fourier)", correct = true },
+  { text = "q = h A dT (Newton)" },
+  { text = "E_b = sigma T^4 (Stefan-Boltzmann)" },
+  { text = "pv = nRT (ideal gas)" },
+]
+
+[[lessons.quiz]]
+prompt = "The convection coefficient h has SI units of:"
+explanation = "h is in W/m^2-K; k is in W/m-K; sigma is in W/m^2-K^4."
+options = [
+  { text = "W/m^2-K", correct = true },
+  { text = "W/m-K" },
+  { text = "W/m^2-K^4" },
+  { text = "J/kg-K" },
+]
+
+[[lessons.quiz]]
+prompt = "Net radiation between a surface and large surroundings is proportional to:"
+explanation = "Net radiative exchange goes as the difference of fourth powers of absolute T."
+options = [
+  { text = "T_s^4 - T_sur^4", correct = true },
+  { text = "T_s - T_sur" },
+  { text = "T_s^2 - T_sur^2" },
+  { text = "ln(T_s/T_sur)" },
+]
+
+[[lessons.quiz]]
+prompt = "Trapped air is a good insulator because gases have:"
+explanation = "Air conducts at ~0.026 W/m-K, far below solids, so trapped air insulates well."
+options = [
+  { text = "low thermal conductivity", correct = true },
+  { text = "high thermal conductivity" },
+  { text = "high emissivity" },
+  { text = "zero specific heat" },
+]
+
+[[lessons.quiz]]
+prompt = "For a plane wall with constant k at steady state, the temperature profile is:"
+explanation = "Constant k and no generation give a linear steady temperature profile."
+options = [
+  { text = "linear", correct = true },
+  { text = "parabolic" },
+  { text = "exponential" },
+  { text = "sinusoidal" },
+]
+
+[[lessons.quiz]]
+prompt = "In a composite wall, a thin layer of insulating foam often carries most of the temperature drop because it has the:"
+explanation = "Low-k foam has the highest L/(kA), so the largest dT appears across it."
+options = [
+  { text = "largest thermal resistance", correct = true },
+  { text = "largest area" },
+  { text = "highest conductivity" },
+  { text = "smallest thickness" },
+]

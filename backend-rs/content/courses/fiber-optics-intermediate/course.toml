@@ -1,0 +1,314 @@
+title = "Optical Fiber Communications — Intermediate"
+description = "Engineering a real link: dispersion (modal, chromatic, PMD) and pulse broadening, the optical power/loss budget, the bit-rate*distance product and its limits, intensity-modulation/direct-detection (IM-DD), noise and sensitivity (BER, Q-factor, eye diagram), and the practical losses of connectors and splices. The systems-design core, with interactive plots."
+level = "Intermediate"
+
+[[lessons]]
+title = "Dispersion: modal, chromatic & PMD"
+type = "text"
+duration = "12 min"
+body = "00-dispersion-modal-chromatic-pmd.md"
+
+[[lessons]]
+title = "Quiz: Dispersion: modal, chromatic & PMD"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which type of dispersion exists only in multi-mode fiber?"
+explanation = "Modal dispersion comes from different modes taking different path lengths, so it exists only in multi-mode fiber."
+options = [
+  { text = "Chromatic dispersion" },
+  { text = "Modal dispersion", correct = true },
+  { text = "Polarization-mode dispersion" },
+  { text = "Material absorption" },
+]
+
+[[lessons.quiz]]
+prompt = "Chromatic-dispersion pulse broadening scales with which quantities?"
+explanation = "Chromatic broadening is Δt = D * L * Δλ: it grows with dispersion parameter, linewidth and length."
+options = [
+  { text = "Only the fiber attenuation" },
+  { text = "The dispersion parameter D, the source linewidth Δλ, and the length L", correct = true },
+  { text = "Only the receiver sensitivity" },
+  { text = "The connector count alone" },
+]
+
+[[lessons.quiz]]
+prompt = "How does polarization-mode dispersion (PMD) grow with fiber length?"
+explanation = "PMD accumulates as sqrt(L), unlike chromatic dispersion which grows linearly with L."
+options = [
+  { text = "Linearly with L" },
+  { text = "As the square root of L", correct = true },
+  { text = "As L squared" },
+  { text = "It does not depend on length" },
+]
+
+[[lessons]]
+title = "The optical power & loss budget"
+type = "text"
+duration = "11 min"
+body = "02-the-optical-power-loss-budget.md"
+
+[[lessons]]
+title = "Quiz: The optical power & loss budget"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are power-budget terms expressed in decibels?"
+explanation = "Working in dB turns multiplicative ratios into additions, so all losses simply sum."
+options = [
+  { text = "Because decibels make losses multiply" },
+  { text = "Because in dB the losses simply add", correct = true },
+  { text = "Because decibels remove the need for a margin" },
+  { text = "Because launch power is always 0 dB" },
+]
+
+[[lessons.quiz]]
+prompt = "A link is feasible when the received power is what relative to the receiver sensitivity?"
+explanation = "The link closes when received power stays at or above the receiver sensitivity (with margin)."
+options = [
+  { text = "Below the sensitivity" },
+  { text = "Greater than or equal to the sensitivity", correct = true },
+  { text = "Exactly zero" },
+  { text = "Equal to the launch power" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of the safety margin M in the power budget?"
+explanation = "The margin (typically 3-6 dB) reserves headroom for ageing, repairs and uncertainties."
+options = [
+  { text = "To account for ageing, repairs and unforeseen losses", correct = true },
+  { text = "To increase the bit rate" },
+  { text = "To remove chromatic dispersion" },
+  { text = "To define the laser wavelength" },
+]
+
+[[lessons]]
+title = "Bit rate × distance product & limits"
+type = "text"
+duration = "11 min"
+body = "04-bit-rate-distance-product-limits.md"
+
+[[lessons]]
+title = "Quiz: Bit rate × distance product & limits"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the two ceilings that cap a fiber link's reach?"
+explanation = "A link is bounded either by the power budget running out or by dispersion spreading pulses until they overlap."
+options = [
+  { text = "Voltage and current limits" },
+  { text = "Loss-limited (power runs out) and dispersion-limited (pulses overlap)", correct = true },
+  { text = "Connector count and splice count only" },
+  { text = "Temperature and humidity" },
+]
+
+[[lessons.quiz]]
+prompt = "For chromatic-dispersion-limited links, how does maximum reach change if you double the bit rate?"
+explanation = "The bit-rate*distance product is roughly constant, so doubling B roughly halves the dispersion-limited reach."
+options = [
+  { text = "It doubles" },
+  { text = "It stays the same" },
+  { text = "It roughly halves (reach scales as 1/B)", correct = true },
+  { text = "It quadruples" },
+]
+
+[[lessons.quiz]]
+prompt = "At a given bit rate, which limit determines the actual reach?"
+explanation = "The actual reach is the smaller of the two limits at that bit rate."
+options = [
+  { text = "Whichever curve gives the larger reach" },
+  { text = "The lower of the loss-limited and dispersion-limited reaches", correct = true },
+  { text = "Always the loss limit" },
+  { text = "Always the dispersion limit" },
+]
+
+[[lessons]]
+title = "Intensity modulation & direct detection (IM-DD)"
+type = "text"
+duration = "11 min"
+body = "06-intensity-modulation-direct-detection-im-dd.md"
+
+[[lessons]]
+title = "Quiz: Intensity modulation & direct detection (IM-DD)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In IM-DD, what does the photodiode detect?"
+explanation = "A photodiode is square-law: its current follows optical power, discarding the optical phase."
+options = [
+  { text = "The optical phase" },
+  { text = "The optical power/intensity (it is a square-law device)", correct = true },
+  { text = "The polarization state" },
+  { text = "The exact wavelength" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a drawback of a directly modulated laser (DML) compared with an external modulator?"
+explanation = "Swinging the drive current also shifts the laser wavelength (chirp), which aggravates chromatic dispersion."
+options = [
+  { text = "It cannot send any data" },
+  { text = "Modulating the current shifts the wavelength (chirp), worsening chromatic dispersion", correct = true },
+  { text = "It requires a coherent receiver" },
+  { text = "It has no threshold current" },
+]
+
+[[lessons.quiz]]
+prompt = "Because IM-DD discards phase, what kinds of formats can it use?"
+explanation = "Without phase, IM-DD is limited to intensity formats: on-off keying and multi-level PAM4."
+options = [
+  { text = "Phase-shift keying like QPSK" },
+  { text = "Intensity-only formats such as OOK and PAM4", correct = true },
+  { text = "Polarization-multiplexed 16-QAM" },
+  { text = "Any coherent constellation" },
+]
+
+[[lessons]]
+title = "Noise & sensitivity: BER, Q-factor & the eye"
+type = "text"
+duration = "12 min"
+body = "08-noise-sensitivity-ber-q-factor-the-eye.md"
+
+[[lessons]]
+title = "Quiz: Noise & sensitivity: BER, Q-factor & the eye"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the bit error ratio (BER) quantify?"
+explanation = "BER is the fraction of bits received in error; typical pre-FEC targets are 1e-9 to 1e-12."
+options = [
+  { text = "The fraction of bits decided incorrectly", correct = true },
+  { text = "The launch power in dBm" },
+  { text = "The number of WDM channels" },
+  { text = "The splice loss per joint" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the Q-factor relate to the signal levels and noise?"
+explanation = "Q = (mu1 - mu0) / (sigma1 + sigma0): level separation measured in noise units."
+options = [
+  { text = "It is the product of the 1 and 0 levels" },
+  { text = "It is the separation of the 1 and 0 levels divided by the sum of their noise standard deviations", correct = true },
+  { text = "It is the attenuation per kilometre" },
+  { text = "It is the number of modes in the fiber" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a tall, wide-open eye diagram indicate?"
+explanation = "An open eye means good margin; vertical closure is noise, horizontal closure is jitter and dispersion."
+options = [
+  { text = "A failing link with high BER" },
+  { text = "Healthy margin; noise closes it vertically, jitter/dispersion horizontally", correct = true },
+  { text = "That the fiber has been disconnected" },
+  { text = "That the laser is below threshold" },
+]
+
+[[lessons]]
+title = "Connectors, splices & practical losses"
+type = "text"
+duration = "10 min"
+body = "10-connectors-splices-practical-losses.md"
+
+[[lessons]]
+title = "Quiz: Connectors, splices & practical losses"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which joint type typically has the lowest insertion loss?"
+explanation = "Fusion splices melt the fibers together, giving the lowest loss (~0.02-0.1 dB)."
+options = [
+  { text = "Mated connector pair" },
+  { text = "Mechanical splice" },
+  { text = "Fusion splice", correct = true },
+  { text = "Air-gap butt joint" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is angular/lateral core misalignment especially harmful in single-mode fiber?"
+explanation = "With a ~9 µm core, even small misalignments couple poorly and cause significant loss."
+options = [
+  { text = "Because the core is very small (~9 µm), so small offsets lose a lot of light", correct = true },
+  { text = "Because single-mode cores are the largest" },
+  { text = "Because single-mode fiber has no cladding" },
+  { text = "Because misalignment increases the bit rate" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are angled-polished (APC) connectors preferred where return loss matters?"
+explanation = "APC end faces bounce reflections into the cladding, giving far better return loss than flat PC connectors."
+options = [
+  { text = "They eliminate fiber attenuation" },
+  { text = "They reflect light into the cladding, greatly improving return loss", correct = true },
+  { text = "They increase back-reflection toward the laser" },
+  { text = "They remove the need for a power budget" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which dispersion mechanism is eliminated by using single-mode fiber?"
+explanation = "Single-mode fiber carries one mode, so modal dispersion is eliminated (CD and PMD remain)."
+options = [
+  { text = "Chromatic dispersion" },
+  { text = "Modal dispersion", correct = true },
+  { text = "Polarization-mode dispersion" },
+  { text = "All dispersion" },
+]
+
+[[lessons.quiz]]
+prompt = "In a power budget, what does subtracting all losses and the margin from launch power give?"
+explanation = "Received power = launch - fiber loss - connector/splice losses - margin, and must meet the sensitivity."
+options = [
+  { text = "The bit rate" },
+  { text = "The received power, which must stay at or above receiver sensitivity", correct = true },
+  { text = "The fiber's numerical aperture" },
+  { text = "The number of WDM channels" },
+]
+
+[[lessons.quiz]]
+prompt = "The bit-rate*distance product captures which trade-off?"
+explanation = "For dispersion-limited links the product is roughly fixed, so reach scales as 1/B."
+options = [
+  { text = "Higher bit rate allows proportionally longer reach" },
+  { text = "Higher bit rate forces shorter dispersion-limited reach (reach ~ 1/B)", correct = true },
+  { text = "Reach is independent of bit rate" },
+  { text = "Reach grows with the square of bit rate" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is IM-DD limited to intensity-only modulation formats?"
+explanation = "Direct detection measures power only, so phase-based formats are unavailable to IM-DD."
+options = [
+  { text = "Because the laser cannot be modulated" },
+  { text = "Because direct detection with a square-law photodiode discards optical phase", correct = true },
+  { text = "Because fiber cannot carry phase information" },
+  { text = "Because the receiver has no amplifier" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly what Q-factor corresponds to a BER of about 1e-9?"
+explanation = "Q ≈ 6 gives BER ≈ 1e-9; Q ≈ 7 gives ≈ 1e-12."
+options = [
+  { text = "Q ≈ 2" },
+  { text = "Q ≈ 6", correct = true },
+  { text = "Q ≈ 12" },
+  { text = "Q ≈ 20" },
+]
+
+[[lessons.quiz]]
+prompt = "Which practical step most directly reduces back-reflection problems at connectors?"
+explanation = "APC connectors direct reflections into the cladding, improving return loss and laser stability."
+options = [
+  { text = "Using flat PC connectors everywhere" },
+  { text = "Using angled-polished APC connectors", correct = true },
+  { text = "Increasing the launch power" },
+  { text = "Adding more mechanical splices" },
+]

@@ -1,0 +1,104 @@
+title = "Software Testing & QA — Basics"
+description = "Why automated tests are non-negotiable, the test pyramid (unit / integration / e2e), how to write clear assertion-based tests with Arrange-Act-Assert, and what code coverage really tells you (and what it doesn't)."
+level = "Beginner"
+
+[[lessons]]
+title = "Why test? The cost of bugs"
+type = "text"
+duration = "9 min"
+body = "00-why-test-the-cost-of-bugs.md"
+
+[[lessons]]
+title = "Test types & the pyramid"
+type = "text"
+duration = "10 min"
+body = "01-test-types-the-pyramid.md"
+
+[[lessons]]
+title = "Write your first tests (asserts)"
+type = "code"
+duration = "11 min"
+body = "02-write-your-first-tests-asserts.md"
+
+[[lessons]]
+title = "Anatomy of a good test: Arrange-Act-Assert"
+type = "text"
+duration = "9 min"
+body = "03-anatomy-of-a-good-test-arrange-act-assert.md"
+
+[[lessons]]
+title = "Test frameworks: pytest & unittest"
+type = "text"
+duration = "9 min"
+body = "04-test-frameworks-pytest-unittest.md"
+
+[[lessons]]
+title = "Code coverage: useful but not the goal"
+type = "text"
+duration = "9 min"
+body = "05-code-coverage-useful-but-not-the-goal.md"
+
+[[lessons]]
+title = "Quiz: Testing Basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does the cost of fixing a bug grow the later it's found?"
+explanation = "Late bugs mean incidents, broader impact, and expensive diagnosis — hence 'shift left'."
+options = [
+  { text = "More code/users depend on it, and diagnosis/rework/incident cost compounds", correct = true },
+  { text = "Older bugs are encrypted" },
+  { text = "Compilers slow down over time" },
+  { text = "It doesn't — cost is constant" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the test pyramid recommend?"
+explanation = "A wide base of unit tests with a thin e2e top gives speed and reliability; the inverse is the ice-cream-cone anti-pattern."
+options = [
+  { text = "Many fast unit tests, fewer integration, few e2e", correct = true },
+  { text = "Mostly slow end-to-end tests" },
+  { text = "Equal numbers of every type" },
+  { text = "Only manual testing" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the three phases of a well-structured test?"
+explanation = "AAA: arrange the inputs/state, perform the one action, assert the outcome."
+options = [
+  { text = "Arrange, Act, Assert", correct = true },
+  { text = "Setup, Sleep, Stop" },
+  { text = "Build, Run, Deploy" },
+  { text = "Mock, Merge, Measure" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should a test have 'one reason to fail'?"
+explanation = "Testing a single behaviour makes failures unambiguous and easy to diagnose."
+options = [
+  { text = "So a failure points clearly at a single behaviour", correct = true },
+  { text = "To make tests run faster" },
+  { text = "Because frameworks only allow one assert" },
+  { text = "To increase coverage" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is 100% code coverage not proof of good tests?"
+explanation = "Coverage shows what ran, not whether you asserted the right things or covered missing scenarios."
+options = [
+  { text = "Code can be executed without being meaningfully asserted, and missing cases aren't counted", correct = true },
+  { text = "Coverage tools are always wrong" },
+  { text = "100% coverage is impossible" },
+  { text = "Coverage measures performance, not correctness" },
+]
+
+[[lessons.quiz]]
+prompt = "What does pytest's `with pytest.raises(...)` check?"
+explanation = "It asserts the expected error is raised — testing failure paths, not just happy paths."
+options = [
+  { text = "That the enclosed code raises the expected exception", correct = true },
+  { text = "That the code runs without any output" },
+  { text = "That coverage is above a threshold" },
+  { text = "That the test is skipped" },
+]

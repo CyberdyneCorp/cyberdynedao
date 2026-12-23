@@ -1,0 +1,128 @@
+title = "Aerial Robotics / UAVs — Basics"
+description = "How flying robots represent and move through 3-D space: multirotor vs fixed-wing vs VTOL, body and inertial (NED) coordinate frames, attitude representations (Euler angles, gimbal lock, rotation matrices, quaternions), rigid-body kinematics, the forces and moments on a multirotor, and how four rotors mix into thrust and torque. With runnable Python labs, MATLAB equivalents, and an interactive thrust curve."
+level = "Beginner"
+
+[[lessons]]
+title = "Aerial robots: multirotor, fixed-wing & VTOL"
+type = "text"
+duration = "10 min"
+body = "00-aerial-robots-multirotor-fixed-wing-vtol.md"
+
+[[lessons]]
+title = "Coordinate frames: body vs inertial (NED)"
+type = "text"
+duration = "11 min"
+body = "01-coordinate-frames-body-vs-inertial-ned.md"
+
+[[lessons]]
+title = "Attitude: Euler angles, gimbal lock & rotation matrices"
+type = "text"
+duration = "12 min"
+body = "02-attitude-euler-angles-gimbal-lock-rotation-matrices.md"
+
+[[lessons]]
+title = "Quaternions for attitude"
+type = "text"
+duration = "11 min"
+body = "03-quaternions-for-attitude.md"
+
+[[lessons]]
+title = "Rotation matrices & Euler↔quaternion conversion"
+type = "code"
+duration = "14 min"
+body = "04-rotation-matrices-euler-quaternion-conversion.md"
+
+[[lessons]]
+title = "Rigid-body kinematics"
+type = "text"
+duration = "10 min"
+body = "05-rigid-body-kinematics.md"
+
+[[lessons]]
+title = "Forces & moments on a multirotor"
+type = "text"
+duration = "11 min"
+body = "06-forces-moments-on-a-multirotor.md"
+
+[[lessons]]
+title = "The quadrotor: motor mixing & allocation"
+type = "text"
+duration = "11 min"
+body = "07-the-quadrotor-motor-mixing-allocation.md"
+
+[[lessons]]
+title = "Motor mixing: thrust/torque ↔ four rotor commands"
+type = "code"
+duration = "14 min"
+body = "08-motor-mixing-thrust-torque-four-rotor-commands.md"
+
+[[lessons]]
+title = "Thrust, throttle & the hover point"
+type = "text"
+duration = "9 min"
+body = "09-thrust-throttle-the-hover-point.md"
+
+[[lessons]]
+title = "Quiz: Aerial Robotics Fundamentals"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the defining trade-off between multirotor, fixed-wing, and VTOL UAVs?"
+explanation = "Lift source sets the bargain: rotors (hover, inefficient) vs a wing (efficient, no hover); VTOL hybrids hover AND cruise but add mechanical/control complexity."
+options = [
+  { text = "Multirotors hover but are inefficient/short-range; fixed-wing is efficient/long-range but can't hover; VTOL does both at the cost of complexity", correct = true },
+  { text = "They are identical except in color" },
+  { text = "Fixed-wing aircraft can hover better than multirotors" },
+  { text = "Multirotors are the most efficient and longest-range" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do aerial robots use both a body frame and an inertial (NED) frame?"
+explanation = "Thrust is along body −z_b regardless of tilt; position/gravity live in NED. v_i = R v_b converts between them; mixing the frames causes sign errors."
+options = [
+  { text = "Forces (thrust, drag) are natural in the body frame, while position/goals and gravity are natural in the inertial frame — so we transform vectors via the rotation matrix", correct = true },
+  { text = "Two frames are used only for redundancy" },
+  { text = "The body frame measures gravity and the inertial frame measures thrust" },
+  { text = "There is no real difference between the frames" },
+]
+
+[[lessons.quiz]]
+prompt = "What is gimbal lock, and how do flight controllers avoid it?"
+explanation = "Euler angles are singular at θ = ±90°. Quaternions (4 numbers, unit norm) represent any orientation without singularity and are stable to integrate (q̇ = ½ q⊗ω)."
+options = [
+  { text = "At pitch = ±90° two Euler rotation axes align and a DOF is lost (equations blow up via 1/cos θ); controllers store attitude as a quaternion instead", correct = true },
+  { text = "It is when the motors physically lock; you add more motors" },
+  { text = "It happens only at zero pitch; ignore it" },
+  { text = "Quaternions cause gimbal lock and Euler angles cure it" },
+]
+
+[[lessons.quiz]]
+prompt = "On a multirotor, how is horizontal motion produced?"
+explanation = "Thrust is always along −z_b; the only way sideways is to rotate the body (attitude drives translation), which is why control is cascaded: tilt to move."
+options = [
+  { text = "By tilting the body so the body-fixed thrust vector points partly sideways — there is no direct lateral thruster (it is underactuated)", correct = true },
+  { text = "By a dedicated sideways propeller" },
+  { text = "By spinning all rotors faster" },
+  { text = "By changing the wing angle" },
+]
+
+[[lessons.quiz]]
+prompt = "What does motor mixing (control allocation) do on a quadrotor?"
+explanation = "M maps four rotor thrusts to four effects (sum = thrust; differences = roll/pitch; CW/CCW pattern = yaw). The controller uses M⁻¹ to get rotor thrusts from desired effects."
+options = [
+  { text = "Maps desired (total thrust, roll/pitch/yaw torque) onto four rotor thrusts via the mixing matrix M, and the controller inverts M to allocate per-motor commands", correct = true },
+  { text = "It charges the battery between flights" },
+  { text = "It converts GPS to altitude" },
+  { text = "It is only needed for fixed-wing aircraft" },
+]
+
+[[lessons.quiz]]
+prompt = "How does rotor thrust depend on rotor speed, and what is the hover condition?"
+explanation = "The square law means doubling speed quadruples thrust; a controller inverts/linearizes it around the hover point (T = mg). TWR = T_max/(mg) sets agility."
+options = [
+  { text = "T = k_T·ω² (thrust ∝ speed squared); hover is when total thrust equals weight (T = mg), typically near mid-throttle", correct = true },
+  { text = "Thrust is linear in speed; hover needs full throttle" },
+  { text = "Thrust is independent of rotor speed" },
+  { text = "Hover requires zero thrust" },
+]

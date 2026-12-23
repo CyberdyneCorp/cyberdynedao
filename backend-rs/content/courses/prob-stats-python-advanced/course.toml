@@ -1,0 +1,314 @@
+title = "Probability & Statistics with Python — Advanced"
+description = "The modern statistical toolkit in Python: Bayesian inference with a conjugate Beta-Binomial model, the bootstrap and resampling, Monte Carlo simulation, multivariate statistics and PCA, maximum likelihood with scipy.optimize, and a complete end-to-end analysis combining pandas and scipy.stats — with interactive plots and diagrams."
+level = "Advanced"
+
+[[lessons]]
+title = "Bayesian inference basics"
+type = "text"
+duration = "12 min"
+body = "00-bayesian-inference-basics.md"
+
+[[lessons]]
+title = "Quiz: Bayesian inference basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In Bayes' rule, the posterior is proportional to which combination?"
+explanation = "Posterior is proportional to likelihood times prior; the data reshapes the prior into the posterior."
+options = [
+  { text = "The likelihood times the prior", correct = true },
+  { text = "The prior divided by the likelihood" },
+  { text = "The likelihood minus the prior" },
+  { text = "The prior alone, ignoring the data" },
+]
+
+[[lessons.quiz]]
+prompt = "After observing `h` successes and `t` failures, a `Beta(alpha, beta)` prior becomes which posterior?"
+explanation = "The Beta is conjugate to the Binomial, so the posterior is `Beta(alpha + successes, beta + failures)`."
+options = [
+  { text = "`Beta(alpha + h, beta + t)`", correct = true },
+  { text = "`Beta(alpha - h, beta - t)`" },
+  { text = "`Beta(h, t)` regardless of the prior" },
+  { text = "`Normal(h, t)`" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a 95% credible interval mean in Bayesian terms?"
+explanation = "A credible interval is a direct probability statement about the parameter given the observed data."
+options = [
+  { text = "There is a 95% probability the parameter lies in the interval given the data", correct = true },
+  { text = "95% of repeated experiments would cover the parameter" },
+  { text = "The parameter is wrong 95% of the time" },
+  { text = "95% of the data falls inside the interval" },
+]
+
+[[lessons]]
+title = "Bootstrap & resampling"
+type = "text"
+duration = "11 min"
+body = "02-bootstrap-resampling.md"
+
+[[lessons]]
+title = "Quiz: Bootstrap & resampling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does the bootstrap estimate the uncertainty of a statistic?"
+explanation = "The bootstrap draws many resamples with replacement and uses the spread of the recomputed statistic."
+options = [
+  { text = "By resampling the data with replacement and recomputing the statistic", correct = true },
+  { text = "By assuming the data is exactly Normal" },
+  { text = "By collecting a brand-new dataset each time" },
+  { text = "By removing all outliers first" },
+]
+
+[[lessons.quiz]]
+prompt = "How is a 95% percentile bootstrap confidence interval obtained?"
+explanation = "The percentile interval reads off the 2.5% and 97.5% quantiles of the bootstrap distribution."
+options = [
+  { text = "From the 2.5th and 97.5th percentiles of the bootstrap statistics", correct = true },
+  { text = "From the mean plus or minus the original sample size" },
+  { text = "From the single largest bootstrap value" },
+  { text = "From a chi-square table" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the bootstrap especially useful for a statistic like the median?"
+explanation = "The bootstrap needs no formula, so it gives a standard error and CI even for statistics like the median that lack one."
+options = [
+  { text = "Because no simple closed-form standard-error formula exists for it", correct = true },
+  { text = "Because the median is always Normally distributed" },
+  { text = "Because medians cannot be computed directly" },
+  { text = "Because it requires fewer than 10 data points" },
+]
+
+[[lessons]]
+title = "Monte Carlo methods"
+type = "text"
+duration = "11 min"
+body = "04-monte-carlo-methods.md"
+
+[[lessons]]
+title = "Quiz: Monte Carlo methods"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does the dartboard Monte Carlo method estimate pi?"
+explanation = "The quarter circle has area pi/4, so 4 times the fraction of points inside estimates pi."
+options = [
+  { text = "By multiplying the fraction of random points inside the quarter circle by 4", correct = true },
+  { text = "By measuring the circumference of a drawn circle" },
+  { text = "By summing the coordinates of all points" },
+  { text = "By integrating the data analytically" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Monte Carlo estimation error scale with the number of simulations N?"
+explanation = "Like every sample-based estimate, Monte Carlo error falls as 1/sqrt(N)."
+options = [
+  { text = "It shrinks like 1 over the square root of N", correct = true },
+  { text = "It shrinks linearly, like 1 over N" },
+  { text = "It grows with N" },
+  { text = "It is independent of N" },
+]
+
+[[lessons.quiz]]
+prompt = "How can you estimate the integral of `exp(-x**2)` over [0, 1] by Monte Carlo?"
+explanation = "On [0, 1] the integral equals the expected value of the integrand, estimated by the sample average of `exp(-u**2)`."
+options = [
+  { text = "Average `exp(-u**2)` over many uniform draws `u` in [0, 1]", correct = true },
+  { text = "Take the maximum of `exp(-u**2)` over the draws" },
+  { text = "Count how many draws are negative" },
+  { text = "Multiply the first draw by 1000" },
+]
+
+[[lessons]]
+title = "Multivariate statistics & PCA"
+type = "text"
+duration = "12 min"
+body = "06-multivariate-statistics-pca.md"
+
+[[lessons]]
+title = "Quiz: Multivariate statistics & PCA"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is stored on the diagonal of a covariance matrix?"
+explanation = "The diagonal holds each variable's variance; off-diagonal entries are the pairwise covariances."
+options = [
+  { text = "The variances of each variable", correct = true },
+  { text = "The means of each variable" },
+  { text = "The correlations, always equal to 1" },
+  { text = "The number of observations" },
+]
+
+[[lessons.quiz]]
+prompt = "In PCA, what do the eigenvectors of the covariance matrix represent?"
+explanation = "Eigenvectors of the covariance matrix are the principal axes; eigenvalues are the variance along each."
+options = [
+  { text = "The directions (principal axes) of greatest variance", correct = true },
+  { text = "The mean of each column" },
+  { text = "The missing values in the data" },
+  { text = "The number of components to keep" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must the data be centred (zero-mean columns) before PCA?"
+explanation = "PCA decomposes variation about the mean, so columns must be centred first for the covariance to be meaningful."
+options = [
+  { text = "So the covariance matrix captures variation about the mean correctly", correct = true },
+  { text = "So all values become positive" },
+  { text = "So the data fits in memory" },
+  { text = "Because eigenvalues must sum to zero" },
+]
+
+[[lessons]]
+title = "Maximum likelihood with scipy.optimize"
+type = "text"
+duration = "12 min"
+body = "08-maximum-likelihood-with-scipy-optimize.md"
+
+[[lessons]]
+title = "Quiz: Maximum likelihood with scipy.optimize"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does maximum likelihood estimation choose?"
+explanation = "MLE picks the parameters that maximise the likelihood of the observed data."
+options = [
+  { text = "The parameters that make the observed data most probable", correct = true },
+  { text = "The parameters with the smallest absolute value" },
+  { text = "The parameters that minimise the data variance" },
+  { text = "A random parameter from the prior" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do we minimise the negative log-likelihood instead of maximising the likelihood directly?"
+explanation = "The log turns the product of densities into a numerically stable sum, and minimisers like `scipy.optimize.minimize` expect a function to minimise; negating turns the max into a min."
+options = [
+  { text = "Logs turn products into sums (numerically stable) and optimisers minimise", correct = true },
+  { text = "Because the likelihood is always negative" },
+  { text = "Because scipy cannot compute products" },
+  { text = "Because the log changes the location of the maximum" },
+]
+
+[[lessons.quiz]]
+prompt = "For a Normal model, the MLE of the mean should land on which value?"
+explanation = "The MLE of a Normal's mean is exactly the sample mean, a useful sanity check on the optimiser."
+options = [
+  { text = "The sample mean", correct = true },
+  { text = "Zero" },
+  { text = "The sample maximum" },
+  { text = "The median of the priors" },
+]
+
+[[lessons]]
+title = "End-to-end analysis: load, explore, test, model, conclude"
+type = "text"
+duration = "12 min"
+body = "10-end-to-end-analysis-load-explore-test-model-conclude.md"
+
+[[lessons]]
+title = "Quiz: End-to-end analysis: load, explore, test, model, conclude"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the end-to-end workflow, which step comes immediately after loading and exploring the data?"
+explanation = "After load and explore, you test the hypothesis (e.g. a t-test) before modelling the trend."
+options = [
+  { text = "Testing whether the group difference is real with `scipy.stats`", correct = true },
+  { text = "Deleting the dataset" },
+  { text = "Publishing without any analysis" },
+  { text = "Reloading the same file again" },
+]
+
+[[lessons.quiz]]
+prompt = "Which function tests whether layout B's mean sales differ from layout A's?"
+explanation = "A two-sample (Welch) t-test compares the two groups' means."
+options = [
+  { text = "`stats.ttest_ind(b, a, equal_var=False)`", correct = true },
+  { text = "`np.histogram(b, a)`" },
+  { text = "`df.head()`" },
+  { text = "`stats.beta(b, a)`" },
+]
+
+[[lessons.quiz]]
+prompt = "How should the final conclusion report the effect?"
+explanation = "A good conclusion reports the effect size, its confidence interval and the p-value together."
+options = [
+  { text = "Together with its confidence interval and p-value, not as a bare 'significant'", correct = true },
+  { text = "As a single p-value with no effect size" },
+  { text = "As the raw data dump only" },
+  { text = "By stating the null hypothesis is proven true" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a Beta prior and Binomial data, the conjugate posterior after `h` successes and `t` failures is:"
+explanation = "Conjugacy gives `Beta(alpha + h, beta + t)` with no integration required."
+options = [
+  { text = "`Beta(alpha + h, beta + t)`", correct = true },
+  { text = "`Normal(h, t)`" },
+  { text = "`Beta(h - alpha, t - beta)`" },
+  { text = "`Poisson(h + t)`" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the core idea of the bootstrap?"
+explanation = "The bootstrap uses resampling with replacement to estimate the sampling distribution of any statistic."
+options = [
+  { text = "Resample the data with replacement and recompute the statistic many times", correct = true },
+  { text = "Assume the data is exactly Normal and use a z-table" },
+  { text = "Collect a completely new dataset for each estimate" },
+  { text = "Fit a straight line through the data" },
+]
+
+[[lessons.quiz]]
+prompt = "Monte Carlo estimation error decreases at what rate as N grows?"
+explanation = "Monte Carlo error shrinks as 1/sqrt(N), so 4x the simulations halves the error."
+options = [
+  { text = "Like 1 over the square root of N", correct = true },
+  { text = "Like 1 over N squared" },
+  { text = "It does not decrease" },
+  { text = "It increases linearly" },
+]
+
+[[lessons.quiz]]
+prompt = "In PCA, the eigenvalues of the covariance matrix tell you what?"
+explanation = "Each eigenvalue is the variance along its principal component, used to compute the variance explained."
+options = [
+  { text = "The amount of variance captured by each principal component", correct = true },
+  { text = "The mean of each variable" },
+  { text = "The number of rows in the data" },
+  { text = "The correlation between components, always 1" },
+]
+
+[[lessons.quiz]]
+prompt = "Maximum likelihood estimation with `scipy.optimize.minimize` typically minimises what?"
+explanation = "We minimise the negative log-likelihood, which is equivalent to maximising the likelihood."
+options = [
+  { text = "The negative log-likelihood", correct = true },
+  { text = "The positive likelihood" },
+  { text = "The data variance" },
+  { text = "The number of parameters" },
+]
+
+[[lessons.quiz]]
+prompt = "A complete analysis should conclude by reporting which combination?"
+explanation = "Reporting the effect size with its confidence interval and p-value gives an honest, complete conclusion."
+options = [
+  { text = "Effect size, its confidence interval, and the p-value together", correct = true },
+  { text = "Only whether the result was significant" },
+  { text = "Only the raw dataset" },
+  { text = "Only the regression slope with no uncertainty" },
+]

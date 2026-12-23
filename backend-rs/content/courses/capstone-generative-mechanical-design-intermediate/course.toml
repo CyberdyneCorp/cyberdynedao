@@ -1,0 +1,314 @@
+title = "Capstone: AI-Optimised Organic Part — Intermediate"
+description = "The quantitative core of topology optimization and FEA. Derive the compliance-minimisation problem, the SIMP material model and the optimality-criteria update; control checkerboarding with filters; and validate a candidate with linear static FEA, mesh convergence and the von Mises stress criterion. Includes runnable Python/MATLAB for a 2D SIMP solver and FEA checks."
+level = "Intermediate"
+
+[[lessons]]
+title = "The compliance minimisation problem"
+type = "text"
+duration = "12 min"
+body = "00-the-compliance-minimisation-problem.md"
+
+[[lessons]]
+title = "Quiz: The compliance minimisation problem"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Minimising compliance is equivalent to?"
+explanation = "Compliance is the work done by loads, the inverse of stiffness."
+options = [
+  { text = "maximising global stiffness", correct = true },
+  { text = "maximising mass" },
+  { text = "maximising deflection" },
+  { text = "minimising the build envelope" },
+]
+
+[[lessons.quiz]]
+prompt = "In the SIMP setup, the design variables are?"
+explanation = "Each element carries a density from void (0) to solid (1)."
+options = [
+  { text = "element densities x_e between 0 and 1", correct = true },
+  { text = "nodal temperatures" },
+  { text = "bolt torques" },
+  { text = "layer heights" },
+]
+
+[[lessons.quiz]]
+prompt = "The constraint K*U = F in the problem represents?"
+explanation = "It is the equilibrium FEA solve linking densities to displacements."
+options = [
+  { text = "static equilibrium solved by FEA each iteration", correct = true },
+  { text = "the volume constraint" },
+  { text = "the move limit" },
+  { text = "the filter radius" },
+]
+
+[[lessons]]
+title = "SIMP: penalising intermediate densities"
+type = "text"
+duration = "12 min"
+body = "02-simp-penalising-intermediate-densities.md"
+
+[[lessons]]
+title = "Quiz: SIMP: penalising intermediate densities"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the SIMP penalty exponent p (>= 3) achieve?"
+explanation = "Penalising grey material pushes the design toward crisp 0/1 layouts."
+options = [
+  { text = "makes intermediate (grey) densities stiffness-inefficient", correct = true },
+  { text = "makes solid material heavier" },
+  { text = "removes the volume constraint" },
+  { text = "speeds up FEA solving" },
+]
+
+[[lessons.quiz]]
+prompt = "With p = 3, half-dense material gives roughly what fraction of solid stiffness?"
+explanation = "E scales with x^p, so 0.5^3 = 0.125 of full stiffness."
+options = [
+  { text = "about 0.125 (0.5 cubed)", correct = true },
+  { text = "about 0.5" },
+  { text = "about 0.9" },
+  { text = "exactly 1.0" },
+]
+
+[[lessons.quiz]]
+prompt = "The compliance sensitivity dc/dx_e under SIMP is?"
+explanation = "Adding material can only reduce compliance, so the sensitivity is <= 0."
+options = [
+  { text = "always negative (adding material lowers compliance)", correct = true },
+  { text = "always positive" },
+  { text = "always zero" },
+  { text = "undefined" },
+]
+
+[[lessons]]
+title = "Optimality criteria and density filtering"
+type = "text"
+duration = "13 min"
+body = "04-optimality-criteria-and-density-filtering.md"
+
+[[lessons]]
+title = "Quiz: Optimality criteria and density filtering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The optimality-criteria update is derived from?"
+explanation = "OC is a fixed-point update from the problem's KKT conditions."
+options = [
+  { text = "the KKT optimality conditions", correct = true },
+  { text = "random sampling" },
+  { text = "the slicer settings" },
+  { text = "Newton's second law" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the Lagrange multiplier lambda found in the OC update?"
+explanation = "A bisection on lambda enforces the target volume fraction."
+options = [
+  { text = "bisection so the volume constraint is satisfied", correct = true },
+  { text = "by training a neural net" },
+  { text = "set to a fixed constant forever" },
+  { text = "by random guessing" },
+]
+
+[[lessons.quiz]]
+prompt = "What numerical pathologies does a filter with radius r_min cure?"
+explanation = "Filtering imposes a minimum feature size, removing both artefacts."
+options = [
+  { text = "checkerboarding and mesh dependence", correct = true },
+  { text = "rounding errors in printing" },
+  { text = "slow disk access" },
+  { text = "colour banding" },
+]
+
+[[lessons]]
+title = "Linear static FEA for validation"
+type = "text"
+duration = "12 min"
+body = "06-linear-static-fea-for-validation.md"
+
+[[lessons]]
+title = "Quiz: Linear static FEA for validation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Linear static FEA solves which system?"
+explanation = "The global stiffness times displacements equals the load vector."
+options = [
+  { text = "K*U = F for nodal displacements", correct = true },
+  { text = "M*a = F for accelerations" },
+  { text = "dT/dt = alpha*lap(T)" },
+  { text = "PV = nRT" },
+]
+
+[[lessons.quiz]]
+prompt = "Which assumption must hold for linear static FEA to be valid?"
+explanation = "Linearity and small strains are core assumptions of the method."
+options = [
+  { text = "linear elasticity and small deflections", correct = true },
+  { text = "large plastic deformation" },
+  { text = "transient impact loading" },
+  { text = "fluid turbulence" },
+]
+
+[[lessons.quiz]]
+prompt = "For a single axial bar, the hand check on tip deflection is?"
+explanation = "Axial extension is delta = PL/(AE); it validates the FEA model."
+options = [
+  { text = "delta = P*L/(A*E)", correct = true },
+  { text = "delta = E/(P*L)" },
+  { text = "delta = A*E/(P*L)" },
+  { text = "delta = P*A*E" },
+]
+
+[[lessons]]
+title = "Mesh convergence and discretisation error"
+type = "text"
+duration = "11 min"
+body = "08-mesh-convergence-and-discretisation-error.md"
+
+[[lessons]]
+title = "Quiz: Mesh convergence and discretisation error"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A coarse mesh tends to do what to stress predictions?"
+explanation = "Coarse meshes are artificially stiff and miss steep gradients."
+options = [
+  { text = "under-predict peak stress (too stiff)", correct = true },
+  { text = "over-predict peak stress wildly" },
+  { text = "predict stress exactly" },
+  { text = "ignore stress entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "A mesh convergence study refines the mesh until?"
+explanation = "You stop when successive refinements change results below tolerance."
+options = [
+  { text = "the quantity of interest changes less than a tolerance", correct = true },
+  { text = "the file size doubles" },
+  { text = "the colour stabilises" },
+  { text = "the part is printed" },
+]
+
+[[lessons.quiz]]
+prompt = "At a sharp re-entrant corner the FEA stress will?"
+explanation = "Sharp corners create stress singularities; fillet or interpret carefully."
+options = [
+  { text = "not converge (a singularity); round the corner", correct = true },
+  { text = "converge fastest" },
+  { text = "equal zero" },
+  { text = "equal the yield stress exactly" },
+]
+
+[[lessons]]
+title = "Stress criteria and factor of safety in FEA"
+type = "text"
+duration = "11 min"
+body = "10-stress-criteria-and-factor-of-safety-in-fea.md"
+
+[[lessons]]
+title = "Quiz: Stress criteria and factor of safety in FEA"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which scalar criterion predicts yielding of ductile metals?"
+explanation = "Von Mises stress collapses the tensor into a yield indicator."
+options = [
+  { text = "von Mises (distortion-energy) stress", correct = true },
+  { text = "hydrostatic pressure only" },
+  { text = "the trace of the strain tensor" },
+  { text = "the mass density" },
+]
+
+[[lessons.quiz]]
+prompt = "Yielding is predicted when?"
+explanation = "sigma_v >= sigma_y signals onset of plastic yielding."
+options = [
+  { text = "von Mises stress reaches the yield stress", correct = true },
+  { text = "density reaches zero" },
+  { text = "displacement reaches zero" },
+  { text = "temperature reaches melting" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you report safety across multiple load cases?"
+explanation = "The governing margin is the lowest FoS found anywhere, any case."
+options = [
+  { text = "take the minimum factor of safety over all cases", correct = true },
+  { text = "average all the stresses" },
+  { text = "use only the first case" },
+  { text = "ignore the worst case" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The stiffness topology problem minimises compliance subject to?"
+explanation = "Minimise U^T K U with K*U = F and V/V0 <= f."
+options = [
+  { text = "equilibrium and a volume-fraction constraint", correct = true },
+  { text = "a fixed colour" },
+  { text = "maximum mass" },
+  { text = "a fixed print time" },
+]
+
+[[lessons.quiz]]
+prompt = "SIMP makes the discrete topology problem tractable by?"
+explanation = "Continuous x_e with E ~ x^p yields a differentiable, near-0/1 problem."
+options = [
+  { text = "relaxing to continuous densities with a penalty exponent", correct = true },
+  { text = "printing every candidate" },
+  { text = "removing all constraints" },
+  { text = "using random search" },
+]
+
+[[lessons.quiz]]
+prompt = "The optimality-criteria loop combines an OC update with?"
+explanation = "Filtering prevents checkerboarding and mesh dependence."
+options = [
+  { text = "a density/sensitivity filter for minimum feature size", correct = true },
+  { text = "a random shuffle" },
+  { text = "a neural network only" },
+  { text = "no FEA at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Before trusting a complex FEA result you should?"
+explanation = "Hand checks like delta = PL/(AE) confirm the model setup."
+options = [
+  { text = "validate against a closed-form hand calculation", correct = true },
+  { text = "trust the first mesh always" },
+  { text = "skip boundary conditions" },
+  { text = "use the coarsest mesh" },
+]
+
+[[lessons.quiz]]
+prompt = "Quadratic elements are preferred because they?"
+explanation = "Higher-order elements reach accuracy at fewer nodes."
+options = [
+  { text = "converge faster and avoid shear locking", correct = true },
+  { text = "are always cheaper than linear" },
+  { text = "never need refinement" },
+  { text = "eliminate all error" },
+]
+
+[[lessons.quiz]]
+prompt = "The governing safety result for a validated part is?"
+explanation = "You require the worst-case min FoS to clear the brief."
+options = [
+  { text = "the minimum von Mises factor of safety across all load cases", correct = true },
+  { text = "the average deflection" },
+  { text = "the total mass" },
+  { text = "the maximum density" },
+]

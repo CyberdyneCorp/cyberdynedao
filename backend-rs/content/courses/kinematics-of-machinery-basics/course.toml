@@ -1,0 +1,273 @@
+title = "Kinematics & Dynamics of Machinery — Basics"
+description = "The foundations of mechanism analysis: links and kinematic pairs, the mobility (degrees-of-freedom) equation, Grashof's criterion for the four-bar linkage, and the difference between kinematics and kinetics. Builds the vocabulary and physical intuition you need before any quantitative analysis, with interactive plots and mechanism diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "Machines, mechanisms, links and joints"
+type = "text"
+duration = "10 min"
+body = "00-machines-mechanisms-links-and-joints.md"
+
+[[lessons]]
+title = "Quiz: Machines, mechanisms, links and joints"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes a machine from a bare mechanism?"
+explanation = "A machine is a mechanism that transmits meaningful force/power to do useful work."
+options = [
+  { text = "It also transmits significant force and power to do work", correct = true },
+  { text = "It has no moving parts" },
+  { text = "It always uses gears" },
+  { text = "It has exactly two links" },
+]
+
+[[lessons.quiz]]
+prompt = "A revolute (pin) joint is a lower pair that allows:"
+explanation = "A revolute permits one rotational DOF and removes two in the plane (it is a lower pair)."
+options = [
+  { text = "pure rotation, removing two degrees of freedom", correct = true },
+  { text = "pure translation only" },
+  { text = "both rotation and translation freely" },
+  { text = "no relative motion at all" },
+]
+
+[[lessons.quiz]]
+prompt = "A cam-and-follower contact is an example of a:"
+explanation = "Cam/follower and gear teeth touch along a line or point, making them higher pairs."
+options = [
+  { text = "higher pair with line or point contact", correct = true },
+  { text = "lower pair with surface contact" },
+  { text = "rigid weld" },
+  { text = "ternary link" },
+]
+
+[[lessons]]
+title = "Mobility and the Gruebler-Kutzbach equation"
+type = "text"
+duration = "11 min"
+body = "02-mobility-and-the-gruebler-kutzbach-equation.md"
+
+[[lessons]]
+title = "Quiz: Mobility and the Gruebler-Kutzbach equation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The planar Gruebler-Kutzbach mobility equation is:"
+explanation = "Each planar body has 3 DOF; each lower pair removes 2 and each higher pair removes 1."
+options = [
+  { text = "M = 3(n-1) - 2 j1 - j2", correct = true },
+  { text = "M = 6(n-1) - 2 j1 - j2" },
+  { text = "M = 3n - j1 - 2 j2" },
+  { text = "M = 2(n-1) - 3 j1" },
+]
+
+[[lessons.quiz]]
+prompt = "For a standard planar four-bar linkage, the mobility M equals:"
+explanation = "With n=4, j1=4, j2=0: M = 3(3) - 8 = 1, a single-input constrained mechanism."
+options = [
+  { text = "1", correct = true },
+  { text = "0" },
+  { text = "2" },
+  { text = "3" },
+]
+
+[[lessons.quiz]]
+prompt = "A mechanism computed to have M = 0 is best described as a:"
+explanation = "M = 0 means no degrees of freedom remain, so it is a (statically determinate) structure."
+options = [
+  { text = "structure with no motion", correct = true },
+  { text = "mechanism needing two inputs" },
+  { text = "Grashof crank-rocker" },
+  { text = "higher-pair cam" },
+]
+
+[[lessons]]
+title = "The four-bar linkage and Grashof's criterion"
+type = "text"
+duration = "12 min"
+body = "04-the-four-bar-linkage-and-grashof-s-criterion.md"
+
+[[lessons]]
+title = "Quiz: The four-bar linkage and Grashof's criterion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Grashof's law states a four-bar has a fully rotating link when:"
+explanation = "With S, L the shortest and longest links, S + L <= P + Q guarantees a full revolution."
+options = [
+  { text = "S + L <= P + Q", correct = true },
+  { text = "S + L > P + Q" },
+  { text = "S * L = P * Q" },
+  { text = "S = L" },
+]
+
+[[lessons.quiz]]
+prompt = "In a Grashof linkage where the shortest link is a side link, you get a:"
+explanation = "Shortest as a side -> crank-rocker; as ground -> double-crank; as coupler -> double-rocker."
+options = [
+  { text = "crank-rocker", correct = true },
+  { text = "triple-rocker" },
+  { text = "double-crank only" },
+  { text = "rigid structure" },
+]
+
+[[lessons.quiz]]
+prompt = "When S + L = P + Q exactly, the linkage is at a:"
+explanation = "Equality is the change-point case (e.g. parallelogram) where branches can interchange."
+options = [
+  { text = "change point, able to switch branches", correct = true },
+  { text = "permanent dead lock" },
+  { text = "non-Grashof triple-rocker" },
+  { text = "zero-mobility structure" },
+]
+
+[[lessons]]
+title = "Transmission angle and mechanical advantage"
+type = "text"
+duration = "10 min"
+body = "06-transmission-angle-and-mechanical-advantage.md"
+
+[[lessons]]
+title = "Quiz: Transmission angle and mechanical advantage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The transmission angle is best kept within roughly:"
+explanation = "Keeping mu between about 40 and 140 deg keeps force transmission efficient."
+options = [
+  { text = "40 to 140 degrees", correct = true },
+  { text = "0 to 10 degrees" },
+  { text = "170 to 180 degrees" },
+  { text = "exactly 0 degrees" },
+]
+
+[[lessons.quiz]]
+prompt = "The useful, motion-driving component of the coupler force scales with:"
+explanation = "Useful component ~ sin(mu); the wasted bearing-loading part ~ cos(mu)."
+options = [
+  { text = "sin(mu)", correct = true },
+  { text = "cos(mu)" },
+  { text = "tan(mu) squared" },
+  { text = "1/mu" },
+]
+
+[[lessons.quiz]]
+prompt = "Mechanical advantage of a linkage becomes very large near a:"
+explanation = "Near toggle the output velocity ratio approaches zero, so MA = w_in/w_out grows large."
+options = [
+  { text = "toggle (dead-center) position", correct = true },
+  { text = "transmission angle of 90 degrees" },
+  { text = "change point only" },
+  { text = "maximum output velocity" },
+]
+
+[[lessons]]
+title = "Kinematics versus kinetics"
+type = "text"
+duration = "10 min"
+body = "08-kinematics-versus-kinetics.md"
+
+[[lessons]]
+title = "Quiz: Kinematics versus kinetics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Kinematics studies motion by considering:"
+explanation = "Kinematics is purely geometric motion; kinetics adds the forces and inertia."
+options = [
+  { text = "position, velocity and acceleration without the causing forces", correct = true },
+  { text = "only the forces and torques" },
+  { text = "material stress and strain" },
+  { text = "thermal expansion" },
+]
+
+[[lessons.quiz]]
+prompt = "The d'Alembert inertia force on an accelerating link of mass m is:"
+explanation = "An accelerating mass exerts an effective inertia force -m*a that the joints must react."
+options = [
+  { text = "F = -m a", correct = true },
+  { text = "F = m / a" },
+  { text = "F = m a squared" },
+  { text = "F = a / m" },
+]
+
+[[lessons.quiz]]
+prompt = "Piston inertia forces in a slider-crank grow with engine speed as:"
+explanation = "Inertia force ~ m r omega^2, so it rises with the square of crank speed."
+options = [
+  { text = "omega squared", correct = true },
+  { text = "omega" },
+  { text = "the square root of omega" },
+  { text = "they are independent of omega" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A kinematic pair (joint) is classified by:"
+explanation = "Joints are classified as lower/higher pairs by permitted motion and removed DOF."
+options = [
+  { text = "the relative motion it permits and DOF it removes", correct = true },
+  { text = "the color of the link" },
+  { text = "the mass of the link" },
+  { text = "the material it is made from" },
+]
+
+[[lessons.quiz]]
+prompt = "Using M = 3(n-1) - 2 j1 - j2, a six-bar with seven revolute joints has mobility:"
+explanation = "M = 3(6-1) - 2(7) - 0 = 15 - 14 = 1, matching a Watt or Stephenson six-bar."
+options = [
+  { text = "1", correct = true },
+  { text = "0" },
+  { text = "2" },
+  { text = "3" },
+]
+
+[[lessons.quiz]]
+prompt = "A crank-rocker mechanism converts:"
+explanation = "The crank rotates fully while the rocker oscillates back and forth."
+options = [
+  { text = "continuous rotation into oscillation", correct = true },
+  { text = "oscillation into nothing" },
+  { text = "translation into translation" },
+  { text = "rotation into faster rotation only" },
+]
+
+[[lessons.quiz]]
+prompt = "A negative mobility (M < 0) indicates a structure that is:"
+explanation = "M < 0 means redundant constraints (over-constrained structure)."
+options = [
+  { text = "over-constrained / statically indeterminate", correct = true },
+  { text = "a normal one-input mechanism" },
+  { text = "a robot needing many motors" },
+  { text = "frictionless" },
+]
+
+[[lessons.quiz]]
+prompt = "Force transmission is poor when the transmission angle is near:"
+explanation = "Near 0 or 180 deg the useful component sin(mu) vanishes and bearing loads spike."
+options = [
+  { text = "0 or 180 degrees", correct = true },
+  { text = "90 degrees" },
+  { text = "45 degrees" },
+  { text = "60 degrees" },
+]
+
+[[lessons.quiz]]
+prompt = "High-speed machinery must be balanced mainly because:"
+explanation = "Inertia (centrifugal) forces ~ omega^2 dominate bearing loads and vibration at speed."
+options = [
+  { text = "unbalanced inertia forces grow with omega squared", correct = true },
+  { text = "static weight increases with speed" },
+  { text = "friction disappears at speed" },
+  { text = "gears stop meshing" },
+]

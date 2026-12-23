@@ -1,0 +1,314 @@
+title = "Mathematics for Life Sciences — Basics"
+description = "Build the quantitative intuition every biologist needs: functions and units, exponential and logarithmic growth, rates of change, the derivative as an instantaneous rate, and the saturating curves that describe enzymes, binding and dose-response. Worked with interactive plots and pathway diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "Functions, variables and units in biology"
+type = "text"
+duration = "10 min"
+body = "00-functions-variables-and-units-in-biology.md"
+
+[[lessons]]
+title = "Quiz: Functions, variables and units in biology"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does it mean to say N is a function of t?"
+explanation = "A function assigns exactly one output to each input."
+options = [
+  { text = "Each time t gives exactly one value of N", correct = true },
+  { text = "N and t are always equal" },
+  { text = "t can take several values for the same N" },
+  { text = "N never changes as t changes" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the units of a first-order rate constant?"
+explanation = "A first-order rate constant has units of inverse time."
+options = [
+  { text = "1 / time, e.g. per hour", correct = true },
+  { text = "concentration, e.g. micromolar" },
+  { text = "dimensionless" },
+  { text = "time, e.g. hours" },
+]
+
+[[lessons.quiz]]
+prompt = "In the linear model y = a x + b, what does the slope a represent?"
+explanation = "The slope is the change in output per unit change in input."
+options = [
+  { text = "The change in y per unit change in x", correct = true },
+  { text = "The value of y when x is zero" },
+  { text = "The maximum value of y" },
+  { text = "The area under the curve" },
+]
+
+[[lessons]]
+title = "Exponential growth and doubling time"
+type = "text"
+duration = "11 min"
+body = "02-exponential-growth-and-doubling-time.md"
+
+[[lessons]]
+title = "Quiz: Exponential growth and doubling time"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In exponential growth, the rate of increase is proportional to what?"
+explanation = "Exponential growth means the growth rate is proportional to current size."
+options = [
+  { text = "The current population size", correct = true },
+  { text = "Time only" },
+  { text = "A fixed constant independent of size" },
+  { text = "The square of time" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the doubling time for growth rate r?"
+explanation = "Doubling time equals ln(2)/r, about 0.693/r."
+options = [
+  { text = "ln(2) / r", correct = true },
+  { text = "r / ln(2)" },
+  { text = "2 / r" },
+  { text = "r times 2" },
+]
+
+[[lessons.quiz]]
+prompt = "For exponential decay N = N0 exp(-k t), what is the half-life?"
+explanation = "Half-life is ln(2)/k, the time for the quantity to halve."
+options = [
+  { text = "ln(2) / k", correct = true },
+  { text = "k / 2" },
+  { text = "1 / k squared" },
+  { text = "2 k" },
+]
+
+[[lessons]]
+title = "Logarithms: pH, log scales and linearising data"
+type = "text"
+duration = "10 min"
+body = "04-logarithms-ph-log-scales-and-linearising-data.md"
+
+[[lessons]]
+title = "Quiz: Logarithms: pH, log scales and linearising data"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a drop of one pH unit mean for hydrogen-ion concentration?"
+explanation = "pH = -log10[H+], so one unit lower means ten times more H+."
+options = [
+  { text = "A ten-fold increase in [H+]", correct = true },
+  { text = "A ten-fold decrease in [H+]" },
+  { text = "No change in [H+]" },
+  { text = "A doubling of [H+]" },
+]
+
+[[lessons.quiz]]
+prompt = "Plotting ln N versus time for exponential growth gives what?"
+explanation = "Taking the log linearises exponential data; the slope is r."
+options = [
+  { text = "A straight line with slope equal to the growth rate r", correct = true },
+  { text = "A curve that bends upward" },
+  { text = "A flat horizontal line" },
+  { text = "A parabola" },
+]
+
+[[lessons.quiz]]
+prompt = "Which logarithm identity is correct?"
+explanation = "Logs turn products into sums: log(ab) = log a + log b."
+options = [
+  { text = "log(a b) = log a + log b", correct = true },
+  { text = "log(a b) = log a times log b" },
+  { text = "log(a + b) = log a + log b" },
+  { text = "log(a^n) = log a + n" },
+]
+
+[[lessons]]
+title = "Rates of change and the derivative"
+type = "text"
+duration = "12 min"
+body = "06-rates-of-change-and-the-derivative.md"
+
+[[lessons]]
+title = "Quiz: Rates of change and the derivative"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Geometrically, the derivative at a point is the slope of what?"
+explanation = "The derivative equals the slope of the tangent line."
+options = [
+  { text = "The tangent line to the curve at that point", correct = true },
+  { text = "The horizontal axis" },
+  { text = "A vertical line" },
+  { text = "The area under the curve" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the derivative of exp(r t) with respect to t?"
+explanation = "The derivative of exp(r t) is r exp(r t)."
+options = [
+  { text = "r exp(r t)", correct = true },
+  { text = "exp(r t)" },
+  { text = "t exp(r t)" },
+  { text = "r" },
+]
+
+[[lessons.quiz]]
+prompt = "At a smooth peak or trough of a curve, the derivative is what?"
+explanation = "At a maximum or minimum the tangent is horizontal, so the slope is zero."
+options = [
+  { text = "Zero", correct = true },
+  { text = "Maximal" },
+  { text = "Infinite" },
+  { text = "Always negative" },
+]
+
+[[lessons]]
+title = "Saturation curves: Michaelis-Menten and binding"
+type = "text"
+duration = "12 min"
+body = "08-saturation-curves-michaelis-menten-and-binding.md"
+
+[[lessons]]
+title = "Quiz: Saturation curves: Michaelis-Menten and binding"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Michaelis-Menten equation, what is Km?"
+explanation = "Km is the substrate level giving half the maximal velocity."
+options = [
+  { text = "The substrate concentration at which v = Vmax/2", correct = true },
+  { text = "The maximum reaction velocity" },
+  { text = "The total enzyme concentration" },
+  { text = "The product concentration at equilibrium" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Vmax represent?"
+explanation = "Vmax is the maximum reaction rate at saturating substrate."
+options = [
+  { text = "The maximum velocity when the enzyme is saturated", correct = true },
+  { text = "The half-saturation concentration" },
+  { text = "The dissociation constant" },
+  { text = "The initial substrate concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "A smaller Km indicates what about an enzyme?"
+explanation = "A small Km means half-speed is reached at low substrate, i.e. high affinity."
+options = [
+  { text = "It reaches half-maximal velocity at lower substrate (higher apparent affinity)", correct = true },
+  { text = "It has a higher maximum velocity" },
+  { text = "It needs more substrate to work" },
+  { text = "It is irreversibly inhibited" },
+]
+
+[[lessons]]
+title = "Dose-response and the sigmoid curve"
+type = "text"
+duration = "11 min"
+body = "10-dose-response-and-the-sigmoid-curve.md"
+
+[[lessons]]
+title = "Quiz: Dose-response and the sigmoid curve"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the EC50 of a dose-response curve measure?"
+explanation = "EC50 is the dose producing half the maximal effect."
+options = [
+  { text = "The dose giving 50% of the maximal response", correct = true },
+  { text = "The maximal possible response" },
+  { text = "The lowest detectable dose" },
+  { text = "The slope of the curve" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Hill coefficient greater than 1 indicate?"
+explanation = "A Hill coefficient above 1 reflects cooperativity and a steeper S-shape."
+options = [
+  { text = "Positive cooperativity and a steeper sigmoid curve", correct = true },
+  { text = "A simple hyperbolic curve" },
+  { text = "No response to the drug" },
+  { text = "Negative drug concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "Plotted against the log of dose, a typical dose-response curve is shaped how?"
+explanation = "Dose-response curves are typically sigmoidal on a log-dose axis."
+options = [
+  { text = "Sigmoidal (S-shaped)", correct = true },
+  { text = "A straight line through the origin" },
+  { text = "A downward parabola" },
+  { text = "A flat line" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A bacterial culture grows exponentially with r = 0.693 per hour. Its doubling time is about?"
+explanation = "Doubling time = ln(2)/r = 0.693/0.693 = 1 hour."
+options = [
+  { text = "1 hour", correct = true },
+  { text = "2 hours" },
+  { text = "0.5 hour" },
+  { text = "10 hours" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do biologists often plot growth data on a semi-log (ln N) axis?"
+explanation = "Logs linearise exponential growth so r reads off as the slope."
+options = [
+  { text = "Exponential growth becomes a straight line whose slope is r", correct = true },
+  { text = "It hides the noise in the data" },
+  { text = "It converts the data to a parabola" },
+  { text = "It removes the need for units" },
+]
+
+[[lessons.quiz]]
+prompt = "The derivative dN/dt represents what for a population?"
+explanation = "dN/dt is the instantaneous rate of change of population size."
+options = [
+  { text = "The instantaneous growth rate in cells per unit time", correct = true },
+  { text = "The total number of cells ever produced" },
+  { text = "The carrying capacity" },
+  { text = "The doubling time" },
+]
+
+[[lessons.quiz]]
+prompt = "In v = Vmax[S]/(Km + [S]), at very high [S] the velocity approaches what?"
+explanation = "As [S] grows large the curve saturates toward Vmax."
+options = [
+  { text = "Vmax", correct = true },
+  { text = "Km" },
+  { text = "Zero" },
+  { text = "Half of Km" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the defining feature of a saturating curve?"
+explanation = "Saturating curves rise with diminishing returns toward a maximum."
+options = [
+  { text = "Output keeps rising with diminishing returns toward a ceiling", correct = true },
+  { text = "Output increases without bound" },
+  { text = "Output decreases linearly" },
+  { text = "Output is constant" },
+]
+
+[[lessons.quiz]]
+prompt = "pH is defined as which of the following?"
+explanation = "pH = -log10[H+], a logarithmic measure of acidity."
+options = [
+  { text = "-log10 of the hydrogen-ion concentration", correct = true },
+  { text = "The hydrogen-ion concentration itself" },
+  { text = "ln of the hydroxide concentration" },
+  { text = "The square root of [H+]" },
+]

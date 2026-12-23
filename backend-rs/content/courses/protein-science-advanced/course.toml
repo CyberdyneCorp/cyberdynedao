@@ -1,0 +1,273 @@
+title = "Protein Science & Enzymology — Advanced"
+description = "State-of-the-art protein science and engineering: catalytic mechanism and transition-state theory, structure determination, deep-learning structure prediction (AlphaFold2) and generative design (RFdiffusion, ProteinMPMN), directed evolution, and computational inhibitor design with free-energy methods. Interactive energy-profile, kinetics and binding plots throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "Catalytic mechanism and transition-state theory"
+type = "text"
+duration = "12 min"
+body = "00-catalytic-mechanism-and-transition-state-theory.md"
+
+[[lessons]]
+title = "Quiz: Catalytic mechanism and transition-state theory"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Enzymes accelerate reactions primarily by:"
+explanation = "Preferential transition-state binding lowers the activation free energy."
+options = [
+  { text = "stabilising the transition state relative to the ground state", correct = true },
+  { text = "raising the activation barrier" },
+  { text = "being consumed in the reaction" },
+  { text = "increasing the substrate concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "The serine protease catalytic triad consists of:"
+explanation = "Serine proteases use a Ser-His-Asp triad for covalent catalysis."
+options = [
+  { text = "Ser, His, Asp", correct = true },
+  { text = "Lys, Arg, Glu" },
+  { text = "Cys, Gly, Ala" },
+  { text = "Phe, Tyr, Trp" },
+]
+
+[[lessons.quiz]]
+prompt = "According to transition-state theory, the rate depends on the activation free energy as:"
+explanation = "Rate falls exponentially with the activation free energy barrier."
+options = [
+  { text = "k proportional to exp(-dG_double_dagger/RT)", correct = true },
+  { text = "k proportional to dG_double_dagger" },
+  { text = "k proportional to 1/dG_double_dagger" },
+  { text = "k independent of dG_double_dagger" },
+]
+
+[[lessons]]
+title = "Structure determination and AlphaFold"
+type = "text"
+duration = "12 min"
+body = "02-structure-determination-and-alphafold.md"
+
+[[lessons]]
+title = "Quiz: Structure determination and AlphaFold"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which method requires no crystals and excels at large complexes?"
+explanation = "Cryo-EM resolves large assemblies without crystallisation."
+options = [
+  { text = "Cryo-electron microscopy", correct = true },
+  { text = "X-ray crystallography" },
+  { text = "Lineweaver-Burk plotting" },
+  { text = "Edman degradation" },
+]
+
+[[lessons.quiz]]
+prompt = "AlphaFold2's per-residue confidence metric is called:"
+explanation = "pLDDT scores per-residue confidence; PAE scores inter-domain confidence."
+options = [
+  { text = "pLDDT", correct = true },
+  { text = "Km" },
+  { text = "RMSD only" },
+  { text = "pKa" },
+]
+
+[[lessons.quiz]]
+prompt = "A key input that lets AlphaFold2 detect contacting residues is:"
+explanation = "Coevolving residues in the MSA flag spatial contacts."
+options = [
+  { text = "the multiple sequence alignment (coevolution signal)", correct = true },
+  { text = "the melting temperature" },
+  { text = "the inhibitor IC50" },
+  { text = "the gel migration distance" },
+]
+
+[[lessons]]
+title = "Protein engineering and de novo design"
+type = "text"
+duration = "12 min"
+body = "04-protein-engineering-and-de-novo-design.md"
+
+[[lessons]]
+title = "Quiz: Protein engineering and de novo design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Directed evolution requires:"
+explanation = "It iterates mutate-and-select using an assay, no mechanistic model needed."
+options = [
+  { text = "diversification plus a good screen or selection", correct = true },
+  { text = "a complete atomic mechanism" },
+  { text = "a solved crystal structure" },
+  { text = "no genetic variation at all" },
+]
+
+[[lessons.quiz]]
+prompt = "RFdiffusion is used to:"
+explanation = "RFdiffusion designs de novo backbones; ProteinMPNN then designs sequences."
+options = [
+  { text = "generate new protein backbones by denoising diffusion", correct = true },
+  { text = "measure enzyme Km" },
+  { text = "crystallise proteins" },
+  { text = "sequence DNA" },
+]
+
+[[lessons.quiz]]
+prompt = "Frances Arnold received a Nobel Prize for:"
+explanation = "Arnold shared the 2018 Chemistry Nobel for directed evolution."
+options = [
+  { text = "the directed evolution of enzymes", correct = true },
+  { text = "X-ray crystallography" },
+  { text = "discovering the peptide bond" },
+  { text = "inventing PROTACs" },
+]
+
+[[lessons]]
+title = "Inhibitor design and computational methods"
+type = "text"
+duration = "12 min"
+body = "06-inhibitor-design-and-computational-methods.md"
+
+[[lessons]]
+title = "Quiz: Inhibitor design and computational methods"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The IC50 of an inhibitor is the concentration that gives:"
+explanation = "IC50 is the inflection point of the dose-response curve."
+options = [
+  { text = "half-maximal inhibition", correct = true },
+  { text = "complete inhibition" },
+  { text = "no inhibition" },
+  { text = "maximal enzyme activity" },
+]
+
+[[lessons.quiz]]
+prompt = "Free-energy perturbation (FEP) is used to predict:"
+explanation = "FEP estimates relative binding free energies, often within about 1 kcal/mol."
+options = [
+  { text = "relative binding affinities of congeneric ligands", correct = true },
+  { text = "protein melting temperature" },
+  { text = "the genetic code" },
+  { text = "crystal space groups" },
+]
+
+[[lessons.quiz]]
+prompt = "Virtual screening primarily serves to:"
+explanation = "Docking-based virtual screening ranks millions of candidates in silico."
+options = [
+  { text = "rank large compound libraries computationally", correct = true },
+  { text = "synthesise compounds automatically" },
+  { text = "determine a crystal structure" },
+  { text = "measure kcat experimentally" },
+]
+
+[[lessons]]
+title = "Disorder, condensates and the frontier"
+type = "text"
+duration = "11 min"
+body = "08-disorder-condensates-and-the-frontier.md"
+
+[[lessons]]
+title = "Quiz: Disorder, condensates and the frontier"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Intrinsically disordered proteins:"
+explanation = "IDPs function as flexible ensembles, often folding upon binding."
+options = [
+  { text = "lack a single stable structure yet are functional", correct = true },
+  { text = "always fold into rigid TIM barrels" },
+  { text = "cannot bind any partner" },
+  { text = "are never found in signalling" },
+]
+
+[[lessons.quiz]]
+prompt = "Biomolecular condensates form mainly via:"
+explanation = "Multivalent weak contacts drive LLPS into membraneless condensates."
+options = [
+  { text = "liquid-liquid phase separation driven by multivalent weak interactions", correct = true },
+  { text = "disulfide cross-linking only" },
+  { text = "covalent peptide bond formation" },
+  { text = "X-ray irradiation" },
+]
+
+[[lessons.quiz]]
+prompt = "Aberrant maturation of condensates to solid aggregates is linked to:"
+explanation = "Liquid-to-solid transitions of FUS and TDP-43 are implicated in ALS."
+options = [
+  { text = "neurodegeneration (e.g. FUS, TDP-43 in ALS)", correct = true },
+  { text = "faster enzyme catalysis" },
+  { text = "improved protein stability" },
+  { text = "higher AlphaFold confidence" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Enzymes lower which quantity to speed a reaction?"
+explanation = "Catalysis lowers the activation barrier without changing equilibrium."
+options = [
+  { text = "the activation free energy of the transition state", correct = true },
+  { text = "the equilibrium constant of the overall reaction" },
+  { text = "the temperature" },
+  { text = "the substrate concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "AlphaFold2's core network that processes the MSA is the:"
+explanation = "The Evoformer attention stack feeds the structure module."
+options = [
+  { text = "Evoformer", correct = true },
+  { text = "Transformer decoder for text" },
+  { text = "Lineweaver-Burk module" },
+  { text = "Rosetta scorer" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool designs a sequence for a given target backbone?"
+explanation = "ProteinMPNN is a deep-learning sequence designer for fixed backbones."
+options = [
+  { text = "ProteinMPNN", correct = true },
+  { text = "Cryo-EM" },
+  { text = "FEP" },
+  { text = "Edman degradation" },
+]
+
+[[lessons.quiz]]
+prompt = "Binding free energy relates to the dissociation constant by:"
+explanation = "Tighter binding (smaller Kd) corresponds to more negative dG."
+options = [
+  { text = "dG = RT ln Kd", correct = true },
+  { text = "dG = Kd squared" },
+  { text = "dG = Km/Vmax" },
+  { text = "dG = -log[H+]" },
+]
+
+[[lessons.quiz]]
+prompt = "A PROTAC is an example of a strategy that:"
+explanation = "PROTACs induce targeted degradation, beyond reversible active-site blocking."
+options = [
+  { text = "extends beyond classical reversible inhibition", correct = true },
+  { text = "measures melting temperature" },
+  { text = "is a type of crystallography" },
+  { text = "is a folding intermediate" },
+]
+
+[[lessons.quiz]]
+prompt = "Intrinsic disorder challenges which classic paradigm?"
+explanation = "IDPs are functional without a single fixed structure."
+options = [
+  { text = "structure determines function", correct = true },
+  { text = "the Michaelis-Menten equation" },
+  { text = "transition-state theory" },
+  { text = "the second law of thermodynamics" },
+]

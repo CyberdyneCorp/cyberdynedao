@@ -1,0 +1,273 @@
+title = "Molecular Dynamics Simulations — Basics"
+description = "The conceptual and physical foundations of molecular dynamics: Newton's equations of motion for atoms, the potential energy surface and force fields, the Lennard-Jones and Coulomb interactions, time integration with the Verlet family of algorithms, and how temperature emerges from atomic velocities. Built around intuition with interactive plots and process diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "What molecular dynamics computes"
+type = "text"
+duration = "10 min"
+body = "00-what-molecular-dynamics-computes.md"
+
+[[lessons]]
+title = "Quiz: What molecular dynamics computes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Molecular dynamics advances atoms by numerically solving:"
+explanation = "Classical MD integrates Newton's equations of motion for the nuclei."
+options = [
+  { text = "Newton's second law, F = m a, for every atom", correct = true },
+  { text = "the Schrodinger equation for all electrons each step" },
+  { text = "Maxwell's equations" },
+  { text = "the Navier-Stokes equations" },
+]
+
+[[lessons.quiz]]
+prompt = "The force on an atom in MD is obtained from the potential energy by:"
+explanation = "F_i = -grad_i U, the negative gradient of the potential energy."
+options = [
+  { text = "taking minus the gradient of U", correct = true },
+  { text = "integrating U over time" },
+  { text = "squaring U" },
+  { text = "taking the time derivative of velocity" },
+]
+
+[[lessons.quiz]]
+prompt = "A typical MD integration time step is on the order of:"
+explanation = "Steps are ~1-2 fs, set by the fastest bond vibrations."
+options = [
+  { text = "1 to 2 femtoseconds", correct = true },
+  { text = "1 to 2 nanoseconds" },
+  { text = "1 to 2 seconds" },
+  { text = "1 to 2 microseconds" },
+]
+
+[[lessons]]
+title = "The potential energy surface & force fields"
+type = "text"
+duration = "11 min"
+body = "02-the-potential-energy-surface-force-fields.md"
+
+[[lessons]]
+title = "Quiz: The potential energy surface & force fields"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which term is NOT a bonded interaction in a classical force field?"
+explanation = "Van der Waals is non-bonded; bonds, angles and dihedrals are bonded."
+options = [
+  { text = "van der Waals (Lennard-Jones)", correct = true },
+  { text = "bond stretching" },
+  { text = "angle bending" },
+  { text = "dihedral torsion" },
+]
+
+[[lessons.quiz]]
+prompt = "Bond stretching in common force fields is usually modelled as:"
+explanation = "Bonds are stiff harmonic springs about an equilibrium length r0."
+options = [
+  { text = "a harmonic spring, (1/2) k (r - r0)^2", correct = true },
+  { text = "a linear function of r" },
+  { text = "a constant" },
+  { text = "an exponential of r" },
+]
+
+[[lessons.quiz]]
+prompt = "Examples of widely used biomolecular force fields include:"
+explanation = "AMBER, CHARMM, OPLS and GROMOS are standard force-field families."
+options = [
+  { text = "AMBER, CHARMM, OPLS, GROMOS", correct = true },
+  { text = "FFT, PME, WHAM" },
+  { text = "TCP, UDP, HTTP" },
+  { text = "RMSD, RMSF, PCA" },
+]
+
+[[lessons]]
+title = "Lennard-Jones & electrostatic interactions"
+type = "text"
+duration = "11 min"
+body = "04-lennard-jones-electrostatic-interactions.md"
+
+[[lessons]]
+title = "Quiz: Lennard-Jones & electrostatic interactions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Lennard-Jones potential, the r^-12 term represents:"
+explanation = "The steep r^-12 term is repulsion; r^-6 is attractive dispersion."
+options = [
+  { text = "short-range Pauli repulsion", correct = true },
+  { text = "long-range attraction" },
+  { text = "electrostatic attraction" },
+  { text = "the harmonic bond" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can't Coulomb interactions simply be truncated at a short cutoff?"
+explanation = "Coulomb decays as 1/r, so long-range methods like PME are needed."
+options = [
+  { text = "they decay slowly as 1/r (long range)", correct = true },
+  { text = "they decay as 1/r^12" },
+  { text = "they are always zero" },
+  { text = "they only act on bonded atoms" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with electrostatics, Lennard-Jones interactions:"
+explanation = "LJ falls off as r^-6, fast enough to cut at about 1 nm."
+options = [
+  { text = "decay fast, so a ~1 nm cutoff is acceptable", correct = true },
+  { text = "decay even more slowly than Coulomb" },
+  { text = "never need a cutoff" },
+  { text = "act only between bonded atoms" },
+]
+
+[[lessons]]
+title = "Time integration & the Verlet algorithm"
+type = "text"
+duration = "11 min"
+body = "06-time-integration-the-verlet-algorithm.md"
+
+[[lessons]]
+title = "Quiz: Time integration & the Verlet algorithm"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A key advantage of the velocity Verlet integrator is that it is:"
+explanation = "Verlet is symplectic and reversible, giving stable energy."
+options = [
+  { text = "symplectic and time-reversible with no long-term energy drift", correct = true },
+  { text = "exact for any time step size" },
+  { text = "free of any time step limit" },
+  { text = "able to skip force evaluations entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "What primarily limits how large the MD time step can be?"
+explanation = "The step must resolve the fastest vibrations (~10 fs H bonds)."
+options = [
+  { text = "the fastest motions, such as hydrogen bond vibrations", correct = true },
+  { text = "the size of the hard disk" },
+  { text = "the number of CPU cores" },
+  { text = "the color of the molecule" },
+]
+
+[[lessons.quiz]]
+prompt = "Constraint algorithms like SHAKE or LINCS allow larger time steps by:"
+explanation = "Constraining the stiff X-H bonds removes the fastest motion."
+options = [
+  { text = "freezing fast bond vibrations (e.g. X-H bonds)", correct = true },
+  { text = "removing all non-bonded forces" },
+  { text = "doubling the number of atoms" },
+  { text = "turning off the thermostat" },
+]
+
+[[lessons]]
+title = "Temperature, kinetic energy & equipartition"
+type = "text"
+duration = "10 min"
+body = "08-temperature-kinetic-energy-equipartition.md"
+
+[[lessons]]
+title = "Quiz: Temperature, kinetic energy & equipartition"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In MD, temperature is:"
+explanation = "T is measured from E_K via T = 2 E_K / (N_f k_B)."
+options = [
+  { text = "computed from the kinetic energy of the atoms", correct = true },
+  { text = "a fixed input that never changes" },
+  { text = "read from the potential energy only" },
+  { text = "unrelated to atomic motion" },
+]
+
+[[lessons.quiz]]
+prompt = "The equipartition theorem assigns how much energy per quadratic degree of freedom?"
+explanation = "Each quadratic degree of freedom carries (1/2) k_B T on average."
+options = [
+  { text = "(1/2) k_B T", correct = true },
+  { text = "k_B T^2" },
+  { text = "3 k_B T" },
+  { text = "zero" },
+]
+
+[[lessons.quiz]]
+prompt = "At equilibrium, atomic speeds follow which distribution?"
+explanation = "Equilibrium speeds are Maxwell-Boltzmann distributed."
+options = [
+  { text = "the Maxwell-Boltzmann distribution", correct = true },
+  { text = "a uniform distribution" },
+  { text = "a Poisson distribution" },
+  { text = "a delta function at one speed" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What does a molecular dynamics simulation fundamentally produce?"
+explanation = "MD outputs a time trajectory from which properties are averaged."
+options = [
+  { text = "a trajectory of atomic positions and velocities over time", correct = true },
+  { text = "a single static crystal structure" },
+  { text = "only the total energy, no positions" },
+  { text = "a list of gene sequences" },
+]
+
+[[lessons.quiz]]
+prompt = "The Born-Oppenheimer approximation in classical MD lets us:"
+explanation = "It separates slow nuclei from fast electrons, giving a PES for the nuclei."
+options = [
+  { text = "move nuclei on a single potential surface, separating fast electrons", correct = true },
+  { text = "ignore all forces" },
+  { text = "treat electrons as heavier than nuclei" },
+  { text = "avoid integrating in time" },
+]
+
+[[lessons.quiz]]
+prompt = "Which interaction requires special long-range treatment such as PME?"
+explanation = "Coulomb's 1/r tail needs Ewald/PME; short-range terms can use cutoffs."
+options = [
+  { text = "electrostatics (Coulomb)", correct = true },
+  { text = "harmonic bonds" },
+  { text = "angle bending" },
+  { text = "Lennard-Jones repulsion" },
+]
+
+[[lessons.quiz]]
+prompt = "The velocity Verlet integrator needs how many force evaluations per step?"
+explanation = "Verlet uses a single force evaluation per step, which is efficient."
+options = [
+  { text = "one", correct = true },
+  { text = "zero" },
+  { text = "ten" },
+  { text = "one per atom pair" },
+]
+
+[[lessons.quiz]]
+prompt = "Heavy and light atoms at the same temperature differ in that:"
+explanation = "Equal (1/2)k_B T per DOF means heavier atoms have lower speeds."
+options = [
+  { text = "heavy atoms move slower, light atoms faster", correct = true },
+  { text = "they all move at exactly the same speed" },
+  { text = "heavy atoms move faster" },
+  { text = "light atoms do not move" },
+]
+
+[[lessons.quiz]]
+prompt = "Which software packages are commonly used to run MD?"
+explanation = "These are standard MD engines used across chemistry and biophysics."
+options = [
+  { text = "GROMACS, NAMD, LAMMPS, OpenMM, AMBER", correct = true },
+  { text = "Photoshop, Illustrator, InDesign" },
+  { text = "Excel, Word, PowerPoint" },
+  { text = "TCP, UDP, HTTP" },
+]

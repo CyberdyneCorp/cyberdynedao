@@ -1,0 +1,314 @@
+title = "Biological Databases & Data Management — Intermediate"
+description = "The relational core of biological data management: the relational model and entity-relationship design for genomic data, querying with SQL (joins, aggregation, indexing), normalisation versus pragmatic denormalisation, and the structure databases (PDB/mmCIF) and ontologies (Gene Ontology) that give records shared meaning. Interactive cost plots and schema diagrams throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "The relational model for biological data"
+type = "text"
+duration = "12 min"
+body = "00-the-relational-model-for-biological-data.md"
+
+[[lessons]]
+title = "Quiz: The relational model for biological data"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a foreign key do in a relational schema?"
+explanation = "A foreign key points to a primary key elsewhere, linking the two tables."
+options = [
+  { text = "References a key in another table, encoding a relationship", correct = true },
+  { text = "Uniquely identifies a row within its own table" },
+  { text = "Stores the row in compressed form" },
+  { text = "Indexes the table automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "One gene having many transcripts is an example of which cardinality?"
+explanation = "A single gene relates to multiple transcripts, a 1:N relationship."
+options = [
+  { text = "One-to-many (1:N)", correct = true },
+  { text = "One-to-one (1:1)" },
+  { text = "Many-to-many (N:M)" },
+  { text = "Zero-to-zero" },
+]
+
+[[lessons.quiz]]
+prompt = "A protein mapping to many external databases is best modelled with:"
+explanation = "Many-to-many links are resolved by a junction/association table."
+options = [
+  { text = "a junction table resolving an N:M relationship", correct = true },
+  { text = "a single extra column holding a comma list" },
+  { text = "duplicating the protein row per database" },
+  { text = "no relationship at all" },
+]
+
+[[lessons]]
+title = "Querying with SQL: SELECT and JOIN"
+type = "text"
+duration = "13 min"
+body = "02-querying-with-sql-select-and-join.md"
+
+[[lessons]]
+title = "Quiz: Querying with SQL: SELECT and JOIN"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An INNER JOIN returns:"
+explanation = "INNER JOIN keeps rows that satisfy the join condition in both tables."
+options = [
+  { text = "only rows with a match on both sides", correct = true },
+  { text = "all rows from the left table, matched or not" },
+  { text = "all rows from both tables regardless of keys" },
+  { text = "only rows with no match" },
+]
+
+[[lessons.quiz]]
+prompt = "To list every gene including those with no annotated protein, use:"
+explanation = "A LEFT JOIN keeps all left rows, filling unmatched protein columns with NULL."
+options = [
+  { text = "a LEFT JOIN from gene to protein", correct = true },
+  { text = "an INNER JOIN from gene to protein" },
+  { text = "a WHERE clause with COUNT" },
+  { text = "a GROUP BY on protein" },
+]
+
+[[lessons.quiz]]
+prompt = "Which clause restricts which rows a query returns?"
+explanation = "WHERE filters rows; SELECT chooses columns and FROM names the source."
+options = [
+  { text = "WHERE", correct = true },
+  { text = "SELECT" },
+  { text = "FROM" },
+  { text = "ORDER BY" },
+]
+
+[[lessons]]
+title = "Aggregation, grouping and set operations"
+type = "text"
+duration = "12 min"
+body = "04-aggregation-grouping-and-set-operations.md"
+
+[[lessons]]
+title = "Quiz: Aggregation, grouping and set operations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between WHERE and HAVING?"
+explanation = "HAVING applies to aggregated groups; WHERE applies to individual rows first."
+options = [
+  { text = "WHERE filters rows before grouping; HAVING filters groups after", correct = true },
+  { text = "They are interchangeable synonyms" },
+  { text = "HAVING runs first, then WHERE" },
+  { text = "WHERE works only on aggregates" },
+]
+
+[[lessons.quiz]]
+prompt = "Which set operation returns rows present in BOTH query results?"
+explanation = "INTERSECT yields rows common to both result sets."
+options = [
+  { text = "INTERSECT", correct = true },
+  { text = "UNION" },
+  { text = "EXCEPT" },
+  { text = "JOIN" },
+]
+
+[[lessons.quiz]]
+prompt = "GROUP BY organism with COUNT(*) computes:"
+explanation = "GROUP BY partitions rows so each group gets its own aggregate."
+options = [
+  { text = "one count per distinct organism", correct = true },
+  { text = "a single count over all rows" },
+  { text = "the number of columns" },
+  { text = "the average protein length" },
+]
+
+[[lessons]]
+title = "Indexing and query performance"
+type = "text"
+duration = "12 min"
+body = "06-indexing-and-query-performance.md"
+
+[[lessons]]
+title = "Quiz: Indexing and query performance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A B-tree index changes a key lookup from O(n) to:"
+explanation = "A balanced B-tree gives logarithmic lookups versus a linear full scan."
+options = [
+  { text = "O(log n)", correct = true },
+  { text = "O(n^2)" },
+  { text = "O(1) always" },
+  { text = "O(n log n)" },
+]
+
+[[lessons.quiz]]
+prompt = "Why not just index every column?"
+explanation = "Each index must be maintained on writes and consumes space, so index selectively."
+options = [
+  { text = "Indexes cost storage and slow inserts/updates", correct = true },
+  { text = "Indexes corrupt the primary key" },
+  { text = "Databases allow only one index" },
+  { text = "Indexes make all queries slower" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool shows whether the planner actually uses an index?"
+explanation = "EXPLAIN reveals the chosen plan, e.g. index scan versus sequential scan."
+options = [
+  { text = "EXPLAIN / EXPLAIN ANALYZE", correct = true },
+  { text = "GROUP BY" },
+  { text = "UNION" },
+  { text = "a FASTA header" },
+]
+
+[[lessons]]
+title = "Normalisation and schema design"
+type = "text"
+duration = "11 min"
+body = "08-normalisation-and-schema-design.md"
+
+[[lessons]]
+title = "Quiz: Normalisation and schema design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Normalisation primarily reduces:"
+explanation = "Normal forms remove duplicated data so updates stay consistent."
+options = [
+  { text = "redundancy and the update anomalies it causes", correct = true },
+  { text = "the number of tables to exactly one" },
+  { text = "the need for primary keys" },
+  { text = "query readability" },
+]
+
+[[lessons.quiz]]
+prompt = "Putting organism taxonomy in its own table referenced by proteins satisfies:"
+explanation = "Moving transitively dependent attributes to a referenced table reaches 3NF."
+options = [
+  { text = "3NF, removing a transitive dependency", correct = true },
+  { text = "1NF, ensuring atomic cells" },
+  { text = "denormalisation" },
+  { text = "a UNION operation" },
+]
+
+[[lessons.quiz]]
+prompt = "Why might a read-heavy genome browser deliberately denormalise?"
+explanation = "Denormalisation trades controlled redundancy for faster reads."
+options = [
+  { text = "To cut query latency by precomputing joined wide tables", correct = true },
+  { text = "To make writes impossible" },
+  { text = "To violate all integrity constraints" },
+  { text = "Because indexes are forbidden" },
+]
+
+[[lessons]]
+title = "Structure data, mmCIF and ontologies"
+type = "text"
+duration = "12 min"
+body = "10-structure-data-mmcif-and-ontologies.md"
+
+[[lessons]]
+title = "Quiz: Structure data, mmCIF and ontologies"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why did mmCIF/PDBx replace the legacy PDB format?"
+explanation = "mmCIF's self-describing categories handle large structures the fixed format could not."
+options = [
+  { text = "Fixed-width columns broke for very large complexes", correct = true },
+  { text = "mmCIF stores no coordinates" },
+  { text = "PDB format was never machine-readable" },
+  { text = "mmCIF removes the need for any annotation" },
+]
+
+[[lessons.quiz]]
+prompt = "The Gene Ontology is organised as:"
+explanation = "GO has molecular function, biological process and cellular component as a DAG."
+options = [
+  { text = "three hierarchies forming a directed acyclic graph", correct = true },
+  { text = "a single flat list of keywords" },
+  { text = "a relational primary key" },
+  { text = "a FASTA file" },
+]
+
+[[lessons.quiz]]
+prompt = "For X-ray structures, a lower resolution value means:"
+explanation = "Lower (better) resolution gives more trustworthy coordinates."
+options = [
+  { text = "more reliable atomic coordinates", correct = true },
+  { text = "less reliable coordinates" },
+  { text = "a larger file only" },
+  { text = "no relationship to quality" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "In a relational schema, the column that uniquely identifies each row is the:"
+explanation = "The primary key uniquely identifies rows; foreign keys reference other tables."
+options = [
+  { text = "primary key", correct = true },
+  { text = "foreign key" },
+  { text = "index" },
+  { text = "aggregate" },
+]
+
+[[lessons.quiz]]
+prompt = "Which JOIN preserves unmatched rows from the left table?"
+explanation = "A LEFT JOIN keeps every left row, with NULLs where no right match exists."
+options = [
+  { text = "LEFT JOIN", correct = true },
+  { text = "INNER JOIN" },
+  { text = "INTERSECT" },
+  { text = "GROUP BY" },
+]
+
+[[lessons.quiz]]
+prompt = "HAVING differs from WHERE because HAVING filters:"
+explanation = "HAVING applies predicates to grouped/aggregated results."
+options = [
+  { text = "groups after aggregation", correct = true },
+  { text = "rows before aggregation" },
+  { text = "columns in SELECT" },
+  { text = "the table source" },
+]
+
+[[lessons.quiz]]
+prompt = "Adding a B-tree index on a frequently searched accession column:"
+explanation = "Indexes accelerate lookups on WHERE/JOIN columns at some write cost."
+options = [
+  { text = "turns full scans into O(log n) lookups", correct = true },
+  { text = "removes the primary key" },
+  { text = "forces a sequential scan" },
+  { text = "compresses the sequence" },
+]
+
+[[lessons.quiz]]
+prompt = "Reaching 3NF mainly removes:"
+explanation = "3NF eliminates transitive dependencies, e.g. by factoring out taxonomy."
+options = [
+  { text = "transitive dependencies", correct = true },
+  { text = "all foreign keys" },
+  { text = "the need for SQL" },
+  { text = "every index" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Gene Ontology provide that free-text keywords do not?"
+explanation = "GO's controlled DAG enables comparable, queryable annotation and enrichment analysis."
+options = [
+  { text = "Structured, machine-readable terms whose annotations propagate up the hierarchy", correct = true },
+  { text = "Atomic 3D coordinates" },
+  { text = "Per-base quality scores" },
+  { text = "Faster disk compression" },
+]

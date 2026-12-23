@@ -1,0 +1,314 @@
+title = "Genetics — Advanced"
+description = "State-of-the-art and applied genetics: genome-wide association studies and the missing-heritability problem, linkage disequilibrium and fine-mapping, polygenic risk scores and genomic prediction, the clinical genetics of disease and pharmacogenomics, CRISPR genome editing and gene therapy, and deep-learning models of variant effect and gene regulation. Connects mechanism to modern computational methods with interactive plots."
+level = "Advanced"
+
+[[lessons]]
+title = "Genome-wide association studies (GWAS)"
+type = "text"
+duration = "13 min"
+body = "00-genome-wide-association-studies-gwas.md"
+
+[[lessons]]
+title = "Quiz: Genome-wide association studies (GWAS)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the conventional genome-wide significance threshold in a GWAS?"
+explanation = "The stringent threshold corrects for roughly a million independent tests."
+options = [
+  { text = "p < 5 x 10^-8", correct = true },
+  { text = "p < 0.05" },
+  { text = "p < 0.01" },
+  { text = "p < 0.5" },
+]
+
+[[lessons.quiz]]
+prompt = "Population stratification in a GWAS is typically corrected by what?"
+explanation = "PCs and mixed models account for ancestry structure that would cause false positives."
+options = [
+  { text = "Including principal components or using linear mixed models", correct = true },
+  { text = "Removing all common variants" },
+  { text = "Ignoring it" },
+  { text = "Using a lower sample size" },
+]
+
+[[lessons.quiz]]
+prompt = "Most variants found by GWAS for common diseases are what?"
+explanation = "Common-disease GWAS hits are largely regulatory variants with small individual effects."
+options = [
+  { text = "Non-coding and of small effect", correct = true },
+  { text = "Protein-truncating and large effect" },
+  { text = "Located only on the Y chromosome" },
+  { text = "Always the direct causal variant" },
+]
+
+[[lessons]]
+title = "Linkage disequilibrium and fine-mapping"
+type = "text"
+duration = "12 min"
+body = "02-linkage-disequilibrium-and-fine-mapping.md"
+
+[[lessons]]
+title = "Quiz: Linkage disequilibrium and fine-mapping"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Linkage disequilibrium refers to what?"
+explanation = "LD is correlation between alleles at linked sites, often measured by r^2."
+options = [
+  { text = "Non-random association of alleles at nearby loci", correct = true },
+  { text = "The rate of new mutations" },
+  { text = "Random mating in a population" },
+  { text = "The number of genes on a chromosome" },
+]
+
+[[lessons.quiz]]
+prompt = "Over many generations, LD between two loci tends to do what?"
+explanation = "Recombination erodes LD with distance and time."
+options = [
+  { text = "Decay as recombination breaks up haplotypes", correct = true },
+  { text = "Increase without limit" },
+  { text = "Stay perfectly constant" },
+  { text = "Disappear in a single generation" },
+]
+
+[[lessons.quiz]]
+prompt = "What does fine-mapping aim to produce?"
+explanation = "Methods like SuSiE/FINEMAP give posterior probabilities and a credible set."
+options = [
+  { text = "A credible set of likely causal variants", correct = true },
+  { text = "A complete protein structure" },
+  { text = "A new reference genome" },
+  { text = "A list of all genes in the body" },
+]
+
+[[lessons]]
+title = "Polygenic risk scores and genomic prediction"
+type = "text"
+duration = "13 min"
+body = "04-polygenic-risk-scores-and-genomic-prediction.md"
+
+[[lessons]]
+title = "Quiz: Polygenic risk scores and genomic prediction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A polygenic risk score is computed as what?"
+explanation = "PRS_i = sum of beta_j times genotype_ij across variants."
+options = [
+  { text = "A weighted sum of genotypes using per-variant effect sizes", correct = true },
+  { text = "The count of chromosomes" },
+  { text = "The single largest-effect variant only" },
+  { text = "The mutation rate of the genome" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must PRS methods adjust for linkage disequilibrium?"
+explanation = "Clumping or Bayesian shrinkage (LDpred2, PRS-CS) handle correlated effects."
+options = [
+  { text = "Correlated SNPs would otherwise be double-counted", correct = true },
+  { text = "LD increases the mutation rate" },
+  { text = "LD removes all signal" },
+  { text = "Genotypes cannot be measured otherwise" },
+]
+
+[[lessons.quiz]]
+prompt = "A major limitation of current polygenic scores is that they do what?"
+explanation = "Differing LD and allele frequencies degrade cross-ancestry portability, an equity concern."
+options = [
+  { text = "Transfer poorly across ancestries", correct = true },
+  { text = "Work equally well in all populations" },
+  { text = "Require no training data" },
+  { text = "Predict only Mendelian diseases" },
+]
+
+[[lessons]]
+title = "Medical genetics and pharmacogenomics"
+type = "text"
+duration = "13 min"
+body = "06-medical-genetics-and-pharmacogenomics.md"
+
+[[lessons]]
+title = "Quiz: Medical genetics and pharmacogenomics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which disorder is monogenic (single-gene)?"
+explanation = "Cystic fibrosis follows clear single-gene inheritance; the others are complex/polygenic."
+options = [
+  { text = "Cystic fibrosis (CFTR)", correct = true },
+  { text = "Type 2 diabetes" },
+  { text = "Coronary artery disease" },
+  { text = "Common obesity" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the ACMG framework provide?"
+explanation = "ACMG criteria standardize clinical variant interpretation."
+options = [
+  { text = "Criteria to classify variants from benign to pathogenic", correct = true },
+  { text = "A method to synthesize proteins" },
+  { text = "A way to grow cells in culture" },
+  { text = "Rules for naming chromosomes" },
+]
+
+[[lessons.quiz]]
+prompt = "Pharmacogenomics matching CYP2D6 metaboliser status to drug dosing is an example of what?"
+explanation = "Pharmacogenomics tailors therapy to a patient's metaboliser genotype."
+options = [
+  { text = "Using genotype to guide drug response and dosing", correct = true },
+  { text = "Editing the genome to cure disease" },
+  { text = "Predicting eye color" },
+  { text = "Sequencing the whole microbiome" },
+]
+
+[[lessons]]
+title = "CRISPR genome editing and gene therapy"
+type = "text"
+duration = "13 min"
+body = "08-crispr-genome-editing-and-gene-therapy.md"
+
+[[lessons]]
+title = "Quiz: CRISPR genome editing and gene therapy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What directs Cas9 to a specific genomic site?"
+explanation = "The guide RNA base-pairs with the target DNA, positioning Cas9 to cut."
+options = [
+  { text = "A guide RNA", correct = true },
+  { text = "A ribosome" },
+  { text = "A restriction enzyme" },
+  { text = "A histone" },
+]
+
+[[lessons.quiz]]
+prompt = "Repair of a Cas9 double-strand break by non-homologous end joining typically produces what?"
+explanation = "NHEJ is error-prone, creating insertions/deletions; HDR with a template gives precise edits."
+options = [
+  { text = "Indels that knock out the gene", correct = true },
+  { text = "A precise designed sequence" },
+  { text = "No change at all" },
+  { text = "A new chromosome" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technology edits DNA without creating a double-strand break?"
+explanation = "Base and prime editors chemically convert or rewrite bases via a nicking Cas9."
+options = [
+  { text = "Base or prime editing", correct = true },
+  { text = "Standard NHEJ knockout" },
+  { text = "PCR amplification" },
+  { text = "Gel electrophoresis" },
+]
+
+[[lessons]]
+title = "Deep learning for variant effect and gene regulation"
+type = "text"
+duration = "13 min"
+body = "10-deep-learning-for-variant-effect-and-gene-regulation.md"
+
+[[lessons]]
+title = "Quiz: Deep learning for variant effect and gene regulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a sequence-to-function model like Enformer score a variant's effect?"
+explanation = "The effect is the predicted change in molecular readout between ref and alt sequences."
+options = [
+  { text = "By comparing predictions for the reference and alternate alleles", correct = true },
+  { text = "By counting the variant's chromosome number" },
+  { text = "By measuring the patient's blood pressure" },
+  { text = "By sequencing the protein directly" },
+]
+
+[[lessons.quiz]]
+prompt = "AlphaMissense and ESM are used primarily to do what?"
+explanation = "These models predict the functional impact of amino-acid-changing variants."
+options = [
+  { text = "Classify missense variants as benign or pathogenic", correct = true },
+  { text = "Assemble a genome from reads" },
+  { text = "Measure recombination frequency" },
+  { text = "Synthesize DNA in the lab" },
+]
+
+[[lessons.quiz]]
+prompt = "A key caveat of deep-learning variant-effect models is what?"
+explanation = "Predicting a molecular readout is not the same as proving clinical causality; validation is needed."
+options = [
+  { text = "Distribution shift and the gap between molecular prediction and causal disease relevance", correct = true },
+  { text = "They require no data to train" },
+  { text = "They cannot run on a computer" },
+  { text = "They only work on prokaryotes" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "GWAS uses a very stringent significance threshold mainly because of what?"
+explanation = "Testing ~1 million independent variants demands a Bonferroni-style 5 x 10^-8 cutoff."
+options = [
+  { text = "Multiple testing across millions of variants", correct = true },
+  { text = "Small sample sizes" },
+  { text = "Low-quality genotyping only" },
+  { text = "The use of mixed models" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the lead SNP from a GWAS often not the causal variant?"
+explanation = "LD makes whole blocks of variants significant, so fine-mapping is needed to localize cause."
+options = [
+  { text = "Many correlated SNPs in the same LD block all show association", correct = true },
+  { text = "GWAS never finds real signals" },
+  { text = "Causal variants are always coding" },
+  { text = "The lead SNP is chosen at random" },
+]
+
+[[lessons.quiz]]
+prompt = "Polygenic risk score accuracy as a function of training sample size shows what behavior?"
+explanation = "Accuracy improves with N but plateaus at a limit set by trait heritability and the SNP panel."
+options = [
+  { text = "Rising accuracy with diminishing returns toward a heritability ceiling", correct = true },
+  { text = "Unlimited linear growth" },
+  { text = "No relationship at all" },
+  { text = "Accuracy decreasing with more data" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pairing of variant and clinical action is a pharmacogenomic example?"
+explanation = "HLA-B*57:01 testing predicts abacavir hypersensitivity, a classic pharmacogenomic use."
+options = [
+  { text = "HLA-B*57:01 and abacavir hypersensitivity risk", correct = true },
+  { text = "CFTR and eye color" },
+  { text = "BRCA1 and blood type" },
+  { text = "SRY and lactose tolerance" },
+]
+
+[[lessons.quiz]]
+prompt = "Prime editing differs from classic CRISPR knockout because it does what?"
+explanation = "Prime editing uses a nicking Cas9 fused to reverse transcriptase to write new sequence."
+options = [
+  { text = "Rewrites sequence without a double-strand break", correct = true },
+  { text = "Always requires a full double-strand break" },
+  { text = "Cannot target specific sites" },
+  { text = "Only deletes whole chromosomes" },
+]
+
+[[lessons.quiz]]
+prompt = "A recurring equity concern across modern genomic methods (PRS, deep models) is what?"
+explanation = "Models trained mostly in one ancestry generalize poorly to others, a major fairness problem."
+options = [
+  { text = "Poor transfer across ancestries due to data and LD differences", correct = true },
+  { text = "That they are too cheap to run" },
+  { text = "That they ignore the genome entirely" },
+  { text = "That they work only on Mendelian traits" },
+]

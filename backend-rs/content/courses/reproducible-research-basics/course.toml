@@ -1,0 +1,314 @@
+title = "Reproducible Research & Scientific Software — Basics"
+description = "Why computational results so often fail to reproduce, and the foundational habits that fix it: version control with Git, a clean project structure, literate notebooks, recording dependencies, and managing data and licences."
+level = "Beginner"
+
+[[lessons]]
+title = "The reproducibility crisis"
+type = "text"
+duration = "10 min"
+body = "00-the-reproducibility-crisis.md"
+
+[[lessons]]
+title = "Quiz: The reproducibility crisis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does it mean for a computational result to be reproducible?"
+explanation = "Reproducibility is same data plus same code yielding the same result."
+options = [
+  { text = "Someone can re-run your code on your data and get the same numbers", correct = true },
+  { text = "A different team gets a similar result with new data and methods" },
+  { text = "The result is published in a peer-reviewed journal" },
+  { text = "The analysis uses only open-source software" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a leading cause of irreproducible computational results?"
+explanation = "Lost scripts, manual steps and uncontrolled versions are the common mundane causes."
+options = [
+  { text = "Using version control too aggressively" },
+  { text = "Undocumented manual steps and uncontrolled software versions", correct = true },
+  { text = "Writing too many automated tests" },
+  { text = "Archiving data with a DOI" },
+]
+
+[[lessons.quiz]]
+prompt = "How does replicability differ from reproducibility?"
+explanation = "Replicability uses new data or methods and still reaches a consistent conclusion."
+options = [
+  { text = "Replicability means re-running the exact same code and data" },
+  { text = "Replicability means getting a consistent result with new data or methods", correct = true },
+  { text = "They are identical terms with no distinction" },
+  { text = "Replicability refers only to hardware, not software" },
+]
+
+[[lessons]]
+title = "Version control with Git"
+type = "text"
+duration = "11 min"
+body = "02-version-control-with-git.md"
+
+[[lessons]]
+title = "Quiz: Version control with Git"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a Git commit represent?"
+explanation = "Each commit is a snapshot, identified by a unique hash."
+options = [
+  { text = "A snapshot of the project tied to an exact state of the code", correct = true },
+  { text = "A folder of large binary outputs" },
+  { text = "A live connection to a remote server" },
+  { text = "An automatically running test suite" },
+]
+
+[[lessons.quiz]]
+prompt = "Which files should typically NOT be committed to Git?"
+explanation = "Large binaries, secrets and regenerable outputs belong in .gitignore."
+options = [
+  { text = "Source code and small scripts" },
+  { text = "Large binaries, secrets, and generated outputs", correct = true },
+  { text = "The README and LICENSE" },
+  { text = "Plain-text configuration" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a commit's SHA hash in a paper?"
+explanation = "Citing the SHA lets anyone check out exactly the code behind a figure."
+options = [
+  { text = "It encrypts the repository so others cannot read it" },
+  { text = "It uniquely identifies the exact code state that produced a result", correct = true },
+  { text = "It compresses the history to save disk space" },
+  { text = "It automatically deploys the code to a server" },
+]
+
+[[lessons]]
+title = "Project structure"
+type = "text"
+duration = "10 min"
+body = "04-project-structure.md"
+
+[[lessons]]
+title = "Quiz: Project structure"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why should raw data be treated as read-only?"
+explanation = "Never editing raw data keeps every transformation traceable through scripts."
+options = [
+  { text = "Because Git cannot track files that change" },
+  { text = "So the path from raw data to result stays fully traceable", correct = true },
+  { text = "Because raw data takes less disk space when locked" },
+  { text = "Because processed data is always more accurate" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the single most valuable reproducibility investment in project structure?"
+explanation = "A one-command rebuild from raw data to figures is the best investment."
+options = [
+  { text = "Storing outputs inside the data/raw folder" },
+  { text = "One command (e.g. a Makefile) that rebuilds every output", correct = true },
+  { text = "Keeping all code in a single large notebook" },
+  { text = "Committing generated figures to Git" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can the contents of results/ usually be safely git-ignored?"
+explanation = "If outputs are regenerable by code, they need not be version-controlled."
+options = [
+  { text = "Because results are never important" },
+  { text = "Because they should be re-creatable by running the code", correct = true },
+  { text = "Because Git cannot store image files" },
+  { text = "Because results must always be deleted after publication" },
+]
+
+[[lessons]]
+title = "Literate programming & notebooks"
+type = "text"
+duration = "10 min"
+body = "06-literate-programming-notebooks.md"
+
+[[lessons]]
+title = "Quiz: Literate programming & notebooks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does literate programming interleave?"
+explanation = "It mixes narrative, the code, and its output so humans and machines both benefit."
+options = [
+  { text = "Prose, code, and output in one readable document", correct = true },
+  { text = "Multiple programming languages in one file" },
+  { text = "Compiled binaries and source code" },
+  { text = "Databases and web servers" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the danger of hidden state in a notebook?"
+explanation = "Cells run out of order create state that won't exist on a clean kernel."
+options = [
+  { text = "It makes the notebook file too large to open" },
+  { text = "Out-of-order cells leave variables that vanish on a fresh start", correct = true },
+  { text = "It prevents the notebook from being saved" },
+  { text = "It encrypts the outputs unexpectedly" },
+]
+
+[[lessons.quiz]]
+prompt = "What practice ensures a notebook is trustworthy before committing?"
+explanation = "Restart and Run All on a clean kernel confirms it reproduces the results."
+options = [
+  { text = "Deleting all the markdown cells" },
+  { text = "Restart the kernel and run all cells top to bottom", correct = true },
+  { text = "Running only the last cell" },
+  { text = "Saving it as a PDF" },
+]
+
+[[lessons]]
+title = "Tracking dependencies"
+type = "text"
+duration = "10 min"
+body = "08-tracking-dependencies.md"
+
+[[lessons]]
+title = "Quiz: Tracking dependencies"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why pin exact dependency versions?"
+explanation = "Pinning exact versions prevents silent drift and ensures the stack reproduces."
+options = [
+  { text = "To make installation slower and more careful" },
+  { text = "So the same software stack rebuilds identically anywhere", correct = true },
+  { text = "To use the newest features automatically" },
+  { text = "To reduce the number of packages needed" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `pip freeze > requirements.txt` do?"
+explanation = "It records the currently resolved versions so they can be reinstalled."
+options = [
+  { text = "Deletes all installed packages" },
+  { text = "Snapshots the resolved package versions to a file", correct = true },
+  { text = "Upgrades every package to the latest version" },
+  { text = "Creates a new virtual environment" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens as the number of unpinned packages grows?"
+explanation = "More loose packages means a fast-falling chance the stack still matches."
+options = [
+  { text = "The environment becomes more reproducible" },
+  { text = "The probability the environment still matches falls quickly", correct = true },
+  { text = "Installation always fails immediately" },
+  { text = "Git automatically pins them for you" },
+]
+
+[[lessons]]
+title = "Data management & licensing"
+type = "text"
+duration = "9 min"
+body = "10-data-management-licensing.md"
+
+[[lessons]]
+title = "Quiz: Data management & licensing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a SHA-256 checksum of a data file let you detect?"
+explanation = "A cryptographic hash changes completely if even one byte changes."
+options = [
+  { text = "The author of the file" },
+  { text = "Silent corruption, since any byte change alters the digest", correct = true },
+  { text = "The licence terms of the file" },
+  { text = "How fast the file can be downloaded" },
+]
+
+[[lessons.quiz]]
+prompt = "Why deposit a dataset in an archive like Zenodo or Dryad?"
+explanation = "Archives mint a DOI, giving a stable, citable identifier."
+options = [
+  { text = "To make it impossible to cite" },
+  { text = "To mint a persistent DOI that won't rot like a URL", correct = true },
+  { text = "To automatically run your analysis" },
+  { text = "To compress the data without loss" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the consequence of publishing code with no licence?"
+explanation = "Without a licence the default is all rights reserved, blocking reuse."
+options = [
+  { text = "It is automatically public domain" },
+  { text = "It is effectively 'all rights reserved' and nobody may legally reuse it", correct = true },
+  { text = "It becomes CC BY by default" },
+  { text = "It cannot be downloaded" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which definition matches a reproducible result?"
+explanation = "Reproducible = same data + same code -> same result."
+options = [
+  { text = "Same data and same code produce the same result", correct = true },
+  { text = "New data and new methods reach a similar conclusion" },
+  { text = "The work is peer-reviewed and published" },
+  { text = "The code is written in a popular language" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main role of Git in a reproducible workflow?"
+explanation = "Git records commits so every result links to an exact code state."
+options = [
+  { text = "To store large datasets efficiently" },
+  { text = "To record code snapshots tied to exact, citable states", correct = true },
+  { text = "To run statistical analyses" },
+  { text = "To replace the need for documentation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which directory should be read-only in a sound project structure?"
+explanation = "Raw data is sacred and read-only; transformations write elsewhere."
+options = [
+  { text = "results/" },
+  { text = "data/raw/", correct = true },
+  { text = "notebooks/" },
+  { text = "src/" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the recommended check before trusting a notebook?"
+explanation = "Restart and Run All on a clean kernel catches hidden state."
+options = [
+  { text = "Run only the first cell" },
+  { text = "Restart the kernel and run all cells in order", correct = true },
+  { text = "Export it to HTML" },
+  { text = "Increase the font size" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the benefit of committing a lock file (e.g. requirements.txt with pins)?"
+explanation = "A committed lock file records the resolved environment for rebuilding."
+options = [
+  { text = "It hides the dependencies from collaborators" },
+  { text = "It makes the exact environment part of the version-controlled record", correct = true },
+  { text = "It speeds up the code at runtime" },
+  { text = "It removes the need for tests" },
+]
+
+[[lessons.quiz]]
+prompt = "Which licence type is appropriate for source code?"
+explanation = "MIT/BSD/Apache-2.0 are standard code licences; CC licences suit data."
+options = [
+  { text = "CC0 or CC BY" },
+  { text = "MIT, BSD, or Apache-2.0", correct = true },
+  { text = "No licence at all" },
+  { text = "A DOI" },
+]

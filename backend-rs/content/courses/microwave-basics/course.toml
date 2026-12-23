@@ -1,0 +1,304 @@
+title = "Antennas & Microwave Engineering -- Basics"
+description = "RF and microwave foundations: transmission lines and the telegrapher equations, characteristic impedance, reflection and VSWR, the Smith chart, impedance matching (quarter-wave, stubs, L-networks), waveguides and resonators, and microwave materials and components - with side-by-side MATLAB and Python, interactive plots, and a runnable reflection/VSWR lab."
+level = "Beginner"
+
+[[lessons]]
+title = "Transmission lines: telegrapher equations, Z0, reflection & VSWR"
+type = "text"
+duration = "13 min"
+body = "00-transmission-lines-telegrapher-equations-z0-reflection-vswr.md"
+
+[[lessons]]
+title = "Quiz: Transmission lines: telegrapher equations, Z0, reflection & VSWR"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a lossless transmission line, what is the characteristic impedance Z0?"
+explanation = "For a lossless line (R = G = 0), Z0 reduces to the square root of L over C."
+options = [
+  { text = "sqrt(L/C)", correct = true },
+  { text = "sqrt(C/L)" },
+  { text = "sqrt(L*C)" },
+  { text = "L/C" },
+]
+
+[[lessons.quiz]]
+prompt = "The reflection coefficient at the load is Gamma = (ZL - Z0)/(ZL + Z0). What is Gamma for a perfectly matched load?"
+explanation = "A perfect match has ZL = Z0, so Gamma = 0 and VSWR = 1."
+options = [
+  { text = "0", correct = true },
+  { text = "1" },
+  { text = "-1" },
+  { text = "infinity" },
+]
+
+[[lessons.quiz]]
+prompt = "Per the rule of thumb in the lesson, when should a wire be treated as a long transmission line?"
+explanation = "The rule of thumb is to treat a line as long once it exceeds about lambda over 10."
+options = [
+  { text = "once its length exceeds about one tenth of a wavelength", correct = true },
+  { text = "once its length exceeds one full wavelength" },
+  { text = "once its length exceeds 50 cm regardless of frequency" },
+  { text = "only at frequencies below 1 GHz" },
+]
+
+[[lessons]]
+title = "The Smith chart: impedance, admittance & plotting Gamma"
+type = "text"
+duration = "12 min"
+body = "02-the-smith-chart-impedance-admittance-plotting-gamma.md"
+
+[[lessons]]
+title = "Quiz: The Smith chart: impedance, admittance & plotting Gamma"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "On the Smith chart, where does a perfectly matched load (z = 1) appear?"
+explanation = "The center corresponds to Gamma = 0 and z = 1, a perfect match."
+options = [
+  { text = "at the center, where Gamma = 0", correct = true },
+  { text = "at the far right, where Gamma = +1" },
+  { text = "at the far left, where Gamma = -1" },
+  { text = "on the outer circle" },
+]
+
+[[lessons.quiz]]
+prompt = "Moving toward the generator (down the line away from the load) does what on a constant-magnitude Gamma circle?"
+explanation = "Moving toward the generator rotates the point clockwise; a half wavelength is one full revolution."
+options = [
+  { text = "rotates the point clockwise", correct = true },
+  { text = "rotates the point counterclockwise" },
+  { text = "moves the point toward the center" },
+  { text = "moves the point off the chart" },
+]
+
+[[lessons.quiz]]
+prompt = "Adding shunt elements is easier on which version of the Smith chart?"
+explanation = "Shunt elements are handled on the admittance chart, which is the impedance chart rotated 180 degrees."
+options = [
+  { text = "the admittance (y = 1/z) chart, the impedance chart rotated 180 degrees", correct = true },
+  { text = "the impedance chart" },
+  { text = "the reactance-only chart" },
+  { text = "the logarithmic chart" },
+]
+
+[[lessons]]
+title = "Impedance matching: quarter-wave, stub & L-networks"
+type = "text"
+duration = "13 min"
+body = "04-impedance-matching-quarter-wave-stub-l-networks.md"
+
+[[lessons]]
+title = "Quiz: Impedance matching: quarter-wave, stub & L-networks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A quarter-wave transformer matching a real load RL to Z0 uses a section of impedance equal to what?"
+explanation = "The quarter-wave section impedance is the geometric mean sqrt(Z0 * RL); for 50 to 100 ohm that is 70.7 ohm."
+options = [
+  { text = "the geometric mean, sqrt(Z0 * RL)", correct = true },
+  { text = "the arithmetic mean, (Z0 + RL)/2" },
+  { text = "the difference, RL - Z0" },
+  { text = "the sum, Z0 + RL" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main drawback of the quarter-wave transformer?"
+explanation = "A single quarter-wave section is exact only at one frequency and odd harmonics, giving limited bandwidth."
+options = [
+  { text = "it is only exact at one frequency, so its bandwidth is limited", correct = true },
+  { text = "it requires lossy resistive elements" },
+  { text = "it cannot match real loads" },
+  { text = "it only works below 1 GHz" },
+]
+
+[[lessons.quiz]]
+prompt = "How does an L-network match a load using lumped elements?"
+explanation = "An L-network uses two reactive elements (one series, one shunt) to match any load to any source."
+options = [
+  { text = "with two reactive elements, one series and one shunt", correct = true },
+  { text = "with two resistors in series" },
+  { text = "with a single shorted stub" },
+  { text = "with three cascaded transformers" },
+]
+
+[[lessons]]
+title = "Waveguides & resonators: modes, cutoff & cavities"
+type = "text"
+duration = "12 min"
+body = "06-waveguides-resonators-modes-cutoff-cavities.md"
+
+[[lessons]]
+title = "Quiz: Waveguides & resonators: modes, cutoff & cavities"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a rectangular waveguide of width a, what is the cutoff frequency of the dominant TE10 mode?"
+explanation = "The dominant TE10 mode cutoff is fc = c/(2a)."
+options = [
+  { text = "c/(2a)", correct = true },
+  { text = "c/a" },
+  { text = "2c/a" },
+  { text = "c/(4a)" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to a waveguide mode below its cutoff frequency?"
+explanation = "Below cutoff the mode is evanescent, decaying along the guide rather than propagating."
+options = [
+  { text = "it is evanescent and decays instead of propagating", correct = true },
+  { text = "it propagates with higher gain" },
+  { text = "it converts to a TM mode" },
+  { text = "it reflects with VSWR of 1" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a cavity resonator achieve a far higher Q than an LC tank?"
+explanation = "A cavity is the microwave version of an LC tank but has very high Q because the only loss is in the conducting walls."
+options = [
+  { text = "the only loss is in the conducting walls", correct = true },
+  { text = "it uses superconducting capacitors at room temperature" },
+  { text = "it has no resonant frequency" },
+  { text = "it radiates energy efficiently" },
+]
+
+[[lessons]]
+title = "Microwave materials & components: connectors, dB & couplers"
+type = "text"
+duration = "11 min"
+body = "08-microwave-materials-components-connectors-db-couplers.md"
+
+[[lessons]]
+title = "Quiz: Microwave materials & components: connectors, dB & couplers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Using the dB anchors in the lesson, a 3 dB power change corresponds to what factor?"
+explanation = "Handy anchors: 3 dB is x2 power, 10 dB is x10, 20 dB is x100."
+options = [
+  { text = "a factor of 2", correct = true },
+  { text = "a factor of 10" },
+  { text = "a factor of 100" },
+  { text = "a factor of 1000" },
+]
+
+[[lessons.quiz]]
+prompt = "What does 0 dBm represent?"
+explanation = "dBm references 1 milliwatt, so 0 dBm = 1 mW and +30 dBm = 1 W."
+options = [
+  { text = "1 milliwatt", correct = true },
+  { text = "1 watt" },
+  { text = "0 watts" },
+  { text = "1 microwatt" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of a directional coupler in a microwave system?"
+explanation = "A directional coupler taps a known fraction of the forward wave and separately the reverse, the heart of power and VSWR monitoring."
+options = [
+  { text = "it samples a known fraction of the forward (and separately the reverse) wave", correct = true },
+  { text = "it drops power by a fixed dB while staying matched" },
+  { text = "it absorbs a wave with no reflection" },
+  { text = "it converts coax to waveguide" },
+]
+
+[[lessons]]
+title = "Lab: reflection, VSWR & a Smith-chart trajectory"
+type = "code"
+duration = "13 min"
+body = "10-lab-reflection-vswr-a-smith-chart-trajectory.md"
+
+[[lessons]]
+title = "Quiz: Lab: reflection, VSWR & a Smith-chart trajectory"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how does Gamma change as you move toward the generator down the line?"
+explanation = "Gamma(d) = GammaL * exp(-j 2 beta d): moving to the source rotates Gamma clockwise at constant magnitude."
+options = [
+  { text = "it rotates clockwise while its magnitude stays constant", correct = true },
+  { text = "its magnitude grows while the angle stays fixed" },
+  { text = "it moves straight toward the center" },
+  { text = "it leaves the unit circle" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab, what distance d corresponds to one full turn around the constant-magnitude circle?"
+explanation = "The lab sweeps d from 0 to lambda/2, which is one full revolution on the Smith plane."
+options = [
+  { text = "half a wavelength", correct = true },
+  { text = "a full wavelength" },
+  { text = "a quarter wavelength" },
+  { text = "an eighth of a wavelength" },
+]
+
+[[lessons.quiz]]
+prompt = "If you set ZL = 50 (matched) in the lab on a 50 ohm line, what happens to the red trajectory?"
+explanation = "With ZL = Z0 the load is matched, Gamma = 0, and the trajectory collapses to the center."
+options = [
+  { text = "it collapses to the center", correct = true },
+  { text = "it expands to the outer rim" },
+  { text = "it becomes a straight vertical line" },
+  { text = "it disappears off the chart" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which formula correctly relates VSWR to the magnitude of the reflection coefficient?"
+explanation = "VSWR = (1 + |Gamma|)/(1 - |Gamma|); a perfect match gives Gamma = 0 and VSWR = 1."
+options = [
+  { text = "VSWR = (1 + |Gamma|)/(1 - |Gamma|)", correct = true },
+  { text = "VSWR = (1 - |Gamma|)/(1 + |Gamma|)" },
+  { text = "VSWR = |Gamma|/(1 - |Gamma|)" },
+  { text = "VSWR = 1 + |Gamma|" },
+]
+
+[[lessons.quiz]]
+prompt = "To match a 100 ohm load to a 50 ohm line, what quarter-wave line impedance is needed?"
+explanation = "The quarter-wave impedance is sqrt(Z0 * RL) = sqrt(50 * 100) = 70.7 ohm."
+options = [
+  { text = "70.7 ohm", correct = true },
+  { text = "50 ohm" },
+  { text = "100 ohm" },
+  { text = "150 ohm" },
+]
+
+[[lessons.quiz]]
+prompt = "On a Smith chart, what does the outer circle (|Gamma| = 1) represent?"
+explanation = "The outer circle is |Gamma| = 1, pure reactance with total reflection."
+options = [
+  { text = "pure reactance, total reflection", correct = true },
+  { text = "a perfect match" },
+  { text = "an open circuit only" },
+  { text = "zero reflection" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are microwave power levels and gains expressed in decibels?"
+explanation = "The log scale lets an entire RF chain be computed by adding gains and subtracting losses across large dynamic ranges."
+options = [
+  { text = "because gains add and losses subtract instead of multiplying over huge dynamic ranges", correct = true },
+  { text = "because dB values are always integers" },
+  { text = "because it avoids the need for any reference power" },
+  { text = "because power cannot be measured linearly at RF" },
+]
+
+[[lessons.quiz]]
+prompt = "Above a few GHz, why is a hollow metal waveguide often preferred over coax?"
+explanation = "Waveguide is bulky and band-limited but unbeatable for low loss and high power; it has no center conductor."
+options = [
+  { text = "it carries energy with very low loss at high power", correct = true },
+  { text = "it is smaller and cheaper than coax" },
+  { text = "it works at every frequency with one size" },
+  { text = "it needs a center conductor for guiding" },
+]

@@ -1,0 +1,314 @@
+title = "Protein-Ligand Binding & Free-Energy Methods — Intermediate"
+description = "The core quantitative methods for predicting binding affinity. Covers the statistical-mechanics definition of the binding constant, molecular-mechanics force fields, docking scoring functions and their limits, implicit-solvent end-point methods (MM/PBSA and MM/GBSA), entropy estimation, and how the thermodynamic cycle frames every free-energy calculation. Interactive plots of energy terms, convergence and solvation, plus method pipelines."
+level = "Intermediate"
+
+[[lessons]]
+title = "Statistical mechanics of binding"
+type = "text"
+duration = "12 min"
+body = "00-statistical-mechanics-of-binding.md"
+
+[[lessons]]
+title = "Quiz: Statistical mechanics of binding"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The binding constant is fundamentally a ratio of:"
+explanation = "ΔG depends on the free energy of each ensemble, not a single pose."
+options = [
+  { text = "Configuration integrals (partition functions) of the bound and unbound states", correct = true },
+  { text = "Single minimum-energy structures only" },
+  { text = "Molecular weights" },
+  { text = "Atom counts" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the Boltzmann factor, higher-energy configurations:"
+explanation = "Population scales as exp(-E/kT); rare high-energy states can still matter collectively."
+options = [
+  { text = "Are less populated but still contribute, especially if numerous", correct = true },
+  { text = "Never contribute at all" },
+  { text = "Are the most populated states" },
+  { text = "Have negative probability" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the standard-state term needed in the binding free energy?"
+explanation = "The 1 M standard state fixes the reference concentration for ΔG°."
+options = [
+  { text = "To reference the result to a defined concentration such as 1 M", correct = true },
+  { text = "To convert energy to mass" },
+  { text = "To remove temperature dependence" },
+  { text = "To count the atoms in the ligand" },
+]
+
+[[lessons]]
+title = "Molecular mechanics force fields"
+type = "text"
+duration = "11 min"
+body = "02-molecular-mechanics-force-fields.md"
+
+[[lessons]]
+title = "Quiz: Molecular mechanics force fields"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which terms in an MM force field dominate the protein-ligand interaction energy?"
+explanation = "Intermolecular contacts are captured mainly by the non-bonded terms."
+options = [
+  { text = "Non-bonded electrostatic and van der Waals terms", correct = true },
+  { text = "Only bond-stretching terms" },
+  { text = "Only angle-bending terms" },
+  { text = "Only dihedral terms" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a common general force field for small-molecule ligands?"
+explanation = "GAFF and CGenFF parameterise drug-like ligands for AMBER/CHARMM."
+options = [
+  { text = "GAFF (General AMBER Force Field)", correct = true },
+  { text = "BLOSUM62" },
+  { text = "PAM250" },
+  { text = "FASTA" },
+]
+
+[[lessons.quiz]]
+prompt = "A key limitation of classical fixed-charge force fields is that they:"
+explanation = "Fixed partial charges miss polarisation; reactive chemistry needs QM or ML potentials."
+options = [
+  { text = "Omit electronic polarisation and cannot break bonds", correct = true },
+  { text = "Are too slow to run any simulation" },
+  { text = "Cannot represent van der Waals forces" },
+  { text = "Require quantum hardware" },
+]
+
+[[lessons]]
+title = "Scoring functions and their limits"
+type = "text"
+duration = "11 min"
+body = "04-scoring-functions-and-their-limits.md"
+
+[[lessons]]
+title = "Quiz: Scoring functions and their limits"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which scoring-function family uses statistical potentials from observed PDB contact frequencies?"
+explanation = "Knowledge-based potentials (e.g. DrugScore, PMF) derive from contact statistics."
+options = [
+  { text = "Knowledge-based", correct = true },
+  { text = "Force-field based" },
+  { text = "Empirical fitted" },
+  { text = "Quantum mechanical" },
+]
+
+[[lessons.quiz]]
+prompt = "Docking scoring functions are generally better at:"
+explanation = "They place ligands well but rank affinities poorly due to neglected entropy and solvent."
+options = [
+  { text = "Pose prediction than at accurate affinity ranking", correct = true },
+  { text = "Affinity ranking than at pose prediction" },
+  { text = "Both equally and perfectly" },
+  { text = "Neither task at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do scoring functions correlate only modestly with measured affinity?"
+explanation = "These approximations are the price of speed, motivating rescoring and FEP."
+options = [
+  { text = "They neglect entropy, treat solvent crudely, and use one conformation", correct = true },
+  { text = "They use exact quantum free energies" },
+  { text = "They sample every configuration rigorously" },
+  { text = "They include full explicit-solvent thermodynamics" },
+]
+
+[[lessons]]
+title = "MM/PBSA and MM/GBSA end-point methods"
+type = "text"
+duration = "12 min"
+body = "06-mm-pbsa-and-mm-gbsa-end-point-methods.md"
+
+[[lessons]]
+title = "Quiz: MM/PBSA and MM/GBSA end-point methods"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between MM/PBSA and MM/GBSA?"
+explanation = "The polar solvation term distinguishes them; GB is a fast approximation to PB."
+options = [
+  { text = "PBSA uses Poisson-Boltzmann; GBSA uses the faster Generalized Born approximation", correct = true },
+  { text = "GBSA breaks covalent bonds; PBSA does not" },
+  { text = "PBSA ignores electrostatics entirely" },
+  { text = "They are identical in every way" },
+]
+
+[[lessons.quiz]]
+prompt = "End-point methods estimate ΔG_bind from:"
+explanation = "They combine MM energy, implicit solvation and entropy at the two physical end states."
+options = [
+  { text = "Only the complex and free-partner end states, with no alchemical path", correct = true },
+  { text = "A full alchemical lambda path" },
+  { text = "A single docking pose with no simulation" },
+  { text = "Quantum dynamics of the whole cell" },
+]
+
+[[lessons.quiz]]
+prompt = "The nonpolar solvation term in MM/PBSA is usually taken proportional to:"
+explanation = "A surface-tension coefficient times buried SASA captures the hydrophobic term."
+options = [
+  { text = "Buried solvent-accessible surface area", correct = true },
+  { text = "The number of hydrogen-bond donors only" },
+  { text = "Molecular weight" },
+  { text = "Net formal charge" },
+]
+
+[[lessons]]
+title = "Entropy estimation in binding"
+type = "text"
+duration = "10 min"
+body = "08-entropy-estimation-in-binding.md"
+
+[[lessons]]
+title = "Quiz: Entropy estimation in binding"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which method estimates configurational entropy by diagonalising the mass-weighted Hessian?"
+explanation = "NMA sums harmonic-oscillator entropies of the vibrational modes."
+options = [
+  { text = "Normal-mode analysis (NMA)", correct = true },
+  { text = "Poisson-Boltzmann" },
+  { text = "Docking" },
+  { text = "Cheng-Prusoff" },
+]
+
+[[lessons.quiz]]
+prompt = "On binding, the ligand typically loses which entropy?"
+explanation = "Confining the ligand in the pocket costs translational and rotational freedom."
+options = [
+  { text = "Translational and rotational entropy", correct = true },
+  { text = "Nuclear spin entropy primarily" },
+  { text = "It gains translational entropy" },
+  { text = "No entropy change occurs" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do practitioners sometimes drop -TΔS when ranking congeneric ligands in MM/GBSA?"
+explanation = "The shortcut works for similar ligands but fails when flexibility differs."
+options = [
+  { text = "They assume the noisy entropy term largely cancels between similar ligands", correct = true },
+  { text = "Because entropy is always exactly zero" },
+  { text = "Because entropy raises affinity infinitely" },
+  { text = "Because entropy is forbidden by thermodynamics" },
+]
+
+[[lessons]]
+title = "The thermodynamic cycle"
+type = "text"
+duration = "11 min"
+body = "10-the-thermodynamic-cycle.md"
+
+[[lessons]]
+title = "Quiz: The thermodynamic cycle"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why can a thermodynamic cycle replace a hard physical process with an unphysical path?"
+explanation = "State functions depend only on endpoints, so any closed path gives the same ΔG."
+options = [
+  { text = "Free energy is a state function depending only on the end states", correct = true },
+  { text = "Because energy is not conserved" },
+  { text = "Because paths never matter for any quantity" },
+  { text = "Because entropy is ignored" },
+]
+
+[[lessons.quiz]]
+prompt = "In the relative binding cycle, ΔΔG between ligands A and B equals:"
+explanation = "Closing the loop gives ΔΔG = ΔG_mut,complex - ΔG_mut,solvent."
+options = [
+  { text = "The difference of the alchemical mutation legs in complex and in solvent", correct = true },
+  { text = "The sum of all four legs" },
+  { text = "Half the absolute binding energy of A" },
+  { text = "The molecular weight difference" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the practical advantage of computing the alchemical legs instead of absolute binding?"
+explanation = "Small A-to-B perturbations sample better than a ligand fully leaving the pocket."
+options = [
+  { text = "Transforming A into B is far easier to sample than the full binding event", correct = true },
+  { text = "It removes the need for any simulation" },
+  { text = "It eliminates the need for a force field" },
+  { text = "It makes entropy exactly computable" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The rigorous binding free energy depends on:"
+explanation = "Statistical mechanics defines ΔG from partition functions over ensembles."
+options = [
+  { text = "The free energy of each ensemble, not a single pose", correct = true },
+  { text = "Only the lowest-energy structure" },
+  { text = "Only the molecular weight" },
+  { text = "Only the number of atoms" },
+]
+
+[[lessons.quiz]]
+prompt = "In an MM force field, protein-ligand affinity is captured mainly by:"
+explanation = "Intermolecular contacts come from the non-bonded interactions."
+options = [
+  { text = "Non-bonded electrostatic and van der Waals terms", correct = true },
+  { text = "Bond-stretch terms only" },
+  { text = "Angle terms only" },
+  { text = "Dihedral terms only" },
+]
+
+[[lessons.quiz]]
+prompt = "Docking scoring functions are weakest at:"
+explanation = "Neglected entropy and crude solvent treatment hurt affinity prediction most."
+options = [
+  { text = "Accurate absolute affinity ranking", correct = true },
+  { text = "Placing the ligand in roughly the right pose" },
+  { text = "Running quickly" },
+  { text = "Handling many candidate molecules" },
+]
+
+[[lessons.quiz]]
+prompt = "MM/GBSA differs from MM/PBSA in its treatment of:"
+explanation = "GB is a faster approximation to the PB polar solvation free energy."
+options = [
+  { text = "Polar solvation (Generalized Born vs Poisson-Boltzmann)", correct = true },
+  { text = "Bond connectivity" },
+  { text = "Atom masses" },
+  { text = "Temperature units" },
+]
+
+[[lessons.quiz]]
+prompt = "Configurational entropy in binding is hardest because:"
+explanation = "Entropy is decisive yet difficult, so it is often approximated or dropped."
+options = [
+  { text = "Estimators like NMA and quasi-harmonic analysis are noisy and expensive", correct = true },
+  { text = "Entropy is always zero" },
+  { text = "Entropy is trivial to compute exactly" },
+  { text = "Entropy does not affect ΔG" },
+]
+
+[[lessons.quiz]]
+prompt = "The thermodynamic cycle is useful because free energy:"
+explanation = "Path independence lets us substitute easy alchemical legs for hard physical ones."
+options = [
+  { text = "Is a state function, so only the end states matter", correct = true },
+  { text = "Changes with the chosen path" },
+  { text = "Cannot be computed at all" },
+  { text = "Depends only on temperature" },
+]

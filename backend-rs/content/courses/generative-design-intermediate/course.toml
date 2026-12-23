@@ -1,0 +1,314 @@
+title = "Generative Design & AI for CAD — Intermediate"
+description = "The quantitative core of design-space exploration. Covers the SIMP density method and compliance minimization, sensitivity analysis and filtering, design of experiments for sampling, surrogate models that replace the expensive solver, multi-objective optimization and the Pareto front, and constraint handling. Worked examples with plots, diagrams and Python."
+level = "Intermediate"
+
+[[lessons]]
+title = "Topology optimization with SIMP"
+type = "text"
+duration = "12 min"
+body = "00-topology-optimization-with-simp.md"
+
+[[lessons]]
+title = "Quiz: Topology optimization with SIMP"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In SIMP, the design variable assigned to each element is its:"
+explanation = "SIMP uses a continuous element density rho in [0, 1]."
+options = [
+  { text = "density rho between 0 and 1", correct = true },
+  { text = "temperature" },
+  { text = "colour index" },
+  { text = "node count" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is stiffness penalized as E = Emin + rho^p (E0 - Emin) with p about 3?"
+explanation = "The penalty exponent pushes densities toward solid or void."
+options = [
+  { text = "to make intermediate (grey) densities inefficient and force near 0/1", correct = true },
+  { text = "to make grey densities cheaper than solid" },
+  { text = "to increase the mesh resolution" },
+  { text = "to add colour to the result" },
+]
+
+[[lessons.quiz]]
+prompt = "The objective minimized in classic SIMP topology optimization is:"
+explanation = "Minimize compliance (maximize stiffness) subject to a volume fraction limit."
+options = [
+  { text = "compliance C = U^T K U under a volume budget", correct = true },
+  { text = "the number of elements" },
+  { text = "the surface area only" },
+  { text = "the colour contrast" },
+]
+
+[[lessons]]
+title = "Sensitivity analysis and filtering"
+type = "text"
+duration = "12 min"
+body = "02-sensitivity-analysis-and-filtering.md"
+
+[[lessons]]
+title = "Quiz: Sensitivity analysis and filtering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The compliance sensitivity dC/drho_e for SIMP is:"
+explanation = "Adding material can only lower or hold compliance, so the sensitivity is <= 0."
+options = [
+  { text = "non-positive - adding material never increases compliance", correct = true },
+  { text = "always positive" },
+  { text = "always zero" },
+  { text = "undefined" },
+]
+
+[[lessons.quiz]]
+prompt = "A density/sensitivity filter with radius rmin is used to:"
+explanation = "Filtering cures checkerboards and mesh dependence by imposing a length scale."
+options = [
+  { text = "remove checkerboarding and enforce a minimum length scale", correct = true },
+  { text = "speed up the FE solve only" },
+  { text = "add random noise" },
+  { text = "delete the supports" },
+]
+
+[[lessons.quiz]]
+prompt = "Without a filter, the optimized result tends to be:"
+explanation = "Unfiltered SIMP gives finer features on finer meshes (mesh dependence)."
+options = [
+  { text = "mesh-dependent - it changes as the mesh is refined", correct = true },
+  { text = "perfectly mesh-independent" },
+  { text = "always heavier" },
+  { text = "identical to the input" },
+]
+
+[[lessons]]
+title = "Design of experiments for exploration"
+type = "text"
+duration = "12 min"
+body = "04-design-of-experiments-for-exploration.md"
+
+[[lessons]]
+title = "Quiz: Design of experiments for exploration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A full-factorial DOE with L levels and k factors needs how many runs?"
+explanation = "Full factorial cost is L^k, which explodes for many factors."
+options = [
+  { text = "L^k - it grows exponentially with k", correct = true },
+  { text = "L times k" },
+  { text = "L plus k" },
+  { text = "always exactly 10" },
+]
+
+[[lessons.quiz]]
+prompt = "Latin Hypercube Sampling is preferred for expensive simulations because it:"
+explanation = "LHS gives good space-filling coverage on a linear budget."
+options = [
+  { text = "is space-filling and needs far fewer points than a grid", correct = true },
+  { text = "always uses more samples than a grid" },
+  { text = "ignores the parameter ranges" },
+  { text = "only works for one factor" },
+]
+
+[[lessons.quiz]]
+prompt = "After running a DOE, sensitivity ranking lets you:"
+explanation = "Ranking factor influence shrinks the problem to what matters."
+options = [
+  { text = "fix the weak factors and keep the influential ones", correct = true },
+  { text = "delete the strongest factor" },
+  { text = "ignore all results" },
+  { text = "double the number of factors" },
+]
+
+[[lessons]]
+title = "Surrogate models for fast evaluation"
+type = "text"
+duration = "13 min"
+body = "06-surrogate-models-for-fast-evaluation.md"
+
+[[lessons]]
+title = "Quiz: Surrogate models for fast evaluation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A surrogate (metamodel) is used to:"
+explanation = "A surrogate predicts outputs in microseconds from a modest training sample."
+options = [
+  { text = "approximate the expensive solver so evaluations become near-instant", correct = true },
+  { text = "replace the CAD geometry" },
+  { text = "increase the solve time" },
+  { text = "generate random meshes" },
+]
+
+[[lessons.quiz]]
+prompt = "An advantage of Kriging / Gaussian-process regression over a plain polynomial fit is that it:"
+explanation = "The GP variance flags where the model is least trustworthy and guides sampling."
+options = [
+  { text = "returns a predictive variance (uncertainty estimate)", correct = true },
+  { text = "never needs training data" },
+  { text = "ignores the samples" },
+  { text = "only works in 1D" },
+]
+
+[[lessons.quiz]]
+prompt = "Adaptive sampling improves a surrogate by adding points where:"
+explanation = "Refine where variance or expected improvement is high - where it matters."
+options = [
+  { text = "the model is most uncertain or expected improvement is largest", correct = true },
+  { text = "the model is already most accurate" },
+  { text = "the objective is constant" },
+  { text = "points are chosen at random only" },
+]
+
+[[lessons]]
+title = "Multi-objective optimization and the Pareto front"
+type = "text"
+duration = "13 min"
+body = "08-multi-objective-optimization-and-the-pareto-front.md"
+
+[[lessons]]
+title = "Quiz: Multi-objective optimization and the Pareto front"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Design a dominates design b when a is:"
+explanation = "Domination requires no-worse-everywhere and strictly-better-somewhere."
+options = [
+  { text = "at least as good on every objective and strictly better on one", correct = true },
+  { text = "better on exactly one objective and worse on the rest" },
+  { text = "heavier than b" },
+  { text = "generated before b" },
+]
+
+[[lessons.quiz]]
+prompt = "The Pareto front is:"
+explanation = "The front is the non-dominated set the engineer chooses among."
+options = [
+  { text = "the set of non-dominated trade-off designs", correct = true },
+  { text = "the single lightest design" },
+  { text = "all infeasible designs" },
+  { text = "the first generation only" },
+]
+
+[[lessons.quiz]]
+prompt = "Which algorithm evolves a population toward the whole Pareto front in one run?"
+explanation = "NSGA-II uses non-dominated sorting and crowding distance to spread the front."
+options = [
+  { text = "NSGA-II", correct = true },
+  { text = "Gaussian elimination" },
+  { text = "the bisection method" },
+  { text = "Newton-Raphson" },
+]
+
+[[lessons]]
+title = "Constraint handling in design search"
+type = "text"
+duration = "12 min"
+body = "10-constraint-handling-in-design-search.md"
+
+[[lessons]]
+title = "Quiz: Constraint handling in design search"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The penalty method handles a constraint by:"
+explanation = "f-tilde = f + mu * max(0, g)^2 turns it into an unconstrained problem."
+options = [
+  { text = "adding a cost for violation to the objective", correct = true },
+  { text = "deleting the constraint" },
+  { text = "ignoring the objective" },
+  { text = "randomizing the variables" },
+]
+
+[[lessons.quiz]]
+prompt = "As the penalty weight mu increases, the optimum's constraint violation:"
+explanation = "Larger mu enforces the constraint harder, but stiffens the landscape."
+options = [
+  { text = "shrinks toward zero", correct = true },
+  { text = "grows without bound" },
+  { text = "stays constant" },
+  { text = "becomes negative mass" },
+]
+
+[[lessons.quiz]]
+prompt = "In population methods like NSGA-II, a common feasibility rule is to:"
+explanation = "Feasibility-first ranking pushes the population into the feasible region."
+options = [
+  { text = "prefer feasible designs and rank infeasible ones by total violation", correct = true },
+  { text = "always prefer the most-violating design" },
+  { text = "delete all feasible designs" },
+  { text = "ignore constraints entirely" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "SIMP penalizes intermediate densities mainly to:"
+explanation = "The penalty exponent makes grey material inefficient, sharpening the design."
+options = [
+  { text = "drive the result toward a clean solid/void layout", correct = true },
+  { text = "speed up meshing" },
+  { text = "add colour" },
+  { text = "increase compliance" },
+]
+
+[[lessons.quiz]]
+prompt = "A density filter with radius rmin primarily prevents:"
+explanation = "Filtering enforces a minimum length scale, removing numerical artefacts."
+options = [
+  { text = "checkerboarding and mesh dependence", correct = true },
+  { text = "convergence" },
+  { text = "any stress calculation" },
+  { text = "the use of FEA" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with a full-factorial grid, Latin Hypercube Sampling:"
+explanation = "LHS is space-filling on a linear budget instead of exponential L^k."
+options = [
+  { text = "covers the space well with far fewer runs", correct = true },
+  { text = "always needs more runs" },
+  { text = "ignores the ranges" },
+  { text = "only works for two levels" },
+]
+
+[[lessons.quiz]]
+prompt = "A surrogate model lets you optimize cheaply, after which you should:"
+explanation = "Optimize on the surrogate, then confirm with the expensive model."
+options = [
+  { text = "verify the predicted optimum with one true solver run", correct = true },
+  { text = "never check it" },
+  { text = "delete the training data" },
+  { text = "discard the optimum" },
+]
+
+[[lessons.quiz]]
+prompt = "On a two-objective Pareto front, improving one objective:"
+explanation = "The front is the locus of conflicting trade-offs."
+options = [
+  { text = "necessarily worsens the other", correct = true },
+  { text = "improves the other too" },
+  { text = "leaves both unchanged" },
+  { text = "violates physics" },
+]
+
+[[lessons.quiz]]
+prompt = "A quadratic penalty f + mu*max(0,g)^2 enforces a constraint by:"
+explanation = "Larger mu shrinks the violation at the optimum toward zero."
+options = [
+  { text = "penalizing the objective when the constraint is violated", correct = true },
+  { text = "removing the objective" },
+  { text = "doubling the variables" },
+  { text = "freezing the optimizer" },
+]

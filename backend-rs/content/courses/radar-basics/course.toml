@@ -1,0 +1,314 @@
+title = "Radar & Remote Sensing — Basics"
+description = "How radar sees: the transmit-receive block diagram, the radar range equation and why detection range grows so slowly with power, pulse ranging and PRF/ambiguity, radar cross-section, antenna beamwidth and angular resolution, and the decibel/SNR view. Interactive plots and block diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "What radar is & the radar block diagram"
+type = "text"
+duration = "10 min"
+body = "00-what-radar-is-the-radar-block-diagram.md"
+
+[[lessons]]
+title = "Quiz: What radar is & the radar block diagram"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a monostatic radar's duplexer do?"
+explanation = "The duplexer switches the one antenna between transmitting and receiving so it does both jobs."
+options = [
+  { text = "It generates the transmit waveform" },
+  { text = "It switches the single shared antenna between transmit and receive", correct = true },
+  { text = "It converts the echo from analog to digital" },
+  { text = "It removes thermal noise from the receiver" },
+]
+
+[[lessons.quiz]]
+prompt = "How is range obtained from the round-trip time delay tau?"
+explanation = "Range is c·tau/2 because the wave travels out and back, covering twice the range."
+options = [
+  { text = "R = c·tau" },
+  { text = "R = c·tau / 2", correct = true },
+  { text = "R = 2·c·tau" },
+  { text = "R = tau / c" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a monostatic radar share a local oscillator between transmit and receive?"
+explanation = "A shared local oscillator gives a coherent phase reference, which is what makes Doppler measurement possible."
+options = [
+  { text = "To increase the transmitted power" },
+  { text = "To provide a coherent phase reference needed to measure Doppler", correct = true },
+  { text = "To widen the antenna beam" },
+  { text = "To reduce the pulse duration" },
+]
+
+[[lessons]]
+title = "The radar range equation"
+type = "text"
+duration = "12 min"
+body = "02-the-radar-range-equation.md"
+
+[[lessons]]
+title = "Quiz: The radar range equation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does received echo power vary with range in the radar range equation?"
+explanation = "Received power falls as 1/R⁴ because the spreading loss is incurred on both the outbound and return trips."
+options = [
+  { text = "It falls as 1/R" },
+  { text = "It falls as 1/R²" },
+  { text = "It falls as 1/R⁴", correct = true },
+  { text = "It is independent of range" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how much more transmit power is needed to double the detection range, all else equal?"
+explanation = "Because power scales as R⁴, doubling range needs 2⁴ = 16 times the transmit power."
+options = [
+  { text = "2 times" },
+  { text = "4 times" },
+  { text = "8 times" },
+  { text = "16 times", correct = true },
+]
+
+[[lessons.quiz]]
+prompt = "In the maximum-range expression, what does P_r,min represent?"
+explanation = "P_r,min is the minimum detectable echo power, set by receiver noise, which fixes the maximum range."
+options = [
+  { text = "The peak transmitted power" },
+  { text = "The smallest echo power the receiver can detect", correct = true },
+  { text = "The target's radar cross-section" },
+  { text = "The antenna gain" },
+]
+
+[[lessons]]
+title = "Pulse radar & range measurement"
+type = "text"
+duration = "11 min"
+body = "04-pulse-radar-range-measurement.md"
+
+[[lessons]]
+title = "Quiz: Pulse radar & range measurement"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What sets a pulsed radar's maximum unambiguous range?"
+explanation = "Unambiguous range is c·T/2 = c/(2·PRF); echoes arriving after the next pulse alias to a false short range."
+options = [
+  { text = "The pulse duration tau" },
+  { text = "The pulse repetition interval: Rua = c/(2·PRF)", correct = true },
+  { text = "The antenna gain" },
+  { text = "The target's RCS" },
+]
+
+[[lessons.quiz]]
+prompt = "What primarily determines a simple pulsed radar's range resolution?"
+explanation = "Shorter pulses (ΔR = c·tau/2) let two close echoes stay separate, giving finer range resolution."
+options = [
+  { text = "A longer pulse gives finer resolution" },
+  { text = "A shorter pulse gives finer resolution, ΔR = c·tau/2", correct = true },
+  { text = "Higher PRF gives finer resolution" },
+  { text = "Larger RCS gives finer resolution" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the trade-off in choosing a low PRF?"
+explanation = "Low PRF lengthens the unambiguous range but coarsens velocity measurement; high PRF does the reverse."
+options = [
+  { text = "Long unambiguous range but coarse velocity measurement", correct = true },
+  { text = "Short unambiguous range and fine velocity measurement" },
+  { text = "Both long range and fine velocity with no penalty" },
+  { text = "Higher transmit power but lower resolution" },
+]
+
+[[lessons]]
+title = "Radar cross-section (RCS)"
+type = "text"
+duration = "10 min"
+body = "06-radar-cross-section-rcs.md"
+
+[[lessons]]
+title = "Quiz: Radar cross-section (RCS)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does radar cross-section measure?"
+explanation = "RCS measures backscattered power toward the radar, not physical size, and depends on geometry, material and aspect."
+options = [
+  { text = "The target's physical frontal area in square metres" },
+  { text = "How much power the target scatters back toward the radar", correct = true },
+  { text = "The target's mass" },
+  { text = "The distance to the target" },
+]
+
+[[lessons.quiz]]
+prompt = "Halving a target's RCS reduces detection range by roughly how much?"
+explanation = "Range goes as the fourth root of RCS, so halving RCS cuts range by 2^(-1/4), about 16%."
+options = [
+  { text = "About 50%" },
+  { text = "About 25%" },
+  { text = "About 16%", correct = true },
+  { text = "Not at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a target's measured RCS fluctuate from pulse to pulse?"
+explanation = "Changing aspect angle and the interference of multiple scattering centres make RCS fluctuate (Swerling models)."
+options = [
+  { text = "Because the transmit power randomly changes" },
+  { text = "Because aspect angle and interference of scattering centres change", correct = true },
+  { text = "Because the speed of light varies" },
+  { text = "Because the PRF drifts" },
+]
+
+[[lessons]]
+title = "Antennas, beamwidth & angular resolution"
+type = "text"
+duration = "11 min"
+body = "08-antennas-beamwidth-angular-resolution.md"
+
+[[lessons]]
+title = "Quiz: Antennas, beamwidth & angular resolution"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does the half-power beamwidth relate to aperture size D and wavelength?"
+explanation = "Beamwidth is about λ/D, so a larger aperture produces a narrower, higher-gain beam."
+options = [
+  { text = "θ ≈ D/λ, so larger apertures widen the beam" },
+  { text = "θ ≈ λ/D, so larger apertures narrow the beam", correct = true },
+  { text = "θ ≈ λ·D" },
+  { text = "Beamwidth is independent of aperture" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a radar's cross-range resolution worsen at long range?"
+explanation = "Cross-range separation needed is about R·θ, which grows with range, so far targets are harder to resolve in angle."
+options = [
+  { text = "Because the beamwidth grows with range" },
+  { text = "Because the cross-range spread of the beam, R·θ, grows with range", correct = true },
+  { text = "Because the wavelength increases with range" },
+  { text = "Because RCS falls with range" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem do antenna sidelobes cause, and how is it mitigated?"
+explanation = "Sidelobes admit off-axis clutter or targets; tapering the aperture illumination lowers them at the cost of a wider main beam."
+options = [
+  { text = "They narrow the main beam; widen it by tapering" },
+  { text = "They let off-axis targets or clutter leak in; taper the aperture to lower them", correct = true },
+  { text = "They increase transmit power; reduce it electronically" },
+  { text = "They have no practical effect" },
+]
+
+[[lessons]]
+title = "The decibel link & SNR view"
+type = "text"
+duration = "11 min"
+body = "10-the-decibel-link-snr-view.md"
+
+[[lessons]]
+title = "Quiz: The decibel link & SNR view"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do radar engineers work in decibels?"
+explanation = "Decibels are logarithmic, turning the range equation's products and divisions into a sum/difference link budget."
+options = [
+  { text = "Because decibels increase the transmit power" },
+  { text = "Because they turn the range equation's products and divisions into additions and subtractions", correct = true },
+  { text = "Because they remove thermal noise" },
+  { text = "Because they are required by the speed of light" },
+]
+
+[[lessons.quiz]]
+prompt = "What does coherently integrating n pulses do to SNR?"
+explanation = "Coherent integration of n pulses raises SNR by a factor n, often cheaper than adding transmit power."
+options = [
+  { text = "It leaves SNR unchanged" },
+  { text = "It raises SNR by a factor of n (10·log10 n dB)", correct = true },
+  { text = "It lowers SNR by a factor of n" },
+  { text = "It raises SNR by a factor of n²" },
+]
+
+[[lessons.quiz]]
+prompt = "Thermal noise power in the receiver is given by which expression?"
+explanation = "Receiver thermal noise power is N = k·T_s·B (Boltzmann's constant, system noise temperature, bandwidth)."
+options = [
+  { text = "N = k·T_s·B", correct = true },
+  { text = "N = P_t·G²" },
+  { text = "N = c·tau/2" },
+  { text = "N = λ/D" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What three measurements does a radar derive from a single echo?"
+explanation = "One echo yields range (from delay), angle (from beam pointing) and velocity (from Doppler)."
+options = [
+  { text = "Range, angle and velocity", correct = true },
+  { text = "Mass, charge and temperature" },
+  { text = "Voltage, current and resistance" },
+  { text = "Frequency, phase and polarization only" },
+]
+
+[[lessons.quiz]]
+prompt = "Detection range grows only slowly with transmit power because received power scales as which power of range?"
+explanation = "The two-way spreading loss makes received power fall as 1/R⁴, so range rises only as the fourth root of power."
+options = [
+  { text = "1/R" },
+  { text = "1/R²" },
+  { text = "1/R⁴", correct = true },
+  { text = "1/R⁸" },
+]
+
+[[lessons.quiz]]
+prompt = "A radar's maximum unambiguous range is determined by which quantity?"
+explanation = "Unambiguous range is c/(2·PRF); echoes from beyond it arrive after the next pulse and alias to false ranges."
+options = [
+  { text = "The pulse duration" },
+  { text = "The pulse repetition frequency, via Rua = c/(2·PRF)", correct = true },
+  { text = "The radar cross-section" },
+  { text = "The antenna gain" },
+]
+
+[[lessons.quiz]]
+prompt = "Radar cross-section primarily describes what about a target?"
+explanation = "RCS quantifies backscattered power toward the radar and depends on geometry, material and aspect, not just size."
+options = [
+  { text = "Its physical size in square metres" },
+  { text = "How strongly it scatters power back toward the radar", correct = true },
+  { text = "Its closing velocity" },
+  { text = "Its range from the radar" },
+]
+
+[[lessons.quiz]]
+prompt = "Antenna beamwidth is approximately λ/D. What does increasing the aperture D do?"
+explanation = "A larger aperture gives a narrower, higher-gain beam and finer angular resolution (θ ≈ λ/D)."
+options = [
+  { text = "Widens the beam and lowers gain" },
+  { text = "Narrows the beam and improves angular resolution", correct = true },
+  { text = "Leaves the beam unchanged" },
+  { text = "Increases the radar cross-section" },
+]
+
+[[lessons.quiz]]
+prompt = "Which quantity, not raw echo power, ultimately decides whether a target is detectable?"
+explanation = "Detection depends on SNR exceeding a threshold; noise (N = k·T_s·B), not raw power, sets the floor."
+options = [
+  { text = "The signal-to-noise ratio relative to a detection threshold", correct = true },
+  { text = "The pulse repetition interval alone" },
+  { text = "The transmit frequency alone" },
+  { text = "The duplexer switching speed" },
+]

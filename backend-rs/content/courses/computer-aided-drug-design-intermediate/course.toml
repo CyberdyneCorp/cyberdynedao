@@ -1,0 +1,314 @@
+title = "Computer-Aided Drug Design (CADD) — Intermediate"
+description = "The core quantitative methods of CADD. Structure-based design via molecular docking and scoring functions; pharmacophore modelling and ligand-based virtual screening by similarity; quantitative structure-activity relationships (QSAR); molecular dynamics for protein flexibility; and rigorous free-energy methods (MM-PBSA, FEP) for ranking affinity. Interactive enrichment, scoring and kinetics plots with method-pipeline diagrams."
+level = "Intermediate"
+
+[[lessons]]
+title = "Molecular docking"
+type = "text"
+duration = "12 min"
+body = "00-molecular-docking.md"
+
+[[lessons]]
+title = "Quiz: Molecular docking"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Molecular docking solves which two coupled problems?"
+explanation = "Docking samples binding poses (search) and ranks them (scoring)."
+options = [
+  { text = "searching for poses and scoring them", correct = true },
+  { text = "synthesis and purification" },
+  { text = "crystallisation and diffraction" },
+  { text = "transcription and translation" },
+]
+
+[[lessons.quiz]]
+prompt = "In standard docking the ligand and receptor are usually treated as:"
+explanation = "Ligand rotatable bonds are sampled while the receptor is often held rigid."
+options = [
+  { text = "flexible ligand, mostly rigid receptor", correct = true },
+  { text = "both fully rigid always" },
+  { text = "ligand rigid, receptor fully flexible" },
+  { text = "both ignored entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a widely used docking program?"
+explanation = "Vina, Glide and GOLD are standard docking engines."
+options = [
+  { text = "AutoDock Vina", correct = true },
+  { text = "GROMACS only for docking" },
+  { text = "Microsoft Excel" },
+  { text = "BLAST" },
+]
+
+[[lessons]]
+title = "Scoring functions"
+type = "text"
+duration = "11 min"
+body = "02-scoring-functions.md"
+
+[[lessons]]
+title = "Quiz: Scoring functions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which is one of the three main families of scoring functions?"
+explanation = "Force-field, empirical and knowledge-based are the three families."
+options = [
+  { text = "knowledge-based (statistical potentials)", correct = true },
+  { text = "sequence-alignment-based" },
+  { text = "mass-spectrometry-based" },
+  { text = "crystallography-based scoring only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is consensus scoring?"
+explanation = "Multiple imperfect functions averaged together tend to rank more robustly."
+options = [
+  { text = "combining several scoring functions to reduce ranking error", correct = true },
+  { text = "using a single perfect function" },
+  { text = "scoring only the largest molecule" },
+  { text = "averaging molecular weights" },
+]
+
+[[lessons.quiz]]
+prompt = "Scoring is often called the weakest link in docking because:"
+explanation = "Pose generation is reliable; absolute affinity ranking remains hard."
+options = [
+  { text = "functions find poses well but rank affinities less accurately", correct = true },
+  { text = "it never finds any pose" },
+  { text = "it requires no computation" },
+  { text = "it always predicts affinity exactly" },
+]
+
+[[lessons]]
+title = "Pharmacophore modelling"
+type = "text"
+duration = "11 min"
+body = "04-pharmacophore-modelling.md"
+
+[[lessons]]
+title = "Quiz: Pharmacophore modelling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A pharmacophore is best defined as:"
+explanation = "It captures donors, acceptors, hydrophobes and rings in a 3D arrangement."
+options = [
+  { text = "the abstract set of features needed for activity, independent of scaffold", correct = true },
+  { text = "a specific atom in a specific drug" },
+  { text = "the molecular weight of a ligand" },
+  { text = "the crystal lattice of a protein" },
+]
+
+[[lessons.quiz]]
+prompt = "A ligand-based pharmacophore is built by:"
+explanation = "Common features across aligned actives define the ligand-based model."
+options = [
+  { text = "aligning several known actives and extracting common features", correct = true },
+  { text = "sequencing the target gene" },
+  { text = "running mass spectrometry on the solvent" },
+  { text = "measuring the melting point" },
+]
+
+[[lessons.quiz]]
+prompt = "Loosening feature-distance tolerances tends to:"
+explanation = "Wider tolerances match more conformers, trading precision for recall."
+options = [
+  { text = "retrieve more hits but lower selectivity", correct = true },
+  { text = "retrieve fewer hits with higher selectivity" },
+  { text = "have no effect on screening" },
+  { text = "guarantee only true actives" },
+]
+
+[[lessons]]
+title = "QSAR and molecular descriptors"
+type = "text"
+duration = "12 min"
+body = "06-qsar-and-molecular-descriptors.md"
+
+[[lessons]]
+title = "Quiz: QSAR and molecular descriptors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "QSAR models map which inputs to activity?"
+explanation = "QSAR learns activity as a function of computed descriptors."
+options = [
+  { text = "molecular descriptors", correct = true },
+  { text = "crystallisation temperatures" },
+  { text = "the names of researchers" },
+  { text = "the price of reagents" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the applicability domain important in QSAR?"
+explanation = "Models extrapolate poorly beyond the chemistry they were trained on."
+options = [
+  { text = "predictions are unreliable for molecules outside the training space", correct = true },
+  { text = "it sets the molecular weight limit" },
+  { text = "it defines the synthesis route" },
+  { text = "it has no effect on reliability" },
+]
+
+[[lessons.quiz]]
+prompt = "Using too many descriptors on too few compounds risks:"
+explanation = "High dimensionality with few samples leads to overfitting."
+options = [
+  { text = "overfitting, memorising noise", correct = true },
+  { text = "perfect generalisation" },
+  { text = "eliminating all error" },
+  { text = "reducing the descriptor count automatically" },
+]
+
+[[lessons]]
+title = "Molecular dynamics simulations"
+type = "text"
+duration = "12 min"
+body = "08-molecular-dynamics-simulations.md"
+
+[[lessons]]
+title = "Quiz: Molecular dynamics simulations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Molecular dynamics integrates which physical law?"
+explanation = "MD numerically integrates F = m a using force-field gradients."
+options = [
+  { text = "Newton's equations of motion", correct = true },
+  { text = "Ohm's law" },
+  { text = "the ideal gas law only" },
+  { text = "Hooke's law exclusively" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a typical MD integration time step?"
+explanation = "Femtosecond steps are needed to resolve fast bond vibrations."
+options = [
+  { text = "about 2 femtoseconds", correct = true },
+  { text = "about 2 seconds" },
+  { text = "about 2 minutes" },
+  { text = "about 2 hours" },
+]
+
+[[lessons.quiz]]
+prompt = "How does MD help structure-based design?"
+explanation = "MD captures protein motion useful for ensemble docking and pocket discovery."
+options = [
+  { text = "it reveals receptor flexibility, cryptic pockets and ensembles", correct = true },
+  { text = "it sequences the protein" },
+  { text = "it replaces all experiments" },
+  { text = "it only computes molecular weight" },
+]
+
+[[lessons]]
+title = "Binding free-energy methods"
+type = "text"
+duration = "12 min"
+body = "10-binding-free-energy-methods.md"
+
+[[lessons]]
+title = "Quiz: Binding free-energy methods"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "MM-PBSA / MM-GBSA are best described as:"
+explanation = "They combine MM energy, implicit solvation and entropy over snapshots."
+options = [
+  { text = "end-point free-energy estimates from MD snapshots", correct = true },
+  { text = "sequence alignment tools" },
+  { text = "X-ray refinement programs" },
+  { text = "synthesis planning software" },
+]
+
+[[lessons.quiz]]
+prompt = "Free-energy perturbation (FEP) is most accurate for computing:"
+explanation = "Alchemical FEP/TI excel at relative ddG between congeneric ligands."
+options = [
+  { text = "relative binding free energies between similar ligands", correct = true },
+  { text = "absolute molecular weights" },
+  { text = "the colour of a compound" },
+  { text = "DNA sequences" },
+]
+
+[[lessons.quiz]]
+prompt = "In thermodynamic integration, delta G is obtained by:"
+explanation = "TI integrates <dU/dlambda> from lambda 0 to 1 to give the free-energy change."
+options = [
+  { text = "integrating the ensemble average of dU/dlambda over lambda", correct = true },
+  { text = "counting heavy atoms" },
+  { text = "measuring the boiling point" },
+  { text = "summing molecular weights" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The central computational challenge in docking search is:"
+explanation = "Conformational space grows rapidly with rotatable bonds."
+options = [
+  { text = "combinatorial explosion of ligand conformations", correct = true },
+  { text = "a shortage of scoring functions" },
+  { text = "the lack of any binding site" },
+  { text = "excessive solubility" },
+]
+
+[[lessons.quiz]]
+prompt = "Which best describes empirical scoring functions?"
+explanation = "Empirical functions fit interpretable terms to measured binding data."
+options = [
+  { text = "weighted terms fitted to experimental affinities", correct = true },
+  { text = "pure quantum-mechanical calculations only" },
+  { text = "random number generators" },
+  { text = "sequence similarity scores" },
+]
+
+[[lessons.quiz]]
+prompt = "A 3D pharmacophore query is used to:"
+explanation = "It retrieves compounds whose conformers fit the feature geometry."
+options = [
+  { text = "screen databases for molecules matching key features", correct = true },
+  { text = "determine the protein's amino-acid sequence" },
+  { text = "measure plasma half-life" },
+  { text = "calculate the boiling point" },
+]
+
+[[lessons.quiz]]
+prompt = "Proper QSAR validation includes:"
+explanation = "Internal and external validation guard against overfitting."
+options = [
+  { text = "cross-validated q2 and external test-set R2", correct = true },
+  { text = "only fitting the training set" },
+  { text = "ignoring any test data" },
+  { text = "reporting molecular weight alone" },
+]
+
+[[lessons.quiz]]
+prompt = "Why run molecular dynamics before or after docking?"
+explanation = "MD relaxes complexes and samples conformations docking misses."
+options = [
+  { text = "to account for protein flexibility and refine complexes", correct = true },
+  { text = "to determine the gene sequence" },
+  { text = "to weigh the protein" },
+  { text = "to remove the need for any force field" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method is considered the gold standard for relative affinity ranking?"
+explanation = "Alchemical free-energy methods can reach roughly 1 kcal/mol accuracy."
+options = [
+  { text = "alchemical FEP / TI", correct = true },
+  { text = "simple 2D similarity" },
+  { text = "molecular weight comparison" },
+  { text = "counting hydrogen bonds by hand" },
+]

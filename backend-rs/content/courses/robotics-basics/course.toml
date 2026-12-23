@@ -1,0 +1,263 @@
+title = "Robotics — Basics"
+description = "Build the foundation of robot manipulators: links, joints and degrees of freedom; rotations and rigid-body transforms; forward kinematics of a planar arm; and the reachable workspace. Interactive driveable arm, with MATLAB and Python (NumPy) code."
+level = "Beginner"
+
+[[lessons]]
+title = "Robots, joints & degrees of freedom"
+type = "text"
+duration = "11 min"
+body = "00-robots-joints-degrees-of-freedom.md"
+
+[[lessons]]
+title = "Quiz: Robots, joints & degrees of freedom"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a revolute (R) joint contribute to a manipulator?"
+explanation = "A revolute joint rotates and is parameterized by a single angle theta, such as an elbow or shoulder."
+options = [
+  { text = "A sliding length d along a linear actuator" },
+  { text = "A rotation described by one angle, like an elbow or shoulder", correct = true },
+  { text = "A fixed rigid connection with no motion" },
+  { text = "Two independent angles at once" },
+]
+
+[[lessons.quiz]]
+prompt = "How many numbers (DOF) does a 6-DOF industrial arm need to fully fix its pose?"
+explanation = "A 6-DOF arm needs 6 numbers: 3 to position the hand and 3 to orient it."
+options = [
+  { text = "3 numbers, all for position" },
+  { text = "6 numbers: 3 to position the hand and 3 to orient it", correct = true },
+  { text = "2 numbers, one per joint type" },
+  { text = "1 number for the whole configuration" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the configuration q of a manipulator?"
+explanation = "The configuration q is the list of all joint values, which is a single point in configuration space."
+options = [
+  { text = "The list of all joint values, a point in configuration space", correct = true },
+  { text = "The Cartesian position of the end-effector only" },
+  { text = "The total mass of all the links" },
+  { text = "The number of links minus the number of joints" },
+]
+
+[[lessons]]
+title = "Rotations & rigid-body transforms"
+type = "text"
+duration = "13 min"
+body = "02-rotations-rigid-body-transforms.md"
+
+[[lessons]]
+title = "Quiz: Rotations & rigid-body transforms"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the 2D rotation matrix R(theta)?"
+explanation = "R(theta) is [[cos theta, -sin theta], [sin theta, cos theta]], whose columns are the rotated axes."
+options = [
+  { text = "[[cos, sin], [sin, cos]]" },
+  { text = "[[cos, -sin], [sin, cos]]", correct = true },
+  { text = "[[sin, cos], [-cos, sin]]" },
+  { text = "[[1, theta], [0, 1]]" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a homogeneous transform T in SE(2) or SE(3) carry in one object?"
+explanation = "A homogeneous transform packs both the rotation R and the translation p into a single matrix."
+options = [
+  { text = "Only the translation vector" },
+  { text = "Only the rotation matrix" },
+  { text = "Both rotation R and translation p together", correct = true },
+  { text = "The joint velocities of the arm" },
+]
+
+[[lessons.quiz]]
+prompt = "In 3D, why is a quaternion often used to store the rotation?"
+explanation = "In 3D the rotation R in SO(3) is often stored as a quaternion to avoid gimbal lock."
+options = [
+  { text = "To make the matrix larger and slower" },
+  { text = "To avoid gimbal lock", correct = true },
+  { text = "Because SO(3) cannot be represented as a matrix" },
+  { text = "To add an extra translation component" },
+]
+
+[[lessons]]
+title = "Forward kinematics: where is the hand?"
+type = "text"
+duration = "13 min"
+body = "04-forward-kinematics-where-is-the-hand.md"
+
+[[lessons]]
+title = "Quiz: Forward kinematics: where is the hand?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What question does forward kinematics (FK) answer?"
+explanation = "FK takes the joint angles and computes where the end-effector is."
+options = [
+  { text = "Given the joint angles, where is the end-effector?", correct = true },
+  { text = "Given the hand position, what joint angles reach it?" },
+  { text = "What torques move the arm against gravity?" },
+  { text = "Which configurations are singular?" },
+]
+
+[[lessons.quiz]]
+prompt = "For the planar 2-link arm, what is the x coordinate of the hand?"
+explanation = "The lesson gives x = l1*cos(theta1) + l2*cos(theta1+theta2) for the 2-link arm."
+options = [
+  { text = "l1*cos(theta1) + l2*cos(theta1+theta2)", correct = true },
+  { text = "l1*sin(theta1) + l2*sin(theta1+theta2)" },
+  { text = "l1*cos(theta1) - l2*sin(theta2)" },
+  { text = "(l1+l2)*cos(theta1+theta2)" },
+]
+
+[[lessons.quiz]]
+prompt = "A defining property of forward kinematics is that it is:"
+explanation = "FK is always a unique, well-defined answer for a given set of joint angles."
+options = [
+  { text = "Always ambiguous with up to 8 answers" },
+  { text = "A unique, well-defined answer", correct = true },
+  { text = "Undefined whenever the arm is folded" },
+  { text = "Only solvable numerically" },
+]
+
+[[lessons]]
+title = "The workspace & joint limits"
+type = "text"
+duration = "10 min"
+body = "06-the-workspace-joint-limits.md"
+
+[[lessons]]
+title = "Quiz: The workspace & joint limits"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What shape is the workspace of the 2-link arm with no joint limits?"
+explanation = "Without joint limits the 2-link arm reaches an annulus bounded by an inner and an outer radius."
+options = [
+  { text = "A full disk centered at the base" },
+  { text = "An annulus between an inner and outer radius", correct = true },
+  { text = "A single straight line segment" },
+  { text = "A square region around the base" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the outer radius of the 2-link arm workspace?"
+explanation = "The outer radius is l1 + l2, reached when the arm is stretched straight."
+options = [
+  { text = "l1 + l2, with the arm stretched straight", correct = true },
+  { text = "|l1 - l2|, with the arm folded back" },
+  { text = "l1 * l2" },
+  { text = "Half of l1 + l2" },
+]
+
+[[lessons.quiz]]
+prompt = "Besides joint limits, what else carves down a real robot workspace?"
+explanation = "Real arms must avoid self-collision and obstacles, which further reduces the reachable region."
+options = [
+  { text = "Self-collision and obstacles the arm must avoid", correct = true },
+  { text = "The color of the links" },
+  { text = "The order in which joints were assembled" },
+  { text = "The choice of programming language" },
+]
+
+[[lessons]]
+title = "Lab: forward kinematics in NumPy"
+type = "code"
+duration = "11 min"
+body = "08-lab-forward-kinematics-in-numpy.md"
+
+[[lessons]]
+title = "Quiz: Lab: forward kinematics in NumPy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what library provides the trig and array math?"
+explanation = "The lab imports numpy as np and uses it for the trig and array math."
+options = [
+  { text = "NumPy", correct = true },
+  { text = "pandas" },
+  { text = "matplotlib" },
+  { text = "SciPy" },
+]
+
+[[lessons.quiz]]
+prompt = "With theta2 = 0 (arm straight) and l1=1.2, l2=1.0, what reach should the lab show?"
+explanation = "With the arm straight the reach equals l1 + l2 = 2.2."
+options = [
+  { text = "2.2, equal to l1 + l2", correct = true },
+  { text = "0.2, equal to |l1 - l2|" },
+  { text = "1.0, equal to l2" },
+  { text = "1.2, equal to l1" },
+]
+
+[[lessons.quiz]]
+prompt = "How are the joint angle configs given to the lab before converting them?"
+explanation = "The configs are listed in degrees and converted to radians with np.deg2rad."
+options = [
+  { text = "In radians directly" },
+  { text = "In degrees, then converted with np.deg2rad", correct = true },
+  { text = "As Cartesian x,y points" },
+  { text = "As quaternions" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which two joint types do almost everything in a manipulator?"
+explanation = "The course states that revolute (rotating) and prismatic (sliding) joints do almost everything."
+options = [
+  { text = "Revolute and prismatic", correct = true },
+  { text = "Spherical and planar" },
+  { text = "Fixed and floating" },
+  { text = "Helical and cylindrical" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you chain two frames given their transforms T_0^1 and T_1^2?"
+explanation = "Chaining frames is matrix multiplication: T_0^2 = T_0^1 * T_1^2."
+options = [
+  { text = "By adding the matrices" },
+  { text = "By matrix multiplication, T_0^2 = T_0^1 * T_1^2", correct = true },
+  { text = "By inverting the second transform" },
+  { text = "By taking the determinant of each" },
+]
+
+[[lessons.quiz]]
+prompt = "For the 2-link arm, what is the y coordinate of the end-effector?"
+explanation = "FK gives y = l1*sin(theta1) + l2*sin(theta1+theta2)."
+options = [
+  { text = "l1*sin(theta1) + l2*sin(theta1+theta2)", correct = true },
+  { text = "l1*cos(theta1) + l2*cos(theta1+theta2)" },
+  { text = "l1*sin(theta1) - l2*cos(theta2)" },
+  { text = "(l1+l2)*sin(theta2)" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the inner radius of the 2-link arm reachable annulus?"
+explanation = "The inner radius is |l1 - l2|, reached when the arm is folded back."
+options = [
+  { text = "l1 + l2" },
+  { text = "|l1 - l2|, with the arm folded back", correct = true },
+  { text = "0, the base point" },
+  { text = "l1 * l2" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is staying away from the workspace boundary desirable for a robot cell?"
+explanation = "Near the boundary the arm loses dexterity, which is where the singularities of a later lesson occur."
+options = [
+  { text = "The arm moves faster only at the boundary" },
+  { text = "Near the boundary the arm loses dexterity, approaching singularities", correct = true },
+  { text = "The boundary is where gravity is strongest" },
+  { text = "Joint limits do not apply inside the boundary" },
+]

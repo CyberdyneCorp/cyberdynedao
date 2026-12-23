@@ -1,0 +1,314 @@
+title = "Introduction to Bioinformatics — Intermediate"
+description = "The core quantitative methods of sequence analysis: dynamic-programming alignment (Needleman-Wunsch and Smith-Waterman), substitution matrices and gap penalties, heuristic database search with BLAST and its E-value statistics, hidden Markov models for sequence families, multiple sequence alignment, and distance- and likelihood-based phylogenetics. Includes interactive plots of scoring and tree dynamics."
+level = "Intermediate"
+
+[[lessons]]
+title = "Pairwise alignment by dynamic programming"
+type = "text"
+duration = "13 min"
+body = "00-pairwise-alignment-by-dynamic-programming.md"
+
+[[lessons]]
+title = "Quiz: Pairwise alignment by dynamic programming"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which algorithm computes an optimal global alignment?"
+explanation = "Needleman-Wunsch is global; Smith-Waterman is local."
+options = [
+  { text = "Needleman-Wunsch", correct = true },
+  { text = "Smith-Waterman" },
+  { text = "Neighbor-joining" },
+  { text = "Baum-Welch" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the time complexity of DP pairwise alignment for sequences of length m and n?"
+explanation = "Filling the m-by-n scoring matrix takes O(mn)."
+options = [
+  { text = "O(mn)", correct = true },
+  { text = "O(m+n)" },
+  { text = "O(2^n)" },
+  { text = "O(log mn)" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Smith-Waterman produce a local alignment?"
+explanation = "Clamping at 0 lets the best-scoring subsegment be found."
+options = [
+  { text = "It adds a 0 option so scores never go negative", correct = true },
+  { text = "It ignores gap penalties entirely" },
+  { text = "It requires sequences of equal length" },
+  { text = "It uses a phylogenetic tree" },
+]
+
+[[lessons]]
+title = "Substitution matrices and gap penalties"
+type = "text"
+duration = "12 min"
+body = "02-substitution-matrices-and-gap-penalties.md"
+
+[[lessons]]
+title = "Quiz: Substitution matrices and gap penalties"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "BLOSUM substitution matrices are derived from what?"
+explanation = "BLOSUM is built directly from conserved blocks; PAM extrapolates."
+options = [
+  { text = "Conserved blocks of aligned sequences at a given identity", correct = true },
+  { text = "Random sequence shuffles" },
+  { text = "3D structure coordinates only" },
+  { text = "Codon usage tables" },
+]
+
+[[lessons.quiz]]
+prompt = "An affine gap penalty charges what?"
+explanation = "Affine gaps favour a few long gaps over many short ones."
+options = [
+  { text = "A large opening cost plus a smaller per-residue extension cost", correct = true },
+  { text = "The same cost per gap regardless of length" },
+  { text = "No cost for gaps" },
+  { text = "A cost only at the end of the alignment" },
+]
+
+[[lessons.quiz]]
+prompt = "For aligning distantly related proteins, which matrix is more appropriate?"
+explanation = "Lower-number BLOSUM (e.g. 45) suits more divergent sequences."
+options = [
+  { text = "BLOSUM45", correct = true },
+  { text = "BLOSUM90" },
+  { text = "BLOSUM80" },
+  { text = "Identity matrix only" },
+]
+
+[[lessons]]
+title = "BLAST and the statistics of search"
+type = "text"
+duration = "13 min"
+body = "04-blast-and-the-statistics-of-search.md"
+
+[[lessons]]
+title = "Quiz: BLAST and the statistics of search"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "BLAST achieves speed using which strategy?"
+explanation = "It finds word hits, then extends only those into alignments."
+options = [
+  { text = "Seed-and-extend on shared words", correct = true },
+  { text = "Full dynamic programming against every entry" },
+  { text = "Random sampling of the database" },
+  { text = "Brute-force enumeration of all alignments" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a BLAST E-value represent?"
+explanation = "E is the chance-expected count of hits scoring at least as high."
+options = [
+  { text = "Expected number of equally good hits by chance in that database", correct = true },
+  { text = "The percent identity of the alignment" },
+  { text = "The number of gaps in the alignment" },
+  { text = "The length of the query" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the E-value change as the alignment score increases?"
+explanation = "E ~ K m n exp(-lambda S), so it falls steeply with score."
+options = [
+  { text = "It decays exponentially", correct = true },
+  { text = "It increases linearly" },
+  { text = "It stays constant" },
+  { text = "It increases exponentially" },
+]
+
+[[lessons]]
+title = "Hidden Markov models for sequences"
+type = "text"
+duration = "13 min"
+body = "06-hidden-markov-models-for-sequences.md"
+
+[[lessons]]
+title = "Quiz: Hidden Markov models for sequences"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A profile HMM represents a sequence family using which state types?"
+explanation = "Profile HMMs use per-position match, insert and delete states."
+options = [
+  { text = "Match, insert and delete states", correct = true },
+  { text = "Only a single average sequence" },
+  { text = "Leaves and internal nodes of a tree" },
+  { text = "Codons and anticodons" },
+]
+
+[[lessons.quiz]]
+prompt = "Which algorithm finds the most likely hidden state path?"
+explanation = "Viterbi decodes the most probable path; forward sums all paths."
+options = [
+  { text = "Viterbi", correct = true },
+  { text = "Forward" },
+  { text = "Baum-Welch" },
+  { text = "Neighbor-joining" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do profile HMMs detect remote homologs better than pairwise BLAST?"
+explanation = "Pooling family information captures position-specific conservation."
+options = [
+  { text = "They pool position-specific information across many family members", correct = true },
+  { text = "They ignore conservation entirely" },
+  { text = "They require 3D structures" },
+  { text = "They only compare two sequences at a time" },
+]
+
+[[lessons]]
+title = "Multiple sequence alignment"
+type = "text"
+duration = "12 min"
+body = "08-multiple-sequence-alignment.md"
+
+[[lessons]]
+title = "Quiz: Multiple sequence alignment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is optimal multiple sequence alignment not solved by exact DP in practice?"
+explanation = "Exact MSA is NP-hard, so heuristics are used."
+options = [
+  { text = "Its cost grows roughly as L^N, which is NP-hard", correct = true },
+  { text = "It is impossible to score columns" },
+  { text = "DNA cannot be aligned" },
+  { text = "There is no reference genome" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the dominant MSA heuristic used by Clustal, MUSCLE and MAFFT?"
+explanation = "They align from most to least similar using a guide tree."
+options = [
+  { text = "Progressive alignment guided by a tree", correct = true },
+  { text = "Brute-force enumeration" },
+  { text = "Random pairing" },
+  { text = "Burrows-Wheeler transform" },
+]
+
+[[lessons.quiz]]
+prompt = "A sequence logo visualises what per column?"
+explanation = "Taller letters mark more conserved, information-rich positions."
+options = [
+  { text = "Conservation / information content in bits", correct = true },
+  { text = "The E-value" },
+  { text = "Branch length" },
+  { text = "Read coverage" },
+]
+
+[[lessons]]
+title = "Phylogenetics: trees from sequences"
+type = "text"
+duration = "13 min"
+body = "10-phylogenetics-trees-from-sequences.md"
+
+[[lessons]]
+title = "Quiz: Phylogenetics: trees from sequences"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which phylogenetic method scores trees under an explicit substitution model?"
+explanation = "ML/Bayesian methods use models like GTR; NJ is distance-based."
+options = [
+  { text = "Maximum likelihood", correct = true },
+  { text = "Neighbor-joining (distance)" },
+  { text = "UPGMA only" },
+  { text = "Sequence logos" },
+]
+
+[[lessons.quiz]]
+prompt = "What does bootstrapping estimate in phylogenetics?"
+explanation = "Resampling columns gives confidence values for branches."
+options = [
+  { text = "Branch support by resampling alignment columns", correct = true },
+  { text = "The substitution matrix" },
+  { text = "Read quality" },
+  { text = "Gene expression level" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does observed sequence distance saturate over long evolutionary times?"
+explanation = "Multiple hits per site cap apparent differences; corrections recover true distance."
+options = [
+  { text = "Repeated mutations at the same sites hide earlier changes", correct = true },
+  { text = "Sequences stop mutating" },
+  { text = "Branch lengths become negative" },
+  { text = "The alignment gets shorter" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Needleman-Wunsch and Smith-Waterman differ primarily in that one is what?"
+explanation = "NW is global end-to-end; SW finds the best local subsegment."
+options = [
+  { text = "Global and the other local", correct = true },
+  { text = "Faster and the other slower by a constant" },
+  { text = "For DNA and the other for protein only" },
+  { text = "Heuristic and the other exact" },
+]
+
+[[lessons.quiz]]
+prompt = "An affine gap model is preferred because it does what?"
+explanation = "Opening cost plus extension cost matches how indels occur."
+options = [
+  { text = "Favours a few long gaps over many short ones", correct = true },
+  { text = "Eliminates gaps entirely" },
+  { text = "Penalizes matches" },
+  { text = "Ignores sequence length" },
+]
+
+[[lessons.quiz]]
+prompt = "A smaller BLAST E-value means what?"
+explanation = "Fewer chance hits expected implies a more significant match."
+options = [
+  { text = "Stronger evidence of true homology", correct = true },
+  { text = "More chance hits expected" },
+  { text = "A longer query" },
+  { text = "A weaker match" },
+]
+
+[[lessons.quiz]]
+prompt = "Which algorithm trains HMM parameters from unlabelled data?"
+explanation = "Baum-Welch is the expectation-maximization training procedure."
+options = [
+  { text = "Baum-Welch (EM)", correct = true },
+  { text = "Viterbi" },
+  { text = "Forward only" },
+  { text = "Bootstrap" },
+]
+
+[[lessons.quiz]]
+prompt = "Progressive multiple alignment first requires what?"
+explanation = "Pairwise distances build a guide tree that orders the alignment."
+options = [
+  { text = "A guide tree from pairwise distances", correct = true },
+  { text = "A finished phylogenetic tree with support" },
+  { text = "A variant call file" },
+  { text = "A 3D structure" },
+]
+
+[[lessons.quiz]]
+prompt = "Maximum-likelihood phylogenetics relies on what?"
+explanation = "Models like Jukes-Cantor or GTR define the likelihood of trees."
+options = [
+  { text = "An explicit nucleotide/amino-acid substitution model", correct = true },
+  { text = "Only counting identical residues" },
+  { text = "Ignoring branch lengths" },
+  { text = "Read coverage" },
+]

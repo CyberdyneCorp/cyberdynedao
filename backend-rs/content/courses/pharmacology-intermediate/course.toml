@@ -1,0 +1,273 @@
+title = "Pharmacology — Intermediate"
+description = "The quantitative core of pharmacology: receptor signalling and second messengers, receptor theory and spare receptors, one-compartment pharmacokinetics and clearance, Michaelis-Menten metabolism, and the maths of dosing regimens. Worked equations with interactive plots throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Receptor signalling and second messengers"
+type = "text"
+duration = "11 min"
+body = "00-receptor-signalling-and-second-messengers.md"
+
+[[lessons]]
+title = "Quiz: Receptor signalling and second messengers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which second messenger does adenylyl cyclase produce?"
+explanation = "Adenylyl cyclase makes cAMP, which activates PKA."
+options = [
+  { text = "cAMP", correct = true },
+  { text = "IP3" },
+  { text = "DAG" },
+  { text = "GTP" },
+]
+
+[[lessons.quiz]]
+prompt = "The Gq pathway activates which enzyme?"
+explanation = "Gq activates PLC, generating IP3 and DAG."
+options = [
+  { text = "Phospholipase C", correct = true },
+  { text = "Adenylyl cyclase only" },
+  { text = "DNA polymerase" },
+  { text = "Acetylcholinesterase" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can a few occupied receptors drive a large response?"
+explanation = "Cascade amplification (one receptor to many messengers) gives biochemical gain."
+options = [
+  { text = "Signalling cascades amplify the signal at each step", correct = true },
+  { text = "Receptors never desensitise" },
+  { text = "G proteins are infinitely abundant" },
+  { text = "The drug binds covalently" },
+]
+
+[[lessons]]
+title = "Receptor theory and spare receptors"
+type = "text"
+duration = "11 min"
+body = "02-receptor-theory-and-spare-receptors.md"
+
+[[lessons]]
+title = "Quiz: Receptor theory and spare receptors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A receptor reserve causes EC50 to be:"
+explanation = "Spare receptors mean half-maximal effect occurs below half occupancy, so EC50 < Kd."
+options = [
+  { text = "Less than Kd", correct = true },
+  { text = "Equal to Kd" },
+  { text = "Greater than Kd" },
+  { text = "Equal to Emax" },
+]
+
+[[lessons.quiz]]
+prompt = "In the operational model, a large transducer ratio tau means:"
+explanation = "Large tau means efficient transduction and an effect curve far left of binding."
+options = [
+  { text = "High efficiency and a large receptor reserve", correct = true },
+  { text = "No coupling to a response" },
+  { text = "The drug is an antagonist" },
+  { text = "The Kd is very large" },
+]
+
+[[lessons.quiz]]
+prompt = "What does an irreversible antagonist do first when a reserve is present?"
+explanation = "It uses up the reserve first (shifting the curve) then lowers the maximum."
+options = [
+  { text = "Shift the agonist curve before depressing the maximum", correct = true },
+  { text = "Immediately abolish all response" },
+  { text = "Increase the maximal response" },
+  { text = "Have no effect at all" },
+]
+
+[[lessons]]
+title = "One-compartment pharmacokinetics"
+type = "text"
+duration = "12 min"
+body = "04-one-compartment-pharmacokinetics.md"
+
+[[lessons]]
+title = "Quiz: One-compartment pharmacokinetics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "After an IV bolus in a one-compartment model, plasma concentration:"
+explanation = "First-order elimination gives C(t) = C0 e^(-ke t)."
+options = [
+  { text = "Falls exponentially by first-order elimination", correct = true },
+  { text = "Rises linearly forever" },
+  { text = "Stays constant" },
+  { text = "Falls at a constant absolute rate (zero-order)" },
+]
+
+[[lessons.quiz]]
+prompt = "Half-life relates to the elimination rate constant as:"
+explanation = "Half-life is 0.693/ke (ln 2 over ke)."
+options = [
+  { text = "t1/2 = 0.693 / ke", correct = true },
+  { text = "t1/2 = ke / 0.693" },
+  { text = "t1/2 = ke * Vd" },
+  { text = "t1/2 = Dose / C0" },
+]
+
+[[lessons.quiz]]
+prompt = "Clearance CL equals:"
+explanation = "CL = ke * Vd, the volume cleared of drug per unit time."
+options = [
+  { text = "ke times Vd", correct = true },
+  { text = "Vd divided by ke" },
+  { text = "Dose times ke" },
+  { text = "C0 times t1/2" },
+]
+
+[[lessons]]
+title = "Metabolism and Michaelis-Menten kinetics"
+type = "text"
+duration = "12 min"
+body = "06-metabolism-and-michaelis-menten-kinetics.md"
+
+[[lessons]]
+title = "Quiz: Metabolism and Michaelis-Menten kinetics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which enzyme family carries out most Phase I drug metabolism?"
+explanation = "Hepatic cytochrome P450 enzymes dominate Phase I metabolism."
+options = [
+  { text = "Cytochrome P450", correct = true },
+  { text = "DNA ligase" },
+  { text = "Na+/K+-ATPase" },
+  { text = "Carbonic anhydrase" },
+]
+
+[[lessons.quiz]]
+prompt = "In Michaelis-Menten kinetics, Km is:"
+explanation = "Km is the substrate concentration giving half-maximal rate."
+options = [
+  { text = "The substrate concentration at half Vmax", correct = true },
+  { text = "The maximal rate" },
+  { text = "The total enzyme amount" },
+  { text = "The half-life" },
+]
+
+[[lessons.quiz]]
+prompt = "When metabolic enzymes saturate at high concentrations, elimination becomes:"
+explanation = "Capacity-limited drugs like phenytoin show zero-order kinetics when saturated."
+options = [
+  { text = "Zero-order (constant amount per time)", correct = true },
+  { text = "First-order" },
+  { text = "Infinitely fast" },
+  { text = "Independent of the enzyme" },
+]
+
+[[lessons]]
+title = "Dosing regimens and steady state"
+type = "text"
+duration = "12 min"
+body = "08-dosing-regimens-and-steady-state.md"
+
+[[lessons]]
+title = "Quiz: Dosing regimens and steady state"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Steady state during repeated dosing is reached after about:"
+explanation = "Accumulation plateaus after roughly 4-5 half-lives, independent of dose."
+options = [
+  { text = "4 to 5 half-lives", correct = true },
+  { text = "Half of one half-life" },
+  { text = "100 half-lives" },
+  { text = "It is never reached" },
+]
+
+[[lessons.quiz]]
+prompt = "Bioavailability F is reduced by:"
+explanation = "F is the fraction reaching systemic circulation, cut by absorption losses and first-pass."
+options = [
+  { text = "Incomplete absorption and first-pass metabolism", correct = true },
+  { text = "A large volume of distribution only" },
+  { text = "A high Hill coefficient" },
+  { text = "A long half-life" },
+]
+
+[[lessons.quiz]]
+prompt = "A loading dose is used to:"
+explanation = "Loading dose = Ctarget * Vd / F fills the volume of distribution at once."
+options = [
+  { text = "Reach the target concentration quickly by filling Vd", correct = true },
+  { text = "Lower the steady-state level" },
+  { text = "Slow down absorption" },
+  { text = "Avoid reaching steady state" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "PKA is activated by which second messenger?"
+explanation = "cAMP from adenylyl cyclase activates protein kinase A."
+options = [
+  { text = "cAMP", correct = true },
+  { text = "Ca2+ alone" },
+  { text = "GDP" },
+  { text = "NAPQI" },
+]
+
+[[lessons.quiz]]
+prompt = "Spare receptors explain why:"
+explanation = "A receptor reserve allows maximal effect at partial occupancy."
+options = [
+  { text = "Maximal response can occur below full occupancy", correct = true },
+  { text = "Drugs never reach their target" },
+  { text = "Antagonists become agonists" },
+  { text = "Kd always equals EC50" },
+]
+
+[[lessons.quiz]]
+prompt = "The maintenance dose rate is set primarily by which PK parameter?"
+explanation = "At steady state, input rate equals CL * Css, so clearance sets the dose."
+options = [
+  { text = "Clearance", correct = true },
+  { text = "Half-life only" },
+  { text = "Hill coefficient" },
+  { text = "Bioavailability of zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Drugs like phenytoin and ethanol are dangerous near saturation because:"
+explanation = "Capacity-limited (zero-order) metabolism makes levels rise steeply."
+options = [
+  { text = "Small dose increases cause disproportionate concentration jumps", correct = true },
+  { text = "They have an infinite therapeutic index" },
+  { text = "They are never metabolised" },
+  { text = "They have no half-life" },
+]
+
+[[lessons.quiz]]
+prompt = "Average steady-state concentration Css is proportional to:"
+explanation = "Css = F * Dose / (CL * tau)."
+options = [
+  { text = "F times Dose, divided by CL times the interval", correct = true },
+  { text = "Vd divided by ke" },
+  { text = "Emax times EC50" },
+  { text = "The Hill coefficient" },
+]
+
+[[lessons.quiz]]
+prompt = "Inhibition of CYP3A4 by grapefruit juice typically causes:"
+explanation = "Enzyme inhibition slows metabolism, raising drug levels."
+options = [
+  { text = "Higher drug concentrations and interaction risk", correct = true },
+  { text = "Faster elimination" },
+  { text = "Lower bioavailability" },
+  { text = "No change in metabolism" },
+]

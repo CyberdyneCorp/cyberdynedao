@@ -1,0 +1,345 @@
+title = "Electromagnetics — Advanced: Transmission Lines & Antennas"
+description = "High-frequency engineering: transmission lines (telegrapher equations, Z0, reflection coefficient, VSWR, standing waves), the Smith chart and impedance matching, antennas (the dipole, gain, radiation patterns, Friis), waveguides and microwave components, numerical EM and EMC - plus real RF/radar/wireless/MRI/fiber applications. Dual MATLAB/Python, interactive plots, and a runnable transmission-line/VSWR lab."
+level = "Advanced"
+
+[[lessons]]
+title = "Transmission lines: impedance, reflection & VSWR"
+type = "text"
+duration = "14 min"
+body = "00-transmission-lines-impedance-reflection-vswr.md"
+
+[[lessons]]
+title = "Quiz: Transmission lines: impedance, reflection & VSWR"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the characteristic impedance Z0 of a line in terms of its per-unit-length L and C?"
+explanation = "Z0 = sqrt(L/C), set by the line geometry and dielectric."
+options = [
+  { text = "L times C" },
+  { text = "square root of L over C", correct = true },
+  { text = "square root of C over L" },
+  { text = "L divided by C" },
+]
+
+[[lessons.quiz]]
+prompt = "A load equal to Z0 produces what reflection coefficient gamma?"
+explanation = "A matched load ZL = Z0 gives gamma = (ZL - Z0)/(ZL + Z0) = 0, no reflection."
+options = [
+  { text = "gamma = 1 (total reflection)" },
+  { text = "gamma = -1 (short-like)" },
+  { text = "gamma = 0 (no reflection)", correct = true },
+  { text = "gamma = 0.5" },
+]
+
+[[lessons.quiz]]
+prompt = "VSWR equals which expression in terms of the magnitude of gamma?"
+explanation = "VSWR = (1 + |gamma|)/(1 - |gamma|); it blows up as |gamma| approaches 1."
+options = [
+  { text = "(1 + |gamma|)/(1 - |gamma|)", correct = true },
+  { text = "(1 - |gamma|)/(1 + |gamma|)" },
+  { text = "|gamma|/(1 - |gamma|)" },
+  { text = "1 + |gamma| squared" },
+]
+
+[[lessons]]
+title = "The Smith chart & impedance matching"
+type = "text"
+duration = "13 min"
+body = "02-the-smith-chart-impedance-matching.md"
+
+[[lessons]]
+title = "Quiz: The Smith chart & impedance matching"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Where on the Smith chart is a perfect match (Z = Z0)?"
+explanation = "The center is gamma = 0, Z = Z0; the rim is |gamma| = 1, total reflection."
+options = [
+  { text = "on the rim of the disk" },
+  { text = "at the center", correct = true },
+  { text = "at the top edge" },
+  { text = "outside the unit disk" },
+]
+
+[[lessons.quiz]]
+prompt = "A quarter-wave transformer matching Z0 to a real load ZL uses a line of what impedance?"
+explanation = "A lambda/4 line of Z = sqrt(Z0 * ZL) inverts impedance to match two real impedances."
+options = [
+  { text = "Z0 plus ZL" },
+  { text = "square root of Z0 times ZL", correct = true },
+  { text = "Z0 times ZL" },
+  { text = "the average of Z0 and ZL" },
+]
+
+[[lessons.quiz]]
+prompt = "Which matching technique is described as a shorted or open line length placed in shunt?"
+explanation = "A stub is a shorted/open line in shunt, a distributed technique good for microwave."
+options = [
+  { text = "L-network" },
+  { text = "stub", correct = true },
+  { text = "quarter-wave transformer" },
+  { text = "isolator" },
+]
+
+[[lessons]]
+title = "Antennas: the dipole, gain & radiation patterns"
+type = "text"
+duration = "14 min"
+body = "04-antennas-the-dipole-gain-radiation-patterns.md"
+
+[[lessons]]
+title = "Quiz: Antennas: the dipole, gain & radiation patterns"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the approximate resonant feed impedance of a half-wave dipole?"
+explanation = "At resonance the half-wave dipole presents about 73 ohms, close to 50 ohm cable."
+options = [
+  { text = "about 50 ohms" },
+  { text = "about 73 ohms", correct = true },
+  { text = "about 300 ohms" },
+  { text = "about 8 ohms" },
+]
+
+[[lessons.quiz]]
+prompt = "How does gain G relate to directivity D and efficiency e?"
+explanation = "Gain G = e*D, directivity times efficiency, usually quoted in dBi."
+options = [
+  { text = "G = e times D", correct = true },
+  { text = "G = D divided by e" },
+  { text = "G = D minus e" },
+  { text = "G = e plus D" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Friis transmission equation, how does received power scale with range R?"
+explanation = "Friis gives Pr/Pt = Gt Gr (lambda/(4 pi R))^2, a 1/R^2 free-space spreading loss."
+options = [
+  { text = "as 1/R" },
+  { text = "as 1/R squared", correct = true },
+  { text = "as 1/R to the fourth" },
+  { text = "as R squared" },
+]
+
+[[lessons]]
+title = "Waveguides & microwave components"
+type = "text"
+duration = "12 min"
+body = "06-waveguides-microwave-components.md"
+
+[[lessons]]
+title = "Quiz: Waveguides & microwave components"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What happens to a wave below a waveguide's cutoff frequency?"
+explanation = "Below cutoff the wave cannot propagate; the guide acts as a high-pass filter."
+options = [
+  { text = "it propagates with low loss" },
+  { text = "it cannot propagate and decays", correct = true },
+  { text = "it travels faster than light carrying information" },
+  { text = "it reflects with gain" },
+]
+
+[[lessons.quiz]]
+prompt = "For the dominant rectangular mode, the cutoff frequency fc is approximately given by?"
+explanation = "fc = c/(2a), where a is the broad-wall width; cutoff is when width is about half a wavelength."
+options = [
+  { text = "c times 2a" },
+  { text = "c divided by 2a", correct = true },
+  { text = "2a divided by c" },
+  { text = "c divided by a squared" },
+]
+
+[[lessons.quiz]]
+prompt = "Which microwave component routes power one way to protect a transmitter?"
+explanation = "A circulator/isolator routes power one way, protecting transmitters from reflections."
+options = [
+  { text = "directional coupler" },
+  { text = "circulator or isolator", correct = true },
+  { text = "cavity resonator" },
+  { text = "attenuator" },
+]
+
+[[lessons]]
+title = "Numerical EM, EMC & shielding"
+type = "text"
+duration = "12 min"
+body = "08-numerical-em-emc-shielding.md"
+
+[[lessons]]
+title = "Quiz: Numerical EM, EMC & shielding"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which numerical method steps the fields forward in time on a grid?"
+explanation = "FDTD (finite-difference time-domain) leapfrogs E and B forward in time on a grid."
+options = [
+  { text = "FEM" },
+  { text = "FDTD", correct = true },
+  { text = "MoM" },
+  { text = "VSWR" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Courant condition constrain in an FDTD simulation?"
+explanation = "The Courant condition c dt <= dx/sqrt(d) ties the time step to cell size, so finer grids need smaller dt."
+options = [
+  { text = "the maximum stable time step relative to cell size", correct = true },
+  { text = "the antenna gain" },
+  { text = "the load impedance" },
+  { text = "the shielding thickness" },
+]
+
+[[lessons.quiz]]
+prompt = "According to EMC, what are the three levers to reduce interference?"
+explanation = "EMC works by reducing the source, breaking the coupling path, or hardening the victim circuit."
+options = [
+  { text = "increase voltage, current, and frequency" },
+  { text = "reduce the source, break the coupling path, or harden the victim", correct = true },
+  { text = "add gain, reduce loss, raise impedance" },
+  { text = "widen the waveguide, shorten the stub, lower VSWR" },
+]
+
+[[lessons]]
+title = "Lab: transmission-line reflection & VSWR"
+type = "code"
+duration = "14 min"
+body = "10-lab-transmission-line-reflection-vswr.md"
+
+[[lessons]]
+title = "Quiz: Lab: transmission-line reflection & VSWR"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what value of ZL gives a matched line with VSWR = 1?"
+explanation = "With Z0 = 50 ohm, setting ZL = 50 gives gamma = 0 and VSWR = 1, a matched line."
+options = [
+  { text = "ZL = 0 (short)" },
+  { text = "ZL = 50 ohm (equal to Z0)", correct = true },
+  { text = "ZL = open" },
+  { text = "ZL = 100 ohm" },
+]
+
+[[lessons.quiz]]
+prompt = "The lab computes the reflected power fraction as which quantity?"
+explanation = "Reflected power fraction = |gamma|^2, as printed by the lab script."
+options = [
+  { text = "|gamma| squared", correct = true },
+  { text = "gamma divided by VSWR" },
+  { text = "1 minus VSWR" },
+  { text = "Z0 divided by ZL" },
+]
+
+[[lessons.quiz]]
+prompt = "Per the lab note, setting ZL = 0 (a short) does what to VSWR and the |V(z)| pattern?"
+explanation = "A short gives |gamma| = 1 so VSWR goes to infinity, producing deep nulls in the standing-wave pattern."
+options = [
+  { text = "VSWR goes to 1, flat pattern" },
+  { text = "VSWR goes to infinity, deep nulls in |V(z)|", correct = true },
+  { text = "VSWR halves, no standing wave" },
+  { text = "VSWR becomes negative" },
+]
+
+[[lessons]]
+title = "Applications: RF, radar, wireless, MRI & fiber"
+type = "text"
+duration = "12 min"
+body = "12-applications-rf-radar-wireless-mri-fiber.md"
+
+[[lessons]]
+title = "Quiz: Applications: RF, radar, wireless, MRI & fiber"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The radar equation makes returned power fall off as which power of range?"
+explanation = "Radar power falls as 1/R^4 (out and back), far steeper than a one-way 1/R^2 link."
+options = [
+  { text = "1/R squared" },
+  { text = "1/R to the fourth", correct = true },
+  { text = "1/R" },
+  { text = "R squared" },
+]
+
+[[lessons.quiz]]
+prompt = "An MRI RF coil operates at the Larmor frequency, which scales with field B0 as?"
+explanation = "The Larmor frequency f = gamma * B0 scales linearly with field, about 64 MHz at 1.5 T."
+options = [
+  { text = "f = gamma divided by B0" },
+  { text = "f = gamma times B0", correct = true },
+  { text = "f = B0 squared" },
+  { text = "f is independent of B0" },
+]
+
+[[lessons.quiz]]
+prompt = "What physical effect traps light in the higher-index core of an optical fiber?"
+explanation = "Light is trapped by total internal reflection in a core of slightly higher index than the cladding."
+options = [
+  { text = "total internal reflection", correct = true },
+  { text = "waveguide cutoff" },
+  { text = "Doppler shift" },
+  { text = "impedance matching" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A 50 ohm line feeds a 75 ohm load. What is the VSWR?"
+explanation = "gamma = (75-50)/(75+50) = 0.2, so VSWR = (1+0.2)/(1-0.2) = 1.5."
+options = [
+  { text = "1.0" },
+  { text = "1.5", correct = true },
+  { text = "2.0" },
+  { text = "0.2" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about the Smith chart is correct?"
+explanation = "The Smith chart maps the impedance plane onto the unit disk; the rim is |gamma| = 1 and the center is a match."
+options = [
+  { text = "the center is total reflection" },
+  { text = "the rim represents |gamma| = 1, total reflection", correct = true },
+  { text = "it maps only inductive loads" },
+  { text = "it cannot represent a matched load" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do waveguides replace coaxial cable at high microwave frequencies?"
+explanation = "At high microwave frequencies cables are lossy; a hollow metal waveguide carries the wave with very low loss."
+options = [
+  { text = "they are cheaper to manufacture" },
+  { text = "cables get lossy from dielectric and skin effect, so guides cut loss", correct = true },
+  { text = "they support every frequency including DC" },
+  { text = "they eliminate the need for any matching" },
+]
+
+[[lessons.quiz]]
+prompt = "A long-range radar link and a one-way wireless link differ in range dependence how?"
+explanation = "Radar power goes out and back (1/R^4) while a one-way Friis link spreads only once (1/R^2)."
+options = [
+  { text = "radar falls as 1/R^4 while the one-way link falls as 1/R^2", correct = true },
+  { text = "both fall as 1/R^2" },
+  { text = "radar falls as 1/R^2 while the link falls as 1/R^4" },
+  { text = "neither depends on range" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool or method is best suited to broadband, transient, and antenna problems?"
+explanation = "FDTD steps the fields in time and is well suited to broadband, transients, and antennas."
+options = [
+  { text = "FEM in the frequency domain" },
+  { text = "FDTD time-domain stepping", correct = true },
+  { text = "a quarter-wave transformer" },
+  { text = "a Faraday cage" },
+]

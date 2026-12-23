@@ -1,0 +1,273 @@
+title = "Mechatronics — Intermediate"
+description = "The core quantitative methods that make a mechatronic system work: signal conditioning and the ADC/DAC chain, microcontroller timing with PWM and interrupts, digital communication buses, motor modelling and PWM drive, and the digital PID loop — with NumPy/SciPy and MATLAB code throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Signal conditioning and the ADC chain"
+type = "text"
+duration = "13 min"
+body = "00-signal-conditioning-and-the-adc-chain.md"
+
+[[lessons]]
+title = "Quiz: Signal conditioning and the ADC chain"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The canonical signal-conditioning chain before an ADC is?"
+explanation = "Conditioning prepares the signal: gain, anti-aliasing filter, level shift, then ADC."
+options = [
+  { text = "Amplify, filter, level-shift, then sample", correct = true },
+  { text = "Sample first, then amplify" },
+  { text = "Filter only, never amplify" },
+  { text = "Quantise before filtering" },
+]
+
+[[lessons.quiz]]
+prompt = "An instrumentation amplifier is preferred for a bridge sensor because it?"
+explanation = "High CMRR rejects the common-mode voltage the bridge sits on while amplifying the small difference."
+options = [
+  { text = "Rejects common-mode noise with high CMRR", correct = true },
+  { text = "Has no gain" },
+  { text = "Only works at DC" },
+  { text = "Removes the need for an ADC" },
+]
+
+[[lessons.quiz]]
+prompt = "A first-order RC low-pass filter has cutoff frequency fc equal to?"
+explanation = "fc = 1/(2 pi R C); it rolls off at 20 dB/decade above fc."
+options = [
+  { text = "1 / (2 pi R C)", correct = true },
+  { text = "2 pi R C" },
+  { text = "R C" },
+  { text = "1 / (R + C)" },
+]
+
+[[lessons]]
+title = "Microcontrollers: timers, PWM and interrupts"
+type = "text"
+duration = "13 min"
+body = "02-microcontrollers-timers-pwm-and-interrupts.md"
+
+[[lessons]]
+title = "Quiz: Microcontrollers: timers, PWM and interrupts"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "PWM produces an effective analog level by?"
+explanation = "Average delivered voltage equals duty cycle times supply."
+options = [
+  { text = "Varying the duty cycle so average voltage is D*Vcc", correct = true },
+  { text = "Changing the supply voltage continuously" },
+  { text = "Using a true DAC only" },
+  { text = "Switching the pin at random" },
+]
+
+[[lessons.quiz]]
+prompt = "Why run a control loop from a timer interrupt rather than polling?"
+explanation = "A timer ISR fires at an exact rate, giving deterministic sampling for control."
+options = [
+  { text = "It gives a fixed, jitter-free sample period Ts", correct = true },
+  { text = "It makes the loop slower on purpose" },
+  { text = "Polling is always more accurate" },
+  { text = "Interrupts cannot read sensors" },
+]
+
+[[lessons.quiz]]
+prompt = "A good rule for interrupt service routines is?"
+explanation = "ISRs must be fast and non-blocking to preserve real-time behaviour."
+options = [
+  { text = "Keep them short and never block", correct = true },
+  { text = "Do all heavy computation inside them" },
+  { text = "Add long delays for stability" },
+  { text = "Disable all other interrupts forever" },
+]
+
+[[lessons]]
+title = "Digital communication: I2C, SPI, UART, CAN"
+type = "text"
+duration = "12 min"
+body = "04-digital-communication-i2c-spi-uart-can.md"
+
+[[lessons]]
+title = "Quiz: Digital communication: I2C, SPI, UART, CAN"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which bus is asynchronous and uses no shared clock line?"
+explanation = "UART is asynchronous; both ends agree on a baud rate instead of sharing a clock."
+options = [
+  { text = "UART", correct = true },
+  { text = "SPI" },
+  { text = "I2C" },
+  { text = "CAN" },
+]
+
+[[lessons.quiz]]
+prompt = "I2C's main advantage over SPI is?"
+explanation = "I2C is wire-thrifty (SDA/SCL) with addressing; SPI is faster but pin-hungry."
+options = [
+  { text = "Only two wires shared by many addressed devices", correct = true },
+  { text = "It is always faster than SPI" },
+  { text = "It needs one chip-select per device" },
+  { text = "It is full-duplex" },
+]
+
+[[lessons.quiz]]
+prompt = "Which bus is the robust, multi-master backbone of automotive networks?"
+explanation = "CAN is differential, multi-master, with arbitration and error checking."
+options = [
+  { text = "CAN", correct = true },
+  { text = "UART" },
+  { text = "SPI" },
+  { text = "I2C" },
+]
+
+[[lessons]]
+title = "DC motor modelling and PWM drive"
+type = "text"
+duration = "13 min"
+body = "06-dc-motor-modelling-and-pwm-drive.md"
+
+[[lessons]]
+title = "Quiz: DC motor modelling and PWM drive"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the DC motor electrical equation V = R i + L di/dt + ke*omega, the term ke*omega is?"
+explanation = "Back-EMF ke*omega opposes the applied voltage as speed rises."
+options = [
+  { text = "The back-EMF that grows with speed", correct = true },
+  { text = "The resistive voltage drop" },
+  { text = "The inductive transient" },
+  { text = "The load torque" },
+]
+
+[[lessons.quiz]]
+prompt = "Neglecting inductance, a DC motor's speed response to a voltage step is?"
+explanation = "With L neglected the mechanical pole dominates, giving a first-order rise."
+options = [
+  { text = "First order with time constant tau_m = R J / (kt ke + R b)", correct = true },
+  { text = "An undamped oscillation" },
+  { text = "Instantaneous with no dynamics" },
+  { text = "A pure integrator forever" },
+]
+
+[[lessons.quiz]]
+prompt = "An H-bridge driven by PWM provides?"
+explanation = "Duty sets average voltage (D*Vcc); the bridge sets direction and braking."
+options = [
+  { text = "Average voltage control via duty cycle plus direction control", correct = true },
+  { text = "Only on/off with no speed control" },
+  { text = "A constant voltage regardless of duty" },
+  { text = "Sensing but no driving" },
+]
+
+[[lessons]]
+title = "The digital PID loop"
+type = "text"
+duration = "14 min"
+body = "08-the-digital-pid-loop.md"
+
+[[lessons]]
+title = "Quiz: The digital PID loop"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which PID term removes steady-state error?"
+explanation = "Integral action accumulates past error until the offset is driven to zero."
+options = [
+  { text = "The integral term", correct = true },
+  { text = "The proportional term" },
+  { text = "The derivative term" },
+  { text = "None of them" },
+]
+
+[[lessons.quiz]]
+prompt = "Integrator anti-windup is needed because?"
+explanation = "When the output saturates, unchecked integration winds up and degrades response."
+options = [
+  { text = "A saturated actuator lets the integral grow unboundedly, causing overshoot", correct = true },
+  { text = "The derivative term is too small" },
+  { text = "Proportional gain must be zero" },
+  { text = "The sample period is too long only" },
+]
+
+[[lessons.quiz]]
+prompt = "In a discrete PID, the derivative term is commonly approximated by?"
+explanation = "Backward difference estimates de/dt; filtering tames measurement noise."
+options = [
+  { text = "A backward difference (e_k - e_(k-1)) / Ts, usually filtered", correct = true },
+  { text = "A running sum of error" },
+  { text = "The reference value alone" },
+  { text = "A constant offset" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The anti-aliasing filter in an ADC chain should be placed?"
+explanation = "Aliasing must be removed in the analog domain before sampling."
+options = [
+  { text = "Before the ADC, with cutoff below fs/2", correct = true },
+  { text = "After the ADC in software only" },
+  { text = "Anywhere; placement does not matter" },
+  { text = "After quantisation" },
+]
+
+[[lessons.quiz]]
+prompt = "A 30 percent duty cycle PWM on a 12 V supply delivers an average of about?"
+explanation = "Average = D*Vcc = 0.30*12 = 3.6 V."
+options = [
+  { text = "3.6 V", correct = true },
+  { text = "12 V" },
+  { text = "0.3 V" },
+  { text = "9 V" },
+]
+
+[[lessons.quiz]]
+prompt = "Which bus is best when many low-rate sensors must share just two wires?"
+explanation = "I2C addresses many devices over SDA/SCL with minimal wiring."
+options = [
+  { text = "I2C", correct = true },
+  { text = "SPI" },
+  { text = "CAN" },
+  { text = "Parallel bus" },
+]
+
+[[lessons.quiz]]
+prompt = "The torque constant kt of a DC motor relates torque to?"
+explanation = "tau = kt * i."
+options = [
+  { text = "Armature current", correct = true },
+  { text = "Supply frequency" },
+  { text = "Ambient temperature" },
+  { text = "Rotor inertia" },
+]
+
+[[lessons.quiz]]
+prompt = "Running the control loop in a timer ISR primarily ensures?"
+explanation = "Deterministic timing is essential for correct discrete control."
+options = [
+  { text = "A fixed sample period with low jitter", correct = true },
+  { text = "The lowest possible CPU usage" },
+  { text = "That no sensors are read" },
+  { text = "That PWM is disabled" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about discrete PID tuning is true?"
+explanation = "The derivative term amplifies noise; filtering it is standard practice."
+options = [
+  { text = "Derivative action should be filtered to reduce noise amplification", correct = true },
+  { text = "Integral gain has no effect on steady-state error" },
+  { text = "Anti-windup is never necessary" },
+  { text = "Sample period Ts can be ignored in the difference equations" },
+]

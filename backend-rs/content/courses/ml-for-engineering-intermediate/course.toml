@@ -1,0 +1,273 @@
+title = "Machine Learning for Engineering & Simulation — Intermediate"
+description = "Core quantitative methods for engineering ML: regularised regression, feature engineering and dimensionality reduction with PCA, Gaussian process surrogates with uncertainty, neural networks trained by gradient descent, and surrogate models that replace expensive simulations. Hands-on Python and MATLAB, with plots and diagrams."
+level = "Intermediate"
+
+[[lessons]]
+title = "Regularisation: ridge and lasso"
+type = "text"
+duration = "12 min"
+body = "00-regularisation-ridge-and-lasso.md"
+
+[[lessons]]
+title = "Quiz: Regularisation: ridge and lasso"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the L1 (lasso) penalty do that L2 (ridge) does not?"
+explanation = "Lasso performs feature selection by zeroing coefficients; ridge only shrinks them."
+options = [
+  { text = "drives some coefficients to exactly zero, selecting features", correct = true },
+  { text = "always increases all coefficients" },
+  { text = "removes the need for data" },
+  { text = "makes the model nonlinear" },
+]
+
+[[lessons.quiz]]
+prompt = "Ridge regression adds a penalty proportional to:"
+explanation = "Ridge adds lambda * ||theta||_2^2 to the squared-error loss."
+options = [
+  { text = "the squared L2 norm of the coefficients", correct = true },
+  { text = "the number of samples" },
+  { text = "the maximum target value" },
+  { text = "the determinant of the data matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "The regularisation strength lambda should be chosen by:"
+explanation = "Lambda trades fit against simplicity and is tuned by cross-validation."
+options = [
+  { text = "cross-validation", correct = true },
+  { text = "picking the largest possible value" },
+  { text = "eyeballing the training fit" },
+  { text = "setting it to zero always" },
+]
+
+[[lessons]]
+title = "Feature engineering and PCA"
+type = "text"
+duration = "12 min"
+body = "02-feature-engineering-and-pca.md"
+
+[[lessons]]
+title = "Quiz: Feature engineering and PCA"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why standardise features before fitting?"
+explanation = "Standardisation puts features on comparable scales."
+options = [
+  { text = "so no feature dominates merely because of its scale", correct = true },
+  { text = "to remove all the data" },
+  { text = "to make the model nonlinear" },
+  { text = "to increase the number of samples" },
+]
+
+[[lessons.quiz]]
+prompt = "Principal component analysis finds:"
+explanation = "PCA gives orthogonal components ranked by explained variance."
+options = [
+  { text = "an orthogonal basis ordered by variance", correct = true },
+  { text = "the labels for unsupervised data" },
+  { text = "the loss function" },
+  { text = "the learning rate" },
+]
+
+[[lessons.quiz]]
+prompt = "PCA is mathematically equivalent to:"
+explanation = "PCA is the SVD of the centred data matrix."
+options = [
+  { text = "the singular value decomposition of the centred data", correct = true },
+  { text = "gradient descent" },
+  { text = "a random projection" },
+  { text = "the normal equations" },
+]
+
+[[lessons]]
+title = "Gaussian process surrogates"
+type = "text"
+duration = "13 min"
+body = "04-gaussian-process-surrogates.md"
+
+[[lessons]]
+title = "Quiz: Gaussian process surrogates"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A key advantage of a Gaussian process surrogate is that it returns:"
+explanation = "GPs give both a mean and an uncertainty, valuable for trusting a surrogate."
+options = [
+  { text = "a predictive variance (uncertainty) alongside the mean", correct = true },
+  { text = "only a point prediction with no uncertainty" },
+  { text = "exact PDE solutions" },
+  { text = "the training labels unchanged" },
+]
+
+[[lessons.quiz]]
+prompt = "GP predictive uncertainty is largest:"
+explanation = "Uncertainty grows away from observed data."
+options = [
+  { text = "far from the training samples", correct = true },
+  { text = "exactly at the training points" },
+  { text = "everywhere equally" },
+  { text = "only at the origin" },
+]
+
+[[lessons.quiz]]
+prompt = "Gaussian processes are especially well suited to:"
+explanation = "GPs excel with small data and underpin Bayesian optimization."
+options = [
+  { text = "small, expensive datasets", correct = true },
+  { text = "billions of cheap samples" },
+  { text = "problems with no inputs" },
+  { text = "purely symbolic algebra" },
+]
+
+[[lessons]]
+title = "Neural networks and gradient descent"
+type = "text"
+duration = "13 min"
+body = "06-neural-networks-and-gradient-descent.md"
+
+[[lessons]]
+title = "Quiz: Neural networks and gradient descent"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Backpropagation is used to:"
+explanation = "Backprop computes gradients used by gradient descent."
+options = [
+  { text = "compute the gradient of the loss with respect to the parameters", correct = true },
+  { text = "randomly reset the weights" },
+  { text = "remove the activation functions" },
+  { text = "increase the learning rate automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "If the learning rate is far too large, training tends to:"
+explanation = "Too-large steps cause divergence; too-small steps crawl."
+options = [
+  { text = "diverge or oscillate", correct = true },
+  { text = "converge instantly to the optimum" },
+  { text = "ignore the loss" },
+  { text = "remove all parameters" },
+]
+
+[[lessons.quiz]]
+prompt = "The universal approximation idea says a neural network can:"
+explanation = "With enough capacity, networks approximate complex functions."
+options = [
+  { text = "approximate arbitrarily complex continuous functions", correct = true },
+  { text = "only fit straight lines" },
+  { text = "never overfit" },
+  { text = "solve any problem with no data" },
+]
+
+[[lessons]]
+title = "Surrogate models for simulation"
+type = "text"
+duration = "12 min"
+body = "08-surrogate-models-for-simulation.md"
+
+[[lessons]]
+title = "Quiz: Surrogate models for simulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A surrogate model replaces an expensive simulator by:"
+explanation = "Surrogates learn the simulator's map, then evaluate in milliseconds."
+options = [
+  { text = "learning its input-output map from a modest set of runs", correct = true },
+  { text = "ignoring the simulator entirely" },
+  { text = "solving the full PDE faster by hand" },
+  { text = "using no training data" },
+]
+
+[[lessons.quiz]]
+prompt = "Latin hypercube sampling is used to:"
+explanation = "LHS provides a space-filling design of experiments."
+options = [
+  { text = "spread design-space samples well for the experiment", correct = true },
+  { text = "compute the loss function" },
+  { text = "invert the stiffness matrix" },
+  { text = "label the test set" },
+]
+
+[[lessons.quiz]]
+prompt = "As more simulation samples are added, surrogate accuracy typically:"
+explanation = "Error falls roughly like 1/n with diminishing returns."
+options = [
+  { text = "improves with diminishing returns", correct = true },
+  { text = "gets monotonically worse" },
+  { text = "stays exactly constant" },
+  { text = "becomes random" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Lasso regression is preferred over ridge when you want to:"
+explanation = "L1 drives some coefficients to zero, selecting features."
+options = [
+  { text = "perform automatic feature selection", correct = true },
+  { text = "keep every coefficient nonzero" },
+  { text = "avoid using any penalty" },
+  { text = "make the model nonlinear" },
+]
+
+[[lessons.quiz]]
+prompt = "PCA reduces dimensionality by keeping components that:"
+explanation = "Keep top components covering most variance (e.g. 95%)."
+options = [
+  { text = "capture the most variance", correct = true },
+  { text = "have the smallest singular values" },
+  { text = "are chosen at random" },
+  { text = "equal the labels" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with a plain neural network, a Gaussian process additionally provides:"
+explanation = "GPs return predictive variance, not just a point estimate."
+options = [
+  { text = "calibrated uncertainty estimates", correct = true },
+  { text = "a smaller training set" },
+  { text = "exact physics" },
+  { text = "a fixed learning rate" },
+]
+
+[[lessons.quiz]]
+prompt = "Parameters of a neural network are updated using:"
+explanation = "Backprop supplies gradients; an optimiser like Adam steps downhill."
+options = [
+  { text = "gradient descent with gradients from backpropagation", correct = true },
+  { text = "random guessing only" },
+  { text = "the normal equations directly" },
+  { text = "no optimisation at all" },
+]
+
+[[lessons.quiz]]
+prompt = "The main motivation for a surrogate model is that:"
+explanation = "Surrogates enable optimization and UQ that full runs make infeasible."
+options = [
+  { text = "the original simulation is too expensive to query many times", correct = true },
+  { text = "the simulation is already instant" },
+  { text = "there is no input data" },
+  { text = "physics is never needed" },
+]
+
+[[lessons.quiz]]
+prompt = "A space-filling design of experiments such as Latin hypercube sampling helps:"
+explanation = "Good sampling makes the surrogate accurate with fewer expensive runs."
+options = [
+  { text = "cover the design space efficiently with few runs", correct = true },
+  { text = "eliminate the need for a surrogate" },
+  { text = "compute R^2 directly" },
+  { text = "invert the covariance kernel" },
+]

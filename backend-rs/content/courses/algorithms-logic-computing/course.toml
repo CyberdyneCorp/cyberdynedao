@@ -1,0 +1,396 @@
+title = "Basics of Algorithms, Logic and Computing"
+description = "The real foundations of computer science, in one course. Starting from the question that started it all — 'can every mathematical problem be solved by an algorithm?' — we trace a 100-year chain reaction from Hilbert and Turing to modern AI, learn what an algorithm and a Turing machine actually are, the basics of logic and formal systems, and the deep limits of computation: the Halting Problem, Goedel's incompleteness, Rice's theorem, and the Busy Beaver. The payoff is practical: a clear-eyed look at the everyday problems — bug-free software, perfect antivirus, AI-agent safety, perfect compression, reading true human intent — that no algorithm can ever fully solve."
+level = "Beginner"
+
+[[lessons]]
+title = "A 100-year chain reaction: the big question"
+type = "text"
+duration = "9 min"
+body = "00-a-100-year-chain-reaction-the-big-question.md"
+
+[[lessons]]
+title = "Quiz: A 100-year chain reaction: the big question"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What was Hilbert's Entscheidungsproblem asking?"
+explanation = "The Entscheidungsproblem ('decision problem') asked whether math could be fully automated by an algorithm."
+options = [
+  { text = "Whether a universal mechanical procedure could decide if any mathematical statement is true", correct = true },
+  { text = "Whether machines can think like humans" },
+  { text = "How fast a computer can run" },
+  { text = "Whether every number is prime or composite" },
+]
+
+[[lessons.quiz]]
+prompt = "What was Turing's answer to whether every math problem can be solved by an algorithm?"
+explanation = "Turing proved (1936) that no universal algorithm can decide all mathematical statements."
+options = [
+  { text = "No", correct = true },
+  { text = "Yes" },
+  { text = "Only with infinite memory" },
+  { text = "Only for prime numbers" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does 'just use more compute' not overcome the limits in this course?"
+explanation = "Undecidability is a mathematical boundary; infinite CPU/memory does not cross it."
+options = [
+  { text = "The limits are mathematical, not about speed or memory", correct = true },
+  { text = "Because computers are too expensive" },
+  { text = "Because algorithms are always slow" },
+  { text = "It actually does overcome them" },
+]
+
+[[lessons]]
+title = "What is an algorithm? The Turing machine"
+type = "text"
+duration = "11 min"
+body = "02-what-is-an-algorithm-the-turing-machine.md"
+
+[[lessons]]
+title = "Quiz: What is an algorithm? The Turing machine"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which best describes an algorithm?"
+explanation = "An algorithm is a finite, unambiguous procedure a machine can follow."
+options = [
+  { text = "A finite list of unambiguous mechanical steps", correct = true },
+  { text = "Any piece of computer hardware" },
+  { text = "A creative guess at an answer" },
+  { text = "An infinite list of instructions" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Church-Turing thesis claim?"
+explanation = "All reasonable models of computation capture the same computable functions."
+options = [
+  { text = "Anything effectively computable can be computed by a Turing machine", correct = true },
+  { text = "Turing machines are faster than real computers" },
+  { text = "Every program halts" },
+  { text = "Lambda calculus is more powerful than Turing machines" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does 'programs are data' matter?"
+explanation = "Encoding a program as data lets one machine run another - and lets a program reason about itself."
+options = [
+  { text = "A universal machine can run any program, enabling the self-reference used to break the Halting Problem", correct = true },
+  { text = "It makes programs run faster" },
+  { text = "It means data cannot be programs" },
+  { text = "It proves every program halts" },
+]
+
+[[lessons]]
+title = "The basics of logic & formal systems"
+type = "text"
+duration = "11 min"
+body = "04-the-basics-of-logic-formal-systems.md"
+
+[[lessons]]
+title = "Quiz: The basics of logic & formal systems"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In logic, what do quantifiers ('for all', 'there exists') let us express?"
+explanation = "Predicate logic's quantifiers let us state claims about all programs/numbers at once."
+options = [
+  { text = "Statements about all or some members of a domain", correct = true },
+  { text = "Only true statements" },
+  { text = "The speed of a computation" },
+  { text = "Numbers in binary" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the parts of a formal system?"
+explanation = "A formal system derives theorems from axioms via mechanical inference rules."
+options = [
+  { text = "Axioms, inference rules, and theorems", correct = true },
+  { text = "Variables, loops, and functions" },
+  { text = "Inputs, outputs, and memory" },
+  { text = "Bits, bytes, and words" },
+]
+
+[[lessons.quiz]]
+prompt = "A formal system is 'complete' when it..."
+explanation = "Completeness = proves all truths; soundness = proves only truths."
+options = [
+  { text = "can prove every true statement in its language", correct = true },
+  { text = "never proves anything false" },
+  { text = "always halts" },
+  { text = "has finitely many axioms" },
+]
+
+[[lessons]]
+title = "Can we automate math? The Entscheidungsproblem"
+type = "text"
+duration = "9 min"
+body = "06-can-we-automate-math-the-entscheidungsproblem.md"
+
+[[lessons]]
+title = "Quiz: Can we automate math? The Entscheidungsproblem"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A decision problem is 'decidable' when..."
+explanation = "Decidable means a guaranteed-terminating algorithm gives the right yes/no answer."
+options = [
+  { text = "an algorithm always halts with the correct yes/no answer", correct = true },
+  { text = "it can be answered by a human" },
+  { text = "it has a yes answer" },
+  { text = "it runs quickly" },
+]
+
+[[lessons.quiz]]
+prompt = "Which problem is UNDECIDABLE?"
+explanation = "The Entscheidungsproblem is undecidable; the others are decidable."
+options = [
+  { text = "Deciding the truth of arbitrary first-order math statements", correct = true },
+  { text = "Deciding whether a number is prime" },
+  { text = "Deciding whether a finite graph has a cycle" },
+  { text = "Deciding whether a propositional formula is a tautology" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a 'reduction' in computability proofs?"
+explanation = "Reduction transfers impossibility: solve A -> solve B; B impossible -> A impossible."
+options = [
+  { text = "Showing that if you could solve A you could solve a known-impossible B, so A is impossible too", correct = true },
+  { text = "Making a program shorter" },
+  { text = "Lowering the time complexity" },
+  { text = "Removing axioms from a system" },
+]
+
+[[lessons]]
+title = "The Halting Problem"
+type = "text"
+duration = "11 min"
+body = "08-the-halting-problem.md"
+
+[[lessons]]
+title = "Quiz: The Halting Problem"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Halting Problem ask?"
+explanation = "It asks for a universal `halts(program, input)` that always answers correctly."
+options = [
+  { text = "For a general program that decides if any program halts on a given input", correct = true },
+  { text = "Whether a program runs quickly" },
+  { text = "Whether a program has bugs" },
+  { text = "Whether a program uses too much memory" },
+]
+
+[[lessons.quiz]]
+prompt = "How did Turing prove the Halting Problem is unsolvable?"
+explanation = "Self-reference + negation: the 'trouble' program contradicts any decider."
+options = [
+  { text = "By building a program that does the opposite of whatever `halts` predicts about it, creating a contradiction", correct = true },
+  { text = "By running every program to completion" },
+  { text = "By measuring CPU speed" },
+  { text = "By proving all programs loop forever" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the Halting Problem relevant to real software questions?"
+explanation = "Many practical 'does it ever...?' questions reduce to halting."
+options = [
+  { text = "Questions like 'does this program ever crash or reach line X?' contain a hidden halting question and inherit its undecidability", correct = true },
+  { text = "It is only a theoretical curiosity with no impact" },
+  { text = "It makes programs run faster" },
+  { text = "It proves antivirus software is perfect" },
+]
+
+[[lessons]]
+title = "Goedel's incompleteness & undecidable truths"
+type = "text"
+duration = "10 min"
+body = "10-goedel-s-incompleteness-undecidable-truths.md"
+
+[[lessons]]
+title = "Quiz: Goedel's incompleteness & undecidable truths"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Goedel's first incompleteness theorem say?"
+explanation = "Consistency forces incompleteness: truth outruns proof."
+options = [
+  { text = "Any consistent system rich enough for arithmetic has true statements it cannot prove", correct = true },
+  { text = "Every true statement is provable" },
+  { text = "Mathematics is fully decidable" },
+  { text = "All systems are inconsistent" },
+]
+
+[[lessons.quiz]]
+prompt = "The Continuum Hypothesis is an example of a statement that is..."
+explanation = "Goedel and Cohen showed CH is independent of the standard axioms of set theory."
+options = [
+  { text = "independent of ZFC - neither provable nor refutable in it", correct = true },
+  { text = "provably true in ZFC" },
+  { text = "provably false in ZFC" },
+  { text = "about prime numbers" },
+]
+
+[[lessons.quiz]]
+prompt = "What do Goedel (incompleteness) and Turing (undecidability) have in common?"
+explanation = "They are two faces of one coin, both built on self-reference."
+options = [
+  { text = "Both show finite, mechanical proof/computation cannot capture all mathematical truth, using self-reference", correct = true },
+  { text = "Both proved every problem is solvable" },
+  { text = "Both invented the transistor" },
+  { text = "Both are about hardware speed" },
+]
+
+[[lessons]]
+title = "Rice's theorem, program equivalence & Busy Beaver"
+type = "text"
+duration = "11 min"
+body = "12-rice-s-theorem-program-equivalence-busy-beaver.md"
+
+[[lessons]]
+title = "Quiz: Rice's theorem, program equivalence & Busy Beaver"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Rice's theorem state?"
+explanation = "Any non-trivial property of program BEHAVIOUR is undecidable in general."
+options = [
+  { text = "Every non-trivial semantic property of programs is undecidable", correct = true },
+  { text = "Every program halts eventually" },
+  { text = "Syntax errors are undecidable" },
+  { text = "All programs are equivalent" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can compiler optimisation and verification never be perfect in general?"
+explanation = "Deciding whether two programs compute the same function is undecidable."
+options = [
+  { text = "Program equivalence is undecidable", correct = true },
+  { text = "Compilers are too slow" },
+  { text = "Programs are always buggy" },
+  { text = "There is no demand for it" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the Busy Beaver function BB(n) uncomputable?"
+explanation = "Run a machine BB(n) steps; if not halted, it never will - a halting oracle."
+options = [
+  { text = "Computing BB(n) would let you solve the Halting Problem", correct = true },
+  { text = "It only has finitely many values" },
+  { text = "It grows slower than linear functions" },
+  { text = "Because Turing machines are slow" },
+]
+
+[[lessons]]
+title = "The day-to-day limits: problems no algorithm can solve"
+type = "text"
+duration = "12 min"
+body = "14-the-day-to-day-limits-problems-no-algorithm-can-solve.md"
+
+[[lessons]]
+title = "Quiz: The day-to-day limits: problems no algorithm can solve"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between 'uncomputable' and 'intractable' (e.g. NP-hard)?"
+explanation = "Uncomputable is a hard mathematical wall; intractable is about practical time."
+options = [
+  { text = "Uncomputable = no algorithm works for all inputs; intractable = solvable but maybe not in reasonable time", correct = true },
+  { text = "They mean exactly the same thing" },
+  { text = "Intractable problems have no solution ever" },
+  { text = "Uncomputable problems just need a faster CPU" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can't there be a perfect antivirus (detect all malware, zero false positives)?"
+explanation = "Perfect detection is a semantic property of behaviour, hence undecidable."
+options = [
+  { text = "'Does this program ever behave maliciously?' is a non-trivial semantic property - undecidable by Rice's theorem", correct = true },
+  { text = "Antivirus companies are not trying hard enough" },
+  { text = "Malware is always easy to spot" },
+  { text = "Because CPUs are too slow" },
+]
+
+[[lessons.quiz]]
+prompt = "Does 'undecidable' mean a problem can never be solved for any input?"
+explanation = "Undecidable = no universal algorithm; specific instances are often solvable."
+options = [
+  { text = "No - it means no single algorithm solves ALL inputs; specific cases can still be solved by humans or specialised tools", correct = true },
+  { text = "Yes, it can never be solved in any case" },
+  { text = "Yes, not even for one input" },
+  { text = "It means the problem is illegal" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The question that launched theoretical computer science was:"
+explanation = "Hilbert's Entscheidungsproblem; Turing answered 'no'."
+options = [
+  { text = "Can every mathematical problem be solved by an algorithm?", correct = true },
+  { text = "How many transistors fit on a chip?" },
+  { text = "What is the fastest sorting algorithm?" },
+  { text = "Can machines feel emotions?" },
+]
+
+[[lessons.quiz]]
+prompt = "A Turing machine consists of..."
+explanation = "The minimal abstract model that captures all computation."
+options = [
+  { text = "an infinite tape, a read/write head, states, and a rule table", correct = true },
+  { text = "a CPU, RAM, and a hard drive" },
+  { text = "a keyboard, screen, and mouse" },
+  { text = "neurons and synapses" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is TRUE about the Halting Problem?"
+explanation = "It is undecidable, proved by self-reference."
+options = [
+  { text = "No general algorithm can decide if an arbitrary program halts", correct = true },
+  { text = "It can be solved with enough memory" },
+  { text = "It only applies to buggy programs" },
+  { text = "Modern compilers solve it completely" },
+]
+
+[[lessons.quiz]]
+prompt = "Goedel's incompleteness theorems show that..."
+explanation = "Truth outruns proof in any sufficiently powerful consistent system."
+options = [
+  { text = "a consistent arithmetic system has true statements it cannot prove", correct = true },
+  { text = "all mathematics is decidable" },
+  { text = "every statement can be proved or disproved" },
+  { text = "computers will replace mathematicians" },
+]
+
+[[lessons.quiz]]
+prompt = "Which real-world goal is impossible IN GENERAL due to undecidability?"
+explanation = "Proving arbitrary programs never misbehave reduces to halting/Rice - undecidable."
+options = [
+  { text = "Automatically proving that any arbitrary program is bug-free", correct = true },
+  { text = "Sorting a list of numbers" },
+  { text = "Adding two integers" },
+  { text = "Checking if a finite list contains a value" },
+]
+
+[[lessons.quiz]]
+prompt = "The healthiest engineering takeaway from these limits is to..."
+explanation = "Undecidable does not mean hopeless; it means trade perfect/universal for good-enough/bounded."
+options = [
+  { text = "be honest about guarantees - use tests, sandboxes, monitoring and kill-switches instead of promising perfect, universal correctness", correct = true },
+  { text = "give up on building software" },
+  { text = "assume more compute will always solve it" },
+  { text = "ignore the limits entirely" },
+]

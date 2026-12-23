@@ -1,0 +1,467 @@
+title = "Chemical Engineering Thermodynamics"
+description = "The thermodynamics that drives process design - equations of state, the laws applied to flow processes, phase and reaction equilibria, and vapor-liquid equilibrium for separations. Every lesson pairs a direct explanation with a worked design equation or calculation and a process diagram, grounded in real practice (Antoine, Peng-Robinson, Aspen/DWSIM, McCabe-Thiele)."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What role does thermodynamics play in process design?"
+explanation = "Thermodynamics sets energy needs, how mixtures split between phases, and how far reactions go - the core of design."
+options = [
+  { text = "It only matters for academic exams, not real plants" },
+  { text = "It quantifies energy requirements and phase and reaction equilibria - the foundation every flowsheet simulator rests on", correct = true },
+  { text = "It is only about measuring temperatures" },
+  { text = "It replaces the need for mass balances" },
+]
+
+[[lessons.quiz]]
+prompt = "How is each lesson structured in this course?"
+explanation = "Explain the idea, apply it in a calculation, draw it, then check understanding with a quiz."
+options = [
+  { text = "Only historical background, no math" },
+  { text = "A direct explanation, a worked equation or calculation, and a diagram, followed by a short quiz", correct = true },
+  { text = "Just a list of definitions to memorize" },
+  { text = "A single long video with no examples" },
+]
+
+[[lessons]]
+title = "PVT behavior and equations of state"
+type = "text"
+duration = "11 min"
+body = "02-pvt-behavior-and-equations-of-state.md"
+
+[[lessons]]
+title = "Quiz: PVT behavior and equations of state"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the compressibility factor Z measure?"
+explanation = "Z = PV/(RT); Z below 1 means attraction dominates, above 1 means repulsion dominates."
+options = [
+  { text = "The temperature of a fluid in kelvin" },
+  { text = "How far a real fluid deviates from ideal-gas behavior; Z = PV/(RT), equal to 1 for an ideal gas", correct = true },
+  { text = "The mass of one mole of gas" },
+  { text = "The speed of sound in the fluid" },
+]
+
+[[lessons.quiz]]
+prompt = "Which equations of state do modern process simulators default to for hydrocarbons?"
+explanation = "SRK and Peng-Robinson add attractive and repulsive terms and predict real densities and vapor pressures well."
+options = [
+  { text = "Only the ideal gas law" },
+  { text = "Cubic equations such as Soave-Redlich-Kwong and Peng-Robinson", correct = true },
+  { text = "Newton's law of cooling" },
+  { text = "The Nernst equation" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the principle of corresponding states assert?"
+explanation = "Reduced conditions collapse many fluids onto one generalized behavior - the basis for generalized charts and EOS parameters."
+options = [
+  { text = "All fluids boil at the same temperature" },
+  { text = "Fluids at the same reduced temperature and pressure (T/Tc and P/Pc) have approximately the same Z", correct = true },
+  { text = "Pressure and volume are always independent" },
+  { text = "Critical points do not exist" },
+]
+
+[[lessons]]
+title = "The first law for flow processes"
+type = "text"
+duration = "11 min"
+body = "04-the-first-law-for-flow-processes.md"
+
+[[lessons]]
+title = "Quiz: The first law for flow processes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do open-system (flow) energy balances use enthalpy rather than internal energy?"
+explanation = "Flow work PV plus internal energy U equals enthalpy H, the natural currency for streams crossing a control-volume boundary."
+options = [
+  { text = "Enthalpy is easier to spell" },
+  { text = "A flowing stream also does flow work (PV) to cross the boundary, and H = U + PV bundles that in", correct = true },
+  { text = "Internal energy cannot be measured" },
+  { text = "Enthalpy is always zero for gases" },
+]
+
+[[lessons.quiz]]
+prompt = "For an adiabatic steady-flow turbine with negligible kinetic and potential terms, the shaft work equals what?"
+explanation = "With Q = 0 and negligible KE/PE, Q - Ws = dH gives Ws = -dH = H_in - H_out."
+options = [
+  { text = "The heat added, Q" },
+  { text = "The enthalpy drop of the fluid: Ws = H_in - H_out", correct = true },
+  { text = "Zero, always" },
+  { text = "The pressure times the volume of the vessel" },
+]
+
+[[lessons.quiz]]
+prompt = "A throttling (expansion) valve is best described as which kind of process?"
+explanation = "With Q = 0 and Ws = 0, dH = 0; the Joule-Thomson effect cools most real gases on expansion, enabling liquefaction cycles."
+options = [
+  { text = "Isothermal - constant temperature" },
+  { text = "Isobaric - constant pressure" },
+  { text = "Isenthalpic - constant enthalpy, with no shaft work and no heat, often producing a Joule-Thomson temperature drop", correct = true },
+  { text = "Isochoric - constant volume" },
+]
+
+[[lessons]]
+title = "The second law, entropy and exergy"
+type = "text"
+duration = "11 min"
+body = "06-the-second-law-entropy-and-exergy.md"
+
+[[lessons]]
+title = "Quiz: The second law, entropy and exergy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the second law add that the first law does not provide?"
+explanation = "Energy is conserved either way; entropy generation (never negative) picks the feasible direction."
+options = [
+  { text = "A way to weigh the fluid" },
+  { text = "The direction of a process: entropy of the universe increases, so real processes generate entropy", correct = true },
+  { text = "The color of the fluid" },
+  { text = "The exact molecular weight" },
+]
+
+[[lessons.quiz]]
+prompt = "The Gouy-Stodola relation W_lost = T0 * S_gen says what?"
+explanation = "Every unit of S_gen destroys T0 * S_gen of available work - the reason exergy analysis targets irreversibility."
+options = [
+  { text = "Lost work is independent of entropy generation" },
+  { text = "The work destroyed by irreversibility equals the surroundings temperature times the entropy generated", correct = true },
+  { text = "Entropy generation can be negative" },
+  { text = "Work is created out of nothing" },
+]
+
+[[lessons.quiz]]
+prompt = "What is exergy (availability) of a stream?"
+explanation = "Exergy is the quality of energy - the work potential relative to the dead state at T0; irreversibility destroys it."
+options = [
+  { text = "Its total mass" },
+  { text = "Its temperature only" },
+  { text = "The maximum useful work it can deliver as it comes to equilibrium with the surroundings", correct = true },
+  { text = "The number of moles it contains" },
+]
+
+[[lessons]]
+title = "Thermodynamic properties and departure functions"
+type = "text"
+duration = "11 min"
+body = "08-thermodynamic-properties-and-departure-functions.md"
+
+[[lessons]]
+title = "Quiz: Thermodynamic properties and departure functions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a simulator compute the real enthalpy of a fluid at a given T and P?"
+explanation = "Real property = ideal-gas property + departure; the EOS supplies the departure correction."
+options = [
+  { text = "It always assumes the ideal-gas value" },
+  { text = "Ideal-gas enthalpy from Cp plus a departure function from the equation of state", correct = true },
+  { text = "It measures it directly with a thermometer" },
+  { text = "It sets enthalpy to zero for all fluids" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the fugacity coefficient phi?"
+explanation = "phi = f/P measures departure from ideal-gas chemical potential; phi = 1 means ideal."
+options = [
+  { text = "The mass of the fluid divided by its volume" },
+  { text = "The ratio f/P; it equals 1 for an ideal gas and is computed from an EOS for a real fluid", correct = true },
+  { text = "The reaction rate constant" },
+  { text = "The heat capacity at constant pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "What quantity must be equal in every phase at equilibrium?"
+explanation = "Equal fugacity of a species across phases is the equilibrium criterion the next lessons build on."
+options = [
+  { text = "Density" },
+  { text = "Viscosity" },
+  { text = "Fugacity of each component", correct = true },
+  { text = "Thermal conductivity" },
+]
+
+[[lessons]]
+title = "Phase equilibrium and the phase rule"
+type = "text"
+duration = "11 min"
+body = "10-phase-equilibrium-and-the-phase-rule.md"
+
+[[lessons]]
+title = "Quiz: Phase equilibrium and the phase rule"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the Gibbs phase rule?"
+explanation = "Degrees of freedom = components minus phases plus 2 (for T and P)."
+options = [
+  { text = "F = P - C - 2" },
+  { text = "F = C - P + 2, where C is components, P is phases, and F is degrees of freedom", correct = true },
+  { text = "F = C times P" },
+  { text = "F = 2C + P" },
+]
+
+[[lessons.quiz]]
+prompt = "At the triple point of pure water, how many degrees of freedom are there?"
+explanation = "C = 1, P = 3, so F = 1 - 3 + 2 = 0; the triple point occurs at a single fixed T and P."
+options = [
+  { text = "Two - set T and P freely" },
+  { text = "One - fix T and P follows" },
+  { text = "Zero - it is an invariant point, fully fixed", correct = true },
+  { text = "Three" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the thermodynamic condition for vapor-liquid equilibrium of a component?"
+explanation = "Equal fugacity per species, plus equal T and P, defines phase equilibrium and stops net mass transfer."
+options = [
+  { text = "Its mass is equal in both phases" },
+  { text = "Its density is equal in both phases" },
+  { text = "Its fugacity is equal in the vapor and the liquid (with T and P also equal)", correct = true },
+  { text = "Its viscosity is equal in both phases" },
+]
+
+[[lessons]]
+title = "Vapor-liquid equilibrium (Raoult's law, activity coefficients)"
+type = "text"
+duration = "12 min"
+body = "12-vapor-liquid-equilibrium-raoult-s-law-activity-coefficients.md"
+
+[[lessons]]
+title = "Quiz: Vapor-liquid equilibrium (Raoult's law, activity coefficients)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Raoult's law state for an ideal liquid mixture?"
+explanation = "Partial pressure of a species equals its liquid mole fraction times its pure-component vapor pressure."
+options = [
+  { text = "y_i * P = x_i * P_i_sat(T)", correct = true },
+  { text = "The vapor and liquid always have identical composition" },
+  { text = "Pressure is independent of composition" },
+  { text = "Temperature has no effect on vapor pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "Why introduce an activity coefficient gamma?"
+explanation = "Modified Raoult's law y*P = x*gamma*P_sat; gamma from Wilson/NRTL/UNIQUAC captures real-mixture deviations."
+options = [
+  { text = "To convert temperature to pressure" },
+  { text = "To correct the liquid phase for non-ideal behavior when molecules are dissimilar; gamma = 1 recovers Raoult's law", correct = true },
+  { text = "To count the number of phases" },
+  { text = "To measure viscosity" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an azeotrope?"
+explanation = "Strong deviations create azeotropes (e.g. ethanol-water near 95.6 percent) that simple distillation cannot cross."
+options = [
+  { text = "A pump used in distillation" },
+  { text = "A composition where vapor and liquid have identical composition, so ordinary distillation cannot separate past it", correct = true },
+  { text = "A type of heat exchanger" },
+  { text = "A reaction that never reaches equilibrium" },
+]
+
+[[lessons]]
+title = "Flash calculations"
+type = "text"
+duration = "11 min"
+body = "14-flash-calculations.md"
+
+[[lessons]]
+title = "Quiz: Flash calculations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an isothermal flash calculation determine?"
+explanation = "Given feed z and drum T and P, find V and the equilibrium x and y."
+options = [
+  { text = "The reaction rate of a mixture" },
+  { text = "How a feed splits into equilibrium vapor and liquid at a given T and P - the vapor fraction and both compositions", correct = true },
+  { text = "The viscosity of a liquid" },
+  { text = "The heat capacity of a gas" },
+]
+
+[[lessons.quiz]]
+prompt = "The Rachford-Rice equation is solved for what variable?"
+explanation = "Rachford-Rice packages the component balances, equilibrium, and summation into one well-behaved equation in V."
+options = [
+  { text = "The temperature of the feed" },
+  { text = "The number of components" },
+  { text = "The vapor fraction V (moles vapor per mole feed), between 0 and 1", correct = true },
+  { text = "The molecular weight" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you know a two-phase flash actually exists for a feed?"
+explanation = "Check bubble point sum(K*z)=1 and dew point sum(z/K)=1; between them a two-phase solution with 0 < V < 1 exists."
+options = [
+  { text = "It always exists for any T and P" },
+  { text = "The feed lies between its bubble point (V near 0) and its dew point (V near 1)", correct = true },
+  { text = "Only if the feed is a pure component" },
+  { text = "Only above the critical pressure" },
+]
+
+[[lessons]]
+title = "Chemical reaction equilibrium"
+type = "text"
+duration = "12 min"
+body = "16-chemical-reaction-equilibrium.md"
+
+[[lessons]]
+title = "Quiz: Chemical reaction equilibrium"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is the equilibrium constant K related to the standard Gibbs energy change of reaction?"
+explanation = "A negative delta G0 gives K > 1 and product-favored equilibrium; positive gives K < 1."
+options = [
+  { text = "K = delta G0 * RT" },
+  { text = "delta G0 = -RT * ln(K), so K = exp(-delta G0 / (RT))", correct = true },
+  { text = "K is independent of delta G0" },
+  { text = "K = delta G0 / R" },
+]
+
+[[lessons.quiz]]
+prompt = "For an exothermic reaction (delta H0 < 0), what does the van 't Hoff equation predict as temperature rises?"
+explanation = "d(ln K)/dT = delta H0/(R T^2); with delta H0 negative, K falls as T rises - the quantitative Le Chatelier result."
+options = [
+  { text = "K increases, favoring more product" },
+  { text = "K decreases, so higher temperature reduces equilibrium conversion", correct = true },
+  { text = "K is unchanged by temperature" },
+  { text = "The reaction reverses direction permanently" },
+]
+
+[[lessons.quiz]]
+prompt = "What does thermodynamic reaction equilibrium tell a reactor designer, versus kinetics?"
+explanation = "Equilibrium is the ceiling on conversion; kinetics decides whether a practical reactor size can approach it."
+options = [
+  { text = "Thermodynamics gives the reaction speed; kinetics gives the maximum conversion" },
+  { text = "Thermodynamics sets how far the reaction can go (the equilibrium limit); kinetics sets how fast it gets there", correct = true },
+  { text = "They give identical information" },
+  { text = "Neither is relevant to reactor design" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What does the compressibility factor Z equal for an ideal gas, and what does it capture for a real fluid?"
+explanation = "Z = PV/(RT) = 1 ideal; below 1 attraction dominates, above 1 repulsion dominates - a cubic EOS predicts it."
+options = [
+  { text = "Z = 0 for an ideal gas; it captures mass" },
+  { text = "Z = 1 for an ideal gas; Z = PV/(RT) measures deviation from ideal behavior for a real fluid", correct = true },
+  { text = "Z = 100; it measures temperature" },
+  { text = "Z has no physical meaning" },
+]
+
+[[lessons.quiz]]
+prompt = "Which equations of state are the workhorses in modern process simulators for hydrocarbons?"
+explanation = "SRK and PR add attractive and repulsive terms using Tc, Pc, and the acentric factor."
+options = [
+  { text = "Ideal gas and Newton's law only" },
+  { text = "Cubic equations of state such as Soave-Redlich-Kwong and Peng-Robinson", correct = true },
+  { text = "The Antoine equation only" },
+  { text = "The Arrhenius equation" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the steady-flow energy balance written in enthalpy?"
+explanation = "Flow work plus internal energy is enthalpy, the natural currency for open-system balances."
+options = [
+  { text = "Enthalpy is easier to type" },
+  { text = "A flowing stream does flow work PV crossing the boundary, and H = U + PV includes it; at steady state Q - Ws = dH", correct = true },
+  { text = "Internal energy does not exist for gases" },
+  { text = "Because enthalpy is always constant" },
+]
+
+[[lessons.quiz]]
+prompt = "The Gouy-Stodola relation W_lost = T0 * S_gen expresses what idea?"
+explanation = "Energy is conserved, but its quality (exergy) is destroyed; lost work is T0 * S_gen."
+options = [
+  { text = "Energy is destroyed in real processes" },
+  { text = "Entropy generation from irreversibility destroys available work equal to T0 times S_gen", correct = true },
+  { text = "Entropy generation can be negative" },
+  { text = "Work equals heat always" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a simulator obtain the real enthalpy or entropy of a fluid?"
+explanation = "Real property = ideal-gas property + EOS departure; fugacity plays the same role for equilibrium."
+options = [
+  { text = "It assumes the ideal-gas value everywhere" },
+  { text = "Ideal-gas value from Cp plus a departure function computed from the equation of state", correct = true },
+  { text = "It ignores temperature effects" },
+  { text = "It uses only the molecular weight" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the Gibbs phase rule, and what does F count?"
+explanation = "Degrees of freedom = components minus phases plus 2; e.g. a pure substance triple point has F = 0."
+options = [
+  { text = "F = C + P + 2; it counts atoms" },
+  { text = "F = C - P + 2; F is the number of intensive variables you can independently fix", correct = true },
+  { text = "F = P - C; it counts phases only" },
+  { text = "F = 2 always" },
+]
+
+[[lessons.quiz]]
+prompt = "In modified Raoult's law y*P = x*gamma*P_sat, what is gamma?"
+explanation = "gamma from Wilson, NRTL, or UNIQUAC handles dissimilar molecules and predicts azeotropes."
+options = [
+  { text = "The total pressure" },
+  { text = "The activity coefficient correcting the liquid for non-ideality; gamma = 1 recovers ideal Raoult's law", correct = true },
+  { text = "The vapor fraction" },
+  { text = "The equilibrium constant" },
+]
+
+[[lessons.quiz]]
+prompt = "The Rachford-Rice equation in a flash calculation solves for what?"
+explanation = "It combines component balances, K-value equilibrium, and summation into one equation in V."
+options = [
+  { text = "The reactor volume" },
+  { text = "The reaction rate" },
+  { text = "The vapor fraction V, from which the equilibrium liquid and vapor compositions follow", correct = true },
+  { text = "The Antoine constants" },
+]
+
+[[lessons.quiz]]
+prompt = "What relates the equilibrium constant K to the standard Gibbs energy change of reaction?"
+explanation = "delta G0 = -RT ln K sets the equilibrium; van 't Hoff gives its temperature dependence."
+options = [
+  { text = "K = delta H0 / T" },
+  { text = "delta G0 = -RT * ln(K), so a negative delta G0 gives K > 1 and product-favored equilibrium", correct = true },
+  { text = "K equals the reaction rate constant" },
+  { text = "K is fixed at 1 for all reactions" },
+]
+
+[[lessons.quiz]]
+prompt = "For an exothermic reaction, what does raising the temperature do to the equilibrium conversion, per van 't Hoff?"
+explanation = "d(ln K)/dT = delta H0/(R T^2); with delta H0 < 0, K falls as T rises - why ammonia synthesis leans on pressure, not high temperature."
+options = [
+  { text = "It increases conversion" },
+  { text = "It decreases the equilibrium constant K and therefore the maximum conversion", correct = true },
+  { text = "It has no effect" },
+  { text = "It changes the stoichiometry" },
+]

@@ -1,0 +1,477 @@
+title = "Building Hydraulic & Fire Systems"
+description = "The water, sewage, stormwater and fire-protection systems inside buildings - sizing, pressure, reuse, and coordinating MEP in BIM. Every lesson explains one system directly, works a real sizing or pressure calculation, and draws the flow as a diagram, grounded in NBR/ABNT and international practice."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does this course teach each building system?"
+explanation = "Each lesson pairs a clear explanation with a real calculation and a mermaid diagram of the system."
+options = [
+  { text = "Only with legal code text, no examples" },
+  { text = "A direct explanation plus a worked sizing or pressure calculation and a diagram of the flow", correct = true },
+  { text = "Purely with photographs of pipes" },
+  { text = "By memorizing product catalog part numbers" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a building compared to 'a small water utility'?"
+explanation = "Supply, storage, distribution and drainage all happen inside the building, like a miniature utility."
+options = [
+  { text = "Because it sells water to neighbors" },
+  { text = "It must supply, store, pressurize and distribute clean water and safely remove waste and rain", correct = true },
+  { text = "Because plumbing is optional in modern buildings" },
+  { text = "Because fire systems replace the city water main" },
+]
+
+[[lessons]]
+title = "Cold and hot water supply"
+type = "text"
+duration = "10 min"
+body = "02-cold-and-hot-water-supply.md"
+
+[[lessons]]
+title = "Quiz: Cold and hot water supply"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do multi-storey buildings usually use an indirect (downfeed) supply?"
+explanation = "The upper tank buffers supply and provides steady gravity pressure regardless of the street main."
+options = [
+  { text = "It uses less pipe than any other method" },
+  { text = "Storing water in an upper reservoir and feeding by gravity decouples the building from unreliable street pressure", correct = true },
+  { text = "It removes the need for any pump" },
+  { text = "Street pressure is always too high for tall buildings" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly what static pressure does a 21 m height difference give?"
+explanation = "1 metre of water is about 9.81 kPa, so 21 m gives about 206 kPa."
+options = [
+  { text = "About 21 kPa" },
+  { text = "About 2.1 kPa" },
+  { text = "About 206 kPa (roughly 2.1 bar)", correct = true },
+  { text = "About 2100 kPa" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a hot water recirculation loop?"
+explanation = "Recirculation avoids wasting water and time on long hot runs."
+options = [
+  { text = "To heat the cold water columns" },
+  { text = "To keep hot water near the fixtures so users do not run the tap waiting for it to warm up", correct = true },
+  { text = "To increase the street pressure" },
+  { text = "To drain the reservoir automatically" },
+]
+
+[[lessons]]
+title = "Sanitary sewage and venting"
+type = "text"
+duration = "10 min"
+body = "04-sanitary-sewage-and-venting.md"
+
+[[lessons]]
+title = "Quiz: Sanitary sewage and venting"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the job of the water-sealed trap under a fixture?"
+explanation = "The U-bend water seal is the barrier against sewer gas."
+options = [
+  { text = "To increase the drain flow rate" },
+  { text = "To hold a plug of water that blocks sewer gases and odors from entering the room", correct = true },
+  { text = "To filter solids out of the wastewater" },
+  { text = "To pressurize the stack" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a drainage system need vent pipes?"
+explanation = "Vents keep the system near atmospheric pressure, protecting the trap seals."
+options = [
+  { text = "To carry extra wastewater" },
+  { text = "To admit air so pressure swings from draining water do not siphon the trap seals dry", correct = true },
+  { text = "To supply fresh water to the fixtures" },
+  { text = "To heat the drain pipes" },
+]
+
+[[lessons.quiz]]
+prompt = "How is a sanitary drainage branch sized?"
+explanation = "Fixture units weight each fixture's discharge; their sum sets the diameter and slope."
+options = [
+  { text = "By the water supply pressure in bar" },
+  { text = "By summing the fixture units (FU) on the branch and reading the minimum diameter from a table", correct = true },
+  { text = "By the color of the pipe" },
+  { text = "By the number of floors only" },
+]
+
+[[lessons]]
+title = "Rainwater collection and gutters"
+type = "text"
+duration = "10 min"
+body = "06-rainwater-collection-and-gutters.md"
+
+[[lessons]]
+title = "Quiz: Rainwater collection and gutters"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Rational Method Q = C x i x A / 3600, what does C represent?"
+explanation = "C is near 1.0 for impervious roofs and much lower for permeable surfaces like lawn."
+options = [
+  { text = "The pipe diameter in mm" },
+  { text = "The runoff coefficient - the fraction of rain that runs off rather than soaking in", correct = true },
+  { text = "The number of floors" },
+  { text = "The cost per metre of gutter" },
+]
+
+[[lessons.quiz]]
+prompt = "A 200 m2 roof with i = 150 mm/h and C = 1.0 produces about what design flow?"
+explanation = "Q = 1.0 x 150 x 200 / 3600 = 8.33 L/s."
+options = [
+  { text = "About 0.83 L/s" },
+  { text = "About 8.33 L/s", correct = true },
+  { text = "About 83 L/s" },
+  { text = "About 30 L/s" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is rainwater kept in a separate system from sanitary sewage?"
+explanation = "Separating storm and sanitary flows avoids overloading and keeps clean rain out of sewage treatment."
+options = [
+  { text = "Rainwater is warmer than sewage" },
+  { text = "It is a large peak flow that would overload the sewer and mixing them wastes treatment capacity", correct = true },
+  { text = "They use the same pipes anyway" },
+  { text = "Rainwater cannot flow by gravity" },
+]
+
+[[lessons]]
+title = "Reservoirs and pumps"
+type = "text"
+duration = "10 min"
+body = "08-reservoirs-and-pumps.md"
+
+[[lessons]]
+title = "Quiz: Reservoirs and pumps"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is 'total dynamic head' for a pump?"
+explanation = "Static lift alone underestimates the head; friction losses must be added."
+options = [
+  { text = "Only the vertical height it must lift water" },
+  { text = "The static lift plus the friction and fitting losses the pump must overcome", correct = true },
+  { text = "The diameter of the pump outlet" },
+  { text = "The volume of the upper tank" },
+]
+
+[[lessons.quiz]]
+prompt = "For 120 people at 200 L/person/day, what is the daily consumption?"
+explanation = "120 x 200 = 24000 L = 24 m3."
+options = [
+  { text = "2.4 m3" },
+  { text = "24 m3", correct = true },
+  { text = "240 m3" },
+  { text = "120 m3" },
+]
+
+[[lessons.quiz]]
+prompt = "Why store water in both a lower cistern and an upper roof tank?"
+explanation = "Lower stores from the street; upper feeds the building by gravity."
+options = [
+  { text = "To double the water bill" },
+  { text = "The lower tank rides out supply interruptions while the upper tank provides gravity pressure to the building", correct = true },
+  { text = "Because pumps cannot lift more than one floor" },
+  { text = "To avoid needing any pump at all" },
+]
+
+[[lessons]]
+title = "Water reuse and rainwater harvesting"
+type = "text"
+duration = "10 min"
+body = "10-water-reuse-and-rainwater-harvesting.md"
+
+[[lessons]]
+title = "Quiz: Water reuse and rainwater harvesting"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is 'first-flush diversion' in a rainwater system?"
+explanation = "The dirtiest initial runoff is sent to waste so cleaner water is stored."
+options = [
+  { text = "Flushing all toilets at once each morning" },
+  { text = "Diverting the first few millimetres of rain, which washes dust and debris off the roof, away from the storage tank", correct = true },
+  { text = "Draining the tank completely before each storm" },
+  { text = "Adding chlorine to the first rain" },
+]
+
+[[lessons.quiz]]
+prompt = "For a 200 m2 roof, 1400 mm/year rainfall and 0.80 efficiency, the harvestable volume is about:"
+explanation = "V = 200 x 1.4 x 0.80 = 224 m3/year."
+options = [
+  { text = "About 22 m3/year" },
+  { text = "About 224 m3/year", correct = true },
+  { text = "About 2240 m3/year" },
+  { text = "About 56 m3/year" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must reuse water stay on a separate, marked network?"
+explanation = "Non-potable water is only safe for flushing and irrigation and must be isolated from drinking water."
+options = [
+  { text = "To make it flow faster" },
+  { text = "It is non-potable, so it must never cross-connect with the potable supply and risk contamination", correct = true },
+  { text = "Because purple pipe is cheaper" },
+  { text = "So it can be billed at a higher rate" },
+]
+
+[[lessons]]
+title = "Fire-fighting systems (hydrants, sprinklers)"
+type = "text"
+duration = "11 min"
+body = "12-fire-fighting-systems-hydrants-sprinklers.md"
+
+[[lessons]]
+title = "Quiz: Fire-fighting systems (hydrants, sprinklers)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do automatic sprinkler heads operate in a fire?"
+explanation = "Heads activate one at a time by heat; only those over the fire open, controlling most fires with a few heads."
+options = [
+  { text = "They all open together across the whole building" },
+  { text = "Each head opens individually when its heat-sensitive element bursts, spraying only over the fire", correct = true },
+  { text = "A firefighter opens each one by hand" },
+  { text = "They spray continuously all the time" },
+]
+
+[[lessons.quiz]]
+prompt = "For a 140 m2 design area at 4.1 L/min per m2, the sprinkler demand (before hose allowance) is:"
+explanation = "4.1 x 140 = 574 L/min."
+options = [
+  { text = "About 57 L/min" },
+  { text = "About 574 L/min", correct = true },
+  { text = "About 5740 L/min" },
+  { text = "About 34 L/min" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the fire reserve kept at the bottom of the reservoir with the domestic outlet above it?"
+explanation = "The reserved fire volume must always be available regardless of domestic consumption."
+options = [
+  { text = "To make the tank easier to clean" },
+  { text = "So everyday domestic use can never draw down the volume reserved for firefighting", correct = true },
+  { text = "Because fire water is heavier" },
+  { text = "To reduce pump wear" },
+]
+
+[[lessons]]
+title = "Sizing and pressure requirements"
+type = "text"
+duration = "11 min"
+body = "14-sizing-and-pressure-requirements.md"
+
+[[lessons]]
+title = "Quiz: Sizing and pressure requirements"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why size pipes to keep velocity roughly between 0.6 and 3.0 m/s?"
+explanation = "The velocity band balances self-cleaning flow against wear, noise and hammer."
+options = [
+  { text = "It is the only speed water can flow" },
+  { text = "Too slow lets sediment settle; too fast causes erosion, noise and water hammer", correct = true },
+  { text = "To make the pipe cheaper regardless of flow" },
+  { text = "Because pressure does not matter at those speeds" },
+]
+
+[[lessons.quiz]]
+prompt = "Using Q = 0.3 x sqrt(sum of weights), a branch with total weight 1.0 has a peak flow of about:"
+explanation = "0.3 x sqrt(1.0) = 0.3 L/s."
+options = [
+  { text = "0.30 L/s", correct = true },
+  { text = "3.0 L/s" },
+  { text = "1.0 L/s" },
+  { text = "0.03 L/s" },
+]
+
+[[lessons.quiz]]
+prompt = "After sizing a pipe by velocity, what final check confirms it works?"
+explanation = "Static head minus friction and fitting losses must still exceed the fixture's minimum flowing pressure."
+options = [
+  { text = "That the pipe is the cheapest available" },
+  { text = "That residual pressure at the worst fixture stays at or above its minimum after head loss", correct = true },
+  { text = "That the pipe color matches the system" },
+  { text = "That every fixture runs simultaneously" },
+]
+
+[[lessons]]
+title = "BIM coordination of MEP systems"
+type = "text"
+duration = "11 min"
+body = "16-bim-coordination-of-mep-systems.md"
+
+[[lessons]]
+title = "Quiz: BIM coordination of MEP systems"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does MEP stand for in building coordination?"
+explanation = "MEP groups the building services that share the ceiling and shaft space and must be coordinated."
+options = [
+  { text = "Money, Equipment, Planning" },
+  { text = "Mechanical (HVAC), Electrical, and Plumbing - including the water, sewage, storm and fire systems", correct = true },
+  { text = "Masonry, Excavation, Paving" },
+  { text = "Modeling, Estimating, Procurement" },
+]
+
+[[lessons.quiz]]
+prompt = "What is 'clash detection' in a federated BIM model?"
+explanation = "Clash detection surfaces spatial conflicts on screen before they become on-site rework."
+options = [
+  { text = "Checking that colors match across drawings" },
+  { text = "Automatically finding where elements occupy the same space (hard clash) or violate clearances (soft clash)", correct = true },
+  { text = "Counting the number of floors" },
+  { text = "Testing the water pressure on site" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does coordinating MEP in BIM save money?"
+explanation = "Each clash resolved in the model avoids costly demolition and rework on site."
+options = [
+  { text = "It removes the need for any plumbing" },
+  { text = "Fixing a conflict as a model edit is far cheaper than discovering and reworking it during construction", correct = true },
+  { text = "It makes pipes flow faster" },
+  { text = "It eliminates the need for pumps" },
+]
+
+[[lessons.quiz]]
+prompt = "What is IFC in the BIM context?"
+explanation = "IFC is the openBIM interchange standard for sharing models across software."
+options = [
+  { text = "A brand of water pump" },
+  { text = "The open Industry Foundation Classes exchange format that lets models from different tools interoperate", correct = true },
+  { text = "A fire-resistance rating" },
+  { text = "A type of sprinkler head" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "Why do tall buildings favor an indirect downfeed water supply?"
+explanation = "The roof tank buffers supply and delivers consistent gravity pressure through the building."
+options = [
+  { text = "It needs no reservoir" },
+  { text = "An upper reservoir fed by pumps gives steady gravity pressure independent of unreliable street pressure", correct = true },
+  { text = "Street pressure is always sufficient" },
+  { text = "Downfeed removes the need for columns" },
+]
+
+[[lessons.quiz]]
+prompt = "What two features keep a sanitary drainage system safe?"
+explanation = "Traps seal out gas; vents protect those seals from siphoning."
+options = [
+  { text = "High pressure and small diameters" },
+  { text = "Water-sealed traps that block sewer gas, and vents that keep pressure near atmospheric so seals are not siphoned", correct = true },
+  { text = "Chlorination and heating" },
+  { text = "Pumps and pressure tanks" },
+]
+
+[[lessons.quiz]]
+prompt = "In Q = C x i x A / 3600, a 200 m2 roof at i = 150 mm/h and C = 1.0 gives about:"
+explanation = "1.0 x 150 x 200 / 3600 = 8.33 L/s - a peak-flow storm sizing."
+options = [
+  { text = "0.83 L/s" },
+  { text = "8.33 L/s", correct = true },
+  { text = "83 L/s" },
+  { text = "833 L/s" },
+]
+
+[[lessons.quiz]]
+prompt = "A pump's 'total dynamic head' is:"
+explanation = "You must add friction to the static lift or the pump is undersized."
+options = [
+  { text = "Just the vertical lift" },
+  { text = "The static lift plus friction and fitting losses along the pipe", correct = true },
+  { text = "The reservoir volume" },
+  { text = "The outlet diameter" },
+]
+
+[[lessons.quiz]]
+prompt = "Reused (non-potable) water must be:"
+explanation = "Non-potable water is safe only for flushing and irrigation and must stay isolated from potable water."
+options = [
+  { text = "Mixed into the drinking water to save pipe" },
+  { text = "Kept on a separate, clearly marked network that never cross-connects with the potable supply", correct = true },
+  { text = "Used only for drinking" },
+  { text = "Stored in the fire reserve" },
+]
+
+[[lessons.quiz]]
+prompt = "How do automatic sprinkler heads activate?"
+explanation = "Only heads over the fire open; a few control most fires."
+options = [
+  { text = "All at once across the building" },
+  { text = "Individually, when each head's heat-sensitive element bursts over the fire", correct = true },
+  { text = "Only when a firefighter opens a valve" },
+  { text = "Continuously, day and night" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the fire reserve stored below the domestic outlet in the reservoir?"
+explanation = "The reserved volume must always be available for firefighting."
+options = [
+  { text = "Fire water is denser" },
+  { text = "So everyday domestic consumption can never draw down the reserved firefighting volume", correct = true },
+  { text = "To make cleaning easier" },
+  { text = "To reduce pump wear" },
+]
+
+[[lessons.quiz]]
+prompt = "Using D = sqrt(4Q / (pi v)), what drives the velocity you choose?"
+explanation = "A sane velocity band self-cleans without wear or water hammer."
+options = [
+  { text = "Making velocity as high as possible" },
+  { text = "Staying in about 0.6 to 3.0 m/s to avoid sedimentation at low speed and erosion, noise and hammer at high speed", correct = true },
+  { text = "Matching the pipe color" },
+  { text = "Keeping velocity exactly at 10 m/s" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the final check after sizing a supply pipe?"
+explanation = "Static head minus head loss must still exceed the fixture's minimum flowing pressure."
+options = [
+  { text = "That the pipe is the cheapest" },
+  { text = "That residual pressure at the worst fixture stays above its minimum after friction and fitting losses", correct = true },
+  { text = "That every fixture runs at once" },
+  { text = "That the velocity is zero" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main benefit of coordinating MEP systems in BIM with clash detection?"
+explanation = "Federate, clash-detect and resolve on screen - far cheaper than discovering clashes during construction."
+options = [
+  { text = "It removes the need for plumbing entirely" },
+  { text = "Spatial conflicts between ducts, pipes, trays and sprinklers are found and fixed in the model instead of as costly on-site rework", correct = true },
+  { text = "It increases water pressure automatically" },
+  { text = "It replaces the fire pump" },
+]

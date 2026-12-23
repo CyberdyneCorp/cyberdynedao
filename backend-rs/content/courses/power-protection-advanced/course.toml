@@ -1,0 +1,314 @@
+title = "Power System Protection & Relaying — Advanced"
+description = "Transmission-grade and modern protection: distance (impedance) relays and their zones, teleprotection and pilot schemes, generator/motor/transformer protection, numerical relays and IEC 61850, the challenges that inverter-based renewables pose, and a worked relay-coordination case study. Interactive reach and coordination plots throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "Distance (impedance) protection & zones"
+type = "text"
+duration = "12 min"
+body = "00-distance-impedance-protection-zones.md"
+
+[[lessons]]
+title = "Quiz: Distance (impedance) protection & zones"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A distance relay measures:"
+explanation = "Impedance is proportional to distance."
+options = [
+  { text = "impedance to the fault (V/I)", correct = true },
+  { text = "current only" },
+  { text = "voltage only" },
+  { text = "temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Distance zones are typically set as:"
+explanation = "Stepped reach for selectivity/backup."
+options = [
+  { text = "Zone 1 ~80% instantaneous, Zone 2/3 time-delayed", correct = true },
+  { text = "all instantaneous" },
+  { text = "all delayed equally" },
+  { text = "one zone only" },
+]
+
+[[lessons.quiz]]
+prompt = "Distance protection suits:"
+explanation = "Common for HV lines."
+options = [
+  { text = "transmission lines", correct = true },
+  { text = "single appliances" },
+  { text = "DC logic" },
+  { text = "lighting" },
+]
+
+[[lessons]]
+title = "Teleprotection & pilot schemes"
+type = "text"
+duration = "11 min"
+body = "02-teleprotection-pilot-schemes.md"
+
+[[lessons]]
+title = "Quiz: Teleprotection & pilot schemes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Teleprotection uses a communication channel to:"
+explanation = "Permissive/blocking signals speed up clearing."
+options = [
+  { text = "coordinate relays at both line ends for fast tripping", correct = true },
+  { text = "replace breakers" },
+  { text = "measure temperature" },
+  { text = "bill customers" },
+]
+
+[[lessons.quiz]]
+prompt = "A permissive overreach scheme trips when:"
+explanation = "End-to-end confirmation."
+options = [
+  { text = "both ends see the fault and exchange permission", correct = true },
+  { text = "one end alone decides" },
+  { text = "no signal" },
+  { text = "the load is high" },
+]
+
+[[lessons.quiz]]
+prompt = "Pilot schemes improve:"
+explanation = "Full-line high-speed protection."
+options = [
+  { text = "speed of clearing faults along the whole line", correct = true },
+  { text = "billing" },
+  { text = "efficiency" },
+  { text = "color" },
+]
+
+[[lessons]]
+title = "Generator, motor & transformer protection"
+type = "text"
+duration = "12 min"
+body = "04-generator-motor-transformer-protection.md"
+
+[[lessons]]
+title = "Quiz: Generator, motor & transformer protection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Transformer differential protection must account for:"
+explanation = "Harmonic restraint blocks inrush mis-trips."
+options = [
+  { text = "magnetizing inrush current", correct = true },
+  { text = "load color" },
+  { text = "ambient light" },
+  { text = "frequency drift only" },
+]
+
+[[lessons.quiz]]
+prompt = "A key generator protection is:"
+explanation = "Generators need many specialized elements."
+options = [
+  { text = "stator differential and loss-of-field", correct = true },
+  { text = "speed sensing only" },
+  { text = "paint inspection" },
+  { text = "none" },
+]
+
+[[lessons.quiz]]
+prompt = "Large motors are protected against:"
+explanation = "Thermal and unbalance protection."
+options = [
+  { text = "overload, locked-rotor and unbalance", correct = true },
+  { text = "only overvoltage" },
+  { text = "only color" },
+  { text = "nothing" },
+]
+
+[[lessons]]
+title = "Numerical/digital relays & IEC 61850"
+type = "text"
+duration = "11 min"
+body = "06-numerical-digital-relays-iec-61850.md"
+
+[[lessons]]
+title = "Quiz: Numerical/digital relays & IEC 61850"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Numerical relays are based on:"
+explanation = "DSP-based protection with many functions."
+options = [
+  { text = "microprocessors sampling V and I", correct = true },
+  { text = "mechanical discs only" },
+  { text = "fuses" },
+  { text = "analog meters only" },
+]
+
+[[lessons.quiz]]
+prompt = "IEC 61850 standardizes:"
+explanation = "Interoperable substation automation."
+options = [
+  { text = "substation communication and data models", correct = true },
+  { text = "cable colors" },
+  { text = "paint" },
+  { text = "billing" },
+]
+
+[[lessons.quiz]]
+prompt = "A benefit of numerical relays is:"
+explanation = "Rich functionality and diagnostics."
+options = [
+  { text = "multiple functions, self-monitoring and event records", correct = true },
+  { text = "single function only" },
+  { text = "no communication" },
+  { text = "no settings" },
+]
+
+[[lessons]]
+title = "Protection with inverter-based renewables"
+type = "text"
+duration = "11 min"
+body = "08-protection-with-inverter-based-renewables.md"
+
+[[lessons]]
+title = "Quiz: Protection with inverter-based renewables"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Inverter-based resources challenge protection because they:"
+explanation = "Low fault-current contribution confuses overcurrent relays."
+options = [
+  { text = "supply limited, controlled fault current", correct = true },
+  { text = "supply huge fault current" },
+  { text = "supply none ever" },
+  { text = "behave like big machines" },
+]
+
+[[lessons.quiz]]
+prompt = "Traditional overcurrent relays may fail with IBRs because:"
+explanation = "Limited current reduces sensitivity."
+options = [
+  { text = "fault current is barely above load", correct = true },
+  { text = "fault current is enormous" },
+  { text = "there is no current" },
+  { text = "voltage is zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Adapting protection for IBRs may use:"
+explanation = "New methods cope with low fault current."
+options = [
+  { text = "voltage-based or communication-assisted schemes", correct = true },
+  { text = "only fuses" },
+  { text = "no protection" },
+  { text = "color coding" },
+]
+
+[[lessons]]
+title = "Relay-coordination case study"
+type = "text"
+duration = "12 min"
+body = "10-relay-coordination-case-study.md"
+
+[[lessons]]
+title = "Quiz: Relay-coordination case study"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A coordination study produces:"
+explanation = "Settings ensuring selectivity."
+options = [
+  { text = "relay settings that are selective across the network", correct = true },
+  { text = "cable colors" },
+  { text = "a billing report" },
+  { text = "a paint plan" },
+]
+
+[[lessons.quiz]]
+prompt = "Coordination must balance:"
+explanation = "Faster vs more selective."
+options = [
+  { text = "speed against selectivity", correct = true },
+  { text = "color against weight" },
+  { text = "cost against paint" },
+  { text = "nothing" },
+]
+
+[[lessons.quiz]]
+prompt = "Coordination is validated with:"
+explanation = "Curves + fault studies."
+options = [
+  { text = "TCC plots and fault simulations", correct = true },
+  { text = "guesswork" },
+  { text = "a coin flip" },
+  { text = "audio tests" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Distance relays measure:"
+explanation = "V/I ~ distance."
+options = [
+  { text = "impedance to fault", correct = true },
+  { text = "current only" },
+  { text = "voltage only" },
+  { text = "temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Teleprotection uses:"
+explanation = "End-to-end signals."
+options = [
+  { text = "a comms channel", correct = true },
+  { text = "fuses" },
+  { text = "paint" },
+  { text = "nothing" },
+]
+
+[[lessons.quiz]]
+prompt = "Transformer differential handles:"
+explanation = "Inrush blocking."
+options = [
+  { text = "inrush via harmonic restraint", correct = true },
+  { text = "load color" },
+  { text = "light" },
+  { text = "nothing" },
+]
+
+[[lessons.quiz]]
+prompt = "IEC 61850 standardizes:"
+explanation = "Automation standard."
+options = [
+  { text = "substation comms/data", correct = true },
+  { text = "cable color" },
+  { text = "paint" },
+  { text = "billing" },
+]
+
+[[lessons.quiz]]
+prompt = "Inverter-based resources give:"
+explanation = "Challenges overcurrent."
+options = [
+  { text = "limited fault current", correct = true },
+  { text = "huge fault current" },
+  { text = "none" },
+  { text = "machine-like current" },
+]
+
+[[lessons.quiz]]
+prompt = "A coordination study yields:"
+explanation = "Selective settings."
+options = [
+  { text = "selective relay settings", correct = true },
+  { text = "colors" },
+  { text = "billing" },
+  { text = "paint" },
+]

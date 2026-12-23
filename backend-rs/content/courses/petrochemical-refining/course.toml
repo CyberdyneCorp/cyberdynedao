@@ -1,0 +1,467 @@
+title = "Petroleum Refining & Petrochemicals"
+description = "Converting crude oil and gas into fuels and chemical building blocks - distillation, catalytic cracking and reforming, hydroprocessing, and the olefin and aromatic petrochemical chains. Each lesson pairs a direct explanation with a process diagram and a worked balance, yield table or calculation grounded in real refinery practice."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a refinery, fundamentally?"
+explanation = "Refining is separation plus conversion: turn one crude into a slate of products matched to demand."
+options = [
+  { text = "A tank farm that only stores crude oil" },
+  { text = "A chemical plant that separates and rearranges crude oil molecules into fuels and petrochemical feedstocks", correct = true },
+  { text = "A pipeline that transports crude to market" },
+  { text = "A drilling rig that extracts oil from the ground" },
+]
+
+[[lessons.quiz]]
+prompt = "How does this course present each unit?"
+explanation = "Every lesson pairs concept, diagram and a reproducible quantitative example."
+options = [
+  { text = "Pure theory with no numbers" },
+  { text = "A direct explanation, a process diagram, and a worked example such as a mass balance, yield table or calculation", correct = true },
+  { text = "Only vendor brochures" },
+  { text = "Only the history of the oil industry" },
+]
+
+[[lessons]]
+title = "Crude oil composition and characterization"
+type = "text"
+duration = "11 min"
+body = "02-crude-oil-composition-and-characterization.md"
+
+[[lessons]]
+title = "Quiz: Crude oil composition and characterization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a higher API gravity indicate about a crude?"
+explanation = "API = 141.5/SG - 131.5; higher API means lower density, so lighter and usually more valuable."
+options = [
+  { text = "It is heavier and worth less" },
+  { text = "It is lighter and generally more valuable, yielding more light products", correct = true },
+  { text = "It contains more sulfur" },
+  { text = "It has more metals and asphaltenes" },
+]
+
+[[lessons.quiz]]
+prompt = "A crude with 1.8 weight percent sulfur is described as what?"
+explanation = "Below about 0.5 percent sulfur is sweet; higher is sour and costs more to clean up. Sulfur level, not gravity, sets the label."
+options = [
+  { text = "Sweet" },
+  { text = "Sour - it needs more hydroprocessing and trades at a discount", correct = true },
+  { text = "Synthetic" },
+  { text = "Light by definition" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the True Boiling Point (TBP) curve tell a refiner?"
+explanation = "The TBP curve maps how much naphtha, kerosene, diesel and residue the crude can give before conversion."
+options = [
+  { text = "The color of the crude" },
+  { text = "The price of the crude on the exchange" },
+  { text = "The cumulative volume that boils below each temperature - the potential yield of each product cut", correct = true },
+  { text = "The number of wells needed" },
+]
+
+[[lessons]]
+title = "Atmospheric and vacuum distillation"
+type = "text"
+duration = "11 min"
+body = "04-atmospheric-and-vacuum-distillation.md"
+
+[[lessons]]
+title = "Quiz: Atmospheric and vacuum distillation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What physical property does distillation exploit to separate crude?"
+explanation = "Light molecules boil low and rise; heavy molecules boil high and stay down the column."
+options = [
+  { text = "Different colors of the fractions" },
+  { text = "Different boiling points of the hydrocarbons", correct = true },
+  { text = "Different electrical charges" },
+  { text = "Different magnetic susceptibilities" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a vacuum column used for the atmospheric residue instead of just heating it hotter at atmospheric pressure?"
+explanation = "At about 10-40 mmHg the heavy molecules boil at furnace-safe temperatures, avoiding cracking and coking."
+options = [
+  { text = "Vacuum makes the column cheaper to build" },
+  { text = "Lower pressure lowers boiling points, so heavy gas oils vaporize below the temperature at which they would thermally crack (coke)", correct = true },
+  { text = "Vacuum adds hydrogen to the residue" },
+  { text = "Atmospheric residue cannot be heated at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main product of the vacuum unit that feeds the catalytic cracker?"
+explanation = "VGO is the classic FCC feed; vacuum residue goes to coking, asphalt or heavy fuel oil."
+options = [
+  { text = "Light naphtha" },
+  { text = "Vacuum Gas Oil (VGO)", correct = true },
+  { text = "Fuel gas" },
+  { text = "Kerosene" },
+]
+
+[[lessons]]
+title = "Catalytic cracking and reforming"
+type = "text"
+duration = "12 min"
+body = "06-catalytic-cracking-and-reforming.md"
+
+[[lessons]]
+title = "Quiz: Catalytic cracking and reforming"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Fluid Catalytic Cracking (FCC) primarily do?"
+explanation = "FCC is a volume conversion unit: big heavy molecules become gasoline and valuable C3/C4 olefins."
+options = [
+  { text = "Separates crude by boiling point" },
+  { text = "Cracks heavy vacuum gas oil into gasoline and light olefins over a circulating zeolite catalyst", correct = true },
+  { text = "Removes sulfur using hydrogen" },
+  { text = "Compresses natural gas for transport" },
+]
+
+[[lessons.quiz]]
+prompt = "In the FCC, what is the role of the regenerator?"
+explanation = "Coke burn both cleans the catalyst and heat-balances the unit; the catalyst circulates back to the riser."
+options = [
+  { text = "It adds hydrogen to the feed" },
+  { text = "It burns coke off the spent catalyst, restoring activity and supplying heat for the endothermic cracking", correct = true },
+  { text = "It distills the products" },
+  { text = "It cools the catalyst to room temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the two most valuable outputs of catalytic reforming?"
+explanation = "Reforming converts naphtha to aromatics for octane and generates the hydrogen that hydrotreaters need."
+options = [
+  { text = "Asphalt and coke" },
+  { text = "Sulfur and nitrogen" },
+  { text = "High-octane reformate (rich in aromatics) and hydrogen", correct = true },
+  { text = "Water and carbon dioxide" },
+]
+
+[[lessons]]
+title = "Hydrotreating and hydrocracking"
+type = "text"
+duration = "11 min"
+body = "08-hydrotreating-and-hydrocracking.md"
+
+[[lessons]]
+title = "Quiz: Hydrotreating and hydrocracking"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the main purpose of hydrotreating?"
+explanation = "HDS/HDN clean the stream; sulfur leaves as H2S, nitrogen as ammonia, olefins are saturated."
+options = [
+  { text = "To crack heavy feed into gasoline for volume" },
+  { text = "To remove contaminants such as sulfur and nitrogen with hydrogen so streams meet specs and protect downstream catalysts", correct = true },
+  { text = "To compress natural gas" },
+  { text = "To separate crude by boiling point" },
+]
+
+[[lessons.quiz]]
+prompt = "How does hydrocracking differ from FCC in its use of hydrogen?"
+explanation = "Carbon-rejection (FCC, makes coke and olefins) vs hydrogen-addition (hydrocracking, clean saturated products)."
+options = [
+  { text = "Both reject carbon and make coke" },
+  { text = "Hydrocracking adds hydrogen as bonds break (no coke, saturated clean products) while FCC rejects carbon as coke and uses little hydrogen", correct = true },
+  { text = "Hydrocracking uses no catalyst" },
+  { text = "FCC operates at higher hydrogen pressure than hydrocracking" },
+]
+
+[[lessons.quiz]]
+prompt = "Where does the hydrogen sulfide removed during hydrotreating go?"
+explanation = "The Claus process turns H2S into saleable sulfur and keeps emissions within regulation."
+options = [
+  { text = "Straight to the atmosphere" },
+  { text = "Blended into the diesel product" },
+  { text = "To a Claus sulfur plant that recovers elemental sulfur and limits SO2 emissions", correct = true },
+  { text = "Back into the crude tank" },
+]
+
+[[lessons]]
+title = "Alkylation and isomerization"
+type = "text"
+duration = "11 min"
+body = "10-alkylation-and-isomerization.md"
+
+[[lessons]]
+title = "Quiz: Alkylation and isomerization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does alkylation combine to make alkylate?"
+explanation = "Olefin plus isobutane over HF or sulfuric acid gives branched paraffins - high octane, low volatility, no aromatics."
+options = [
+  { text = "Two aromatic rings" },
+  { text = "A light olefin (such as butylene) with isobutane over a strong acid catalyst", correct = true },
+  { text = "Hydrogen and sulfur" },
+  { text = "Methane and steam" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does isomerization of n-pentane raise the octane number?"
+explanation = "n-pentane RON ~62 becomes isopentane RON ~92 by branching alone."
+options = [
+  { text = "It adds sulfur" },
+  { text = "It removes all the carbon" },
+  { text = "It rearranges the straight chain into a branched isomer, and branching raises octane", correct = true },
+  { text = "It turns the paraffin into an aromatic ring" },
+]
+
+[[lessons.quiz]]
+prompt = "Using volume-weighted blending, what is the pool RON of 50 percent reformate at RON 98 and 50 percent alkylate at RON 96?"
+explanation = "0.5*98 + 0.5*96 = 49 + 48 = 97 RON. Linear volume blending is the standard first estimate for octane pooling."
+options = [
+  { text = "94" },
+  { text = "97", correct = true },
+  { text = "100" },
+  { text = "92" },
+]
+
+[[lessons]]
+title = "Petrochemical building blocks (olefins and aromatics)"
+type = "text"
+duration = "12 min"
+body = "12-petrochemical-building-blocks-olefins-and-aromatics.md"
+
+[[lessons]]
+title = "Quiz: Petrochemical building blocks (olefins and aromatics)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which molecules make up the aromatic BTX group?"
+explanation = "BTX = benzene, toluene, xylenes - recovered mainly from reformate and pyrolysis gasoline."
+options = [
+  { text = "Butane, toluene, xenon" },
+  { text = "Benzene, toluene, xylenes", correct = true },
+  { text = "Butadiene, thiophene, xylose" },
+  { text = "Butanol, toluene, xylitol" },
+]
+
+[[lessons.quiz]]
+prompt = "What process is the dominant source of ethylene and propylene?"
+explanation = "The steam cracker is the heart of the olefins industry; lighter feed favors ethylene."
+options = [
+  { text = "Vacuum distillation" },
+  { text = "Steam cracking - heating a hydrocarbon feed with steam to about 800-850 C for a fraction of a second", correct = true },
+  { text = "Alkylation" },
+  { text = "Claus sulfur recovery" },
+]
+
+[[lessons.quiz]]
+prompt = "Para-xylene is the key precursor to which polymer?"
+explanation = "p-xylene -> terephthalic acid -> PET; benzene leads to styrene and nylon precursors instead."
+options = [
+  { text = "Polyethylene" },
+  { text = "PVC" },
+  { text = "PET polyester (bottles and fiber), via terephthalic acid", correct = true },
+  { text = "Nylon" },
+]
+
+[[lessons]]
+title = "Natural gas processing"
+type = "text"
+duration = "11 min"
+body = "14-natural-gas-processing.md"
+
+[[lessons]]
+title = "Quiz: Natural gas processing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the main component of natural gas?"
+explanation = "Natural gas is mostly methane, with heavier NGLs and impurities mixed in."
+options = [
+  { text = "Ethane" },
+  { text = "Methane", correct = true },
+  { text = "Propane" },
+  { text = "Carbon dioxide" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are amine units used early in gas processing?"
+explanation = "Sweetening with MEA/MDEA protects equipment and recovers sulfur; then the gas is dried and NGLs are recovered."
+options = [
+  { text = "To add sulfur to the gas" },
+  { text = "To remove acid gases (H2S and CO2); H2S is toxic and corrosive and feeds the Claus plant, and CO2 has no heating value", correct = true },
+  { text = "To liquefy the methane" },
+  { text = "To crack ethane into ethylene" },
+]
+
+[[lessons.quiz]]
+prompt = "In the raw-gas balance (100 mol) with 6 mol ethane, 3 mol propane and 2 mol butane, how much NGL is recovered per 100 mol?"
+explanation = "NGL = C2 + C3 + C4 = 6 + 3 + 2 = 11 mol; the rest is lean methane-rich pipeline gas."
+options = [
+  { text = "6 mol" },
+  { text = "9 mol" },
+  { text = "11 mol", correct = true },
+  { text = "88 mol" },
+]
+
+[[lessons]]
+title = "Refinery integration and economics"
+type = "text"
+duration = "12 min"
+body = "16-refinery-integration-and-economics.md"
+
+[[lessons]]
+title = "Quiz: Refinery integration and economics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which refinery configuration can convert heavy residue into light products?"
+explanation = "Topping and hydroskimming cannot convert residue; cracking and coking configurations do."
+options = [
+  { text = "Topping - distillation only" },
+  { text = "Hydroskimming - distillation plus reforming and hydrotreating" },
+  { text = "Deep conversion - adds a coker (and cracking) to destroy vacuum residue and maximize light-product yield", correct = true },
+  { text = "A tank farm" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the 3-2-1 crack spread represent?"
+explanation = "It approximates gross refining margin per barrel from a typical product yield."
+options = [
+  { text = "Three refineries sharing two crudes and one pipeline" },
+  { text = "A margin proxy: three barrels of crude yielding two of gasoline and one of distillate, products minus crude cost", correct = true },
+  { text = "The ratio of sulfur to nitrogen in the feed" },
+  { text = "The number of trays in the crude column" },
+]
+
+[[lessons.quiz]]
+prompt = "With crude at 80, gasoline at 110 and distillate at 130 dollars per barrel, what is the 3-2-1 crack spread per barrel of crude?"
+explanation = "(2*110 + 130 - 3*80)/3 = (220 + 130 - 240)/3 = 110/3 = 36.67. Gross margin only; net cash margin subtracts energy and operating costs."
+options = [
+  { text = "Zero" },
+  { text = "About 36.67 dollars per barrel", correct = true },
+  { text = "Exactly 80 dollars per barrel" },
+  { text = "A negative number" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What does API gravity measure and what does a high value mean?"
+explanation = "API = 141.5/SG - 131.5; higher API is lower density, so lighter and usually worth more."
+options = [
+  { text = "Sulfur content; high means sour" },
+  { text = "A density scale; high API means lighter crude, generally more valuable", correct = true },
+  { text = "Viscosity; high means thicker" },
+  { text = "The number of aromatic rings" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a refinery use a vacuum column after atmospheric distillation?"
+explanation = "Vacuum recovers VGO from the atmospheric residue without thermally cracking (coking) it."
+options = [
+  { text = "To add hydrogen to the residue" },
+  { text = "Lower pressure lowers boiling points so heavy gas oils vaporize below their cracking temperature", correct = true },
+  { text = "To sweeten the crude" },
+  { text = "To compress the light gases" },
+]
+
+[[lessons.quiz]]
+prompt = "Which unit cracks heavy vacuum gas oil into gasoline and light olefins over a circulating zeolite catalyst?"
+explanation = "FCC circulates catalyst between riser and regenerator, self-heating by burning its own coke."
+options = [
+  { text = "Catalytic reformer" },
+  { text = "Fluid Catalytic Cracker (FCC)", correct = true },
+  { text = "Amine sweetening unit" },
+  { text = "Vacuum column" },
+]
+
+[[lessons.quiz]]
+prompt = "What two high-value products does catalytic reforming make?"
+explanation = "Reforming upgrades naphtha octane by making aromatics and supplies the refinery's hydrogen."
+options = [
+  { text = "Asphalt and sulfur" },
+  { text = "High-octane reformate (aromatics) and hydrogen", correct = true },
+  { text = "Coke and fuel gas" },
+  { text = "Water and ammonia" },
+]
+
+[[lessons.quiz]]
+prompt = "How does hydrocracking differ from FCC?"
+explanation = "Hydrogen-addition (clean, no coke) vs carbon-rejection (coke, olefins) - complementary conversion routes."
+options = [
+  { text = "Hydrocracking rejects carbon as coke; FCC adds hydrogen" },
+  { text = "Hydrocracking adds hydrogen to make clean saturated products; FCC rejects carbon as coke and makes olefins", correct = true },
+  { text = "They are identical processes" },
+  { text = "Neither uses a catalyst" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does isomerization or alkylation raise gasoline octane?"
+explanation = "Both build branched, clean, low-volatility blendstock; branching is the octane driver."
+options = [
+  { text = "They add sulfur to the blend" },
+  { text = "They produce branched paraffins, and branching raises octane", correct = true },
+  { text = "They remove all hydrogen" },
+  { text = "They increase vapor pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two families are the main petrochemical building blocks?"
+explanation = "Olefins from steam cracking and aromatics from reforming feed nearly all plastics, fibers and solvents."
+options = [
+  { text = "Paraffins and asphaltenes" },
+  { text = "Olefins (ethylene, propylene) and aromatics (BTX)", correct = true },
+  { text = "Sulfur and nitrogen compounds" },
+  { text = "Water and carbon dioxide" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct order of the main natural gas processing steps?"
+explanation = "Sweeten, dry, then chill to recover NGLs; the lean methane meets pipeline spec."
+options = [
+  { text = "NGL recovery, then sweetening, then dehydration" },
+  { text = "Acid gas removal (amine), then dehydration (glycol), then cryogenic NGL recovery", correct = true },
+  { text = "Dehydration first, then cracking, then distillation" },
+  { text = "Coking, then reforming, then blending" },
+]
+
+[[lessons.quiz]]
+prompt = "Para-xylene from the aromatics chain leads primarily to which product?"
+explanation = "p-xylene -> terephthalic acid -> PET for bottles and fiber."
+options = [
+  { text = "Polyethylene" },
+  { text = "PET polyester, via terephthalic acid", correct = true },
+  { text = "PVC" },
+  { text = "Ammonia" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the 3-2-1 crack spread estimate?"
+explanation = "It approximates margin per barrel; net cash margin then subtracts energy and operating costs."
+options = [
+  { text = "The sulfur recovery efficiency" },
+  { text = "A gross refining margin proxy: value of two gasoline and one distillate barrels minus three barrels of crude", correct = true },
+  { text = "The number of distillation trays" },
+  { text = "The API gravity of the crude" },
+]

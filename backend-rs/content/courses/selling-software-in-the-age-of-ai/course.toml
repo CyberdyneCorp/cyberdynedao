@@ -1,0 +1,345 @@
+title = "Surviving & Selling Software in the Age of AI"
+description = "What should you do when the cost of developing software goes to zero? Anchored in Rainer Stropek's TEDx talk 'What to teach when AI writes the code', this course works through the identity shift (coder → developer), the economics of near-free code, what still commands a price — verification, trust, distribution, taste — and concrete strategies for selling software when anyone can generate it."
+level = "Beginner"
+
+[[lessons]]
+title = "Welcome — the question this course answers"
+type = "text"
+duration = "5 min"
+body = "00-welcome-the-question-this-course-answers.md"
+
+[[lessons]]
+title = "Quiz: Welcome — the question this course answers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does near-zero development cost threaten the price of software itself?"
+explanation = "The welcome lesson's premise: software careers were built on scarcity of production, and AI is collapsing exactly that scarcity."
+options = [
+  { text = "Regulators cap prices when production gets cheap" },
+  { text = "When the cost of producing something falls, its selling price follows — unless you're selling something else along with it", correct = true },
+  { text = "Customers stop needing software once AI exists" },
+  { text = "It doesn't — prices are set only by demand" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two questions does this course set out to answer?"
+explanation = "Survival and selling — the human question and the market question — structure everything that follows."
+options = [
+  { text = "Which language to learn next, and which framework will win" },
+  { text = "How to raise venture capital, and how to hire engineers" },
+  { text = "How to survive as a developer whose craft is being automated, and how to sell software when anyone can generate it", correct = true },
+  { text = "Whether AI is conscious, and whether coding is ethical" },
+]
+
+[[lessons]]
+title = "What to teach when AI writes the code (TEDx)"
+type = "video"
+duration = "18 min"
+content_url = "https://www.youtube.com/watch?v=yhGzXULZkEw"
+body = "02-what-to-teach-when-ai-writes-the-code-tedx.md"
+
+[[lessons]]
+title = "Quiz: What to teach when AI writes the code"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What did Stropek realize he had actually been in love with all along?"
+explanation = "That realization is the hinge of the talk: \"I'm not just a coder, I'm a developer.\""
+options = [
+  { text = "Writing syntactically perfect code" },
+  { text = "The prestige of a software career" },
+  { text = "Computer hardware, starting with his Commodore C128" },
+  { text = "Developing things — turning vague thoughts into something real and usable; code was just a tool", correct = true },
+]
+
+[[lessons.quiz]]
+prompt = "Why does Stropek argue coding will survive even when AI is faster?"
+explanation = "Coding teaches precision, logic and patience — and understanding code stays valuable for closing the almost-correct-to-correct gap."
+options = [
+  { text = "For the same reason chess, running and sailing survived engines — efficiency was never the point, experience and training a kind of thinking were", correct = true },
+  { text = "Because AI will be banned from production systems" },
+  { text = "Because models cannot write working programs" },
+  { text = "Because employers will always require it in interviews" },
+]
+
+[[lessons.quiz]]
+prompt = "Working with AI revived a feeling from Stropek's teenage years. Which one?"
+explanation = "As with his first programs on the C128, what mattered was making something happen — AI shortens idea-to-reality, it doesn't remove it."
+options = [
+  { text = "Frustration at tools that constantly break" },
+  { text = "Self-efficacy — the feeling that his ideas can change reality, with the distance from idea to result drastically shortened", correct = true },
+  { text = "Fear of being replaced by better programmers" },
+  { text = "Boredom with repetitive exercises" },
+]
+
+[[lessons]]
+title = "The economics of near-free code"
+type = "text"
+duration = "10 min"
+body = "04-the-economics-of-near-free-code.md"
+
+[[lessons]]
+title = "Quiz: The economics of near-free code"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do generic CRUD apps head toward a price of zero?"
+explanation = "Anything whose whole value is working code inherits the near-zero marginal cost of generating it."
+options = [
+  { text = "Because open source made them illegal to sell" },
+  { text = "Because customers no longer need CRUD functionality" },
+  { text = "Because competition pushes price toward marginal cost, and their entire value is 'it's working code' — now a commodity", correct = true },
+  { text = "Because app stores take too large a cut" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of these is NOT one of the scarce complements the lesson says value migrates to?"
+explanation = "Boilerplate is the input being commoditized; judgment, verification, distribution, trust and data are what stays scarce next to it."
+options = [
+  { text = "Verification and accountability" },
+  { text = "Distribution — reaching the person with the problem" },
+  { text = "Generic boilerplate code", correct = true },
+  { text = "Proprietary data and context" },
+]
+
+[[lessons.quiz]]
+prompt = "The lesson's one-sentence survival strategy is…"
+explanation = "It's the 'commoditize your complement' logic applied from the other side: position yourself where the money lands when code is free."
+options = [
+  { text = "undercut competitors before they undercut you" },
+  { text = "stop selling the thing whose price is going to zero and start owning one of its scarce complements", correct = true },
+  { text = "patent your prompts before others do" },
+  { text = "wait for the AI hype cycle to end" },
+]
+
+[[lessons]]
+title = "What still commands a price"
+type = "text"
+duration = "9 min"
+body = "06-what-still-commands-a-price.md"
+
+[[lessons]]
+title = "Quiz: What still commands a price"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does verification stay expensive when generation is free?"
+explanation = "Accountability — to the customer, the auditor, the regulator — is the direct market value of still understanding code deeply."
+options = [
+  { text = "Verification tools are priced by enterprise vendors" },
+  { text = "'Almost correct' is free but 'actually correct' is not — someone must find what's wrong and sign their name to it, and liability can't be delegated to a model", correct = true },
+  { text = "Because generated code is always completely wrong" },
+  { text = "Because regulators require human-written code" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do distribution and trust get MORE valuable as software supply explodes?"
+explanation = "Abundance devalues production and revalues everything that separates one credible product from a flood of lookalikes."
+options = [
+  { text = "A thousand generated competitors can appear in a weekend — which is exactly why nobody installs software from strangers, so a trusted channel becomes the bottleneck", correct = true },
+  { text = "Advertising prices fall when supply rises" },
+  { text = "They don't — distribution matters less when supply is high" },
+  { text = "Because app marketplaces close to new entrants" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the lesson suggest about 'handmade' software?"
+explanation = "Stropek's line: we may start valuing software that was handmade — not efficient, but intentional. Experience can be the product."
+options = [
+  { text = "It will be forbidden in professional settings" },
+  { text = "It is always higher quality than generated software" },
+  { text = "Like handmade goods, it may command a premium precisely because it is intentional rather than efficient", correct = true },
+  { text = "It only matters for retro computing hobbyists" },
+]
+
+[[lessons]]
+title = "How to sell software when anyone can generate it"
+type = "text"
+duration = "10 min"
+body = "08-how-to-sell-software-when-anyone-can-generate-it.md"
+
+[[lessons]]
+title = "Quiz: How to sell software when anyone can generate it"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "'Sell outcomes, not artifacts' means pricing…"
+explanation = "Nobody ever wanted code; when delivery gets cheap, charging for the outcome turns AI from a threat into your cost advantage."
+options = [
+  { text = "per line of code delivered" },
+  { text = "per hour of AI compute consumed" },
+  { text = "the result the customer actually wants — collected invoices, resolved tickets — so cheap production becomes your margin", correct = true },
+  { text = "a flat fee for the source-code handover" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does owning the workflow (system of record) protect you when features are trivially regenerable?"
+explanation = "A feature is an afternoon of generation; accumulated state and habit are not."
+options = [
+  { text = "Because copyright prevents anyone from rebuilding features" },
+  { text = "Because the customer's data, history, integrations and habits live in your product — 'I could rebuild this' stops mattering", correct = true },
+  { text = "Because workflows can't be expressed in code" },
+  { text = "Because enterprises never switch vendors for any reason" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of the following is listed as an ANTI-strategy — something that no longer works?"
+explanation = "Hourly code production prices exactly the thing whose cost is going to zero — along with feature-count competition and 'like X but cheaper'."
+options = [
+  { text = "Selling verification, audits and SLAs" },
+  { text = "Value-based pricing on outcomes" },
+  { text = "Depth in one niche workflow" },
+  { text = "Billing by the hour for code production", correct = true },
+]
+
+[[lessons]]
+title = "Your layer above — a survival worksheet"
+type = "text"
+duration = "8 min"
+body = "10-your-layer-above-a-survival-worksheet.md"
+
+[[lessons]]
+title = "Quiz: Your layer above — a survival worksheet"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the FIRST step of the survival worksheet?"
+explanation = "The carpenter loved shaping ideas into objects, not sandpaper — the worksheet starts by naming your equivalent."
+options = [
+  { text = "Pick the fastest-growing AI tool and master it" },
+  { text = "Separate what you loved from what you did — list what you'd miss if AI did all your typing; that list is your essence", correct = true },
+  { text = "Rewrite your CV around prompt engineering" },
+  { text = "Choose a scarce complement at random and commit" },
+]
+
+[[lessons.quiz]]
+prompt = "Why keep one 'handmade' coding practice even when AI is faster?"
+explanation = "Chess survived engines; hand-coding survives generation as training and as experience — and it underwrites the verification skill that still commands a price."
+options = [
+  { text = "To pass whiteboard interviews" },
+  { text = "Because generated code is never trustworthy" },
+  { text = "It maintains the mental models that make you a credible verifier — and the joy was the point", correct = true },
+  { text = "To keep your typing speed high" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "8 min"
+
+[[lessons.quiz]]
+prompt = "What is the central thesis of Stropek's TEDx talk?"
+explanation = "Syntax is no longer the bottleneck — expressing precise intent (descriptions, constraints, examples, tests of intent) is the skill that now programs the machine."
+options = [
+  { text = "AI will eliminate the need to learn programming at all" },
+  { text = "The new programming language is clarity", correct = true },
+  { text = "Developers should refuse to adopt AI tools" },
+  { text = "Only low-level systems programming will survive" },
+]
+
+[[lessons.quiz]]
+prompt = "In the carpenter metaphor, what exactly is lost when the robot takes over the work?"
+explanation = "The robot matches the result. What disappears is the experience of the craft — which is why Stropek calls developers' resistance grief, not fear of technology."
+options = [
+  { text = "The quality of the finished furniture" },
+  { text = "The carpenter's income, permanently" },
+  { text = "The process — the part of the craft the carpenter loved", correct = true },
+  { text = "Nothing; the metaphor argues nothing is lost" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does Stropek say programmers are 'the canary in the coal mine'?"
+explanation = "Designers, writers, lawyers, accountants and doctors are entering the same emotional journey; programming just got there first."
+options = [
+  { text = "Programming jobs are the only ones AI threatens" },
+  { text = "Programming is the first profession forced through the denial → fear → grief → redefinition arc that other knowledge work will follow", correct = true },
+  { text = "Programmers detect AI bugs before anyone else" },
+  { text = "Coding bootcamps collapsed before other schools" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the talk frame AI relative to programming languages?"
+explanation = "\"It doesn't replace what I do. It changes the level at which I do it… The goals I aim for are bigger now.\""
+options = [
+  { text = "As a replacement that makes developers obsolete" },
+  { text = "As a passing fad like earlier no-code tools" },
+  { text = "As the next abstraction layer — like languages freed us from machine code, it changes the level you work at and expands your reach", correct = true },
+  { text = "As a tool useful only for prototyping" },
+]
+
+[[lessons.quiz]]
+prompt = "Per the talk, why do people who deeply understand code stay valuable even when AI writes most of it?"
+explanation = "AI's error rate falls but never reaches zero, and correctness is where the value (and the liability) concentrates."
+options = [
+  { text = "They can type faster than the model can generate" },
+  { text = "The last few percent between almost correct and actually correct are expensive — someone must debug, verify, and close that gap", correct = true },
+  { text = "Regulation will ban generated code in most industries" },
+  { text = "Models cannot produce working code without supervision" },
+]
+
+[[lessons.quiz]]
+prompt = "When the marginal cost of producing generic code falls toward zero, what does basic economics predict?"
+explanation = "Competition pushes price toward marginal cost, so value must be captured in scarce complements instead of in the code itself."
+options = [
+  { text = "The price of generic code falls with it", correct = true },
+  { text = "The price of generic code rises due to higher demand" },
+  { text = "Salaries for writing generic code rise" },
+  { text = "Nothing changes as long as demand is stable" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Jevons paradox suggest about total demand for software as building it gets dramatically cheaper?"
+explanation = "Like efficient steam engines increasing coal consumption: cheaper software multiplies the uses people find for it, exploding the number of niches worth serving."
+options = [
+  { text = "Demand shrinks because existing software gets reused" },
+  { text = "Demand expands — cheap production makes software viable for countless problems that never justified a developer before", correct = true },
+  { text = "Demand stays constant while prices fall" },
+  { text = "Demand moves entirely to hardware" },
+]
+
+[[lessons.quiz]]
+prompt = "'Commoditize your complement' applied to the age of AI means…"
+explanation = "Money migrates to whatever stays scarce next to the free input. If code is free, sell what code is useless without."
+options = [
+  { text = "give your own product away and hope for donations" },
+  { text = "when code becomes the free commodity, position yourself to own a scarce complement — distribution, trust, data, verification, judgment", correct = true },
+  { text = "sell the same commodity cheaper than competitors" },
+  { text = "bundle unrelated products together" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pricing approach does the course recommend when your production costs approach zero?"
+explanation = "Sell outcomes, not artifacts: near-zero production cost becomes your margin, and underpricing signals a non-serious product."
+options = [
+  { text = "Bill by the hour for generation time" },
+  { text = "Price slightly above compute cost to stay competitive" },
+  { text = "Value-based pricing on the outcome delivered — customers pay for judgment and results, not compute", correct = true },
+  { text = "Free forever, monetized by ads" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does 'shipping fast' stop being a moat, and what replaces it?"
+explanation = "When a thousand competitors can appear in a weekend, reaching people who trust you is what can't be generated."
+options = [
+  { text = "Everyone ships fast when generation is cheap; distribution and trust — audience, channels, brand, reference customers — become the scarce advantage", correct = true },
+  { text = "Speed still wins; nothing replaces it" },
+  { text = "Patents replace speed as the primary moat" },
+  { text = "Only venture funding determines winners now" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the 'layer above' exercise from the final lesson?"
+explanation = "The answer to automation grief is not fighting the tool but naming the essence of your work above the artifact — then retraining the clarity muscle that operates every layer below it."
+options = [
+  { text = "Learning the next programming framework before it's popular" },
+  { text = "Redefining your identity around the value that survives generation — 'I'm not just a coder, I'm a developer' — and investing in a scarce complement near your strengths", correct = true },
+  { text = "Moving from engineering into management" },
+  { text = "Automating your own job before someone else does" },
+]

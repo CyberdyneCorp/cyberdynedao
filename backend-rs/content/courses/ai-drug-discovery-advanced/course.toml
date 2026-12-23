@@ -1,0 +1,314 @@
+title = "AI-Driven Drug Discovery — Advanced"
+description = "State of the art and applied. Generative molecular design, foundation models and self-supervised pretraining, structure prediction (AlphaFold), active learning loops, multi-objective optimization, and the self-driving lab that ties prediction, generation and experiment together."
+level = "Advanced"
+
+[[lessons]]
+title = "Generative molecular design"
+type = "text"
+duration = "13 min"
+body = "00-generative-molecular-design.md"
+
+[[lessons]]
+title = "Quiz: Generative molecular design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What advantage does SELFIES have over raw SMILES for generation?"
+explanation = "SELFIES is constructed so all strings are valid molecules."
+options = [
+  { text = "every SELFIES string decodes to a valid molecule", correct = true },
+  { text = "it is shorter than SMILES always" },
+  { text = "it encodes the 3D structure exactly" },
+  { text = "it stores the patent number" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must generators be constrained by synthetic accessibility?"
+explanation = "Without SA constraints, optimizers find unsynthesizable molecules."
+options = [
+  { text = "to avoid proposing molecules no one can make", correct = true },
+  { text = "to make training slower" },
+  { text = "to lower molecular weight always" },
+  { text = "to remove all rings" },
+]
+
+[[lessons.quiz]]
+prompt = "What is reward hacking in generative design?"
+explanation = "Generators can find adversarial molecules that fool a weak oracle."
+options = [
+  { text = "the model exploits flaws in the property oracle off-distribution", correct = true },
+  { text = "the model trains too slowly" },
+  { text = "the assay measures the wrong target" },
+  { text = "the scaffold is too small" },
+]
+
+[[lessons]]
+title = "Foundation models and self-supervised pretraining"
+type = "text"
+duration = "13 min"
+body = "02-foundation-models-and-self-supervised-pretraining.md"
+
+[[lessons]]
+title = "Quiz: Foundation models and self-supervised pretraining"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does self-supervised pretraining exploit?"
+explanation = "Pretraining uses hundreds of millions of unlabeled molecules."
+options = [
+  { text = "vast unlabeled molecular data", correct = true },
+  { text = "only labeled clinical outcomes" },
+  { text = "a single curated assay" },
+  { text = "the patent database alone" },
+]
+
+[[lessons.quiz]]
+prompt = "Where does pretraining help most?"
+explanation = "Transfer learning matters most where labeled data is scarce."
+options = [
+  { text = "in the low-data labeled regime", correct = true },
+  { text = "only when millions of labels exist" },
+  { text = "never; it always hurts" },
+  { text = "only for protein folding" },
+]
+
+[[lessons.quiz]]
+prompt = "A pretext task like masked-atom prediction is an example of what?"
+explanation = "Masking and predicting parts of the input is self-supervision."
+options = [
+  { text = "self-supervised learning", correct = true },
+  { text = "supervised regression on IC50" },
+  { text = "reinforcement learning on assays" },
+  { text = "docking" },
+]
+
+[[lessons]]
+title = "Structure prediction and structure-based AI"
+type = "text"
+duration = "13 min"
+body = "04-structure-prediction-and-structure-based-ai.md"
+
+[[lessons]]
+title = "Quiz: Structure prediction and structure-based AI"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does AlphaFold predict?"
+explanation = "AlphaFold predicts 3D protein structure from amino-acid sequence."
+options = [
+  { text = "protein 3D structure from sequence", correct = true },
+  { text = "the IC50 of a ligand" },
+  { text = "the patent expiry date" },
+  { text = "the clinical trial result" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the pLDDT score report?"
+explanation = "pLDDT (0-100) is a per-residue confidence measure."
+options = [
+  { text = "per-residue confidence of the predicted structure", correct = true },
+  { text = "the binding affinity" },
+  { text = "the molecular weight" },
+  { text = "the assay noise" },
+]
+
+[[lessons.quiz]]
+prompt = "Why treat a predicted protein-ligand complex cautiously?"
+explanation = "Predicted structures are hypotheses needing experimental validation."
+options = [
+  { text = "a high-confidence backbone can still have a misplaced side chain", correct = true },
+  { text = "predictions are always perfect" },
+  { text = "structures are irrelevant to docking" },
+  { text = "ligands never bind proteins" },
+]
+
+[[lessons]]
+title = "Active learning and Bayesian optimization"
+type = "text"
+duration = "13 min"
+body = "06-active-learning-and-bayesian-optimization.md"
+
+[[lessons]]
+title = "Quiz: Active learning and Bayesian optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an active learning loop do?"
+explanation = "It iterates predict-propose-test-retrain to learn from few experiments."
+options = [
+  { text = "proposes the next experiments, then retrains on results", correct = true },
+  { text = "trains once and never updates" },
+  { text = "ignores model uncertainty" },
+  { text = "only runs after approval" },
+]
+
+[[lessons.quiz]]
+prompt = "An acquisition function balances which two goals?"
+explanation = "It trades testing the predicted-best against testing uncertain regions."
+options = [
+  { text = "exploitation and exploration", correct = true },
+  { text = "synthesis and excretion" },
+  { text = "absorption and toxicity" },
+  { text = "price and weight" },
+]
+
+[[lessons.quiz]]
+prompt = "In the UCB acquisition mu(x) + k*sigma(x), what does sigma represent?"
+explanation = "sigma is the predictive uncertainty driving exploration."
+options = [
+  { text = "model uncertainty at x", correct = true },
+  { text = "the molecular weight" },
+  { text = "the assay temperature" },
+  { text = "the number of atoms" },
+]
+
+[[lessons]]
+title = "Multi-objective optimization and the design funnel"
+type = "text"
+duration = "12 min"
+body = "08-multi-objective-optimization-and-the-design-funnel.md"
+
+[[lessons]]
+title = "Quiz: Multi-objective optimization and the design funnel"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is there no single best molecule across many objectives?"
+explanation = "Conflicting goals produce a Pareto front of non-dominated options."
+options = [
+  { text = "objectives conflict, yielding a set of trade-offs", correct = true },
+  { text = "all objectives are identical" },
+  { text = "objectives never matter" },
+  { text = "only potency is ever measured" },
+]
+
+[[lessons.quiz]]
+prompt = "A molecule is Pareto-optimal when what holds?"
+explanation = "Pareto-optimal means non-dominated across all objectives."
+options = [
+  { text = "no other molecule is better on every objective", correct = true },
+  { text = "it is the heaviest molecule" },
+  { text = "it has the most rings" },
+  { text = "it is cheapest to make" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use a geometric-mean desirability function?"
+explanation = "The product form penalizes any property scoring zero."
+options = [
+  { text = "any single zero kills the candidate, enforcing balance", correct = true },
+  { text = "it ignores poor properties" },
+  { text = "it maximizes one property only" },
+  { text = "it removes the need for models" },
+]
+
+[[lessons]]
+title = "The modern stack: self-driving labs and the AI loop"
+type = "text"
+duration = "13 min"
+body = "10-the-modern-stack-self-driving-labs-and-the-ai-loop.md"
+
+[[lessons]]
+title = "Quiz: The modern stack: self-driving labs and the AI loop"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the DMTA loop stand for?"
+explanation = "The closed loop is Design-Make-Test-Analyze."
+options = [
+  { text = "Design, Make, Test, Analyze", correct = true },
+  { text = "Dock, Model, Train, Approve" },
+  { text = "Data, Metric, Test, Average" },
+  { text = "Dose, Measure, Titrate, Adjust" },
+]
+
+[[lessons.quiz]]
+prompt = "What becomes the binding constraint as a DMTA loop matures?"
+explanation = "Gains shrink each cycle, so cost per cycle dominates."
+options = [
+  { text = "the cost per cycle as gains diminish", correct = true },
+  { text = "the number of letters in SMILES" },
+  { text = "the color of the compounds" },
+  { text = "the patent font" },
+]
+
+[[lessons.quiz]]
+prompt = "Which remains a hard, unsolved challenge for AI in discovery?"
+explanation = "Whether a target drives disease, off-distribution skill, and calibrated trust remain hard."
+options = [
+  { text = "causality, generalization and trust", correct = true },
+  { text = "converting SMILES to text" },
+  { text = "computing molecular weight" },
+  { text = "counting rings" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is a key risk of optimizing molecules against a learned property oracle?"
+explanation = "Generators exploit oracle weaknesses; constrain by SA and validity."
+options = [
+  { text = "reward hacking into unsynthesizable molecules", correct = true },
+  { text = "the oracle becomes too accurate" },
+  { text = "molecules become too easy to make" },
+  { text = "no molecules are produced" },
+]
+
+[[lessons.quiz]]
+prompt = "Self-supervised pretraining is most valuable when what is true?"
+explanation = "Transfer learning shines in the low-label regime."
+options = [
+  { text = "labeled data is scarce", correct = true },
+  { text = "labeled data is unlimited" },
+  { text = "no molecules exist" },
+  { text = "the target is unknown" },
+]
+
+[[lessons.quiz]]
+prompt = "AlphaFold's pLDDT tells you what?"
+explanation = "pLDDT is per-residue prediction confidence."
+options = [
+  { text = "how confident the structure prediction is per residue", correct = true },
+  { text = "the binding affinity" },
+  { text = "the clinical phase" },
+  { text = "the synthetic accessibility" },
+]
+
+[[lessons.quiz]]
+prompt = "Active learning aims to do what?"
+explanation = "It selects the most informative experiments each round."
+options = [
+  { text = "reach a good candidate in fewer experiments", correct = true },
+  { text = "avoid building any model" },
+  { text = "test every molecule exhaustively" },
+  { text = "ignore uncertainty" },
+]
+
+[[lessons.quiz]]
+prompt = "The Pareto front represents what?"
+explanation = "No point on it is beaten on every objective at once."
+options = [
+  { text = "the set of non-dominated trade-offs across objectives", correct = true },
+  { text = "the single optimal molecule" },
+  { text = "the cheapest synthesis route" },
+  { text = "the largest molecule" },
+]
+
+[[lessons.quiz]]
+prompt = "The modern self-driving lab closes which loop?"
+explanation = "It automates the full DMTA cycle, retraining each turn."
+options = [
+  { text = "Design-Make-Test-Analyze", correct = true },
+  { text = "only Design" },
+  { text = "only Test" },
+  { text = "approval and marketing" },
+]

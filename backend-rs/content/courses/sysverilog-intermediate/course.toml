@@ -1,0 +1,172 @@
+title = "SystemVerilog for Digital Design -- Intermediate: FSMs, Datapaths & Memory"
+description = "Build the datapath blocks of a CPU in SystemVerilog: finite-state machines in the clean two-process style, a register file with two read ports and one write port, an ALU with zero/carry/overflow flags, and inferring on-chip RAM and ROM -- with state diagrams, datapath schematics, and synthesizable RTL throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Finite state machines in SystemVerilog"
+type = "text"
+duration = "13 min"
+body = "00-finite-state-machines-in-systemverilog.md"
+
+[[lessons]]
+title = "Quiz: Finite state machines in SystemVerilog"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the two-process FSM style, what does the always_ff block do?"
+explanation = "The sequential block just registers the state; a separate always_comb computes next-state and outputs."
+options = [
+  { text = "Computes the next state and outputs" },
+  { text = "Holds the current state, updating it on the clock edge", correct = true },
+  { text = "Both next-state and output logic" },
+  { text = "Nothing -- it is optional" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a Moore output differ from a Mealy output?"
+explanation = "Moore outputs are a function of state alone (glitch-free, one cycle latency); Mealy outputs also depend on inputs."
+options = [
+  { text = "Moore depends on state only; Mealy on state and inputs", correct = true },
+  { text = "Moore is asynchronous; Mealy is clocked" },
+  { text = "Moore needs no reset" },
+  { text = "They are the same thing" },
+]
+
+[[lessons]]
+title = "Building a register file"
+type = "text"
+duration = "12 min"
+body = "02-building-a-register-file.md"
+
+[[lessons]]
+title = "Quiz: Building a register file"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a '2R1W' register file provide?"
+explanation = "A classic RISC register file reads two operands and writes one result per cycle: two read ports, one write port."
+options = [
+  { text = "Two write ports and one read port" },
+  { text = "Two read ports and one write port", correct = true },
+  { text = "One combined read/write port" },
+  { text = "Two of everything" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is register x0 handled specially on read?"
+explanation = "In RISC-V/MIPS x0 always reads as zero regardless of any write, so the read port forces 0 for address 0."
+options = [
+  { text = "It is the fastest register" },
+  { text = "It is hardwired to zero, so reads must return 0", correct = true },
+  { text = "It stores the program counter" },
+  { text = "It cannot be read" },
+]
+
+[[lessons]]
+title = "An ALU with status flags"
+type = "text"
+duration = "12 min"
+body = "04-an-alu-with-status-flags.md"
+
+[[lessons]]
+title = "Quiz: An ALU with status flags"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between the Carry and oVerflow flags?"
+explanation = "Carry flags unsigned wrap/borrow; overflow flags signed wrap. They are independent because they describe different number interpretations."
+options = [
+  { text = "Carry is signed overflow; overflow is unsigned" },
+  { text = "Carry is the unsigned out-of-range signal; overflow is the signed one", correct = true },
+  { text = "They always have the same value" },
+  { text = "Carry is for subtraction only" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the Zero flag computed from the ALU result y?"
+explanation = "Zero is set when every bit of the result is 0; branches like beq use it."
+options = [
+  { text = "y[0] == 1" },
+  { text = "y == '0 (all bits zero)", correct = true },
+  { text = "y[W-1] == 1" },
+  { text = "The carry-out is 1" },
+]
+
+[[lessons]]
+title = "Inferring memory: RAM and ROM"
+type = "text"
+duration = "12 min"
+body = "06-inferring-memory-ram-and-rom.md"
+
+[[lessons]]
+title = "Quiz: Inferring memory: RAM and ROM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What RTL feature makes the tool infer a block RAM instead of flip-flops?"
+explanation = "A clocked read matches the block-RAM template; an asynchronous read tends to map to LUT/flip-flop memory instead."
+options = [
+  { text = "A combinational (asynchronous) read" },
+  { text = "A registered (clocked) read", correct = true },
+  { text = "Using the 'reg' keyword" },
+  { text = "A large initial block" },
+]
+
+[[lessons.quiz]]
+prompt = "How is a ROM's contents typically initialized in synthesizable RTL?"
+explanation = "$readmemh/$readmemb in an initial block loads ROM contents at time 0, which synthesis honors for FPGA memory init."
+options = [
+  { text = "With a runtime for-loop" },
+  { text = "With an initial block, e.g. $readmemh of a hex file", correct = true },
+  { text = "By writing every location at reset" },
+  { text = "It cannot be initialized" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Why name FSM states with a typedef enum?"
+explanation = "An enum gives states names in waveforms and lets the compiler check you never assign an undefined state."
+options = [
+  { text = "It makes the circuit faster" },
+  { text = "Readable waveforms and the tool can catch illegal-state assignments", correct = true },
+  { text = "It is required by SystemVerilog" },
+  { text = "It reduces the number of flip-flops to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "A pipeline reads a register the same cycle it is being written. What must you decide?"
+explanation = "Same-cycle write/read needs an explicit policy (and often a bypass) so the reader gets the intended value."
+options = [
+  { text = "Whether the read sees the old or the newly written value", correct = true },
+  { text = "Which clock edge to use" },
+  { text = "How many read ports to add" },
+  { text = "Whether to use a ROM" },
+]
+
+[[lessons.quiz]]
+prompt = "Set-less-than (slt) on signed operands should use which comparison?"
+explanation = "Signed slt must compare with signed semantics; otherwise negative numbers (high bit set) look large."
+options = [
+  { text = "a < b on the raw bits" },
+  { text = "$signed(a) < $signed(b)", correct = true },
+  { text = "a == b" },
+  { text = "$unsigned(a) < $unsigned(b)" },
+]
+
+[[lessons.quiz]]
+prompt = "Why copy a vendor's exact memory inference template?"
+explanation = "Inference is pattern-matched; deviating from the template can drop you to flip-flop memory and miss timing."
+options = [
+  { text = "It is shorter to type" },
+  { text = "Small deviations can cost the block RAM and wreck timing", correct = true },
+  { text = "Templates are legally required" },
+  { text = "It changes the data width automatically" },
+]

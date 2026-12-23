@@ -1,0 +1,304 @@
+title = "RF & Communication Systems -- Basics"
+description = "Analog communications from the ground up: the transmitter/channel/receiver model, bandwidth and the decibel, signal-to-noise ratio, amplitude modulation and its sidebands, frequency and phase modulation, sampling/quantization/PCM, and noise - with side-by-side MATLAB and Python, interactive plots, and a runnable AM/FM modulation lab."
+level = "Beginner"
+
+[[lessons]]
+title = "Communication system overview"
+type = "text"
+duration = "11 min"
+body = "00-communication-system-overview.md"
+
+[[lessons]]
+title = "Quiz: Communication system overview"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the three boxes in the universal communication system chain?"
+explanation = "Every communication system is the same three-box chain: transmitter, channel, receiver."
+options = [
+  { text = "source, sink, and amplifier" },
+  { text = "transmitter, channel, and receiver", correct = true },
+  { text = "modulator, antenna, and speaker" },
+  { text = "encoder, decoder, and filter" },
+]
+
+[[lessons.quiz]]
+prompt = "A power gain of 10 times expressed in decibels is approximately what?"
+explanation = "G_dB = 10 log10(Pout/Pin), so a 10x power ratio is +10 dB; a 2x ratio is about +3 dB."
+options = [
+  { text = "+3 dB" },
+  { text = "+20 dB" },
+  { text = "+10 dB", correct = true },
+  { text = "-10 dB" },
+]
+
+[[lessons.quiz]]
+prompt = "Signal quality is fundamentally set by which quantity?"
+explanation = "Quality is set not by raw signal strength but by signal relative to noise, the SNR."
+options = [
+  { text = "raw transmitted power alone" },
+  { text = "the signal power relative to noise (SNR)", correct = true },
+  { text = "the carrier frequency" },
+  { text = "the length of the channel" },
+]
+
+[[lessons]]
+title = "Amplitude modulation (AM)"
+type = "text"
+duration = "12 min"
+body = "02-amplitude-modulation-am.md"
+
+[[lessons]]
+title = "Quiz: Amplitude modulation (AM)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In AM, what does the message signal vary on the carrier?"
+explanation = "Amplitude modulation lets the message vary the carrier amplitude via (1 + m x(t))."
+options = [
+  { text = "the carrier amplitude", correct = true },
+  { text = "the carrier frequency" },
+  { text = "the carrier phase" },
+  { text = "the carrier bandwidth" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens when the AM modulation index m exceeds 1?"
+explanation = "Past m = 1 the signal over-modulates: the envelope clips and a simple detector recovers garbage."
+options = [
+  { text = "the signal disappears entirely" },
+  { text = "the carrier frequency doubles" },
+  { text = "the signal over-modulates and the envelope distorts", correct = true },
+  { text = "the bandwidth shrinks to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "A message of bandwidth B placed on an AM carrier occupies how much bandwidth?"
+explanation = "The carrier times a tone produces fc +/- fm, the two sidebands, so a message of bandwidth B occupies 2B."
+options = [
+  { text = "B" },
+  { text = "2B around the carrier", correct = true },
+  { text = "B/2" },
+  { text = "4B" },
+]
+
+[[lessons]]
+title = "Frequency & phase modulation (FM/PM)"
+type = "text"
+duration = "12 min"
+body = "04-frequency-phase-modulation-fm-pm.md"
+
+[[lessons]]
+title = "Quiz: Frequency & phase modulation (FM/PM)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does FM sound hiss-free where AM crackles?"
+explanation = "Angle modulation encodes the message in phase or frequency, so a receiver can clip and limit out amplitude noise."
+options = [
+  { text = "FM uses a higher carrier frequency" },
+  { text = "noise adds to amplitude, which a limiter can clip away in FM", correct = true },
+  { text = "FM requires no carrier at all" },
+  { text = "FM uses less bandwidth than AM" },
+]
+
+[[lessons.quiz]]
+prompt = "In frequency modulation, what follows the message signal?"
+explanation = "In FM the instantaneous frequency f(t) = fc + kf x(t) follows the message, so phase is its integral."
+options = [
+  { text = "the carrier amplitude" },
+  { text = "the instantaneous frequency", correct = true },
+  { text = "the carrier power" },
+  { text = "the sampling rate" },
+]
+
+[[lessons.quiz]]
+prompt = "Carson's rule estimates FM bandwidth as which expression?"
+explanation = "Carson's rule: B is about 2(delta f + fm), using peak deviation and the highest message frequency."
+options = [
+  { text = "B = 2(delta f + fm)", correct = true },
+  { text = "B = delta f + fm" },
+  { text = "B = 2 fm" },
+  { text = "B = delta f / fm" },
+]
+
+[[lessons]]
+title = "Sampling, quantization & PCM"
+type = "text"
+duration = "12 min"
+body = "06-sampling-quantization-pcm.md"
+
+[[lessons]]
+title = "Quiz: Sampling, quantization & PCM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Nyquist-Shannon theorem requires the sample rate fs to satisfy what condition?"
+explanation = "You can perfectly reconstruct a signal of bandwidth B if fs > 2B; otherwise aliasing occurs."
+options = [
+  { text = "fs > B" },
+  { text = "fs > 2B", correct = true },
+  { text = "fs < B/2" },
+  { text = "fs = B" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how much does quantization SNR improve per added bit of resolution?"
+explanation = "SNR_dB is about 6.02 n + 1.76, so the SNR climbs about 6 dB per bit."
+options = [
+  { text = "about 1 dB per bit" },
+  { text = "about 3 dB per bit" },
+  { text = "about 6 dB per bit", correct = true },
+  { text = "about 20 dB per bit" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the three steps to digitize an analog signal in PCM?"
+explanation = "PCM samples in time, quantizes in amplitude, then codes each level into a binary word."
+options = [
+  { text = "sample, quantize, and code into bits", correct = true },
+  { text = "modulate, amplify, and filter" },
+  { text = "encode, interleave, and transmit" },
+  { text = "mix, integrate, and detect" },
+]
+
+[[lessons]]
+title = "Noise & SNR"
+type = "text"
+duration = "11 min"
+body = "08-noise-snr.md"
+
+[[lessons]]
+title = "Quiz: Noise & SNR"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Thermal (Johnson-Nyquist) noise power is given by which formula?"
+explanation = "Any resistor at temperature T generates noise power Pn = kB T B, proportional to bandwidth."
+options = [
+  { text = "Pn = kB T B", correct = true },
+  { text = "Pn = kB / (T B)" },
+  { text = "Pn = T B / kB" },
+  { text = "Pn = kB T / B" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the receiver front-end low-noise amplifier (LNA) matter most?"
+explanation = "Friis' noise formula shows the first stage dominates, so the front-end LNA matters most."
+options = [
+  { text = "it consumes the most power" },
+  { text = "by Friis' formula the first stage dominates the cascaded noise figure", correct = true },
+  { text = "it sets the carrier frequency" },
+  { text = "it is the only stage that adds gain" },
+]
+
+[[lessons.quiz]]
+prompt = "For digital links, lowering the bit-error rate (BER) is achieved by raising which figure of merit?"
+explanation = "Higher Eb/N0 means a lower BER, with a steep waterfall relationship."
+options = [
+  { text = "the carrier frequency" },
+  { text = "Eb/N0, energy per bit over noise density", correct = true },
+  { text = "the modulation index m" },
+  { text = "the sample rate fs" },
+]
+
+[[lessons]]
+title = "Lab: AM/FM modulate a tone & plot the spectrum"
+type = "code"
+duration = "13 min"
+body = "10-lab-am-fm-modulate-a-tone-plot-the-spectrum.md"
+
+[[lessons]]
+title = "Quiz: Lab: AM/FM modulate a tone & plot the spectrum"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how is the FM signal's instantaneous phase computed from the message?"
+explanation = "The FM phase is 2 pi fc t + 2 pi kf cumsum(msg)/fs, the integral of the message."
+options = [
+  { text = "by differentiating the message" },
+  { text = "by the cumulative sum (integral) of the message", correct = true },
+  { text = "by squaring the message" },
+  { text = "by taking the FFT of the message" },
+]
+
+[[lessons.quiz]]
+prompt = "What tool does the lab use to view the AM and FM spectra?"
+explanation = "Single-sided magnitude spectra are computed via np.fft.rfft and np.fft.rfftfreq."
+options = [
+  { text = "the FFT (np.fft.rfft)", correct = true },
+  { text = "a Hilbert transform" },
+  { text = "an envelope detector" },
+  { text = "a phase-locked loop" },
+]
+
+[[lessons.quiz]]
+prompt = "When you raise kf to 8000 in the lab, what happens to the FM spectrum?"
+explanation = "Raising kf widens the FM spectrum, illustrating Carson's rule that bandwidth grows with deviation."
+options = [
+  { text = "it narrows to a single line" },
+  { text = "it spreads much wider, per Carson's rule", correct = true },
+  { text = "it disappears below the noise floor" },
+  { text = "it shifts down to baseband" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which resource is described as the most precious and finite in a communication system?"
+explanation = "Bandwidth is finite and shared, so every system fights to send more bits in less of it."
+options = [
+  { text = "transmit power" },
+  { text = "bandwidth", correct = true },
+  { text = "antenna size" },
+  { text = "carrier amplitude" },
+]
+
+[[lessons.quiz]]
+prompt = "Which modulation scheme is most robust against amplitude noise?"
+explanation = "Angle modulation like FM encodes the message in frequency, so amplitude noise can be limited away."
+options = [
+  { text = "amplitude modulation (AM)" },
+  { text = "frequency modulation (FM)", correct = true },
+  { text = "on-off keying" },
+  { text = "envelope-detected AM" },
+]
+
+[[lessons.quiz]]
+prompt = "An audio CD samples at 44.1 kHz primarily because of which principle?"
+explanation = "44.1 kHz is above 2 x 20 kHz, satisfying fs > 2B to avoid aliasing."
+options = [
+  { text = "Carson's rule" },
+  { text = "Friis' noise formula" },
+  { text = "the Nyquist rate must exceed twice the 20 kHz audio bandwidth", correct = true },
+  { text = "the decibel scale" },
+]
+
+[[lessons.quiz]]
+prompt = "Decibels are useful in a signal chain mainly because they let you do what?"
+explanation = "Decibels turn multiply/divide into add/subtract, so a whole signal chain is just a sum."
+options = [
+  { text = "multiply gains and losses together" },
+  { text = "convert add/subtract operations into multiply/divide" },
+  { text = "turn multiply/divide into add/subtract so the chain is a sum", correct = true },
+  { text = "eliminate noise from the channel" },
+]
+
+[[lessons.quiz]]
+prompt = "To improve a digital link's SNR, which of these is a valid approach?"
+explanation = "You can raise transmit power, narrow bandwidth, lower the receiver noise figure, or add coding gain."
+options = [
+  { text = "raise transmit power, narrow bandwidth, or lower the noise figure", correct = true },
+  { text = "increase the carrier frequency only" },
+  { text = "over-modulate the AM signal" },
+  { text = "sample below the Nyquist rate" },
+]

@@ -25,6 +25,7 @@ cyberdynedao/
 │   │   └── main.py           # ASGI app factory
 │   ├── alembic/              # database migrations
 │   └── tests/                # unit + integration tests
+├── backend-rs/               # The same service in Rust, not deployed yet (see its CONTRIBUTING.md)
 └── frontend/                 # SvelteKit application
     ├── src/lib/              # components, web3, stores, utils, types
     ├── src/routes/           # SvelteKit pages

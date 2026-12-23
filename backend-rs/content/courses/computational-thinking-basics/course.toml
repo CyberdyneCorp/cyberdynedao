@@ -1,0 +1,314 @@
+title = "Programming Logic & Computational Thinking — Basics"
+description = "Learn to turn problems into clear, ordered steps before you touch a language: what programming logic is, the four pillars of computational thinking, the input → processing → output model of an algorithm, and the variables, types and operators you build every program from — then write and run your first real Python programs."
+level = "Beginner"
+
+[[lessons]]
+title = "What is programming logic?"
+type = "text"
+duration = "9 min"
+body = "00-what-is-programming-logic.md"
+
+[[lessons]]
+title = "Quiz: What is programming logic?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is programming logic, fundamentally?"
+explanation = "Logic is about reasoning out clear ordered steps before, and independent of, any language."
+options = [
+  { text = "A specific programming language you must memorise" },
+  { text = "The skill of organising a solution as an ordered sequence of steps a computer can execute", correct = true },
+  { text = "A tool that fixes bugs automatically" },
+  { text = "The fastest way to type code" },
+]
+
+[[lessons.quiz]]
+prompt = "In the input → processing → output model, which is the OUTPUT for 'compute average fuel use'?"
+explanation = "Output is the final result presented to the user; distance/litres are input and the formula is processing."
+options = [
+  { text = "The distance and litres" },
+  { text = "The formula distance / litres" },
+  { text = "The result shown, e.g. 12 km/l", correct = true },
+  { text = "The name of the program" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the 'golden rule' for knowing you're ready to write code?"
+explanation = "If you can't explain it in simple steps, you don't yet understand the solution well enough to code it."
+options = [
+  { text = "You have memorised the language syntax" },
+  { text = "You can explain the solution in simple steps to a person", correct = true },
+  { text = "You have the fastest computer available" },
+  { text = "You have written at least one program before" },
+]
+
+[[lessons]]
+title = "The four pillars of computational thinking"
+type = "text"
+duration = "10 min"
+body = "02-the-four-pillars-of-computational-thinking.md"
+
+[[lessons]]
+title = "Quiz: The four pillars of computational thinking"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which pillar means breaking a big problem into smaller, solvable parts?"
+explanation = "Decomposition splits a large problem into approachable pieces."
+options = [
+  { text = "Abstraction" },
+  { text = "Decomposition", correct = true },
+  { text = "Pattern recognition" },
+  { text = "Algorithms" },
+]
+
+[[lessons.quiz]]
+prompt = "What does abstraction do?"
+explanation = "Abstraction keeps the essentials and hides detail, like a map showing only the roads you need."
+options = [
+  { text = "Repeats code several times" },
+  { text = "Keeps what matters and ignores the irrelevant detail", correct = true },
+  { text = "Counts how many times a loop runs" },
+  { text = "Always sorts the data first" },
+]
+
+[[lessons.quiz]]
+prompt = "Recognising that three reports all 'average a list of numbers' is an example of which pillar?"
+explanation = "Spotting a repeated structure you can reuse is pattern recognition."
+options = [
+  { text = "Pattern recognition", correct = true },
+  { text = "Decomposition" },
+  { text = "Abstraction" },
+  { text = "Debugging" },
+]
+
+[[lessons]]
+title = "Algorithms: input → processing → output"
+type = "text"
+duration = "9 min"
+body = "04-algorithms-input-processing-output.md"
+
+[[lessons]]
+title = "Quiz: Algorithms: input → processing → output"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is an algorithm?"
+explanation = "An algorithm is a finite, ordered sequence of steps that solves a problem."
+options = [
+  { text = "A finite sequence of steps that solves a problem", correct = true },
+  { text = "A type of variable" },
+  { text = "A specific Python keyword" },
+  { text = "A way to store data in memory" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the IPO acronym stand for?"
+explanation = "Almost every program follows Input → Processing → Output."
+options = [
+  { text = "Integer, Pointer, Object" },
+  { text = "Input, Processing, Output", correct = true },
+  { text = "Iterate, Print, Output" },
+  { text = "Input, Print, Order" },
+]
+
+[[lessons.quiz]]
+prompt = "What's the recommended first move when facing a new problem?"
+explanation = "Settling input, processing and output first makes writing the code almost mechanical."
+options = [
+  { text = "Start typing code immediately" },
+  { text = "Name the inputs, find the processing formula, and state the output", correct = true },
+  { text = "Pick the programming language" },
+  { text = "Search for an existing answer online" },
+]
+
+[[lessons]]
+title = "Variables, types & operators"
+type = "code"
+duration = "11 min"
+body = "06-variables-types-operators.md"
+
+[[lessons]]
+title = "Quiz: Variables, types & operators"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which type would you use to store a person's weight like 87.4?"
+explanation = "Numbers with decimals are floats; weight = 87.4 is a float."
+options = [
+  { text = "int" },
+  { text = "str" },
+  { text = "float", correct = true },
+  { text = "bool" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the // operator compute?"
+explanation = "// is floor division: 10 // 4 is 2 (it drops the fractional part)."
+options = [
+  { text = "True division, e.g. 10 // 4 = 2.5" },
+  { text = "Floor (integer) division, e.g. 10 // 4 = 2", correct = true },
+  { text = "The remainder, e.g. 10 // 4 = 2" },
+  { text = "A power, e.g. 10 // 4 = 10000" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between = and == ?"
+explanation = "= stores a value in a variable; == tests whether two values are equal."
+options = [
+  { text = "They are identical" },
+  { text = "= assigns a value, == compares two values", correct = true },
+  { text = "= compares, == assigns" },
+  { text = "== is only for strings" },
+]
+
+[[lessons]]
+title = "CODE LAB: your first program (fuel consumption)"
+type = "code"
+duration = "10 min"
+body = "08-code-lab-your-first-program-fuel-consumption.md"
+
+[[lessons]]
+title = "Quiz: CODE LAB: your first program (fuel consumption)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how is average fuel consumption computed?"
+explanation = "Consumption in km/l is distance divided by litres; 300 / 25 = 12."
+options = [
+  { text = "litres / distance" },
+  { text = "distance / litres", correct = true },
+  { text = "distance * litres" },
+  { text = "distance - litres" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the lab assign distance = 300.0 instead of calling input()?"
+explanation = "Labs use literal example values so they run without waiting for user input."
+options = [
+  { text = "Because input() is faster" },
+  { text = "So the lab runs unattended; the sandbox forbids input()", correct = true },
+  { text = "Because 300 is the only valid distance" },
+  { text = "Because float values cannot be read with input()" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the assert average == 12.0 line do?"
+explanation = "assert verifies the logic; if 300/25 were not 12.0 the program would raise an error."
+options = [
+  { text = "Prints the average" },
+  { text = "Checks the computed result matches the expected value, failing loudly otherwise", correct = true },
+  { text = "Converts the average to an integer" },
+  { text = "Reads a new value from the user" },
+]
+
+[[lessons]]
+title = "CODE LAB: arithmetic & percentages (10% raise/discount)"
+type = "code"
+duration = "11 min"
+body = "10-code-lab-arithmetic-percentages-10-raise-discount.md"
+
+[[lessons]]
+title = "Quiz: CODE LAB: arithmetic & percentages (10% raise/discount)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "To increase a value by 10%, what do you multiply by?"
+explanation = "A 10% raise is *1.10 because 100% + 10% = 1 + 0.10 = 1.10."
+options = [
+  { text = "0.90" },
+  { text = "1.10", correct = true },
+  { text = "0.10" },
+  { text = "10" },
+]
+
+[[lessons.quiz]]
+prompt = "To apply a 10% discount, what do you multiply by?"
+explanation = "A 10% discount is *0.90 because 100% - 10% = 1 - 0.10 = 0.90."
+options = [
+  { text = "1.10" },
+  { text = "0.90", correct = true },
+  { text = "0.10" },
+  { text = "0.99" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab, applying a 15% raise to 200 gives which value?"
+explanation = "200 * (1 + 15/100) = 200 * 1.15 = 230.0."
+options = [
+  { text = "215.0" },
+  { text = "230.0", correct = true },
+  { text = "170.0" },
+  { text = "300.0" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which sequence correctly orders the IPO model?"
+explanation = "An algorithm receives input, processes it, then produces output."
+options = [
+  { text = "Output → Processing → Input" },
+  { text = "Input → Processing → Output", correct = true },
+  { text = "Processing → Input → Output" },
+  { text = "Input → Output → Processing" },
+]
+
+[[lessons.quiz]]
+prompt = "Which list correctly names the four pillars of computational thinking?"
+explanation = "The four pillars are decomposition, pattern recognition, abstraction and algorithms."
+options = [
+  { text = "Decomposition, pattern recognition, abstraction, algorithms", correct = true },
+  { text = "Compile, run, test, deploy" },
+  { text = "Input, output, loop, branch" },
+  { text = "Variables, types, operators, functions" },
+]
+
+[[lessons.quiz]]
+prompt = "Which Python type holds a true/false value?"
+explanation = "A boolean (bool) holds True or False."
+options = [
+  { text = "int" },
+  { text = "float" },
+  { text = "bool", correct = true },
+  { text = "str" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the result of 2 ** 3 ?"
+explanation = "** is power: 2 to the 3rd is 8."
+options = [
+  { text = "6" },
+  { text = "8", correct = true },
+  { text = "9" },
+  { text = "5" },
+]
+
+[[lessons.quiz]]
+prompt = "A car travels 180 km on 15 litres. What is its consumption in km/l?"
+explanation = "180 / 15 = 12 km/l."
+options = [
+  { text = "10" },
+  { text = "12", correct = true },
+  { text = "15" },
+  { text = "195" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the golden rule of programming logic emphasise?"
+explanation = "Clear step-by-step reasoning comes before, and drives, the code."
+options = [
+  { text = "Memorising syntax before anything else" },
+  { text = "Explaining the solution in clear simple steps first", correct = true },
+  { text = "Writing as much code as possible" },
+  { text = "Avoiding variables altogether" },
+]

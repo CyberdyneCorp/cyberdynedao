@@ -1,0 +1,110 @@
+title = "Antennas & Propagation — Advanced"
+description = "Modern wireless and the cutting edge: empirical channel/path-loss models, MIMO and spatial multiplexing, mmWave and massive MIMO, antenna measurement, numerical EM methods, and smart antennas/RIS. With runnable path-loss and massive-MIMO labs and a beamwidth plot."
+level = "Advanced"
+
+[[lessons]]
+title = "Radio channel & path-loss models"
+type = "text"
+duration = "11 min"
+body = "00-radio-channel-path-loss-models.md"
+
+[[lessons]]
+title = "Log-distance path loss with shadowing"
+type = "code"
+duration = "12 min"
+body = "01-log-distance-path-loss-with-shadowing.md"
+
+[[lessons]]
+title = "MIMO & spatial techniques"
+type = "text"
+duration = "11 min"
+body = "02-mimo-spatial-techniques.md"
+
+[[lessons]]
+title = "mmWave & massive MIMO"
+type = "text"
+duration = "11 min"
+body = "03-mmwave-massive-mimo.md"
+
+[[lessons]]
+title = "Massive MIMO array gain & beamwidth"
+type = "code"
+duration = "12 min"
+body = "04-massive-mimo-array-gain-beamwidth.md"
+
+[[lessons]]
+title = "Antenna measurement"
+type = "text"
+duration = "10 min"
+body = "05-antenna-measurement.md"
+
+[[lessons]]
+title = "Numerical methods & smart antennas"
+type = "text"
+duration = "11 min"
+body = "06-numerical-methods-smart-antennas.md"
+
+[[lessons]]
+title = "Quiz: Channels, MIMO & the Modern RF Frontier"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the log-distance path-loss model, what does the exponent n represent?"
+explanation = "PL = PL(d0) + 10n·log10(d/d0) + shadowing; n is the most important channel descriptor, and you add ~2σ fade margin for shadowing."
+options = [
+  { text = "How fast power decays with distance in a given environment (2 free space, ~3-4 urban, 4-6 obstructed/indoor)", correct = true },
+  { text = "The number of antennas" },
+  { text = "The carrier frequency" },
+  { text = "The transmit power" },
+]
+
+[[lessons.quiz]]
+prompt = "How does spatial multiplexing in MIMO increase data rate?"
+explanation = "MIMO turns multipath into independent channels; capacity scales with min(TX,RX) antennas. A rank-1 pure-LOS channel gives no multiplexing gain."
+options = [
+  { text = "Rich multipath provides independent spatial channels, so multiple streams send on the same frequency; capacity ~ min(M,N)", correct = true },
+  { text = "By increasing transmit power only" },
+  { text = "By using more bandwidth" },
+  { text = "By reducing the number of antennas" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does mmWave (5G) depend on massive MIMO / large arrays?"
+explanation = "Tiny mmWave wavelengths allow many elements in a small area; their beamforming gain and pencil beams overcome the high path loss and blockage."
+options = [
+  { text = "mmWave has severe path loss and blockage; large arrays provide beamforming gain (~10·log10(N)) that buys it back", correct = true },
+  { text = "mmWave has no path loss" },
+  { text = "Arrays are only decorative at mmWave" },
+  { text = "To reduce the data rate" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are antenna patterns measured in an anechoic chamber?"
+explanation = "Reflections are multipath that distorts the measured pattern; absorber mimics free space. Far-field distance (≥2D²/λ) or near-field scanning + transform is also needed."
+options = [
+  { text = "RF absorber suppresses wall reflections (multipath) that would corrupt the pattern, creating a reflection-free 'quiet zone'", correct = true },
+  { text = "To keep the antenna warm" },
+  { text = "Because patterns are near-field quantities" },
+  { text = "To increase the antenna's gain" },
+]
+
+[[lessons.quiz]]
+prompt = "Which numerical EM method is naturally broadband (one run → wide frequency response)?"
+explanation = "FDTD is time-domain (broadband, good for transient/large problems); MoM suits wires/metal; FEM suits complex 3D dielectric geometries."
+options = [
+  { text = "FDTD (Finite-Difference Time-Domain) — it steps Maxwell's equations in time", correct = true },
+  { text = "Method of Moments (MoM)" },
+  { text = "Static analysis" },
+  { text = "None can do broadband" },
+]
+
+[[lessons.quiz]]
+prompt = "What does an adaptive (smart) antenna array do?"
+explanation = "Adaptive beamforming (MVDR/LMS, with DOA estimation like MUSIC) maximizes desired signal and nulls interference; RIS extends control to the environment itself."
+options = [
+  { text = "Adjusts element weights in real time to maximize SNR toward the user and steer nulls onto interferers", correct = true },
+  { text = "Physically rotates to track the sun" },
+  { text = "Only works at DC" },
+  { text = "Disables beamforming" },
+]

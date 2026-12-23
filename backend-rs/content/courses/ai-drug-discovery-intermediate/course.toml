@@ -1,0 +1,314 @@
+title = "AI-Driven Drug Discovery — Intermediate"
+description = "Core quantitative methods for property and activity prediction. Build and validate QSAR models, understand graph neural networks for molecules, run virtual screening, and reason about docking, scaffolds and the metrics that decide whether a model is trustworthy."
+level = "Intermediate"
+
+[[lessons]]
+title = "QSAR: regressing activity from structure"
+type = "text"
+duration = "12 min"
+body = "00-qsar-regressing-activity-from-structure.md"
+
+[[lessons]]
+title = "Quiz: QSAR: regressing activity from structure"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the core assumption of QSAR?"
+explanation = "QSAR models y = f(structure) + noise."
+options = [
+  { text = "activity is a function of molecular structure", correct = true },
+  { text = "activity is purely random" },
+  { text = "structure has no effect on activity" },
+  { text = "only price predicts activity" },
+]
+
+[[lessons.quiz]]
+prompt = "Which loss is typically minimized in a QSAR regression?"
+explanation = "Regression of continuous pIC50 minimizes MSE."
+options = [
+  { text = "mean squared error", correct = true },
+  { text = "cross-entropy of class labels" },
+  { text = "Tanimoto distance" },
+  { text = "the molecular weight" },
+]
+
+[[lessons.quiz]]
+prompt = "QSAR predictive skill ultimately is bounded by what?"
+explanation = "Performance saturates and is capped by assay measurement noise."
+options = [
+  { text = "experimental noise in the assay", correct = true },
+  { text = "the number of carbon atoms" },
+  { text = "the color of the compound" },
+  { text = "the year of publication" },
+]
+
+[[lessons]]
+title = "Validation, splits and applicability domain"
+type = "text"
+duration = "12 min"
+body = "02-validation-splits-and-applicability-domain.md"
+
+[[lessons]]
+title = "Quiz: Validation, splits and applicability domain"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is a scaffold split preferred over a random split?"
+explanation = "Scaffold splits mimic the real task of predicting novel chemistry."
+options = [
+  { text = "It forces the model to generalize to unseen chemical series", correct = true },
+  { text = "It is faster to compute" },
+  { text = "It always raises the reported score" },
+  { text = "It removes the need for a test set" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the applicability domain of a model?"
+explanation = "Predictions far from training data are unreliable and should be flagged."
+options = [
+  { text = "The region of chemical space close to its training data", correct = true },
+  { text = "The list of authors" },
+  { text = "The GPU memory it needs" },
+  { text = "The number of epochs trained" },
+]
+
+[[lessons.quiz]]
+prompt = "Which inflates validation scores deceptively?"
+explanation = "Leakage of near-duplicates between train and test inflates apparent skill."
+options = [
+  { text = "near-duplicate molecules leaking across the split", correct = true },
+  { text = "using more cross-validation folds" },
+  { text = "scaffold-based splitting" },
+  { text = "flagging out-of-domain predictions" },
+]
+
+[[lessons]]
+title = "Graph neural networks for molecules"
+type = "text"
+duration = "12 min"
+body = "04-graph-neural-networks-for-molecules.md"
+
+[[lessons]]
+title = "Quiz: Graph neural networks for molecules"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a GNN represent a molecule?"
+explanation = "GNNs operate on the molecular graph directly."
+options = [
+  { text = "atoms as nodes and bonds as edges", correct = true },
+  { text = "as a single scalar" },
+  { text = "as a raw image only" },
+  { text = "as a clinical record" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the core operation in a GNN?"
+explanation = "Nodes aggregate messages from neighbors over several rounds."
+options = [
+  { text = "message passing between neighboring atoms", correct = true },
+  { text = "matrix inversion of the assay" },
+  { text = "docking pose search" },
+  { text = "random shuffling of bits" },
+]
+
+[[lessons.quiz]]
+prompt = "What does increasing the number of message-passing rounds do?"
+explanation = "More rounds grow the receptive field around each atom."
+options = [
+  { text = "widens the substructure each atom can see", correct = true },
+  { text = "shrinks the molecule" },
+  { text = "removes all bonds" },
+  { text = "converts the graph to SMILES" },
+]
+
+[[lessons]]
+title = "Virtual screening and enrichment"
+type = "text"
+duration = "11 min"
+body = "06-virtual-screening-and-enrichment.md"
+
+[[lessons]]
+title = "Quiz: Virtual screening and enrichment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is enrichment, not raw accuracy, the key VS metric?"
+explanation = "With <1% actives, you care about how many appear at the top of the ranking."
+options = [
+  { text = "actives are rare, so top-ranked recovery matters most", correct = true },
+  { text = "accuracy is impossible to compute" },
+  { text = "enrichment ignores the actives" },
+  { text = "VS never finds actives" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the enrichment factor at the top 1% compare?"
+explanation = "EF compares actives recovered to the random-chance expectation."
+options = [
+  { text = "actives found in the top 1% versus expected by random", correct = true },
+  { text = "molecular weight versus logP" },
+  { text = "docking time versus assay time" },
+  { text = "number of atoms versus bonds" },
+]
+
+[[lessons.quiz]]
+prompt = "Which metric better rewards early recognition of actives?"
+explanation = "BEDROC up-weights actives ranked near the very top."
+options = [
+  { text = "BEDROC", correct = true },
+  { text = "plain accuracy" },
+  { text = "molecular weight" },
+  { text = "training time" },
+]
+
+[[lessons]]
+title = "Molecular docking and scoring"
+type = "text"
+duration = "12 min"
+body = "08-molecular-docking-and-scoring.md"
+
+[[lessons]]
+title = "Quiz: Molecular docking and scoring"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Docking has which two main components?"
+explanation = "Docking searches poses and scores them for affinity."
+options = [
+  { text = "pose search and a scoring function", correct = true },
+  { text = "SMILES parsing and printing" },
+  { text = "clinical trial and approval" },
+  { text = "fingerprinting and clustering" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a docking scoring function estimate?"
+explanation = "Scoring functions approximate deltaG of binding from physical terms."
+options = [
+  { text = "the binding free energy of a pose", correct = true },
+  { text = "the patent value" },
+  { text = "the boiling point" },
+  { text = "the number of stereocenters" },
+]
+
+[[lessons.quiz]]
+prompt = "A tighter binder (smaller Kd) corresponds to what deltaG?"
+explanation = "deltaG = RT ln(Kd), so smaller Kd gives more negative deltaG."
+options = [
+  { text = "more negative deltaG", correct = true },
+  { text = "more positive deltaG" },
+  { text = "exactly zero deltaG" },
+  { text = "deltaG is unrelated to Kd" },
+]
+
+[[lessons]]
+title = "Scaffolds, similarity and chemical space"
+type = "text"
+duration = "11 min"
+body = "10-scaffolds-similarity-and-chemical-space.md"
+
+[[lessons]]
+title = "Quiz: Scaffolds, similarity and chemical space"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a Bemis-Murcko scaffold?"
+explanation = "It is the molecular framework: rings and connecting linkers."
+options = [
+  { text = "the ring systems plus linkers, side chains stripped", correct = true },
+  { text = "the full 3D protein" },
+  { text = "the assay protocol" },
+  { text = "the clinical dose" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the similarity principle state?"
+explanation = "Similar structures usually have similar activity, with notable exceptions."
+options = [
+  { text = "similar molecules tend to have similar activity", correct = true },
+  { text = "similar molecules always differ in activity" },
+  { text = "structure is irrelevant to activity" },
+  { text = "only weight predicts activity" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an activity cliff?"
+explanation = "Activity cliffs break the similarity principle and are hard to model."
+options = [
+  { text = "a tiny structural change causing a large activity change", correct = true },
+  { text = "a molecule with no rings" },
+  { text = "an assay with no signal" },
+  { text = "a protein with low pLDDT" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "QSAR models predict activity primarily from what?"
+explanation = "QSAR maps structure to activity."
+options = [
+  { text = "molecular structure / descriptors", correct = true },
+  { text = "the author list" },
+  { text = "the publication date" },
+  { text = "the funding amount" },
+]
+
+[[lessons.quiz]]
+prompt = "Which split best estimates generalization to new chemistry?"
+explanation = "Scaffold splits force prediction on unseen series."
+options = [
+  { text = "scaffold split", correct = true },
+  { text = "random split" },
+  { text = "alphabetical split by name" },
+  { text = "split by molecular weight only" },
+]
+
+[[lessons.quiz]]
+prompt = "A GNN learns the molecular representation by doing what?"
+explanation = "GNNs pass messages between neighboring atoms."
+options = [
+  { text = "message passing on the atom-bond graph", correct = true },
+  { text = "inverting the assay matrix" },
+  { text = "reading the patent" },
+  { text = "counting only carbons" },
+]
+
+[[lessons.quiz]]
+prompt = "Virtual screening success is judged mainly by what?"
+explanation = "Enrichment captures recovery of rare actives at the top."
+options = [
+  { text = "enrichment of actives near the top of the ranking", correct = true },
+  { text = "total compute hours" },
+  { text = "average molecular weight" },
+  { text = "number of rings" },
+]
+
+[[lessons.quiz]]
+prompt = "Docking scoring functions approximate which quantity?"
+explanation = "They estimate deltaG of the protein-ligand complex."
+options = [
+  { text = "the binding free energy", correct = true },
+  { text = "the melting point" },
+  { text = "the patent number" },
+  { text = "the clinical phase" },
+]
+
+[[lessons.quiz]]
+prompt = "An activity cliff is dangerous because it does what?"
+explanation = "Tiny structural changes cause huge activity jumps, hard for ML."
+options = [
+  { text = "violates the similarity principle, fooling models", correct = true },
+  { text = "makes every model perfectly accurate" },
+  { text = "only affects 3D structures" },
+  { text = "removes the need for validation" },
+]

@@ -1,0 +1,314 @@
+title = "Robot Manipulators & Industrial Robotics — Advanced"
+description = "State-of-the-art manipulator dynamics and control: the recursive Newton-Euler and Lagrangian dynamic models, computed-torque and operational-space control, impedance and force control for contact tasks, optimization-based trajectory planning, and learning-based control. Includes Python/SciPy dynamics, optimization and reinforcement-learning code."
+level = "Advanced"
+
+[[lessons]]
+title = "Manipulator dynamics: the equation of motion"
+type = "text"
+duration = "13 min"
+body = "00-manipulator-dynamics-the-equation-of-motion.md"
+
+[[lessons]]
+title = "Quiz: Manipulator dynamics: the equation of motion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In M(q)*qddot + C(q,qdot)*qdot + g(q) = tau, what is M(q)?"
+explanation = "M(q) is the symmetric positive-definite inertia matrix."
+options = [
+  { text = "The mass / inertia matrix", correct = true },
+  { text = "The Coriolis term" },
+  { text = "The gravity vector" },
+  { text = "The Jacobian" },
+]
+
+[[lessons.quiz]]
+prompt = "The term C(q,qdot)*qdot captures:"
+explanation = "C contains the velocity-coupled Coriolis and centrifugal torques."
+options = [
+  { text = "Coriolis and centrifugal effects", correct = true },
+  { text = "Gravity only" },
+  { text = "Pure inertia" },
+  { text = "Encoder noise" },
+]
+
+[[lessons.quiz]]
+prompt = "Which algorithm computes inverse dynamics in O(n) time?"
+explanation = "RNEA is the O(n) outward-inward sweep used for real-time inverse dynamics."
+options = [
+  { text = "Recursive Newton-Euler (RNEA)", correct = true },
+  { text = "Gaussian elimination" },
+  { text = "The fast Fourier transform" },
+  { text = "Dijkstra's algorithm" },
+]
+
+[[lessons]]
+title = "Computed-torque control"
+type = "text"
+duration = "13 min"
+body = "02-computed-torque-control.md"
+
+[[lessons]]
+title = "Quiz: Computed-torque control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the goal of computed-torque control?"
+explanation = "It uses M, C, g to feedback-linearize, yielding a decoupled linear error system."
+options = [
+  { text = "Cancel the nonlinear dynamics to leave a linear error system", correct = true },
+  { text = "Ignore the dynamic model" },
+  { text = "Maximize torque ripple" },
+  { text = "Run fully open-loop" },
+]
+
+[[lessons.quiz]]
+prompt = "After feedback linearization the closed-loop error obeys:"
+explanation = "The model cancellation leaves a decoupled second-order error system you can place."
+options = [
+  { text = "eddot + Kd*edot + Kp*e = 0", correct = true },
+  { text = "e = constant" },
+  { text = "A random walk" },
+  { text = "eddot = tau" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main weakness of computed-torque control?"
+explanation = "Model errors (payload, friction) degrade the cancellation; adaptive variants help."
+options = [
+  { text = "It depends on accurate knowledge of M, C, g", correct = true },
+  { text = "It needs no sensors" },
+  { text = "It cannot place poles" },
+  { text = "It only works at zero speed" },
+]
+
+[[lessons]]
+title = "Operational-space and impedance control"
+type = "text"
+duration = "13 min"
+body = "04-operational-space-and-impedance-control.md"
+
+[[lessons]]
+title = "Quiz: Operational-space and impedance control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Operational-space control writes the dynamics in:"
+explanation = "Khatib's formulation expresses dynamics in task space; tau = J^T F."
+options = [
+  { text = "Task (Cartesian) coordinates via the Jacobian", correct = true },
+  { text = "Frequency domain only" },
+  { text = "Joint coordinates only" },
+  { text = "Pixel coordinates" },
+]
+
+[[lessons.quiz]]
+prompt = "Impedance control regulates:"
+explanation = "Impedance shapes a virtual mass-spring-damper between motion and contact force."
+options = [
+  { text = "The relationship between motion and force", correct = true },
+  { text = "Only the motor temperature" },
+  { text = "Only position, ignoring force" },
+  { text = "Only force, ignoring motion" },
+]
+
+[[lessons.quiz]]
+prompt = "How is redundancy exploited in the operational-space framework?"
+explanation = "Null-space torques handle posture or joint-limit goals without disturbing the task."
+options = [
+  { text = "Extra DoF act in the null space of J for secondary goals", correct = true },
+  { text = "By removing joints" },
+  { text = "By increasing the payload" },
+  { text = "By disabling feedback" },
+]
+
+[[lessons]]
+title = "Optimization-based trajectory planning"
+type = "text"
+duration = "13 min"
+body = "06-optimization-based-trajectory-planning.md"
+
+[[lessons]]
+title = "Quiz: Optimization-based trajectory planning"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Trajectory optimization minimizes an objective subject to:"
+explanation = "It is an optimal control problem with dynamics and physical constraints."
+options = [
+  { text = "Dynamics and constraints like joint, torque, and collision limits", correct = true },
+  { text = "No constraints at all" },
+  { text = "Only the color of the robot" },
+  { text = "The DH table size" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method discretizes states and controls and hands them to an NLP solver?"
+explanation = "Direct collocation discretizes the trajectory and solves it as a nonlinear program."
+options = [
+  { text = "Direct collocation", correct = true },
+  { text = "The law of cosines" },
+  { text = "Quaternion slerp" },
+  { text = "Gimbal lock" },
+]
+
+[[lessons.quiz]]
+prompt = "Which planners fold a collision-cost gradient into trajectory optimization?"
+explanation = "CHOMP/STOMP/TrajOpt deform an initial path out of collision while keeping it smooth."
+options = [
+  { text = "CHOMP, STOMP, TrajOpt", correct = true },
+  { text = "PID, LQR, MPC" },
+  { text = "FFT, DFT, DCT" },
+  { text = "TCP, UDP, IP" },
+]
+
+[[lessons]]
+title = "Learning-based manipulator control"
+type = "text"
+duration = "13 min"
+body = "08-learning-based-manipulator-control.md"
+
+[[lessons]]
+title = "Quiz: Learning-based manipulator control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In reinforcement learning, the policy pi_theta maps:"
+explanation = "An RL policy chooses actions from states to maximize cumulative reward."
+options = [
+  { text = "States to actions to maximize expected reward", correct = true },
+  { text = "Torques to encoder lines" },
+  { text = "Pixels to DH parameters" },
+  { text = "Mass to gravity" },
+]
+
+[[lessons.quiz]]
+prompt = "What does sim-to-real with domain randomization address?"
+explanation = "Randomizing sim parameters makes the learned policy robust to the reality gap."
+options = [
+  { text = "Transferring a simulation-trained policy to real hardware robustly", correct = true },
+  { text = "Removing the need for a reward" },
+  { text = "Eliminating all sensors" },
+  { text = "Making the robot heavier" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are hybrid model-based plus learned controllers the pragmatic state of the art?"
+explanation = "A nominal model-based term ensures safety; the learned part captures what the model misses."
+options = [
+  { text = "The model gives stability/safety while learning handles unmodeled effects", correct = true },
+  { text = "Because models are never useful" },
+  { text = "Because learning is always unsafe alone and models never help" },
+  { text = "Because they avoid all feedback" },
+]
+
+[[lessons]]
+title = "Case study: a 6-DoF pick-and-place cell"
+type = "text"
+duration = "13 min"
+body = "10-case-study-a-6-dof-pick-and-place-cell.md"
+
+[[lessons]]
+title = "Quiz: Case study: a 6-DoF pick-and-place cell"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the pick-and-place pipeline, what immediately follows vision-based pose detection?"
+explanation = "After the camera gives the object pose, IK finds the joint angles to reach it."
+options = [
+  { text = "Dynamics identification" },
+  { text = "Inverse kinematics to find joint angles", correct = true },
+  { text = "Shipping the part" },
+  { text = "Powering off the arm" },
+]
+
+[[lessons.quiz]]
+prompt = "When multiple IK solutions exist, a good selection rule is to pick the one that is:"
+explanation = "Choosing a feasible solution nearest the current joints keeps motion smooth and short."
+options = [
+  { text = "Within joint limits and closest to the current configuration", correct = true },
+  { text = "Farthest from the current pose" },
+  { text = "The first in the list regardless of limits" },
+  { text = "The one with the largest joint angles" },
+]
+
+[[lessons.quiz]]
+prompt = "Why switch to impedance / force control during the grasp approach?"
+explanation = "Compliance on contact lets the part seat instead of jamming under stiff position control."
+options = [
+  { text = "So a misaligned part is guided in rather than jammed", correct = true },
+  { text = "To increase cycle time on purpose" },
+  { text = "To disable the camera" },
+  { text = "To remove gravity compensation" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The gravity term g(q) in the equation of motion represents:"
+explanation = "g(q) is the joint torque needed to hold the arm against gravity."
+options = [
+  { text = "Configuration-dependent gravity torques", correct = true },
+  { text = "Coriolis effects" },
+  { text = "The inertia matrix" },
+  { text = "Encoder resolution" },
+]
+
+[[lessons.quiz]]
+prompt = "Computed-torque control turns the closed loop into:"
+explanation = "Feedback linearization leaves eddot + Kd*edot + Kp*e = 0."
+options = [
+  { text = "A decoupled linear second-order error system", correct = true },
+  { text = "A nonlinear chaotic system" },
+  { text = "An open-loop integrator" },
+  { text = "A pure delay" },
+]
+
+[[lessons.quiz]]
+prompt = "Impedance control is most useful for:"
+explanation = "Regulating the motion-force relationship makes contact tasks safe and robust."
+options = [
+  { text = "Contact-rich tasks like assembly and human interaction", correct = true },
+  { text = "Free-space high-speed slewing only" },
+  { text = "Replacing the encoder" },
+  { text = "Eliminating dynamics" },
+]
+
+[[lessons.quiz]]
+prompt = "Direct collocation solves trajectory optimization by:"
+explanation = "It turns the optimal-control problem into an NLP over discretized states/controls."
+options = [
+  { text = "Discretizing the trajectory and solving a nonlinear program", correct = true },
+  { text = "Ignoring the dynamics" },
+  { text = "Random sampling with no objective" },
+  { text = "Inverting the Jacobian once" },
+]
+
+[[lessons.quiz]]
+prompt = "Domain randomization in sim-to-real is used to:"
+explanation = "Randomizing simulation parameters helps the policy transfer to real hardware."
+options = [
+  { text = "Make a learned policy robust to the reality gap", correct = true },
+  { text = "Speed up the encoder" },
+  { text = "Remove the reward function" },
+  { text = "Increase the payload" },
+]
+
+[[lessons.quiz]]
+prompt = "A reliable pick-and-place cell achieves robustness mainly through:"
+explanation = "Reliability is a system property: the stages must hand off cleanly to each other."
+options = [
+  { text = "Co-designed perception, kinematics, planning, and control handing off well", correct = true },
+  { text = "One single clever algorithm" },
+  { text = "Maximizing peak torque" },
+  { text = "Disabling feedback to save time" },
+]

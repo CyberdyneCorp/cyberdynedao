@@ -1,0 +1,273 @@
+title = "Machine Learning for Engineering & Simulation — Advanced"
+description = "State-of-the-art data-driven simulation: reduced-order models via POD, physics-informed neural networks that embed PDE residuals in the loss, neural-operator surrogates that learn solution maps, Bayesian optimization for design, and ML-accelerated solvers. Research-grade Python (PyTorch) and MATLAB, with plots and architecture diagrams."
+level = "Advanced"
+
+[[lessons]]
+title = "Reduced-order models with POD"
+type = "text"
+duration = "13 min"
+body = "00-reduced-order-models-with-pod.md"
+
+[[lessons]]
+title = "Quiz: Reduced-order models with POD"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Proper orthogonal decomposition is computed via:"
+explanation = "POD is the SVD applied to snapshot data."
+options = [
+  { text = "the SVD of a matrix of solution snapshots", correct = true },
+  { text = "gradient descent on the residual" },
+  { text = "a random projection of the mesh" },
+  { text = "the inverse of the stiffness matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "POD works well when the singular values:"
+explanation = "Fast decay means a handful of modes hold almost all the energy."
+options = [
+  { text = "decay fast, so few modes capture most energy", correct = true },
+  { text = "are all equal" },
+  { text = "grow without bound" },
+  { text = "are all zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Projecting the governing equations onto the POD basis yields:"
+explanation = "Galerkin projection gives a tiny ODE system (the ROM)."
+options = [
+  { text = "a small reduced-order model that runs much faster", correct = true },
+  { text = "the full-order system unchanged" },
+  { text = "a larger system than before" },
+  { text = "a neural network" },
+]
+
+[[lessons]]
+title = "Physics-informed neural networks"
+type = "text"
+duration = "14 min"
+body = "02-physics-informed-neural-networks.md"
+
+[[lessons]]
+title = "Quiz: Physics-informed neural networks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A PINN enforces the governing physics by:"
+explanation = "PINNs minimise data, boundary, and PDE-residual terms together."
+options = [
+  { text = "adding the PDE residual to the training loss", correct = true },
+  { text = "ignoring the PDE entirely" },
+  { text = "using only labelled data" },
+  { text = "solving the equations symbolically" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a PINN obtain the derivatives needed for the PDE residual?"
+explanation = "Autodiff gives exact derivatives of the network output."
+options = [
+  { text = "by automatic differentiation of the network", correct = true },
+  { text = "by finite differences on a fixed grid only" },
+  { text = "by symbolic algebra by hand" },
+  { text = "they are supplied as labels" },
+]
+
+[[lessons.quiz]]
+prompt = "A practical strength of PINNs is that they can:"
+explanation = "PINNs handle irregular domains and inverse problems with sparse data."
+options = [
+  { text = "solve forward and inverse problems with little or no labelled data", correct = true },
+  { text = "only work on regular rectangular grids" },
+  { text = "never use boundary conditions" },
+  { text = "avoid any optimisation" },
+]
+
+[[lessons]]
+title = "Neural operators and solution maps"
+type = "text"
+duration = "13 min"
+body = "04-neural-operators-and-solution-maps.md"
+
+[[lessons]]
+title = "Quiz: Neural operators and solution maps"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A neural operator differs from a PINN because it learns:"
+explanation = "Neural operators learn an operator, so a trained model handles many instances."
+options = [
+  { text = "a mapping between function spaces that generalises across instances", correct = true },
+  { text = "a single solution for one problem only" },
+  { text = "the mesh connectivity" },
+  { text = "the learning rate schedule" },
+]
+
+[[lessons.quiz]]
+prompt = "The Fourier Neural Operator performs its global convolution in:"
+explanation = "FNO applies a linear transform on truncated Fourier modes."
+options = [
+  { text = "the spectral (frequency) domain via the FFT", correct = true },
+  { text = "the physical domain only" },
+  { text = "the parameter space" },
+  { text = "the loss function" },
+]
+
+[[lessons.quiz]]
+prompt = "A trained neural operator evaluates a new case:"
+explanation = "Inference is a single fast forward pass."
+options = [
+  { text = "far faster than running the full solver", correct = true },
+  { text = "slower than the solver" },
+  { text = "only after retraining from scratch" },
+  { text = "with no input function" },
+]
+
+[[lessons]]
+title = "Bayesian optimization for design"
+type = "text"
+duration = "13 min"
+body = "06-bayesian-optimization-for-design.md"
+
+[[lessons]]
+title = "Quiz: Bayesian optimization for design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Bayesian optimization is most useful when each evaluation is:"
+explanation = "BO targets costly objectives where brute force is infeasible."
+options = [
+  { text = "expensive, so a small evaluation budget is essential", correct = true },
+  { text = "free and instant" },
+  { text = "perfectly noiseless and known" },
+  { text = "irrelevant to the objective" },
+]
+
+[[lessons.quiz]]
+prompt = "The acquisition function in BO balances:"
+explanation = "Acquisition (e.g. Expected Improvement) trades exploration vs exploitation."
+options = [
+  { text = "exploration of uncertain regions and exploitation of good predictions", correct = true },
+  { text = "training and test losses" },
+  { text = "bias and the learning rate" },
+  { text = "FFT modes and channels" },
+]
+
+[[lessons.quiz]]
+prompt = "BO typically finds a near-optimal design in:"
+explanation = "BO is sample-efficient compared with grid or random search."
+options = [
+  { text = "tens of evaluations rather than thousands", correct = true },
+  { text = "millions of random trials" },
+  { text = "exactly one evaluation" },
+  { text = "no evaluations at all" },
+]
+
+[[lessons]]
+title = "ML-accelerated solvers and hybrid models"
+type = "text"
+duration = "13 min"
+body = "08-ml-accelerated-solvers-and-hybrid-models.md"
+
+[[lessons]]
+title = "Quiz: ML-accelerated solvers and hybrid models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A learned turbulence closure model replaces:"
+explanation = "ML closures stand in for sub-grid stress terms in RANS/LES."
+options = [
+  { text = "expensive or uncertain sub-grid terms in the solver", correct = true },
+  { text = "the entire mesh generator" },
+  { text = "the boundary conditions" },
+  { text = "the post-processor only" },
+]
+
+[[lessons.quiz]]
+prompt = "Multi-fidelity modelling fuses:"
+explanation = "Multi-fidelity corrects cheap models using sparse expensive data."
+options = [
+  { text = "many cheap low-fidelity runs with a few high-fidelity ones", correct = true },
+  { text = "only high-fidelity runs" },
+  { text = "only random noise" },
+  { text = "test labels and training labels" },
+]
+
+[[lessons.quiz]]
+prompt = "When deploying a hybrid ML-solver, you should always:"
+explanation = "Speed must never cost physical correctness; validate and respect physics."
+options = [
+  { text = "validate against held-out high-fidelity data and respect conservation laws", correct = true },
+  { text = "trust ML speed over physical correctness" },
+  { text = "skip validation to save time" },
+  { text = "discard all numerical solvers" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Proper orthogonal decomposition extracts an optimal basis by:"
+explanation = "POD = SVD of snapshots, ordered by energy."
+options = [
+  { text = "taking the SVD of solution snapshots", correct = true },
+  { text = "training a PINN" },
+  { text = "running Bayesian optimization" },
+  { text = "inverting the mass matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "A physics-informed neural network embeds physics by:"
+explanation = "PINNs add the autodiff PDE residual to the loss."
+options = [
+  { text = "penalising the PDE residual in the loss using autodiff derivatives", correct = true },
+  { text = "ignoring the PDE" },
+  { text = "using a fixed grid solver only" },
+  { text = "requiring full labelled fields everywhere" },
+]
+
+[[lessons.quiz]]
+prompt = "A neural operator (e.g. FNO) is valuable because it:"
+explanation = "Operators generalise across instances in one forward pass."
+options = [
+  { text = "learns a solution map that generalises across many PDE instances", correct = true },
+  { text = "solves only a single fixed problem" },
+  { text = "requires no training data" },
+  { text = "replaces the loss function" },
+]
+
+[[lessons.quiz]]
+prompt = "Bayesian optimization is sample-efficient because it:"
+explanation = "BO guides search with a GP surrogate and acquisition function."
+options = [
+  { text = "uses a surrogate and acquisition function to pick informative points", correct = true },
+  { text = "evaluates every point on a dense grid" },
+  { text = "ignores past evaluations" },
+  { text = "never models uncertainty" },
+]
+
+[[lessons.quiz]]
+prompt = "Multi-fidelity modelling reduces cost by:"
+explanation = "It fuses cheap and expensive models for accuracy at lower cost."
+options = [
+  { text = "correcting cheap low-fidelity runs with a few high-fidelity ones", correct = true },
+  { text = "using only high-fidelity runs" },
+  { text = "discarding all data" },
+  { text = "removing the surrogate" },
+]
+
+[[lessons.quiz]]
+prompt = "The non-negotiable rule for hybrid ML-accelerated solvers is:"
+explanation = "ML speed must not compromise physical correctness."
+options = [
+  { text = "validate against high-fidelity data and respect conservation laws", correct = true },
+  { text = "favour speed over physical correctness" },
+  { text = "never validate the model" },
+  { text = "remove all physics from the pipeline" },
+]

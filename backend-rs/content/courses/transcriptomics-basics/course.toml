@@ -1,0 +1,314 @@
+title = "Transcriptomics (RNA-Seq) — Basics"
+description = "What the transcriptome is and how we measure it. The biology of RNA and gene expression, the chemistry of an RNA-seq library, how reads become counts, and the core ideas of experimental design and replication. Built on real molecular detail with interactive plots and process diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "What is the transcriptome?"
+type = "text"
+duration = "10 min"
+body = "00-what-is-the-transcriptome.md"
+
+[[lessons]]
+title = "Quiz: What is the transcriptome?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the transcriptome?"
+explanation = "The transcriptome is the RNA snapshot, and it changes with condition."
+options = [
+  { text = "The complete set of RNA molecules in a sample at a given time", correct = true },
+  { text = "The complete set of DNA in a cell" },
+  { text = "The set of all proteins in a cell" },
+  { text = "The set of all metabolites in a cell" },
+]
+
+[[lessons.quiz]]
+prompt = "Which RNA species makes up most of the mass of total RNA?"
+explanation = "rRNA is ~80-90% of total RNA, so prep must select mRNA or deplete rRNA."
+options = [
+  { text = "Ribosomal RNA (rRNA)", correct = true },
+  { text = "Messenger RNA (mRNA)" },
+  { text = "microRNA (miRNA)" },
+  { text = "Transfer RNA only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the transcriptome described as dynamic compared to the genome?"
+explanation = "The genome is essentially fixed; the transcriptome reflects what is being expressed."
+options = [
+  { text = "It changes with cell type, stage, environment and disease", correct = true },
+  { text = "Its DNA sequence mutates every minute" },
+  { text = "It is identical in every cell at all times" },
+  { text = "It contains no information about gene activity" },
+]
+
+[[lessons]]
+title = "From gene to RNA: the central dogma"
+type = "text"
+duration = "11 min"
+body = "02-from-gene-to-rna-the-central-dogma.md"
+
+[[lessons]]
+title = "Quiz: From gene to RNA: the central dogma"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What modification allows oligo-dT capture of mRNA?"
+explanation = "Oligo-dT beads hybridize to the poly(A) tail of mature mRNA."
+options = [
+  { text = "The poly(A) tail", correct = true },
+  { text = "The 5' cap" },
+  { text = "Intron retention" },
+  { text = "Histone wrapping" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can a single read be ambiguous about which isoform it came from?"
+explanation = "Alternative splicing means isoforms share exons, making shared-exon reads ambiguous."
+options = [
+  { text = "It may map to an exon shared by several isoforms", correct = true },
+  { text = "Reads are always longer than a transcript" },
+  { text = "Isoforms have identical introns only" },
+  { text = "Reads never align to exons" },
+]
+
+[[lessons.quiz]]
+prompt = "Steady-state mRNA level reflects a balance between what two processes?"
+explanation = "Abundance is set by transcription rate versus decay (half-life)."
+options = [
+  { text = "Synthesis (transcription) and degradation", correct = true },
+  { text = "Translation and replication" },
+  { text = "Capping and splicing only" },
+  { text = "Methylation and acetylation" },
+]
+
+[[lessons]]
+title = "Building an RNA-seq library"
+type = "text"
+duration = "12 min"
+body = "04-building-an-rna-seq-library.md"
+
+[[lessons]]
+title = "Quiz: Building an RNA-seq library"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does rRNA depletion offer over poly(A) selection?"
+explanation = "rRNA depletion keeps ncRNAs and degraded RNA that poly(A) selection misses."
+options = [
+  { text = "It retains non-polyadenylated and degraded RNA", correct = true },
+  { text = "It captures only intact mRNA" },
+  { text = "It removes all mRNA" },
+  { text = "It avoids needing reverse transcription" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem does PCR amplification introduce in library prep?"
+explanation = "PCR enables tiny inputs but creates duplicates and biases."
+options = [
+  { text = "Duplicate reads and amplification bias", correct = true },
+  { text = "Loss of all sequencing adapters" },
+  { text = "Conversion of DNA back to RNA" },
+  { text = "Complete removal of rRNA" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the number of distinct molecules detected saturate with depth?"
+explanation = "Once most distinct molecules are seen, extra reads mostly re-read duplicates."
+options = [
+  { text = "Library complexity is finite, so re-sequencing hits the same molecules", correct = true },
+  { text = "The sequencer stops reading after a fixed time" },
+  { text = "Adapters degrade at high depth" },
+  { text = "Genes physically merge at high coverage" },
+]
+
+[[lessons]]
+title = "From reads to a count matrix"
+type = "text"
+duration = "11 min"
+body = "06-from-reads-to-a-count-matrix.md"
+
+[[lessons]]
+title = "Quiz: From reads to a count matrix"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why must an RNA-seq read aligner be splice-aware?"
+explanation = "A mature mRNA read may straddle a junction absent from the genome contiguously."
+options = [
+  { text = "Reads can span exon-exon junctions", correct = true },
+  { text = "Reads always map to introns" },
+  { text = "DNA has no introns to consider" },
+  { text = "Splicing only happens after alignment" },
+]
+
+[[lessons.quiz]]
+prompt = "What do pseudo-aligners like salmon and kallisto do differently?"
+explanation = "Pseudo-alignment maps reads to compatible transcripts quickly."
+options = [
+  { text = "Assign reads to transcripts without base-level alignment, much faster", correct = true },
+  { text = "Perform slower base-by-base genome alignment" },
+  { text = "Skip quantification entirely" },
+  { text = "Only work on DNA sequencing data" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the dimensions of a typical count matrix?"
+explanation = "The count matrix feeds nearly all downstream analysis."
+options = [
+  { text = "Genes as rows, samples as columns, counts as entries", correct = true },
+  { text = "Samples as rows, nucleotides as columns" },
+  { text = "Reads as rows, genomes as columns" },
+  { text = "Pathways as rows, proteins as columns" },
+]
+
+[[lessons]]
+title = "Normalization: CPM, TPM and FPKM"
+type = "text"
+duration = "11 min"
+body = "08-normalization-cpm-tpm-and-fpkm.md"
+
+[[lessons]]
+title = "Quiz: Normalization: CPM, TPM and FPKM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does CPM correct for, and what does it miss?"
+explanation = "CPM = count x 1e6 / library size; length is not addressed."
+options = [
+  { text = "It corrects sequencing depth but not gene length", correct = true },
+  { text = "It corrects gene length but not depth" },
+  { text = "It corrects both depth and composition fully" },
+  { text = "It corrects nothing, equal to raw counts" },
+]
+
+[[lessons.quiz]]
+prompt = "What property makes TPM the preferred within-sample relative measure?"
+explanation = "Length-first normalization makes each sample's TPM sum to 1e6."
+options = [
+  { text = "TPM values sum to the same total in every sample", correct = true },
+  { text = "TPM ignores gene length entirely" },
+  { text = "TPM equals raw counts" },
+  { text = "TPM only works across samples, not within" },
+]
+
+[[lessons.quiz]]
+prompt = "What input do differential expression tools actually use?"
+explanation = "TPM/CPM are for visualization; DE tools model raw counts."
+options = [
+  { text = "Raw counts with their own internal normalization", correct = true },
+  { text = "TPM values directly" },
+  { text = "FPKM values directly" },
+  { text = "Aligned BAM files without counting" },
+]
+
+[[lessons]]
+title = "Experimental design and replication"
+type = "text"
+duration = "10 min"
+body = "10-experimental-design-and-replication.md"
+
+[[lessons]]
+title = "Quiz: Experimental design and replication"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the dominant source of uncertainty in detecting differential expression?"
+explanation = "Biological variation, not sequencing noise, limits DE detection."
+options = [
+  { text = "Biological variability between replicates", correct = true },
+  { text = "Sequencer thermal noise" },
+  { text = "The choice of FASTQ file name" },
+  { text = "The color of the flow cell" },
+]
+
+[[lessons.quiz]]
+prompt = "Why randomize conditions across sequencing lanes and days?"
+explanation = "Confounded batches make biological and technical effects inseparable."
+options = [
+  { text = "To avoid confounding batch effects with biology", correct = true },
+  { text = "To increase total read length" },
+  { text = "To remove the need for replicates" },
+  { text = "To eliminate gene-length bias" },
+]
+
+[[lessons.quiz]]
+prompt = "For detecting moderate fold changes, what generally helps most?"
+explanation = "Power rises faster with replicate number than with depth."
+options = [
+  { text = "More biological replicates", correct = true },
+  { text = "More sequencing depth per sample" },
+  { text = "Fewer genes in the annotation" },
+  { text = "Longer adapter sequences" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which fraction of total RNA is typically information-rich mRNA?"
+explanation = "rRNA dominates mass; mRNA is only ~1-5%."
+options = [
+  { text = "About 1-5%", correct = true },
+  { text = "About 80-90%" },
+  { text = "About 50%" },
+  { text = "Essentially 100%" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two nuisances does normalization primarily correct?"
+explanation = "Bigger libraries and longer genes catch more reads."
+options = [
+  { text = "Sequencing depth and gene length", correct = true },
+  { text = "GC content and read color" },
+  { text = "Adapter length and lane number" },
+  { text = "Intron number and exon order" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tools perform fast pseudo-alignment?"
+explanation = "Pseudo-aligners assign reads to transcripts without full alignment."
+options = [
+  { text = "salmon and kallisto", correct = true },
+  { text = "FastQC and MultiQC" },
+  { text = "Bonferroni and BH" },
+  { text = "WGCNA and GSEA" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is TPM preferred over RPKM for within-sample comparison?"
+explanation = "Length-first normalization gives a consistent per-sample total."
+options = [
+  { text = "TPM values sum to a constant total across samples", correct = true },
+  { text = "TPM ignores library size" },
+  { text = "RPKM corrects composition perfectly" },
+  { text = "TPM uses no normalization at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the recommended minimum kind of replicate for DE?"
+explanation = "Biological replicates capture the variability DE must account for."
+options = [
+  { text = "Biological replicates, at least three", correct = true },
+  { text = "A single technical replicate" },
+  { text = "No replicates if depth is high" },
+  { text = "Only pooled samples" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a splice-aware aligner handle that a DNA aligner may not?"
+explanation = "Mature mRNA reads can cross junctions absent from contiguous genome."
+options = [
+  { text = "Reads spanning exon-exon junctions", correct = true },
+  { text = "Reads with sequencing adapters" },
+  { text = "Reads shorter than 50 bp" },
+  { text = "Reads from the mitochondrial genome" },
+]

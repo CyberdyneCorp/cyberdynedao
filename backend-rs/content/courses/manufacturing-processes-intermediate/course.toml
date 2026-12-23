@@ -1,0 +1,314 @@
+title = "Manufacturing Processes — Intermediate"
+description = "The core quantitative methods of manufacturing. We model solidification and feeding in casting, compute forces and energy in forming, derive cutting mechanics and Taylor tool life for machining, analyse the weld thermal cycle, and set up tolerances and process capability with worked code in Python and MATLAB."
+level = "Intermediate"
+
+[[lessons]]
+title = "Solidification, feeding and riser design"
+type = "text"
+duration = "13 min"
+body = "00-solidification-feeding-and-riser-design.md"
+
+[[lessons]]
+title = "Quiz: Solidification, feeding and riser design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A common riser-design criterion using the modulus M = V/A is:"
+explanation = "The riser must freeze later, so its modulus exceeds the casting's (about 1.2x)."
+options = [
+  { text = "M_riser >= about 1.2 times M_casting", correct = true },
+  { text = "M_riser <= M_casting" },
+  { text = "M_riser equal to zero" },
+  { text = "M_riser independent of M_casting" },
+]
+
+[[lessons.quiz]]
+prompt = "A compact cylindrical riser (h = d) is preferred because it:"
+explanation = "Low A/V (compact shape) keeps the riser molten longer to feed shrinkage."
+options = [
+  { text = "has a low surface-area-to-volume ratio, freezing slowly", correct = true },
+  { text = "has the highest surface area" },
+  { text = "uses the least metal regardless of freezing" },
+  { text = "cools faster than the casting" },
+]
+
+[[lessons.quiz]]
+prompt = "Besides freezing later, a riser must also satisfy a:"
+explanation = "Both the freezing-time and volume criteria must pass."
+options = [
+  { text = "volume criterion to supply enough feed metal", correct = true },
+  { text = "color criterion" },
+  { text = "hardness criterion" },
+  { text = "spindle-speed criterion" },
+]
+
+[[lessons]]
+title = "Forming forces and energy"
+type = "text"
+duration = "13 min"
+body = "02-forming-forces-and-energy.md"
+
+[[lessons]]
+title = "Quiz: Forming forces and energy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The 'friction hill' in open-die upsetting means average pressure:"
+explanation = "Friction at the die faces raises p_avg above flow stress, rising with d/h."
+options = [
+  { text = "exceeds the flow stress and grows with d/h", correct = true },
+  { text = "equals the flow stress everywhere" },
+  { text = "falls below the flow stress" },
+  { text = "is independent of friction" },
+]
+
+[[lessons.quiz]]
+prompt = "To reduce both forming force and energy you can:"
+explanation = "Lower mu and lower flow stress both cut force and energy."
+options = [
+  { text = "lubricate (lower mu) and/or hot work (lower flow stress)", correct = true },
+  { text = "increase friction at the dies" },
+  { text = "cool the billet below room temperature" },
+  { text = "raise the strain-hardening exponent" },
+]
+
+[[lessons.quiz]]
+prompt = "Ideal plastic work per unit volume for sigma = K epsilon^n is:"
+explanation = "Integrating sigma d-epsilon gives K epsilon^(n+1)/(n+1)."
+options = [
+  { text = "K epsilon^(n+1) / (n+1)", correct = true },
+  { text = "K epsilon^n" },
+  { text = "K / epsilon" },
+  { text = "n K epsilon" },
+]
+
+[[lessons]]
+title = "Metal cutting mechanics"
+type = "text"
+duration = "13 min"
+body = "04-metal-cutting-mechanics.md"
+
+[[lessons]]
+title = "Quiz: Metal cutting mechanics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In orthogonal cutting, a chip thickness ratio r = t_o/t_c is:"
+explanation = "The chip is thicker than the uncut layer, so r = t_o/t_c <= 1."
+options = [
+  { text = "less than or equal to 1", correct = true },
+  { text = "always greater than 1" },
+  { text = "always exactly 2" },
+  { text = "negative" },
+]
+
+[[lessons.quiz]]
+prompt = "Increasing the rake angle (more positive) tends to:"
+explanation = "A larger rake increases phi and thins the chip, reducing force (but weakens the edge)."
+options = [
+  { text = "raise the shear angle and lower cutting force", correct = true },
+  { text = "lower the shear angle and raise force" },
+  { text = "have no effect on the chip" },
+  { text = "eliminate all cutting heat" },
+]
+
+[[lessons.quiz]]
+prompt = "Cutting power can be estimated from specific cutting energy u_s as:"
+explanation = "Power equals energy per unit volume times volume removed per time (MRR)."
+options = [
+  { text = "P = u_s times MRR", correct = true },
+  { text = "P = u_s / MRR" },
+  { text = "P = MRR / u_s" },
+  { text = "P = u_s times tool life" },
+]
+
+[[lessons]]
+title = "Tool life and Taylor's equation"
+type = "text"
+duration = "12 min"
+body = "06-tool-life-and-taylor-s-equation.md"
+
+[[lessons]]
+title = "Quiz: Tool life and Taylor's equation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Taylor's tool-life equation is:"
+explanation = "v_c T^n = C with n the Taylor exponent and C a constant."
+options = [
+  { text = "v_c T^n = C", correct = true },
+  { text = "v_c + T = C" },
+  { text = "v_c / T = n" },
+  { text = "T = C v_c" },
+]
+
+[[lessons.quiz]]
+prompt = "A larger Taylor exponent n (e.g. ceramic vs HSS) means tool life is:"
+explanation = "Higher n flattens the speed-life relation, so life drops less with speed."
+options = [
+  { text = "less sensitive to cutting speed", correct = true },
+  { text = "more sensitive to cutting speed" },
+  { text = "independent of the tool material" },
+  { text = "always one minute" },
+]
+
+[[lessons.quiz]]
+prompt = "Fitting n and C from two (speed, life) tests is done by:"
+explanation = "Taking logs makes v T^n = C linear in ln v and ln T."
+options = [
+  { text = "linear regression in log-log space", correct = true },
+  { text = "guessing randomly" },
+  { text = "measuring surface roughness" },
+  { text = "counting chips" },
+]
+
+[[lessons]]
+title = "Weld thermal cycle and heat input"
+type = "text"
+duration = "12 min"
+body = "08-weld-thermal-cycle-and-heat-input.md"
+
+[[lessons]]
+title = "Quiz: Weld thermal cycle and heat input"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Net heat input per unit length in arc welding is:"
+explanation = "H = eta V I / v: arc efficiency times power over travel speed."
+options = [
+  { text = "H = eta V I / v", correct = true },
+  { text = "H = v / (V I)" },
+  { text = "H = V I v" },
+  { text = "H = eta / (V I)" },
+]
+
+[[lessons.quiz]]
+prompt = "Higher travel speed (lower heat input) generally causes:"
+explanation = "Less heat input cools faster, hardening steel HAZs and risking cracking."
+options = [
+  { text = "faster cooling and a harder HAZ", correct = true },
+  { text = "slower cooling and a softer HAZ" },
+  { text = "no change in cooling rate" },
+  { text = "complete elimination of the HAZ" },
+]
+
+[[lessons.quiz]]
+prompt = "Preheating the workpiece before welding mainly:"
+explanation = "Higher T0 slows cooling, reducing HAZ hardness and cracking risk."
+options = [
+  { text = "slows cooling and reduces cracking in hardenable steels", correct = true },
+  { text = "speeds cooling and increases hardness" },
+  { text = "removes the need for filler metal" },
+  { text = "lowers the arc voltage" },
+]
+
+[[lessons]]
+title = "Tolerances and process capability"
+type = "text"
+duration = "12 min"
+body = "10-tolerances-and-process-capability.md"
+
+[[lessons]]
+title = "Quiz: Tolerances and process capability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The capability index C_p is defined as:"
+explanation = "C_p compares tolerance width to six standard deviations."
+options = [
+  { text = "(USL - LSL) / (6 sigma)", correct = true },
+  { text = "(USL - LSL) / mu" },
+  { text = "6 sigma / (USL - LSL)" },
+  { text = "mu / sigma" },
+]
+
+[[lessons.quiz]]
+prompt = "C_pk differs from C_p because C_pk also accounts for:"
+explanation = "C_pk penalizes a mean that is not centered between the limits."
+options = [
+  { text = "a process mean shifted off center", correct = true },
+  { text = "the cutting speed" },
+  { text = "the tooling cost" },
+  { text = "the heat input" },
+]
+
+[[lessons.quiz]]
+prompt = "A common capability target for an acceptable process is:"
+explanation = "C_pk >= 1.33 corresponds to roughly 30 ppm defects."
+options = [
+  { text = "C_pk >= 1.33", correct = true },
+  { text = "C_pk = 0" },
+  { text = "C_pk <= 0.5" },
+  { text = "C_pk = -1" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The riser-design freezing criterion requires the riser modulus to be:"
+explanation = "The riser must freeze after the section it feeds (about 1.2x modulus)."
+options = [
+  { text = "larger than the casting modulus", correct = true },
+  { text = "smaller than the casting modulus" },
+  { text = "zero" },
+  { text = "equal to the pouring temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "The friction hill makes forging pressure:"
+explanation = "Die friction raises average pressure, growing with the d/h ratio."
+options = [
+  { text = "rise above flow stress as d/h increases", correct = true },
+  { text = "fall below flow stress" },
+  { text = "constant regardless of geometry" },
+  { text = "zero at the die center" },
+]
+
+[[lessons.quiz]]
+prompt = "Cutting power equals specific cutting energy times:"
+explanation = "P = u_s * MRR."
+options = [
+  { text = "material removal rate (MRR)", correct = true },
+  { text = "tool life" },
+  { text = "rake angle" },
+  { text = "heat input" },
+]
+
+[[lessons.quiz]]
+prompt = "In v_c T^n = C, increasing cutting speed v_c:"
+explanation = "Higher speed shortens life along the Taylor curve."
+options = [
+  { text = "reduces tool life T", correct = true },
+  { text = "increases tool life T" },
+  { text = "leaves tool life unchanged" },
+  { text = "changes the constant C" },
+]
+
+[[lessons.quiz]]
+prompt = "Net welding heat input H = eta V I / v increases when:"
+explanation = "Slower travel concentrates more energy per unit length."
+options = [
+  { text = "travel speed v decreases", correct = true },
+  { text = "travel speed v increases" },
+  { text = "current I decreases" },
+  { text = "voltage V decreases" },
+]
+
+[[lessons.quiz]]
+prompt = "A process with C_pk = 1.5 and centered mean is:"
+explanation = "C_pk of 1.5 indicates a highly capable, low-defect process."
+options = [
+  { text = "very capable, well inside the tolerance band", correct = true },
+  { text = "incapable, producing many defects" },
+  { text = "exactly at the spec limit" },
+  { text = "outside the tolerance on both sides" },
+]

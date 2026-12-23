@@ -1,0 +1,304 @@
+title = "Antennas & Microwave Engineering -- Intermediate: S-Parameters & Antennas"
+description = "S-parameters and network analysis (insertion/return loss, the VNA, two-ports), microwave components (couplers, Wilkinson divider, circulators, filters), antenna fundamentals (gain, directivity, beamwidth, radiation patterns), the dipole and monopole, and the Friis link budget - dual MATLAB/Python, interactive plots, and a runnable radiation-pattern / link-budget lab."
+level = "Intermediate"
+
+[[lessons]]
+title = "S-parameters & network analysis"
+type = "text"
+duration = "13 min"
+body = "00-s-parameters-network-analysis.md"
+
+[[lessons]]
+title = "Quiz: S-parameters & network analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are S-parameters preferred over voltage/current at microwave frequencies?"
+explanation = "At microwave frequencies probes load the circuit and standing waves make the voltage ambiguous, so devices are described by how they scatter waves."
+options = [
+  { text = "They are easier to write down on paper" },
+  { text = "Probes load the circuit and standing waves make the voltage ambiguous, so we describe how the device scatters waves", correct = true },
+  { text = "Voltage and current do not exist at microwave frequencies" },
+  { text = "S-parameters require no calibration" },
+]
+
+[[lessons.quiz]]
+prompt = "In a two-port, what does S21 represent?"
+explanation = "S21 is the forward transmission, the gain or loss through the device, while S11 is input reflection."
+options = [
+  { text = "Input reflection" },
+  { text = "Output reflection" },
+  { text = "Forward transmission, the gain or loss through the device", correct = true },
+  { text = "Reverse leakage backward" },
+]
+
+[[lessons.quiz]]
+prompt = "How is return loss computed from S11?"
+explanation = "Return loss equals -20 log10 |S11|; insertion loss equals -20 log10 |S21|."
+options = [
+  { text = "return loss = -20 log10 |S11|", correct = true },
+  { text = "return loss = 20 log10 |S21|" },
+  { text = "return loss = -10 log10 |S11|" },
+  { text = "return loss = |S11| squared" },
+]
+
+[[lessons]]
+title = "Microwave components: couplers, Wilkinson divider, circulators & filters"
+type = "text"
+duration = "12 min"
+body = "02-microwave-components-couplers-wilkinson-divider-circulators.md"
+
+[[lessons]]
+title = "Quiz: Microwave components: couplers, Wilkinson divider, circulators & filters"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What characteristic impedance do the quarter-wave arms of a Wilkinson divider use in a 50 ohm system?"
+explanation = "The Wilkinson uses two quarter-wave lines of sqrt(2)*Z0, about 70.7 ohm for a 50 ohm system, plus a 100 ohm isolation resistor."
+options = [
+  { text = "50 ohm" },
+  { text = "about 70.7 ohm, which is sqrt(2) times Z0", correct = true },
+  { text = "100 ohm" },
+  { text = "36 ohm" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes a circulator non-reciprocal?"
+explanation = "A circulator is a non-reciprocal three-port using a magnetized ferrite: power goes port 1 to 2, 2 to 3, 3 to 1."
+options = [
+  { text = "A precision capacitor" },
+  { text = "A magnetized ferrite that routes power port 1 to 2, 2 to 3, 3 to 1", correct = true },
+  { text = "A quarter-wave transformer" },
+  { text = "An isolation resistor" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens when you terminate one port of a circulator?"
+explanation = "Terminating one port turns a circulator into an isolator that passes the forward wave but absorbs the reflected one, protecting the amplifier."
+options = [
+  { text = "It becomes a power divider" },
+  { text = "It becomes an isolator that passes the forward wave but absorbs the reflected one", correct = true },
+  { text = "It becomes a directional coupler" },
+  { text = "It stops working entirely" },
+]
+
+[[lessons]]
+title = "Antenna fundamentals: radiation, fields, gain, directivity & beamwidth"
+type = "text"
+duration = "13 min"
+body = "04-antenna-fundamentals-radiation-fields-gain-directivity-beamw.md"
+
+[[lessons]]
+title = "Quiz: Antenna fundamentals: radiation, fields, gain, directivity & beamwidth"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the relationship between gain and directivity?"
+explanation = "Gain G = e_rad * D: directivity reduced by radiation efficiency from ohmic and mismatch losses, usually quoted in dBi."
+options = [
+  { text = "Gain equals directivity times radiation efficiency", correct = true },
+  { text = "Gain equals directivity divided by frequency" },
+  { text = "Gain and directivity are always identical" },
+  { text = "Gain equals directivity squared" },
+]
+
+[[lessons.quiz]]
+prompt = "What defines the half-power beamwidth (HPBW)?"
+explanation = "The HPBW is the angular width of the main lobe where the pattern drops 3 dB from its peak."
+options = [
+  { text = "Where the pattern drops 3 dB from the main lobe peak", correct = true },
+  { text = "Where the sidelobes begin" },
+  { text = "The width of the near field" },
+  { text = "Where the gain reaches zero" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the trade-off implied by a narrower antenna beam?"
+explanation = "A narrower beam means higher gain; you trade coverage for reach. You cannot have an omnidirectional high-gain antenna."
+options = [
+  { text = "Lower gain but wider coverage" },
+  { text = "Higher gain but reduced coverage, trading coverage for reach", correct = true },
+  { text = "No change in gain or coverage" },
+  { text = "Higher efficiency but lower directivity" },
+]
+
+[[lessons]]
+title = "The dipole & monopole: half-wave dipole, radiation resistance & pattern"
+type = "text"
+duration = "12 min"
+body = "06-the-dipole-monopole-half-wave-dipole-radiation-resistance-pa.md"
+
+[[lessons]]
+title = "Quiz: The dipole & monopole: half-wave dipole, radiation resistance & pattern"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the approximate radiation resistance of a half-wave dipole?"
+explanation = "A half-wave dipole has a radiation resistance of about 73 ohm, close to 50 or 75 ohm coax, which is why it is popular."
+options = [
+  { text = "about 50 ohm" },
+  { text = "about 73 ohm", correct = true },
+  { text = "about 36 ohm" },
+  { text = "about 100 ohm" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a monopole over a ground plane compare to a dipole?"
+explanation = "A lambda/4 monopole uses the ground plane image to act like a dipole, but with about half the radiation resistance, around 36 ohm, radiating into the upper half-space only."
+options = [
+  { text = "Its radiation resistance is double the dipole's" },
+  { text = "It has the same radiation resistance as a dipole" },
+  { text = "Its radiation resistance is about half the dipole's, around 36 ohm, radiating into the upper half-space", correct = true },
+  { text = "It radiates equally in all directions" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a real dipole trimmed slightly shorter than half a wavelength?"
+explanation = "A real dipole is trimmed to about 0.48 lambda to cancel the small inductive reactance and reach pure resonance."
+options = [
+  { text = "To save material cost" },
+  { text = "To cancel the small inductive reactance and hit pure resonance", correct = true },
+  { text = "To increase its radiation resistance to 73 ohm" },
+  { text = "To widen the doughnut pattern" },
+]
+
+[[lessons]]
+title = "The link budget & the Friis equation"
+type = "text"
+duration = "12 min"
+body = "08-the-link-budget-the-friis-equation.md"
+
+[[lessons]]
+title = "Quiz: The link budget & the Friis equation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "By how much does free-space path loss increase when you double the distance?"
+explanation = "Doubling the distance costs 6 dB; doubling the frequency also costs another 6 dB."
+options = [
+  { text = "3 dB" },
+  { text = "6 dB", correct = true },
+  { text = "10 dB" },
+  { text = "20 dB" },
+]
+
+[[lessons.quiz]]
+prompt = "In dB form, how is received power expressed via the Friis equation?"
+explanation = "In dB the Friis equation becomes pure addition: Pr(dBm) = Pt + Gt + Gr - FSPL."
+options = [
+  { text = "Pr = Pt * Gt * Gr / FSPL" },
+  { text = "Pr(dBm) = Pt + Gt + Gr - FSPL", correct = true },
+  { text = "Pr(dBm) = Pt - Gt - Gr + FSPL" },
+  { text = "Pr(dBm) = Pt + FSPL - Gt - Gr" },
+]
+
+[[lessons.quiz]]
+prompt = "What does EIRP represent?"
+explanation = "EIRP = Pt + Gt is the effective isotropic radiated power, what the antenna effectively radiates in its best direction, and what regulators cap."
+options = [
+  { text = "The receiver noise floor" },
+  { text = "Pt + Gt, the effective isotropic radiated power the antenna shouts in its best direction", correct = true },
+  { text = "The link margin after sensitivity" },
+  { text = "The cable loss in the chain" },
+]
+
+[[lessons]]
+title = "Lab: radiation pattern & Friis link budget"
+type = "code"
+duration = "13 min"
+body = "10-lab-radiation-pattern-friis-link-budget.md"
+
+[[lessons]]
+title = "Quiz: Lab: radiation pattern & Friis link budget"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, which normalized field pattern formula is used for the half-wave dipole?"
+explanation = "The lab computes F = cos(pi/2*cos(theta))/sin(theta), the normalized field pattern of a half-wave dipole."
+options = [
+  { text = "cos(pi/2 * cos(theta)) / sin(theta)", correct = true },
+  { text = "sin(theta) / cos(theta)" },
+  { text = "cos(theta) squared" },
+  { text = "1 / (4*pi*d)" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lab determine the usable link range?"
+explanation = "The lab finds max_range as the largest distance where Pr_dBm exceeds the -90 dBm sensitivity threshold."
+options = [
+  { text = "By fixing distance at 1 km" },
+  { text = "By taking the maximum distance where received power exceeds the receiver sensitivity", correct = true },
+  { text = "By doubling the transmitter power" },
+  { text = "By measuring the HPBW" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lab's suggested experiment, what happens if you raise Gt to 20 dBi?"
+explanation = "The lab suggests raising Gt to 20 dBi with a directional antenna, which makes the usable range jump."
+options = [
+  { text = "The pattern becomes a doughnut" },
+  { text = "The usable range jumps", correct = true },
+  { text = "The path loss decreases by 6 dB" },
+  { text = "The sensitivity improves to -130 dBm" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which pair correctly states return loss and insertion loss?"
+explanation = "Return loss = -20 log10 |S11| (input match) and insertion loss = -20 log10 |S21| (loss through the device)."
+options = [
+  { text = "return loss = -20 log10 |S11|, insertion loss = -20 log10 |S21|", correct = true },
+  { text = "return loss = -20 log10 |S21|, insertion loss = -20 log10 |S11|" },
+  { text = "return loss = 20 log10 |S11|, insertion loss = 20 log10 |S21|" },
+  { text = "return loss = |S11|, insertion loss = |S21|" },
+]
+
+[[lessons.quiz]]
+prompt = "Which device protects a transmitter amplifier from a bad antenna match by absorbing the reflected wave?"
+explanation = "Terminating a circulator port makes an isolator that passes the forward wave but absorbs the reflected one, protecting the power amplifier."
+options = [
+  { text = "A Wilkinson divider" },
+  { text = "An isolator, a terminated circulator", correct = true },
+  { text = "A branch-line hybrid" },
+  { text = "A band-pass filter" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the gain of a half-wave dipole relative to isotropic?"
+explanation = "The half-wave dipole has a gain of about 2.15 dBi, so 0 dBd equals 2.15 dBi."
+options = [
+  { text = "about 0 dBi" },
+  { text = "about 2.15 dBi", correct = true },
+  { text = "about 6 dBi" },
+  { text = "about 25 dBi" },
+]
+
+[[lessons.quiz]]
+prompt = "Using Pr(dBm) = Pt + Gt + Gr - FSPL with Pt=20, Gt=6, Gr=6 dBi and FSPL about 100 dB, what is the received power?"
+explanation = "Pr = 20 + 6 + 6 - 100 = -68 dBm, the link budget worked example."
+options = [
+  { text = "about -68 dBm", correct = true },
+  { text = "about +32 dBm" },
+  { text = "about -132 dBm" },
+  { text = "about -100 dBm" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the link budget done entirely in dB?"
+explanation = "In dB the budget is bookkeeping: add every gain and subtract every loss, keeping margin for rain, fading, and aging."
+options = [
+  { text = "Because dB values are always positive" },
+  { text = "Because in dB it becomes simple addition of every plus and minus, keeping a few dB of margin", correct = true },
+  { text = "Because dB removes the need for antenna gains" },
+  { text = "Because dB eliminates free-space path loss" },
+]

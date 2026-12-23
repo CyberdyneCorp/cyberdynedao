@@ -1,0 +1,477 @@
+title = "Environmental Geospatial Modeling"
+description = "Model Earth systems from geospatial data: terrain and hydrology, meteorology and climate, ocean and coastal processes, and remote-sensing time series - then apply them to precision agriculture, forest monitoring, disaster mapping and urban digital twins. Every lesson pairs a real formula or GDAL/rasterio/geopandas example with a diagram."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does geospatial modeling fundamentally do?"
+explanation = "The location plus time tag is what lets us model coupled Earth processes quantitatively."
+options = [
+  { text = "Stores photographs of the ground with no location" },
+  { text = "Turns measurements tagged with a location and a time into models of Earth processes we can compute on", correct = true },
+  { text = "Replaces physics with pretty maps" },
+  { text = "Only draws country borders" },
+]
+
+[[lessons.quiz]]
+prompt = "What level of prior knowledge does this course assume?"
+explanation = "It is an advanced course; the basics of CRS, raster/vector and CLI tooling are taken as given."
+options = [
+  { text = "None - it starts from what a map is" },
+  { text = "Advanced comfort with CRSs, raster versus vector, and the command line", correct = true },
+  { text = "A PhD in atmospheric physics" },
+  { text = "Only web design experience" },
+]
+
+[[lessons]]
+title = "Digital elevation models and terrain analysis"
+type = "text"
+duration = "11 min"
+body = "02-digital-elevation-models-and-terrain-analysis.md"
+
+[[lessons]]
+title = "Quiz: Digital elevation models and terrain analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does each cell of a digital elevation model store?"
+explanation = "A DEM is a raster of heights, typically metres above a geoid such as EGM2008."
+options = [
+  { text = "A land-cover class label" },
+  { text = "A ground height above a vertical datum", correct = true },
+  { text = "A surface temperature" },
+  { text = "A street name" },
+]
+
+[[lessons.quiz]]
+prompt = "What are slope and aspect derived from?"
+explanation = "Both come from the gradient estimated over a 3x3 window (Horn's method)."
+options = [
+  { text = "The colour of the raster" },
+  { text = "The local gradient of the elevation surface - slope is its magnitude, aspect its direction", correct = true },
+  { text = "The file size of the DEM" },
+  { text = "The satellite orbit" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should slope be computed in a projected CRS, not EPSG:4326?"
+explanation = "Cell size enters the gradient; mixing degrees of horizontal extent with metres of height breaks the calculation."
+options = [
+  { text = "Projected files are smaller" },
+  { text = "Slope needs horizontal and vertical units to match; a degree of longitude is not a fixed number of metres, so degrees give meaningless slope", correct = true },
+  { text = "EPSG:4326 cannot store elevation" },
+  { text = "GDAL rejects geographic CRSs" },
+]
+
+[[lessons]]
+title = "Hydrological modeling - flow and watersheds"
+type = "text"
+duration = "11 min"
+body = "04-hydrological-modeling-flow-and-watersheds.md"
+
+[[lessons]]
+title = "Quiz: Hydrological modeling - flow and watersheds"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why must you fill sinks before computing flow?"
+explanation = "Unfilled pits break the drainage network; fill or breach them first."
+options = [
+  { text = "To make the DEM smaller" },
+  { text = "Spurious single-cell pits trap flow and stop every downhill path that reaches them", correct = true },
+  { text = "To convert metres to feet" },
+  { text = "Sinks change the CRS" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the D8 flow-direction method assign to each cell?"
+explanation = "D8 routes all of a cell's water to the steepest of its eight neighbours."
+options = [
+  { text = "A random neighbour" },
+  { text = "Its single steepest downslope neighbour, one of eight directions", correct = true },
+  { text = "The average of all eight neighbours" },
+  { text = "The cell directly north" },
+]
+
+[[lessons.quiz]]
+prompt = "What does flow accumulation measure?"
+explanation = "High accumulation marks channels; multiply by cell area to get contributing area."
+options = [
+  { text = "The temperature of the water" },
+  { text = "The number of upstream cells draining through each cell - its contributing drainage area", correct = true },
+  { text = "The elevation of the cell" },
+  { text = "The rainfall in millimetres" },
+]
+
+[[lessons]]
+title = "Meteorology and climate data"
+type = "text"
+duration = "11 min"
+body = "06-meteorology-and-climate-data.md"
+
+[[lessons]]
+title = "Quiz: Meteorology and climate data"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is reanalysis data?"
+explanation = "Data assimilation fuses model and observations; ERA5 is the reference reanalysis product."
+options = [
+  { text = "A single satellite photograph" },
+  { text = "A physics model run over history and nudged toward every available observation, giving a gap-free consistent record", correct = true },
+  { text = "A hand-drawn weather map" },
+  { text = "A forecast of next year's climate" },
+]
+
+[[lessons.quiz]]
+prompt = "How does climate differ from weather?"
+explanation = "Climate is typically a 30-year normal of weather statistics."
+options = [
+  { text = "They are identical" },
+  { text = "Weather is the atmosphere's current and near-term state; climate is the long-term statistics of weather over decades", correct = true },
+  { text = "Climate is only about oceans" },
+  { text = "Weather is measured in kelvin, climate in Celsius" },
+]
+
+[[lessons.quiz]]
+prompt = "Why subtract a climatology to get an anomaly?"
+explanation = "Anomaly = value minus the climatological mean for that period."
+options = [
+  { text = "To convert units to feet" },
+  { text = "So the departure from the long-term normal stands out, revealing the climate signal", correct = true },
+  { text = "To delete the time dimension" },
+  { text = "To reproject the grid" },
+]
+
+[[lessons]]
+title = "Ocean and coastal modeling"
+type = "text"
+duration = "11 min"
+body = "08-ocean-and-coastal-modeling.md"
+
+[[lessons]]
+title = "Quiz: Ocean and coastal modeling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is bathymetry?"
+explanation = "Bathymetry is the sea-floor DEM; GEBCO is the standard global grid."
+options = [
+  { text = "The height of coastal buildings" },
+  { text = "The elevation model of the sea floor - depth below a vertical datum", correct = true },
+  { text = "The salinity of seawater" },
+  { text = "The speed of ocean currents" },
+]
+
+[[lessons.quiz]]
+prompt = "How are tides represented in a harmonic tide model?"
+explanation = "Constituents like M2 (lunar semidiurnal) add up to the tidal curve."
+options = [
+  { text = "As a single straight line" },
+  { text = "As a sum of harmonic constituents, each a cosine with its own amplitude, frequency and phase", correct = true },
+  { text = "As random noise" },
+  { text = "As the DEM slope" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is choosing the right vertical datum critical in coastal work?"
+explanation = "Datum mismatch is a classic coastal-flood error - heights must be referenced consistently."
+options = [
+  { text = "It changes the file format" },
+  { text = "Land and coastal data use different datums (geoid vs MSL, MLLW, MHHW); mixing them produces wrong flood lines", correct = true },
+  { text = "It has no effect on results" },
+  { text = "Datums only matter on land" },
+]
+
+[[lessons]]
+title = "Environmental time series and remote sensing"
+type = "text"
+duration = "11 min"
+body = "10-environmental-time-series-and-remote-sensing.md"
+
+[[lessons]]
+title = "Quiz: Environmental time series and remote sensing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does NDVI measure and how is it computed?"
+explanation = "Healthy vegetation is bright in NIR and dark in red; the normalized difference captures that."
+options = [
+  { text = "Temperature, from thermal bands only" },
+  { text = "Vegetation greenness, as (NIR - RED) / (NIR + RED)", correct = true },
+  { text = "Elevation, from the DEM" },
+  { text = "Rainfall, from radar" },
+]
+
+[[lessons.quiz]]
+prompt = "Why build a median composite over a stack of scenes?"
+explanation = "Median over masked scenes is robust to residual clouds and gaps."
+options = [
+  { text = "To make the image larger" },
+  { text = "To produce a cloud-robust image by masking clouds and reducing the time stack", correct = true },
+  { text = "To change the projection" },
+  { text = "To remove the NIR band" },
+]
+
+[[lessons.quiz]]
+prompt = "What is STAC used for?"
+explanation = "SpatioTemporal Asset Catalog is the open standard for finding satellite data by space and time."
+options = [
+  { text = "Rendering 3D buildings" },
+  { text = "A standard, searchable catalog of imagery assets described as GeoJSON with time and asset links", correct = true },
+  { text = "Computing slope from a DEM" },
+  { text = "Storing tide constituents" },
+]
+
+[[lessons.quiz]]
+prompt = "When optical imagery is blocked by cloud or night, what still sees the ground?"
+explanation = "Synthetic aperture radar penetrates cloud and works day or night."
+options = [
+  { text = "Nothing - you must wait" },
+  { text = "Radar such as Sentinel-1 SAR", correct = true },
+  { text = "A brighter optical band" },
+  { text = "The DEM" },
+]
+
+[[lessons]]
+title = "Precision agriculture and forest monitoring"
+type = "text"
+duration = "11 min"
+body = "12-precision-agriculture-and-forest-monitoring.md"
+
+[[lessons]]
+title = "Quiz: Precision agriculture and forest monitoring"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the purpose of management zones in precision agriculture?"
+explanation = "Fields are spatially variable; zoning targets variable-rate application where it is needed."
+options = [
+  { text = "To make the field a single uniform block" },
+  { text = "To cluster within-field vigour so inputs like fertiliser and irrigation are varied per zone instead of applied flat", correct = true },
+  { text = "To change the field's CRS" },
+  { text = "To remove all vegetation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which operation summarises a raster within each field polygon?"
+explanation = "Zonal statistics aggregate raster values (mean, std, min, max) inside each vector polygon."
+options = [
+  { text = "Flow accumulation" },
+  { text = "Zonal statistics", correct = true },
+  { text = "Hillshading" },
+  { text = "Tide harmonic analysis" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are lidar or GEDI used for forest biomass rather than NDVI alone?"
+explanation = "Structure and biomass need a height signal; allometric laws relate canopy height to above-ground biomass."
+options = [
+  { text = "They are cheaper" },
+  { text = "NDVI saturates over dense canopy; lidar and GEDI measure canopy height and structure that optical indices cannot see", correct = true },
+  { text = "NDVI cannot be computed over forests" },
+  { text = "Lidar measures temperature" },
+]
+
+[[lessons]]
+title = "Natural hazards and disaster mapping"
+type = "text"
+duration = "11 min"
+body = "14-natural-hazards-and-disaster-mapping.md"
+
+[[lessons]]
+title = "Quiz: Natural hazards and disaster mapping"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is disaster risk conventionally decomposed?"
+explanation = "Each factor - hazard, exposure, vulnerability - is a separate map layer you combine."
+options = [
+  { text = "Risk equals elevation times slope" },
+  { text = "Risk equals hazard times exposure times vulnerability", correct = true },
+  { text = "Risk equals rainfall minus runoff" },
+  { text = "Risk equals NDVI times NBR" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does calm flood water appear dark in Sentinel-1 SAR imagery?"
+explanation = "Specular reflection off smooth water gives low backscatter, so it thresholds out as dark - useful through cloud."
+options = [
+  { text = "Water absorbs all radar and emits none" },
+  { text = "A smooth water surface reflects radar away from the sensor, returning almost no backscatter", correct = true },
+  { text = "SAR only works at night over land" },
+  { text = "Water is warmer than land" },
+]
+
+[[lessons.quiz]]
+prompt = "What does dNBR (differenced Normalized Burn Ratio) map?"
+explanation = "NBR uses NIR and SWIR; the pre/post difference grades how severely each pixel burned."
+options = [
+  { text = "Flood depth" },
+  { text = "Burn severity, from pre-fire minus post-fire NBR", correct = true },
+  { text = "Canopy height" },
+  { text = "Tidal range" },
+]
+
+[[lessons]]
+title = "Urban analytics and digital twins"
+type = "text"
+duration = "11 min"
+body = "16-urban-analytics-and-digital-twins.md"
+
+[[lessons]]
+title = "Quiz: Urban analytics and digital twins"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do you get object height such as a building's from elevation data?"
+explanation = "nDSM = DSM - DEM isolates building and vegetation height above the ground."
+options = [
+  { text = "Read it from the DEM directly" },
+  { text = "Subtract the DEM (bare earth) from the DSM (surface with objects) to get the normalized height nDSM", correct = true },
+  { text = "Compute NDVI" },
+  { text = "Sum the tide constituents" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes a digital twin from a plain 3D city model?"
+explanation = "Model plus live sensors plus simulation is what makes it a twin, not just a scene."
+options = [
+  { text = "Nothing - they are the same" },
+  { text = "A digital twin adds live data feeds and simulation on top of the 3D model, closing the observe-model-decide loop", correct = true },
+  { text = "A twin has no geometry" },
+  { text = "A twin is only a paper map" },
+]
+
+[[lessons.quiz]]
+prompt = "Which standards stream massive 3D city models into a browser?"
+explanation = "OGC 3D Tiles page large models (often authored as CityJSON) into viewers like Cesium at interactive rates."
+options = [
+  { text = "NetCDF and GRIB" },
+  { text = "3D Tiles and glTF", correct = true },
+  { text = "Shapefile and CSV" },
+  { text = "NDVI and NBR" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "12 min"
+
+[[lessons.quiz]]
+prompt = "What must be true of the CRS before computing slope from a DEM?"
+explanation = "Slope mixes cell size and height; degrees of longitude are not fixed metres, so use a projected CRS."
+options = [
+  { text = "It must be EPSG:4326 geographic" },
+  { text = "It must be a projected CRS so horizontal and vertical units both being metres makes the gradient meaningful", correct = true },
+  { text = "It must have no datum" },
+  { text = "Any CRS works equally" },
+]
+
+[[lessons.quiz]]
+prompt = "Put the core hydrology steps in order."
+explanation = "Fill, direction, accumulation, threshold, delineate - the fixed order."
+options = [
+  { text = "Accumulate, then fill, then find direction" },
+  { text = "Fill sinks, compute flow direction, compute flow accumulation, then threshold to streams and delineate watersheds", correct = true },
+  { text = "Delineate watershed first, then fill sinks" },
+  { text = "Threshold streams before any flow direction" },
+]
+
+[[lessons.quiz]]
+prompt = "What is ERA5?"
+explanation = "Reanalysis products like ERA5 assimilate observations into a physically consistent gridded cube."
+options = [
+  { text = "A single cloud-free Sentinel-2 scene" },
+  { text = "A global hourly atmospheric reanalysis that fuses a physics model with observations into a gap-free record", correct = true },
+  { text = "A vector street network" },
+  { text = "A tide gauge station" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must coastal flood mapping fix its vertical datum carefully?"
+explanation = "Consistent referencing of heights and water levels is essential in coastal work."
+options = [
+  { text = "Datums change the raster resolution" },
+  { text = "Land and tidal datums (geoid, MSL, MLLW, MHHW) differ; mixing them shifts the water line and corrupts the flood map", correct = true },
+  { text = "Datums only affect colours" },
+  { text = "There is only one datum worldwide" },
+]
+
+[[lessons.quiz]]
+prompt = "How is NDVI defined?"
+explanation = "Near-infrared minus red over their sum; vegetation is bright in NIR and dark in red."
+options = [
+  { text = "(RED - NIR) / (RED + NIR)" },
+  { text = "(NIR - RED) / (NIR + RED)", correct = true },
+  { text = "NIR - RED" },
+  { text = "(SWIR - NIR) / (SWIR + NIR)" },
+]
+
+[[lessons.quiz]]
+prompt = "What is STAC and what is it for?"
+explanation = "STAC items are GeoJSON with datetime and asset links, making archives searchable."
+options = [
+  { text = "A 3D rendering engine for cities" },
+  { text = "SpatioTemporal Asset Catalog - an open standard for searching imagery archives by space and time", correct = true },
+  { text = "A tide-prediction algorithm" },
+  { text = "A NetCDF compression codec" },
+]
+
+[[lessons.quiz]]
+prompt = "Which operation summarises a raster inside each vector polygon, used for per-field crop vigour?"
+explanation = "Zonal statistics aggregate raster values within polygons - the core of field-level analytics."
+options = [
+  { text = "Hillshading" },
+  { text = "Zonal statistics", correct = true },
+  { text = "Flow accumulation" },
+  { text = "Harmonic analysis" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does calm open water read as dark in Sentinel-1 SAR, making it useful for flood mapping?"
+explanation = "Specular reflection off smooth water gives low backscatter, and SAR sees through cloud day or night."
+options = [
+  { text = "Water heats up and glows" },
+  { text = "A smooth surface reflects the radar away from the sensor, so backscatter is very low", correct = true },
+  { text = "SAR cannot see water at all" },
+  { text = "Water blocks all microwaves" },
+]
+
+[[lessons.quiz]]
+prompt = "How is disaster risk conventionally expressed?"
+explanation = "Three multiplicative factors, each mappable, combine into risk."
+options = [
+  { text = "Hazard plus DEM plus slope" },
+  { text = "Hazard times exposure times vulnerability", correct = true },
+  { text = "Exposure minus vulnerability" },
+  { text = "NDVI times NBR" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes an urban digital twin more than a static 3D city model?"
+explanation = "Model plus live data plus simulation, streamed via 3D Tiles and glTF, is what defines a twin."
+options = [
+  { text = "It has more polygons" },
+  { text = "It fuses the 3D model with live sensor data and simulation, feeding results back into decisions", correct = true },
+  { text = "It drops the third dimension" },
+  { text = "It is stored as a shapefile" },
+]

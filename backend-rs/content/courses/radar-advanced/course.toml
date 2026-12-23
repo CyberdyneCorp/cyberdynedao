@@ -1,0 +1,314 @@
+title = "Radar & Remote Sensing — Advanced"
+description = "Systems that image and track: MTI and pulse-Doppler processing, synthetic aperture radar and imaging, phased arrays and electronic beam steering, tracking with range/Doppler gates and an intro to Kalman filtering, remote sensing across the radar bands, and a worked end-to-end system design. Processing-chain diagrams, SAR geometry and interactive plots throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "MTI & pulse-Doppler processing"
+type = "text"
+duration = "12 min"
+body = "00-mti-pulse-doppler-processing.md"
+
+[[lessons]]
+title = "Quiz: MTI & pulse-Doppler processing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a single-delay MTI canceller y[n] = x[n] - x[n-1] do?"
+explanation = "Subtracting successive pulses cancels stationary clutter (unchanged) and passes moving-target returns (changing)."
+options = [
+  { text = "Nulls echoes unchanged between pulses (clutter) while passing changing echoes", correct = true },
+  { text = "Amplifies zero-Doppler clutter" },
+  { text = "Increases the transmit power" },
+  { text = "Measures the exact target range" },
+]
+
+[[lessons.quiz]]
+prompt = "What does pulse-Doppler processing add beyond simple MTI?"
+explanation = "Pulse-Doppler runs an FFT over a coherent burst per range cell, both rejecting clutter and measuring velocity."
+options = [
+  { text = "It raises the carrier frequency" },
+  { text = "An FFT across pulses sorts echoes into Doppler bins, measuring velocity while rejecting clutter", correct = true },
+  { text = "It removes the need for an antenna" },
+  { text = "It eliminates range resolution" },
+]
+
+[[lessons.quiz]]
+prompt = "What are blind speeds, and how are they mitigated?"
+explanation = "Blind speeds occur when target Doppler is a multiple of the PRF and aliases into the clutter notch; PRF staggering avoids them."
+options = [
+  { text = "Targets too slow to detect; raise transmit power" },
+  { text = "Targets whose Doppler is a multiple of the PRF that alias onto the clutter notch; stagger the PRF", correct = true },
+  { text = "Targets beyond the unambiguous range; lower the PRF" },
+  { text = "Targets with low RCS; use a bigger antenna" },
+]
+
+[[lessons]]
+title = "Synthetic aperture radar (SAR) & imaging"
+type = "text"
+duration = "13 min"
+body = "02-synthetic-aperture-radar-sar-imaging.md"
+
+[[lessons]]
+title = "Quiz: Synthetic aperture radar (SAR) & imaging"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does SAR achieve fine cross-range resolution?"
+explanation = "SAR moves the radar and coherently combines echoes over a long path, synthesising an aperture far larger than the real one."
+options = [
+  { text = "By using an extremely high transmit power" },
+  { text = "By coherently combining echoes collected along the platform's track to synthesise a large aperture", correct = true },
+  { text = "By lowering the PRF" },
+  { text = "By increasing the radar cross-section" },
+]
+
+[[lessons.quiz]]
+prompt = "SAR azimuth resolution is approximately L/2. What does this imply?"
+explanation = "Azimuth resolution ≈ L/2 means a shorter antenna (wider beam, longer synthetic aperture) resolves finer, regardless of range."
+options = [
+  { text = "A longer real antenna gives finer resolution" },
+  { text = "A shorter real antenna gives finer azimuth resolution, independent of range", correct = true },
+  { text = "Resolution worsens linearly with range" },
+  { text = "Resolution depends only on transmit power" },
+]
+
+[[lessons.quiz]]
+prompt = "What does interferometric SAR (InSAR) add over a single SAR image?"
+explanation = "InSAR combines two passes to extract terrain elevation and measure ground deformation to the millimetre."
+options = [
+  { text = "Higher transmit power" },
+  { text = "Terrain height and millimetre-scale ground deformation from two passes", correct = true },
+  { text = "Removal of all clutter" },
+  { text = "A narrower antenna beam" },
+]
+
+[[lessons]]
+title = "Phased arrays & electronic beam steering"
+type = "text"
+duration = "12 min"
+body = "04-phased-arrays-electronic-beam-steering.md"
+
+[[lessons]]
+title = "Quiz: Phased arrays & electronic beam steering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a phased array steer its beam without moving?"
+explanation = "A progressive inter-element phase shift tilts the combined wavefront, steering the beam electronically in microseconds."
+options = [
+  { text = "By changing the transmit power per element" },
+  { text = "By applying a progressive phase shift across the elements to tilt the wavefront", correct = true },
+  { text = "By rotating each element mechanically" },
+  { text = "By changing the carrier frequency only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must phased-array element spacing stay near half a wavelength?"
+explanation = "Spacing beyond about λ/2 produces grating lobes (spatial aliasing), so elements are kept near a half wavelength apart."
+options = [
+  { text = "To reduce the transmit power" },
+  { text = "To avoid grating lobes, the spatial analogue of aliasing", correct = true },
+  { text = "To increase thermal noise" },
+  { text = "To widen the main beam at broadside" },
+]
+
+[[lessons.quiz]]
+prompt = "What is scan loss in a phased array?"
+explanation = "As the beam steers off broadside the projected aperture shrinks, so gain drops and the beam broadens (about 1/cosθ)."
+options = [
+  { text = "Loss of data during the FFT" },
+  { text = "Gain falls and the beam broadens as it steers off broadside, roughly as 1/cosθ", correct = true },
+  { text = "Loss of phase coherence at the carrier" },
+  { text = "Loss of all sidelobes" },
+]
+
+[[lessons]]
+title = "Tracking: gates & an intro to the Kalman filter"
+type = "text"
+duration = "12 min"
+body = "06-tracking-gates-an-intro-to-the-kalman-filter.md"
+
+[[lessons]]
+title = "Quiz: Tracking: gates & an intro to the Kalman filter"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a range/Doppler gate in tracking?"
+explanation = "A gate is an acceptance window around the prediction; only detections inside it are candidate updates, simplifying association."
+options = [
+  { text = "To increase the transmit power" },
+  { text = "To accept only detections near a track's predicted position, easing data association", correct = true },
+  { text = "To widen the antenna beam" },
+  { text = "To remove thermal noise" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the two repeating steps of a Kalman filter?"
+explanation = "The Kalman filter alternates a predict step (motion model) and an update step (blend prediction with the new measurement)."
+options = [
+  { text = "Transmit and receive" },
+  { text = "Predict (propagate state) and update (blend with measurement)", correct = true },
+  { text = "Amplify and threshold" },
+  { text = "Steer and dwell" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the Kalman gain weight the measurement versus the prediction?"
+explanation = "The gain reflects relative uncertainty: low-noise measurements get a large gain, noisy ones a small gain."
+options = [
+  { text = "It always trusts the measurement fully" },
+  { text = "A precise measurement gives a large gain (trust data); a noisy one gives a small gain (trust the model)", correct = true },
+  { text = "It always trusts the model fully" },
+  { text = "It ignores both and averages them equally" },
+]
+
+[[lessons]]
+title = "Remote sensing & radar bands"
+type = "text"
+duration = "11 min"
+body = "08-remote-sensing-radar-bands.md"
+
+[[lessons]]
+title = "Quiz: Remote sensing & radar bands"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the general trade-off between lower and higher radar bands?"
+explanation = "Long-wavelength bands penetrate and need big antennas with little bandwidth; short-wavelength bands are compact and wideband but attenuate more."
+options = [
+  { text = "Lower bands penetrate weather/foliage but need large antennas; higher bands give fine resolution but suffer more attenuation", correct = true },
+  { text = "Higher bands always penetrate better and need smaller antennas" },
+  { text = "Lower bands give the finest resolution" },
+  { text = "Band choice has no effect on antenna size" },
+]
+
+[[lessons.quiz]]
+prompt = "Which application matches spaceborne SAR?"
+explanation = "Spaceborne SAR images terrain, ice, deforestation and crops independent of daylight and cloud cover."
+options = [
+  { text = "Measuring battery voltage" },
+  { text = "Mapping terrain, sea ice and crops day or night through cloud", correct = true },
+  { text = "Generating the local oscillator" },
+  { text = "Amplifying the receiver noise" },
+]
+
+[[lessons.quiz]]
+prompt = "At what band do most modern automotive radars operate?"
+explanation = "Automotive radar operates around 77 GHz (W-band), enabling compact antennas, wide bandwidth and clean Doppler."
+options = [
+  { text = "HF, around 3 MHz" },
+  { text = "W-band, around 77 GHz", correct = true },
+  { text = "L-band, around 1 GHz" },
+  { text = "S-band, around 3 GHz" },
+]
+
+[[lessons]]
+title = "System design example: detect a target at range R"
+type = "text"
+duration = "12 min"
+body = "10-system-design-example-detect-a-target-at-range-r.md"
+
+[[lessons]]
+title = "Quiz: System design example: detect a target at range R"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is the design link budget computed in decibels?"
+explanation = "Working in dB turns the multiplicative range equation into an additive link budget that can be done on paper."
+options = [
+  { text = "Because dB increases the transmit power" },
+  { text = "Because the range equation's products and divisions become additions and subtractions", correct = true },
+  { text = "Because dB removes clutter" },
+  { text = "Because it is required by the Doppler effect" },
+]
+
+[[lessons.quiz]]
+prompt = "Because detection SNR collapses as 1/R⁴, what are usually the cheapest levers to extend range?"
+explanation = "Because R⁴ makes power expensive, integration and noise reduction typically buy range more cheaply than raw power."
+options = [
+  { text = "Raising raw transmit power as much as possible" },
+  { text = "Pulse integration and lowering receiver noise", correct = true },
+  { text = "Increasing the false-alarm rate" },
+  { text = "Reducing the antenna gain" },
+]
+
+[[lessons.quiz]]
+prompt = "When choosing the PRF for the design, what must it balance?"
+explanation = "PRF must be low enough that Rua = c/(2·PRF) clears the design range yet high enough for adequate velocity coverage (or staggered)."
+options = [
+  { text = "Carrier phase and amplifier gain" },
+  { text = "Unambiguous range (low enough to clear R) against velocity coverage (high enough)", correct = true },
+  { text = "RCS and beamwidth" },
+  { text = "Noise figure and aperture taper" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "How does pulse-Doppler processing both reject clutter and measure velocity?"
+explanation = "An FFT over the pulse burst sorts echoes into Doppler bins, rejecting zero-Doppler clutter while reading out velocity."
+options = [
+  { text = "By raising the transmit power" },
+  { text = "By running an FFT across a coherent burst of pulses to sort echoes into Doppler bins", correct = true },
+  { text = "By narrowing the antenna beam" },
+  { text = "By lowering the carrier frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "SAR azimuth resolution of about L/2 means:"
+explanation = "Because azimuth resolution is about L/2, a shorter antenna yields finer cross-range resolution regardless of range."
+options = [
+  { text = "A shorter real antenna gives finer resolution, independent of range", correct = true },
+  { text = "A longer real antenna gives finer resolution" },
+  { text = "Resolution depends only on transmit power" },
+  { text = "Resolution worsens with range like a real aperture" },
+]
+
+[[lessons.quiz]]
+prompt = "A phased array steers its beam by:"
+explanation = "Progressive inter-element phase shifts tilt the wavefront, steering the beam electronically without moving parts."
+options = [
+  { text = "Mechanically rotating the antenna" },
+  { text = "Applying a progressive phase shift across the elements to tilt the wavefront", correct = true },
+  { text = "Changing only the transmit power" },
+  { text = "Switching the carrier off and on" },
+]
+
+[[lessons.quiz]]
+prompt = "In a Kalman-filter tracker, the Kalman gain decides:"
+explanation = "The Kalman gain weights measurement against prediction by relative uncertainty: precise data gets a large gain."
+options = [
+  { text = "The transmit pulse width" },
+  { text = "How much to trust the new measurement versus the model prediction, based on their uncertainties", correct = true },
+  { text = "The antenna beamwidth" },
+  { text = "The pulse repetition frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about radar band selection is correct?"
+explanation = "Long wavelengths penetrate and need big antennas; short wavelengths give compact, wideband, high-resolution systems that attenuate more."
+options = [
+  { text = "Higher bands penetrate weather better and use larger antennas" },
+  { text = "Lower bands penetrate weather/foliage with large antennas; higher bands give fine resolution but more attenuation", correct = true },
+  { text = "Band choice does not affect resolution or antenna size" },
+  { text = "All bands offer the same bandwidth" },
+]
+
+[[lessons.quiz]]
+prompt = "In the system design example, why is integration often preferred over raw power to reach the design range?"
+explanation = "The R⁴ fall-off makes raw power costly; coherent integration and reduced noise raise SNR far more economically."
+options = [
+  { text = "Because power has no effect on SNR" },
+  { text = "Because SNR falls as 1/R⁴, so integrating pulses (and lowering noise) buys range more cheaply than transmit power", correct = true },
+  { text = "Because integration raises the false-alarm rate" },
+  { text = "Because integration narrows the antenna beam" },
+]

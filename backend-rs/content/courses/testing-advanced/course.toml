@@ -1,0 +1,104 @@
+title = "Software Testing & QA — Advanced"
+description = "Beyond example-based tests: property-based testing, mutation testing to measure test quality, performance/load testing, contract testing for microservices, and building a coherent quality strategy with the right metrics and gates."
+level = "Advanced"
+
+[[lessons]]
+title = "Property-based testing"
+type = "text"
+duration = "10 min"
+body = "00-property-based-testing.md"
+
+[[lessons]]
+title = "A property-based check (numpy-generated inputs)"
+type = "code"
+duration = "13 min"
+body = "01-a-property-based-check-numpy-generated-inputs.md"
+
+[[lessons]]
+title = "Mutation testing: who tests the tests?"
+type = "text"
+duration = "9 min"
+body = "02-mutation-testing-who-tests-the-tests.md"
+
+[[lessons]]
+title = "Performance & load testing"
+type = "text"
+duration = "10 min"
+body = "03-performance-load-testing.md"
+
+[[lessons]]
+title = "Contract testing for microservices"
+type = "text"
+duration = "9 min"
+body = "04-contract-testing-for-microservices.md"
+
+[[lessons]]
+title = "A coherent quality strategy"
+type = "text"
+duration = "10 min"
+body = "05-a-coherent-quality-strategy.md"
+
+[[lessons]]
+title = "Quiz: Advanced Testing & QA"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does property-based testing assert?"
+explanation = "You state a property (e.g. round-trip, ordering) and the tool generates inputs trying to break it."
+options = [
+  { text = "Invariants that must hold for many auto-generated inputs", correct = true },
+  { text = "Exact outputs for a few hand-picked inputs" },
+  { text = "That coverage is 100%" },
+  { text = "That the code compiles" },
+]
+
+[[lessons.quiz]]
+prompt = "When property-based testing finds a failure, what's especially helpful?"
+explanation = "Shrinking reduces a random failing case to the smallest one, making the bug obvious."
+options = [
+  { text = "It shrinks the failure to a minimal reproducing input", correct = true },
+  { text = "It automatically fixes the bug" },
+  { text = "It increases coverage" },
+  { text = "It disables the test" },
+]
+
+[[lessons.quiz]]
+prompt = "What does mutation testing measure that coverage cannot?"
+explanation = "It injects bugs (mutants) and checks if tests kill them — directly grading assertion quality."
+options = [
+  { text = "Whether your tests actually fail when a bug is introduced (test strength)", correct = true },
+  { text = "How many lines ran" },
+  { text = "Execution speed" },
+  { text = "Memory usage" },
+]
+
+[[lessons.quiz]]
+prompt = "Why report p95/p99 latency instead of the average?"
+explanation = "Tail latency reflects the worst real user experience; averages mask it."
+options = [
+  { text = "The slowest requests (tail) are where users churn and SLAs break; averages hide them", correct = true },
+  { text = "Percentiles are easier to compute" },
+  { text = "Averages are always zero" },
+  { text = "p99 measures throughput" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem does contract testing solve?"
+explanation = "It verifies the consumer–provider agreement in isolation, catching breaking API changes at build time."
+options = [
+  { text = "Drift between a consumer's expectations and a provider's API, without full e2e runs", correct = true },
+  { text = "Slow unit tests" },
+  { text = "Lack of code coverage" },
+  { text = "Memory leaks under load" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is the most meaningful 'scoreboard' metric for quality?"
+explanation = "Escaped defects measure real outcomes; coverage/mutation are inputs, not the goal."
+options = [
+  { text = "Bugs that escaped to production", correct = true },
+  { text = "Total lines of test code" },
+  { text = "Number of test files" },
+  { text = "How long the suite takes" },
+]

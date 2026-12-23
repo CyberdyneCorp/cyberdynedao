@@ -1,0 +1,467 @@
+title = "Air Pollution & Control"
+description = "Understanding and controlling air pollution: sources and pollutants, atmospheric structure and meteorology, stability and Gaussian-plume dispersion, particulate control (cyclones, baghouses, electrostatic precipitators) and gaseous control (scrubbers, adsorption), mobile-source emissions, monitoring and air-quality standards, and indoor air quality - with design equations, worked calculations and a diagram in every lesson."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does this course frame air pollution?"
+explanation = "Sources emit, the atmosphere transports and dilutes, chemistry transforms, and removal (natural or engineered) closes the balance."
+options = [
+  { text = "Purely as a chemistry problem with no physics" },
+  { text = "As a chain from emission to transport and dilution to transformation to removal - a mass balance in a moving fluid", correct = true },
+  { text = "As something only indoor air causes" },
+  { text = "As a topic with no measurable standards" },
+]
+
+[[lessons.quiz]]
+prompt = "What does each content lesson include besides the explanation?"
+explanation = "Every lesson pairs a concrete calculation with a diagram so the concept is both quantitative and visual."
+options = [
+  { text = "Only a list of references" },
+  { text = "A worked design equation or calculation and a mermaid diagram of the process", correct = true },
+  { text = "A full software installation guide" },
+  { text = "Nothing beyond prose" },
+]
+
+[[lessons]]
+title = "Atmospheric structure and meteorology"
+type = "text"
+duration = "10 min"
+body = "02-atmospheric-structure-and-meteorology.md"
+
+[[lessons]]
+title = "Quiz: Atmospheric structure and meteorology"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In which atmospheric layer does almost all air pollution occur?"
+explanation = "The troposphere (surface to about 10-15 km) contains weather and nearly all emissions; temperature normally falls with height there."
+options = [
+  { text = "The stratosphere" },
+  { text = "The mesosphere" },
+  { text = "The troposphere - the lowest layer, where weather happens", correct = true },
+  { text = "The thermosphere" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the approximate dry adiabatic lapse rate?"
+explanation = "Gamma_d = g / c_p = 9.81 / 1005 = 0.00976 K/m, about 9.8 degC per km."
+options = [
+  { text = "About 0.65 degC per 1000 m" },
+  { text = "About 9.8 degC per 1000 m (g divided by c_p)", correct = true },
+  { text = "About 100 degC per 1000 m" },
+  { text = "Zero - temperature never changes with height" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a shallow mixing height worsen ground-level pollution?"
+explanation = "The mixing height sets the dilution volume; a low ceiling traps pollutants near the surface."
+options = [
+  { text = "It increases the wind speed" },
+  { text = "It shrinks the air volume available to dilute emissions, so concentrations near the ground rise", correct = true },
+  { text = "It removes all sources of emission" },
+  { text = "It has no effect on concentration" },
+]
+
+[[lessons]]
+title = "Pollutants and emission sources"
+type = "text"
+duration = "10 min"
+body = "04-pollutants-and-emission-sources.md"
+
+[[lessons]]
+title = "Quiz: Pollutants and emission sources"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which of these is a secondary pollutant?"
+explanation = "Ozone is not emitted directly; it forms in the atmosphere from photochemical reactions of NOx and VOCs."
+options = [
+  { text = "Sulfur dioxide emitted from a stack" },
+  { text = "Ground-level ozone, formed when NOx and VOCs react in sunlight", correct = true },
+  { text = "Carbon monoxide from incomplete combustion" },
+  { text = "Primary particulate matter from a diesel exhaust" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an emission factor?"
+explanation = "Emission factors (e.g. from EPA AP-42) give kg pollutant per unit of fuel or product, enabling inventory estimates."
+options = [
+  { text = "The legal fine per tonne of pollutant" },
+  { text = "A mass of pollutant emitted per unit of activity, used to estimate emission rates", correct = true },
+  { text = "The temperature of the stack gas" },
+  { text = "The wind speed at the source" },
+]
+
+[[lessons.quiz]]
+prompt = "Using E = A * EF * (1 - eta/100), what is the emission if A = 5000 t/yr, EF = 18 kg/t, and eta = 90 percent?"
+explanation = "5000 * 18 * (1 - 0.90) = 90000 * 0.10 = 9000 kg/yr."
+options = [
+  { text = "90000 kg/yr" },
+  { text = "9000 kg/yr", correct = true },
+  { text = "900 kg/yr" },
+  { text = "18000 kg/yr" },
+]
+
+[[lessons]]
+title = "Atmospheric stability and dispersion"
+type = "text"
+duration = "11 min"
+body = "06-atmospheric-stability-and-dispersion.md"
+
+[[lessons]]
+title = "Quiz: Atmospheric stability and dispersion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Pasquill-Gifford scheme, what does stability class A represent?"
+explanation = "Classes run A (very unstable, strong mixing) through D (neutral) to F (very stable); A disperses plumes fastest."
+options = [
+  { text = "Very stable, calm night conditions" },
+  { text = "Very unstable conditions with strong daytime mixing", correct = true },
+  { text = "Neutral conditions" },
+  { text = "An atmospheric inversion" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Gaussian plume model, what does the effective stack height H represent?"
+explanation = "H = physical height + plume rise; a larger H sharply reduces ground-level concentration."
+options = [
+  { text = "Only the physical height of the chimney" },
+  { text = "The physical stack height plus the plume rise from buoyancy and momentum", correct = true },
+  { text = "The wind speed at the top of the stack" },
+  { text = "The distance to the nearest receptor" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the ground-level centerline equation, how does raising the effective stack height H affect ground concentration?"
+explanation = "The exponential term exp(-H^2 / (2 sigma_z^2)) shrinks as H grows, so taller effective stacks cut ground-level concentration."
+options = [
+  { text = "It increases ground-level concentration" },
+  { text = "It decreases it - H appears in exp(-H^2 / (2 sigma_z^2)), so a larger H lowers the ground value", correct = true },
+  { text = "It has no effect at all" },
+  { text = "It only changes the crosswind spread" },
+]
+
+[[lessons]]
+title = "Particulate control - cyclones, baghouses, precipitators"
+type = "text"
+duration = "11 min"
+body = "08-particulate-control-cyclones-baghouses-precipitators.md"
+
+[[lessons]]
+title = "Quiz: Particulate control - cyclones, baghouses, precipitators"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a cyclone's 'cut diameter'?"
+explanation = "The cut diameter d_pc is the size captured at 50 percent efficiency; a smaller d_pc means finer particles are collected."
+options = [
+  { text = "The diameter of the cyclone body" },
+  { text = "The particle size collected at 50 percent efficiency", correct = true },
+  { text = "The largest particle the cyclone can hold" },
+  { text = "The diameter of the outlet pipe" },
+]
+
+[[lessons.quiz]]
+prompt = "The Deutsch-Anderson equation eta = 1 - exp(-wA/Q) describes which device?"
+explanation = "Deutsch-Anderson relates ESP efficiency to drift velocity w, plate area A, and gas flow Q."
+options = [
+  { text = "A cyclone" },
+  { text = "A fabric filter baghouse" },
+  { text = "An electrostatic precipitator", correct = true },
+  { text = "A wet scrubber" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are cyclones usually placed before a baghouse or ESP rather than used alone?"
+explanation = "Cyclones handle coarse particles cheaply; staging them ahead of a baghouse or ESP protects and offloads the finishing device."
+options = [
+  { text = "They are the most efficient on fine particles" },
+  { text = "They cheaply remove the coarse load, leaving the fine fraction for the high-efficiency device downstream", correct = true },
+  { text = "They cool the gas below the dew point" },
+  { text = "They charge the particles electrically" },
+]
+
+[[lessons]]
+title = "Gaseous control - scrubbers and adsorption"
+type = "text"
+duration = "11 min"
+body = "10-gaseous-control-scrubbers-and-adsorption.md"
+
+[[lessons]]
+title = "Quiz: Gaseous control - scrubbers and adsorption"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Henry's law (p_A = H * x_A) tell a scrubber designer?"
+explanation = "Henry's law sets the gas-liquid equilibrium; soluble gases (low H) are readily absorbed."
+options = [
+  { text = "The pressure drop across the packing" },
+  { text = "How much of the gas a liquid can hold at equilibrium - a low H means a very soluble gas, easy to absorb", correct = true },
+  { text = "The number of bags in a baghouse" },
+  { text = "The drift velocity of charged particles" },
+]
+
+[[lessons.quiz]]
+prompt = "In wet flue-gas desulfurization with limestone, what useful byproduct is produced?"
+explanation = "SO2 + CaCO3 + O2 + water yields gypsum (CaSO4.2H2O), which can be sold for wallboard."
+options = [
+  { text = "Elemental sulfur" },
+  { text = "Gypsum (calcium sulfate dihydrate)", correct = true },
+  { text = "Activated carbon" },
+  { text = "Nitric acid" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technology is best suited to removing dilute VOCs and odors, with possible solvent recovery?"
+explanation = "Activated-carbon adsorption excels at low concentrations, and the captured compound can often be recovered on regeneration."
+options = [
+  { text = "A cyclone" },
+  { text = "An electrostatic precipitator" },
+  { text = "Adsorption onto activated carbon, tracked by a breakthrough curve", correct = true },
+  { text = "A settling chamber" },
+]
+
+[[lessons]]
+title = "Mobile source emissions"
+type = "text"
+duration = "10 min"
+body = "12-mobile-source-emissions.md"
+
+[[lessons]]
+title = "Quiz: Mobile source emissions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why must a gasoline engine hold the air-fuel mixture near stoichiometric (lambda = 1)?"
+explanation = "The three-way catalyst only performs all three reactions in a narrow window around lambda = 1, held by the oxygen sensor."
+options = [
+  { text = "To maximize fuel consumption" },
+  { text = "So the three-way catalyst can oxidize CO and HC while reducing NOx at the same time", correct = true },
+  { text = "To keep the engine cold" },
+  { text = "Because diesel engines require it" },
+]
+
+[[lessons.quiz]]
+prompt = "How do diesel engines control NOx, since they run lean?"
+explanation = "Lean diesel exhaust needs SCR: 4 NO + 4 NH3 + O2 -> 4 N2 + 6 H2O, with a DPF for soot."
+options = [
+  { text = "With a three-way catalyst alone" },
+  { text = "Selective catalytic reduction (SCR), injecting urea so ammonia converts NOx to nitrogen", correct = true },
+  { text = "By adding lead to the fuel" },
+  { text = "By running richer than stoichiometric" },
+]
+
+[[lessons.quiz]]
+prompt = "What are Euro 6 and Brazil's PROCONVE examples of?"
+explanation = "They are regulatory standards that tighten over generations and are checked on drive cycles such as WLTP."
+options = [
+  { text = "Fuel brand names" },
+  { text = "Progressively tightening vehicle emission standards, verified on standardized drive cycles", correct = true },
+  { text = "Types of catalytic converter metal" },
+  { text = "Names of atmospheric stability classes" },
+]
+
+[[lessons]]
+title = "Air quality monitoring and standards"
+type = "text"
+duration = "10 min"
+body = "14-air-quality-monitoring-and-standards.md"
+
+[[lessons]]
+title = "Quiz: Air quality monitoring and standards"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is the reported Air Quality Index chosen when several pollutants are measured?"
+explanation = "The AQI takes the worst (maximum) pollutant sub-index so the message reflects the dominant risk."
+options = [
+  { text = "It is the average of all pollutant sub-indices" },
+  { text = "It is the maximum sub-index across all measured pollutants", correct = true },
+  { text = "It is the minimum sub-index" },
+  { text = "It is always based only on ozone" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a trade-off of low-cost air-quality sensors versus reference monitors?"
+explanation = "Low-cost sensors trade some accuracy for spatial and temporal density; calibration against reference methods is essential."
+options = [
+  { text = "They are more accurate but slower" },
+  { text = "They give dense, real-time coverage but need careful calibration to be reliable", correct = true },
+  { text = "They cannot measure any pollutant" },
+  { text = "They only work on satellites" },
+]
+
+[[lessons.quiz]]
+prompt = "What do WHO guidelines, US EPA NAAQS, and Brazil's CONAMA Resolution 491/2018 have in common?"
+explanation = "All three specify ambient air-quality standards (limit plus averaging time) that monitoring is judged against."
+options = [
+  { text = "They are all vehicle drive cycles" },
+  { text = "They set health-based ambient concentration limits over defined averaging periods", correct = true },
+  { text = "They define particle cut diameters for cyclones" },
+  { text = "They are Henry's law constants" },
+]
+
+[[lessons]]
+title = "Indoor air quality"
+type = "text"
+duration = "10 min"
+body = "16-indoor-air-quality.md"
+
+[[lessons]]
+title = "Quiz: Indoor air quality"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the well-mixed room balance C_in = C_out + S / Q_vent, how does raising the ventilation rate Q_vent affect indoor concentration?"
+explanation = "More ventilation dilutes the indoor source: the S / Q_vent term falls, so C_in approaches C_out."
+options = [
+  { text = "It raises C_in" },
+  { text = "It lowers C_in, because the indoor source term S / Q_vent shrinks as Q_vent grows", correct = true },
+  { text = "It has no effect on C_in" },
+  { text = "It only changes the outdoor concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is indoor air quality so important to overall exposure?"
+explanation = "Because most time is spent indoors, indoor concentrations often matter more to actual exposure than ambient outdoor levels."
+options = [
+  { text = "Indoor air is always cleaner than outdoor air" },
+  { text = "People spend roughly 90 percent of their time indoors, so indoor concentrations dominate real exposure", correct = true },
+  { text = "Indoor air has no pollution sources" },
+  { text = "Standards ignore indoor air entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main trade-off when increasing ventilation for indoor air quality?"
+explanation = "Ventilation dilutes pollutants but costs energy to heat or cool the incoming air; demand control and heat recovery manage that trade-off."
+options = [
+  { text = "It always makes the air dirtier" },
+  { text = "Conditioning more outdoor air costs energy, which is why demand-controlled ventilation and heat recovery are used", correct = true },
+  { text = "It requires removing all windows" },
+  { text = "It has no downside at all" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What is the approximate dry adiabatic lapse rate, and why does it matter?"
+explanation = "Gamma_d ~ 9.8 degC/km; if the environmental lapse rate exceeds it the air is unstable (good mixing), if less it is stable."
+options = [
+  { text = "About 100 degC per km; it sets the wind speed" },
+  { text = "About 9.8 degC per km (g / c_p); comparing it to the environmental lapse rate tells you the air's stability", correct = true },
+  { text = "Zero; temperature never varies with height" },
+  { text = "About 0.5 degC per km; it sets the ozone concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "Ground-level ozone is best described as:"
+explanation = "Ozone forms photochemically in the atmosphere - it is the classic secondary pollutant of urban smog."
+options = [
+  { text = "A primary pollutant emitted directly from stacks" },
+  { text = "A secondary pollutant formed from NOx and VOCs reacting in sunlight", correct = true },
+  { text = "An inert gas with no health effect" },
+  { text = "A particulate matter fraction" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Gaussian plume model, raising the effective stack height H:"
+explanation = "A larger H shrinks the exponential term, lowering the ground-level centerline concentration."
+options = [
+  { text = "increases ground-level concentration" },
+  { text = "decreases ground-level concentration, via the exp(-H^2 / (2 sigma_z^2)) term", correct = true },
+  { text = "has no effect on ground concentration" },
+  { text = "changes only the source strength Q" },
+]
+
+[[lessons.quiz]]
+prompt = "The Deutsch-Anderson equation eta = 1 - exp(-wA/Q) is used to size which device?"
+explanation = "Deutsch-Anderson gives ESP efficiency from drift velocity w, plate area A, and gas flow Q."
+options = [
+  { text = "A packed absorption tower" },
+  { text = "An electrostatic precipitator", correct = true },
+  { text = "A three-way catalytic converter" },
+  { text = "A HEPA filter" },
+]
+
+[[lessons.quiz]]
+prompt = "Which device is the cheap, rugged first stage for removing coarse particles?"
+explanation = "Cyclones use inertia to fling coarse particles to the wall; they are often staged ahead of a baghouse or ESP."
+options = [
+  { text = "An electrostatic precipitator" },
+  { text = "A cyclone", correct = true },
+  { text = "An activated-carbon adsorber" },
+  { text = "A packed scrubbing tower" },
+]
+
+[[lessons.quiz]]
+prompt = "Henry's law (p_A = H * x_A) governs the design of:"
+explanation = "Henry's law sets the gas-liquid equilibrium; low H means a soluble gas that absorbs readily."
+options = [
+  { text = "A cyclone's cut diameter" },
+  { text = "Gas absorption in a scrubber - how much pollutant the liquid can hold at equilibrium", correct = true },
+  { text = "The drive cycle of a vehicle" },
+  { text = "The mixing height of the boundary layer" },
+]
+
+[[lessons.quiz]]
+prompt = "A three-way catalytic converter needs the engine held near stoichiometric because:"
+explanation = "All three catalyst reactions only proceed together in a narrow window around lambda = 1."
+options = [
+  { text = "it lets the catalyst oxidize CO and HC while reducing NOx at once", correct = true },
+  { text = "it maximizes soot production" },
+  { text = "diesel engines demand a rich mixture" },
+  { text = "it cools the exhaust gas" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technology treats NOx in lean diesel exhaust?"
+explanation = "SCR converts NOx to nitrogen (4 NO + 4 NH3 + O2 -> 4 N2 + 6 H2O), paired with a diesel particulate filter for soot."
+options = [
+  { text = "A three-way catalyst alone" },
+  { text = "Selective catalytic reduction (SCR) with urea-derived ammonia", correct = true },
+  { text = "A cyclone" },
+  { text = "A HEPA filter" },
+]
+
+[[lessons.quiz]]
+prompt = "When several pollutants are measured, the reported Air Quality Index is:"
+explanation = "The AQI reports the worst pollutant so the public message reflects the dominant risk."
+options = [
+  { text = "the average of the sub-indices" },
+  { text = "the maximum sub-index across all pollutants", correct = true },
+  { text = "always the ozone value" },
+  { text = "the minimum sub-index" },
+]
+
+[[lessons.quiz]]
+prompt = "In a well-mixed room, C_in = C_out + S / Q_vent. Raising Q_vent (more ventilation):"
+explanation = "More ventilation dilutes the indoor source (S / Q_vent falls) but costs energy - hence demand-controlled ventilation and heat recovery."
+options = [
+  { text = "increases the indoor concentration" },
+  { text = "lowers the indoor concentration, at the cost of energy to condition the incoming air", correct = true },
+  { text = "has no effect indoors" },
+  { text = "only changes the outdoor concentration" },
+]

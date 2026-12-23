@@ -1,0 +1,304 @@
+title = "Electromagnetics — Basics: Fields"
+description = "Static electric and magnetic fields from the ground up: charge and Coulomb's law, field lines and Gauss's law, potential and capacitance, magnetism (Biot-Savart, Ampere, forces), electromagnetic induction (Faraday, Lenz, inductance, transformers), and how materials respond - with side-by-side MATLAB and Python, interactive plots, and a runnable field/potential lab."
+level = "Beginner"
+
+[[lessons]]
+title = "Electric charge & fields"
+type = "text"
+duration = "12 min"
+body = "00-electric-charge-fields.md"
+
+[[lessons]]
+title = "Quiz: Electric charge & fields"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does the Coulomb force between two point charges change with their separation r?"
+explanation = "Coulomb's law has the force proportional to q1 q2 / r^2, an inverse-square fall-off."
+options = [
+  { text = "It is constant, independent of r" },
+  { text = "It falls off as 1/r" },
+  { text = "It falls off as the inverse square, 1/r^2", correct = true },
+  { text = "It grows linearly with r" },
+]
+
+[[lessons.quiz]]
+prompt = "By Gauss's law, the electric flux through a closed surface depends on what?"
+explanation = "Gauss's law states the closed-surface flux equals Q_enc divided by epsilon_0."
+options = [
+  { text = "The total charge enclosed inside the surface", correct = true },
+  { text = "Only charges outside the surface" },
+  { text = "The surface area alone" },
+  { text = "The distance to the nearest charge" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the electric field fall off with distance for an infinite sheet of charge?"
+explanation = "An infinite sheet gives a field that is constant with distance, unlike point (1/r^2) or line (1/r)."
+options = [
+  { text = "As 1/r^2, like a point charge" },
+  { text = "As 1/r, like a line charge" },
+  { text = "It stays constant with distance", correct = true },
+  { text = "It increases with distance" },
+]
+
+[[lessons]]
+title = "Electric potential & capacitance"
+type = "text"
+duration = "12 min"
+body = "02-electric-potential-capacitance.md"
+
+[[lessons]]
+title = "Quiz: Electric potential & capacitance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the relationship between the electric field and the potential?"
+explanation = "The field is the negative gradient of potential, E = -grad V, so it points downhill in V."
+options = [
+  { text = "E is the negative gradient of V, the downhill slope of potential", correct = true },
+  { text = "E is the integral of V over all space" },
+  { text = "E equals V divided by the charge" },
+  { text = "E is the time derivative of V" },
+]
+
+[[lessons.quiz]]
+prompt = "For a parallel-plate capacitor, how does capacitance change as the gap d shrinks?"
+explanation = "C = epsilon_0 A / d, so a thinner gap (smaller d) gives larger capacitance."
+options = [
+  { text = "Capacitance decreases" },
+  { text = "Capacitance increases", correct = true },
+  { text = "Capacitance stays the same" },
+  { text = "Capacitance becomes negative" },
+]
+
+[[lessons.quiz]]
+prompt = "How much energy is stored in a capacitor of capacitance C charged to voltage V?"
+explanation = "The stored energy is U = (1/2) C V^2 = (1/2) Q V = Q^2 / (2C)."
+options = [
+  { text = "C V" },
+  { text = "Q / V" },
+  { text = "One half C V squared", correct = true },
+  { text = "epsilon_0 A / d" },
+]
+
+[[lessons]]
+title = "Magnetic fields: Biot-Savart, Ampere & forces"
+type = "text"
+duration = "13 min"
+body = "04-magnetic-fields-biot-savart-ampere-forces.md"
+
+[[lessons]]
+title = "Quiz: Magnetic fields: Biot-Savart, Ampere & forces"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do magnetic field lines form closed loops?"
+explanation = "Unlike electric field lines, B lines close on themselves since no magnetic monopoles exist."
+options = [
+  { text = "Because there are no magnetic monopoles", correct = true },
+  { text = "Because magnetic charge is quantized" },
+  { text = "Because current always flows in circles" },
+  { text = "Because the field is electrostatic" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the magnetic field of a long straight wire vary with distance r from the wire?"
+explanation = "A long straight wire gives B = mu_0 I / (2 pi r), which falls off as 1/r."
+options = [
+  { text = "As 1/r^2" },
+  { text = "As 1/r", correct = true },
+  { text = "Constant with r" },
+  { text = "Proportional to r" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a key property of the magnetic force on a moving charge?"
+explanation = "The Lorentz force q v x B is perpendicular to v, so it does no work and only changes direction."
+options = [
+  { text = "It is parallel to the velocity" },
+  { text = "It does no work and only steers the charge", correct = true },
+  { text = "It always speeds the charge up" },
+  { text = "It is independent of the field B" },
+]
+
+[[lessons]]
+title = "Electromagnetic induction: Faraday, Lenz & inductance"
+type = "text"
+duration = "13 min"
+body = "06-electromagnetic-induction-faraday-lenz-inductance.md"
+
+[[lessons]]
+title = "Quiz: Electromagnetic induction: Faraday, Lenz & inductance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to Faraday's law, what induces a voltage in a loop?"
+explanation = "Faraday's law gives EMF = -d(Phi_B)/dt, so a changing flux induces a voltage."
+options = [
+  { text = "A constant magnetic field through the loop" },
+  { text = "A changing magnetic flux through the loop", correct = true },
+  { text = "A static charge near the loop" },
+  { text = "A steady current in the loop" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the minus sign in Faraday's law, known as Lenz's law, mean?"
+explanation = "Lenz's law: the induced current flows to oppose the change in flux, enforcing energy conservation."
+options = [
+  { text = "The induced current opposes the change that made it", correct = true },
+  { text = "The induced current reinforces the change" },
+  { text = "The flux is always negative" },
+  { text = "Voltage is measured backwards" },
+]
+
+[[lessons.quiz]]
+prompt = "For a transformer, how do secondary and primary voltages relate to the turns?"
+explanation = "The voltage ratio equals the turns ratio: Vs/Vp = Ns/Np, while currents scale inversely."
+options = [
+  { text = "Vs/Vp equals Ns/Np, the turns ratio", correct = true },
+  { text = "Vs/Vp equals Np/Ns" },
+  { text = "Vs/Vp equals the current ratio Is/Ip" },
+  { text = "Vs equals Vp regardless of turns" },
+]
+
+[[lessons]]
+title = "Materials: dielectrics, conductors & boundaries"
+type = "text"
+duration = "11 min"
+body = "08-materials-dielectrics-conductors-boundaries.md"
+
+[[lessons]]
+title = "Quiz: Materials: dielectrics, conductors & boundaries"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What happens when a dielectric of relative permittivity eps_r fills a capacitor gap?"
+explanation = "A dielectric polarizes and partly cancels the field, multiplying capacitance by eps_r."
+options = [
+  { text = "Capacitance is divided by eps_r" },
+  { text = "Capacitance is multiplied by eps_r", correct = true },
+  { text = "Capacitance is unchanged" },
+  { text = "The capacitor stops storing charge" },
+]
+
+[[lessons.quiz]]
+prompt = "Inside a conductor in electrostatic equilibrium, what is true of the field and charge?"
+explanation = "Charges rearrange until the internal field is zero, leaving excess charge on the surface (Faraday cage)."
+options = [
+  { text = "The internal field is zero and excess charge sits on the surface", correct = true },
+  { text = "The field is strongest at the center" },
+  { text = "Charge spreads uniformly through the volume" },
+  { text = "The field equals the external field everywhere" },
+]
+
+[[lessons.quiz]]
+prompt = "Which class of magnetic material has a relative permeability that is huge, in the hundreds to thousands?"
+explanation = "Ferromagnets like iron and ferrite have huge mu_r and concentrate flux in motor and transformer cores."
+options = [
+  { text = "Diamagnetic, such as copper" },
+  { text = "Paramagnetic, such as aluminum" },
+  { text = "Ferromagnetic, such as iron or ferrite", correct = true },
+  { text = "Vacuum" },
+]
+
+[[lessons]]
+title = "Lab: field & potential of point charges"
+type = "code"
+duration = "13 min"
+body = "10-lab-field-potential-of-point-charges.md"
+
+[[lessons]]
+title = "Quiz: Lab: field & potential of point charges"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what two charges are placed to model a dipole?"
+explanation = "The lab sets charges (+1e-9 at x=-1) and (-1e-9 at x=+1), a classic dipole."
+options = [
+  { text = "Two equal positive charges" },
+  { text = "A +Q on the left and a -Q on the right", correct = true },
+  { text = "A single point charge at the origin" },
+  { text = "Two negative charges of different size" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the lab add a tiny term like 1e-9 to the distance r in the denominator?"
+explanation = "Adding 1e-9 to r prevents division by zero when a grid point lands on a charge."
+options = [
+  { text = "To avoid divide-by-zero at the charge locations", correct = true },
+  { text = "To convert to SI units" },
+  { text = "To scale the plot axes" },
+  { text = "To normalize the field arrows" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the lab do to the field components before drawing the quiver arrows?"
+explanation = "The field is divided by its magnitude (Ux = Ex/mag) so arrow direction shows even where E is weak."
+options = [
+  { text = "It normalizes them so the direction is visible everywhere", correct = true },
+  { text = "It squares them" },
+  { text = "It sets them all to zero" },
+  { text = "It integrates them over the grid" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which fall-off law correctly pairs a source with its electric field?"
+explanation = "A point charge gives 1/r^2, a line gives 1/r, and an infinite sheet gives a constant field."
+options = [
+  { text = "Point charge field goes as 1/r" },
+  { text = "Infinite sheet field goes as 1/r^2" },
+  { text = "Point charge field goes as 1/r^2 and an infinite sheet field is constant", correct = true },
+  { text = "Line charge field is constant with distance" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about magnetism and induction is correct?"
+explanation = "The Lorentz magnetic force is perpendicular to velocity so it does no work; B lines close on themselves."
+options = [
+  { text = "A steady current induces a voltage in a nearby loop" },
+  { text = "The magnetic force q v x B does no work and only steers the charge", correct = true },
+  { text = "Magnetic field lines start and end on magnetic monopoles" },
+  { text = "A long wire's field grows as r increases" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes the electric potential V from the electric field E?"
+explanation = "Potential is potential energy per unit charge; the field is the negative gradient of V."
+options = [
+  { text = "V is the energy per unit charge and E is its negative gradient", correct = true },
+  { text = "V is the force per unit charge and E is the energy" },
+  { text = "V falls off as 1/r^2 while E falls off as 1/r" },
+  { text = "V and E are the same quantity" },
+]
+
+[[lessons.quiz]]
+prompt = "A dielectric with eps_r and a step-down transformer respectively do what?"
+explanation = "A dielectric multiplies C by eps_r; a transformer with fewer secondary turns (Ns < Np) steps voltage down."
+options = [
+  { text = "The dielectric divides capacitance; the transformer raises voltage" },
+  { text = "The dielectric multiplies capacitance by eps_r; the transformer lowers voltage when Ns is less than Np", correct = true },
+  { text = "Both leave their quantities unchanged" },
+  { text = "The dielectric removes stored charge; the transformer doubles current and voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the inside of a metal box (a Faraday cage) shielded from external electric fields?"
+explanation = "In electrostatic equilibrium free charge moves to the surface, making the interior field zero."
+options = [
+  { text = "Because the metal stores all charge in its volume" },
+  { text = "Because charges rearrange so the internal field is zero", correct = true },
+  { text = "Because metals have a huge permittivity" },
+  { text = "Because the box reflects all field lines outward by magnetism" },
+]

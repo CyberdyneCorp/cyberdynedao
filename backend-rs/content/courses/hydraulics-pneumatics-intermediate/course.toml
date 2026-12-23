@@ -1,0 +1,273 @@
+title = "Hydraulics & Pneumatics — Intermediate"
+description = "The quantitative core of fluid power: pump types and sizing, directional and pressure control valves, the valve orifice equation, cylinder force and speed analysis, meter-in/meter-out circuit design, and the head/heat losses that set efficiency. Worked equations, plots and code throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Pumps: types, displacement and sizing"
+type = "text"
+duration = "13 min"
+body = "00-pumps-types-displacement-and-sizing.md"
+
+[[lessons]]
+title = "Quiz: Pumps: types, displacement and sizing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Hydraulic systems use positive-displacement pumps because:"
+explanation = "Centrifugal pumps cannot reach the pressures hydraulics needs; positive-displacement can."
+options = [
+  { text = "they can build the high pressures required", correct = true },
+  { text = "they are quieter than all alternatives" },
+  { text = "they need no prime mover" },
+  { text = "centrifugal pumps deliver more flow" },
+]
+
+[[lessons.quiz]]
+prompt = "A pump's ideal flow is given by:"
+explanation = "Q = D n eta_v."
+options = [
+  { text = "displacement times speed times volumetric efficiency", correct = true },
+  { text = "pressure times displacement" },
+  { text = "displacement divided by speed" },
+  { text = "speed divided by pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pump type generally reaches the highest pressure and efficiency?"
+explanation = "Piston pumps reach ~400 bar with the best efficiency and offer variable displacement."
+options = [
+  { text = "piston (axial/radial) pumps", correct = true },
+  { text = "gear pumps" },
+  { text = "centrifugal pumps" },
+  { text = "diaphragm pumps" },
+]
+
+[[lessons]]
+title = "Directional control valves"
+type = "text"
+duration = "12 min"
+body = "02-directional-control-valves.md"
+
+[[lessons]]
+title = "Quiz: Directional control valves"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A directional control valve is classified by:"
+explanation = "DCVs are named ports/positions, e.g. 4/3."
+options = [
+  { text = "its number of ports and positions", correct = true },
+  { text = "its rated temperature only" },
+  { text = "the fluid colour" },
+  { text = "its reservoir size" },
+]
+
+[[lessons.quiz]]
+prompt = "A tandem-centre 4/3 valve is useful because in centre it:"
+explanation = "Tandem centre links P to T (unload pump) while blocking A and B (hold load)."
+options = [
+  { text = "holds the actuator while unloading the pump to tank", correct = true },
+  { text = "connects all ports to the actuator" },
+  { text = "forces the pump over the relief valve" },
+  { text = "vents the actuator to atmosphere" },
+]
+
+[[lessons.quiz]]
+prompt = "Spool overlap in a directional valve produces:"
+explanation = "Overlap gives a deadband and leak-free centre; underlap leaks but responds faster."
+options = [
+  { text = "a deadband with leak-free hold at centre", correct = true },
+  { text = "continuous flow at centre" },
+  { text = "higher rated flow" },
+  { text = "zero hysteresis" },
+]
+
+[[lessons]]
+title = "Pressure control and the orifice equation"
+type = "text"
+duration = "13 min"
+body = "04-pressure-control-and-the-orifice-equation.md"
+
+[[lessons]]
+title = "Quiz: Pressure control and the orifice equation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The orifice equation says flow through a restriction varies with:"
+explanation = "Q = Cd Ao sqrt(2 dp / rho): flow scales with sqrt(dp)."
+options = [
+  { text = "the square root of the pressure drop", correct = true },
+  { text = "the square of the pressure drop" },
+  { text = "the pressure drop directly (linear)" },
+  { text = "the inverse of the pressure drop" },
+]
+
+[[lessons.quiz]]
+prompt = "To double the flow through a fixed orifice you must increase the pressure drop by a factor of:"
+explanation = "Because Q ~ sqrt(dp), doubling Q needs 4x dp."
+options = [
+  { text = "4", correct = true },
+  { text = "2" },
+  { text = "1.4" },
+  { text = "8" },
+]
+
+[[lessons.quiz]]
+prompt = "Which valve sets a constant lower pressure for a sub-circuit?"
+explanation = "A reducing valve holds a lower secondary pressure; a relief valve caps the maximum."
+options = [
+  { text = "a pressure-reducing valve", correct = true },
+  { text = "a relief valve" },
+  { text = "a directional valve" },
+  { text = "a check valve" },
+]
+
+[[lessons]]
+title = "Cylinders: force, speed and the differential effect"
+type = "text"
+duration = "12 min"
+body = "06-cylinders-force-speed-and-the-differential-effect.md"
+
+[[lessons]]
+title = "Quiz: Cylinders: force, speed and the differential effect"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A double-acting cylinder extends with more force than it retracts because:"
+explanation = "F_ext = p A_bore > F_ret = p A_annulus since the rod reduces the annulus area."
+options = [
+  { text = "the full bore area is larger than the rod-side annulus", correct = true },
+  { text = "pressure is higher on extension" },
+  { text = "the rod adds weight" },
+  { text = "retraction uses more flow" },
+]
+
+[[lessons.quiz]]
+prompt = "For a given flow, the rod retracts faster than it extends because:"
+explanation = "v = Q/A; the smaller annulus area gives higher retraction speed."
+options = [
+  { text = "the rod-side annulus has a smaller volume to fill", correct = true },
+  { text = "pressure rises during retraction" },
+  { text = "the bore area is smaller on retraction" },
+  { text = "the fluid is less viscous" },
+]
+
+[[lessons.quiz]]
+prompt = "In a regenerative circuit the effective extend area becomes:"
+explanation = "Feeding rod-side oil back to the cap side leaves the rod cross-section as the net area: fast, lower force."
+options = [
+  { text = "the rod cross-section only", correct = true },
+  { text = "the full bore area" },
+  { text = "twice the bore area" },
+  { text = "zero" },
+]
+
+[[lessons]]
+title = "Circuit design: meter-in, meter-out and losses"
+type = "text"
+duration = "13 min"
+body = "08-circuit-design-meter-in-meter-out-and-losses.md"
+
+[[lessons]]
+title = "Quiz: Circuit design: meter-in, meter-out and losses"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Meter-out flow control is preferred for overrunning (aiding) loads because it:"
+explanation = "A meter-out restrictor on the outlet builds back-pressure to control aiding loads."
+options = [
+  { text = "creates back-pressure that stops the load running away", correct = true },
+  { text = "uses the least energy" },
+  { text = "removes all pressure drop" },
+  { text = "eliminates heat generation" },
+]
+
+[[lessons.quiz]]
+prompt = "A simple throttle controls speed by:"
+explanation = "The throttled dp*Q is dissipated as heat - the source of throttling loss."
+options = [
+  { text = "turning the dropped pressure times flow into heat", correct = true },
+  { text = "storing energy in the fluid" },
+  { text = "increasing the pump efficiency" },
+  { text = "reducing the system pressure to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Which approach most reduces metering losses at partial load?"
+explanation = "Load sensing matches pump output to demand, slashing throttling loss."
+options = [
+  { text = "load sensing with a variable pump", correct = true },
+  { text = "a larger fixed-displacement pump" },
+  { text = "a higher relief setting" },
+  { text = "a smaller reservoir" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Pump input torque is proportional to:"
+explanation = "T = D dp / (2 pi eta_m)."
+options = [
+  { text = "displacement times pressure drop", correct = true },
+  { text = "flow times speed" },
+  { text = "pressure divided by displacement" },
+  { text = "volumetric efficiency only" },
+]
+
+[[lessons.quiz]]
+prompt = "The centre condition of a 4/3 valve that unloads the pump while holding the load is:"
+explanation = "Tandem connects P-T to unload the pump but blocks A and B to hold the actuator."
+options = [
+  { text = "tandem centre", correct = true },
+  { text = "closed centre" },
+  { text = "open centre" },
+  { text = "float centre" },
+]
+
+[[lessons.quiz]]
+prompt = "Flow through an orifice scales with the pressure drop as:"
+explanation = "Q ~ sqrt(dp) from the orifice equation."
+options = [
+  { text = "the square root", correct = true },
+  { text = "the square" },
+  { text = "linearly" },
+  { text = "the cube" },
+]
+
+[[lessons.quiz]]
+prompt = "On a double-acting cylinder, the extend force is greater than the retract force because:"
+explanation = "The rod reduces the annulus area, so A_bore > A_annulus."
+options = [
+  { text = "the bore area exceeds the rod-side annular area", correct = true },
+  { text = "extension uses higher pressure" },
+  { text = "the rod increases the area" },
+  { text = "retraction wastes flow" },
+]
+
+[[lessons.quiz]]
+prompt = "Meter-in flow control is unsuitable for an overrunning load because it:"
+explanation = "Meter-in controls only resisting loads; an aiding load can run away."
+options = [
+  { text = "cannot stop the load running ahead of the supply", correct = true },
+  { text = "creates too much back-pressure" },
+  { text = "wastes no energy" },
+  { text = "only works on rotary actuators" },
+]
+
+[[lessons.quiz]]
+prompt = "The dominant cause of efficiency loss in valve-controlled circuits is:"
+explanation = "Throttled dp*Q becomes heat; load sensing and variable pumps reduce it."
+options = [
+  { text = "throttling pressure drop dissipated as heat", correct = true },
+  { text = "seal friction only" },
+  { text = "reservoir evaporation" },
+  { text = "pump inertia" },
+]

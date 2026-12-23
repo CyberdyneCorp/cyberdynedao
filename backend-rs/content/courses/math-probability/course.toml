@@ -1,0 +1,304 @@
+title = "Mathematics — Probability & Statistics"
+description = "Reasoning under uncertainty for engineers & data people: probability and events, random variables with expectation and variance, the distributions you actually meet (Bernoulli, Binomial, Poisson, Normal, Exponential), Bayes' theorem, and the Central Limit Theorem — with a Monte-Carlo code lab."
+level = "Intermediate"
+
+[[lessons]]
+title = "Probability, events & the long run"
+type = "text"
+duration = "11 min"
+body = "00-probability-events-the-long-run.md"
+
+[[lessons]]
+title = "Quiz: Probability, events & the long run"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "On the probability scale described, what value represents a certain event?"
+explanation = "Probability runs from 0 (impossible) to 1 (certain)."
+options = [
+  { text = "0" },
+  { text = "0.5" },
+  { text = "1", correct = true },
+  { text = "100" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the complement rule for an event A?"
+explanation = "The complement rule states P(not A) = 1 - P(A)."
+options = [
+  { text = "P(not A) = 1 - P(A)", correct = true },
+  { text = "P(not A) = P(A) - 1" },
+  { text = "P(not A) = 1 + P(A)" },
+  { text = "P(not A) = P(A)" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Law of Large Numbers say about flipping a fair coin many times?"
+explanation = "The fraction of heads converges toward the true probability 0.5 as trials increase."
+options = [
+  { text = "The number of heads always equals the number of tails" },
+  { text = "The fraction of heads settles toward 0.5", correct = true },
+  { text = "The fraction of heads grows without bound" },
+  { text = "Each flip becomes more likely to be heads" },
+]
+
+[[lessons]]
+title = "Random variables: expectation & variance"
+type = "text"
+duration = "12 min"
+body = "02-random-variables-expectation-variance.md"
+
+[[lessons]]
+title = "Quiz: Random variables: expectation & variance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the expectation E[X] of a fair die roll according to the lesson?"
+explanation = "A fair die has E[X] = 3.5, the long-run average and balance point."
+options = [
+  { text = "3.5", correct = true },
+  { text = "6" },
+  { text = "1" },
+  { text = "3" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the standard deviation sigma related to the variance?"
+explanation = "The standard deviation sigma is the square root of the variance."
+options = [
+  { text = "It is the square of the variance" },
+  { text = "It is the square root of the variance", correct = true },
+  { text = "It equals the variance exactly" },
+  { text = "It is half the variance" },
+]
+
+[[lessons.quiz]]
+prompt = "By linearity of expectation, what is E[aX + b]?"
+explanation = "Linearity gives E[aX + b] = a E[X] + b."
+options = [
+  { text = "a E[X] + b", correct = true },
+  { text = "a E[X]" },
+  { text = "E[X] + b" },
+  { text = "a (E[X] + b)" },
+]
+
+[[lessons]]
+title = "Distributions you'll actually use"
+type = "text"
+duration = "12 min"
+body = "04-distributions-you-ll-actually-use.md"
+
+[[lessons]]
+title = "Quiz: Distributions you'll actually use"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which distribution models the waiting time until the next event and is memoryless?"
+explanation = "The Exponential distribution models waiting time until the next event and is memoryless."
+options = [
+  { text = "Exponential", correct = true },
+  { text = "Binomial" },
+  { text = "Uniform" },
+  { text = "Normal" },
+]
+
+[[lessons.quiz]]
+prompt = "The Poisson distribution is described by how many parameters?"
+explanation = "Poisson has a single parameter, the rate lambda."
+options = [
+  { text = "One parameter, the rate lambda", correct = true },
+  { text = "Two parameters, mean and variance" },
+  { text = "No parameters" },
+  { text = "Three parameters" },
+]
+
+[[lessons.quiz]]
+prompt = "For the Exponential distribution with rate lambda, what is E[X]?"
+explanation = "The Exponential distribution has mean E[X] = 1/lambda."
+options = [
+  { text = "1/lambda", correct = true },
+  { text = "lambda" },
+  { text = "lambda^2" },
+  { text = "2/lambda" },
+]
+
+[[lessons]]
+title = "Bayes' theorem & inference"
+type = "text"
+duration = "13 min"
+body = "06-bayes-theorem-inference.md"
+
+[[lessons]]
+title = "Quiz: Bayes' theorem & inference"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Bayes' theorem expresses the posterior as proportional to which combination?"
+explanation = "Bayes gives posterior proportional to likelihood times prior."
+options = [
+  { text = "likelihood times prior", correct = true },
+  { text = "prior divided by likelihood" },
+  { text = "likelihood minus prior" },
+  { text = "prior plus evidence" },
+]
+
+[[lessons.quiz]]
+prompt = "In the medical-test example with a 99% accurate test and a 1% disease rate, P(sick | positive) is about what?"
+explanation = "Because false positives swamp true positives at a low base rate, P(sick | positive) is about 50%."
+options = [
+  { text = "99%" },
+  { text = "50%", correct = true },
+  { text = "1%" },
+  { text = "90%" },
+]
+
+[[lessons.quiz]]
+prompt = "In the base-rate trap, what dominates when a condition is rare?"
+explanation = "Rare conditions make even good tests misleading because the prior dominates."
+options = [
+  { text = "The prior", correct = true },
+  { text = "The likelihood" },
+  { text = "The sample size" },
+  { text = "The standard deviation" },
+]
+
+[[lessons]]
+title = "Sampling & the Central Limit Theorem"
+type = "text"
+duration = "11 min"
+body = "08-sampling-the-central-limit-theorem.md"
+
+[[lessons]]
+title = "Quiz: Sampling & the Central Limit Theorem"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to the Central Limit Theorem, for large n the sample mean is approximately what?"
+explanation = "The CLT says the sample mean is approximately Normal for large n regardless of the original distribution."
+options = [
+  { text = "Normal", correct = true },
+  { text = "Uniform" },
+  { text = "Exponential" },
+  { text = "Poisson" },
+]
+
+[[lessons.quiz]]
+prompt = "Under the CLT, the standard deviation of the sample mean is what?"
+explanation = "The sample mean has standard deviation sigma / sqrt(n)."
+options = [
+  { text = "sigma / sqrt(n)", correct = true },
+  { text = "sigma times n" },
+  { text = "sigma / n" },
+  { text = "sigma times sqrt(n)" },
+]
+
+[[lessons.quiz]]
+prompt = "Because of the sqrt(n) law, how much more data do you need to halve your error?"
+explanation = "To halve the error you need four times the data, by the sqrt(n) law."
+options = [
+  { text = "Twice the data" },
+  { text = "Four times the data", correct = true },
+  { text = "The same amount" },
+  { text = "Ten times the data" },
+]
+
+[[lessons]]
+title = "Monte-Carlo lab: estimate π, mean/variance & Bayes"
+type = "code"
+duration = "12 min"
+body = "10-monte-carlo-lab-estimate-mean-variance-bayes.md"
+
+[[lessons]]
+title = "Quiz: Monte-Carlo lab: estimate π, mean/variance & Bayes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does the lab estimate pi from darts thrown in a unit square?"
+explanation = "Pi is estimated as the fraction of darts inside the quarter circle multiplied by 4."
+options = [
+  { text = "The fraction inside the quarter circle times 4", correct = true },
+  { text = "The fraction inside the quarter circle times pi" },
+  { text = "The total number of darts divided by 4" },
+  { text = "The fraction outside the circle times 2" },
+]
+
+[[lessons.quiz]]
+prompt = "For the uniform draws, what mean and variance does the lab expect?"
+explanation = "Uniform draws on [0,1) have mean 0.5 and variance 1/12 = 0.0833."
+options = [
+  { text = "mean 0.5 and variance 0.0833", correct = true },
+  { text = "mean 0 and variance 1" },
+  { text = "mean 1 and variance 0.5" },
+  { text = "mean 0.5 and variance 0.5" },
+]
+
+[[lessons.quiz]]
+prompt = "With a Beta(1,1) prior, after H heads and T tails the posterior mean of P(heads) is what?"
+explanation = "Starting from Beta(1,1), the posterior mean is (1 + H) / (2 + H + T)."
+options = [
+  { text = "(1 + H) / (2 + H + T)", correct = true },
+  { text = "H / (H + T)" },
+  { text = "(1 + H) / (1 + H + T)" },
+  { text = "H / (2 + H + T)" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the addition rule for P(A or B)?"
+explanation = "The addition rule is P(A or B) = P(A) + P(B) - P(A and B)."
+options = [
+  { text = "P(A) + P(B) - P(A and B)", correct = true },
+  { text = "P(A) + P(B)" },
+  { text = "P(A) P(B)" },
+  { text = "P(A) - P(B)" },
+]
+
+[[lessons.quiz]]
+prompt = "Which formula gives the variance of X?"
+explanation = "Variance equals E[(X - mu)^2] = E[X^2] - mu^2."
+options = [
+  { text = "E[X^2] - mu^2", correct = true },
+  { text = "E[X] - mu" },
+  { text = "(E[X])^2 - E[X^2]" },
+  { text = "mu^2 - E[X^2]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which distribution is the bell curve that arises as the limit in the Central Limit Theorem?"
+explanation = "The Normal (Gaussian) is the bell curve and the limiting distribution in the CLT."
+options = [
+  { text = "Normal (Gaussian)", correct = true },
+  { text = "Poisson" },
+  { text = "Exponential" },
+  { text = "Bernoulli" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a 95% confidence interval roughly equal to?"
+explanation = "A 95% confidence interval is roughly x-bar plus or minus 1.96 sigma / sqrt(n)."
+options = [
+  { text = "x-bar plus or minus 1.96 sigma / sqrt(n)", correct = true },
+  { text = "x-bar plus or minus sigma" },
+  { text = "x-bar plus or minus 1.96 sigma times n" },
+  { text = "x-bar plus or minus 1.96 sigma" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do Monte-Carlo simulation, casinos, and A/B tests work?"
+explanation = "By the Law of Large Numbers, enough samples make the average reliable."
+options = [
+  { text = "With enough samples the average becomes reliable", correct = true },
+  { text = "Because each individual trial is perfectly predictable" },
+  { text = "Because probabilities change over time" },
+  { text = "Because variance grows with more samples" },
+]

@@ -1,0 +1,181 @@
+title = "JavaScript — Intermediate"
+description = "The concepts that trip people up: asynchronous JavaScript (promises and async/await), closures and `this`, and modules with functional patterns."
+level = "Intermediate"
+
+[[lessons]]
+title = "Asynchronous JavaScript"
+type = "text"
+duration = "10 min"
+body = "00-asynchronous-javascript.md"
+
+[[lessons]]
+title = "Quiz: Asynchronous JavaScript"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does slow work like network or timers run asynchronously in JavaScript?"
+explanation = "JavaScript is single-threaded, so slow work runs asynchronously and you get the result later via a Promise."
+options = [
+  { text = "Because JavaScript spawns a new OS thread per task" },
+  { text = "Because JavaScript is single-threaded and gives you the result later", correct = true },
+  { text = "Because Promises run on a separate CPU core" },
+  { text = "Because the browser disables synchronous code" },
+]
+
+[[lessons.quiz]]
+prompt = "What does await do inside an async function?"
+explanation = "await pauses until the Promise resolves."
+options = [
+  { text = "It cancels the Promise immediately" },
+  { text = "It converts a callback into a Promise" },
+  { text = "It pauses until the Promise resolves", correct = true },
+  { text = "It runs the function on a background thread" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you run multiple async operations in parallel according to the lesson?"
+explanation = "The lesson says to run things in parallel with Promise.all([a, b])."
+options = [
+  { text = "Promise.all([a, b])", correct = true },
+  { text = "await.parallel(a, b)" },
+  { text = "setTimeout(a, b)" },
+  { text = "fetch.all(a, b)" },
+]
+
+[[lessons]]
+title = "Closures, this & prototypes"
+type = "text"
+duration = "9 min"
+body = "02-closures-this-prototypes.md"
+
+[[lessons]]
+title = "Quiz: Closures, this & prototypes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a closure as described in the lesson?"
+explanation = "A closure is a function that remembers the variables from where it was created."
+options = [
+  { text = "A function that remembers the variables from where it was created", correct = true },
+  { text = "A function that has no access to outer variables" },
+  { text = "A way to close a network connection" },
+  { text = "A class that inherits from another class" },
+]
+
+[[lessons.quiz]]
+prompt = "What determines the value of this for a regular function?"
+explanation = "this depends on how a function is called."
+options = [
+  { text = "The file the function is defined in" },
+  { text = "How the function is called", correct = true },
+  { text = "The name of the function" },
+  { text = "The number of arguments passed" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are arrow functions useful in callbacks regarding this?"
+explanation = "Arrow functions do not have their own this; they inherit it, which is usually what you want in callbacks."
+options = [
+  { text = "They create a brand new this for the callback" },
+  { text = "They do not have their own this and inherit it instead", correct = true },
+  { text = "They always set this to the global object" },
+  { text = "They disable this entirely" },
+]
+
+[[lessons]]
+title = "Modules & functional patterns"
+type = "text"
+duration = "8 min"
+body = "04-modules-functional-patterns.md"
+
+[[lessons]]
+title = "Quiz: Modules & functional patterns"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do you make a value available from one ES module to another?"
+explanation = "ES modules expose values with export and consume them with import, as in import { add, PI } from ./math.js."
+options = [
+  { text = "Use require() at the top of the file" },
+  { text = "Use the export keyword and import it elsewhere", correct = true },
+  { text = "Declare it with var so it becomes global" },
+  { text = "Wrap it in a setTimeout call" },
+]
+
+[[lessons.quiz]]
+prompt = "What does nums.reduce((sum, n) => sum + n, 0) produce for [1, 2, 3, 4]?"
+explanation = "reduce accumulates the sum starting from 0, giving 1 + 2 + 3 + 4 = 10."
+options = [
+  { text = "[2, 4, 6, 8]" },
+  { text = "[1, 2, 3, 4]" },
+  { text = "10", correct = true },
+  { text = "4" },
+]
+
+[[lessons.quiz]]
+prompt = "What does const { ...defaults, ...overrides } style syntax demonstrate in the lesson?"
+explanation = "The merged object uses spread to combine defaults and overrides."
+options = [
+  { text = "The spread operator merging objects", correct = true },
+  { text = "A class declaration" },
+  { text = "An async iterator" },
+  { text = "A prototype chain lookup" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "Which syntax makes asynchronous code read like synchronous code?"
+explanation = "async / await is syntactic sugar that makes async code read like sync code."
+options = [
+  { text = "Callbacks" },
+  { text = "async / await", correct = true },
+  { text = "setInterval" },
+  { text = "Generators only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the prototype chain described as in the lesson?"
+explanation = "Objects inherit from other objects via the prototype chain, and class is modern sugar over it."
+options = [
+  { text = "A way for objects to inherit from other objects, with class as modern sugar over it", correct = true },
+  { text = "A list of pending Promises" },
+  { text = "A queue of asynchronous callbacks" },
+  { text = "A module import resolver" },
+]
+
+[[lessons.quiz]]
+prompt = "Which array method returns a new array containing only the elements that pass a test?"
+explanation = "filter keeps only matching elements, as in nums.filter((n) => n % 2 === 0)."
+options = [
+  { text = "reduce" },
+  { text = "map" },
+  { text = "filter", correct = true },
+  { text = "forEach" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the basis of private state and callbacks in JavaScript per the course?"
+explanation = "A closure remembers its creation-scope variables, which is the basis of private state and callbacks."
+options = [
+  { text = "Closures", correct = true },
+  { text = "Promises" },
+  { text = "ES modules" },
+  { text = "The spread operator" },
+]
+
+[[lessons.quiz]]
+prompt = "What do immutable, declarative patterns like map, filter, and reduce avoid doing to data?"
+explanation = "Functional patterns transform data without mutating it."
+options = [
+  { text = "Returning a value" },
+  { text = "Mutating it", correct = true },
+  { text = "Iterating over it" },
+  { text = "Importing it" },
+]

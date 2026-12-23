@@ -1,0 +1,314 @@
+title = "Heat Transfer — Intermediate"
+description = "Core quantitative methods of heat transfer. Builds the thermal-resistance network for multidimensional and radial geometries, designs extended surfaces (fins) and their efficiency, develops the dimensionless groups (Reynolds, Prandtl, Nusselt) and the empirical correlations that give h, and solves transient conduction with the lumped-capacitance and Biot/Fourier framework. Worked Python/MATLAB throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Thermal resistance networks"
+type = "text"
+duration = "12 min"
+body = "00-thermal-resistance-networks.md"
+
+[[lessons]]
+title = "Quiz: Thermal resistance networks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The conduction resistance of a cylindrical pipe wall is:"
+explanation = "Radial conduction gives R_cyl = ln(r2/r1)/(2 pi k L)."
+options = [
+  { text = "ln(r2/r1) / (2 pi k L)", correct = true },
+  { text = "L/(k A)" },
+  { text = "(r2 - r1)/(k A)" },
+  { text = "1/(h A)" },
+]
+
+[[lessons.quiz]]
+prompt = "Below the critical radius of insulation, adding insulation to a small tube:"
+explanation = "Below r_c = k/h the rising outer area lowers convection resistance faster than conduction rises."
+options = [
+  { text = "can increase the heat loss", correct = true },
+  { text = "always decreases heat loss" },
+  { text = "has no effect" },
+  { text = "freezes the fluid" },
+]
+
+[[lessons.quiz]]
+prompt = "Two heat paths side by side (a stud and the insulation beside it) are treated as resistances in:"
+explanation = "Alternate heat paths combine as parallel resistances."
+options = [
+  { text = "parallel", correct = true },
+  { text = "series" },
+  { text = "a single lumped resistor of zero value" },
+  { text = "opposition that cancels" },
+]
+
+[[lessons]]
+title = "Fins and extended surfaces"
+type = "text"
+duration = "13 min"
+body = "02-fins-and-extended-surfaces.md"
+
+[[lessons]]
+title = "Quiz: Fins and extended surfaces"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The fin parameter m equals:"
+explanation = "m = sqrt(hP/(kA_c)); larger m means faster temperature decay along the fin."
+options = [
+  { text = "sqrt(h P / (k A_c))", correct = true },
+  { text = "h P k A_c" },
+  { text = "k A_c / (h P)" },
+  { text = "h A / (k L)" },
+]
+
+[[lessons.quiz]]
+prompt = "Fin efficiency compares the actual fin heat rate to that of a fin which is:"
+explanation = "Efficiency = q_fin / (h A_fin theta_b), the ideal isothermal fin."
+options = [
+  { text = "entirely at the base temperature (isothermal)", correct = true },
+  { text = "at ambient temperature" },
+  { text = "infinitely long" },
+  { text = "made of insulation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which change makes a fin more effective?"
+explanation = "High-k, thin profiles and low h favor effective fins."
+options = [
+  { text = "Higher thermal conductivity material", correct = true },
+  { text = "Lower thermal conductivity material" },
+  { text = "A higher convection coefficient at the base" },
+  { text = "A thicker, stubbier profile" },
+]
+
+[[lessons]]
+title = "Dimensionless numbers in convection"
+type = "text"
+duration = "12 min"
+body = "04-dimensionless-numbers-in-convection.md"
+
+[[lessons]]
+title = "Quiz: Dimensionless numbers in convection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Reynolds number represents the ratio of:"
+explanation = "Re = uL/nu, inertial vs viscous forces; it sets laminar vs turbulent flow."
+options = [
+  { text = "inertial to viscous forces", correct = true },
+  { text = "buoyancy to viscous forces" },
+  { text = "conduction to convection" },
+  { text = "thermal to momentum diffusivity" },
+]
+
+[[lessons.quiz]]
+prompt = "The Nusselt number is essentially the dimensionless:"
+explanation = "Nu = hL/k; we solve for Nu then recover h = Nu k / L."
+options = [
+  { text = "convection coefficient, Nu = hL/k", correct = true },
+  { text = "thermal conductivity" },
+  { text = "viscosity" },
+  { text = "density" },
+]
+
+[[lessons.quiz]]
+prompt = "The Prandtl number of air is approximately:"
+explanation = "Pr ~ 0.7 for air, ~7 for water, much larger for oils."
+options = [
+  { text = "0.7", correct = true },
+  { text = "7" },
+  { text = "100" },
+  { text = "0.001" },
+]
+
+[[lessons]]
+title = "Forced convection correlations"
+type = "text"
+duration = "13 min"
+body = "06-forced-convection-correlations.md"
+
+[[lessons]]
+title = "Quiz: Forced convection correlations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Dittus-Boelter correlation for turbulent pipe flow is:"
+explanation = "Dittus-Boelter: Nu = 0.023 Re^0.8 Pr^n (n=0.4 heating, 0.3 cooling)."
+options = [
+  { text = "Nu = 0.023 Re^0.8 Pr^n", correct = true },
+  { text = "Nu = 0.664 Re^0.5 Pr^(1/3)" },
+  { text = "Nu = 0.59 Ra^0.25" },
+  { text = "Nu = constant" },
+]
+
+[[lessons.quiz]]
+prompt = "In Dittus-Boelter, the exponent n on Pr is 0.4 when the fluid is being:"
+explanation = "n = 0.4 for heating the fluid, n = 0.3 for cooling."
+options = [
+  { text = "heated", correct = true },
+  { text = "cooled" },
+  { text = "kept isothermal" },
+  { text = "boiled" },
+]
+
+[[lessons.quiz]]
+prompt = "For the laminar flat-plate correlation Nu = 0.664 Re^0.5 Pr^(1/3), the length scale is the:"
+explanation = "External flat-plate flow uses the streamwise length L from the leading edge."
+options = [
+  { text = "plate length from the leading edge", correct = true },
+  { text = "plate thickness" },
+  { text = "boundary-layer thickness" },
+  { text = "pipe diameter" },
+]
+
+[[lessons]]
+title = "Natural convection"
+type = "text"
+duration = "11 min"
+body = "08-natural-convection.md"
+
+[[lessons]]
+title = "Quiz: Natural convection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Natural convection is driven by:"
+explanation = "Heating creates density differences; buoyancy drives the flow."
+options = [
+  { text = "buoyancy from density differences", correct = true },
+  { text = "an external fan or pump" },
+  { text = "electromagnetic waves" },
+  { text = "pressure gradients from a compressor" },
+]
+
+[[lessons.quiz]]
+prompt = "The Rayleigh number is the product of:"
+explanation = "Ra = Gr Pr governs natural-convection regimes."
+options = [
+  { text = "Grashof and Prandtl numbers", correct = true },
+  { text = "Reynolds and Prandtl numbers" },
+  { text = "Nusselt and Reynolds numbers" },
+  { text = "Biot and Fourier numbers" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with forced convection, natural-convection coefficients in air are:"
+explanation = "Natural convection in air gives only a few W/m^2-K, limiting passive cooling."
+options = [
+  { text = "much smaller", correct = true },
+  { text = "much larger" },
+  { text = "identical" },
+  { text = "always zero" },
+]
+
+[[lessons]]
+title = "Transient conduction and lumped capacitance"
+type = "text"
+duration = "12 min"
+body = "10-transient-conduction-and-lumped-capacitance.md"
+
+[[lessons]]
+title = "Quiz: Transient conduction and lumped capacitance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The lumped-capacitance model is valid when the Biot number is:"
+explanation = "Bi < 0.1 means internal gradients are negligible, so lumped capacitance applies."
+options = [
+  { text = "less than about 0.1", correct = true },
+  { text = "greater than 1" },
+  { text = "exactly equal to the Fourier number" },
+  { text = "negative" },
+]
+
+[[lessons.quiz]]
+prompt = "The time constant for lumped-capacitance cooling is:"
+explanation = "tau = rho V cp / (h A_s); the temperature decays as exp(-t/tau)."
+options = [
+  { text = "rho V cp / (h A_s)", correct = true },
+  { text = "h A_s / (rho V cp)" },
+  { text = "k / (rho cp)" },
+  { text = "alpha t / L^2" },
+]
+
+[[lessons.quiz]]
+prompt = "The Biot number compares:"
+explanation = "Bi = h L_c / k is the ratio of internal conduction to surface convection resistance."
+options = [
+  { text = "internal conduction resistance to surface convection resistance", correct = true },
+  { text = "inertial to viscous forces" },
+  { text = "buoyancy to viscosity" },
+  { text = "two radiation resistances" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The overall heat-transfer coefficient combines:"
+explanation = "1/(UA) sums inside film, wall, fouling and outside film resistances."
+options = [
+  { text = "both convection films and the wall conduction resistance", correct = true },
+  { text = "only the wall conduction" },
+  { text = "only radiation" },
+  { text = "only the inside film" },
+]
+
+[[lessons.quiz]]
+prompt = "To recover the convection coefficient from a correlation you compute Nu, then use:"
+explanation = "From Nu = hL/k, h = Nu k / L."
+options = [
+  { text = "h = Nu k / L", correct = true },
+  { text = "h = Nu L / k" },
+  { text = "h = k / (Nu L)" },
+  { text = "h = Re Pr" },
+]
+
+[[lessons.quiz]]
+prompt = "A fin is generally worthwhile only when its effectiveness exceeds about:"
+explanation = "Effectiveness above ~2 means the fin meaningfully beats the bare base."
+options = [
+  { text = "2", correct = true },
+  { text = "0.1" },
+  { text = "0.5" },
+  { text = "100" },
+]
+
+[[lessons.quiz]]
+prompt = "Pipe flow is typically laminar when the Reynolds number is below about:"
+explanation = "Internal pipe flow transitions to turbulence near Re ~ 2300."
+options = [
+  { text = "2300", correct = true },
+  { text = "23" },
+  { text = "500000" },
+  { text = "1000000" },
+]
+
+[[lessons.quiz]]
+prompt = "When the Biot number exceeds 0.1 you should:"
+explanation = "Large Bi means internal gradients matter; the spatial transient solution is needed."
+options = [
+  { text = "use the 1-D transient solution (series / Heisler charts)", correct = true },
+  { text = "still use lumped capacitance" },
+  { text = "ignore conduction" },
+  { text = "assume steady state" },
+]
+
+[[lessons.quiz]]
+prompt = "Adding insulation to a thin wire below the critical radius will:"
+explanation = "Below r_c = k_ins/h, the increase in outer area lowers convection resistance, raising heat loss."
+options = [
+  { text = "increase its heat loss", correct = true },
+  { text = "always decrease its heat loss" },
+  { text = "have no effect on heat loss" },
+  { text = "stop convection entirely" },
+]

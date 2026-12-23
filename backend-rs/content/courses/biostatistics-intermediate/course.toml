@@ -1,0 +1,273 @@
+title = "Statistics & Biostatistics — Intermediate"
+description = "The quantitative core: point and interval estimation, the logic of hypothesis testing and p-values, t-tests and ANOVA, chi-square for categorical data, and linear and logistic regression. The toolkit for analysing real experiments and clinical data, with interactive power and dose-response plots."
+level = "Intermediate"
+
+[[lessons]]
+title = "Estimation & confidence intervals"
+type = "text"
+duration = "11 min"
+body = "00-estimation-confidence-intervals.md"
+
+[[lessons]]
+title = "Quiz: Estimation & confidence intervals"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The correct interpretation of a 95% confidence interval is:"
+explanation = "The 95% is a property of the procedure across repeated samples, not of a single interval."
+options = [
+  { text = "Over many repeated samples, 95% of such intervals contain the parameter", correct = true },
+  { text = "There is a 95% probability the parameter is in this one interval" },
+  { text = "95% of the data fall in the interval" },
+  { text = "The interval is correct 95% of the time for the sample mean" },
+]
+
+[[lessons.quiz]]
+prompt = "When n is small and sigma is unknown, the CI for a mean uses critical values from the:"
+explanation = "Estimating sigma from small samples requires the wider Student-t distribution."
+options = [
+  { text = "Student-t distribution", correct = true },
+  { text = "Standard Normal only" },
+  { text = "Chi-square distribution" },
+  { text = "Poisson distribution" },
+]
+
+[[lessons.quiz]]
+prompt = "To halve the margin of error of a mean, you must:"
+explanation = "Margin scales as 1/sqrt(n), so halving it needs 4x the data."
+options = [
+  { text = "Quadruple the sample size", correct = true },
+  { text = "Double the sample size" },
+  { text = "Halve the sample size" },
+  { text = "Increase alpha" },
+]
+
+[[lessons]]
+title = "Hypothesis testing & p-values"
+type = "text"
+duration = "12 min"
+body = "02-hypothesis-testing-p-values.md"
+
+[[lessons]]
+title = "Quiz: Hypothesis testing & p-values"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A p-value is:"
+explanation = "It is computed assuming the null and measures how surprising the data are, not P(H0)."
+options = [
+  { text = "The probability of data at least this extreme if the null is true", correct = true },
+  { text = "The probability that the null hypothesis is true" },
+  { text = "The probability of a Type II error" },
+  { text = "The size of the effect" },
+]
+
+[[lessons.quiz]]
+prompt = "A Type I error is:"
+explanation = "Type I error is the false-positive rate, controlled at level alpha."
+options = [
+  { text = "Rejecting a true null hypothesis (false positive)", correct = true },
+  { text = "Failing to reject a false null" },
+  { text = "Using the wrong test statistic" },
+  { text = "A miscalculated mean" },
+]
+
+[[lessons.quiz]]
+prompt = "Statistical power is defined as:"
+explanation = "Power is the probability of detecting a real effect, 1 - beta."
+options = [
+  { text = "1 minus beta", correct = true },
+  { text = "alpha" },
+  { text = "1 minus alpha" },
+  { text = "beta" },
+]
+
+[[lessons]]
+title = "t-tests & ANOVA"
+type = "text"
+duration = "11 min"
+body = "04-t-tests-anova.md"
+
+[[lessons]]
+title = "Quiz: t-tests & ANOVA"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A paired t-test is appropriate when:"
+explanation = "Pairing removes between-subject variation by comparing within-subject differences."
+options = [
+  { text = "The same subjects are measured before and after", correct = true },
+  { text = "Two independent groups are compared" },
+  { text = "There are five or more groups" },
+  { text = "The outcome is categorical" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use ANOVA instead of many pairwise t-tests across several groups?"
+explanation = "Multiple tests inflate Type I error; ANOVA provides one global test of equality."
+options = [
+  { text = "Repeated t-tests inflate the overall false-positive rate", correct = true },
+  { text = "t-tests cannot compute a mean" },
+  { text = "ANOVA needs no assumptions" },
+  { text = "ANOVA is only for two groups" },
+]
+
+[[lessons.quiz]]
+prompt = "The ANOVA F-statistic is a ratio of:"
+explanation = "A large F means group means vary more than would be expected from within-group noise."
+options = [
+  { text = "Between-group variance to within-group variance", correct = true },
+  { text = "Within-group variance to between-group variance" },
+  { text = "Mean to standard deviation" },
+  { text = "Observed to expected counts" },
+]
+
+[[lessons]]
+title = "Categorical data & the chi-square test"
+type = "text"
+duration = "10 min"
+body = "06-categorical-data-the-chi-square-test.md"
+
+[[lessons]]
+title = "Quiz: Categorical data & the chi-square test"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The chi-square test of independence compares:"
+explanation = "Chi-square sums (O - E)^2 / E across the contingency table."
+options = [
+  { text = "Observed counts to counts expected under independence", correct = true },
+  { text = "Two sample means" },
+  { text = "Survival curves" },
+  { text = "Regression slopes" },
+]
+
+[[lessons.quiz]]
+prompt = "For a sparse 2x2 table with small expected counts, the better choice is:"
+explanation = "The chi-square approximation fails for expected counts below ~5; Fisher's exact is appropriate."
+options = [
+  { text = "Fisher's exact test", correct = true },
+  { text = "A paired t-test" },
+  { text = "ANOVA" },
+  { text = "Linear regression" },
+]
+
+[[lessons.quiz]]
+prompt = "Expected cell counts in a contingency table are computed as:"
+explanation = "Under independence E = (row total)(column total)/n."
+options = [
+  { text = "Row total times column total divided by n", correct = true },
+  { text = "Row total plus column total" },
+  { text = "n divided by the number of cells" },
+  { text = "The observed count squared" },
+]
+
+[[lessons]]
+title = "Linear & logistic regression"
+type = "text"
+duration = "12 min"
+body = "08-linear-logistic-regression.md"
+
+[[lessons]]
+title = "Quiz: Linear & logistic regression"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In multiple linear regression, a coefficient beta_j represents:"
+explanation = "Coefficients are adjusted effects, controlling for the other predictors."
+options = [
+  { text = "The change in y per unit of x_j holding other predictors fixed", correct = true },
+  { text = "The total variance of y" },
+  { text = "The correlation of x_j with y ignoring others" },
+  { text = "The p-value of the model" },
+]
+
+[[lessons.quiz]]
+prompt = "Logistic regression models which quantity as a linear function of the predictors?"
+explanation = "Logistic regression is linear on the log-odds (logit) scale."
+options = [
+  { text = "The log-odds of the outcome", correct = true },
+  { text = "The probability directly" },
+  { text = "The raw count" },
+  { text = "The variance" },
+]
+
+[[lessons.quiz]]
+prompt = "Exponentiating a logistic regression coefficient gives:"
+explanation = "exp(beta_j) is the odds ratio for a one-unit change in the predictor."
+options = [
+  { text = "An odds ratio", correct = true },
+  { text = "An R-squared" },
+  { text = "A hazard ratio" },
+  { text = "A standard error" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which best describes the value of reporting a confidence interval?"
+explanation = "A CI shows a plausible range plus reliability, more informative than a bare estimate."
+options = [
+  { text = "It conveys both the estimate and its uncertainty", correct = true },
+  { text = "It proves the null hypothesis" },
+  { text = "It removes the need for a sample" },
+  { text = "It is the same as a p-value" },
+]
+
+[[lessons.quiz]]
+prompt = "Increasing the sample size primarily improves:"
+explanation = "Larger n raises power (lowers beta), making real effects easier to detect."
+options = [
+  { text = "Statistical power", correct = true },
+  { text = "The significance level alpha" },
+  { text = "The Type I error rate" },
+  { text = "The effect size" },
+]
+
+[[lessons.quiz]]
+prompt = "Welch's t-test is preferred over the pooled t-test when:"
+explanation = "Welch's test does not assume equal variances and is a safer default."
+options = [
+  { text = "Group variances are unequal", correct = true },
+  { text = "The outcome is categorical" },
+  { text = "There are many groups" },
+  { text = "Data are perfectly paired" },
+]
+
+[[lessons.quiz]]
+prompt = "A significant chi-square test of independence indicates:"
+explanation = "It signals dependence between the variables, not causation."
+options = [
+  { text = "An association between the two categorical variables", correct = true },
+  { text = "A difference in two means" },
+  { text = "A causal effect" },
+  { text = "Equal variances" },
+]
+
+[[lessons.quiz]]
+prompt = "R-squared in linear regression measures:"
+explanation = "R-squared is the proportion of variance in y explained by the predictors."
+options = [
+  { text = "The fraction of outcome variance explained by the model", correct = true },
+  { text = "The probability of a Type I error" },
+  { text = "The slope of the line" },
+  { text = "The number of predictors" },
+]
+
+[[lessons.quiz]]
+prompt = "A small p-value alone tells you:"
+explanation = "Significance is not the same as importance; always report effect size and CI."
+options = [
+  { text = "The result is surprising under the null, but not the effect size", correct = true },
+  { text = "The effect is large and important" },
+  { text = "The probability the null is true" },
+  { text = "That the study is well designed" },
+]

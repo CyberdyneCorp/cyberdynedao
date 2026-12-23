@@ -1,0 +1,110 @@
+title = "Software Testing & QA — Intermediate"
+description = "Testing real code: isolating dependencies with test doubles, dependency injection, TDD's red-green-refactor loop, parameterised tests, integration testing with fixtures, and running it all in CI (including the scourge of flaky tests)."
+level = "Intermediate"
+
+[[lessons]]
+title = "Test doubles: stubs, mocks, fakes & spies"
+type = "text"
+duration = "10 min"
+body = "00-test-doubles-stubs-mocks-fakes-spies.md"
+
+[[lessons]]
+title = "Dependency injection + a hand-rolled mock"
+type = "code"
+duration = "13 min"
+body = "01-dependency-injection-a-hand-rolled-mock.md"
+
+[[lessons]]
+title = "Test-Driven Development (TDD)"
+type = "text"
+duration = "10 min"
+body = "02-test-driven-development-tdd.md"
+
+[[lessons]]
+title = "Parameterised & data-driven tests"
+type = "text"
+duration = "8 min"
+body = "03-parameterised-data-driven-tests.md"
+
+[[lessons]]
+title = "Build a tiny test runner"
+type = "code"
+duration = "12 min"
+body = "04-build-a-tiny-test-runner.md"
+
+[[lessons]]
+title = "Integration tests & fixtures"
+type = "text"
+duration = "9 min"
+body = "05-integration-tests-fixtures.md"
+
+[[lessons]]
+title = "Running tests in CI; flaky tests"
+type = "text"
+duration = "9 min"
+body = "06-running-tests-in-ci-flaky-tests.md"
+
+[[lessons]]
+title = "Quiz: Testing Real Code"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the main difference between a stub and a mock?"
+explanation = "Stubs control what your code receives; mocks/spies assert how a dependency was called."
+options = [
+  { text = "A stub supplies canned inputs (state); a mock verifies interactions (behaviour)", correct = true },
+  { text = "A stub is faster than a mock" },
+  { text = "A mock returns random data" },
+  { text = "They are identical" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes dependency injection valuable for testing?"
+explanation = "Injected dependencies can be swapped for stubs/mocks, isolating the unit under test."
+options = [
+  { text = "Code receives its dependencies, so tests can pass in doubles", correct = true },
+  { text = "It makes code run faster in production" },
+  { text = "It removes the need for any tests" },
+  { text = "It encrypts dependencies" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the TDD cycle?"
+explanation = "Write a failing test, the simplest code to pass it, then refactor safely — in tiny loops."
+options = [
+  { text = "Red (failing test) → Green (make it pass) → Refactor", correct = true },
+  { text = "Write code → write docs → deploy" },
+  { text = "Plan → build → ship" },
+  { text = "Mock → merge → measure" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use parameterised tests?"
+explanation = "One test body + a table of cases keeps tests DRY and pinpoints which case failed."
+options = [
+  { text = "Run the same logic over many input cases, each reported separately, with no duplication", correct = true },
+  { text = "To make tests run in parallel" },
+  { text = "To increase code coverage automatically" },
+  { text = "To avoid writing assertions" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are flaky tests dangerous beyond just being annoying?"
+explanation = "If red doesn't reliably mean broken, the safety net loses its value; fix root causes, don't blind-retry."
+options = [
+  { text = "People stop trusting the suite and start ignoring real failures", correct = true },
+  { text = "They permanently corrupt the codebase" },
+  { text = "They increase coverage falsely" },
+  { text = "They only fail in production" },
+]
+
+[[lessons.quiz]]
+prompt = "What's the right scope for integration tests in the pyramid?"
+explanation = "Integration tests are slower/fragile; keep a deliberate, bounded set above the unit base."
+options = [
+  { text = "Fewer than unit tests — a focused set proving the wiring/seams work", correct = true },
+  { text = "More than unit tests" },
+  { text = "None — units cover everything" },
+  { text = "Only manual" },
+]

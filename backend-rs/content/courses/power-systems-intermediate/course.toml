@@ -1,0 +1,304 @@
+title = "Power Systems & the Grid -- Intermediate: Power Flow & Faults"
+description = "Analyzing the grid under load and fault: transmission line modeling (R, L, C and ABCD parameters), the bus admittance matrix and power-flow methods (Gauss-Seidel, Newton-Raphson), fault analysis with symmetrical components, protection systems, and reactive-power/voltage control - with dual MATLAB/Python, interactive plots, and a runnable Ybus / fault-current lab."
+level = "Intermediate"
+
+[[lessons]]
+title = "Transmission line modeling: R, L, C & ABCD parameters"
+type = "text"
+duration = "13 min"
+body = "00-transmission-line-modeling-r-l-c-abcd-parameters.md"
+
+[[lessons]]
+title = "Quiz: Transmission line modeling: R, L, C & ABCD parameters"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "On a transmission line, which parameter is responsible for real-power loss and heating?"
+explanation = "Series R is conductor resistance, which causes real-power loss and heating."
+options = [
+  { text = "series resistance R", correct = true },
+  { text = "series inductance L" },
+  { text = "shunt capacitance C" },
+  { text = "the angle difference delta" },
+]
+
+[[lessons.quiz]]
+prompt = "For a short line (under 80 km), how is the line modeled?"
+explanation = "A short line under 80 km ignores C and uses just the series impedance Z = R + jwL."
+options = [
+  { text = "just the series impedance Z, ignoring C", correct = true },
+  { text = "the nominal pi model with shunt C split in two halves" },
+  { text = "hyperbolic functions of the line length" },
+  { text = "only the shunt capacitance C" },
+]
+
+[[lessons.quiz]]
+prompt = "In the power-transfer equation P = Vs Vr sin(delta) / X, at what angle difference does power peak?"
+explanation = "Since P is proportional to sin(delta), it peaks at delta = 90 degrees."
+options = [
+  { text = "90 degrees", correct = true },
+  { text = "0 degrees" },
+  { text = "45 degrees" },
+  { text = "180 degrees" },
+]
+
+[[lessons]]
+title = "Power flow analysis: Ybus, Gauss-Seidel & Newton-Raphson"
+type = "text"
+duration = "13 min"
+body = "02-power-flow-analysis-ybus-gauss-seidel-newton-raphson.md"
+
+[[lessons]]
+title = "Quiz: Power flow analysis: Ybus, Gauss-Seidel & Newton-Raphson"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the bus admittance matrix Ybus, what does an off-diagonal entry Yij equal?"
+explanation = "The off-diagonal Yij is minus the admittance directly between buses i and j."
+options = [
+  { text = "minus the admittance directly between buses i and j", correct = true },
+  { text = "the sum of all admittances connected to bus i" },
+  { text = "the Thevenin impedance at bus j" },
+  { text = "the product of the bus voltages" },
+]
+
+[[lessons.quiz]]
+prompt = "For a PQ (load) bus, which quantities are the unknowns to solve for?"
+explanation = "A PQ load bus knows P and Q, so the unknowns are the voltage magnitude and angle."
+options = [
+  { text = "the voltage magnitude |V| and angle", correct = true },
+  { text = "the real power P and reactive power Q" },
+  { text = "the reactive power Q and angle" },
+  { text = "the real power P and voltage magnitude |V|" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is Newton-Raphson the industry standard for power flow over Gauss-Seidel?"
+explanation = "Newton-Raphson linearizes with the Jacobian and converges quadratically in about 3-5 iterations."
+options = [
+  { text = "it converges quadratically, typically in 3-5 iterations", correct = true },
+  { text = "it avoids forming the Ybus matrix entirely" },
+  { text = "it converges only linearly but is simpler" },
+  { text = "it requires no Jacobian and never iterates" },
+]
+
+[[lessons]]
+title = "Fault analysis: symmetrical faults & symmetrical components"
+type = "text"
+duration = "12 min"
+body = "04-fault-analysis-symmetrical-faults-symmetrical-components.md"
+
+[[lessons]]
+title = "Quiz: Fault analysis: symmetrical faults & symmetrical components"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In per-unit, the symmetrical fault current is given by which expression?"
+explanation = "I_fault = Vprefault / Zth, so a small Thevenin impedance gives a huge fault current."
+options = [
+  { text = "Vprefault / Zth", correct = true },
+  { text = "Zth / Vprefault" },
+  { text = "Vprefault times Zth" },
+  { text = "Vprefault + Zth" },
+]
+
+[[lessons.quiz]]
+prompt = "Which symmetrical component consists of all three phasors in phase together, flowing in the neutral or ground?"
+explanation = "Zero sequence has all three phasors in phase and flows in the neutral or ground."
+options = [
+  { text = "zero sequence", correct = true },
+  { text = "positive sequence" },
+  { text = "negative sequence" },
+  { text = "balanced sequence" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a smaller Thevenin impedance Zth at a bus mean for fault current?"
+explanation = "A small Zth indicates a strong bus close to big generators and yields a huge fault current."
+options = [
+  { text = "a stronger bus with a much larger fault current", correct = true },
+  { text = "a weaker bus with a smaller fault current" },
+  { text = "no change, since fault current depends only on voltage" },
+  { text = "a bus that cannot experience a fault" },
+]
+
+[[lessons]]
+title = "Protection systems: relays, breakers & coordination"
+type = "text"
+duration = "12 min"
+body = "06-protection-systems-relays-breakers-coordination.md"
+
+[[lessons]]
+title = "Quiz: Protection systems: relays, breakers & coordination"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which relay type senses impedance (V over I) to the fault and is used for transmission lines?"
+explanation = "The distance relay (21) measures impedance V/I to the fault and protects transmission lines."
+options = [
+  { text = "distance relay (21)", correct = true },
+  { text = "overcurrent relay (50/51)" },
+  { text = "differential relay (87)" },
+  { text = "directional relay" },
+]
+
+[[lessons.quiz]]
+prompt = "On an inverse-time overcurrent relay, how does trip time change as fault current grows larger?"
+explanation = "An inverse-time curve means a larger current trips faster, so a dead short trips almost instantly."
+options = [
+  { text = "trip time gets shorter", correct = true },
+  { text = "trip time gets longer" },
+  { text = "trip time stays constant" },
+  { text = "the relay stops tripping" },
+]
+
+[[lessons.quiz]]
+prompt = "In protection coordination, what is the typical grading margin the upstream backup device waits?"
+explanation = "The upstream device waits a grading margin of about 0.3 s as backup so the nearest device trips first."
+options = [
+  { text = "about 0.3 s", correct = true },
+  { text = "about 3 s" },
+  { text = "about 30 ms with no margin" },
+  { text = "about 10 s" },
+]
+
+[[lessons]]
+title = "Voltage & reactive-power control"
+type = "text"
+duration = "11 min"
+body = "08-voltage-reactive-power-control.md"
+
+[[lessons]]
+title = "Quiz: Voltage & reactive-power control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Holding bus voltage near 1.0 pu is achieved mainly by controlling which quantity?"
+explanation = "Voltage is local and the lever to control it is reactive power Q."
+options = [
+  { text = "reactive power Q", correct = true },
+  { text = "system frequency" },
+  { text = "real power P only" },
+  { text = "the line resistance R" },
+]
+
+[[lessons.quiz]]
+prompt = "Approximately how does reactive power flow Q through a reactance X affect voltage?"
+explanation = "Pushing Q through reactance X causes a voltage drop of roughly delta V = Q X / V."
+options = [
+  { text = "it causes a voltage drop of about Q X / V", correct = true },
+  { text = "it has no effect on voltage" },
+  { text = "it raises voltage by R Q" },
+  { text = "it sets the system frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Which device supplies reactive power to boost voltage and is switched in steps near the load?"
+explanation = "A shunt capacitor bank supplies Q to boost voltage and is cheap and switched in steps."
+options = [
+  { text = "a shunt capacitor bank", correct = true },
+  { text = "a shunt reactor" },
+  { text = "an out-of-step protection relay" },
+  { text = "a circuit breaker" },
+]
+
+[[lessons]]
+title = "Lab: build Ybus & compute a three-phase fault current"
+type = "code"
+duration = "14 min"
+body = "10-lab-build-ybus-compute-a-three-phase-fault-current.md"
+
+[[lessons]]
+title = "Quiz: Lab: build Ybus & compute a three-phase fault current"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how is Zbus obtained from Ybus, and what does its diagonal represent?"
+explanation = "Zbus = inverse of Ybus, and its diagonal entries are the Thevenin impedances at each bus."
+options = [
+  { text = "Zbus is the inverse of Ybus; the diagonal is the Thevenin impedance at each bus", correct = true },
+  { text = "Zbus is the transpose of Ybus; the diagonal is the bus voltage" },
+  { text = "Zbus is Ybus times two; the diagonal is the line current" },
+  { text = "Zbus is the conjugate of Ybus; the diagonal is the injected power" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Gauss-Seidel sweep, how is bus 1 treated and how are buses 2 and 3 treated?"
+explanation = "The lab fixes bus 1 as the slack reference and iterates buses 2 and 3 as PQ loads."
+options = [
+  { text = "bus 1 is the slack bus; buses 2 and 3 are PQ loads", correct = true },
+  { text = "bus 1 is a PQ load; buses 2 and 3 are slack buses" },
+  { text = "all three buses are PV generator buses" },
+  { text = "bus 1 is a PV bus; buses 2 and 3 are slack buses" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lab's try-it-yourself notes, what happens if you halve z12 to make a stronger tie?"
+explanation = "Halving z12 strengthens the tie, lowering Thevenin impedance and raising bus fault currents."
+options = [
+  { text = "the bus fault currents rise", correct = true },
+  { text = "the bus fault currents fall to zero" },
+  { text = "the Gauss-Seidel sweep stops converging" },
+  { text = "the base current Ibase doubles" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which line model lumps the shunt capacitance C into two halves at each end for an 80-250 km line?"
+explanation = "The medium-length (80-250 km) line uses the nominal pi model with C split into two halves."
+options = [
+  { text = "the nominal pi model", correct = true },
+  { text = "the short-line series-impedance model" },
+  { text = "the long-line hyperbolic model" },
+  { text = "the ABCD lossless model" },
+]
+
+[[lessons.quiz]]
+prompt = "Which bus type in power flow has known voltage magnitude with angle fixed at zero, and unknown P and Q?"
+explanation = "The slack bus fixes |V| and angle = 0, leaving P and Q as the unknowns."
+options = [
+  { text = "the slack (reference) bus", correct = true },
+  { text = "the PV generator bus" },
+  { text = "the PQ load bus" },
+  { text = "the zero-sequence bus" },
+]
+
+[[lessons.quiz]]
+prompt = "Switchgear is rated by its interrupting capacity (for example 40 kA); what study computes the fault current at every bus?"
+explanation = "The short-circuit study computes fault current at every bus to ensure each breaker can interrupt its worst case."
+options = [
+  { text = "the short-circuit study", correct = true },
+  { text = "the load-frequency control study" },
+  { text = "the Ferranti-effect study" },
+  { text = "the duck-curve study" },
+]
+
+[[lessons.quiz]]
+prompt = "What is voltage collapse and why does it occur?"
+explanation = "When reactive reserve runs out, lower voltage forces more current, dropping voltage further in a spiral."
+options = [
+  { text = "a runaway voltage drop when a stressed grid runs out of reactive reserve", correct = true },
+  { text = "a sudden rise in frequency from too much inertia" },
+  { text = "a relay tripping faster as current grows" },
+  { text = "a balanced three-phase fault clearing itself" },
+]
+
+[[lessons.quiz]]
+prompt = "The power-transfer equation P = Vs Vr sin(delta) / X shows power flows in which direction?"
+explanation = "Power flows from the leading to the lagging angle and peaks at delta = 90 degrees."
+options = [
+  { text = "from the leading angle to the lagging angle", correct = true },
+  { text = "from the lagging angle to the leading angle" },
+  { text = "from low voltage to high voltage only" },
+  { text = "only when delta equals zero" },
+]

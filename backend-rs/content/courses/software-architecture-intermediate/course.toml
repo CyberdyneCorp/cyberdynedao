@@ -1,0 +1,314 @@
+title = "Software Architecture — Intermediate"
+description = "Level up: MVVM and MVP and how they differ from MVC, the Gang-of-Four design patterns (creational/structural/behavioural with concrete examples), component and dependency diagrams with the Dependency Inversion Principle, Domain-Driven Design building blocks, API and integration design (REST, client-server, layered APIs), and how to weigh quality attributes and trade-offs - all illustrated with UML."
+level = "Intermediate"
+
+[[lessons]]
+title = "MVVM and MVP"
+type = "text"
+duration = "11 min"
+body = "00-mvvm-and-mvp.md"
+
+[[lessons]]
+title = "Quiz: MVVM and MVP"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In MVVM, how does the View stay in sync with the ViewModel?"
+explanation = "In MVVM the View binds to the ViewModel's observable state and updates automatically. The ViewModel holds no reference to the View."
+options = [
+  { text = "The ViewModel calls methods on the View directly" },
+  { text = "The View binds to observable state on the ViewModel (data binding)", correct = true },
+  { text = "A controller polls the model every second" },
+  { text = "The View reads the database directly" },
+]
+
+[[lessons.quiz]]
+prompt = "In MVP, why is the View defined behind an interface?"
+explanation = "MVP uses a passive View behind an interface; the Presenter updates it via that interface, which can be mocked, so presenter logic is testable without a UI."
+options = [
+  { text = "To make the View render faster" },
+  { text = "So the Presenter can drive a passive View through a mockable interface, making its logic unit-testable", correct = true },
+  { text = "Because interfaces are required by all UI frameworks" },
+  { text = "To let the View access the database" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the key difference between MVVM and MVP?"
+explanation = "MVVM uses automatic data binding (ViewModel unaware of the View); MVP has the Presenter explicitly update a passive View via an interface."
+options = [
+  { text = "MVVM has no model; MVP has no view" },
+  { text = "MVVM relies on data binding and the ViewModel never references the View; MVP's Presenter drives the View through an interface", correct = true },
+  { text = "MVP is only for web; MVVM is only for databases" },
+  { text = "They are identical patterns with different names" },
+]
+
+[[lessons]]
+title = "GoF design patterns overview"
+type = "text"
+duration = "12 min"
+body = "02-gof-design-patterns-overview.md"
+
+[[lessons]]
+title = "Quiz: GoF design patterns overview"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which family does the Adapter pattern belong to?"
+explanation = "Adapter is a structural pattern: it composes objects to make one interface fit another. Factory is creational; Strategy/Observer are behavioural."
+options = [
+  { text = "Creational" },
+  { text = "Structural", correct = true },
+  { text = "Behavioural" },
+  { text = "Concurrency" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem does the Strategy pattern solve?"
+explanation = "Strategy encapsulates interchangeable algorithms behind one interface so the client can swap behaviour (e.g. pricing rules) without changing its own code."
+options = [
+  { text = "Ensuring only one instance of a class exists" },
+  { text = "Making an algorithm interchangeable at runtime via a common interface", correct = true },
+  { text = "Converting an incompatible interface to an expected one" },
+  { text = "Building a complex object step by step" },
+]
+
+[[lessons.quiz]]
+prompt = "The Observer pattern is best described as:"
+explanation = "Observer defines a one-to-many dependency: when the subject's state changes, all registered observers are notified - the basis of event/notification systems."
+options = [
+  { text = "A way to create objects without naming their class" },
+  { text = "A subject notifying many dependent observers when its state changes", correct = true },
+  { text = "Wrapping a legacy class to fit a new interface" },
+  { text = "Restricting a class to a single instance" },
+]
+
+[[lessons]]
+title = "Component, package & dependency diagrams"
+type = "text"
+duration = "11 min"
+body = "04-component-package-dependency-diagrams.md"
+
+[[lessons]]
+title = "Quiz: Component, package & dependency diagrams"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the golden rule for dependencies between packages?"
+explanation = "Package dependencies should be acyclic. Cycles make modules impossible to build, test, or ship independently."
+options = [
+  { text = "Every package should depend on every other" },
+  { text = "Dependencies should form a directed acyclic graph - no cycles", correct = true },
+  { text = "Packages should never depend on anything" },
+  { text = "Cycles are fine as long as they are documented" },
+]
+
+[[lessons.quiz]]
+prompt = "With the Dependency Inversion Principle applied at the package level, which way does infrastructure depend?"
+explanation = "DIP flips the arrow: infrastructure (a volatile detail) depends on the stable abstractions (ports) owned by the domain side."
+options = [
+  { text = "The domain depends on infrastructure's concrete classes" },
+  { text = "Infrastructure depends on ports/interfaces defined near the domain, not the reverse", correct = true },
+  { text = "Neither depends on the other" },
+  { text = "They depend on the web layer equally" },
+]
+
+[[lessons.quiz]]
+prompt = "In component diagrams, the `lollipop and socket` notation shows what?"
+explanation = "A component provides interfaces (the lollipop) and requires others (the socket); wiring a required interface to a provider composes the system."
+options = [
+  { text = "Database tables and their indexes" },
+  { text = "Provided interfaces (lollipop) and required interfaces (socket)", correct = true },
+  { text = "Threads and processes" },
+  { text = "Inheritance hierarchies" },
+]
+
+[[lessons]]
+title = "Domain-Driven Design basics"
+type = "text"
+duration = "12 min"
+body = "06-domain-driven-design-basics.md"
+
+[[lessons]]
+title = "Quiz: Domain-Driven Design basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes a Value Object from an Entity in DDD?"
+explanation = "An Entity is defined by a continuous identity (e.g. a `Customer` id); a Value Object is defined purely by its attributes and is typically immutable (e.g. `Money`)."
+options = [
+  { text = "A Value Object has identity; an Entity does not" },
+  { text = "A Value Object is defined only by its attributes and has no identity; an Entity has a stable identity over time", correct = true },
+  { text = "Value Objects are stored in the database; entities are not" },
+  { text = "There is no difference" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of an aggregate root?"
+explanation = "The aggregate root is the only object outside code accesses; it guards the consistency boundary, so you never modify inner entities directly."
+options = [
+  { text = "It is a database connection pool" },
+  { text = "It is the single entry point to an aggregate, enforcing the cluster's invariants", correct = true },
+  { text = "It renders the UI for the aggregate" },
+  { text = "It is the network gateway for the service" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a bounded context?"
+explanation = "A bounded context is a boundary inside which one model and its language stay consistent - the same word (e.g. `Customer`) can mean different things in different contexts."
+options = [
+  { text = "A limit on how many classes a package may have" },
+  { text = "A boundary within which a model and its ubiquitous language are consistent", correct = true },
+  { text = "A timeout for database transactions" },
+  { text = "A rule that forbids interfaces" },
+]
+
+[[lessons]]
+title = "API & integration design"
+type = "text"
+duration = "11 min"
+body = "08-api-integration-design.md"
+
+[[lessons]]
+title = "Quiz: API & integration design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In REST, which HTTP verb is conventionally used to create a new resource?"
+explanation = "`POST /orders` creates a new order (often returning `201 Created` with a `Location` header). `GET` reads, `PUT/PATCH` update, `DELETE` removes."
+options = [
+  { text = "`GET`" },
+  { text = "`POST`", correct = true },
+  { text = "`DELETE`" },
+  { text = "`OPTIONS`" },
+]
+
+[[lessons.quiz]]
+prompt = "What does it mean that REST is `stateless`?"
+explanation = "Statelessness means each request is self-contained; the server does not rely on stored per-client session context, which aids scalability."
+options = [
+  { text = "The server never stores any data" },
+  { text = "Each request carries everything needed to process it; the server keeps no client session state between requests", correct = true },
+  { text = "Clients cannot send any data" },
+  { text = "Responses are always empty" },
+]
+
+[[lessons.quiz]]
+prompt = "Why version an API and only add (not remove) fields?"
+explanation = "An API is a published contract. Versioning and additive-only changes let you evolve it while keeping backward compatibility for unseen consumers."
+options = [
+  { text = "To make responses larger" },
+  { text = "To evolve the contract without breaking existing clients that depend on current behaviour", correct = true },
+  { text = "Because REST forbids deleting endpoints" },
+  { text = "To improve raw performance" },
+]
+
+[[lessons]]
+title = "Architectural quality attributes & trade-offs"
+type = "text"
+duration = "10 min"
+body = "10-architectural-quality-attributes-trade-offs.md"
+
+[[lessons]]
+title = "Quiz: Architectural quality attributes & trade-offs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is horizontal scaling?"
+explanation = "Horizontal scaling adds more machines (scale out) and typically needs stateless services; vertical scaling makes one machine bigger (scale up)."
+options = [
+  { text = "Making a single machine bigger (more CPU/RAM)" },
+  { text = "Adding more machines, which usually requires statelessness", correct = true },
+  { text = "Deleting unused code" },
+  { text = "Caching every response forever" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a real trade-off when adding caching?"
+explanation = "Caching trades freshness for speed: cached data may be stale. Every architectural improvement tends to cost another attribute."
+options = [
+  { text = "It improves performance but can hurt data freshness/consistency", correct = true },
+  { text = "It improves both performance and consistency with no cost" },
+  { text = "It always reduces system complexity" },
+  { text = "It removes the need for a database" },
+]
+
+[[lessons.quiz]]
+prompt = "Why express quality requirements as measurable scenarios?"
+explanation = "Measurable scenarios (e.g. `respond in under 300 ms at p95 with 1,000 users`) make trade-offs concrete and evaluable - the basis of methods like ATAM."
+options = [
+  { text = "Because UML requires it" },
+  { text = "So options can be evaluated objectively and conflicting attributes surfaced and chosen consciously", correct = true },
+  { text = "To make documentation longer" },
+  { text = "Because vague goals are easier to test" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which pattern uses automatic data binding so the ViewModel never references the View?"
+explanation = "MVVM binds the View to observable ViewModel state; the ViewModel is unaware of the View. MVP instead drives a passive View through an interface."
+options = [
+  { text = "MVC" },
+  { text = "MVP" },
+  { text = "MVVM", correct = true },
+  { text = "Layered architecture" },
+]
+
+[[lessons.quiz]]
+prompt = "Which GoF pattern converts one class's interface into the one a client expects?"
+explanation = "Adapter (structural) wraps an incompatible class so it satisfies the interface the calling code expects."
+options = [
+  { text = "Observer" },
+  { text = "Adapter", correct = true },
+  { text = "Strategy" },
+  { text = "Factory Method" },
+]
+
+[[lessons.quiz]]
+prompt = "What rule keeps a package dependency graph healthy?"
+explanation = "Dependencies should form a DAG and point toward stable abstractions (and toward the domain), which is the Dependency Inversion Principle at scale."
+options = [
+  { text = "It must contain at least one cycle" },
+  { text = "It must be acyclic, with dependencies pointing toward stable abstractions", correct = true },
+  { text = "Every package must depend on the web layer" },
+  { text = "Packages must never expose interfaces" },
+]
+
+[[lessons.quiz]]
+prompt = "In DDD, what is an aggregate?"
+explanation = "An aggregate groups entities and value objects under one consistency boundary; only the aggregate root is accessed from outside."
+options = [
+  { text = "A single immutable value with no identity" },
+  { text = "A cluster of objects treated as one consistency boundary, accessed through its root", correct = true },
+  { text = "A database index" },
+  { text = "A UI component" },
+]
+
+[[lessons.quiz]]
+prompt = "Which property of REST most helps horizontal scalability?"
+explanation = "Statelessness lets any server handle any request without shared session state, so you can add servers freely."
+options = [
+  { text = "It requires XML payloads" },
+  { text = "It is stateless - each request is self-contained", correct = true },
+  { text = "It forbids caching" },
+  { text = "It mandates a single server" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must architects rank quality attributes rather than maximise all of them?"
+explanation = "You cannot maximise everything; caching, microservices, and abstraction each buy one attribute at another's expense, so you rank and choose consciously."
+options = [
+  { text = "Because tools only allow one attribute at a time" },
+  { text = "Because attributes trade off against each other; improving one often costs another", correct = true },
+  { text = "Because ranking makes the system slower on purpose" },
+  { text = "Because UML requires a ranked list" },
+]

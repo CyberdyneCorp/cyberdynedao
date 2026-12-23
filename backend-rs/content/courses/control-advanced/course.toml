@@ -1,0 +1,345 @@
+title = "Control Systems — Advanced: Modern, MPC & ADRC"
+description = "Modern and advanced control: state-space, pole placement and LQR, observers and the Kalman filter, Model Predictive Control (MPC), and Active Disturbance Rejection Control (ADRC) - with the practical deployment insights that make them work, dual MATLAB/Python, and a PID-vs-ADRC disturbance-rejection lab."
+level = "Advanced"
+
+[[lessons]]
+title = "State-space & modern control"
+type = "text"
+duration = "12 min"
+body = "00-state-space-modern-control.md"
+
+[[lessons]]
+title = "Quiz: State-space & modern control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the state-space model x-dot = Ax + Bu, what does the matrix A represent?"
+explanation = "A is the system dynamics matrix; B is how inputs enter, C is what you measure."
+options = [
+  { text = "How the inputs enter the system" },
+  { text = "The system dynamics", correct = true },
+  { text = "What you measure as outputs" },
+  { text = "The direct feedthrough term" },
+]
+
+[[lessons.quiz]]
+prompt = "Controllability is checked by the rank of which matrix?"
+explanation = "Controllability is the rank of the controllability matrix [B AB A^2 B ...]; full rank means the inputs can steer every state."
+options = [
+  { text = "The observability matrix" },
+  { text = "[B AB A^2 B ...]", correct = true },
+  { text = "The matrix C alone" },
+  { text = "The feedthrough matrix D" },
+]
+
+[[lessons.quiz]]
+prompt = "A system mode that is unobservable means you cannot:"
+explanation = "Unobservable means you cannot see (reconstruct) the state from the outputs; uncontrollable means you cannot move it."
+options = [
+  { text = "Reconstruct that state from the outputs", correct = true },
+  { text = "Move that state with the inputs" },
+  { text = "Compute the system eigenvalues" },
+  { text = "Apply any control input at all" },
+]
+
+[[lessons]]
+title = "Pole placement & LQR"
+type = "text"
+duration = "12 min"
+body = "02-pole-placement-lqr.md"
+
+[[lessons]]
+title = "Quiz: Pole placement & LQR"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "State feedback u = -Kx lets you place the closed-loop poles anywhere, provided the system is:"
+explanation = "Arbitrary pole placement via u = -Kx requires controllability."
+options = [
+  { text = "Observable" },
+  { text = "Controllable", correct = true },
+  { text = "Single-input single-output" },
+  { text = "Time-varying" },
+]
+
+[[lessons.quiz]]
+prompt = "In the LQR cost J = integral of (x'Qx + u'Ru), what does a large R penalise?"
+explanation = "R penalises control effort; a big R gives gentle, energy-saving action. Q penalises state error."
+options = [
+  { text = "State error" },
+  { text = "Control effort", correct = true },
+  { text = "Measurement noise" },
+  { text = "Sampling delay" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main advantage of LQR over manual pole placement?"
+explanation = "LQR automates the judgement of where to put the poles by minimising a cost, returning the optimal guaranteed-stable K."
+options = [
+  { text = "It does not require a model of the plant" },
+  { text = "A cost function picks the optimal, guaranteed-stable gain", correct = true },
+  { text = "It eliminates the need to measure any states" },
+  { text = "It works only for unstable systems" },
+]
+
+[[lessons]]
+title = "Observers & the Kalman filter"
+type = "text"
+duration = "11 min"
+body = "04-observers-the-kalman-filter.md"
+
+[[lessons]]
+title = "Quiz: Observers & the Kalman filter"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do you need an observer in state feedback control?"
+explanation = "An observer reconstructs the full state from the few measured outputs by running a model in parallel and correcting with the measurement error."
+options = [
+  { text = "To make the system controllable" },
+  { text = "You usually measure only a few outputs, not the full state", correct = true },
+  { text = "To slow down the closed-loop response" },
+  { text = "To remove the need for the B matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "When you account for process and measurement noise covariances, the optimal observer gain L becomes the:"
+explanation = "Accounting for the noise covariances makes the optimal L the Kalman gain, turning the observer into the Kalman filter."
+options = [
+  { text = "LQR gain" },
+  { text = "Kalman gain", correct = true },
+  { text = "Pole-placement gain" },
+  { text = "Slew limit" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the separation principle let you do when building LQG control?"
+explanation = "The separation principle says the LQR regulator and the Kalman estimator can be designed independently."
+options = [
+  { text = "Design the regulator and the estimator independently", correct = true },
+  { text = "Ignore process noise entirely" },
+  { text = "Skip the controllability check" },
+  { text = "Use a single gain for both estimation and control" },
+]
+
+[[lessons]]
+title = "Model Predictive Control (MPC)"
+type = "text"
+duration = "12 min"
+body = "06-model-predictive-control-mpc.md"
+
+[[lessons]]
+title = "Quiz: Model Predictive Control (MPC)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the receding-horizon idea at the core of MPC?"
+explanation = "MPC predicts N steps ahead, applies only the first move, then re-measures and repeats: receding-horizon control."
+options = [
+  { text = "Predict over a horizon, apply only the first move, then repeat", correct = true },
+  { text = "Apply all the planned moves at once and stop" },
+  { text = "React only to the present output like PID" },
+  { text = "Solve the optimization once at startup" },
+]
+
+[[lessons.quiz]]
+prompt = "What is described as MPC's superpower compared to PID?"
+explanation = "MPC handles input, slew, and output constraints natively while staying optimal; PID only fakes this with clamps."
+options = [
+  { text = "Zero compute cost" },
+  { text = "Handling hard constraints natively while staying optimal", correct = true },
+  { text = "Requiring no model of the plant" },
+  { text = "Working only on single-input systems" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main price you pay for using MPC?"
+explanation = "MPC solves an optimization every sample, so it needs a decent model and a compute budget."
+options = [
+  { text = "It cannot handle MIMO systems" },
+  { text = "You must solve an optimization every sample, needing a good model and compute", correct = true },
+  { text = "It ignores any known future reference" },
+  { text = "It cannot enforce input limits" },
+]
+
+[[lessons]]
+title = "Active Disturbance Rejection Control (ADRC)"
+type = "text"
+duration = "12 min"
+body = "08-active-disturbance-rejection-control-adrc.md"
+
+[[lessons]]
+title = "Quiz: Active Disturbance Rejection Control (ADRC)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the central idea of ADRC?"
+explanation = "ADRC lumps unmodeled dynamics, nonlinearities, and external disturbances into a single total disturbance f, estimates it in real time, and cancels it."
+options = [
+  { text = "Build the most accurate transfer function possible" },
+  { text = "Lump everything unknown into a total disturbance, estimate it, and cancel it", correct = true },
+  { text = "Replace feedback with pure feedforward" },
+  { text = "Use an infinite prediction horizon" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Extended State Observer (ESO) estimate that an ordinary observer does not?"
+explanation = "The ESO treats the total disturbance f as an extra state and estimates it alongside the real states."
+options = [
+  { text = "The total disturbance f as an extra state", correct = true },
+  { text = "The controllability matrix rank" },
+  { text = "The measurement noise covariance" },
+  { text = "The prediction horizon length" },
+]
+
+[[lessons.quiz]]
+prompt = "In Linear ADRC, the observer bandwidth wo is typically set relative to the controller bandwidth wc as:"
+explanation = "LADRC parameterises everything by two bandwidths, with wo set to roughly 3 to 5 times wc."
+options = [
+  { text = "wo about equal to wc" },
+  { text = "wo about 3 to 5 times wc", correct = true },
+  { text = "wo about one tenth of wc" },
+  { text = "wo always fixed at 1 rad/s" },
+]
+
+[[lessons]]
+title = "Lab: PID vs ADRC disturbance rejection"
+type = "code"
+duration = "14 min"
+body = "10-lab-pid-vs-adrc-disturbance-rejection.md"
+
+[[lessons]]
+title = "Quiz: Lab: PID vs ADRC disturbance rejection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what event happens at t = 5 seconds?"
+explanation = "A step load disturbance d of 1.5 is applied at t = 5, and the lab compares how PID and ADRC reject it."
+options = [
+  { text = "A step load disturbance hits the plant", correct = true },
+  { text = "The reference is set to zero" },
+  { text = "The controller is switched off" },
+  { text = "The sample time is doubled" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the ONLY model information the ADRC controller in the lab uses?"
+explanation = "The ADRC controller knows only the rough input gain b0; the true a and b are only roughly known to it."
+options = [
+  { text = "The exact values of true a and b" },
+  { text = "A rough input gain b0", correct = true },
+  { text = "The full pole locations" },
+  { text = "The measurement noise covariance" },
+]
+
+[[lessons.quiz]]
+prompt = "Raising the observer bandwidth wo in the ADRC lab is expected to:"
+explanation = "The lab notes that raising wo to 25 makes ADRC reject the disturbance even harder."
+options = [
+  { text = "Reject the disturbance even harder", correct = true },
+  { text = "Make the controller ignore the disturbance" },
+  { text = "Turn ADRC into a fixed PID" },
+  { text = "Eliminate the need for b0" },
+]
+
+[[lessons]]
+title = "Deployment & use cases"
+type = "text"
+duration = "10 min"
+body = "12-deployment-use-cases.md"
+
+[[lessons]]
+title = "Quiz: Deployment & use cases"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What sampling rate does the deployment checklist recommend relative to closed-loop bandwidth?"
+explanation = "Discretize at 10 to 20 times the closed-loop bandwidth; too slow adds delay that erodes phase margin."
+options = [
+  { text = "About the same as the bandwidth" },
+  { text = "10 to 20 times the closed-loop bandwidth", correct = true },
+  { text = "About one tenth of the bandwidth" },
+  { text = "Exactly twice the bandwidth" },
+]
+
+[[lessons.quiz]]
+prompt = "What technique handles a plant whose dynamics change with operating point such as airspeed or load?"
+explanation = "Gain scheduling blends a set of controllers by a measured variable when the plant changes with operating point."
+options = [
+  { text = "Gain scheduling", correct = true },
+  { text = "Removing the observer" },
+  { text = "Disabling anti-windup" },
+  { text = "Increasing the feedthrough term D" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the throughline, what is the unchanging idea behind every controller?"
+explanation = "Whatever the controller, the loop is the same idea Watt built in 1788: measure, compare, correct."
+options = [
+  { text = "Measure, compare, correct", correct = true },
+  { text = "Predict, optimize, discard" },
+  { text = "Model, simulate, deploy" },
+  { text = "Filter, delay, saturate" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which pair of properties must both hold for full state feedback with estimation to work?"
+explanation = "An uncontrollable mode cannot be moved and an unobservable mode cannot be seen; both must hold."
+options = [
+  { text = "Linearity and time-invariance" },
+  { text = "Controllability and observability", correct = true },
+  { text = "Stability and passivity" },
+  { text = "Causality and minimum-phase" },
+]
+
+[[lessons.quiz]]
+prompt = "How does LQR decide where to place the closed-loop poles?"
+explanation = "LQR picks the optimal gain by minimising the quadratic cost, where Q penalises state error and R penalises control effort."
+options = [
+  { text = "By minimising a quadratic cost with the Q/R trade-off", correct = true },
+  { text = "By having the engineer pick exact pole locations" },
+  { text = "By solving an optimization every sample" },
+  { text = "By estimating a total disturbance" },
+]
+
+[[lessons.quiz]]
+prompt = "Combining an LQR controller with a Kalman-filter estimator gives which control scheme?"
+explanation = "LQR plus a Kalman filter is LQG (Linear-Quadratic-Gaussian) control, justified by the separation principle."
+options = [
+  { text = "MPC" },
+  { text = "ADRC" },
+  { text = "LQG", correct = true },
+  { text = "Pure PID" },
+]
+
+[[lessons.quiz]]
+prompt = "Which controller looks ahead over a horizon and handles hard constraints natively?"
+explanation = "MPC predicts over a horizon and enforces input, slew, and output constraints natively as part of the optimization."
+options = [
+  { text = "MPC", correct = true },
+  { text = "Classic PID" },
+  { text = "Pole placement" },
+  { text = "A plain Luenberger observer" },
+]
+
+[[lessons.quiz]]
+prompt = "Which controller is nearly model-free, needing only the system order and a rough input gain b0?"
+explanation = "ADRC needs only the system order and a rough b0 because its ESO estimates and cancels the total disturbance."
+options = [
+  { text = "LQG" },
+  { text = "ADRC", correct = true },
+  { text = "LQR" },
+  { text = "MPC" },
+]

@@ -1,0 +1,314 @@
+title = "QSAR & Pharmacophore Modeling — Basics"
+description = "The intuition behind structure-activity relationships: what biological activity is and how we measure it, why we convert potency to pIC50, the molecular descriptors that encode structure as numbers, the SAR concept and activity cliffs, and a first linear QSAR model. Interactive plots and workflow diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "What is QSAR?"
+type = "text"
+duration = "11 min"
+body = "00-what-is-qsar.md"
+
+[[lessons]]
+title = "Quiz: What is QSAR?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a QSAR model relate?"
+explanation = "QSAR maps descriptors (structure encoded as numbers) to a measured activity."
+options = [
+  { text = "numerical structural descriptors to biological activity", correct = true },
+  { text = "price to molecular weight" },
+  { text = "color to melting point" },
+  { text = "synthesis cost to patent age" },
+]
+
+[[lessons.quiz]]
+prompt = "Who pioneered the modern QSAR approach in the 1960s?"
+explanation = "Hansch introduced linear free-energy QSAR using physicochemical descriptors."
+options = [
+  { text = "Corwin Hansch", correct = true },
+  { text = "Linus Pauling" },
+  { text = "Dmitri Mendeleev" },
+  { text = "Christopher Lipinski" },
+]
+
+[[lessons.quiz]]
+prompt = "What practical benefit does a QSAR model give a medicinal chemist?"
+explanation = "QSAR enables virtual screening and prioritization, saving time and reagents."
+options = [
+  { text = "it prioritizes which analogues to synthesize before bench work", correct = true },
+  { text = "it eliminates the need for any assays ever" },
+  { text = "it guarantees clinical approval" },
+  { text = "it determines the price of the drug" },
+]
+
+[[lessons]]
+title = "Measuring biological activity"
+type = "text"
+duration = "12 min"
+body = "02-measuring-biological-activity.md"
+
+[[lessons]]
+title = "Quiz: Measuring biological activity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does IC50 measure?"
+explanation = "IC50 is the half-maximal inhibitory concentration."
+options = [
+  { text = "the concentration that inhibits 50% of a target's activity", correct = true },
+  { text = "the molecular weight at 50 percent purity" },
+  { text = "the time to reach 50 percent absorption" },
+  { text = "the temperature at half-maximal solubility" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does QSAR use pIC50 rather than IC50 directly?"
+explanation = "pIC50 = -log10(IC50) linearizes a multiplicative scale spanning orders of magnitude."
+options = [
+  { text = "the log scale spreads potencies evenly and is additive in free-energy terms", correct = true },
+  { text = "IC50 is impossible to measure" },
+  { text = "pIC50 has larger numbers that look more impressive" },
+  { text = "IC50 is always negative" },
+]
+
+[[lessons.quiz]]
+prompt = "A dose-response curve plotted against log concentration is typically:"
+explanation = "The Hill equation gives the classic S-shaped curve with the midpoint at EC50/IC50."
+options = [
+  { text = "sigmoidal, described by the Hill equation", correct = true },
+  { text = "a straight horizontal line" },
+  { text = "a perfect circle" },
+  { text = "exponentially diverging" },
+]
+
+[[lessons]]
+title = "Molecular descriptors"
+type = "text"
+duration = "13 min"
+body = "04-molecular-descriptors.md"
+
+[[lessons]]
+title = "Quiz: Molecular descriptors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which of these is a lipophilic descriptor in the Hansch scheme?"
+explanation = "logP (and the pi constant) are lipophilic; sigma is electronic, Es is steric."
+options = [
+  { text = "logP", correct = true },
+  { text = "Hammett sigma" },
+  { text = "Taft Es" },
+  { text = "dipole moment" },
+]
+
+[[lessons.quiz]]
+prompt = "The Hammett sigma constant belongs to which descriptor family?"
+explanation = "Sigma quantifies electronic effects of substituents."
+options = [
+  { text = "electronic", correct = true },
+  { text = "lipophilic" },
+  { text = "steric" },
+  { text = "topological" },
+]
+
+[[lessons.quiz]]
+prompt = "What are ECFP and MACCS examples of?"
+explanation = "They are substructure fingerprints that encode the presence of features."
+options = [
+  { text = "molecular fingerprints / structural keys", correct = true },
+  { text = "assay instruments" },
+  { text = "regression algorithms" },
+  { text = "solvents" },
+]
+
+[[lessons]]
+title = "The SAR concept and activity cliffs"
+type = "text"
+duration = "12 min"
+body = "06-the-sar-concept-and-activity-cliffs.md"
+
+[[lessons]]
+title = "Quiz: The SAR concept and activity cliffs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the similar property principle?"
+explanation = "This assumption underpins SAR and QSAR."
+options = [
+  { text = "structurally similar molecules tend to have similar activities", correct = true },
+  { text = "all molecules have identical activity" },
+  { text = "larger molecules are always more active" },
+  { text = "similarity has no relation to activity" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an activity cliff?"
+explanation = "Activity cliffs are exceptions to the similar property principle and break QSAR smoothness."
+options = [
+  { text = "two very similar molecules with very different activities", correct = true },
+  { text = "a molecule with zero activity" },
+  { text = "a plateau in a dose-response curve" },
+  { text = "the maximum logP a drug can have" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are activity cliffs important to medicinal chemists?"
+explanation = "A large activity swing from a tiny change reveals a key binding interaction."
+options = [
+  { text = "they pinpoint a critical structural interaction", correct = true },
+  { text = "they prove the assay was wrong" },
+  { text = "they indicate the molecule is insoluble" },
+  { text = "they have no informational value" },
+]
+
+[[lessons]]
+title = "Matched molecular pairs"
+type = "text"
+duration = "11 min"
+body = "08-matched-molecular-pairs.md"
+
+[[lessons]]
+title = "Quiz: Matched molecular pairs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What defines a matched molecular pair?"
+explanation = "An MMP differs by one edit while the rest of the molecule (context) stays fixed."
+options = [
+  { text = "two molecules differing by a single defined transformation", correct = true },
+  { text = "two molecules with identical activity" },
+  { text = "two molecules with the same molecular weight" },
+  { text = "two molecules from different organisms" },
+]
+
+[[lessons.quiz]]
+prompt = "What does aggregating many pairs sharing the same transformation reveal?"
+explanation = "Pooling pairs separates the transformation's signal from molecule-to-molecule noise."
+options = [
+  { text = "the average property change attributable to that transformation", correct = true },
+  { text = "the synthesis cost of the molecule" },
+  { text = "the boiling point of the solvent" },
+  { text = "the assay temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "A transformation with a wide, bimodal delta-activity distribution often signals:"
+explanation = "Bimodal/wide spreads indicate context-dependent, cliff-like behaviour."
+options = [
+  { text = "activity cliffs", correct = true },
+  { text = "a perfect linear model" },
+  { text = "an inert substituent" },
+  { text = "a measurement with no variance" },
+]
+
+[[lessons]]
+title = "A first linear QSAR model"
+type = "text"
+duration = "13 min"
+body = "10-a-first-linear-qsar-model.md"
+
+[[lessons]]
+title = "Quiz: A first linear QSAR model"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Multiple linear regression models activity as:"
+explanation = "MLR fits pIC50 = c0 + c1*D1 + ... by least squares."
+options = [
+  { text = "a weighted sum of descriptors", correct = true },
+  { text = "the product of all descriptors" },
+  { text = "a random constant" },
+  { text = "the maximum descriptor only" },
+]
+
+[[lessons.quiz]]
+prompt = "What does R^2 measure?"
+explanation = "R^2 is the coefficient of determination for the fit, between 0 and 1."
+options = [
+  { text = "how well the model fits the data it was trained on", correct = true },
+  { text = "the molecular weight" },
+  { text = "the number of descriptors" },
+  { text = "the assay duration" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a high R^2 alone not enough?"
+explanation = "With many descriptors and few compounds you can fit noise; validation is required."
+options = [
+  { text = "it can reflect overfitting and says nothing about predicting new compounds", correct = true },
+  { text = "R^2 is always exactly 1" },
+  { text = "R^2 measures toxicity" },
+  { text = "a high R^2 guarantees external prediction" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "QSAR fundamentally connects molecular structure to:"
+explanation = "QSAR is a model A = f(descriptors)."
+options = [
+  { text = "measured activity via numerical descriptors", correct = true },
+  { text = "the cost of synthesis" },
+  { text = "the color of the compound" },
+  { text = "the year of discovery" },
+]
+
+[[lessons.quiz]]
+prompt = "The standard QSAR response variable derived from IC50 is:"
+explanation = "The negative log molar potency linearizes the scale."
+options = [
+  { text = "pIC50 = -log10(IC50)", correct = true },
+  { text = "IC50 squared" },
+  { text = "1/MW" },
+  { text = "the Hill slope" },
+]
+
+[[lessons.quiz]]
+prompt = "Which trio matches the classical Hansch descriptor families?"
+explanation = "Hansch grouped descriptors into hydrophobic, electronic and steric."
+options = [
+  { text = "lipophilic, electronic, steric", correct = true },
+  { text = "acidic, basic, neutral" },
+  { text = "solid, liquid, gas" },
+  { text = "red, green, blue" },
+]
+
+[[lessons.quiz]]
+prompt = "An activity cliff is best described as:"
+explanation = "Cliffs violate the similar property principle."
+options = [
+  { text = "similar structures with very different activities", correct = true },
+  { text = "a smooth linear trend" },
+  { text = "the optimum logP value" },
+  { text = "a fully validated model" },
+]
+
+[[lessons.quiz]]
+prompt = "A matched molecular pair differs by:"
+explanation = "One edit, fixed context."
+options = [
+  { text = "a single defined structural transformation", correct = true },
+  { text = "their entire scaffold" },
+  { text = "the assay used" },
+  { text = "nothing at all" },
+]
+
+[[lessons.quiz]]
+prompt = "The simplest QSAR fitting method covered is:"
+explanation = "MLR is the first model; advanced methods come later."
+options = [
+  { text = "multiple linear regression by least squares", correct = true },
+  { text = "a graph neural network" },
+  { text = "partial least squares with 3D fields" },
+  { text = "conformal prediction" },
+]

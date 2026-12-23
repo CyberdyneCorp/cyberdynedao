@@ -1,0 +1,181 @@
+title = "Rust — Basics"
+description = "Rust gives you C-level performance with memory safety and no garbage collector: cargo, immutable-by-default variables, expression-based control flow, and structs/enums with pattern matching."
+level = "Beginner"
+
+[[lessons]]
+title = "Getting started with Rust"
+type = "text"
+duration = "8 min"
+body = "00-getting-started-with-rust.md"
+
+[[lessons]]
+title = "Quiz: Getting started with Rust"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In Rust, what is the default mutability of a variable bound with let?"
+explanation = "Variables are immutable by default in Rust; you add mut to allow them to change."
+options = [
+  { text = "Mutable, and you add const to make it immutable" },
+  { text = "Immutable by default, and you add mut to allow change", correct = true },
+  { text = "Always mutable regardless of keywords" },
+  { text = "Immutable, and it can never be changed under any circumstance" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the trailing ! mark in println! and vec! indicate?"
+explanation = "The ! marks a macro, such as println! and vec!."
+options = [
+  { text = "That the call is a macro", correct = true },
+  { text = "That the function returns an error" },
+  { text = "That the value is negated" },
+  { text = "That the variable is mutable" },
+]
+
+[[lessons.quiz]]
+prompt = "What does shadowing let you do in Rust, as shown by let x = 5; let x = x + 1;?"
+explanation = "Shadowing lets you reuse a name by declaring it again, as in let x = 5; let x = x + 1;."
+options = [
+  { text = "Reuse a name by declaring it again", correct = true },
+  { text = "Mutate an immutable variable without mut" },
+  { text = "Hide a variable from the compiler entirely" },
+  { text = "Define two variables that share the same memory address" },
+]
+
+[[lessons]]
+title = "Types & control flow"
+type = "text"
+duration = "9 min"
+body = "02-types-control-flow.md"
+
+[[lessons]]
+title = "Quiz: Types & control flow"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Because Rust is expression-based, what can if and match do that statements cannot?"
+explanation = "Rust is expression-based, so if and match return values."
+options = [
+  { text = "They can only be used at the top level of main" },
+  { text = "They return values", correct = true },
+  { text = "They run asynchronously" },
+  { text = "They automatically allocate on the heap" },
+]
+
+[[lessons.quiz]]
+prompt = "What range of values does the range 0..5 cover?"
+explanation = "The range 0..5 excludes 5, covering 0 through 4."
+options = [
+  { text = "0 through 5 inclusive" },
+  { text = "1 through 5 inclusive" },
+  { text = "0 through 4, with 5 excluded", correct = true },
+  { text = "Only the single value 5" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of _ in a match expression?"
+explanation = "The _ is the catch-all arm; match must be exhaustive."
+options = [
+  { text = "It is the catch-all arm, and match must be exhaustive", correct = true },
+  { text = "It marks the match as a macro" },
+  { text = "It declares a mutable binding" },
+  { text = "It converts the matched value to a string" },
+]
+
+[[lessons]]
+title = "Structs, enums & pattern matching"
+type = "text"
+duration = "9 min"
+body = "04-structs-enums-pattern-matching.md"
+
+[[lessons]]
+title = "Quiz: Structs, enums & pattern matching"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Where do methods like dist for a struct live in Rust?"
+explanation = "Methods go in an impl block for the type."
+options = [
+  { text = "Inside the struct definition itself" },
+  { text = "In an impl block", correct = true },
+  { text = "In a separate trait that is always required" },
+  { text = "In the main function" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes Rust enums powerful, as shown by the Shape enum?"
+explanation = "Rust enums are powerful because each variant can hold different data, such as Circle(f64) and Rect { w, h }."
+options = [
+  { text = "Each variant can hold different data", correct = true },
+  { text = "They can only hold integer discriminants" },
+  { text = "They are mutable by default" },
+  { text = "They cannot be used with match" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is match everywhere in Rust according to this lesson?"
+explanation = "Option<T> and Result<T, E> are just enums, which is why match is everywhere in Rust."
+options = [
+  { text = "Because Option<T> and Result<T, E> are just enums", correct = true },
+  { text = "Because match is the only way to declare variables" },
+  { text = "Because Rust has no if expression" },
+  { text = "Because every struct must be matched before use" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "Which statement about Rust is accurate based on the course?"
+explanation = "Rust focuses on safety and performance with no garbage collector and errors caught at compile time."
+options = [
+  { text = "It uses a garbage collector to manage memory" },
+  { text = "It focuses on safety and performance with errors caught at compile time", correct = true },
+  { text = "It cannot catch data races" },
+  { text = "It has no build tool or package manager" },
+]
+
+[[lessons.quiz]]
+prompt = "What is cargo in the Rust ecosystem?"
+explanation = "cargo is Rust's build tool and package manager, used with commands like cargo new and cargo run."
+options = [
+  { text = "A type used for fixed arrays" },
+  { text = "Its build tool and package manager", correct = true },
+  { text = "The macro that prints to the console" },
+  { text = "A keyword that makes a variable mutable" },
+]
+
+[[lessons.quiz]]
+prompt = "Which keyword allows a variable to be changed after binding?"
+explanation = "You add mut to allow a variable to change, since variables are immutable by default."
+options = [
+  { text = "const" },
+  { text = "mut", correct = true },
+  { text = "let" },
+  { text = "static" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Shape enum example, how is the area of a Circle(r) computed in the match?"
+explanation = "The Circle(r) arm computes 3.14 * r * r, while the Rect arm computes w * h."
+options = [
+  { text = "w * h" },
+  { text = "3.14 * r * r", correct = true },
+  { text = "r.sqrt()" },
+  { text = "r + r" },
+]
+
+[[lessons.quiz]]
+prompt = "Which control-flow construct creates an infinite loop in Rust?"
+explanation = "loop creates an infinite loop, exited with break."
+options = [
+  { text = "for i in 0..5" },
+  { text = "while x < 10" },
+  { text = "loop", correct = true },
+  { text = "match n" },
+]

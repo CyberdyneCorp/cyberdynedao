@@ -1,0 +1,110 @@
+title = "Data Engineering — Basics"
+description = "Move and shape data reliably: what data engineering is, the ETL/ELT pipeline, file formats and storage (row vs columnar, lake vs warehouse), dimensional modeling, and data quality. With runnable pandas labs for a real ETL transform and quality checks."
+level = "Beginner"
+
+[[lessons]]
+title = "What is data engineering?"
+type = "text"
+duration = "10 min"
+body = "00-what-is-data-engineering.md"
+
+[[lessons]]
+title = "Data formats & storage"
+type = "text"
+duration = "10 min"
+body = "01-data-formats-storage.md"
+
+[[lessons]]
+title = "ETL & ELT pipelines"
+type = "text"
+duration = "11 min"
+body = "02-etl-elt-pipelines.md"
+
+[[lessons]]
+title = "ETL with pandas"
+type = "code"
+duration = "13 min"
+body = "03-etl-with-pandas.md"
+
+[[lessons]]
+title = "Data modeling & schemas"
+type = "text"
+duration = "10 min"
+body = "04-data-modeling-schemas.md"
+
+[[lessons]]
+title = "Data quality & validation"
+type = "text"
+duration = "10 min"
+body = "05-data-quality-validation.md"
+
+[[lessons]]
+title = "Data quality checks"
+type = "code"
+duration = "12 min"
+body = "06-data-quality-checks.md"
+
+[[lessons]]
+title = "Quiz: Data Engineering Basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the primary goal of data engineering?"
+explanation = "Data engineering is the supply chain/plumbing: trustworthy data delivered on schedule, surviving failure."
+options = [
+  { text = "Building pipelines that deliver reliable, timely, correct data for analytics and ML", correct = true },
+  { text = "Designing user interfaces" },
+  { text = "Training neural networks" },
+  { text = "Writing CSS" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are columnar formats like Parquet so much faster for analytics than CSV?"
+explanation = "Analytics touch few columns over many rows; columnar layout reads a fraction of the bytes and compresses similar values together."
+options = [
+  { text = "Queries read only the columns they need, compress better, and can skip non-matching row groups", correct = true },
+  { text = "They store data as plain text" },
+  { text = "They are row-oriented" },
+  { text = "They cannot be compressed" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between ETL and ELT?"
+explanation = "ELT is the modern default: cheap, parallel warehouses transform raw loaded data (e.g. with dbt), preserving the raw source."
+options = [
+  { text = "ETL transforms before loading; ELT loads raw data first and transforms inside a powerful warehouse", correct = true },
+  { text = "ELT never loads data" },
+  { text = "ETL has no transform step" },
+  { text = "They are identical" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must a data pipeline be idempotent?"
+explanation = "Failures are normal; idempotent reruns (upsert/overwrite-partition, not blind append) make recovery safe."
+options = [
+  { text = "So re-running it after a failure produces the same result without duplicating or corrupting data", correct = true },
+  { text = "To make it run slower" },
+  { text = "So it can never be re-run" },
+  { text = "To avoid using a warehouse" },
+]
+
+[[lessons.quiz]]
+prompt = "In a star schema, what does the fact table hold?"
+explanation = "The central fact table records events (orders) with measures and keys; dimensions give the descriptive context to slice by."
+options = [
+  { text = "The business events/measurements (numeric measures + foreign keys to dimensions)", correct = true },
+  { text = "Only descriptive text" },
+  { text = "The application's normalized tables" },
+  { text = "Nothing — it's empty" },
+]
+
+[[lessons.quiz]]
+prompt = "A pipeline runs successfully but writes wrong data. Why is that worse than failing?"
+explanation = "Garbage in, garbage out — so checks should fail loudly/quarantine bad batches rather than propagate them silently."
+options = [
+  { text = "People trust it and make bad decisions; bad data silently poisons downstream dashboards and models", correct = true },
+  { text = "It uses more CPU" },
+  { text = "It is actually better" },
+  { text = "Failing is never acceptable" },
+]

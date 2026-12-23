@@ -1,0 +1,104 @@
+title = "Operating Systems — Advanced"
+description = "Deeper systems: demand paging and thrashing, disk/I-O scheduling, filesystem internals and journaling, classic synchronization problems, kernel architectures (monolithic/microkernel, VMs vs containers), and real-time/embedded OSes."
+level = "Advanced"
+
+[[lessons]]
+title = "Demand paging, working sets & thrashing"
+type = "text"
+duration = "11 min"
+body = "00-demand-paging-working-sets-thrashing.md"
+
+[[lessons]]
+title = "Disk & I/O scheduling"
+type = "text"
+duration = "9 min"
+body = "01-disk-i-o-scheduling.md"
+
+[[lessons]]
+title = "Filesystem internals & journaling"
+type = "text"
+duration = "10 min"
+body = "02-filesystem-internals-journaling.md"
+
+[[lessons]]
+title = "Classic synchronization problems"
+type = "text"
+duration = "10 min"
+body = "03-classic-synchronization-problems.md"
+
+[[lessons]]
+title = "Kernel architectures; VMs vs containers"
+type = "text"
+duration = "10 min"
+body = "04-kernel-architectures-vms-vs-containers.md"
+
+[[lessons]]
+title = "Real-time & embedded operating systems"
+type = "text"
+duration = "9 min"
+body = "05-real-time-embedded-operating-systems.md"
+
+[[lessons]]
+title = "Quiz: Advanced OS"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is thrashing?"
+explanation = "When working sets exceed RAM, page faults dominate and useful work plummets."
+options = [
+  { text = "Spending more time paging in/out than computing, collapsing throughput", correct = true },
+  { text = "Running too many threads on one core" },
+  { text = "A deadlock between two processes" },
+  { text = "Fragmentation of the disk" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem does the SCAN ('elevator') disk algorithm solve vs SSTF?"
+explanation = "SCAN services everything along a sweep, preventing the starvation SSTF can cause."
+options = [
+  { text = "It avoids starving far-away requests by sweeping in one direction", correct = true },
+  { text = "It encrypts disk data" },
+  { text = "It eliminates seek time entirely" },
+  { text = "It only works on SSDs" },
+]
+
+[[lessons.quiz]]
+prompt = "What does filesystem journaling guarantee?"
+explanation = "The journal is replayed on recovery, so interrupted operations leave a consistent FS."
+options = [
+  { text = "Consistency after a crash by logging intended changes before applying them", correct = true },
+  { text = "Faster reads via compression" },
+  { text = "That files are encrypted" },
+  { text = "Infinite storage" },
+]
+
+[[lessons.quiz]]
+prompt = "In a Unix filesystem, where do filenames live?"
+explanation = "Inodes hold metadata + block pointers; directories map names→inodes, enabling hard links."
+options = [
+  { text = "In directories, which map names to inode numbers (inodes themselves have no name)", correct = true },
+  { text = "Inside the inode" },
+  { text = "In the data blocks" },
+  { text = "In the page table" },
+]
+
+[[lessons.quiz]]
+prompt = "How do containers differ from virtual machines?"
+explanation = "Containers are lightweight kernel-shared isolation; VMs are heavier with full per-guest kernels."
+options = [
+  { text = "Containers share the host kernel (namespaces/cgroups); VMs run separate guest kernels via a hypervisor", correct = true },
+  { text = "Containers are slower and larger than VMs" },
+  { text = "VMs share the host kernel" },
+  { text = "They are the same thing" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a real-time OS prioritise over a general-purpose OS?"
+explanation = "An RTOS guarantees bounded latency and deadline adherence, not just good average performance."
+options = [
+  { text = "Predictability — meeting deadlines deterministically", correct = true },
+  { text = "Maximum average throughput" },
+  { text = "The largest possible page cache" },
+  { text = "Running the most processes" },
+]

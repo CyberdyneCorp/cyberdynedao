@@ -1,0 +1,314 @@
+title = "Phylogenetics & Molecular Evolution — Advanced"
+description = "State-of-the-art and applied phylogenetics. Bayesian inference with MCMC and priors; relaxed-clock molecular dating with fossil and tip calibrations; the multispecies coalescent and gene-tree/species-tree discordance; phylogenomics at genome scale; detecting selection with dN/dS; and machine-learning approaches to phylogenetic inference."
+level = "Advanced"
+
+[[lessons]]
+title = "Bayesian inference and MCMC"
+type = "text"
+duration = "12 min"
+body = "00-bayesian-inference-and-mcmc.md"
+
+[[lessons]]
+title = "Quiz: Bayesian inference and MCMC"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Bayesian phylogenetics targets which quantity?"
+explanation = "Posterior = likelihood times prior, normalized over all trees."
+options = [
+  { text = "The posterior probability of trees given the data and priors", correct = true },
+  { text = "Only the maximum likelihood" },
+  { text = "The p-distance" },
+  { text = "The bootstrap proportion" },
+]
+
+[[lessons.quiz]]
+prompt = "MCMC is used because:"
+explanation = "MCMC samples the posterior without computing the normalizing constant."
+options = [
+  { text = "The marginal likelihood integral over all trees is intractable", correct = true },
+  { text = "Likelihood cannot be computed at all" },
+  { text = "There are only a few trees to evaluate" },
+  { text = "Priors are unnecessary" },
+]
+
+[[lessons.quiz]]
+prompt = "A standard MCMC convergence diagnostic is:"
+explanation = "Low ESS or high split-frequency SD signals non-convergence."
+options = [
+  { text = "Effective sample size (ESS) above ~200 after burn-in", correct = true },
+  { text = "A bootstrap value above 50" },
+  { text = "A p-distance below 0.75" },
+  { text = "A single chain accepting every move" },
+]
+
+[[lessons]]
+title = "Relaxed clocks and molecular dating"
+type = "text"
+duration = "12 min"
+body = "02-relaxed-clocks-and-molecular-dating.md"
+
+[[lessons]]
+title = "Quiz: Relaxed clocks and molecular dating"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A relaxed-clock model differs from a strict clock by:"
+explanation = "Relaxed clocks (e.g. uncorrelated lognormal) let rates differ per branch."
+options = [
+  { text = "Allowing substitution rates to vary across branches", correct = true },
+  { text = "Forbidding any rate variation" },
+  { text = "Removing the need for calibrations" },
+  { text = "Using parsimony instead of likelihood" },
+]
+
+[[lessons.quiz]]
+prompt = "To convert branch lengths into calendar time you need:"
+explanation = "Calibrations anchor node ages; without them only relative time is known."
+options = [
+  { text = "External calibrations such as fossils or tip dates", correct = true },
+  { text = "Only a longer alignment" },
+  { text = "A higher bootstrap value" },
+  { text = "More substitution models" },
+]
+
+[[lessons.quiz]]
+prompt = "Tip-dating is especially useful for:"
+explanation = "Measurably evolving populations let sampling dates calibrate the clock."
+options = [
+  { text = "Rapidly evolving organisms like viruses sampled over time", correct = true },
+  { text = "Slowly evolving deep nodes only" },
+  { text = "Datasets with no time information" },
+  { text = "Rooting by midpoint" },
+]
+
+[[lessons]]
+title = "Multispecies coalescent and gene-tree discordance"
+type = "text"
+duration = "12 min"
+body = "04-multispecies-coalescent-and-gene-tree-discordance.md"
+
+[[lessons]]
+title = "Quiz: Multispecies coalescent and gene-tree discordance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Incomplete lineage sorting causes:"
+explanation = "ILS is ancestral polymorphism that fails to sort before speciation."
+options = [
+  { text = "Individual gene trees to disagree with the species tree", correct = true },
+  { text = "All genes to share one identical history" },
+  { text = "Alignments to fail" },
+  { text = "Branch lengths to vanish" },
+]
+
+[[lessons.quiz]]
+prompt = "ASTRAL estimates a species tree by:"
+explanation = "ASTRAL is a quartet-based summary method consistent under the MSC."
+options = [
+  { text = "Finding the tree agreeing with the most quartets across gene trees", correct = true },
+  { text = "Concatenating all genes into one matrix" },
+  { text = "Using parsimony on a single gene" },
+  { text = "Ignoring gene trees entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "The 'anomaly zone' refers to the situation where:"
+explanation = "With very short internal branches, the common gene tree can be wrong."
+options = [
+  { text = "The most probable gene tree differs from the species tree", correct = true },
+  { text = "All gene trees match the species tree" },
+  { text = "There is no incomplete lineage sorting" },
+  { text = "Branch lengths are very long" },
+]
+
+[[lessons]]
+title = "Phylogenomics at genome scale"
+type = "text"
+duration = "11 min"
+body = "06-phylogenomics-at-genome-scale.md"
+
+[[lessons]]
+title = "Quiz: Phylogenomics at genome scale"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In phylogenomics, why are high bootstrap values no longer reassuring?"
+explanation = "Sampling error shrinks while systematic bias dominates."
+options = [
+  { text = "Huge datasets give strong support even to systematically wrong trees", correct = true },
+  { text = "Bootstrap cannot be computed at scale" },
+  { text = "There is no model misspecification" },
+  { text = "Support always drops with more data" },
+]
+
+[[lessons.quiz]]
+prompt = "Compositional heterogeneity (lineage-specific GC bias) is addressed by:"
+explanation = "Stationarity violations need non-stationary models or recoding."
+options = [
+  { text = "Non-stationary models or amino-acid recoding", correct = true },
+  { text = "Increasing bootstrap replicates" },
+  { text = "Midpoint rooting" },
+  { text = "Removing the outgroup" },
+]
+
+[[lessons.quiz]]
+prompt = "Recommended practice for genome-scale trees is to:"
+explanation = "Comparing methods and quantifying conflict reveals bias and biology."
+options = [
+  { text = "Run both concatenation and coalescent analyses and assess conflict", correct = true },
+  { text = "Trust a single concatenated supermatrix tree" },
+  { text = "Use parsimony on one gene" },
+  { text = "Ignore gene-tree discordance" },
+]
+
+[[lessons]]
+title = "Detecting selection with dN/dS"
+type = "text"
+duration = "11 min"
+body = "08-detecting-selection-with-dn-ds.md"
+
+[[lessons]]
+title = "Quiz: Detecting selection with dN/dS"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An omega (dN/dS) value greater than 1 indicates:"
+explanation = "Excess nonsynonymous change signals adaptive evolution."
+options = [
+  { text = "Positive (diversifying) selection", correct = true },
+  { text = "Purifying selection" },
+  { text = "Strictly neutral evolution" },
+  { text = "No selection can be inferred" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a gene-wide, branch-wide average of omega often uninformative?"
+explanation = "Site and branch-site models are needed to detect localized selection."
+options = [
+  { text = "Selection is usually episodic and site-specific, so averaging hides it", correct = true },
+  { text = "dN and dS cannot be measured" },
+  { text = "Omega is always exactly 1" },
+  { text = "Synonymous sites do not exist" },
+]
+
+[[lessons.quiz]]
+prompt = "Branch-site tests in PAML or HyPhy detect positive selection using:"
+explanation = "LRTs compare a model allowing omega>1 against one that does not."
+options = [
+  { text = "A likelihood-ratio test between null and alternative codon models", correct = true },
+  { text = "A bootstrap of taxa" },
+  { text = "The p-distance" },
+  { text = "Midpoint rooting" },
+]
+
+[[lessons]]
+title = "Machine learning for phylogenetics"
+type = "text"
+duration = "11 min"
+body = "10-machine-learning-for-phylogenetics.md"
+
+[[lessons]]
+title = "Quiz: Machine learning for phylogenetics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How are ML models for phylogenetics typically trained?"
+explanation = "Simulation provides labelled data for the inverse inference problem."
+options = [
+  { text = "On large numbers of simulated alignments with known trees", correct = true },
+  { text = "On a single real alignment" },
+  { text = "Without any training data" },
+  { text = "Only on distance matrices" },
+]
+
+[[lessons.quiz]]
+prompt = "A key appeal of learned inference over full likelihood/Bayesian methods is:"
+explanation = "ML is fast and robust in tough regimes but still needs validation."
+options = [
+  { text = "Speed, especially for screening and hard regimes like LBA", correct = true },
+  { text = "Guaranteed calibrated uncertainty without checks" },
+  { text = "No need to validate results" },
+  { text = "Elimination of all model assumptions forever" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are out-of-distribution checks essential for ML phylogenetics?"
+explanation = "Generalization failure is hidden unless OOD performance is tested."
+options = [
+  { text = "A net trained on one model class can fail silently on data that violate it", correct = true },
+  { text = "Neural networks never make mistakes" },
+  { text = "Real data always match the simulator" },
+  { text = "Training data are irrelevant" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The posterior distribution from Bayesian phylogenetics is summarized as:"
+explanation = "Posterior clade probabilities come from the sampled tree distribution."
+options = [
+  { text = "A consensus tree with posterior probabilities on clades", correct = true },
+  { text = "A single parsimony tree" },
+  { text = "A distance matrix" },
+  { text = "A bootstrap percentage only" },
+]
+
+[[lessons.quiz]]
+prompt = "Molecular dating requires, in addition to sequences:"
+explanation = "Calibrations anchor the relaxed-clock conversion to absolute time."
+options = [
+  { text = "Calibrations (fossils, biogeography or tip dates) and a clock model", correct = true },
+  { text = "Only a larger bootstrap" },
+  { text = "Removal of all rate variation" },
+  { text = "A polyphyletic outgroup" },
+]
+
+[[lessons.quiz]]
+prompt = "Gene-tree/species-tree discordance from incomplete lineage sorting is modelled by:"
+explanation = "The MSC embeds coalescent processes inside the species tree."
+options = [
+  { text = "The multispecies coalescent", correct = true },
+  { text = "The Jukes-Cantor correction" },
+  { text = "Midpoint rooting" },
+  { text = "The Fitch algorithm" },
+]
+
+[[lessons.quiz]]
+prompt = "In phylogenomics, strongly supported but wrong trees usually arise from:"
+explanation = "At genome scale, bias rather than sampling error dominates."
+options = [
+  { text = "Systematic error such as model misspecification", correct = true },
+  { text = "Too little data" },
+  { text = "Using likelihood instead of parsimony" },
+  { text = "Rooting with an outgroup" },
+]
+
+[[lessons.quiz]]
+prompt = "An omega (dN/dS) below 1 across a protein-coding gene indicates:"
+explanation = "Most amino acids are constrained, giving dN/dS < 1."
+options = [
+  { text = "Purifying (negative) selection", correct = true },
+  { text = "Positive selection" },
+  { text = "No homology" },
+  { text = "Saturation of synonymous sites" },
+]
+
+[[lessons.quiz]]
+prompt = "Machine-learning phylogenetic methods are best regarded as:"
+explanation = "ML adds speed; model-based methods give calibrated uncertainty."
+options = [
+  { text = "Complements to model-based inference, requiring validation", correct = true },
+  { text = "Full replacements that need no checking" },
+  { text = "Methods that avoid all training data" },
+  { text = "Distance-only clustering tools" },
+]

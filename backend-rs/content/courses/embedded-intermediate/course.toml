@@ -1,0 +1,304 @@
+title = "Embedded Systems & Microcontrollers -- Intermediate"
+description = "The working firmware toolkit: interrupts and the NVIC in depth, the UART/SPI/I2C serial buses, advanced timer modes (input capture, output compare, watchdog), power management and sleep modes, and event-driven state machines - with side-by-side C and Python, interactive plots, and a runnable UART-frame / FSM lab."
+level = "Intermediate"
+
+[[lessons]]
+title = "Interrupts in depth: NVIC, priorities & latency"
+type = "text"
+duration = "12 min"
+body = "00-interrupts-in-depth-nvic-priorities-latency.md"
+
+[[lessons]]
+title = "Quiz: Interrupts in depth: NVIC, priorities & latency"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "On Cortex-M, what does the priority number of an interrupt mean?"
+explanation = "On Cortex-M a lower priority number means higher priority, so it preempts ISRs with higher numbers."
+options = [
+  { text = "Higher number means higher priority" },
+  { text = "Lower number means higher priority", correct = true },
+  { text = "The number is only a label with no ordering" },
+  { text = "Priority is fixed and cannot be changed" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must variables shared between an ISR and the main loop be declared volatile?"
+explanation = "volatile tells the compiler the value can change outside normal flow, so it always re-reads it rather than caching a stale copy."
+options = [
+  { text = "To make the compiler optimize them into registers" },
+  { text = "To prevent the compiler from caching a stale value and missing the ISR update", correct = true },
+  { text = "Because volatile speeds up the interrupt entry" },
+  { text = "Because the NVIC requires it for vectoring" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the golden rule for ISRs, what should an ISR do?"
+explanation = "The golden rule is ISRs signal, the main loop works: do the urgent minimum, set a flag or queue an event, and return."
+options = [
+  { text = "Run the heavy work directly so the main loop stays free" },
+  { text = "Call printf to log the event for debugging" },
+  { text = "Signal the main loop and return quickly while the main loop does the work", correct = true },
+  { text = "Disable the NVIC until the next event arrives" },
+]
+
+[[lessons]]
+title = "Serial buses: UART, SPI & I2C"
+type = "text"
+duration = "13 min"
+body = "02-serial-buses-uart-spi-i2c.md"
+
+[[lessons]]
+title = "Quiz: Serial buses: UART, SPI & I2C"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does UART rely on instead of a shared clock?"
+explanation = "UART is asynchronous: there is no shared clock, so both ends must agree on a baud rate such as 115200 bit/s."
+options = [
+  { text = "A chip-select line per device" },
+  { text = "Both ends agreeing on a baud rate", correct = true },
+  { text = "Open-drain pull-up resistors" },
+  { text = "A 7-bit device address" },
+]
+
+[[lessons.quiz]]
+prompt = "Which bus is full duplex, uses a shared clock plus MOSI and MISO, and needs one chip-select per peripheral?"
+explanation = "SPI uses a shared SCLK plus MOSI and MISO and one CS per peripheral, giving fast full-duplex transfers."
+options = [
+  { text = "UART" },
+  { text = "I2C" },
+  { text = "SPI", correct = true },
+  { text = "CAN" },
+]
+
+[[lessons.quiz]]
+prompt = "What classic first-day bug does the lesson warn about with I2C?"
+explanation = "I2C lines are open-drain and need pull-ups; forgetting the I2C pull-up resistors is the classic first-day bug."
+options = [
+  { text = "Forgetting the pull-up resistors on SDA and SCL", correct = true },
+  { text = "Using too high a baud rate" },
+  { text = "Wiring MISO and MOSI backwards" },
+  { text = "Leaving the chip-select line floating" },
+]
+
+[[lessons]]
+title = "Advanced timers: input capture, output compare & watchdog"
+type = "text"
+duration = "12 min"
+body = "04-advanced-timers-input-capture-output-compare-watchdog.md"
+
+[[lessons]]
+title = "Quiz: Advanced timers: input capture, output compare & watchdog"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a timer in input capture mode do when a pin edge arrives?"
+explanation = "Input capture latches the counter value the instant an edge arrives, so two captures give a precise interval."
+options = [
+  { text = "It resets the counter to zero" },
+  { text = "It latches the counter value at the instant of the edge", correct = true },
+  { text = "It toggles an output pin" },
+  { text = "It kicks the watchdog" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a watchdog timer do if the firmware fails to kick it before it reaches zero?"
+explanation = "A watchdog counts down and resets the MCU if it reaches zero, recovering from a hung program that stops kicking it."
+options = [
+  { text = "It raises an interrupt that the ISR must clear" },
+  { text = "It resets the MCU", correct = true },
+  { text = "It switches the MCU to a sleep mode" },
+  { text = "It doubles the timer clock frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the practical advice for setting and kicking the watchdog?"
+explanation = "Set the watchdog longer than your worst-case loop and kick it from one place, or a half-hung program keeps petting it and defeats the point."
+options = [
+  { text = "Set it shorter than the loop and kick from many places" },
+  { text = "Set it longer than the worst-case loop and kick from one well-understood place", correct = true },
+  { text = "Disable it during normal operation and enable it only on errors" },
+  { text = "Kick it from inside every ISR to be safe" },
+]
+
+[[lessons]]
+title = "Power management & sleep modes"
+type = "text"
+duration = "11 min"
+body = "06-power-management-sleep-modes.md"
+
+[[lessons]]
+title = "Quiz: Power management & sleep modes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to the dynamic power formula P = C V^2 f, how does dynamic power scale?"
+explanation = "Dynamic power scales with the square of voltage and linearly with frequency, so halving the clock roughly halves dynamic power."
+options = [
+  { text = "Linearly with voltage and with the square of frequency" },
+  { text = "With the square of voltage and linearly with frequency", correct = true },
+  { text = "Only with the static leakage current" },
+  { text = "Inversely with frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Which sleep mode keeps clocks off but retains RAM and wakes in a few microseconds?"
+explanation = "Stop mode turns clocks off while keeping RAM, drawing about microamps and waking fast in a few microseconds."
+options = [
+  { text = "Run" },
+  { text = "Sleep" },
+  { text = "Stop", correct = true },
+  { text = "Standby" },
+]
+
+[[lessons.quiz]]
+prompt = "What primarily sets the battery life of a low-power device?"
+explanation = "Average current sets battery life and is dominated by how often and how long you are awake, so wake, work fast, and sleep."
+options = [
+  { text = "The peak current during a burst of work" },
+  { text = "The average current, dominated by how often and how long you are awake", correct = true },
+  { text = "The number of peripherals physically connected" },
+  { text = "The deepest sleep mode supported by the MCU" },
+]
+
+[[lessons]]
+title = "Event-driven firmware & state machines"
+type = "text"
+duration = "12 min"
+body = "08-event-driven-firmware-state-machines.md"
+
+[[lessons]]
+title = "Quiz: Event-driven firmware & state machines"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which firmware structure is described as the sweet spot for most event-driven products like a vending machine or microwave?"
+explanation = "The FSM is the sweet spot for an enormous range of event-driven products such as a vending machine, microwave, or charger."
+options = [
+  { text = "Super-loop" },
+  { text = "FSM (finite state machine)", correct = true },
+  { text = "RTOS" },
+  { text = "Bare interrupt-only design" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you define a finite state machine in this lesson?"
+explanation = "An FSM is defined by its states, its events, and the transition for each (state, event) pair, kept in one readable table."
+options = [
+  { text = "By scattering mode booleans and nested ifs across the super-loop" },
+  { text = "By the states, the events, and the transition for each (state, event) pair", correct = true },
+  { text = "By giving each task its own scheduler" },
+  { text = "By polling every peripheral on each loop pass" },
+]
+
+[[lessons.quiz]]
+prompt = "What does combining an FSM with sleep achieve?"
+explanation = "Staying asleep until an event arrives and processing the transition makes CPU activity short spikes around events instead of a busy loop."
+options = [
+  { text = "Continuous CPU activity for faster response" },
+  { text = "CPU activity becomes short bursts around events, staying asleep until an event arrives", correct = true },
+  { text = "Elimination of the need for interrupts" },
+  { text = "Higher dynamic power from constant clocking" },
+]
+
+[[lessons]]
+title = "Lab: UART frame decode + FSM byte parser"
+type = "code"
+duration = "13 min"
+body = "10-lab-uart-frame-decode-fsm-byte-parser.md"
+
+[[lessons]]
+title = "Quiz: Lab: UART frame decode + FSM byte parser"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab frame format [STX] [LEN] [payload...] [CHK], what is CHK?"
+explanation = "CHK is the XOR of the payload bytes; the parser accumulates acc_chk by XORing each payload byte and compares it to CHK."
+options = [
+  { text = "The sum of all payload bytes" },
+  { text = "The XOR of the payload bytes", correct = true },
+  { text = "The length of the payload" },
+  { text = "A copy of the STX byte" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the four states the FSM parser walks through in order?"
+explanation = "The parser progresses WAIT_STX -> READ_LEN -> READ_PAYLOAD -> READ_CHK, then returns to WAIT_STX after checking the frame."
+options = [
+  { text = "READ_LEN -> WAIT_STX -> READ_CHK -> READ_PAYLOAD" },
+  { text = "WAIT_STX -> READ_LEN -> READ_PAYLOAD -> READ_CHK", correct = true },
+  { text = "IDLE -> SYNC -> DATA -> DONE" },
+  { text = "WAIT_STX -> READ_CHK -> READ_LEN -> READ_PAYLOAD" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to the middle frame in the simulated stream and why?"
+explanation = "The middle frame is built with corrupt=True which XORs the checksum with 0xFF, so it fails the CHK comparison and is rejected."
+options = [
+  { text = "It is accepted because its checksum still matches" },
+  { text = "It is rejected because it was built with corrupt=True, breaking its checksum", correct = true },
+  { text = "It causes the FSM to crash and stop parsing" },
+  { text = "It is skipped because it has zero length" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "On Cortex-M, why does keeping interrupts masked for long critical sections matter?"
+explanation = "Worst-case latency is inflated by time spent with IRQs masked plus the fixed hardware entry, so long critical sections hurt the worst case."
+options = [
+  { text = "It speeds up the hardware entry below 12 cycles" },
+  { text = "It inflates worst-case interrupt latency", correct = true },
+  { text = "It permanently disables the NVIC" },
+  { text = "It lowers the dynamic power consumption" },
+]
+
+[[lessons.quiz]]
+prompt = "You need many small slow sensors sharing only two wires. Which bus fits best?"
+explanation = "I2C uses two wires and 7-bit addressing to put many slow sensors on one bus, ideal when pins are scarce."
+options = [
+  { text = "SPI because it is full duplex" },
+  { text = "UART because it needs no clock" },
+  { text = "I2C because two wires carry many addressed devices", correct = true },
+  { text = "A dedicated chip-select per sensor" },
+]
+
+[[lessons.quiz]]
+prompt = "Which timer mode lets you flip a pin at an exact counter value with zero software jitter?"
+explanation = "Output compare flips a pin or fires an interrupt when the counter reaches a programmed value, with timing done in hardware."
+options = [
+  { text = "Input capture" },
+  { text = "Output compare", correct = true },
+  { text = "Watchdog" },
+  { text = "Clock gating" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the recommended low-power pattern that ties together sleep and event-driven design?"
+explanation = "The classic pattern is to do a quick burst of work then sleep until the next interrupt, so the FSM stays idle until an event wakes it."
+options = [
+  { text = "Poll all peripherals continuously in a super-loop" },
+  { text = "Run the CPU at full clock and disable the watchdog" },
+  { text = "Do a quick burst of work then sleep until the next interrupt", correct = true },
+  { text = "Use Standby mode for every short idle period" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab parser, what does the FSM do if the stream is truncated mid-frame?"
+explanation = "If the stream is truncated mid-frame the FSM safely waits in READ_PAYLOAD without producing a frame or crashing."
+options = [
+  { text = "It crashes with an index error" },
+  { text = "It safely waits in READ_PAYLOAD", correct = true },
+  { text = "It accepts the partial frame as good" },
+  { text = "It resets the MCU like a watchdog" },
+]

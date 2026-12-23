@@ -1,0 +1,314 @@
+title = "Materials Science & Engineering — Advanced"
+description = "The engineering material classes and how we choose between them at the state of the art: structure-property design of metal alloys, ceramics and glasses, polymers and viscoelasticity, the micromechanics of composites, Ashby-chart materials selection with performance indices, and computational/ML-driven discovery (DFT, CALPHAD, ICME and surrogate models). LaTeX, interactive plots, mermaid workflows and Python throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "Metals & alloy design"
+type = "text"
+duration = "12 min"
+body = "00-metals-alloy-design.md"
+
+[[lessons]]
+title = "Quiz: Metals & alloy design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Stainless steels resist corrosion mainly because of:"
+explanation = "Chromium >= 10.5% forms a self-healing passive oxide layer."
+options = [
+  { text = "at least 10.5 percent Cr forming a passive Cr2O3 film", correct = true },
+  { text = "a high carbon content" },
+  { text = "being pure iron" },
+  { text = "an aluminium coating only" },
+]
+
+[[lessons.quiz]]
+prompt = "The figure of merit for lightweighting a tension member is:"
+explanation = "Specific strength (strength-to-weight) ranks materials for light, strong parts."
+options = [
+  { text = "specific strength, sigma_y / rho", correct = true },
+  { text = "density alone" },
+  { text = "melting point" },
+  { text = "electrical conductivity" },
+]
+
+[[lessons.quiz]]
+prompt = "Nickel-based superalloys are used in turbine blades because they:"
+explanation = "Ni superalloys keep strength and resist creep at the high temperatures of turbines."
+options = [
+  { text = "resist creep at high temperature (gamma-prime strengthened)", correct = true },
+  { text = "are the cheapest available metal" },
+  { text = "are the lightest metals" },
+  { text = "are perfect electrical insulators" },
+]
+
+[[lessons]]
+title = "Ceramics & glasses"
+type = "text"
+duration = "11 min"
+body = "02-ceramics-glasses.md"
+
+[[lessons]]
+title = "Quiz: Ceramics & glasses"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Ceramics are brittle primarily because:"
+explanation = "Without easy slip, ceramics cannot blunt cracks by plastic flow, so they fracture."
+options = [
+  { text = "their bonds give almost no dislocation glide to relieve crack tips", correct = true },
+  { text = "they have too many free electrons" },
+  { text = "they always contain water" },
+  { text = "their Young's modulus is very low" },
+]
+
+[[lessons.quiz]]
+prompt = "The Weibull modulus m describes:"
+explanation = "A higher Weibull modulus means tighter strength distribution and more reliability."
+options = [
+  { text = "the scatter/reliability of strength (higher m = less scatter)", correct = true },
+  { text = "the melting temperature" },
+  { text = "the diffusion coefficient" },
+  { text = "the elastic modulus" },
+]
+
+[[lessons.quiz]]
+prompt = "A glass is distinguished from a crystalline ceramic by:"
+explanation = "Glasses are amorphous and become rigid below the glass transition T_g."
+options = [
+  { text = "its amorphous (no long-range order) structure", correct = true },
+  { text = "having metallic bonding" },
+  { text = "being ductile at room temperature" },
+  { text = "containing dislocations that glide easily" },
+]
+
+[[lessons]]
+title = "Polymers & viscoelasticity"
+type = "text"
+duration = "12 min"
+body = "04-polymers-viscoelasticity.md"
+
+[[lessons]]
+title = "Quiz: Polymers & viscoelasticity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A thermoset differs from a thermoplastic in that it:"
+explanation = "Thermosets form permanent cross-linked networks; thermoplastics remelt."
+options = [
+  { text = "is cross-linked and cannot be remelted", correct = true },
+  { text = "softens and flows on each reheating" },
+  { text = "contains no covalent bonds" },
+  { text = "is always a metal" },
+]
+
+[[lessons.quiz]]
+prompt = "Viscoelastic stress relaxation in the Maxwell model follows:"
+explanation = "Maxwell (spring + dashpot in series) gives exponential relaxation with tau = eta/E."
+options = [
+  { text = "sigma(t) = sigma_0 exp(-t/tau)", correct = true },
+  { text = "sigma(t) = sigma_0 * t" },
+  { text = "sigma(t) constant forever" },
+  { text = "sigma(t) increasing exponentially" },
+]
+
+[[lessons.quiz]]
+prompt = "Below its glass transition temperature T_g, a thermoplastic is:"
+explanation = "Below T_g the polymer is glassy/stiff; above T_g it becomes rubbery."
+options = [
+  { text = "glassy and stiff", correct = true },
+  { text = "rubbery and compliant" },
+  { text = "molten" },
+  { text = "gaseous" },
+]
+
+[[lessons]]
+title = "Composites & micromechanics"
+type = "text"
+duration = "12 min"
+body = "06-composites-micromechanics.md"
+
+[[lessons]]
+title = "Quiz: Composites & micromechanics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The rule of mixtures for longitudinal stiffness gives:"
+explanation = "Aligned fibres in iso-strain give the Voigt upper bound E = Vf*Ef + (1-Vf)*Em."
+options = [
+  { text = "E_parallel = Vf*Ef + (1-Vf)*Em (iso-strain upper bound)", correct = true },
+  { text = "E_parallel = Vf*Em + (1-Vf)*Ef" },
+  { text = "1/E = Vf/Ef + (1-Vf)/Em" },
+  { text = "E_parallel independent of fibre fraction" },
+]
+
+[[lessons.quiz]]
+prompt = "Transverse to aligned fibres, the composite stiffness is:"
+explanation = "Transverse loading is iso-stress, giving the matrix-dominated Reuss lower bound."
+options = [
+  { text = "dominated by the matrix (Reuss lower bound)", correct = true },
+  { text = "equal to the fibre modulus" },
+  { text = "the same as longitudinal" },
+  { text = "always zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Plies are stacked at several angles in a laminate to:"
+explanation = "Multi-angle stacking gives more balanced in-plane properties despite fibre anisotropy."
+options = [
+  { text = "manage the strong anisotropy of aligned fibres", correct = true },
+  { text = "increase the density" },
+  { text = "remove all the fibres" },
+  { text = "lower the fibre modulus" },
+]
+
+[[lessons]]
+title = "Materials selection & Ashby charts"
+type = "text"
+duration = "12 min"
+body = "08-materials-selection-ashby-charts.md"
+
+[[lessons]]
+title = "Quiz: Materials selection & Ashby charts"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A materials performance index is:"
+explanation = "An index like E/rho is derived from objective + constraint and ranks candidates."
+options = [
+  { text = "a group of properties that, when maximised, optimises a design objective", correct = true },
+  { text = "the price per kilogram only" },
+  { text = "the melting temperature" },
+  { text = "a single arbitrary number with no derivation" },
+]
+
+[[lessons.quiz]]
+prompt = "For a light, stiff beam in bending, the index to maximise is:"
+explanation = "Bending stiffness at minimum mass maximises E^(1/2)/rho (slope-2 guideline)."
+options = [
+  { text = "E^(1/2) / rho", correct = true },
+  { text = "E / rho" },
+  { text = "rho / E" },
+  { text = "E * rho" },
+]
+
+[[lessons.quiz]]
+prompt = "On a log-log Ashby chart, a selection guideline of fixed slope represents:"
+explanation = "Sliding a constant-index line toward the optimum corner selects the best materials."
+options = [
+  { text = "a constant value of the performance index", correct = true },
+  { text = "a constant price" },
+  { text = "a single material" },
+  { text = "the melting point" },
+]
+
+[[lessons]]
+title = "Computational & ML materials discovery"
+type = "text"
+duration = "13 min"
+body = "10-computational-ml-materials-discovery.md"
+
+[[lessons]]
+title = "Quiz: Computational & ML materials discovery"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Density functional theory (DFT) computes properties from:"
+explanation = "DFT predicts properties from first-principles electronic structure."
+options = [
+  { text = "quantum electronic structure (ab initio)", correct = true },
+  { text = "only macroscopic tensile tests" },
+  { text = "empirical Ashby charts" },
+  { text = "the lever rule" },
+]
+
+[[lessons.quiz]]
+prompt = "CALPHAD is used to model:"
+explanation = "CALPHAD computes phase diagrams/thermodynamics for complex alloy systems."
+options = [
+  { text = "thermodynamic phase equilibria of multicomponent alloys", correct = true },
+  { text = "turbulent fluid flow" },
+  { text = "electrical circuits" },
+  { text = "fatigue crack images" },
+]
+
+[[lessons.quiz]]
+prompt = "An ML surrogate plus Bayesian optimisation (active learning) helps by:"
+explanation = "The surrogate screens fast and active learning picks the most informative next experiment."
+options = [
+  { text = "reaching a good design with few costly evaluations", correct = true },
+  { text = "removing the need for any data" },
+  { text = "guaranteeing zero error instantly" },
+  { text = "replacing thermodynamics with guesswork" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which property best ranks materials for a light, strong tie-rod?"
+explanation = "A light, strong tension member maximises sigma_y/rho."
+options = [
+  { text = "specific strength, sigma_y / rho", correct = true },
+  { text = "absolute density" },
+  { text = "electrical conductivity" },
+  { text = "colour" },
+]
+
+[[lessons.quiz]]
+prompt = "Ceramic strength is treated statistically (Weibull) because:"
+explanation = "Flaw-controlled brittle fracture makes ceramic strength scatter, modelled by Weibull statistics."
+options = [
+  { text = "failure is controlled by the largest pre-existing flaw", correct = true },
+  { text = "ceramics have no measurable strength" },
+  { text = "they yield like ductile metals" },
+  { text = "strength does not vary between samples" },
+]
+
+[[lessons.quiz]]
+prompt = "Viscoelastic creep and stress relaxation in polymers arise because they are:"
+explanation = "Combined spring + dashpot behaviour makes polymer response time- and temperature-dependent."
+options = [
+  { text = "part elastic and part viscous (time-dependent)", correct = true },
+  { text = "purely elastic" },
+  { text = "purely brittle" },
+  { text = "perfectly rigid" },
+]
+
+[[lessons.quiz]]
+prompt = "The longitudinal stiffness of an aligned-fibre composite increases with fibre fraction as:"
+explanation = "The Voigt rule of mixtures is linear in fibre volume fraction."
+options = [
+  { text = "a linear rule of mixtures, E = Vf*Ef + (1-Vf)*Em", correct = true },
+  { text = "an exponential law" },
+  { text = "the inverse of Vf" },
+  { text = "independent of Vf" },
+]
+
+[[lessons.quiz]]
+prompt = "The Ashby method selects materials by:"
+explanation = "Ashby selection couples property charts with derived performance indices and constraints."
+options = [
+  { text = "plotting property charts and applying performance indices under constraints", correct = true },
+  { text = "always choosing the cheapest material" },
+  { text = "ignoring the design objective" },
+  { text = "picking the densest option" },
+]
+
+[[lessons.quiz]]
+prompt = "The ICME / computational-discovery vision links scales by:"
+explanation = "Integrated Computational Materials Engineering chains multiscale models, accelerated by ML."
+options = [
+  { text = "feeding DFT/MD to CALPHAD to phase-field to FEM, often with ML surrogates", correct = true },
+  { text = "using only hand calculations" },
+  { text = "testing every candidate physically first" },
+  { text = "relying on a single length scale" },
+]

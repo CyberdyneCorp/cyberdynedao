@@ -1,0 +1,273 @@
+title = "Scientific Data Visualization — Intermediate"
+description = "Core quantitative methods: visualising distributions honestly, binning and kernel density estimation, scatterplots with uncertainty and overplotting fixes, small multiples and faceting, and the log/symlog transforms that biological data demand. Hands-on with curves and pipeline diagrams."
+level = "Intermediate"
+
+[[lessons]]
+title = "Visualising distributions"
+type = "text"
+duration = "12 min"
+body = "00-visualising-distributions.md"
+
+[[lessons]]
+title = "Quiz: Visualising distributions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a box plot fail to reveal that a violin plot shows?"
+explanation = "A box only shows quartiles; a violin's density can expose two or more modes."
+options = [
+  { text = "Multimodality (multiple peaks) in the distribution", correct = true },
+  { text = "The median" },
+  { text = "The interquartile range" },
+  { text = "The maximum value" },
+]
+
+[[lessons.quiz]]
+prompt = "For a small sample, the recommended distribution display is to:"
+explanation = "With small n, plotting every point alongside a summary is the honest choice."
+options = [
+  { text = "Overlay the raw points on a box or violin", correct = true },
+  { text = "Show a bar of the mean only" },
+  { text = "Use a pie chart" },
+  { text = "Hide the data and show only SEM" },
+]
+
+[[lessons.quiz]]
+prompt = "An advantage of the empirical CDF over a histogram is that it:"
+explanation = "The ECDF is parameter-free and makes location and spread shifts directly comparable."
+options = [
+  { text = "Requires no binning or bandwidth choice", correct = true },
+  { text = "Always looks Normal" },
+  { text = "Hides outliers" },
+  { text = "Cannot compare groups" },
+]
+
+[[lessons]]
+title = "Histograms & kernel density"
+type = "text"
+duration = "13 min"
+body = "02-histograms-kernel-density.md"
+
+[[lessons]]
+title = "Quiz: Histograms & kernel density"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which bin-width rule is robust to outliers?"
+explanation = "Freedman-Diaconis h = 2*IQR*n^(-1/3) uses the robust IQR."
+options = [
+  { text = "Freedman-Diaconis (uses the IQR)", correct = true },
+  { text = "A fixed 10 bins always" },
+  { text = "One bin per data point" },
+  { text = "Sturges, because it ignores spread" },
+]
+
+[[lessons.quiz]]
+prompt = "In kernel density estimation, the bandwidth h controls:"
+explanation = "Small h is noisy (high variance); large h oversmooths (high bias)."
+options = [
+  { text = "The bias-variance tradeoff (smoothness)", correct = true },
+  { text = "The colour of the curve" },
+  { text = "The number of data points" },
+  { text = "The axis labels" },
+]
+
+[[lessons.quiz]]
+prompt = "A KDE of concentration data should not:"
+explanation = "Densities must respect hard bounds; reflect at the boundary or use a log scale."
+options = [
+  { text = "Extend below zero past a physical lower bound", correct = true },
+  { text = "Be smooth" },
+  { text = "Use a Gaussian kernel" },
+  { text = "Have a single mode" },
+]
+
+[[lessons]]
+title = "Scatterplots & uncertainty"
+type = "text"
+duration = "13 min"
+body = "04-scatterplots-uncertainty.md"
+
+[[lessons]]
+title = "Quiz: Scatterplots & uncertainty"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a scatterplot of millions of points, the best overplotting fix is:"
+explanation = "At very large n, binning summarises density where raw points just overlap."
+options = [
+  { text = "2-D binning such as hexbin or density contours", correct = true },
+  { text = "Drawing larger opaque markers" },
+  { text = "Removing the axes" },
+  { text = "Switching to a pie chart" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must error bars be labelled as SD, SEM or CI?"
+explanation = "SEM = SD/sqrt(n); unlabelled bars mislead about precision."
+options = [
+  { text = "They differ by roughly the square root of n and are easily confused", correct = true },
+  { text = "They are all identical" },
+  { text = "Labelling is purely decorative" },
+  { text = "CIs are always smaller than SDs" },
+]
+
+[[lessons.quiz]]
+prompt = "Simpson's paradox in a scatterplot is exposed by:"
+explanation = "An overall trend can reverse within strata; conditioning on the subgroup reveals it."
+options = [
+  { text = "Faceting or colour-coding by the lurking subgroup variable", correct = true },
+  { text = "Removing all subgroups" },
+  { text = "Using a log axis" },
+  { text = "Extrapolating the smoother" },
+]
+
+[[lessons]]
+title = "Small multiples & faceting"
+type = "text"
+duration = "12 min"
+body = "06-small-multiples-faceting.md"
+
+[[lessons]]
+title = "Quiz: Small multiples & faceting"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The defining feature of small multiples is that panels:"
+explanation = "Shared scales are what make cross-panel comparison effortless."
+options = [
+  { text = "Share axes and encoding, differing by one conditioning variable", correct = true },
+  { text = "Each use different chart types" },
+  { text = "Each auto-scale independently" },
+  { text = "Use a different colour palette per panel" },
+]
+
+[[lessons.quiz]]
+prompt = "The non-negotiable rule for faceted panels is to:"
+explanation = "Auto-scaling each panel makes a small bump look like a huge peak."
+options = [
+  { text = "Fix the scales across panels", correct = true },
+  { text = "Sort panels alphabetically" },
+  { text = "Add a 3-D effect" },
+  { text = "Use free scales by default" },
+]
+
+[[lessons.quiz]]
+prompt = "facet_grid arranges panels by:"
+explanation = "facet_grid lays out rows x columns; facet_wrap flows panels in a grid."
+options = [
+  { text = "The cross of two variables (rows by columns)", correct = true },
+  { text = "Random placement" },
+  { text = "File size" },
+  { text = "Colour only" },
+]
+
+[[lessons]]
+title = "Log scales & transforms"
+type = "text"
+duration = "12 min"
+body = "08-log-scales-transforms.md"
+
+[[lessons]]
+title = "Quiz: Log scales & transforms"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "On a semi-log plot, exponential growth y = a*e^(kt) appears as:"
+explanation = "Taking logs gives log y = log a + k t, a line with slope k."
+options = [
+  { text = "A straight line whose slope is the rate constant k", correct = true },
+  { text = "A parabola" },
+  { text = "A flat line" },
+  { text = "A circle" },
+]
+
+[[lessons.quiz]]
+prompt = "Which transform handles data containing zeros or negatives?"
+explanation = "Symlog or log1p cope with zeros and negatives where plain log fails."
+options = [
+  { text = "Symlog (linear near zero, logarithmic beyond)", correct = true },
+  { text = "Plain log10" },
+  { text = "Reciprocal" },
+  { text = "None can" },
+]
+
+[[lessons.quiz]]
+prompt = "A log axis must never:"
+explanation = "Zero cannot be placed on a log scale; baselines belong on linear axes."
+options = [
+  { text = "Include a zero baseline (zero is at minus infinity)", correct = true },
+  { text = "Show tick labels" },
+  { text = "Be used for fold-changes" },
+  { text = "Span several orders of magnitude" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Comparing groups by their means alone is dangerous because it hides:"
+explanation = "Means cannot distinguish unimodal from bimodal or symmetric from skewed groups."
+options = [
+  { text = "The shape of the distribution (skew, modes, outliers)", correct = true },
+  { text = "The colour palette" },
+  { text = "The axis units" },
+  { text = "The chart title" },
+]
+
+[[lessons.quiz]]
+prompt = "Silverman's rule of thumb for KDE bandwidth tends to:"
+explanation = "It assumes near-Normal data and can wash out real multiple peaks."
+options = [
+  { text = "Oversmooth multimodal distributions", correct = true },
+  { text = "Always undersmooth" },
+  { text = "Ignore the sample size" },
+  { text = "Produce zero bandwidth" },
+]
+
+[[lessons.quiz]]
+prompt = "Alpha transparency in a scatterplot helps by:"
+explanation = "Semi-transparent points reveal where many observations pile up."
+options = [
+  { text = "Letting density show through overlapping points", correct = true },
+  { text = "Changing the axis scale" },
+  { text = "Removing outliers" },
+  { text = "Adding a legend" },
+]
+
+[[lessons.quiz]]
+prompt = "Why order facet panels by magnitude or biology rather than alphabetically?"
+explanation = "Order is itself an encoding; alphabetical is usually arbitrary."
+options = [
+  { text = "Meaningful ordering aids comparison and reveals structure", correct = true },
+  { text = "It is required by the file format" },
+  { text = "Alphabetical order is impossible" },
+  { text = "It reduces file size" },
+]
+
+[[lessons.quiz]]
+prompt = "Logging right-skewed biological data before testing often:"
+explanation = "Log transforms compress the long right tail, approaching symmetry."
+options = [
+  { text = "Pulls the distribution toward symmetry", correct = true },
+  { text = "Makes it more skewed" },
+  { text = "Removes all variance" },
+  { text = "Creates negative counts" },
+]
+
+[[lessons.quiz]]
+prompt = "A bar plot of mean +/- SEM for skewed assay data is misleading because:"
+explanation = "Such plots hide skew and the raw distribution; show the points instead."
+options = [
+  { text = "The zero-based bar implies a symmetric spread the data lack", correct = true },
+  { text = "Bars cannot show means" },
+  { text = "SEM equals SD" },
+  { text = "It uses too many colours" },
+]

@@ -1,0 +1,314 @@
+title = "Scientific Computing & Linux — Advanced"
+description = "Scale up and lock down reproducibility: workflow managers (Snakemake, Nextflow), Slurm on HPC clusters, parallel and distributed computing, containers (Docker, Singularity/Apptainer) for bioinformatics, and AI/GPU-accelerated computational methods. The state of the art for reproducible, large-scale science."
+level = "Advanced"
+
+[[lessons]]
+title = "Reproducible pipelines: Snakemake and Nextflow"
+type = "text"
+duration = "12 min"
+body = "00-reproducible-pipelines-snakemake-and-nextflow.md"
+
+[[lessons]]
+title = "Quiz: Reproducible pipelines: Snakemake and Nextflow"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a workflow manager model an analysis?"
+explanation = "Rules form a DAG so the engine orders, parallelises and resumes."
+options = [
+  { text = "As a directed acyclic graph (DAG) of rules with inputs and outputs", correct = true },
+  { text = "As a single linear shell script" },
+  { text = "As a spreadsheet" },
+  { text = "As a database table" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Snakemake wildcard like {sample} provide?"
+explanation = "Wildcards generalise a rule across inputs."
+options = [
+  { text = "One rule that fans out over many samples", correct = true },
+  { text = "A random number" },
+  { text = "A comment" },
+  { text = "A fixed filename" },
+]
+
+[[lessons.quiz]]
+prompt = "Why re-run only out-of-date steps?"
+explanation = "Incremental execution recomputes only stale outputs."
+options = [
+  { text = "It saves time and the DAG tracks what changed", correct = true },
+  { text = "It corrupts outputs" },
+  { text = "It is required by Slurm" },
+  { text = "It disables parallelism" },
+]
+
+[[lessons]]
+title = "HPC clusters and the Slurm scheduler"
+type = "text"
+duration = "12 min"
+body = "02-hpc-clusters-and-the-slurm-scheduler.md"
+
+[[lessons]]
+title = "Quiz: HPC clusters and the Slurm scheduler"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why should you not run heavy jobs on the login node?"
+explanation = "Submit to the scheduler; the login node is for light tasks."
+options = [
+  { text = "It is shared; heavy work belongs in scheduled batch jobs", correct = true },
+  { text = "The login node has no CPU" },
+  { text = "It is illegal" },
+  { text = "It deletes your files" },
+]
+
+[[lessons.quiz]]
+prompt = "Which directive requests memory in a Slurm script?"
+explanation = "--mem sets the memory request."
+options = [
+  { text = "#SBATCH --mem=32G", correct = true },
+  { text = "#SBATCH --job-name" },
+  { text = "module load" },
+  { text = "squeue" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the benefit of a Slurm job array?"
+explanation = "Arrays are ideal for embarrassingly parallel per-sample work."
+options = [
+  { text = "One submission spawns many parallel tasks, e.g. one per sample", correct = true },
+  { text = "It compresses files" },
+  { text = "It encrypts the job" },
+  { text = "It runs only on the login node" },
+]
+
+[[lessons]]
+title = "Parallel and distributed computing"
+type = "text"
+duration = "12 min"
+body = "04-parallel-and-distributed-computing.md"
+
+[[lessons]]
+title = "Quiz: Parallel and distributed computing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Amdahl's law describe?"
+explanation = "Speedup is capped at 1/(1-p) as processors grow."
+options = [
+  { text = "The maximum speedup bounded by the serial fraction of the work", correct = true },
+  { text = "The cost of storage" },
+  { text = "Network latency" },
+  { text = "GPU memory size" },
+]
+
+[[lessons.quiz]]
+prompt = "With 90% parallel work, the speedup ceiling is about:"
+explanation = "1/(1-0.9) = 10."
+options = [
+  { text = "10x", correct = true },
+  { text = "90x" },
+  { text = "unlimited" },
+  { text = "2x" },
+]
+
+[[lessons.quiz]]
+prompt = "Which problems scale closest to linearly?"
+explanation = "Independent tasks avoid communication overhead."
+options = [
+  { text = "Embarrassingly parallel, independent per-sample tasks", correct = true },
+  { text = "Tightly coupled tasks with heavy communication" },
+  { text = "Purely serial tasks" },
+  { text = "I/O-bound tasks on one disk" },
+]
+
+[[lessons]]
+title = "Containers for bioinformatics"
+type = "text"
+duration = "12 min"
+body = "06-containers-for-bioinformatics.md"
+
+[[lessons]]
+title = "Quiz: Containers for bioinformatics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a container differ from a virtual machine?"
+explanation = "Containers share the kernel; VMs virtualise hardware."
+options = [
+  { text = "It shares the host kernel, so it is lightweight and fast to start", correct = true },
+  { text = "It boots a full separate operating system" },
+  { text = "It cannot run scientific tools" },
+  { text = "It requires its own physical hardware" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do HPC clusters use Singularity/Apptainer instead of plain Docker?"
+explanation = "Apptainer avoids the root daemon that clusters forbid."
+options = [
+  { text = "It runs as an unprivileged user (no root needed)", correct = true },
+  { text = "It is faster than the CPU" },
+  { text = "It cannot read Docker images" },
+  { text = "It requires a GPU" },
+]
+
+[[lessons.quiz]]
+prompt = "What does combining containers with a workflow manager give?"
+explanation = "Pinned containers per rule make pipelines reproducible long-term."
+options = [
+  { text = "Byte-for-byte reproducible pipelines, each rule in a pinned image", correct = true },
+  { text = "Faster internet" },
+  { text = "Automatic publication" },
+  { text = "Unlimited memory" },
+]
+
+[[lessons]]
+title = "GPU and AI-accelerated computing"
+type = "text"
+duration = "12 min"
+body = "08-gpu-and-ai-accelerated-computing.md"
+
+[[lessons]]
+title = "Quiz: GPU and AI-accelerated computing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are GPUs suited to deep learning and simulation?"
+explanation = "GPUs excel at massively parallel matrix math."
+options = [
+  { text = "Thousands of cores run dense linear algebra in parallel", correct = true },
+  { text = "They have one very fast core" },
+  { text = "They store more data than disks" },
+  { text = "They replace the operating system" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem did AlphaFold2 famously address?"
+explanation = "AlphaFold2 solved protein structure prediction with deep learning."
+options = [
+  { text = "Predicting a protein's 3D structure from its sequence", correct = true },
+  { text = "Sorting FASTQ files" },
+  { text = "Compressing BAM files" },
+  { text = "Scheduling Slurm jobs" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Google's DeepVariant reframe variant calling?"
+explanation = "DeepVariant turns pileups into images classified by a CNN."
+options = [
+  { text = "As an image-classification problem for a neural network", correct = true },
+  { text = "As a spreadsheet sort" },
+  { text = "As a cron schedule" },
+  { text = "As a permissions check" },
+]
+
+[[lessons]]
+title = "Reproducibility and FAIR data"
+type = "text"
+duration = "11 min"
+body = "10-reproducibility-and-fair-data.md"
+
+[[lessons]]
+title = "Quiz: Reproducibility and FAIR data"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Reproducibility requires capturing which combination?"
+explanation = "All four together let results be regenerated exactly."
+options = [
+  { text = "Code + environment + data + provenance together", correct = true },
+  { text = "Only the final figures" },
+  { text = "Only the source code" },
+  { text = "Only a screenshot of results" },
+]
+
+[[lessons.quiz]]
+prompt = "What do the letters FAIR stand for?"
+explanation = "FAIR = Findable, Accessible, Interoperable, Reusable."
+options = [
+  { text = "Findable, Accessible, Interoperable, Reusable", correct = true },
+  { text = "Fast, Automated, Indexed, Remote" },
+  { text = "Formatted, Archived, Internal, Restricted" },
+  { text = "Free, Anonymous, Iterative, Rapid" },
+]
+
+[[lessons.quiz]]
+prompt = "What does workflow provenance record?"
+explanation = "Provenance makes every output traceable."
+options = [
+  { text = "Which inputs, parameters and software versions produced each output", correct = true },
+  { text = "Only the wall-clock time" },
+  { text = "The user's password" },
+  { text = "The colour of plots" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the central advantage of a workflow DAG over a Bash script?"
+explanation = "The DAG engine manages ordering, parallelism and incremental execution."
+options = [
+  { text = "It orders steps, parallelises them, resumes after failure and re-runs only stale work", correct = true },
+  { text = "It uses fewer files" },
+  { text = "It needs no environment" },
+  { text = "It runs without any inputs" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you run work on an HPC cluster correctly?"
+explanation = "Heavy work is submitted to Slurm, not run on the login node."
+options = [
+  { text = "Submit batch jobs to the scheduler (e.g. sbatch)", correct = true },
+  { text = "Run everything on the login node" },
+  { text = "Use a desktop GUI" },
+  { text = "Email the admin each command" },
+]
+
+[[lessons.quiz]]
+prompt = "As processors increase, Amdahl's speedup approaches:"
+explanation = "The serial part caps the achievable speedup."
+options = [
+  { text = "1/(1-p), set by the serial fraction", correct = true },
+  { text = "infinity" },
+  { text = "the number of processors exactly" },
+  { text = "zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use Apptainer/Singularity on a shared cluster?"
+explanation = "Apptainer runs unprivileged, unlike the Docker daemon."
+options = [
+  { text = "It runs containers without root privileges", correct = true },
+  { text = "It is the only way to use Python" },
+  { text = "It replaces Slurm" },
+  { text = "It requires a GPU" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a real AI-driven genomics tool?"
+explanation = "DeepVariant uses deep learning for variant calling."
+options = [
+  { text = "DeepVariant for variant calling", correct = true },
+  { text = "grep for structure prediction" },
+  { text = "cron for basecalling" },
+  { text = "scp for alignment" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is reproducibility essential to computational science?"
+explanation = "Reproducible results let the field build cumulatively."
+options = [
+  { text = "It lets others regenerate results, making them science rather than anecdote", correct = true },
+  { text = "It is only a legal formality" },
+  { text = "It speeds up the GPU" },
+  { text = "It reduces disk usage" },
+]

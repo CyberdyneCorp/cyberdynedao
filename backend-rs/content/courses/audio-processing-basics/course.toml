@@ -1,0 +1,314 @@
+title = "Speech, Audio & Acoustics — Basics"
+description = "What sound is and how machines hear it: pressure waves, frequency and decibels; sampling, bit depth and the Nyquist limit for audio; the human ear and psychoacoustics; the time-vs-frequency view via the FFT; basic filtering and equalization; and the full microphone-to-speaker signal chain — with interactive waveform and spectrum plots."
+level = "Beginner"
+
+[[lessons]]
+title = "Sound & acoustics: pressure waves, frequency, decibels"
+type = "text"
+duration = "11 min"
+body = "00-sound-acoustics-pressure-waves-frequency-decibels.md"
+
+[[lessons]]
+title = "Quiz: Sound & acoustics: pressure waves, frequency, decibels"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What physically is a sound wave in air?"
+explanation = "Sound is a fluctuation of air pressure propagating outward from a vibrating source."
+options = [
+  { text = "A flow of electrons through the air" },
+  { text = "A small, fast fluctuation of air pressure travelling from a vibrating source", correct = true },
+  { text = "A standing electromagnetic field" },
+  { text = "A change in the temperature of the air only" },
+]
+
+[[lessons.quiz]]
+prompt = "For a pure tone, what does the frequency f determine?"
+explanation = "Frequency sets pitch (how high/low); amplitude sets loudness."
+options = [
+  { text = "How loud the tone is" },
+  { text = "How high or low the pitch is", correct = true },
+  { text = "The speed of sound in air" },
+  { text = "The decibel reference pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is sound level measured in decibels (a logarithmic scale)?"
+explanation = "The dB scale is logarithmic to match the enormous pressure range and the ear's logarithmic response."
+options = [
+  { text = "Because pressure is always negative" },
+  { text = "Because frequencies are spaced linearly" },
+  { text = "Because audible pressures span a huge range and the ear responds logarithmically", correct = true },
+  { text = "Because decibels are easier to add than to multiply" },
+]
+
+[[lessons]]
+title = "Digital audio: sampling, bit depth & Nyquist"
+type = "text"
+duration = "12 min"
+body = "02-digital-audio-sampling-bit-depth-nyquist.md"
+
+[[lessons]]
+title = "Quiz: Digital audio: sampling, bit depth & Nyquist"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Nyquist frequency equal?"
+explanation = "The Nyquist frequency is half the sample rate; only frequencies below it are captured faithfully."
+options = [
+  { text = "Twice the sample rate" },
+  { text = "Half the sample rate", correct = true },
+  { text = "The sample rate itself" },
+  { text = "The bit depth times the sample rate" },
+]
+
+[[lessons.quiz]]
+prompt = "What is aliasing?"
+explanation = "Frequencies above the Nyquist limit fold back and appear as false lower frequencies — aliasing."
+options = [
+  { text = "Noise added by quantization rounding" },
+  { text = "Frequencies above Nyquist folding back and masquerading as lower tones", correct = true },
+  { text = "The smoothing done by the reconstruction filter" },
+  { text = "The loss of bits when audio is compressed" },
+]
+
+[[lessons.quiz]]
+prompt = "What does increasing the bit depth primarily improve?"
+explanation = "Bit depth sets quantization-noise floor and dynamic range (~6 dB per bit); sample rate sets the frequency limit."
+options = [
+  { text = "The highest frequency that can be captured" },
+  { text = "The dynamic range / quiet noise floor (about 6 dB per bit)", correct = true },
+  { text = "The speed of sound" },
+  { text = "The number of audio channels" },
+]
+
+[[lessons]]
+title = "The human ear & psychoacoustics"
+type = "text"
+duration = "11 min"
+body = "04-the-human-ear-psychoacoustics.md"
+
+[[lessons]]
+title = "Quiz: The human ear & psychoacoustics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Roughly which frequency range is the ear most sensitive to?"
+explanation = "Equal-loudness contours show peak sensitivity around 2-5 kHz, the speech range."
+options = [
+  { text = "20 to 60 Hz" },
+  { text = "About 2 to 5 kHz", correct = true },
+  { text = "15 to 20 kHz" },
+  { text = "Above 20 kHz" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the cochlea do, in signal-processing terms?"
+explanation = "The cochlea maps frequency to position along its length, behaving like a biological filter bank."
+options = [
+  { text = "It amplifies all frequencies by the same fixed gain" },
+  { text = "It acts as a bank of tuned filters, mapping frequency to position", correct = true },
+  { text = "It converts pressure into temperature" },
+  { text = "It removes the fundamental frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Raising a note by one octave corresponds to what change in frequency?"
+explanation = "Pitch is logarithmic: one octave is a doubling of frequency, regardless of the starting note."
+options = [
+  { text = "Adding a fixed number of hertz" },
+  { text = "Doubling the frequency", correct = true },
+  { text = "Halving the amplitude" },
+  { text = "Adding 6 dB" },
+]
+
+[[lessons]]
+title = "Time vs frequency: the FFT & the spectrum"
+type = "text"
+duration = "11 min"
+body = "06-time-vs-frequency-the-fft-the-spectrum.md"
+
+[[lessons]]
+title = "Quiz: Time vs frequency: the FFT & the spectrum"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the magnitude spectrum of a signal show?"
+explanation = "The spectrum is the Fourier magnitude: how much energy sits at each frequency."
+options = [
+  { text = "Pressure as a function of time" },
+  { text = "Energy as a function of frequency", correct = true },
+  { text = "The sample rate over time" },
+  { text = "The bit depth of each sample" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the FFT so important for audio?"
+explanation = "The FFT computes the discrete Fourier transform efficiently, in O(N log N) time."
+options = [
+  { text = "It increases the sample rate" },
+  { text = "It computes the DFT in O(N log N) instead of O(N^2)", correct = true },
+  { text = "It removes all quantization noise" },
+  { text = "It doubles the dynamic range" },
+]
+
+[[lessons.quiz]]
+prompt = "How are the time and frequency domains related?"
+explanation = "Time and frequency are equivalent views of one signal, connected by the (inverse) Fourier transform."
+options = [
+  { text = "They are unrelated representations" },
+  { text = "They are two views of the same signal, linked by the FFT and its inverse", correct = true },
+  { text = "The frequency domain only exists for noise" },
+  { text = "The time domain is an approximation of the frequency domain" },
+]
+
+[[lessons]]
+title = "Basic audio filtering & equalization"
+type = "text"
+duration = "10 min"
+body = "08-basic-audio-filtering-equalization.md"
+
+[[lessons]]
+title = "Quiz: Basic audio filtering & equalization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which filter would you use to remove 50/60 Hz mains hum from a recording?"
+explanation = "A notch (band-stop) filter removes one narrow frequency such as mains hum."
+options = [
+  { text = "A low-pass filter" },
+  { text = "A high-pass filter" },
+  { text = "A band-stop / notch filter", correct = true },
+  { text = "A band-pass filter" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the cutoff frequency of a low-pass filter conventionally defined as?"
+explanation = "The cutoff is the -3 dB point, where the filter passes half the power."
+options = [
+  { text = "The frequency of maximum gain" },
+  { text = "The -3 dB (half-power) point", correct = true },
+  { text = "The frequency where gain is zero" },
+  { text = "Twice the sample rate" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a parametric equalizer, in essence?"
+explanation = "A parametric EQ is a bank of filters with adjustable centre frequency, gain and Q."
+options = [
+  { text = "A single fixed low-pass filter" },
+  { text = "A set of filters where you choose centre frequency, gain and bandwidth (Q)", correct = true },
+  { text = "A device that only changes loudness" },
+  { text = "An analog-to-digital converter" },
+]
+
+[[lessons]]
+title = "The audio signal chain: mic to speaker"
+type = "text"
+duration = "10 min"
+body = "10-the-audio-signal-chain-mic-to-speaker.md"
+
+[[lessons]]
+title = "Quiz: The audio signal chain: mic to speaker"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the correct order of the core digital audio chain?"
+explanation = "Sound is captured by the mic, digitized by the ADC, processed by DSP, converted back by the DAC, and played by the speaker."
+options = [
+  { text = "Speaker -> DAC -> DSP -> ADC -> microphone" },
+  { text = "Microphone -> ADC -> DSP -> DAC -> speaker", correct = true },
+  { text = "ADC -> microphone -> speaker -> DAC -> DSP" },
+  { text = "DSP -> microphone -> ADC -> speaker -> DAC" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of the anti-alias filter in the chain?"
+explanation = "The anti-alias low-pass filter sits before the ADC to strip content above the Nyquist limit."
+options = [
+  { text = "It boosts the bass after the DAC" },
+  { text = "It removes frequencies above Nyquist before the ADC samples", correct = true },
+  { text = "It converts numbers back into voltage" },
+  { text = "It increases the bit depth" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a microphone do?"
+explanation = "A microphone is a transducer turning acoustic pressure into an electrical voltage."
+options = [
+  { text = "Converts a voltage into acoustic pressure" },
+  { text = "Converts acoustic pressure into a voltage (a transducer)", correct = true },
+  { text = "Samples and quantizes the signal" },
+  { text = "Amplifies the digital bitstream" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which quantity is measured on a logarithmic decibel scale?"
+explanation = "Sound-pressure level is expressed in decibels, a logarithmic scale matching the ear."
+options = [
+  { text = "Frequency" },
+  { text = "Sound level (loudness)", correct = true },
+  { text = "Sample index" },
+  { text = "Filter order" },
+]
+
+[[lessons.quiz]]
+prompt = "A CD uses a 44.1 kHz sample rate. What is the highest frequency it can represent?"
+explanation = "The Nyquist limit is half the sample rate, so about 22 kHz."
+options = [
+  { text = "About 11 kHz" },
+  { text = "About 22 kHz", correct = true },
+  { text = "About 44 kHz" },
+  { text = "About 88 kHz" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about the human ear is correct?"
+explanation = "The ear peaks in sensitivity around 2-5 kHz and is logarithmic in both pitch and loudness."
+options = [
+  { text = "It responds equally to all frequencies at a given level" },
+  { text = "It is most sensitive around 2-5 kHz and perceives pitch and loudness logarithmically", correct = true },
+  { text = "It hears best below 50 Hz" },
+  { text = "It perceives loudness linearly in pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the FFT compute, and why does it matter for audio?"
+explanation = "The FFT computes the discrete Fourier transform efficiently, making real-time spectral analysis practical."
+options = [
+  { text = "The time-domain waveform from the spectrum, slowly" },
+  { text = "The spectrum (DFT) efficiently in O(N log N), enabling frequency analysis", correct = true },
+  { text = "The bit depth needed for a recording" },
+  { text = "The speed of sound at a given temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Which filter keeps a band such as telephone speech (300-3400 Hz) and rejects the rest?"
+explanation = "A band-pass filter passes a chosen band and rejects frequencies above and below it."
+options = [
+  { text = "Low-pass" },
+  { text = "High-pass" },
+  { text = "Band-pass", correct = true },
+  { text = "Notch" },
+]
+
+[[lessons.quiz]]
+prompt = "In the audio signal chain, what marks the boundary between the analog and digital worlds?"
+explanation = "The ADC and DAC form the digital boundary: analog on the outside, numbers in between."
+options = [
+  { text = "The microphone and the speaker" },
+  { text = "The pre-amp and the power amp" },
+  { text = "The ADC (in) and the DAC (out)", correct = true },
+  { text = "The anti-alias and reconstruction filters" },
+]

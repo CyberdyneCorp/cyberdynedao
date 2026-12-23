@@ -1,0 +1,314 @@
+title = "Capstone: End-to-End AI Drug Design Project — Basics"
+description = "Frame a real AI drug-design project from scratch. You'll choose and validate a target, assemble and clean bioactivity data, learn the Design-Make-Test-Analyze loop, and scope a hit-finding plan with a clear objective and success criteria before any model is trained."
+level = "Beginner"
+
+[[lessons]]
+title = "Framing the project: the DMTA loop end to end"
+type = "text"
+duration = "10 min"
+body = "00-framing-the-project-the-dmta-loop-end-to-end.md"
+
+[[lessons]]
+title = "Quiz: Framing the project: the DMTA loop end to end"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the DMTA loop stand for?"
+explanation = "DMTA is the Design-Make-Test-Analyze cycle that organizes discovery."
+options = [
+  { text = "Design, Make, Test, Analyze", correct = true },
+  { text = "Discover, Model, Train, Apply" },
+  { text = "Dock, Measure, Tune, Assess" },
+  { text = "Design, Measure, Test, Approve" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two arms of the DMTA loop does AI most accelerate?"
+explanation = "AI speeds up proposing molecules (Design) and learning from data (Analyze)."
+options = [
+  { text = "Design and Analyze", correct = true },
+  { text = "Make and Test" },
+  { text = "Make and Analyze" },
+  { text = "Test and Design" },
+]
+
+[[lessons.quiz]]
+prompt = "What should be fixed before any model is built?"
+explanation = "A capstone defines target, objective and measurable success criteria up front."
+options = [
+  { text = "the target, the objective, and the success criteria", correct = true },
+  { text = "the cloud GPU budget only" },
+  { text = "the final clinical dose" },
+  { text = "the marketing name" },
+]
+
+[[lessons]]
+title = "Choosing and validating a target"
+type = "text"
+duration = "11 min"
+body = "02-choosing-and-validating-a-target.md"
+
+[[lessons]]
+title = "Quiz: Choosing and validating a target"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Target validation asks about causality and which other property?"
+explanation = "You need both a causal disease link and a druggable pocket."
+options = [
+  { text = "druggability of the binding pocket", correct = true },
+  { text = "the color of the protein" },
+  { text = "the molecular weight of water" },
+  { text = "the price of reagents" },
+]
+
+[[lessons.quiz]]
+prompt = "Which targets are classically easier to drug with small molecules?"
+explanation = "Well-defined enclosed pockets (kinases, proteases, receptors) are tractable."
+options = [
+  { text = "enzymes and receptors with enclosed pockets", correct = true },
+  { text = "flat protein-protein interfaces" },
+  { text = "disordered regions with no structure" },
+  { text = "any protein equally" },
+]
+
+[[lessons.quiz]]
+prompt = "Where would you look for known ligands of a target?"
+explanation = "ChEMBL holds curated bioactivities for many targets."
+options = [
+  { text = "ChEMBL", correct = true },
+  { text = "a weather database" },
+  { text = "a stock-price feed" },
+  { text = "a music catalog" },
+]
+
+[[lessons]]
+title = "Assembling the dataset: ChEMBL, PDB and beyond"
+type = "text"
+duration = "11 min"
+body = "04-assembling-the-dataset-chembl-pdb-and-beyond.md"
+
+[[lessons]]
+title = "Quiz: Assembling the dataset: ChEMBL, PDB and beyond"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the PDB primarily provide?"
+explanation = "The Protein Data Bank stores experimentally determined 3D structures."
+options = [
+  { text = "3D protein and complex structures", correct = true },
+  { text = "retail drug prices" },
+  { text = "clinical trial schedules" },
+  { text = "SMILES generation models" },
+]
+
+[[lessons.quiz]]
+prompt = "Why convert IC50 to pIC50 = -log10(IC50)?"
+explanation = "The log transform tames a huge dynamic range into a symmetric continuous label."
+options = [
+  { text = "activity spans orders of magnitude; the log gives a well-behaved label", correct = true },
+  { text = "it makes the numbers larger for marketing" },
+  { text = "it removes the need for any data cleaning" },
+  { text = "it converts mass to moles" },
+]
+
+[[lessons.quiz]]
+prompt = "On the pIC50 scale, a larger value means a compound is:"
+explanation = "pIC50 = -log10(IC50), so higher pIC50 means a smaller IC50 and more potency."
+options = [
+  { text = "more potent", correct = true },
+  { text = "less potent" },
+  { text = "more toxic" },
+  { text = "heavier" },
+]
+
+[[lessons]]
+title = "Cleaning and curating chemical data"
+type = "text"
+duration = "10 min"
+body = "06-cleaning-and-curating-chemical-data.md"
+
+[[lessons]]
+title = "Quiz: Cleaning and curating chemical data"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Standardizing structures includes which step?"
+explanation = "Standardization neutralizes charges, strips salts/solvents, and canonicalizes tautomers."
+options = [
+  { text = "removing salts and picking a canonical tautomer", correct = true },
+  { text = "deleting all hydrogen atoms permanently" },
+  { text = "randomizing the atom order" },
+  { text = "converting to a JPEG image" },
+]
+
+[[lessons.quiz]]
+prompt = "What are PAINS?"
+explanation = "PAINS frequently give spurious assay hits and should be flagged."
+options = [
+  { text = "pan-assay interference compounds that cause false positives", correct = true },
+  { text = "a class of approved painkillers" },
+  { text = "protein assembly index numbers" },
+  { text = "a docking scoring function" },
+]
+
+[[lessons.quiz]]
+prompt = "Why deduplicate compounds before modeling?"
+explanation = "Duplicate records must be merged; wildly disagreeing values are unreliable."
+options = [
+  { text = "repeated or conflicting measurements bias and leak into the model", correct = true },
+  { text = "duplicates make files smaller" },
+  { text = "duplicates improve accuracy automatically" },
+  { text = "models require exactly one copy of water" },
+]
+
+[[lessons]]
+title = "Representing molecules for modeling"
+type = "text"
+duration = "10 min"
+body = "08-representing-molecules-for-modeling.md"
+
+[[lessons]]
+title = "Quiz: Representing molecules for modeling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a SMILES string?"
+explanation = "SMILES is a compact line notation read directly by sequence models."
+options = [
+  { text = "a text encoding of a molecule, e.g. CCO for ethanol", correct = true },
+  { text = "a 3D crystal coordinate file" },
+  { text = "a protein sequence" },
+  { text = "an assay protocol" },
+]
+
+[[lessons.quiz]]
+prompt = "An ECFP / Morgan fingerprint encodes what?"
+explanation = "Morgan fingerprints hash circular substructures into fixed-length bits."
+options = [
+  { text = "circular atom neighborhoods hashed into a bit vector", correct = true },
+  { text = "the exact 3D coordinates of every atom" },
+  { text = "the assay IC50 value" },
+  { text = "the protein folding energy" },
+]
+
+[[lessons.quiz]]
+prompt = "Tanimoto similarity between two fingerprints measures:"
+explanation = "Tanimoto = |A intersect B| / |A union B| over fingerprint bits."
+options = [
+  { text = "overlap of set bits (shared substructure)", correct = true },
+  { text = "the difference in molecular weight" },
+  { text = "the docking score" },
+  { text = "the number of carbon atoms only" },
+]
+
+[[lessons]]
+title = "Scoping the project plan and success criteria"
+type = "text"
+duration = "10 min"
+body = "10-scoping-the-project-plan-and-success-criteria.md"
+
+[[lessons]]
+title = "Quiz: Scoping the project plan and success criteria"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A good capstone objective should be:"
+explanation = "Vague goals are unfalsifiable; state concrete, measurable criteria."
+options = [
+  { text = "specific and measurable, like a mini target product profile", correct = true },
+  { text = "intentionally vague to allow flexibility" },
+  { text = "defined only after the final results" },
+  { text = "about model architecture, not outcomes" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of go/no-go gates in the plan?"
+explanation = "Gates apply explicit thresholds so weak candidates fail before costly stages."
+options = [
+  { text = "kill weak candidates cheaply and early", correct = true },
+  { text = "delay all decisions to the end" },
+  { text = "ensure every compound advances" },
+  { text = "avoid measuring anything" },
+]
+
+[[lessons.quiz]]
+prompt = "When should you decide the validation strategy?"
+explanation = "Choosing the scaffold split, held-out set and baseline early prevents self-deception."
+options = [
+  { text = "up front, in the plan", correct = true },
+  { text = "after seeing the test scores" },
+  { text = "never; it is optional" },
+  { text = "only if the model fails" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The capstone is best described as running which cycle end to end?"
+explanation = "The project is a DMTA loop, not a single model."
+options = [
+  { text = "the Design-Make-Test-Analyze loop", correct = true },
+  { text = "a single one-shot prediction" },
+  { text = "a clinical trial" },
+  { text = "a literature review only" },
+]
+
+[[lessons.quiz]]
+prompt = "Which database is the primary source of curated bioactivity data?"
+explanation = "ChEMBL provides curated IC50/Ki/EC50 measurements with assay context."
+options = [
+  { text = "ChEMBL", correct = true },
+  { text = "the PDB" },
+  { text = "UniProt only" },
+  { text = "a news API" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is data curation so important?"
+explanation = "A sloppy dataset poisons every model trained on it."
+options = [
+  { text = "every downstream model inherits the quality of the assembled data", correct = true },
+  { text = "it makes training faster only" },
+  { text = "regulators require exactly 1000 compounds" },
+  { text = "it has no real effect on results" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is NOT one of the three core molecular representations covered?"
+explanation = "SMILES, fingerprints and descriptors are the three; a catalog number is not a representation."
+options = [
+  { text = "the assay vendor catalog number", correct = true },
+  { text = "SMILES strings" },
+  { text = "ECFP fingerprints" },
+  { text = "computed descriptors" },
+]
+
+[[lessons.quiz]]
+prompt = "Target validation requires evidence of:"
+explanation = "You need both causality and druggability before committing."
+options = [
+  { text = "disease causality and a druggable pocket", correct = true },
+  { text = "low molecular weight only" },
+  { text = "a catchy compound name" },
+  { text = "a large marketing budget" },
+]
+
+[[lessons.quiz]]
+prompt = "What role do go/no-go gates play in the project plan?"
+explanation = "Gates make each stage a measurable decision aligned to success criteria."
+options = [
+  { text = "they apply explicit thresholds to advance or kill candidates", correct = true },
+  { text = "they replace the need for data" },
+  { text = "they guarantee a drug is found" },
+  { text = "they are decorative only" },
+]

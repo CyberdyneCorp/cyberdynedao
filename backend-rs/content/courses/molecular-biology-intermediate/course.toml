@@ -1,0 +1,314 @@
+title = "Molecular Biology — Intermediate"
+description = "Quantitative molecular biology: the enzymology and fidelity of replication, the kinetics of transcription and RNA processing, the mechanics of translation, the thermodynamics of hybridization and PCR, and mutation and DNA repair. Emphasis on the core equations and methods — melting temperature, exponential PCR amplification, error rates — with interactive plots."
+level = "Intermediate"
+
+[[lessons]]
+title = "Replication enzymology and fidelity"
+type = "text"
+duration = "12 min"
+body = "00-replication-enzymology-and-fidelity.md"
+
+[[lessons]]
+title = "Quiz: Replication enzymology and fidelity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which enzyme relieves the torsional strain ahead of the replication fork?"
+explanation = "Topoisomerase relaxes supercoils generated as helicase unwinds the duplex."
+options = [
+  { text = "Topoisomerase", correct = true },
+  { text = "Ligase" },
+  { text = "Primase" },
+  { text = "SSB protein" },
+]
+
+[[lessons.quiz]]
+prompt = "Proofreading by DNA polymerase relies on which activity?"
+explanation = "The polymerase backs up and excises a wrong base with its 3'->5' exonuclease."
+options = [
+  { text = "A 3'->5' exonuclease that removes mismatched bases", correct = true },
+  { text = "A 5'->3' exonuclease that degrades primers only" },
+  { text = "A helicase that re-melts the duplex" },
+  { text = "A kinase that phosphorylates errors" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does overall replication fidelity reach about 1 error in 10^9-10^10 bases?"
+explanation = "Each fidelity layer multiplies the error reduction of the others."
+options = [
+  { text = "Base selection, proofreading and mismatch repair multiply their accuracies", correct = true },
+  { text = "A single enzyme is simply perfect" },
+  { text = "DNA cannot be copied incorrectly" },
+  { text = "Mutations are repaired only after cell death" },
+]
+
+[[lessons]]
+title = "Transcription kinetics and RNA processing"
+type = "text"
+duration = "12 min"
+body = "02-transcription-kinetics-and-rna-processing.md"
+
+[[lessons]]
+title = "Quiz: Transcription kinetics and RNA processing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which polymerase transcribes protein-coding genes in eukaryotes?"
+explanation = "Pol II synthesizes mRNA precursors in eukaryotes."
+options = [
+  { text = "RNA polymerase II", correct = true },
+  { text = "DNA polymerase III" },
+  { text = "Reverse transcriptase" },
+  { text = "Primase" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the spliceosome do to pre-mRNA?"
+explanation = "The spliceosome excises introns at GU...AG boundaries and ligates exons."
+options = [
+  { text = "Removes introns and joins exons", correct = true },
+  { text = "Adds the 5' cap" },
+  { text = "Adds the poly-A tail" },
+  { text = "Translates the message" },
+]
+
+[[lessons.quiz]]
+prompt = "If synthesis rate is constant and mRNA degrades first-order, the steady-state level approaches:"
+explanation = "At steady state production balances decay, giving level = k_s/k_d."
+options = [
+  { text = "The ratio of synthesis rate to degradation rate (k_s/k_d)", correct = true },
+  { text = "Zero regardless of synthesis" },
+  { text = "Infinity" },
+  { text = "The square of the synthesis rate" },
+]
+
+[[lessons]]
+title = "Translation mechanics and the ribosome"
+type = "text"
+duration = "12 min"
+body = "04-translation-mechanics-and-the-ribosome.md"
+
+[[lessons]]
+title = "Quiz: Translation mechanics and the ribosome"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The ribosome's peptidyl-transferase center is made of what?"
+explanation = "rRNA catalyzes peptide-bond formation, making the ribosome a ribozyme."
+options = [
+  { text = "RNA (it is a ribozyme)", correct = true },
+  { text = "DNA" },
+  { text = "Lipid" },
+  { text = "Only protein" },
+]
+
+[[lessons.quiz]]
+prompt = "Which ribosomal site holds the incoming aminoacyl-tRNA?"
+explanation = "Aminoacyl-tRNAs enter at the A site; the growing chain sits in the P site."
+options = [
+  { text = "The A site", correct = true },
+  { text = "The P site" },
+  { text = "The E site" },
+  { text = "The promoter" },
+]
+
+[[lessons.quiz]]
+prompt = "Kinetic proofreading improves translation accuracy by:"
+explanation = "Correct codon-anticodon pairing alters timing so most mismatches dissociate first."
+options = [
+  { text = "Letting correct pairing proceed while mismatches are rejected before commitment", correct = true },
+  { text = "Cutting the mRNA at every error" },
+  { text = "Adding extra GTP to wrong codons" },
+  { text = "Stopping all translation after one error" },
+]
+
+[[lessons]]
+title = "Hybridization thermodynamics and Tm"
+type = "text"
+duration = "12 min"
+body = "06-hybridization-thermodynamics-and-tm.md"
+
+[[lessons]]
+title = "Quiz: Hybridization thermodynamics and Tm"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The melting temperature Tm of a duplex is the temperature at which:"
+explanation = "At Tm, 50% of the molecules are duplex (delta-G = 0)."
+options = [
+  { text = "Half the strands are paired and half are single", correct = true },
+  { text = "All strands are permanently denatured" },
+  { text = "DNA polymerase is fastest" },
+  { text = "The poly-A tail is removed" },
+]
+
+[[lessons.quiz]]
+prompt = "Which change raises the Tm of an oligonucleotide?"
+explanation = "More G-C pairs (and higher salt or length) increase Tm."
+options = [
+  { text = "Higher GC content", correct = true },
+  { text = "Lower salt concentration" },
+  { text = "Shortening the oligo" },
+  { text = "Adding more mismatches" },
+]
+
+[[lessons.quiz]]
+prompt = "The Wallace rule estimates Tm as approximately:"
+explanation = "Each A/T contributes ~2 C and each G/C ~4 C in the rule of thumb."
+options = [
+  { text = "2(A+T) + 4(G+C) in degrees C", correct = true },
+  { text = "4(A+T) + 2(G+C)" },
+  { text = "A + T + G + C" },
+  { text = "(A+T)/(G+C)" },
+]
+
+[[lessons]]
+title = "PCR and exponential amplification"
+type = "text"
+duration = "12 min"
+body = "08-pcr-and-exponential-amplification.md"
+
+[[lessons]]
+title = "Quiz: PCR and exponential amplification"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is a thermostable polymerase like Taq used in PCR?"
+explanation = "Taq withstands the high denaturation temperature each cycle."
+options = [
+  { text = "It survives the repeated ~95 C denaturation steps", correct = true },
+  { text = "It works only at room temperature" },
+  { text = "It needs no primers" },
+  { text = "It copies RNA directly" },
+]
+
+[[lessons.quiz]]
+prompt = "With ideal efficiency, the number of target copies after n cycles grows:"
+explanation = "N = N0(1+E)^n, with E near 1, gives exponential amplification."
+options = [
+  { text = "Exponentially, roughly doubling each cycle", correct = true },
+  { text = "Linearly with cycle number" },
+  { text = "Logarithmically" },
+  { text = "Not at all" },
+]
+
+[[lessons.quiz]]
+prompt = "In qPCR, a lower cycle-threshold (Ct) value indicates:"
+explanation = "More initial template crosses the fluorescence threshold sooner (lower Ct)."
+options = [
+  { text = "More starting template in the sample", correct = true },
+  { text = "Less starting template" },
+  { text = "No template at all" },
+  { text = "A failed reaction" },
+]
+
+[[lessons]]
+title = "Mutation and DNA repair"
+type = "text"
+duration = "12 min"
+body = "10-mutation-and-dna-repair.md"
+
+[[lessons]]
+title = "Quiz: Mutation and DNA repair"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A single base change that introduces a premature stop codon is a:"
+explanation = "A nonsense mutation converts a sense codon into a stop codon."
+options = [
+  { text = "Nonsense mutation", correct = true },
+  { text = "Silent mutation" },
+  { text = "Frameshift mutation" },
+  { text = "Synonymous mutation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pathway accurately repairs double-strand breaks using a homologous template?"
+explanation = "HR uses a sister chromatid as template; NHEJ is faster but error-prone."
+options = [
+  { text = "Homologous recombination", correct = true },
+  { text = "Non-homologous end joining" },
+  { text = "Base excision repair" },
+  { text = "Nucleotide excision repair" },
+]
+
+[[lessons.quiz]]
+prompt = "UV-induced pyrimidine dimers are removed primarily by which pathway?"
+explanation = "NER excises bulky helix-distorting lesions such as UV dimers."
+options = [
+  { text = "Nucleotide excision repair", correct = true },
+  { text = "Mismatch repair" },
+  { text = "Homologous recombination" },
+  { text = "Reverse transcription" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which combination of enzymes acts at the replication fork?"
+explanation = "The replisome includes helicase, primase, polymerase, ligase and more."
+options = [
+  { text = "Helicase, primase, polymerase and ligase", correct = true },
+  { text = "Only reverse transcriptase" },
+  { text = "Only the ribosome" },
+  { text = "Spliceosome and Dicer" },
+]
+
+[[lessons.quiz]]
+prompt = "Co-transcriptional processing of eukaryotic pre-mRNA includes:"
+explanation = "Cap, splice and poly-A tail mature the transcript before export."
+options = [
+  { text = "5' capping, splicing and 3' polyadenylation", correct = true },
+  { text = "Reverse transcription" },
+  { text = "Peptide-bond formation" },
+  { text = "Bridge amplification" },
+]
+
+[[lessons.quiz]]
+prompt = "The melting temperature of a DNA duplex increases with:"
+explanation = "G-C bonds, salt screening and length all stabilize the duplex."
+options = [
+  { text = "Higher GC content and higher salt", correct = true },
+  { text = "Lower GC content" },
+  { text = "More mismatches" },
+  { text = "Shorter length" },
+]
+
+[[lessons.quiz]]
+prompt = "After n PCR cycles at full efficiency, copy number scales as:"
+explanation = "Ideal doubling each cycle gives 2^n amplification."
+options = [
+  { text = "2^n times the starting amount", correct = true },
+  { text = "n times the starting amount" },
+  { text = "n^2 times the starting amount" },
+  { text = "Constant" },
+]
+
+[[lessons.quiz]]
+prompt = "Mismatch repair corrects errors that escape which step?"
+explanation = "MMR is the post-replication backstop after selection and proofreading."
+options = [
+  { text = "Polymerase base selection and proofreading", correct = true },
+  { text = "Translation" },
+  { text = "Capping" },
+  { text = "Poly-adenylation" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does adding fidelity layers drive the residual error rate down sharply?"
+explanation = "Sequential independent checks multiply, compounding the error reduction."
+options = [
+  { text = "The layers act in series and their accuracies multiply", correct = true },
+  { text = "They cancel each other out" },
+  { text = "Only the last layer matters" },
+  { text = "They add linearly, not multiplicatively" },
+]

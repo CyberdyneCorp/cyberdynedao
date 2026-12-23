@@ -1,0 +1,304 @@
+title = "Embedded Systems & Microcontrollers -- Basics"
+description = "Bare-metal firmware from the ground up: what an embedded system is and MCU anatomy, GPIO and memory-mapped registers, the startup/vector-table/super-loop program, timers and PWM, and reading the world with ADCs and buttons - with side-by-side C firmware and Python, interactive plots, and a runnable button-debounce + PWM lab."
+level = "Beginner"
+
+[[lessons]]
+title = "What is an embedded system & MCU anatomy"
+type = "text"
+duration = "11 min"
+body = "00-what-is-an-embedded-system-mcu-anatomy.md"
+
+[[lessons]]
+title = "Quiz: What is an embedded system & MCU anatomy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes a microcontroller (MCU) from the microprocessor in a laptop?"
+explanation = "An MCU integrates CPU, flash, RAM, and peripherals on one die, runs without an OS, and is sized in kilobytes and milliwatts."
+options = [
+  { text = "It always runs a full operating system" },
+  { text = "It puts flash, RAM, and peripherals on the same die and runs without an OS", correct = true },
+  { text = "It is measured in gigabytes and watts" },
+  { text = "It cannot execute any instructions from flash" },
+]
+
+[[lessons.quiz]]
+prompt = "In a Harvard-style architecture, why can the CPU fetch an instruction and a datum at the same time?"
+explanation = "Harvard architecture uses separate program and data paths, so code can run from flash while variables live in RAM concurrently."
+options = [
+  { text = "Because instructions and data share a single bus" },
+  { text = "Because there is no flash on the chip" },
+  { text = "Because program and data have separate paths", correct = true },
+  { text = "Because the CPU runs an operating system" },
+]
+
+[[lessons.quiz]]
+prompt = "Which 2004 CPU family was designed for embedded use and now sits inside STM32 and the RP2040?"
+explanation = "ARM Cortex-M (2004) is the deterministic, low-power embedded family used in STM32, the Raspberry Pi Pico (RP2040), Nordic radios, and more."
+options = [
+  { text = "Intel 4004" },
+  { text = "Intel 8051" },
+  { text = "ARM Cortex-M", correct = true },
+  { text = "Intel 8048" },
+]
+
+[[lessons]]
+title = "GPIO & memory-mapped registers"
+type = "text"
+duration = "12 min"
+body = "02-gpio-memory-mapped-registers.md"
+
+[[lessons]]
+title = "Quiz: GPIO & memory-mapped registers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does an MCU drive output pins if there is no special output instruction?"
+explanation = "Peripherals are memory-mapped: writing a word to a fixed register address (such as the ODR) sets the output pins."
+options = [
+  { text = "By calling an OS system call" },
+  { text = "By writing words to peripheral registers at fixed memory addresses", correct = true },
+  { text = "By reading the IDR register" },
+  { text = "By recompiling the firmware at runtime" },
+]
+
+[[lessons.quiz]]
+prompt = "Which C idiom clears bit n of a register while leaving the other bits alone?"
+explanation = "ANDing with the inverted mask ~(1u << n) clears only bit n; OR sets, XOR toggles."
+options = [
+  { text = "REG |= (1u << n);" },
+  { text = "REG ^= (1u << n);" },
+  { text = "REG &= ~(1u << n);", correct = true },
+  { text = "REG = (1u << n);" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the volatile keyword critical when accessing a hardware register in C?"
+explanation = "volatile prevents the compiler from optimising the access away, since hardware can change the value outside the program flow."
+options = [
+  { text = "It makes the access faster by caching the value" },
+  { text = "It marks the register as read-only" },
+  { text = "It tells the compiler the value can change outside the program so it must really read and write memory each time", correct = true },
+  { text = "It atomically sets and resets bits" },
+]
+
+[[lessons]]
+title = "The bare-metal program: startup, vector table & super-loop"
+type = "text"
+duration = "12 min"
+body = "04-the-bare-metal-program-startup-vector-table-super-loop.md"
+
+[[lessons]]
+title = "Quiz: The bare-metal program: startup, vector table & super-loop"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "On reset, what are the first two 32-bit words a Cortex-M reads from the start of flash?"
+explanation = "The first word is the initial stack pointer and the second is the reset vector pointing at Reset_Handler."
+options = [
+  { text = "The clock frequency and the linker script address" },
+  { text = "The initial stack pointer and the reset vector (address of Reset_Handler)", correct = true },
+  { text = "The .data section and the .bss section" },
+  { text = "The first two GPIO register values" },
+]
+
+[[lessons.quiz]]
+prompt = "What must the startup code do before main() can run?"
+explanation = "Startup copies initialised variables (.data) from flash to RAM, zeroes uninitialised globals (.bss), sets up the clock, then calls main()."
+options = [
+  { text = "Return from main() immediately" },
+  { text = "Load an operating system into RAM" },
+  { text = "Copy .data into RAM, zero .bss, and set up the clock", correct = true },
+  { text = "Poll every peripheral once" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the trade-off between polling and interrupts for getting peripheral information?"
+explanation = "Polling repeatedly asks a peripheral (simple, wasteful, can miss events); interrupts let the peripheral preempt the loop (responsive but harder to reason about)."
+options = [
+  { text = "Polling is simple but wastes CPU and may miss fast events, while interrupts are responsive but harder to reason about", correct = true },
+  { text = "Interrupts are always simpler and faster to reason about" },
+  { text = "Polling never misses events and uses no CPU" },
+  { text = "Interrupts require the super-loop to return" },
+]
+
+[[lessons]]
+title = "Timers & PWM"
+type = "text"
+duration = "12 min"
+body = "06-timers-pwm.md"
+
+[[lessons]]
+title = "Quiz: Timers & PWM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a prescaler (PSC) do in a timer/counter peripheral?"
+explanation = "The prescaler divides the clock before the counter, with overflow frequency f_clk / ((PSC+1)(ARR+1))."
+options = [
+  { text = "It sets the duty cycle of a PWM output" },
+  { text = "It divides the peripheral clock first so slow rates are reachable without a huge counter", correct = true },
+  { text = "It converts an analog voltage into a code" },
+  { text = "It debounces a noisy button input" },
+]
+
+[[lessons.quiz]]
+prompt = "For a PWM signal, how does the average output voltage relate to the duty cycle D?"
+explanation = "PWM drives the pin high for fraction D of each period, so a slow load sees an average voltage of D times V_cc."
+options = [
+  { text = "V_avg = V_cc / D" },
+  { text = "V_avg = D * V_cc", correct = true },
+  { text = "V_avg = D + V_cc" },
+  { text = "V_avg is independent of D" },
+]
+
+[[lessons.quiz]]
+prompt = "An RC hobby servo interprets its control signal as what?"
+explanation = "A servo reads pulse width, not duty cycle: a 20 ms frame with a 1.0 to 2.0 ms high pulse maps linearly to 0 to 180 degrees."
+options = [
+  { text = "A duty cycle from 0 to 100 percent" },
+  { text = "An ADC code" },
+  { text = "A pulse width, e.g. a 1.0 to 2.0 ms high pulse mapping to 0 to 180 degrees", correct = true },
+  { text = "A prescaler value" },
+]
+
+[[lessons]]
+title = "Reading the world: ADC & buttons"
+type = "text"
+duration = "11 min"
+body = "08-reading-the-world-adc-buttons.md"
+
+[[lessons]]
+title = "Quiz: Reading the world: ADC & buttons"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an ADC produce and how many steps does an N-bit ADC have over the range 0 to Vref?"
+explanation = "An ADC reports an integer code measured against Vref, splitting the range into 2^N steps; resolution is Vref / 2^N."
+options = [
+  { text = "A voltage; N steps" },
+  { text = "An integer code; 2 to the power N steps", correct = true },
+  { text = "A duty cycle; N steps" },
+  { text = "A pulse width; 2N steps" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a mechanical button need debouncing?"
+explanation = "A switch does not close cleanly; its contacts bounce for a few ms, so a raw read registers one press as many."
+options = [
+  { text = "Because the ADC code drifts over time" },
+  { text = "Because the pin is read-only" },
+  { text = "Because its contacts physically bounce for a few milliseconds, producing fake transitions", correct = true },
+  { text = "Because volatile is not used on the register" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the standard firmware approach to debouncing a button?"
+explanation = "Debounce in the time domain: require the pin to be stable for several samples (around 10 to 30 ms) before accepting a new state."
+options = [
+  { text = "Add long delays in the main loop after each read" },
+  { text = "Accept a new state only after it reads the same value for several consecutive samples", correct = true },
+  { text = "Sample faster than twice the Nyquist rate" },
+  { text = "Increase the ADC bit depth" },
+]
+
+[[lessons]]
+title = "Lab: button debounce + PWM duty waveform"
+type = "code"
+duration = "13 min"
+body = "10-lab-button-debounce-pwm-duty-waveform.md"
+
+[[lessons]]
+title = "Quiz: Lab: button debounce + PWM duty waveform"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what does the STABLE constant (set to 15) control?"
+explanation = "STABLE = 15 requires 15 ms of stability (at the 1 kHz tick) before the debounced state updates."
+options = [
+  { text = "The PWM carrier frequency in Hz" },
+  { text = "The number of real presses in the simulation" },
+  { text = "How many consecutive matching samples are required before accepting a new debounced state", correct = true },
+  { text = "The duty cycle increment per press" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to the PWM duty cycle on each clean rising edge detected?"
+explanation = "Each clean rising edge increments the duty by 0.25 using min(1.0, d + 0.25), so it steps up and saturates at full scale."
+options = [
+  { text = "It resets to zero" },
+  { text = "It bumps up by 25 percent, capped at 1.0", correct = true },
+  { text = "It doubles" },
+  { text = "It drops by 25 percent" },
+]
+
+[[lessons.quiz]]
+prompt = "The lab comment says that lowering STABLE to 3 will cause what?"
+explanation = "With too small a stability window, bounce chatter is accepted as real edges and the press count is inflated."
+options = [
+  { text = "The PWM carrier to disappear" },
+  { text = "The simulation to run forever" },
+  { text = "Bounce to leak through so the code over-counts presses", correct = true },
+  { text = "The duty cycle to never change" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which statement best describes a microcontroller used in embedded systems?"
+explanation = "An MCU is a complete computer on a single die that typically runs firmware bare metal without an operating system."
+options = [
+  { text = "A CPU-only chip that needs external flash, RAM, and an OS" },
+  { text = "A whole computer on one chip with CPU, flash, RAM, and peripherals, running bare metal", correct = true },
+  { text = "A device measured in gigabytes and watts" },
+  { text = "A peripheral that only converts analog signals to digital" },
+]
+
+[[lessons.quiz]]
+prompt = "How are GPIO and other peripherals accessed on a Cortex-M MCU?"
+explanation = "Peripherals are memory-mapped; firmware sets, clears, and toggles specific bits in registers like MODER, ODR, and BSRR."
+options = [
+  { text = "Through operating-system device drivers" },
+  { text = "Through a dedicated input/output instruction set" },
+  { text = "As memory-mapped registers at fixed addresses, manipulated with bit operations", correct = true },
+  { text = "Only through interrupts, never directly" },
+]
+
+[[lessons.quiz]]
+prompt = "On power-up, what sequence brings a bare-metal Cortex-M to main()?"
+explanation = "Reset loads the stack pointer and reset vector, startup copies .data to RAM and zeroes .bss and sets the clock, then main() runs its super-loop."
+options = [
+  { text = "The OS bootloader loads main() into RAM and jumps to it" },
+  { text = "Load the initial stack pointer, jump to Reset_Handler, copy .data and zero .bss, then call main()", correct = true },
+  { text = "Poll all peripherals, then start an interrupt that calls main()" },
+  { text = "Read the ADC, set up PWM, then enter the vector table" },
+]
+
+[[lessons.quiz]]
+prompt = "Using f_tick = f_clk / ((PSC+1)(ARR+1)), how do you reach a slow blink rate from a fast clock?"
+explanation = "The prescaler and ARR together divide the clock; picking their product (e.g. 48 million for 1 Hz from 48 MHz) sets the overflow rate."
+options = [
+  { text = "Increase Vref so each step is larger" },
+  { text = "Set the duty cycle to 100 percent" },
+  { text = "Choose prescaler and auto-reload values whose product divides the clock down to the target rate", correct = true },
+  { text = "Add more tasks to the super-loop" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must a button be debounced while an ADC reading instead concerns sampling rate?"
+explanation = "Buttons need time-domain stability to reject bounce; ADCs need the Nyquist rate (sample above twice the highest frequency) to avoid aliasing."
+options = [
+  { text = "Both need the volatile keyword to work" },
+  { text = "A button's contacts bounce and must be confirmed stable over time, while an ADC must sample above twice the signal's highest frequency to avoid aliasing", correct = true },
+  { text = "A button is analog and an ADC is digital, so neither needs care" },
+  { text = "Debouncing lowers the ADC resolution" },
+]

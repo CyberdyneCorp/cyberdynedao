@@ -1,0 +1,104 @@
+title = "Test & Measurement — Basics"
+description = "Measure electronics correctly: accuracy vs precision and error, the multimeter and its loading effects, the oscilloscope (bandwidth, sample rate, probes, triggering), signal sources, and the basics of measurement error. With runnable accuracy/precision and aliasing labs."
+level = "Beginner"
+
+[[lessons]]
+title = "Why measure? Accuracy, precision & error"
+type = "text"
+duration = "10 min"
+body = "00-why-measure-accuracy-precision-error.md"
+
+[[lessons]]
+title = "Accuracy vs precision"
+type = "code"
+duration = "12 min"
+body = "01-accuracy-vs-precision.md"
+
+[[lessons]]
+title = "The multimeter"
+type = "text"
+duration = "10 min"
+body = "02-the-multimeter.md"
+
+[[lessons]]
+title = "The oscilloscope"
+type = "text"
+duration = "11 min"
+body = "03-the-oscilloscope.md"
+
+[[lessons]]
+title = "Oscilloscope sampling & aliasing"
+type = "code"
+duration = "12 min"
+body = "04-oscilloscope-sampling-aliasing.md"
+
+[[lessons]]
+title = "Signal sources & function generators"
+type = "text"
+duration = "9 min"
+body = "05-signal-sources-function-generators.md"
+
+[[lessons]]
+title = "Quiz: Measurement & Instruments"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between accuracy and precision?"
+explanation = "Systematic bias (accuracy) is fixed by calibration; random scatter (precision) is reduced by averaging — you must know which you have."
+options = [
+  { text = "Accuracy = closeness to the true value (bias); precision = repeatability (scatter) — they're independent", correct = true },
+  { text = "They are the same thing" },
+  { text = "Accuracy is about repeatability; precision about the true value" },
+  { text = "Both only depend on resolution" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must a voltmeter have very high input impedance?"
+explanation = "A finite-impedance meter forms a divider with the source impedance (the loading effect), reading low; meter impedance must be ≫ circuit impedance."
+options = [
+  { text = "So it draws negligible current and doesn't load (alter) the node it measures", correct = true },
+  { text = "To measure current accurately" },
+  { text = "To increase the reading" },
+  { text = "Impedance doesn't matter" },
+]
+
+[[lessons.quiz]]
+prompt = "Which oscilloscope spec is most important for faithfully capturing a fast edge?"
+explanation = "Bandwidth limits what edges you can see (and combines with the signal's rise time); sample rate and probing matter too, but BW is #1."
+options = [
+  { text = "Bandwidth (scope rise time ≈ 0.35/BW; choose BW well above the signal's edge content)", correct = true },
+  { text = "The color of the display" },
+  { text = "The number of channels" },
+  { text = "The weight of the probe" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens if you sample a 90 MHz signal at 100 MS/s?"
+explanation = "Below 2× the signal frequency, content folds (aliases) to a bogus lower frequency; sample ≫ 2× and band-limit to prevent it."
+options = [
+  { text = "It aliases — appears as a false lower frequency (you're below 2× Nyquist)", correct = true },
+  { text = "It is measured perfectly" },
+  { text = "Nothing is displayed" },
+  { text = "The frequency doubles" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use a true-RMS multimeter for non-sinusoidal AC?"
+explanation = "Average-responding meters assume a sine; true-RMS handles PWM/distorted/spiky signals correctly — common in modern electronics."
+options = [
+  { text = "It correctly measures the heating (RMS) value of any waveform; averaging meters are only right for pure sines", correct = true },
+  { text = "It is cheaper" },
+  { text = "It only works on DC" },
+  { text = "It increases resolution" },
+]
+
+[[lessons.quiz]]
+prompt = "A function generator set to 1 V into 50 Ω drives a high-impedance input. What voltage appears?"
+explanation = "A 50 Ω source set for a matched load delivers 2× the set value into an open/high-Z input — a common amplitude-doubling surprise."
+options = [
+  { text = "About 2 V — the source expected a 50 Ω load to halve it", correct = true },
+  { text = "Exactly 1 V" },
+  { text = "0.5 V" },
+  { text = "0 V" },
+]

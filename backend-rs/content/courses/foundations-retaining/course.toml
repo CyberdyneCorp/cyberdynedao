@@ -1,0 +1,517 @@
+title = "Foundations & Retaining Structures"
+description = "Designing what holds structures up and holds the ground back - shallow and deep foundations, bearing capacity and settlement, earth pressure and retaining systems. Every lesson pairs a direct explanation with a worked bearing-capacity or earth-pressure calculation and a diagram, grounded in ABNT NBR, Eurocode 7 and AASHTO practice."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What two families of structures does this course cover?"
+explanation = "Foundations transfer load down into competent ground; retaining structures resist the lateral push of soil and water."
+options = [
+  { text = "Bridges and tunnels" },
+  { text = "Foundations that carry loads into the ground, and retaining structures that hold unstable earth back", correct = true },
+  { text = "Roofs and facades" },
+  { text = "Pipelines and pumps" },
+]
+
+[[lessons.quiz]]
+prompt = "The course frames design around which two recurring questions?"
+explanation = "Ultimate limit states (bearing, sliding, overturning) and serviceability limit states (settlement, tilt) must both be checked."
+options = [
+  { text = "What color and what shape" },
+  { text = "Which contractor and what schedule" },
+  { text = "Will it fail (ultimate limit state) and will it move too much (serviceability limit state)", correct = true },
+  { text = "How tall and how heavy" },
+]
+
+[[lessons]]
+title = "Geotechnical investigation and SPT"
+type = "text"
+duration = "10 min"
+body = "02-geotechnical-investigation-and-spt.md"
+
+[[lessons]]
+title = "Quiz: Geotechnical investigation and SPT"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the SPT N value measure?"
+explanation = "High N means dense sand or stiff clay; low N means loose or soft ground. It feeds strength and stiffness correlations."
+options = [
+  { text = "The chemical composition of the soil" },
+  { text = "The number of hammer blows to drive the sampler the final 30 cm - a proxy for soil density and strength", correct = true },
+  { text = "The color of the soil sample" },
+  { text = "The groundwater flow rate" },
+]
+
+[[lessons.quiz]]
+prompt = "Using q_all ~= 10 * N60 kPa, what is the allowable bearing pressure for a sand layer with N60 = 15?"
+explanation = "10 * 15 = 150 kPa. It is a first-pass, settlement-limited estimate, not a substitute for a full bearing-capacity check."
+options = [
+  { text = "15 kPa" },
+  { text = "150 kPa", correct = true },
+  { text = "1500 kPa" },
+  { text = "10 kPa" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the groundwater level always logged during investigation?"
+explanation = "Effective stress governs strength; a high water table reduces it and adds uplift and hydrostatic pressure."
+options = [
+  { text = "To decide the paint color" },
+  { text = "It changes effective stress and therefore soil strength and the loads on the foundation", correct = true },
+  { text = "It has no effect on design" },
+  { text = "Only to estimate drinking water supply" },
+]
+
+[[lessons]]
+title = "Shallow foundations (footings, rafts)"
+type = "text"
+duration = "10 min"
+body = "04-shallow-foundations-footings-rafts.md"
+
+[[lessons]]
+title = "Quiz: Shallow foundations (footings, rafts)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When is a raft (mat) foundation typically preferred over isolated footings?"
+explanation = "A raft averages pressure across the whole footprint and ties columns together, bridging soft spots."
+options = [
+  { text = "Always, because it is cheapest" },
+  { text = "When loads are heavy or soil is weak so footings would overlap, or to control differential settlement", correct = true },
+  { text = "Only for single-column sheds" },
+  { text = "Only on solid rock" },
+]
+
+[[lessons.quiz]]
+prompt = "A column carries P = 900 kN and q_all = 300 kPa. What is the required footing area?"
+explanation = "A_req = P / q_all = 900 / 300 = 3.0 m^2 (a square side of about 1.73 m)."
+options = [
+  { text = "3.0 m^2", correct = true },
+  { text = "0.33 m^2" },
+  { text = "30 m^2" },
+  { text = "270 m^2" },
+]
+
+[[lessons.quiz]]
+prompt = "What defines a foundation as 'shallow'?"
+explanation = "Shallow foundations rely on strong soil near the surface; when that is absent, deep foundations reach lower strata."
+options = [
+  { text = "It is made of shallow concrete" },
+  { text = "It bears near the surface, at an embedment depth roughly comparable to its width, spreading load onto competent soil", correct = true },
+  { text = "It is less than 1 cm thick" },
+  { text = "It only carries wind load" },
+]
+
+[[lessons]]
+title = "Deep foundations (piles, caissons)"
+type = "text"
+duration = "10 min"
+body = "06-deep-foundations-piles-caissons.md"
+
+[[lessons]]
+title = "Quiz: Deep foundations (piles, caissons)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a pile carry axial load?"
+explanation = "Q_ult = Q_tip + Q_shaft; the split depends on soil profile and pile type."
+options = [
+  { text = "Only by floating on groundwater" },
+  { text = "By a combination of end (tip) bearing on a firm stratum and skin friction along its shaft", correct = true },
+  { text = "Only by adhesion to the pile cap" },
+  { text = "Only by wind suction" },
+]
+
+[[lessons.quiz]]
+prompt = "A pile has Q_tip = 500 kN and Q_shaft = 700 kN. With a factor of safety of 2.0, what is the allowable capacity?"
+explanation = "Q_ult = 500 + 700 = 1200 kN; Q_all = 1200 / 2.0 = 600 kN."
+options = [
+  { text = "2400 kN" },
+  { text = "600 kN", correct = true },
+  { text = "1200 kN" },
+  { text = "100 kN" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a pile group's capacity usually less than the sum of the individual piles?"
+explanation = "Overlapping stress bulbs reduce group efficiency below 100 percent, so the group is checked as a block as well."
+options = [
+  { text = "The concrete gets weaker in groups" },
+  { text = "Group efficiency - closely spaced piles overlap each other's stress zones and interfere", correct = true },
+  { text = "Groups are never used in practice" },
+  { text = "The pile cap removes all capacity" },
+]
+
+[[lessons]]
+title = "Bearing capacity of foundations"
+type = "text"
+duration = "11 min"
+body = "08-bearing-capacity-of-foundations.md"
+
+[[lessons]]
+title = "Quiz: Bearing capacity of foundations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What physical failure does bearing capacity guard against?"
+explanation = "It is the ultimate limit state: the soil shears before the foundation can carry more load."
+options = [
+  { text = "Corrosion of the rebar" },
+  { text = "A shear failure in the soil - a wedge punching down and heaving up beside the footing", correct = true },
+  { text = "Cracking of the concrete from heat" },
+  { text = "Wind uplift on the roof" },
+]
+
+[[lessons.quiz]]
+prompt = "In Terzaghi's equation q_ult = c*Nc + q*Nq + 0.5*gamma*B*Ng, what does the middle term represent?"
+explanation = "c*Nc is cohesion, q*Nq is surcharge from embedment depth, and 0.5*gamma*B*Ng is the footing-width term."
+options = [
+  { text = "The cohesion of the soil" },
+  { text = "The surcharge from soil above the founding level (q = gamma * Df)", correct = true },
+  { text = "The weight of the building" },
+  { text = "The groundwater pressure only" },
+]
+
+[[lessons.quiz]]
+prompt = "If q_ult = 900 kPa and a factor of safety of 3 is applied, what is the allowable bearing pressure?"
+explanation = "q_all = q_ult / FS = 900 / 3 = 300 kPa."
+options = [
+  { text = "2700 kPa" },
+  { text = "300 kPa", correct = true },
+  { text = "900 kPa" },
+  { text = "3 kPa" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does dense sand have a much higher bearing capacity than soft clay?"
+explanation = "High phi means large N factors; clay under undrained loading uses phi = 0 and q_ult = 5.14 cu + q."
+options = [
+  { text = "It is a different color" },
+  { text = "The bearing-capacity factors Nc, Nq and Ng grow rapidly with the friction angle phi", correct = true },
+  { text = "Clay has no weight" },
+  { text = "Sand is always saturated" },
+]
+
+[[lessons]]
+title = "Foundation settlement and soil-structure interaction"
+type = "text"
+duration = "11 min"
+body = "10-foundation-settlement-and-soil-structure-interaction.md"
+
+[[lessons]]
+title = "Quiz: Foundation settlement and soil-structure interaction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which settlement component dominates in saturated clays and can take months to years?"
+explanation = "Consolidation is the slow squeezing of water from clay; immediate elastic settlement dominates in sands."
+options = [
+  { text = "Immediate elastic settlement" },
+  { text = "Primary consolidation settlement", correct = true },
+  { text = "Wind-induced settlement" },
+  { text = "Thermal settlement" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does differential settlement usually matter more than total settlement?"
+explanation = "A uniform settlement can be tolerated; a difference between points causes distortion and damage."
+options = [
+  { text = "It is easier to measure" },
+  { text = "Differential movement is what cracks walls, tilts the structure and jams openings - angular distortion is limited by codes", correct = true },
+  { text = "Total settlement is never a concern" },
+  { text = "It only affects the paint" },
+]
+
+[[lessons.quiz]]
+prompt = "In the consolidation formula, increasing the compression index Cc does what to the predicted settlement?"
+explanation = "S_c is proportional to Cc / (1 + e0); a more compressible clay (higher Cc) settles more."
+options = [
+  { text = "Decreases it" },
+  { text = "Increases it", correct = true },
+  { text = "Has no effect" },
+  { text = "Makes it negative" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the core idea of soil-structure interaction?"
+explanation = "A stiff raft or frame moves load away from soft spots; modern design models the two together."
+options = [
+  { text = "Soil and structure never affect each other" },
+  { text = "The stiffness of the foundation and superstructure redistributes load and controls differential settlement - they behave as one system", correct = true },
+  { text = "The structure floats freely above the soil" },
+  { text = "Only the soil deforms, never the structure" },
+]
+
+[[lessons]]
+title = "Lateral earth pressure (Rankine, Coulomb)"
+type = "text"
+duration = "11 min"
+body = "12-lateral-earth-pressure-rankine-coulomb.md"
+
+[[lessons]]
+title = "Quiz: Lateral earth pressure (Rankine, Coulomb)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which earth-pressure state is the usual design case for a free-standing retaining wall?"
+explanation = "A yielding wall mobilizes the active state; passive is the resistance in front of the toe."
+options = [
+  { text = "Passive - the maximum pressure" },
+  { text = "Active - the wall moves slightly away from the soil, which then pushes with the minimum pressure", correct = true },
+  { text = "At-rest only, always" },
+  { text = "Hydrostatic only" },
+]
+
+[[lessons.quiz]]
+prompt = "For sand with phi = 30 deg, Ka = tan^2(45 - phi/2). What is Ka?"
+explanation = "tan^2(45 - 15) = tan^2(30) = 0.333. Kp would be its reciprocal, about 3.0."
+options = [
+  { text = "0.33", correct = true },
+  { text = "3.0" },
+  { text = "1.0" },
+  { text = "0.03" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Coulomb theory account for that simple Rankine theory does not?"
+explanation = "Rankine is the smooth-wall, horizontal-backfill special case; Coulomb is the more general wedge analysis."
+options = [
+  { text = "Nothing - they are identical" },
+  { text = "Wall friction, a sloping backfill, and a battered wall face, by analyzing a sliding soil wedge", correct = true },
+  { text = "Only the color of the soil" },
+  { text = "The temperature of the wall" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is drainage behind a retaining wall critical?"
+explanation = "Undrained water can double the thrust; weep holes and granular drains relieve it."
+options = [
+  { text = "To keep the wall clean" },
+  { text = "Water adds a full hydrostatic pressure on top of the soil pressure, greatly increasing the total thrust", correct = true },
+  { text = "Water has no effect on the wall" },
+  { text = "It only matters for the paint" },
+]
+
+[[lessons]]
+title = "Retaining walls (gravity, cantilever, anchored)"
+type = "text"
+duration = "11 min"
+body = "14-retaining-walls-gravity-cantilever-anchored.md"
+
+[[lessons]]
+title = "Quiz: Retaining walls (gravity, cantilever, anchored)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a cantilever retaining wall use less material than a gravity wall?"
+explanation = "A gravity wall resists by its own mass alone; a cantilever recruits the backfill weight on the heel."
+options = [
+  { text = "It is hollow and filled with air" },
+  { text = "The weight of backfill resting on its heel slab helps hold it down, so the stem can be slender reinforced concrete", correct = true },
+  { text = "It relies only on rebar with no concrete" },
+  { text = "It floats on water" },
+]
+
+[[lessons.quiz]]
+prompt = "A wall has a resisting moment of 480 kN.m and an overturning moment of 120 kN.m. What is the factor of safety against overturning?"
+explanation = "FS_ot = M_resisting / M_overturning = 480 / 120 = 4.0, comfortably above the usual 2.0 minimum."
+options = [
+  { text = "4.0", correct = true },
+  { text = "0.25" },
+  { text = "600" },
+  { text = "360" },
+]
+
+[[lessons.quiz]]
+prompt = "Which stability check often governs a retaining wall and can be helped by a base key?"
+explanation = "Sliding is frequently the hardest to satisfy; a base key mobilizes extra passive resistance."
+options = [
+  { text = "Overturning about the toe" },
+  { text = "Sliding along the base", correct = true },
+  { text = "Concrete shrinkage" },
+  { text = "Wind on the exposed face" },
+]
+
+[[lessons.quiz]]
+prompt = "What holds an anchored (tied-back) wall in place?"
+explanation = "Anchored walls suit deep excavations where a free-standing wall is impractical; anchors reach past the active wedge."
+options = [
+  { text = "Only its own weight" },
+  { text = "Ground anchors - tendons grouted into stable soil behind the failure wedge", correct = true },
+  { text = "Nothing, it is temporary scaffolding" },
+  { text = "Passive pressure alone at the top" },
+]
+
+[[lessons]]
+title = "Earthworks, slope stabilization and reinforced soil"
+type = "text"
+duration = "11 min"
+body = "16-earthworks-slope-stabilization-and-reinforced-soil.md"
+
+[[lessons]]
+title = "Quiz: Earthworks, slope stabilization and reinforced soil"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a dry cohesionless slope, FS = tan(phi) / tan(beta). If phi = 34 deg and beta = 25 deg, the slope is:"
+explanation = "tan(34)/tan(25) = 1.45 > 1. Seepage lowers effective stress and can push FS below 1, which is why drainage matters."
+options = [
+  { text = "Failing, because FS is below 1" },
+  { text = "Stable, because FS = 1.45 which is greater than 1", correct = true },
+  { text = "Independent of the friction angle" },
+  { text = "Only stable if it rains" },
+]
+
+[[lessons.quiz]]
+prompt = "What is Mechanically Stabilized Earth (MSE)?"
+explanation = "Reinforcement layers give the fill internal tensile capacity; the reinforced mass then behaves like a gravity structure."
+options = [
+  { text = "A type of concrete gravity wall" },
+  { text = "A compacted fill reinforced with layers of geogrid or steel strips so the mass acts as a coherent gravity block", correct = true },
+  { text = "Soil that needs no compaction" },
+  { text = "A drainage pipe system" },
+]
+
+[[lessons.quiz]]
+prompt = "Which single measure is often the cheapest and most effective way to stabilize a slope?"
+explanation = "Water is the enemy of slopes; lowering pore pressure raises effective stress and the factor of safety."
+options = [
+  { text = "Painting the slope face" },
+  { text = "Drainage - lowering pore pressure with surface and subsurface drains", correct = true },
+  { text = "Adding load at the crest" },
+  { text = "Removing all vegetation" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is compaction control (e.g. the Proctor test) important in earthworks?"
+explanation = "Density controls strength and settlement; the Proctor test sets the moisture-density target for field compaction."
+options = [
+  { text = "It makes the fill a nicer color" },
+  { text = "Fill placed in lifts at the right moisture reaches a target density; poorly compacted fill settles and weakens", correct = true },
+  { text = "It has no effect on performance" },
+  { text = "It only matters for concrete" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What does the SPT N value primarily indicate?"
+explanation = "N feeds strength and stiffness correlations; it comes from the site investigation that grounds every later number."
+options = [
+  { text = "The soil color" },
+  { text = "The blow count to drive the sampler - a proxy for soil density and strength", correct = true },
+  { text = "The exact groundwater flow rate" },
+  { text = "The concrete grade" },
+]
+
+[[lessons.quiz]]
+prompt = "A column carries 1500 kN and the allowable bearing pressure is 250 kPa. What footing area is required?"
+explanation = "A = P / q_all = 1500 / 250 = 6.0 m^2 (a square side of about 2.45 m)."
+options = [
+  { text = "6.0 m^2", correct = true },
+  { text = "0.17 m^2" },
+  { text = "60 m^2" },
+  { text = "375 m^2" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a pile transfer load to the ground?"
+explanation = "Q_ult = Q_tip + Q_shaft; deep foundations reach strength the surface lacks."
+options = [
+  { text = "Only through the pile cap" },
+  { text = "Through end (tip) bearing plus skin friction along the shaft", correct = true },
+  { text = "Only by buoyancy" },
+  { text = "Only through the reinforcing steel" },
+]
+
+[[lessons.quiz]]
+prompt = "In Terzaghi's bearing-capacity equation, which factors grow rapidly with the friction angle phi?"
+explanation = "Higher phi means much larger N factors, so dense sand carries far more than soft clay."
+options = [
+  { text = "The unit weight only" },
+  { text = "The bearing-capacity factors Nc, Nq and Ng", correct = true },
+  { text = "The factor of safety" },
+  { text = "The footing thickness" },
+]
+
+[[lessons.quiz]]
+prompt = "Which limit state is about the foundation moving too much rather than shearing the soil?"
+explanation = "Bearing capacity is the ultimate (failure) limit; settlement is the serviceability limit and often governs on clay."
+options = [
+  { text = "Bearing capacity" },
+  { text = "Settlement (serviceability)", correct = true },
+  { text = "Sliding" },
+  { text = "Overturning" },
+]
+
+[[lessons.quiz]]
+prompt = "For a retaining wall that yields slightly, which earth-pressure coefficient applies to the backfill push?"
+explanation = "A wall moving away from the soil mobilizes the active (minimum) state; passive is the resistance in front of the toe."
+options = [
+  { text = "Passive Kp" },
+  { text = "At-rest K0" },
+  { text = "Active Ka", correct = true },
+  { text = "Hydrostatic only" },
+]
+
+[[lessons.quiz]]
+prompt = "The active thrust on a wall is Pa = 0.5 * Ka * gamma * H^2. For Ka = 0.30, gamma = 18 kN/m^3, H = 4 m, what is Pa per metre?"
+explanation = "0.5 * 0.30 * 18 * 16 = 43.2 kN/m, acting at H/3 = 1.33 m above the base."
+options = [
+  { text = "43.2 kN", correct = true },
+  { text = "21.6 kN" },
+  { text = "108 kN" },
+  { text = "10.8 kN" },
+]
+
+[[lessons.quiz]]
+prompt = "Which three external checks must a retaining wall satisfy?"
+explanation = "Plus internal structural strength and global slope stability of the whole wall-and-soil block."
+options = [
+  { text = "Color, texture, and finish" },
+  { text = "Overturning about the toe, sliding on the base, and bearing under the base", correct = true },
+  { text = "Wind, snow, and seismic only" },
+  { text = "Compression, tension, and torsion of the rebar only" },
+]
+
+[[lessons.quiz]]
+prompt = "For a dry cohesionless slope, when is FS = tan(phi)/tan(beta) greater than 1 (stable)?"
+explanation = "A cohesionless slope stands as long as it is flatter than the friction angle; seepage lowers effective stress and FS."
+options = [
+  { text = "When the slope angle beta exceeds phi" },
+  { text = "When the friction angle phi exceeds the slope angle beta", correct = true },
+  { text = "Only when the soil is saturated" },
+  { text = "Never for sand" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the working principle of reinforced soil (MSE)?"
+explanation = "The reinforced mass behaves as a coherent gravity structure - the basis of MSE walls and reinforced-soil slopes."
+options = [
+  { text = "It removes the need to compact fill" },
+  { text = "Geogrid or steel reinforcement layers give a compacted fill internal tensile capacity so the mass acts as a gravity block", correct = true },
+  { text = "It replaces soil with concrete entirely" },
+  { text = "It relies only on drainage" },
+]

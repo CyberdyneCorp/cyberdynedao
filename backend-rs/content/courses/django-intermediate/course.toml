@@ -1,0 +1,314 @@
+title = "Django — Intermediate"
+description = "Go beyond the basics: forms and validation, class-based generic views, advanced QuerySets and relationships, authentication and permissions, migrations in depth, and managing settings, static, and media files - with diagrams of the form and CBV flows."
+level = "Intermediate"
+
+[[lessons]]
+title = "Forms & validation"
+type = "text"
+duration = "11 min"
+body = "00-forms-validation.md"
+
+[[lessons]]
+title = "Quiz: Forms & validation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the advantage of `forms.ModelForm` over `forms.Form`?"
+explanation = "A `ModelForm` derives its fields from a model's `Meta.fields` and provides `save()` to write the row, removing boilerplate."
+options = [
+  { text = "It renders without any HTML" },
+  { text = "It builds its fields automatically from a model and can `save()` rows", correct = true },
+  { text = "It skips all validation" },
+  { text = "It only works inside the admin" },
+]
+
+[[lessons.quiz]]
+prompt = "Where do you put validation for a single field named `title`?"
+explanation = "A `clean_<field>` method (here `clean_title`) validates one field and must return the cleaned value; `clean()` validates across fields."
+options = [
+  { text = "In a method called `validate_title`" },
+  { text = "In a method called `clean_title` that returns the cleaned value", correct = true },
+  { text = "In the model's `__str__`" },
+  { text = "In `settings.py`" },
+]
+
+[[lessons.quiz]]
+prompt = "Why redirect after a successful POST (POST-redirect-GET)?"
+explanation = "Redirecting after a successful POST means a refresh re-requests the redirect target, not the form submission, avoiding duplicate writes."
+options = [
+  { text = "It is faster than rendering" },
+  { text = "It prevents the browser re-submitting the form on refresh", correct = true },
+  { text = "It is required to call `form.save()`" },
+  { text = "It disables CSRF protection" },
+]
+
+[[lessons]]
+title = "Class-based views"
+type = "text"
+duration = "11 min"
+body = "02-class-based-views.md"
+
+[[lessons]]
+title = "Quiz: Class-based views"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does `ListView` handle for you?"
+explanation = "`ListView` runs the queryset, paginates it, and supplies the object list to the template context."
+options = [
+  { text = "Only URL routing" },
+  { text = "The query, pagination, and context for a list of objects", correct = true },
+  { text = "Database migrations" },
+  { text = "Password hashing" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use `reverse_lazy` (not `reverse`) for a CBV's `success_url`?"
+explanation = "Class attributes are evaluated at import time, before the URLconf is ready, so `reverse_lazy` defers resolution until the URL is actually needed."
+options = [
+  { text = "It is shorter to type" },
+  { text = "URLs are not yet loaded when the class body is evaluated at import time", correct = true },
+  { text = "`reverse` does not exist in Django" },
+  { text = "It encrypts the URL" },
+]
+
+[[lessons.quiz]]
+prompt = "How is a class-based view connected to a URL pattern?"
+explanation = "CBVs are wired with `.as_view()`, which returns a callable that the URL resolver can invoke per request."
+options = [
+  { text = "`path(\"\", views.ArticleListView)`" },
+  { text = "`path(\"\", views.ArticleListView.as_view())`", correct = true },
+  { text = "`path(\"\", register(ArticleListView))`" },
+  { text = "`path(\"\", ArticleListView.render())`" },
+]
+
+[[lessons]]
+title = "QuerySets & relationships"
+type = "text"
+duration = "12 min"
+body = "04-querysets-relationships.md"
+
+[[lessons]]
+title = "Quiz: QuerySets & relationships"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does it mean that QuerySets are 'lazy'?"
+explanation = "A QuerySet builds a query but does not hit the database until you evaluate it (iterate, slice, call `list()`, etc.)."
+options = [
+  { text = "They cache the entire database in memory" },
+  { text = "No query runs until the QuerySet is iterated, sliced, or evaluated", correct = true },
+  { text = "They always run on a background thread" },
+  { text = "They can only be used once" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `Article.objects.filter(author__email__endswith=\".org\")` show about the double underscore?"
+explanation = "`__` traverses relations (`author__email`) and also names field lookups (`__endswith`, `__icontains`, `__gte`)."
+options = [
+  { text = "It only ever negates a condition" },
+  { text = "It both spans relationships (`author__email`) and selects a lookup (`__endswith`)", correct = true },
+  { text = "It joins two separate querysets" },
+  { text = "It is a typo for a single dot" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool lets you build an OR condition in a filter?"
+explanation = "`Q` objects combine with `|` (OR), `&` (AND), and `~` (NOT) to build complex filter conditions."
+options = [
+  { text = "`F` expressions" },
+  { text = "`Q` objects, e.g. `filter(Q(a) | Q(b))`", correct = true },
+  { text = "`annotate`" },
+  { text = "`select_related`" },
+]
+
+[[lessons]]
+title = "Authentication & users"
+type = "text"
+duration = "11 min"
+body = "06-authentication-users.md"
+
+[[lessons]]
+title = "Quiz: Authentication & users"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why must you use `create_user` / `set_password` rather than assigning to `password` directly?"
+explanation = "`create_user`/`set_password` run the configured password hasher; assigning to `password` directly would store the raw string."
+options = [
+  { text = "They are shorter to type" },
+  { text = "They hash the password instead of storing it in plain text", correct = true },
+  { text = "They send a confirmation email" },
+  { text = "They are required to create a username" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the `@login_required` decorator do?"
+explanation = "`@login_required` blocks anonymous users, redirecting them to the login URL before the view runs."
+options = [
+  { text = "Grants every permission to the user" },
+  { text = "Redirects unauthenticated users to the login page", correct = true },
+  { text = "Logs the user out after the view runs" },
+  { text = "Creates a new user automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "Which mixin enforces login on a class-based view?"
+explanation = "`LoginRequiredMixin` (placed before the generic view base) enforces authentication on a CBV, the class equivalent of `@login_required`."
+options = [
+  { text = "`ListView`" },
+  { text = "`LoginRequiredMixin`", correct = true },
+  { text = "`ModelForm`" },
+  { text = "`CsrfViewMiddleware`" },
+]
+
+[[lessons]]
+title = "Migrations in depth"
+type = "text"
+duration = "10 min"
+body = "08-migrations-in-depth.md"
+
+[[lessons]]
+title = "Quiz: Migrations in depth"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a migration's `dependencies` list express?"
+explanation = "`dependencies` declares the prior migrations (in this or other apps) that must run first, forming an ordered graph."
+options = [
+  { text = "The Python packages it imports" },
+  { text = "The migrations that must be applied before it", correct = true },
+  { text = "The templates it renders" },
+  { text = "The URLs it registers" },
+]
+
+[[lessons.quiz]]
+prompt = "Inside a data migration, why use `apps.get_model(\"blog\", \"Article\")` instead of importing the model?"
+explanation = "Historical models from `apps.get_model` match the schema at that migration, so data migrations stay correct even as the current model changes."
+options = [
+  { text = "It is faster" },
+  { text = "It returns the model as it existed at that point in history, matching the schema", correct = true },
+  { text = "Imports are forbidden in migrations" },
+  { text = "It avoids hashing the password" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the rule about an already-applied migration?"
+explanation = "Editing an applied migration desynchronises history across environments; create a new migration to make further changes."
+options = [
+  { text = "Edit it freely whenever the model changes" },
+  { text = "Never edit it; generate a new migration instead", correct = true },
+  { text = "Delete it after applying" },
+  { text = "Rename it to mark it as done" },
+]
+
+[[lessons]]
+title = "Settings, static & media files"
+type = "text"
+duration = "10 min"
+body = "10-settings-static-media-files.md"
+
+[[lessons]]
+title = "Quiz: Settings, static & media files"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between static files and media files?"
+explanation = "Static files (CSS/JS/images) are authored and ship with the code; media files are user uploads stored at runtime under `MEDIA_ROOT`."
+options = [
+  { text = "Static files are uploaded by users; media files ship with code" },
+  { text = "Static files ship with your code; media files are uploaded by users at runtime", correct = true },
+  { text = "They are the same thing" },
+  { text = "Media files are only CSS and JS" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `python manage.py collectstatic` do?"
+explanation = "`collectstatic` copies every app's static files into `STATIC_ROOT`, where a web server or CDN serves them in production."
+options = [
+  { text = "Deletes all uploaded media" },
+  { text = "Gathers all static files into `STATIC_ROOT` for serving in production", correct = true },
+  { text = "Compiles templates to HTML" },
+  { text = "Applies database migrations" },
+]
+
+[[lessons.quiz]]
+prompt = "Where should secrets like `SECRET_KEY` and DB passwords be stored?"
+explanation = "Secrets belong in environment variables (or a secrets manager), never committed in `settings.py`, so the same code runs safely everywhere."
+options = [
+  { text = "Hard-coded in settings.py committed to git" },
+  { text = "In environment variables, kept out of source control", correct = true },
+  { text = "In a public README" },
+  { text = "In the template files" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which form method validates across multiple fields at once?"
+explanation = "A `clean_<field>` method validates one field; an overall `clean()` method validates relationships between fields."
+options = [
+  { text = "`clean_<field>`" },
+  { text = "`clean()`", correct = true },
+  { text = "`save()`" },
+  { text = "`is_bound()`" },
+]
+
+[[lessons.quiz]]
+prompt = "Which generic view both shows a form on GET and validates/saves on POST?"
+explanation = "`CreateView` (and `UpdateView`) build a ModelForm and handle GET (display) and POST (validate and save) for you."
+options = [
+  { text = "`ListView`" },
+  { text = "`CreateView`", correct = true },
+  { text = "`DetailView`" },
+  { text = "`TemplateView`" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the result of `Article.objects.filter(title__icontains=\"django\")`?"
+explanation = "`__icontains` is a case-insensitive substring (LIKE) lookup, matching any title containing 'django'."
+options = [
+  { text = "An exact, case-sensitive match on the whole title" },
+  { text = "A case-insensitive substring match on title", correct = true },
+  { text = "A delete of matching rows" },
+  { text = "An OR across two fields" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you check whether a user has a specific permission?"
+explanation = "`has_perm(\"app.codename\")` returns whether the user holds that permission, directly or via a group."
+options = [
+  { text = "`user.is_staff`" },
+  { text = "`user.has_perm(\"blog.change_article\")`", correct = true },
+  { text = "`user.check_password(...)`" },
+  { text = "`user.groups.all()`" },
+]
+
+[[lessons.quiz]]
+prompt = "Which migration operation runs Python code, e.g. to backfill data?"
+explanation = "`migrations.RunPython` runs a Python function (a data migration), typically using historical models from `apps.get_model`."
+options = [
+  { text = "`AddField`" },
+  { text = "`RunPython`", correct = true },
+  { text = "`AlterModelOptions`" },
+  { text = "`DeleteModel`" },
+]
+
+[[lessons.quiz]]
+prompt = "In templates, how do you reference a static file path?"
+explanation = "Load the static tag library, then use `{% static 'path' %}` to build the correct URL for a static asset."
+options = [
+  { text = "`{% media 'css/site.css' %}`" },
+  { text = "`{% load static %}` then `{% static 'css/site.css' %}`", correct = true },
+  { text = "`{{ STATIC_ROOT }}/css/site.css`" },
+  { text = "`{% collectstatic 'css/site.css' %}`" },
+]

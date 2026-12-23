@@ -1,0 +1,273 @@
+title = "Additive Manufacturing — Advanced"
+description = "State-of-the-art design and build preparation for additive manufacturing. Covers design for additive manufacturing (DfAM) rules and part consolidation, lattice and TPMS structures, topology optimization, support generation and the overhang rule, slicing and build-orientation optimization, and the role of simulation, machine learning and in-situ monitoring. Plots, workflow diagrams and Python/MATLAB optimization code throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "Design for additive manufacturing (DfAM)"
+type = "text"
+duration = "12 min"
+body = "00-design-for-additive-manufacturing-dfam.md"
+
+[[lessons]]
+title = "Quiz: Design for additive manufacturing (DfAM)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A core goal of DfAM part consolidation is to:"
+explanation = "Consolidation removes joints, fasteners and inspection steps by printing one part."
+options = [
+  { text = "replace an assembly with a single printed part", correct = true },
+  { text = "add more fasteners for strength" },
+  { text = "split parts into many subcomponents" },
+  { text = "maximize raw material usage" },
+]
+
+[[lessons.quiz]]
+prompt = "The buy-to-fly ratio measures:"
+explanation = "A high buy-to-fly ratio (e.g. 20:1 in machining) means lots of wasted material; AM lowers it."
+options = [
+  { text = "raw material input per finished part", correct = true },
+  { text = "flight hours per aircraft" },
+  { text = "layers per millimeter" },
+  { text = "laser power per scan" },
+]
+
+[[lessons.quiz]]
+prompt = "A common self-supporting overhang guideline is surfaces steeper than about:"
+explanation = "Surfaces above ~45 deg from horizontal are usually self-supporting."
+options = [
+  { text = "45 degrees from horizontal", correct = true },
+  { text = "5 degrees from horizontal" },
+  { text = "85 degrees from horizontal" },
+  { text = "0 degrees (fully horizontal)" },
+]
+
+[[lessons]]
+title = "Lattices and TPMS structures"
+type = "text"
+duration = "13 min"
+body = "02-lattices-and-tpms-structures.md"
+
+[[lessons]]
+title = "Quiz: Lattices and TPMS structures"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Gibson-Ashby scaling relates a lattice's relative modulus to:"
+explanation = "E*/Es = C (rho*/rhos)^n, with n depending on the deformation mode."
+options = [
+  { text = "relative density raised to a power n", correct = true },
+  { text = "absolute build temperature" },
+  { text = "the laser wavelength" },
+  { text = "the number of layers" },
+]
+
+[[lessons.quiz]]
+prompt = "Stretching-dominated lattices (e.g. octet-truss) versus bending-dominated ones are:"
+explanation = "Stretching-dominated topologies have n ~ 1, far stiffer per unit mass than bending (n ~ 2)."
+options = [
+  { text = "stiffer at the same relative density (n closer to 1)", correct = true },
+  { text = "always heavier" },
+  { text = "less stiff at the same density" },
+  { text = "impossible to print" },
+]
+
+[[lessons.quiz]]
+prompt = "A gyroid is an example of a:"
+explanation = "Gyroid, Schwarz-P and diamond are TPMS, defined by implicit fields."
+options = [
+  { text = "triply periodic minimal surface (TPMS)", correct = true },
+  { text = "strut-based BCC lattice" },
+  { text = "solid infill pattern" },
+  { text = "support structure type" },
+]
+
+[[lessons]]
+title = "Topology optimization for AM"
+type = "text"
+duration = "13 min"
+body = "04-topology-optimization-for-am.md"
+
+[[lessons]]
+title = "Quiz: Topology optimization for AM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the SIMP method, element stiffness is interpolated as:"
+explanation = "SIMP penalizes intermediate densities with the exponent p (typically 3)."
+options = [
+  { text = "E = Emin + x^p (E0 - Emin) with penalty p ~ 3", correct = true },
+  { text = "E = x / p" },
+  { text = "E = E0 * sin(x)" },
+  { text = "E = constant regardless of density" },
+]
+
+[[lessons.quiz]]
+prompt = "Classic topology optimization typically minimizes which objective?"
+explanation = "Minimizing compliance c = U^T K U for a mass budget maximizes stiffness."
+options = [
+  { text = "compliance (maximizing stiffness) under a volume constraint", correct = true },
+  { text = "the number of triangles in the STL" },
+  { text = "the print time only" },
+  { text = "the laser power" },
+]
+
+[[lessons.quiz]]
+prompt = "A density filter is applied in topology optimization to:"
+explanation = "Filtering prevents numerical checkerboard patterns and imposes a minimum member size."
+options = [
+  { text = "avoid checkerboarding and enforce a minimum length scale", correct = true },
+  { text = "increase the volume fraction" },
+  { text = "remove all supports" },
+  { text = "speed up the FE solve only" },
+]
+
+[[lessons]]
+title = "Supports, overhangs and slicing"
+type = "text"
+duration = "12 min"
+body = "06-supports-overhangs-and-slicing.md"
+
+[[lessons]]
+title = "Quiz: Supports, overhangs and slicing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Surfaces shallower than the critical overhang angle tend to:"
+explanation = "Below the critical angle the overhang is not self-supporting and needs support."
+options = [
+  { text = "sag or curl and require supports", correct = true },
+  { text = "print perfectly without supports" },
+  { text = "become stronger" },
+  { text = "cure faster" },
+]
+
+[[lessons.quiz]]
+prompt = "Besides anchoring, support structures in metal PBF also serve to:"
+explanation = "Supports act as heat sinks and stabilize the part against recoater loads."
+options = [
+  { text = "conduct heat and resist recoater forces", correct = true },
+  { text = "add color to the part" },
+  { text = "reduce the part's mass" },
+  { text = "replace post-curing" },
+]
+
+[[lessons.quiz]]
+prompt = "Choosing build orientation to minimize supported area is:"
+explanation = "Orientation changes supported area, surface finish, accuracy and post-processing labor."
+options = [
+  { text = "an optimization trade-off affecting cost and finish", correct = true },
+  { text = "irrelevant to print success" },
+  { text = "fixed by the slicer automatically with no trade-offs" },
+  { text = "only about part color" },
+]
+
+[[lessons]]
+title = "Simulation, ML and in-situ monitoring"
+type = "text"
+duration = "13 min"
+body = "08-simulation-ml-and-in-situ-monitoring.md"
+
+[[lessons]]
+title = "Quiz: Simulation, ML and in-situ monitoring"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The inherent-strain method is used to:"
+explanation = "Inherent-strain build simulation predicts distortion so geometry can be pre-compensated."
+options = [
+  { text = "predict build distortion and residual stress quickly", correct = true },
+  { text = "generate G-code" },
+  { text = "measure powder humidity" },
+  { text = "color the part" },
+]
+
+[[lessons.quiz]]
+prompt = "Geometry pre-compensation means:"
+explanation = "Morphing the model opposite to predicted distortion makes it spring back to nominal."
+options = [
+  { text = "warping the CAD by the negative of predicted distortion", correct = true },
+  { text = "printing the part twice" },
+  { text = "increasing infill density" },
+  { text = "adding more supports everywhere" },
+]
+
+[[lessons.quiz]]
+prompt = "Typical in-situ monitoring sensors for laser PBF include:"
+explanation = "Coaxial melt-pool imaging, photodiode intensity and pyrometry feed ML defect detection."
+options = [
+  { text = "melt-pool cameras, pyrometers and photodiodes", correct = true },
+  { text = "strain gauges on the operator" },
+  { text = "only a thermometer on the powder bin" },
+  { text = "a microphone for room noise" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A primary DfAM strategy enabled by AM's geometric freedom is:"
+explanation = "AM lets engineers consolidate assemblies and lightweight with lattices and TO."
+options = [
+  { text = "part consolidation and lightweighting", correct = true },
+  { text = "adding more bolted joints" },
+  { text = "maximizing material waste" },
+  { text = "avoiding internal channels" },
+]
+
+[[lessons.quiz]]
+prompt = "Gibson-Ashby relative modulus scales as (rho*/rhos)^n; n near 2 indicates:"
+explanation = "n ~ 2 is bending-dominated; n ~ 1 is the stiffer stretching-dominated case."
+options = [
+  { text = "a bending-dominated lattice", correct = true },
+  { text = "a stretching-dominated lattice" },
+  { text = "a fully solid part" },
+  { text = "a support structure" },
+]
+
+[[lessons.quiz]]
+prompt = "SIMP topology optimization minimizes compliance subject to:"
+explanation = "The volume fraction caps material while compliance is minimized for stiffness."
+options = [
+  { text = "a volume (mass) constraint", correct = true },
+  { text = "a fixed number of layers" },
+  { text = "a maximum laser power" },
+  { text = "a color budget" },
+]
+
+[[lessons.quiz]]
+prompt = "Required support area increases sharply as a surface becomes:"
+explanation = "Support area scales roughly with 1/sin(theta); flatter overhangs need much more support."
+options = [
+  { text = "more horizontal (overhang angle decreases)", correct = true },
+  { text = "more vertical" },
+  { text = "thicker" },
+  { text = "hotter" },
+]
+
+[[lessons.quiz]]
+prompt = "Build simulation feeds back into design mainly by:"
+explanation = "Predicted distortion is used to warp the CAD so the part prints to nominal."
+options = [
+  { text = "pre-compensating geometry for predicted distortion", correct = true },
+  { text = "choosing the part color" },
+  { text = "setting the spool weight" },
+  { text = "eliminating slicing" },
+]
+
+[[lessons.quiz]]
+prompt = "In-situ ML monitoring in AM is mainly used to:"
+explanation = "ML on melt-pool and layer-wise sensor data flags defects to cut qualification cost."
+options = [
+  { text = "detect porosity and process anomalies during the build", correct = true },
+  { text = "replace the CAD model" },
+  { text = "increase room temperature" },
+  { text = "color the finished part" },
+]

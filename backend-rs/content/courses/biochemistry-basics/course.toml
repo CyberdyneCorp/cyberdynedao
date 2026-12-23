@@ -1,0 +1,314 @@
+title = "Biochemistry — Basics"
+description = "The molecular foundations of life: why water and its hydrogen-bond network make biochemistry possible, the pH scale and buffers, and a tour of the four great classes of biomolecules — carbohydrates, lipids, nucleic acids and proteins — plus the central dogma that links genes to enzymes. Interactive titration and binding plots and pathway diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "Water: the matrix of life"
+type = "text"
+duration = "10 min"
+body = "00-water-the-matrix-of-life.md"
+
+[[lessons]]
+title = "Quiz: Water: the matrix of life"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is water such an effective solvent for ions and polar molecules?"
+explanation = "Water's polarity and hydrogen bonding let it surround and dissolve charged and polar solutes."
+options = [
+  { text = "It is a polar molecule that forms hydrogen bonds", correct = true },
+  { text = "It is a nonpolar molecule with no net dipole" },
+  { text = "It carries a permanent full negative charge" },
+  { text = "It is chemically inert and never reacts" },
+]
+
+[[lessons.quiz]]
+prompt = "The hydrophobic effect is best described as:"
+explanation = "Water orders around nonpolar groups; clustering them reduces that ordering, an entropy-driven force."
+options = [
+  { text = "nonpolar groups clustering so water minimises its ordering", correct = true },
+  { text = "covalent bonds forming between water and oils" },
+  { text = "ionic attraction between nonpolar molecules" },
+  { text = "hydrogen bonds between nonpolar tails" },
+]
+
+[[lessons.quiz]]
+prompt = "Which property of water comes directly from its hydrogen-bond network?"
+explanation = "Extensive hydrogen bonding gives water a high heat capacity and high boiling point."
+options = [
+  { text = "Low boiling point" },
+  { text = "High heat capacity", correct = true },
+  { text = "Inability to dissolve salts" },
+  { text = "Lack of any dipole moment" },
+]
+
+[[lessons]]
+title = "pH, pKa and buffers"
+type = "text"
+duration = "11 min"
+body = "02-ph-pka-and-buffers.md"
+
+[[lessons]]
+title = "Quiz: pH, pKa and buffers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The pH of a solution is defined as:"
+explanation = "pH is the negative base-10 logarithm of the hydrogen-ion concentration."
+options = [
+  { text = "-log10[H+]", correct = true },
+  { text = "log10[H+]" },
+  { text = "[H+] x [OH-]" },
+  { text = "-log10[OH-]" },
+]
+
+[[lessons.quiz]]
+prompt = "A buffer resists pH change most effectively when the pH is:"
+explanation = "Buffering is strongest within about one pH unit of the pKa, where the titration curve is flattest."
+options = [
+  { text = "near the pKa of the buffering acid", correct = true },
+  { text = "far above the pKa" },
+  { text = "far below the pKa" },
+  { text = "exactly 7 regardless of pKa" },
+]
+
+[[lessons.quiz]]
+prompt = "At a pH equal to the pKa of a weak acid HA, the ratio [A-]/[HA] is:"
+explanation = "Henderson-Hasselbalch: pH = pKa when log([A-]/[HA]) = 0, i.e. the ratio equals 1."
+options = [
+  { text = "1 (equal amounts)", correct = true },
+  { text = "10" },
+  { text = "0" },
+  { text = "100" },
+]
+
+[[lessons]]
+title = "Carbohydrates and glycosidic bonds"
+type = "text"
+duration = "10 min"
+body = "04-carbohydrates-and-glycosidic-bonds.md"
+
+[[lessons]]
+title = "Quiz: Carbohydrates and glycosidic bonds"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Starch and cellulose are both glucose polymers but differ because:"
+explanation = "Linkage geometry differs: digestible alpha(1->4) in starch versus structural beta(1->4) in cellulose."
+options = [
+  { text = "starch uses alpha(1->4) links and cellulose uses beta(1->4)", correct = true },
+  { text = "starch is made of fructose and cellulose of glucose" },
+  { text = "cellulose has ester bonds and starch has amide bonds" },
+  { text = "they are built from different elements" },
+]
+
+[[lessons.quiz]]
+prompt = "A glycosidic bond forms by:"
+explanation = "Two sugars join by condensation, releasing a molecule of water."
+options = [
+  { text = "a condensation reaction that releases water", correct = true },
+  { text = "hydrolysis that consumes water" },
+  { text = "oxidation of the anomeric carbon" },
+  { text = "formation of a phosphate ester" },
+]
+
+[[lessons.quiz]]
+prompt = "Storing glucose as a large polysaccharide rather than free glucose helps the cell by:"
+explanation = "One polymer counts as a single osmotic particle, so storage avoids osmotic stress."
+options = [
+  { text = "avoiding a large increase in osmotic pressure", correct = true },
+  { text = "increasing the number of solute particles" },
+  { text = "making the glucose impossible to recover" },
+  { text = "raising the freezing point of the cytosol" },
+]
+
+[[lessons]]
+title = "Lipids and membranes"
+type = "text"
+duration = "10 min"
+body = "06-lipids-and-membranes.md"
+
+[[lessons]]
+title = "Quiz: Lipids and membranes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Phospholipids form bilayers in water because they are:"
+explanation = "Their dual nature drives self-assembly into a bilayer via the hydrophobic effect."
+options = [
+  { text = "amphipathic, with a polar head and nonpolar tails", correct = true },
+  { text = "entirely hydrophobic" },
+  { text = "entirely hydrophilic" },
+  { text = "positively charged on both ends" },
+]
+
+[[lessons.quiz]]
+prompt = "A cis double bond in a fatty-acid tail tends to:"
+explanation = "Unsaturation kinks the chain, loosens packing, and lowers the melting point (oils vs fats)."
+options = [
+  { text = "kink the chain and lower the melting point", correct = true },
+  { text = "straighten the chain and raise the melting point" },
+  { text = "make the lipid water-soluble" },
+  { text = "add a phosphate group" },
+]
+
+[[lessons.quiz]]
+prompt = "The fluid-mosaic model describes a membrane as:"
+explanation = "The bilayer behaves as a 2D fluid with laterally diffusing components."
+options = [
+  { text = "a two-dimensional fluid in which lipids and proteins diffuse", correct = true },
+  { text = "a rigid crystalline sheet" },
+  { text = "a solid wall impermeable to everything" },
+  { text = "a single layer of fatty acids" },
+]
+
+[[lessons]]
+title = "Nucleic acids and the central dogma"
+type = "text"
+duration = "11 min"
+body = "08-nucleic-acids-and-the-central-dogma.md"
+
+[[lessons]]
+title = "Quiz: Nucleic acids and the central dogma"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In DNA, the base pairing rule is:"
+explanation = "A-T (two H-bonds) and G-C (three H-bonds) are the complementary pairs."
+options = [
+  { text = "A pairs with T, and G pairs with C", correct = true },
+  { text = "A pairs with G, and C pairs with T" },
+  { text = "A pairs with C, and G pairs with T" },
+  { text = "every base pairs with uracil" },
+]
+
+[[lessons.quiz]]
+prompt = "The central dogma describes information flow as:"
+explanation = "DNA is transcribed to mRNA, which is translated into protein."
+options = [
+  { text = "DNA -> RNA -> protein", correct = true },
+  { text = "protein -> RNA -> DNA" },
+  { text = "RNA -> DNA -> protein" },
+  { text = "protein -> DNA -> RNA" },
+]
+
+[[lessons.quiz]]
+prompt = "GC-rich DNA requires a higher temperature to melt because:"
+explanation = "Three hydrogen bonds per G-C pair make GC-rich duplexes more stable."
+options = [
+  { text = "G-C pairs have three hydrogen bonds versus two for A-T", correct = true },
+  { text = "G-C pairs have fewer hydrogen bonds than A-T" },
+  { text = "guanine is heavier than adenine" },
+  { text = "GC regions contain no phosphate backbone" },
+]
+
+[[lessons]]
+title = "Amino acids and the peptide bond"
+type = "text"
+duration = "10 min"
+body = "10-amino-acids-and-the-peptide-bond.md"
+
+[[lessons]]
+title = "Quiz: Amino acids and the peptide bond"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many amino acids are genetically encoded in proteins?"
+explanation = "Twenty standard amino acids are specified by the genetic code."
+options = [
+  { text = "20", correct = true },
+  { text = "4" },
+  { text = "64" },
+  { text = "8" },
+]
+
+[[lessons.quiz]]
+prompt = "The peptide bond is:"
+explanation = "Resonance gives the peptide bond partial double-bond character and planarity."
+options = [
+  { text = "a planar, partially double-bonded amide", correct = true },
+  { text = "a freely rotating single bond" },
+  { text = "an ionic interaction" },
+  { text = "a disulfide bridge" },
+]
+
+[[lessons.quiz]]
+prompt = "At physiological pH a free amino acid typically exists as a:"
+explanation = "The amino group is protonated and the carboxyl deprotonated, giving a zwitterion."
+options = [
+  { text = "zwitterion with -NH3+ and -COO-", correct = true },
+  { text = "fully neutral molecule" },
+  { text = "doubly positive cation" },
+  { text = "doubly negative anion" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which force is the primary driver of protein folding and membrane assembly?"
+explanation = "Burying nonpolar groups away from water (the hydrophobic effect) drives both processes."
+options = [
+  { text = "The hydrophobic effect", correct = true },
+  { text = "Covalent peptide bonds" },
+  { text = "Electrostatic repulsion" },
+  { text = "Gravity" },
+]
+
+[[lessons.quiz]]
+prompt = "Blood is held near pH 7.4 mainly by:"
+explanation = "Buffer pairs resist pH change to keep cellular pH in the range enzymes need."
+options = [
+  { text = "physiological buffer systems such as bicarbonate", correct = true },
+  { text = "the absence of any acids" },
+  { text = "constant addition of strong base" },
+  { text = "freezing of the plasma" },
+]
+
+[[lessons.quiz]]
+prompt = "Which linkage makes cellulose indigestible to humans?"
+explanation = "Humans lack enzymes to cleave the beta(1->4) links of cellulose."
+options = [
+  { text = "beta(1->4) glycosidic bonds", correct = true },
+  { text = "alpha(1->4) glycosidic bonds" },
+  { text = "phosphodiester bonds" },
+  { text = "peptide bonds" },
+]
+
+[[lessons.quiz]]
+prompt = "The monomers of nucleic acids are:"
+explanation = "Nucleotides polymerise through phosphodiester bonds into DNA and RNA."
+options = [
+  { text = "nucleotides (sugar + phosphate + base)", correct = true },
+  { text = "amino acids" },
+  { text = "fatty acids" },
+  { text = "monosaccharides" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pairing of biomolecule class and role is correct?"
+explanation = "Proteins serve as enzymes and structural elements; the other roles are mismatched."
+options = [
+  { text = "Proteins -> enzymes and structure", correct = true },
+  { text = "Lipids -> genetic information storage" },
+  { text = "Carbohydrates -> catalysis of all reactions" },
+  { text = "Nucleic acids -> membrane barriers" },
+]
+
+[[lessons.quiz]]
+prompt = "Enzymes are most often made of which biomolecule?"
+explanation = "Most enzymes are proteins (a few are catalytic RNAs called ribozymes)."
+options = [
+  { text = "Proteins", correct = true },
+  { text = "Triacylglycerols" },
+  { text = "Polysaccharides" },
+  { text = "Phospholipids" },
+]

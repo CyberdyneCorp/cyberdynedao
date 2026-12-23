@@ -1,0 +1,314 @@
+title = "Power System Protection & Relaying — Basics"
+description = "Why power systems need protection, the kinds of faults that occur, how fault current is set by impedance, the instrument transformers that feed relays, and the protection-zone and backup philosophy — finishing with the fuses and circuit breakers that actually clear the fault. Interactive plots and schematics throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "Why we protect power systems"
+type = "text"
+duration = "10 min"
+body = "00-why-we-protect-power-systems.md"
+
+[[lessons]]
+title = "Quiz: Why we protect power systems"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The primary purpose of protection is to:"
+explanation = "Fast fault clearing limits damage and hazard."
+options = [
+  { text = "isolate faults quickly to protect people and equipment", correct = true },
+  { text = "increase voltage" },
+  { text = "raise efficiency" },
+  { text = "change frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "An ideal protection scheme is:"
+explanation = "Key attributes: selectivity, speed, sensitivity, reliability."
+options = [
+  { text = "selective, fast, sensitive and reliable", correct = true },
+  { text = "slow but cheap" },
+  { text = "always tripping" },
+  { text = "never tripping" },
+]
+
+[[lessons.quiz]]
+prompt = "Selectivity means:"
+explanation = "Minimize the outage area."
+options = [
+  { text = "only the faulted section is disconnected", correct = true },
+  { text = "the whole grid trips" },
+  { text = "nothing trips" },
+  { text = "random tripping" },
+]
+
+[[lessons]]
+title = "Types of faults"
+type = "text"
+duration = "11 min"
+body = "02-types-of-faults.md"
+
+[[lessons]]
+title = "Quiz: Types of faults"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The most common power-system fault is:"
+explanation = "~70-80% are single-line-to-ground."
+options = [
+  { text = "single-line-to-ground", correct = true },
+  { text = "three-phase" },
+  { text = "line-to-line-to-line" },
+  { text = "open conductor" },
+]
+
+[[lessons.quiz]]
+prompt = "The most severe (highest current) fault is usually:"
+explanation = "Symmetrical three-phase faults give the largest current."
+options = [
+  { text = "the three-phase fault", correct = true },
+  { text = "a high-impedance ground fault" },
+  { text = "an open circuit" },
+  { text = "a small load" },
+]
+
+[[lessons.quiz]]
+prompt = "Faults are broadly classified as:"
+explanation = "Balanced (3-phase) vs unbalanced."
+options = [
+  { text = "symmetrical and asymmetrical", correct = true },
+  { text = "AC and DC only" },
+  { text = "big and small" },
+  { text = "red and blue" },
+]
+
+[[lessons]]
+title = "Fault current & the role of impedance"
+type = "text"
+duration = "11 min"
+body = "04-fault-current-the-role-of-impedance.md"
+
+[[lessons]]
+title = "Quiz: Fault current & the role of impedance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Fault current magnitude is mainly limited by:"
+explanation = "I_fault ~ V / Z to the fault."
+options = [
+  { text = "the source and line impedance", correct = true },
+  { text = "the load resistance only" },
+  { text = "the paint" },
+  { text = "the frequency only" },
+]
+
+[[lessons.quiz]]
+prompt = "A fault closer to the source generally gives:"
+explanation = "Less impedance -> more current."
+options = [
+  { text = "higher fault current", correct = true },
+  { text = "lower fault current" },
+  { text = "zero current" },
+  { text = "constant current" },
+]
+
+[[lessons.quiz]]
+prompt = "Fault studies compute currents to:"
+explanation = "Sizing and coordination."
+options = [
+  { text = "set relays and rate breakers", correct = true },
+  { text = "choose cable color" },
+  { text = "measure efficiency" },
+  { text = "tune audio" },
+]
+
+[[lessons]]
+title = "Instrument transformers: CTs & VTs"
+type = "text"
+duration = "11 min"
+body = "06-instrument-transformers-cts-vts.md"
+
+[[lessons]]
+title = "Quiz: Instrument transformers: CTs & VTs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A current transformer (CT) provides relays with:"
+explanation = "CTs step current down for measurement."
+options = [
+  { text = "a scaled-down current proportional to line current", correct = true },
+  { text = "line voltage" },
+  { text = "temperature" },
+  { text = "frequency only" },
+]
+
+[[lessons.quiz]]
+prompt = "A voltage transformer (VT/PT) provides:"
+explanation = "VTs step voltage down."
+options = [
+  { text = "a scaled-down voltage", correct = true },
+  { text = "scaled current" },
+  { text = "torque" },
+  { text = "speed" },
+]
+
+[[lessons.quiz]]
+prompt = "CT saturation is a problem because it:"
+explanation = "Saturation corrupts relay measurements."
+options = [
+  { text = "distorts the secondary current during heavy faults", correct = true },
+  { text = "improves accuracy" },
+  { text = "adds voltage" },
+  { text = "cools the CT" },
+]
+
+[[lessons]]
+title = "Protection zones & backup"
+type = "text"
+duration = "10 min"
+body = "08-protection-zones-backup.md"
+
+[[lessons]]
+title = "Quiz: Protection zones & backup"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Protection zones are arranged to:"
+explanation = "Overlapping zones ensure full coverage."
+options = [
+  { text = "overlap so no point is unprotected", correct = true },
+  { text = "leave gaps" },
+  { text = "cover only loads" },
+  { text = "cover only sources" },
+]
+
+[[lessons.quiz]]
+prompt = "Backup protection acts when:"
+explanation = "Backup is the safety net."
+options = [
+  { text = "primary protection fails to clear", correct = true },
+  { text = "the primary works fine" },
+  { text = "there is no fault" },
+  { text = "the load is light" },
+]
+
+[[lessons.quiz]]
+prompt = "Backup is often provided by:"
+explanation = "Upstream relays trip after a delay."
+options = [
+  { text = "time-delayed upstream relays", correct = true },
+  { text = "faster relays only" },
+  { text = "no relays" },
+  { text = "fuses only" },
+]
+
+[[lessons]]
+title = "Fuses & circuit breakers"
+type = "text"
+duration = "10 min"
+body = "10-fuses-circuit-breakers.md"
+
+[[lessons]]
+title = "Quiz: Fuses & circuit breakers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A fuse protects by:"
+explanation = "A fusible element melts and clears."
+options = [
+  { text = "melting to interrupt overcurrent", correct = true },
+  { text = "switching electronically" },
+  { text = "measuring voltage" },
+  { text = "cooling the line" },
+]
+
+[[lessons.quiz]]
+prompt = "A circuit breaker differs from a fuse because it:"
+explanation = "Breakers are reusable switching devices."
+options = [
+  { text = "can be reset/reclosed", correct = true },
+  { text = "is single-use always" },
+  { text = "cannot interrupt current" },
+  { text = "measures speed" },
+]
+
+[[lessons.quiz]]
+prompt = "Breaker interrupting rating must exceed:"
+explanation = "It must safely break the largest fault."
+options = [
+  { text = "the maximum prospective fault current", correct = true },
+  { text = "the load current only" },
+  { text = "the paint rating" },
+  { text = "the ambient light" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Protection's purpose:"
+explanation = "Protect people/equipment."
+options = [
+  { text = "isolate faults fast", correct = true },
+  { text = "raise voltage" },
+  { text = "raise efficiency" },
+  { text = "change frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Most common fault:"
+explanation = "~75% SLG."
+options = [
+  { text = "single-line-to-ground", correct = true },
+  { text = "three-phase" },
+  { text = "open conductor" },
+  { text = "none" },
+]
+
+[[lessons.quiz]]
+prompt = "Fault current is limited by:"
+explanation = "I = V/Z."
+options = [
+  { text = "source/line impedance", correct = true },
+  { text = "load only" },
+  { text = "paint" },
+  { text = "frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "A CT provides:"
+explanation = "Current scaling."
+options = [
+  { text = "scaled current", correct = true },
+  { text = "voltage" },
+  { text = "torque" },
+  { text = "speed" },
+]
+
+[[lessons.quiz]]
+prompt = "Protection zones should:"
+explanation = "Full coverage."
+options = [
+  { text = "overlap", correct = true },
+  { text = "leave gaps" },
+  { text = "cover loads only" },
+  { text = "cover sources only" },
+]
+
+[[lessons.quiz]]
+prompt = "A breaker vs fuse:"
+explanation = "Reusable."
+options = [
+  { text = "can be reset", correct = true },
+  { text = "is single-use" },
+  { text = "cannot interrupt" },
+  { text = "measures speed" },
+]

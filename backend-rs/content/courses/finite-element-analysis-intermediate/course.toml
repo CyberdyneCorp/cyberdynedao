@@ -1,0 +1,314 @@
+title = "Finite Element Analysis — Intermediate"
+description = "The core quantitative machinery of FEM: families of element types and their shape functions, isoparametric mapping and the Jacobian, numerical (Gauss) integration of element matrices, building the 2D structural element with the B-matrix, solving steady-state heat conduction, and meshing strategy with element quality. Worked equations, plots and Python computations throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Element types and shape functions"
+type = "text"
+duration = "13 min"
+body = "00-element-types-and-shape-functions.md"
+
+[[lessons]]
+title = "Quiz: Element types and shape functions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Compared with a linear element, a quadratic element lets the strain vary:"
+explanation = "A quadratic field has a linear derivative, so strain varies linearly."
+options = [
+  { text = "linearly instead of being constant", correct = true },
+  { text = "not at all" },
+  { text = "randomly" },
+  { text = "only at the nodes" },
+]
+
+[[lessons.quiz]]
+prompt = "Triangular elements commonly use which natural coordinates?"
+explanation = "Triangles are interpolated with area/barycentric coordinates."
+options = [
+  { text = "area (barycentric) coordinates", correct = true },
+  { text = "polar coordinates" },
+  { text = "logarithmic coordinates" },
+  { text = "complex coordinates" },
+]
+
+[[lessons.quiz]]
+prompt = "Going from linear to quadratic elements (p-refinement) generally:"
+explanation = "Higher order buys accuracy but needs more integration points and DOFs."
+options = [
+  { text = "improves accuracy per element at higher cost", correct = true },
+  { text = "always reduces total cost" },
+  { text = "makes the element matrix non-symmetric" },
+  { text = "removes the need for boundary conditions" },
+]
+
+[[lessons]]
+title = "Isoparametric mapping and the Jacobian"
+type = "text"
+duration = "13 min"
+body = "02-isoparametric-mapping-and-the-jacobian.md"
+
+[[lessons]]
+title = "Quiz: Isoparametric mapping and the Jacobian"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In an isoparametric element, the same shape functions interpolate:"
+explanation = "Isoparametric means identical N_i for x(xi) and u(xi)."
+options = [
+  { text = "both the geometry and the field", correct = true },
+  { text = "only the geometry" },
+  { text = "only the load vector" },
+  { text = "only the boundary conditions" },
+]
+
+[[lessons.quiz]]
+prompt = "The determinant of the Jacobian must be:"
+explanation = "A zero or negative det(J) means a folded/inverted element."
+options = [
+  { text = "positive everywhere in the element", correct = true },
+  { text = "exactly zero" },
+  { text = "negative" },
+  { text = "equal to the number of nodes" },
+]
+
+[[lessons.quiz]]
+prompt = "The Jacobian is used to convert:"
+explanation = "dN/dx = (1/J) dN/dxi relates the two coordinate systems."
+options = [
+  { text = "derivatives between reference and physical coordinates", correct = true },
+  { text = "forces into displacements" },
+  { text = "stress into strain" },
+  { text = "temperature into pressure" },
+]
+
+[[lessons]]
+title = "Numerical integration with Gauss quadrature"
+type = "text"
+duration = "12 min"
+body = "04-numerical-integration-with-gauss-quadrature.md"
+
+[[lessons]]
+title = "Quiz: Numerical integration with Gauss quadrature"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An m-point Gauss-Legendre rule integrates polynomials exactly up to degree:"
+explanation = "m Gauss points exactly integrate degree 2m-1 polynomials."
+options = [
+  { text = "2m - 1", correct = true },
+  { text = "m" },
+  { text = "m - 1" },
+  { text = "m + 2" },
+]
+
+[[lessons.quiz]]
+prompt = "Gauss quadrature approximates an integral as a:"
+explanation = "Integral ~ sum w_p g(xi_p) over the Gauss points."
+options = [
+  { text = "weighted sum of the integrand at sample points", correct = true },
+  { text = "simple average of all nodal values" },
+  { text = "derivative at the midpoint" },
+  { text = "maximum value times the length" },
+]
+
+[[lessons.quiz]]
+prompt = "Using too few integration points (excessive reduced integration) can cause:"
+explanation = "Under-integration can introduce hourglass modes that carry no stiffness."
+options = [
+  { text = "spurious hourglass zero-energy modes", correct = true },
+  { text = "a non-symmetric stiffness matrix" },
+  { text = "an exactly correct answer always" },
+  { text = "the Jacobian to vanish by design" },
+]
+
+[[lessons]]
+title = "The 2D structural element and the B-matrix"
+type = "text"
+duration = "13 min"
+body = "06-the-2d-structural-element-and-the-b-matrix.md"
+
+[[lessons]]
+title = "Quiz: The 2D structural element and the B-matrix"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The B-matrix relates nodal displacements to:"
+explanation = "epsilon = B u; B holds the shape-function derivatives."
+options = [
+  { text = "strains", correct = true },
+  { text = "nodal forces directly" },
+  { text = "the Jacobian determinant" },
+  { text = "the mass matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "The 2D element stiffness has the form k = integral of:"
+explanation = "k = integral B^T D B t dOmega, with D the constitutive matrix."
+options = [
+  { text = "B^T D B over the element", correct = true },
+  { text = "B + D + B" },
+  { text = "D divided by B" },
+  { text = "N^T N only" },
+]
+
+[[lessons.quiz]]
+prompt = "The constant-strain triangle (CST) has a B-matrix that is:"
+explanation = "CST strain is constant, so k = t*A*B^T D B with no numerical integration."
+options = [
+  { text = "constant, so its stiffness needs no quadrature", correct = true },
+  { text = "quadratic in position" },
+  { text = "different at every Gauss point" },
+  { text = "always singular" },
+]
+
+[[lessons]]
+title = "Steady-state heat conduction by FEM"
+type = "text"
+duration = "12 min"
+body = "08-steady-state-heat-conduction-by-fem.md"
+
+[[lessons]]
+title = "Quiz: Steady-state heat conduction by FEM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In thermal FEM, the matrix analogous to structural stiffness is the:"
+explanation = "K_T (conductivity) plays the role of K; nodal temperatures replace displacements."
+options = [
+  { text = "conductivity matrix", correct = true },
+  { text = "mass matrix" },
+  { text = "damping matrix" },
+  { text = "identity matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "A convection (Robin) boundary condition adds terms to:"
+explanation = "Convection adds h*A to K_T and h*A*Tinf to the load."
+options = [
+  { text = "both the conductivity matrix and the load vector", correct = true },
+  { text = "neither the matrix nor the load" },
+  { text = "only the Jacobian" },
+  { text = "only the mass matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "The unknowns in a steady heat-conduction FEM model are the nodal:"
+explanation = "The solve gives nodal temperatures; flux is recovered afterward."
+options = [
+  { text = "temperatures", correct = true },
+  { text = "displacements" },
+  { text = "stresses" },
+  { text = "velocities" },
+]
+
+[[lessons]]
+title = "Meshing strategy and element quality"
+type = "text"
+duration = "11 min"
+body = "10-meshing-strategy-and-element-quality.md"
+
+[[lessons]]
+title = "Quiz: Meshing strategy and element quality"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A high element aspect ratio (long, thin elements) tends to:"
+explanation = "Distorted, high-aspect-ratio elements degrade accuracy."
+options = [
+  { text = "reduce accuracy", correct = true },
+  { text = "improve accuracy" },
+  { text = "have no effect" },
+  { text = "make det(J) negative by definition" },
+]
+
+[[lessons.quiz]]
+prompt = "A mesh convergence study involves:"
+explanation = "Refine the mesh and confirm the result (e.g. peak stress) stops changing."
+options = [
+  { text = "solving on finer meshes until a key result stabilises", correct = true },
+  { text = "solving once on the coarsest mesh" },
+  { text = "changing the material each run" },
+  { text = "removing all boundary conditions" },
+]
+
+[[lessons.quiz]]
+prompt = "Mesh refinement should be concentrated:"
+explanation = "Local refinement at stress concentrations is more efficient than global refinement."
+options = [
+  { text = "where the field changes rapidly, e.g. fillets and holes", correct = true },
+  { text = "uniformly everywhere regardless of geometry" },
+  { text = "only far from the loads" },
+  { text = "nowhere; coarse is always fine" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Quadratic elements converge faster than linear elements because they:"
+explanation = "Higher polynomial order raises the convergence rate."
+options = [
+  { text = "represent the field with higher-order polynomials", correct = true },
+  { text = "use fewer nodes" },
+  { text = "ignore the Jacobian" },
+  { text = "require no integration" },
+]
+
+[[lessons.quiz]]
+prompt = "The Jacobian determinant going to zero or negative indicates:"
+explanation = "det(J) must stay positive; otherwise the mapping is invalid."
+options = [
+  { text = "a distorted or inverted element", correct = true },
+  { text = "a perfectly shaped element" },
+  { text = "an exact solution" },
+  { text = "a converged mesh" },
+]
+
+[[lessons.quiz]]
+prompt = "Two-point Gauss quadrature integrates exactly polynomials up to degree:"
+explanation = "2m-1 with m=2 gives degree 3."
+options = [
+  { text = "3", correct = true },
+  { text = "1" },
+  { text = "2" },
+  { text = "5" },
+]
+
+[[lessons.quiz]]
+prompt = "The element stiffness for a 2D solid is computed from:"
+explanation = "Stiffness uses the strain-displacement matrix B and constitutive matrix D."
+options = [
+  { text = "B^T D B integrated over the element", correct = true },
+  { text = "N^T N only" },
+  { text = "the load vector squared" },
+  { text = "the inverse of the mass matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "In heat-conduction FEM, a fixed-temperature boundary is a:"
+explanation = "Prescribing temperature is a Dirichlet (essential) condition."
+options = [
+  { text = "Dirichlet condition", correct = true },
+  { text = "Neumann condition" },
+  { text = "Robin condition only" },
+  { text = "zero-energy mode" },
+]
+
+[[lessons.quiz]]
+prompt = "The most important practical lever on FEM accuracy and cost is the:"
+explanation = "Mesh density and quality dominate accuracy and runtime."
+options = [
+  { text = "mesh", correct = true },
+  { text = "choice of plotting colours" },
+  { text = "file format" },
+  { text = "name of the solver" },
+]

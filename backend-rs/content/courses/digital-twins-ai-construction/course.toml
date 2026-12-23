@@ -1,0 +1,467 @@
+title = "Digital Twins, AI and Computer Vision in Construction"
+description = "A modern tour of how AI is reshaping civil engineering: digital twins that mirror real assets, IoT structural health monitoring, data pipelines for infrastructure, machine learning for cost, demand and deterioration prediction, computer vision on site, generative design and predictive maintenance - and the responsibility of using AI on safety-critical work. Every lesson has a concrete example and a diagram."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the central shift this course is about?"
+explanation = "The theme is data and AI augmenting civil engineering - not removing the engineer's responsibility."
+options = [
+  { text = "Replacing engineers with automated software" },
+  { text = "Moving from static drawings and models toward data-driven, living digital twins paired with machine learning", correct = true },
+  { text = "Abandoning BIM in favour of hand calculations" },
+  { text = "Using AI only for marketing renders" },
+]
+
+[[lessons.quiz]]
+prompt = "How is each content lesson structured?"
+explanation = "Explain, show a concrete example, diagram it, then quiz - the same shape every lesson."
+options = [
+  { text = "A long theoretical essay with no examples" },
+  { text = "A direct explanation, a concrete example (code, pipeline or formula), a diagram, and a checkpoint quiz", correct = true },
+  { text = "Only multiple-choice questions" },
+  { text = "A video with no text" },
+]
+
+[[lessons]]
+title = "From BIM to digital twins"
+type = "text"
+duration = "10 min"
+body = "02-from-bim-to-digital-twins.md"
+
+[[lessons]]
+title = "Quiz: From BIM to digital twins"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes a digital twin from a plain BIM model?"
+explanation = "BIM is the designed model; the twin adds the live connection to the physical asset (ISO 23247)."
+options = [
+  { text = "The twin has more colours in the render" },
+  { text = "A live two-way data connection keeps the twin synchronized with the real asset's current state", correct = true },
+  { text = "The twin is drawn in 2D instead of 3D" },
+  { text = "Nothing - the terms are identical" },
+]
+
+[[lessons.quiz]]
+prompt = "Which open format is used to exchange BIM data between tools?"
+explanation = "IFC is the open BIM exchange format; ISO 19650 governs the information management process."
+options = [
+  { text = "PDF" },
+  { text = "IFC", correct = true },
+  { text = "JPEG" },
+  { text = "CSV only" },
+]
+
+[[lessons.quiz]]
+prompt = "On the digital-twin maturity ladder, what does the 'predictive' level add over 'descriptive'?"
+explanation = "Descriptive = what is; diagnostic = why; predictive = what next; prescriptive = what to do."
+options = [
+  { text = "It shows the asset's geometry in higher resolution" },
+  { text = "It forecasts what will happen next, rather than only showing the current state", correct = true },
+  { text = "It removes all sensors" },
+  { text = "It converts the model back to paper drawings" },
+]
+
+[[lessons]]
+title = "IoT sensors and structural health monitoring"
+type = "text"
+duration = "11 min"
+body = "04-iot-sensors-and-structural-health-monitoring.md"
+
+[[lessons]]
+title = "Quiz: IoT sensors and structural health monitoring"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which quantity does a strain gauge measure, and how is it turned into stress?"
+explanation = "Hooke's law sigma = E * epsilon converts a gauge's strain reading to stress in the elastic range."
+options = [
+  { text = "It measures temperature; multiply by mass" },
+  { text = "It measures strain; multiply by the elastic modulus E (sigma = E times epsilon) in the elastic range", correct = true },
+  { text = "It measures colour; divide by area" },
+  { text = "It measures wind speed directly" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do accelerometers help detect structural damage?"
+explanation = "Damage lowers stiffness, which changes natural frequencies - a core SHM signal."
+options = [
+  { text = "They photograph cracks" },
+  { text = "A loss of stiffness shifts the structure's natural frequencies, which vibration data reveals", correct = true },
+  { text = "They measure the price of steel" },
+  { text = "They only work after collapse" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of a 'baseline' in structural health monitoring?"
+explanation = "Damage usually shows as drift from a known-good baseline, not a single dramatic value."
+options = [
+  { text = "It is the concrete foundation of the sensor" },
+  { text = "A record of the healthy structure's behaviour, against which later readings are compared for deviation", correct = true },
+  { text = "It is the lowest sensor on the structure" },
+  { text = "It is the wireless network name" },
+]
+
+[[lessons]]
+title = "Data pipelines and platforms for infrastructure"
+type = "text"
+duration = "11 min"
+body = "06-data-pipelines-and-platforms-for-infrastructure.md"
+
+[[lessons]]
+title = "Quiz: Data pipelines and platforms for infrastructure"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which storage type is best suited to high-rate sensor readings indexed by time?"
+explanation = "Sensor streams are time-indexed; a time-series database is built for exactly that access pattern."
+options = [
+  { text = "A plain spreadsheet" },
+  { text = "A time-series database", correct = true },
+  { text = "A PDF archive" },
+  { text = "The BIM render cache" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the 'transform' stage (cleaning, validating, resampling) important before feeding ML models?"
+explanation = "Clean, validated, aligned data is the precondition for trustworthy predictions."
+options = [
+  { text = "It makes the dashboard colours brighter" },
+  { text = "Raw sensor data is noisy and gappy; models trained on unclean data give unreliable predictions (garbage in, garbage out)", correct = true },
+  { text = "It deletes all the data to save space" },
+  { text = "It is only needed for images, never sensors" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does infrastructure data need lineage and provenance?"
+explanation = "On safety-critical assets, being able to trace a value from decision back to raw sensor is essential."
+options = [
+  { text = "To make the files larger" },
+  { text = "So a safety-relevant decision can be traced back to raw evidence and independently reproduced or audited", correct = true },
+  { text = "Because regulators dislike time-series databases" },
+  { text = "It has no real purpose" },
+]
+
+[[lessons]]
+title = "Machine learning for prediction"
+type = "text"
+duration = "12 min"
+body = "08-machine-learning-for-prediction.md"
+
+[[lessons]]
+title = "Quiz: Machine learning for prediction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In supervised learning, what are 'labels'?"
+explanation = "Supervised learning maps features to known labels, then predicts labels for new cases."
+options = [
+  { text = "The names printed on the sensors" },
+  { text = "The known correct answers in historical data that the model learns to predict from the features", correct = true },
+  { text = "The colours used in the chart" },
+  { text = "The file names of the datasets" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must a model be evaluated on a held-out test set it never saw?"
+explanation = "Scoring on unseen data is the only honest measure of how the model will perform on new projects."
+options = [
+  { text = "To make training run faster" },
+  { text = "Otherwise you measure memorization, not real predictive performance, and fool yourself about accuracy", correct = true },
+  { text = "Because scikit-learn refuses to run otherwise" },
+  { text = "Test sets are only for images" },
+]
+
+[[lessons.quiz]]
+prompt = "What is 'distribution shift', and why does it matter in engineering?"
+explanation = "ML learns patterns from history; on genuinely novel conditions it can fail, so monitor error and retrain."
+options = [
+  { text = "The model file moving to another server" },
+  { text = "New cases differ from the training data (novel design, material, climate), so the model may be wrong outside its training range", correct = true },
+  { text = "A change in the chart's colour palette" },
+  { text = "Splitting data into train and test" },
+]
+
+[[lessons]]
+title = "Computer vision for progress tracking and defect detection"
+type = "text"
+duration = "12 min"
+body = "10-computer-vision-for-progress-tracking-and-defect-detection.md"
+
+[[lessons]]
+title = "Quiz: Computer vision for progress tracking and defect detection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does computer vision measure construction progress objectively?"
+explanation = "Scan-vs-BIM measures progress from reality captured by drones or cameras, not from a status meeting."
+options = [
+  { text = "By asking the foreman for a percentage" },
+  { text = "By comparing a point cloud or images of the real site against the BIM model (scan-vs-BIM) to see which elements are in place", correct = true },
+  { text = "By counting the number of workers on site" },
+  { text = "By reading the project's PDF schedule" },
+]
+
+[[lessons.quiz]]
+prompt = "What kind of neural network is the workhorse for interpreting site images?"
+explanation = "CNNs are the standard architecture for image classification, detection and segmentation."
+options = [
+  { text = "A spreadsheet macro" },
+  { text = "A convolutional neural network (CNN)", correct = true },
+  { text = "A time-series database" },
+  { text = "A message broker" },
+]
+
+[[lessons.quiz]]
+prompt = "In defect detection, why is a missed defect (false negative) treated as the costly error, and how is CV used responsibly?"
+explanation = "CV triages and flags; the engineer confirms. Missing a real defect is the dangerous error to minimize."
+options = [
+  { text = "It is not costly; any error is fine" },
+  { text = "A missed defect can compromise safety, so CV is used to flag candidates for an engineer to confirm and measure, not to sign off condition automatically", correct = true },
+  { text = "False negatives make the images blurry" },
+  { text = "The model should replace inspection entirely" },
+]
+
+[[lessons]]
+title = "Generative design and structural optimization"
+type = "text"
+duration = "11 min"
+body = "12-generative-design-and-structural-optimization.md"
+
+[[lessons]]
+title = "Quiz: Generative design and structural optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does generative design differ from traditional design?"
+explanation = "You author the problem (objectives + constraints); the machine searches the solution space."
+options = [
+  { text = "It skips analysis entirely" },
+  { text = "The engineer states objectives and constraints, and the computer generates and evaluates many candidate designs", correct = true },
+  { text = "It only changes the render colours" },
+  { text = "It removes the need for any constraints" },
+]
+
+[[lessons.quiz]]
+prompt = "What does topology optimization do?"
+explanation = "Topology optimization sculpts material toward where the load actually flows, cutting mass."
+options = [
+  { text = "Renames the model elements" },
+  { text = "Removes material from lightly stressed regions to find an efficient load path for the objective", correct = true },
+  { text = "Adds material everywhere to be safe" },
+  { text = "Converts the model to 2D" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is getting the constraints and load cases right the essential engineering task in generative design?"
+explanation = "A missing constraint or load case yields a 'valid' but wrong design - the engineer owns the problem statement."
+options = [
+  { text = "Because the optimizer needs pretty inputs" },
+  { text = "The optimizer will exploit any missing constraint, producing an unbuildable or unsafe design that still scores well", correct = true },
+  { text = "Constraints only affect the render speed" },
+  { text = "Load cases are irrelevant to optimization" },
+]
+
+[[lessons]]
+title = "Predictive maintenance and asset management"
+type = "text"
+duration = "11 min"
+body = "14-predictive-maintenance-and-asset-management.md"
+
+[[lessons]]
+title = "Quiz: Predictive maintenance and asset management"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does predictive maintenance differ from preventive (scheduled) maintenance?"
+explanation = "Preventive = fixed schedule; predictive = act on the evidence of the specific asset's condition and trend."
+options = [
+  { text = "It waits until the asset fails, then repairs" },
+  { text = "It uses condition data and models to intervene just before a problem on the specific asset, rather than on a fixed calendar", correct = true },
+  { text = "It never performs any maintenance" },
+  { text = "It only repaints the structure" },
+]
+
+[[lessons.quiz]]
+prompt = "What does 'remaining useful life (RUL)' estimate?"
+explanation = "RUL turns condition and trend into a time window for intervention."
+options = [
+  { text = "The cost of the original construction" },
+  { text = "How much service life is left, from current condition and its deterioration trend, so work can be scheduled in that window", correct = true },
+  { text = "The number of sensors installed" },
+  { text = "The colour of the asset" },
+]
+
+[[lessons.quiz]]
+prompt = "In risk-based prioritization, why can a bridge with a lower failure probability rank above one with a higher probability?"
+explanation = "Risk = probability x consequence; for public assets, consequence weighs heavily."
+options = [
+  { text = "Because older bridges always rank first" },
+  { text = "Risk multiplies probability by consequence, so a high consequence (a critical route) can outweigh a lower probability", correct = true },
+  { text = "Because it has more sensors" },
+  { text = "Probability is the only thing that matters" },
+]
+
+[[lessons]]
+title = "Responsible AI in engineering"
+type = "text"
+duration = "11 min"
+body = "16-responsible-ai-in-engineering.md"
+
+[[lessons]]
+title = "Quiz: Responsible AI in engineering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is an AI 'hallucination' in this context?"
+explanation = "Confidence is not correctness; models can state wrong things fluently, so they must be verified."
+options = [
+  { text = "A rendering glitch in the 3D model" },
+  { text = "Fluent, confident output that is actually wrong - such as an invented code clause or a mis-stated formula", correct = true },
+  { text = "A sensor overheating" },
+  { text = "A correct but slow answer" },
+]
+
+[[lessons.quiz]]
+prompt = "What is 'automation bias' and why is it dangerous in engineering?"
+explanation = "The more capable the tool, the stronger the pull to stop verifying - which is exactly when verification matters most."
+options = [
+  { text = "A preference for manual tools" },
+  { text = "The tendency to over-trust a computer's output and stop checking - risky when the decision affects public safety", correct = true },
+  { text = "A bias in the camera lens" },
+  { text = "A scheduling conflict in the pipeline" },
+]
+
+[[lessons.quiz]]
+prompt = "Who is accountable for a decision made with the help of an AI tool?"
+explanation = "AI holds no licence and cannot be responsible; human-in-the-loop means a named engineer verifies and remains accountable."
+options = [
+  { text = "The AI model itself" },
+  { text = "Nobody, once AI is involved" },
+  { text = "The qualified, named engineer of record who verifies the output and signs off - the tool assists but is not responsible", correct = true },
+  { text = "The software vendor automatically" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What separates a digital twin from a plain BIM model?"
+explanation = "BIM is the designed model; the connection to the physical asset makes it a twin (ISO 23247)."
+options = [
+  { text = "A larger file size" },
+  { text = "A live two-way data connection keeping the twin synchronized with the real asset's current state", correct = true },
+  { text = "It is rendered in black and white" },
+  { text = "It uses no standards" },
+]
+
+[[lessons.quiz]]
+prompt = "A strain gauge on a steel member reads 150 microstrain. Using E = 200 GPa, the stress is about:"
+explanation = "sigma = E * epsilon = 200e9 * 150e-6 = 30e6 Pa = 30 MPa."
+options = [
+  { text = "3 MPa" },
+  { text = "30 MPa", correct = true },
+  { text = "300 MPa" },
+  { text = "3 GPa" },
+]
+
+[[lessons.quiz]]
+prompt = "In structural health monitoring, damage is usually detected as:"
+explanation = "You compare against a baseline; damage shows as deviation, such as shifted natural frequencies."
+options = [
+  { text = "A single dramatic reading that is obvious" },
+  { text = "A drift or frequency shift away from a known-good baseline", correct = true },
+  { text = "A change in the sensor's colour" },
+  { text = "The network going offline" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the data pipeline's 'transform' stage essential before ML?"
+explanation = "Cleaning, validating and resampling produce the trustworthy input models require."
+options = [
+  { text = "It compresses the images only" },
+  { text = "Raw sensor data is noisy and gappy; unclean data yields unreliable predictions (garbage in, garbage out)", correct = true },
+  { text = "It renames the BIM elements" },
+  { text = "It is never actually needed" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must an ML model be scored on a held-out test set?"
+explanation = "Evaluating on data the model never saw is the only honest accuracy measure."
+options = [
+  { text = "To make training faster" },
+  { text = "To measure real predictive performance on unseen data rather than memorization", correct = true },
+  { text = "Because the library requires four datasets" },
+  { text = "Only images need test sets" },
+]
+
+[[lessons.quiz]]
+prompt = "How is computer vision used responsibly for defect detection?"
+explanation = "CV triages huge image sets and flags; the engineer confirms - missed defects (false negatives) are the costly error."
+options = [
+  { text = "It signs off structural condition automatically" },
+  { text = "It flags candidate defects with a confidence score for an engineer to confirm and measure", correct = true },
+  { text = "It replaces all inspection permanently" },
+  { text = "It only works on perfectly clean images" },
+]
+
+[[lessons.quiz]]
+prompt = "In generative design, what is the engineer's primary responsibility?"
+explanation = "The optimizer exploits any missing constraint; the engineer owns the problem statement and verifies the result."
+options = [
+  { text = "To draw every candidate by hand" },
+  { text = "To author correct objectives, constraints and load cases, and to verify the chosen design against code", correct = true },
+  { text = "To let the optimizer deploy the design directly" },
+  { text = "To remove all constraints so the search is free" },
+]
+
+[[lessons.quiz]]
+prompt = "Two bridges: A has failure probability 0.30 on a major route (consequence 9); B has 0.60 on a rural road (consequence 3). Which ranks higher by risk?"
+explanation = "Risk = 0.30 x 9 = 2.7 for A versus 0.60 x 3 = 1.8 for B; consequence tips it to A."
+options = [
+  { text = "Bridge B, because its probability is higher" },
+  { text = "Bridge A, because risk = probability x consequence gives 2.7 versus 1.8", correct = true },
+  { text = "They are exactly equal" },
+  { text = "Neither - risk ignores consequence" },
+]
+
+[[lessons.quiz]]
+prompt = "What does 'remaining useful life' let an asset manager do?"
+explanation = "RUL turns condition and trend into an intervention window - the heart of predictive maintenance."
+options = [
+  { text = "Repaint on a fixed calendar regardless of condition" },
+  { text = "Estimate how much service life is left and schedule intervention just in time", correct = true },
+  { text = "Ignore the asset until it fails" },
+  { text = "Count the number of workers" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the guiding principle for using AI responsibly in engineering?"
+explanation = "Verify then trust; the engineer's signature still means 'I have verified this and I am responsible.'"
+options = [
+  { text = "Trust the model output and skip verification" },
+  { text = "AI assists and gives better information faster, but a named engineer verifies against physics and code and remains accountable", correct = true },
+  { text = "The AI holds the professional responsibility" },
+  { text = "Verification is optional if confidence is high" },
+]

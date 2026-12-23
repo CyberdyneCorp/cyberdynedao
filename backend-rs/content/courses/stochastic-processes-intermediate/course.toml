@@ -1,0 +1,314 @@
+title = "Random & Stochastic Processes — Intermediate"
+description = "The core theory of stationary processes: strict vs wide-sense stationarity, autocorrelation and autocovariance, power spectral density and the Wiener-Khinchin theorem, how LTI systems shape random inputs, Gaussian processes, and ergodicity linking time and ensemble averages. With autocorrelation and PSD plots and system block diagrams."
+level = "Intermediate"
+
+[[lessons]]
+title = "Stationarity: strict & wide-sense"
+type = "text"
+duration = "11 min"
+body = "00-stationarity-strict-wide-sense.md"
+
+[[lessons]]
+title = "Quiz: Stationarity: strict & wide-sense"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What two conditions define a wide-sense stationary (WSS) process?"
+explanation = "WSS requires a constant mean and R_X depending only on the lag τ = t2 - t1."
+options = [
+  { text = "All joint distributions are shift-invariant" },
+  { text = "Constant mean and an autocorrelation depending only on the lag τ", correct = true },
+  { text = "Zero mean and zero variance" },
+  { text = "A Gaussian marginal at every time" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the relationship between strict-sense (SSS) and wide-sense (WSS) stationarity?"
+explanation = "SSS implies WSS; for Gaussian processes the two notions coincide."
+options = [
+  { text = "WSS implies SSS in general" },
+  { text = "SSS implies WSS; the converse holds for Gaussian processes", correct = true },
+  { text = "They are always equivalent" },
+  { text = "Neither implies the other" },
+]
+
+[[lessons.quiz]]
+prompt = "A process whose mean grows as 0.3t is:"
+explanation = "A time-varying mean violates the constant-mean condition for WSS."
+options = [
+  { text = "Wide-sense stationary" },
+  { text = "Non-stationary, because its mean is not constant", correct = true },
+  { text = "Strict-sense stationary" },
+  { text = "Ergodic by definition" },
+]
+
+[[lessons]]
+title = "Autocorrelation & autocovariance"
+type = "text"
+duration = "11 min"
+body = "02-autocorrelation-autocovariance.md"
+
+[[lessons]]
+title = "Quiz: Autocorrelation & autocovariance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does R_X(0) represent for a WSS process?"
+explanation = "R_X(0) = E[X^2(t)] is the average power and the maximum of the autocorrelation."
+options = [
+  { text = "The mean of the process" },
+  { text = "The average power E[X^2(t)]", correct = true },
+  { text = "Always zero" },
+  { text = "The bandwidth" },
+]
+
+[[lessons.quiz]]
+prompt = "Which symmetry does the autocorrelation of a real WSS process have?"
+explanation = "Autocorrelation of a real process is an even function of the lag."
+options = [
+  { text = "Odd: R_X(-τ) = -R_X(τ)" },
+  { text = "Even: R_X(-τ) = R_X(τ)", correct = true },
+  { text = "It is periodic with period τ" },
+  { text = "It has no particular symmetry" },
+]
+
+[[lessons.quiz]]
+prompt = "How does autocovariance relate to autocorrelation?"
+explanation = "Autocovariance subtracts the squared mean: C_X(τ) = R_X(τ) - μ_X^2."
+options = [
+  { text = "C_X(τ) = R_X(τ) + μ_X^2" },
+  { text = "C_X(τ) = R_X(τ) - μ_X^2", correct = true },
+  { text = "C_X(τ) = R_X(τ) · μ_X" },
+  { text = "They are identical for all processes" },
+]
+
+[[lessons]]
+title = "Power spectral density & Wiener-Khinchin"
+type = "text"
+duration = "12 min"
+body = "04-power-spectral-density-wiener-khinchin.md"
+
+[[lessons]]
+title = "Quiz: Power spectral density & Wiener-Khinchin"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Wiener-Khinchin theorem state?"
+explanation = "S_X(f) is the Fourier transform of R_X(τ), and vice versa."
+options = [
+  { text = "The PSD is the derivative of the autocorrelation" },
+  { text = "The PSD is the Fourier transform of the autocorrelation", correct = true },
+  { text = "The autocorrelation is the square of the PSD" },
+  { text = "The PSD equals the mean of the process" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the total average power obtained from the PSD?"
+explanation = "Total power E[X^2] = R_X(0) = ∫ S_X(f) df, the area under the PSD."
+options = [
+  { text = "It is the peak value of S_X(f)" },
+  { text = "It is the area under S_X(f) over all frequencies", correct = true },
+  { text = "It is S_X(0)" },
+  { text = "It is the slope of S_X(f) at the origin" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the PSD of white noise?"
+explanation = "White noise has a flat PSD, N0/2, constant across all frequencies."
+options = [
+  { text = "A narrow spike at f = 0" },
+  { text = "Flat (constant) over all frequencies", correct = true },
+  { text = "A Lorentzian low-pass shape" },
+  { text = "Zero everywhere" },
+]
+
+[[lessons]]
+title = "LTI systems with random inputs"
+type = "text"
+duration = "11 min"
+body = "06-lti-systems-with-random-inputs.md"
+
+[[lessons]]
+title = "Quiz: LTI systems with random inputs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does an LTI system transform the input PSD?"
+explanation = "The output PSD is the input PSD scaled by the squared magnitude response."
+options = [
+  { text = "S_Y(f) = H(f)·S_X(f)" },
+  { text = "S_Y(f) = |H(f)|^2·S_X(f)", correct = true },
+  { text = "S_Y(f) = S_X(f) + |H(f)|^2" },
+  { text = "S_Y(f) = S_X(f)/H(f)" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the mean of the output relate to the input mean for an LTI system?"
+explanation = "The output mean is the input mean scaled by the DC gain H(0)."
+options = [
+  { text = "μ_Y = μ_X · H(0), the DC gain", correct = true },
+  { text = "μ_Y = μ_X always" },
+  { text = "μ_Y = 0 for any LTI system" },
+  { text = "μ_Y = |H(0)|^2 · μ_X" },
+]
+
+[[lessons.quiz]]
+prompt = "Feeding white noise into a low-pass filter produces an output whose spectrum:"
+explanation = "S_Y(f) = |H(f)|^2 (N0/2), so the output spectrum follows the filter shape."
+options = [
+  { text = "Stays flat" },
+  { text = "Takes the shape of |H(f)|^2", correct = true },
+  { text = "Becomes a single impulse" },
+  { text = "Has negative regions" },
+]
+
+[[lessons]]
+title = "Gaussian processes"
+type = "text"
+duration = "11 min"
+body = "08-gaussian-processes.md"
+
+[[lessons]]
+title = "Quiz: Gaussian processes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A Gaussian process is completely specified by:"
+explanation = "Jointly Gaussian statistics depend only on the mean and covariance structure."
+options = [
+  { text = "Its mean and autocorrelation (covariance) functions", correct = true },
+  { text = "Its skewness and kurtosis" },
+  { text = "Its peak value alone" },
+  { text = "Its bandwidth only" },
+]
+
+[[lessons.quiz]]
+prompt = "For a Gaussian process, what does WSS imply?"
+explanation = "For Gaussian processes WSS and SSS coincide."
+options = [
+  { text = "Nothing beyond constant mean" },
+  { text = "It is also strict-sense stationary", correct = true },
+  { text = "It must be white" },
+  { text = "It cannot be ergodic" },
+]
+
+[[lessons.quiz]]
+prompt = "For jointly Gaussian variables, uncorrelated implies:"
+explanation = "For jointly Gaussian RVs, zero correlation does imply independence."
+options = [
+  { text = "Nothing in particular" },
+  { text = "Independent", correct = true },
+  { text = "Identically distributed" },
+  { text = "Equal means" },
+]
+
+[[lessons]]
+title = "Ergodicity & time averages"
+type = "text"
+duration = "10 min"
+body = "10-ergodicity-time-averages.md"
+
+[[lessons]]
+title = "Quiz: Ergodicity & time averages"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does ergodicity allow you to do in practice?"
+explanation = "Ergodicity lets a single long recording's time average stand in for the ensemble average."
+options = [
+  { text = "Ignore the noise entirely" },
+  { text = "Replace ensemble averages with time averages of one sample path", correct = true },
+  { text = "Treat any process as Gaussian" },
+  { text = "Remove the need for a PSD" },
+]
+
+[[lessons.quiz]]
+prompt = "What condition typically supports ergodicity?"
+explanation = "Ergodicity needs mixing: the autocovariance must decay to zero with lag."
+options = [
+  { text = "The mean must be zero" },
+  { text = "Distant samples must decorrelate, C_X(τ) → 0 as τ → ∞", correct = true },
+  { text = "The process must be periodic" },
+  { text = "The variance must be infinite" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a process with a random-but-fixed DC offset per realization non-ergodic in the mean?"
+explanation = "Each realization keeps its own offset, so time averages differ from the ensemble mean."
+options = [
+  { text = "Because it has no variance" },
+  { text = "Each path's time average reports its own offset, never the ensemble mean", correct = true },
+  { text = "Because its PSD is flat" },
+  { text = "Because it is Gaussian" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which is the practical (second-order) definition of stationarity?"
+explanation = "WSS — constant mean and R_X(τ) depending only on lag — is the workhorse condition."
+options = [
+  { text = "Strict-sense stationarity" },
+  { text = "Wide-sense stationarity: constant mean and lag-only autocorrelation", correct = true },
+  { text = "Ergodicity" },
+  { text = "Whiteness" },
+]
+
+[[lessons.quiz]]
+prompt = "R_X(0) for a WSS process equals:"
+explanation = "Zero-lag autocorrelation is the average power."
+options = [
+  { text = "The mean" },
+  { text = "The average power E[X^2]", correct = true },
+  { text = "Zero" },
+  { text = "The bandwidth" },
+]
+
+[[lessons.quiz]]
+prompt = "The power spectral density is obtained from the autocorrelation by:"
+explanation = "Wiener-Khinchin: PSD is the Fourier transform of the autocorrelation."
+options = [
+  { text = "Differentiation" },
+  { text = "The Fourier transform (Wiener-Khinchin)", correct = true },
+  { text = "Squaring" },
+  { text = "Integration over time" },
+]
+
+[[lessons.quiz]]
+prompt = "The single most useful LTI-with-noise formula is:"
+explanation = "An LTI system shapes the input PSD by its squared magnitude response."
+options = [
+  { text = "S_Y(f) = |H(f)|^2 S_X(f)", correct = true },
+  { text = "S_Y(f) = H(f) + S_X(f)" },
+  { text = "R_Y(τ) = R_X(τ)" },
+  { text = "μ_Y = 0" },
+]
+
+[[lessons.quiz]]
+prompt = "A key property unique to Gaussian processes is that:"
+explanation = "For Gaussian processes uncorrelated means independent and WSS coincides with SSS."
+options = [
+  { text = "They are never stationary" },
+  { text = "Uncorrelated implies independent, and WSS implies SSS", correct = true },
+  { text = "They cannot pass through LTI systems" },
+  { text = "Their PSD is always flat" },
+]
+
+[[lessons.quiz]]
+prompt = "Ergodicity is important because it lets you:"
+explanation = "Ergodicity bridges theory and measurement: one recording's time average matches the ensemble."
+options = [
+  { text = "Avoid measuring anything" },
+  { text = "Estimate ensemble statistics from a single long sample path", correct = true },
+  { text = "Make any process Gaussian" },
+  { text = "Eliminate the standard error" },
+]

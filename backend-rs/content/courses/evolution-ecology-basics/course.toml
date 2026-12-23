@@ -1,0 +1,273 @@
+title = "Evolution & Ecology — Basics"
+description = "The core logic of evolution: where heritable variation comes from, how natural selection acts on it, the four forces of evolutionary change, the evidence for common descent, and the ecological stage on which it all plays out. Built on real biological detail with interactive plots and process diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "Variation: the raw material of evolution"
+type = "text"
+duration = "10 min"
+body = "00-variation-the-raw-material-of-evolution.md"
+
+[[lessons]]
+title = "Quiz: Variation: the raw material of evolution"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What kind of variation can evolution act on over the long term?"
+explanation = "Only the genetic component of variation is transmitted to offspring."
+options = [
+  { text = "Heritable (genetic) variation", correct = true },
+  { text = "Purely environmental variation" },
+  { text = "Variation acquired during an individual's lifetime and not in DNA" },
+  { text = "Random measurement error" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the ultimate source of new alleles?"
+explanation = "Recombination and gene flow rearrange or import existing alleles; mutation creates new ones."
+options = [
+  { text = "Mutation", correct = true },
+  { text = "Recombination alone" },
+  { text = "Gene flow alone" },
+  { text = "Natural selection" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are many quantitative traits roughly normally distributed?"
+explanation = "Polygenic traits with environmental input sum to an approximately normal distribution."
+options = [
+  { text = "They are controlled by many genes plus environment", correct = true },
+  { text = "They are controlled by a single gene" },
+  { text = "They are not heritable at all" },
+  { text = "Selection forces a normal distribution" },
+]
+
+[[lessons]]
+title = "Natural selection and adaptation"
+type = "text"
+duration = "11 min"
+body = "02-natural-selection-and-adaptation.md"
+
+[[lessons]]
+title = "Quiz: Natural selection and adaptation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Fitness in evolutionary biology refers to:"
+explanation = "Fitness is reproductive success, not athletic fitness."
+options = [
+  { text = "Expected number of surviving, reproducing offspring", correct = true },
+  { text = "Physical strength of an individual" },
+  { text = "Body size relative to others" },
+  { text = "Lifespan only" },
+]
+
+[[lessons.quiz]]
+prompt = "Which mode of selection favours the population mean and reduces variance?"
+explanation = "Stabilizing selection favours intermediate phenotypes, e.g. human birth weight."
+options = [
+  { text = "Stabilizing selection", correct = true },
+  { text = "Directional selection" },
+  { text = "Disruptive selection" },
+  { text = "Random drift" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is natural selection said to lack foresight?"
+explanation = "Selection is constrained by history and produces 'good enough' solutions."
+options = [
+  { text = "It acts only on currently available variation, not future needs", correct = true },
+  { text = "It plans adaptations in advance" },
+  { text = "It always produces perfect designs" },
+  { text = "It works independently of the environment" },
+]
+
+[[lessons]]
+title = "The four forces of evolution"
+type = "text"
+duration = "12 min"
+body = "04-the-four-forces-of-evolution.md"
+
+[[lessons]]
+title = "Quiz: The four forces of evolution"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Mechanically, evolution is defined as:"
+explanation = "Evolution at the population level is allele-frequency change over generations."
+options = [
+  { text = "Change in allele frequencies across generations", correct = true },
+  { text = "Change in an individual's phenotype during life" },
+  { text = "The appearance of new species only" },
+  { text = "Improvement toward a goal" },
+]
+
+[[lessons.quiz]]
+prompt = "Genetic drift is strongest in:"
+explanation = "Drift strength scales with 1/N, so it dominates when N is small."
+options = [
+  { text = "Small populations", correct = true },
+  { text = "Large populations" },
+  { text = "Populations with high gene flow" },
+  { text = "Populations under strong selection" },
+]
+
+[[lessons.quiz]]
+prompt = "Which force homogenizes gene pools and opposes divergence?"
+explanation = "Migration mixes alleles among populations, reducing differences between them."
+options = [
+  { text = "Gene flow (migration)", correct = true },
+  { text = "Mutation" },
+  { text = "Genetic drift" },
+  { text = "Disruptive selection" },
+]
+
+[[lessons]]
+title = "Evidence for common descent"
+type = "text"
+duration = "11 min"
+body = "06-evidence-for-common-descent.md"
+
+[[lessons]]
+title = "Quiz: Evidence for common descent"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Homologous structures (human arm, bat wing, whale flipper) indicate:"
+explanation = "Homology is similarity due to common descent, unlike analogy from convergence."
+options = [
+  { text = "Shared ancestry with the same underlying bones", correct = true },
+  { text = "Convergent evolution from unrelated ancestors" },
+  { text = "Identical function with no shared origin" },
+  { text = "Random similarity" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is the strongest molecular evidence for common descent?"
+explanation = "A shared genetic code points to a common ancestor of cellular life."
+options = [
+  { text = "The near-universal genetic code shared across life", correct = true },
+  { text = "All species having the same number of chromosomes" },
+  { text = "Identical body plans across all animals" },
+  { text = "The fossil record alone" },
+]
+
+[[lessons.quiz]]
+prompt = "How does sequence identity between species typically change with divergence time?"
+explanation = "More distantly related species share fewer identical residues."
+options = [
+  { text = "It decreases as substitutions accumulate", correct = true },
+  { text = "It increases over time" },
+  { text = "It stays exactly constant" },
+  { text = "It is unrelated to time" },
+]
+
+[[lessons]]
+title = "Ecology: the stage for selection"
+type = "text"
+duration = "11 min"
+body = "08-ecology-the-stage-for-selection.md"
+
+[[lessons]]
+title = "Quiz: Ecology: the stage for selection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A population is best defined as:"
+explanation = "A population is one species; a community is many interacting species."
+options = [
+  { text = "Individuals of the same species in a given area", correct = true },
+  { text = "All species in a region" },
+  { text = "A single organism" },
+  { text = "Community plus abiotic environment" },
+]
+
+[[lessons.quiz]]
+prompt = "A mutualistic interaction has which effect on the two partners?"
+explanation = "Mutualism is +/+, e.g. pollinators and flowers."
+options = [
+  { text = "Benefit to both (+/+)", correct = true },
+  { text = "Harm to both (-/-)" },
+  { text = "Benefit to one, harm to the other (+/-)" },
+  { text = "Benefit to one, no effect on the other (+/0)" },
+]
+
+[[lessons.quiz]]
+prompt = "What does carrying capacity (K) represent?"
+explanation = "Logistic growth slows and levels off as the population approaches K."
+options = [
+  { text = "The maximum population size an environment can sustain", correct = true },
+  { text = "The intrinsic growth rate" },
+  { text = "The mutation rate" },
+  { text = "The minimum viable population" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which combination is required for natural selection to occur?"
+explanation = "Darwin's conditions: heritable variation, struggle for existence, and fitness differences."
+options = [
+  { text = "Heritable variation, differential fitness, and overproduction", correct = true },
+  { text = "Identical individuals and unlimited resources" },
+  { text = "Only environmental variation" },
+  { text = "Random mating and infinite population size" },
+]
+
+[[lessons.quiz]]
+prompt = "An allele increases in frequency purely by random chance in a small population. This is:"
+explanation = "Random change from finite sampling is drift, strongest when N is small."
+options = [
+  { text = "Genetic drift", correct = true },
+  { text = "Natural selection" },
+  { text = "Gene flow" },
+  { text = "Directional mutation" },
+]
+
+[[lessons.quiz]]
+prompt = "Insect wings and bird wings perform the same function but evolved independently. They are:"
+explanation = "Similar function without shared ancestry is analogy from convergent selection."
+options = [
+  { text = "Analogous structures (convergent evolution)", correct = true },
+  { text = "Homologous structures" },
+  { text = "Vestigial structures" },
+  { text = "Evidence against evolution" },
+]
+
+[[lessons.quiz]]
+prompt = "Which selection mode would tend to split one population toward two extremes?"
+explanation = "Disruptive selection favours both extremes over the mean."
+options = [
+  { text = "Disruptive selection", correct = true },
+  { text = "Stabilizing selection" },
+  { text = "Purifying selection" },
+  { text = "No selection" },
+]
+
+[[lessons.quiz]]
+prompt = "The ecological niche of an organism is:"
+explanation = "A niche is the multidimensional set of resources and conditions an organism exploits."
+options = [
+  { text = "The set of resources and conditions it uses and tolerates", correct = true },
+  { text = "Only its physical location" },
+  { text = "Its number of offspring" },
+  { text = "Its DNA sequence" },
+]
+
+[[lessons.quiz]]
+prompt = "Heterozygote frequency 2pq is maximized when:"
+explanation = "2pq peaks at 0.5 when both alleles are at frequency 0.5."
+options = [
+  { text = "p = q = 0.5", correct = true },
+  { text = "p is close to 1" },
+  { text = "q is close to 0" },
+  { text = "p = 0.9" },
+]

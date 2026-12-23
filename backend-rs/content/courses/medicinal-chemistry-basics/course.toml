@@ -1,0 +1,314 @@
+title = "Medicinal Chemistry — Basics"
+description = "The foundations of drug design: what medicinal chemistry is and the discovery pipeline, drug-likeness rules (Lipinski, Veber), the functional groups and physicochemical properties that govern behaviour, how drugs bind their targets, and the basics of dose, potency and the therapeutic window. Interactive plots and pathway diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "What is medicinal chemistry?"
+type = "text"
+duration = "11 min"
+body = "00-what-is-medicinal-chemistry.md"
+
+[[lessons]]
+title = "Quiz: What is medicinal chemistry?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Medicinal chemistry sits at the intersection of organic chemistry with which fields?"
+explanation = "It blends synthesis, pharmacology and structural insight to design drugs."
+options = [
+  { text = "pharmacology and structural biology", correct = true },
+  { text = "astronomy and geology" },
+  { text = "economics and law" },
+  { text = "civil engineering and acoustics" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how long does it take to bring a drug from idea to approval?"
+explanation = "The full discovery and development pipeline typically spans 10 to 15 years."
+options = [
+  { text = "about 10 to 15 years", correct = true },
+  { text = "a few weeks" },
+  { text = "about 6 months" },
+  { text = "about 2 years" },
+]
+
+[[lessons.quiz]]
+prompt = "Which step comes first in the typical discovery pipeline?"
+explanation = "The funnel runs target ID, hit discovery, hit-to-lead, lead optimization, then development."
+options = [
+  { text = "target identification", correct = true },
+  { text = "clinical phase III" },
+  { text = "regulatory approval" },
+  { text = "lead optimization" },
+]
+
+[[lessons]]
+title = "Drug-likeness and the Rule of Five"
+type = "text"
+duration = "12 min"
+body = "02-drug-likeness-and-the-rule-of-five.md"
+
+[[lessons]]
+title = "Quiz: Drug-likeness and the Rule of Five"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Lipinski's Rule of Five flags poor oral absorption when how many limits are violated?"
+explanation = "Two or more violations predict likely absorption/permeability problems."
+options = [
+  { text = "two or more", correct = true },
+  { text = "any single one" },
+  { text = "all four" },
+  { text = "at least three" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is NOT one of Lipinski's four parameters?"
+explanation = "The four are MW, cLogP, H-bond donors and acceptors; stereocenters are not counted."
+options = [
+  { text = "number of stereocenters", correct = true },
+  { text = "molecular weight <= 500" },
+  { text = "cLogP <= 5" },
+  { text = "hydrogen-bond donors <= 5" },
+]
+
+[[lessons.quiz]]
+prompt = "How does membrane permeability typically vary with lipophilicity (logP)?"
+explanation = "Too low logP cannot cross membranes; too high is insoluble, so there is an optimum."
+options = [
+  { text = "it rises to an optimum then falls (parabolic)", correct = true },
+  { text = "it increases without limit" },
+  { text = "it is independent of logP" },
+  { text = "it always decreases" },
+]
+
+[[lessons]]
+title = "Functional groups in drug molecules"
+type = "text"
+duration = "12 min"
+body = "04-functional-groups-in-drug-molecules.md"
+
+[[lessons]]
+title = "Quiz: Functional groups in drug molecules"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A basic amine in a drug commonly improves binding by forming what with acidic residues?"
+explanation = "Protonated amines form ionic salt bridges with Asp/Glu carboxylates."
+options = [
+  { text = "salt bridges", correct = true },
+  { text = "covalent C-C bonds" },
+  { text = "metallic bonds" },
+  { text = "disulfide bonds" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is fluorine so widely used in drug molecules?"
+explanation = "Small electron-withdrawing fluorine adjusts logP, lowers nearby pKa and blocks oxidation."
+options = [
+  { text = "it tunes lipophilicity and blocks metabolism at that site", correct = true },
+  { text = "it always increases molecular weight dramatically" },
+  { text = "it makes molecules radioactive" },
+  { text = "it removes all hydrogen bonding" },
+]
+
+[[lessons.quiz]]
+prompt = "Which group lowers passive permeability when it ionizes to its anion?"
+explanation = "An ionized carboxylate carries charge, hindering passive membrane crossing."
+options = [
+  { text = "carboxylic acid", correct = true },
+  { text = "aromatic ring" },
+  { text = "methyl group" },
+  { text = "ether" },
+]
+
+[[lessons]]
+title = "Physicochemical properties: pKa, logP and solubility"
+type = "text"
+duration = "13 min"
+body = "06-physicochemical-properties-pka-logp-and-solubility.md"
+
+[[lessons]]
+title = "Quiz: Physicochemical properties: pKa, logP and solubility"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The pKa of a drug determines its:"
+explanation = "pKa with Henderson-Hasselbalch fixes the ratio of ionized to neutral species."
+options = [
+  { text = "ionization state at a given pH", correct = true },
+  { text = "molecular weight" },
+  { text = "number of rings" },
+  { text = "color" },
+]
+
+[[lessons.quiz]]
+prompt = "What does logD account for that logP does not?"
+explanation = "logD is the distribution of all species at a given pH; logP is only the neutral form."
+options = [
+  { text = "ionization of the drug at a specified pH", correct = true },
+  { text = "molecular weight" },
+  { text = "the number of chiral centers" },
+  { text = "the melting point" },
+]
+
+[[lessons.quiz]]
+prompt = "Aqueous solubility generally does what as lipophilicity rises?"
+explanation = "Higher lipophilicity usually lowers aqueous solubility, the central optimization tension."
+options = [
+  { text = "falls", correct = true },
+  { text = "rises sharply" },
+  { text = "stays constant" },
+  { text = "becomes infinite" },
+]
+
+[[lessons]]
+title = "How drugs bind their targets"
+type = "text"
+duration = "12 min"
+body = "08-how-drugs-bind-their-targets.md"
+
+[[lessons]]
+title = "Quiz: How drugs bind their targets"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A lower dissociation constant Kd means:"
+explanation = "Kd is inverse to affinity: lower Kd, tighter the complex."
+options = [
+  { text = "tighter binding to the target", correct = true },
+  { text = "weaker binding" },
+  { text = "no binding at all" },
+  { text = "faster metabolism" },
+]
+
+[[lessons.quiz]]
+prompt = "Which force is directional and decisive for binding specificity?"
+explanation = "Directional hydrogen bonds confer specificity in molecular recognition."
+options = [
+  { text = "hydrogen bonds", correct = true },
+  { text = "gravitational attraction" },
+  { text = "nuclear forces" },
+  { text = "magnetic dipole coupling" },
+]
+
+[[lessons.quiz]]
+prompt = "Receptor occupancy versus ligand concentration follows what shape?"
+explanation = "Occupancy = L/(L+Kd) saturates as concentration rises."
+options = [
+  { text = "a saturable (hyperbolic) binding isotherm", correct = true },
+  { text = "a straight line through the origin" },
+  { text = "a parabola opening downward" },
+  { text = "a step function" },
+]
+
+[[lessons]]
+title = "Dose, potency and the therapeutic window"
+type = "text"
+duration = "12 min"
+body = "10-dose-potency-and-the-therapeutic-window.md"
+
+[[lessons]]
+title = "Quiz: Dose, potency and the therapeutic window"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "EC50 (or IC50) measures a drug's:"
+explanation = "EC50 is the concentration giving half-maximal effect, i.e. potency."
+options = [
+  { text = "potency", correct = true },
+  { text = "maximal efficacy" },
+  { text = "molecular weight" },
+  { text = "solubility" },
+]
+
+[[lessons.quiz]]
+prompt = "The therapeutic index is defined as:"
+explanation = "TI = toxic dose 50 / effective dose 50; larger is safer."
+options = [
+  { text = "TD50 / ED50", correct = true },
+  { text = "ED50 / TD50" },
+  { text = "EC50 times Emax" },
+  { text = "logP minus pKa" },
+]
+
+[[lessons.quiz]]
+prompt = "A partial agonist differs from a full agonist in that it:"
+explanation = "A partial agonist cannot reach full Emax even at saturating dose."
+options = [
+  { text = "plateaus below the maximal effect (lower Emax)", correct = true },
+  { text = "produces no effect at all" },
+  { text = "always has lower EC50" },
+  { text = "binds covalently" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the goal of medicinal chemistry?"
+explanation = "It designs drug molecules balancing synthesis, potency and drug-likeness."
+options = [
+  { text = "design and optimize molecules that modulate a biological target", correct = true },
+  { text = "study only the geology of minerals" },
+  { text = "build mechanical engines" },
+  { text = "forecast the weather" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is part of Veber's rules for good oral bioavailability?"
+explanation = "Veber adds rotatable-bond and polar-surface-area limits to drug-likeness."
+options = [
+  { text = "rotatable bonds <= 10 and PSA <= 140", correct = true },
+  { text = "molecular weight >= 1000" },
+  { text = "at least five stereocenters" },
+  { text = "logP exactly equal to 7" },
+]
+
+[[lessons.quiz]]
+prompt = "Henderson-Hasselbalch relates pH, pKa and the ratio of:"
+explanation = "It predicts the ionization ratio of a weak acid or base at a given pH."
+options = [
+  { text = "ionized to neutral species", correct = true },
+  { text = "solvent to solute mass" },
+  { text = "donors to acceptors" },
+  { text = "potency to efficacy" },
+]
+
+[[lessons.quiz]]
+prompt = "The hydrophobic effect contributes to binding mainly by:"
+explanation = "Burying nonpolar surface releases structured water, a favorable entropy gain."
+options = [
+  { text = "releasing ordered water when greasy surfaces are buried", correct = true },
+  { text = "forming covalent bonds" },
+  { text = "ionizing the ligand" },
+  { text = "increasing molecular weight" },
+]
+
+[[lessons.quiz]]
+prompt = "About how much affinity gain corresponds to ~1.4 kcal/mol at room temperature?"
+explanation = "dG = RT ln Kd, so ~1.4 kcal/mol changes Kd about tenfold."
+options = [
+  { text = "roughly tenfold tighter binding", correct = true },
+  { text = "no change in binding" },
+  { text = "a hundredfold weaker binding" },
+  { text = "exactly double the molecular weight" },
+]
+
+[[lessons.quiz]]
+prompt = "A drug with a larger therapeutic index is generally:"
+explanation = "A larger TI means a wider gap between effective and toxic doses."
+options = [
+  { text = "safer, with a wider window between effective and toxic doses", correct = true },
+  { text = "more toxic" },
+  { text = "less potent by definition" },
+  { text = "impossible to formulate" },
+]

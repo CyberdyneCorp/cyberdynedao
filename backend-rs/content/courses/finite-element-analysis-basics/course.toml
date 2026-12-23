@@ -1,0 +1,314 @@
+title = "Finite Element Analysis — Basics"
+description = "The intuition and fundamentals of the finite element method: why we discretise a continuous body, the idea of interpolation over elements, the strong versus weak (variational) form of a boundary value problem, the simplest 1D bar element, and how local element equations assemble into a global system. Interactive plots and diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "Why discretise: from continuum to elements"
+type = "text"
+duration = "10 min"
+body = "00-why-discretise-from-continuum-to-elements.md"
+
+[[lessons]]
+title = "Quiz: Why discretise: from continuum to elements"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The finite element method replaces a continuous body with:"
+explanation = "FEM discretises the domain into elements connected at nodes."
+options = [
+  { text = "a mesh of small elements joined at nodes", correct = true },
+  { text = "a single large element" },
+  { text = "an exact closed-form solution" },
+  { text = "a random cloud of points with no connectivity" },
+]
+
+[[lessons.quiz]]
+prompt = "As the mesh is refined with more, smaller elements, the discretisation error generally:"
+explanation = "Smaller elements track the true field better, lowering error (at higher cost)."
+options = [
+  { text = "decreases", correct = true },
+  { text = "increases" },
+  { text = "stays exactly the same" },
+  { text = "becomes negative" },
+]
+
+[[lessons.quiz]]
+prompt = "FEM is needed because most real engineering PDEs:"
+explanation = "On realistic geometry analytical solutions usually do not exist, so we discretise."
+options = [
+  { text = "have no closed-form solution on complex geometry", correct = true },
+  { text = "are always linear and trivial" },
+  { text = "can only be solved by hand" },
+  { text = "never have boundary conditions" },
+]
+
+[[lessons]]
+title = "Nodes, elements and interpolation"
+type = "text"
+duration = "11 min"
+body = "02-nodes-elements-and-interpolation.md"
+
+[[lessons]]
+title = "Quiz: Nodes, elements and interpolation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Inside an element the field is approximated as:"
+explanation = "u(x) = sum N_i(x) u_i interpolates the nodal values."
+options = [
+  { text = "a weighted sum of nodal values using shape functions", correct = true },
+  { text = "a single constant equal to the average load" },
+  { text = "the exact analytical solution" },
+  { text = "the determinant of the stiffness matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "The Kronecker-delta property of a shape function N_i means it equals:"
+explanation = "N_i is 1 at node i and 0 at all other nodes."
+options = [
+  { text = "1 at its own node and 0 at every other node", correct = true },
+  { text = "0 everywhere" },
+  { text = "1 everywhere" },
+  { text = "the nodal force at node i" },
+]
+
+[[lessons.quiz]]
+prompt = "For a 2-node linear bar element, the strain inside the element is:"
+explanation = "Linear interpolation gives a constant derivative, hence constant strain."
+options = [
+  { text = "constant", correct = true },
+  { text = "quadratic in x" },
+  { text = "cubic in x" },
+  { text = "discontinuous at the centre" },
+]
+
+[[lessons]]
+title = "Strong form vs weak form"
+type = "text"
+duration = "12 min"
+body = "04-strong-form-vs-weak-form.md"
+
+[[lessons]]
+title = "Quiz: Strong form vs weak form"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The weak (variational) form is obtained from the strong form by:"
+explanation = "Weighting and integration by parts produce the weak form and lower smoothness needs."
+options = [
+  { text = "multiplying by a test function, integrating and integrating by parts", correct = true },
+  { text = "differentiating twice more" },
+  { text = "ignoring the boundary conditions" },
+  { text = "setting all derivatives to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "An advantage of the weak form is that it:"
+explanation = "Integration by parts moves a derivative onto the test function, so u can be less smooth."
+options = [
+  { text = "requires less smoothness of the solution u", correct = true },
+  { text = "requires u to be infinitely differentiable" },
+  { text = "eliminates the need for a mesh" },
+  { text = "removes all boundary conditions" },
+]
+
+[[lessons.quiz]]
+prompt = "Essential (Dirichlet) boundary conditions in FEM prescribe the:"
+explanation = "Dirichlet conditions fix the field value; Neumann conditions fix the flux/force."
+options = [
+  { text = "value of the field, e.g. displacement", correct = true },
+  { text = "applied flux or force only" },
+  { text = "number of Gauss points" },
+  { text = "element aspect ratio" },
+]
+
+[[lessons]]
+title = "The 1D bar element"
+type = "text"
+duration = "12 min"
+body = "06-the-1d-bar-element.md"
+
+[[lessons]]
+title = "Quiz: The 1D bar element"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The 1D bar element stiffness matrix is proportional to:"
+explanation = "k = (EA/L) [[1,-1],[-1,1]]; it behaves like a spring of stiffness EA/L."
+options = [
+  { text = "EA/L", correct = true },
+  { text = "L/(EA)" },
+  { text = "EA*L" },
+  { text = "E/(A*L)" },
+]
+
+[[lessons.quiz]]
+prompt = "An unconstrained bar element stiffness matrix is:"
+explanation = "Without boundary conditions the bar can translate freely, so K is singular."
+options = [
+  { text = "singular, because rigid-body translation is possible", correct = true },
+  { text = "always invertible" },
+  { text = "non-symmetric" },
+  { text = "negative definite" },
+]
+
+[[lessons.quiz]]
+prompt = "The bar element behaves physically like a:"
+explanation = "Its force-elongation law F = (EA/L) delta is that of a linear spring."
+options = [
+  { text = "linear spring", correct = true },
+  { text = "rigid body" },
+  { text = "damper" },
+  { text = "point mass" },
+]
+
+[[lessons]]
+title = "Assembly into a global system"
+type = "text"
+duration = "11 min"
+body = "08-assembly-into-a-global-system.md"
+
+[[lessons]]
+title = "Quiz: Assembly into a global system"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Assembly builds the global stiffness matrix by:"
+explanation = "Element contributions superpose at shared nodes (scatter-add)."
+options = [
+  { text = "scatter-adding each element matrix into global node slots", correct = true },
+  { text = "multiplying all element matrices together" },
+  { text = "inverting each element matrix first" },
+  { text = "discarding shared-node contributions" },
+]
+
+[[lessons.quiz]]
+prompt = "Before applying boundary conditions, the raw global stiffness matrix is:"
+explanation = "Rigid-body motion makes K singular until constraints are applied."
+options = [
+  { text = "singular due to rigid-body modes", correct = true },
+  { text = "always diagonal" },
+  { text = "guaranteed positive definite" },
+  { text = "equal to the identity matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "At a node shared by two elements, the stiffness contributions:"
+explanation = "Overlapping entries from both elements are summed during assembly."
+options = [
+  { text = "add together (superpose)", correct = true },
+  { text = "cancel out" },
+  { text = "are averaged" },
+  { text = "are ignored" },
+]
+
+[[lessons]]
+title = "Where FEM is used: a first workflow"
+type = "text"
+duration = "10 min"
+body = "10-where-fem-is-used-a-first-workflow.md"
+
+[[lessons]]
+title = "Quiz: Where FEM is used: a first workflow"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The standard FEM workflow has three phases:"
+explanation = "Pre-process (mesh/BCs), solve K u = F, then post-process and validate."
+options = [
+  { text = "pre-processing, solution, post-processing", correct = true },
+  { text = "meshing, meshing, meshing" },
+  { text = "guess, check, give up" },
+  { text = "compile, link, run" },
+]
+
+[[lessons.quiz]]
+prompt = "A result from an FEM solver should always be:"
+explanation = "Validation against known checks is mandatory before trusting results."
+options = [
+  { text = "validated against theory, hand calculations or tests", correct = true },
+  { text = "accepted without question" },
+  { text = "reported only as a colour plot" },
+  { text = "multiplied by the factor of safety to fix errors" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of these is a widely used FEM software package?"
+explanation = "ANSYS, Abaqus, COMSOL and CalculiX are common FEM tools."
+options = [
+  { text = "ANSYS", correct = true },
+  { text = "Photoshop" },
+  { text = "Excel macros only" },
+  { text = "a word processor" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "In FEM, the unknown field is represented by values at the:"
+explanation = "Nodal values are interpolated by shape functions over each element."
+options = [
+  { text = "nodes", correct = true },
+  { text = "Gauss weights" },
+  { text = "element centroids only" },
+  { text = "load vector entries" },
+]
+
+[[lessons.quiz]]
+prompt = "Shape functions satisfy the partition-of-unity property, meaning they:"
+explanation = "Summing to 1 lets the element reproduce a constant field exactly."
+options = [
+  { text = "sum to 1 everywhere in the element", correct = true },
+  { text = "sum to 0 everywhere" },
+  { text = "are all equal to each other" },
+  { text = "equal the stiffness matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "The global FEM equation that is solved is:"
+explanation = "Assembled stiffness times nodal unknowns equals the load vector."
+options = [
+  { text = "K u = F", correct = true },
+  { text = "u = K F" },
+  { text = "F = u / K" },
+  { text = "K = u F" },
+]
+
+[[lessons.quiz]]
+prompt = "The weak form is preferred over the strong form because it:"
+explanation = "It lowers the differentiability required of the field, matching FEM functions."
+options = [
+  { text = "needs less smoothness and suits piecewise interpolation", correct = true },
+  { text = "requires infinitely smooth solutions" },
+  { text = "avoids boundary conditions entirely" },
+  { text = "gives no boundary terms at all" },
+]
+
+[[lessons.quiz]]
+prompt = "A 2-node linear bar element produces strain that is:"
+explanation = "Linear displacement gives a constant derivative, so constant strain."
+options = [
+  { text = "constant within the element", correct = true },
+  { text = "always zero" },
+  { text = "cubic" },
+  { text = "infinite at the nodes" },
+]
+
+[[lessons.quiz]]
+prompt = "The raw, unconstrained global stiffness matrix is singular until:"
+explanation = "Applying Dirichlet constraints makes the reduced system solvable."
+options = [
+  { text = "boundary conditions remove rigid-body motion", correct = true },
+  { text = "it is multiplied by the load" },
+  { text = "the mesh is deleted" },
+  { text = "the factor of safety is applied" },
+]

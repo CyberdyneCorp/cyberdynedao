@@ -1,0 +1,273 @@
+title = "Molecular Docking & Virtual Screening — Basics"
+description = "An intuitive introduction to how small molecules bind protein targets and how computers predict that binding. We build from the physics of molecular recognition and the meaning of binding affinity, through the idea of a docking pose and the binding site, to conformational flexibility and a first end-to-end docking run. Interactive plots and pipeline diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "What molecular recognition means"
+type = "text"
+duration = "10 min"
+body = "00-what-molecular-recognition-means.md"
+
+[[lessons]]
+title = "Quiz: What molecular recognition means"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does molecular docking primarily predict?"
+explanation = "Docking predicts the binding pose and a score reflecting binding strength."
+options = [
+  { text = "How a ligand binds a target and how strongly", correct = true },
+  { text = "The protein's amino acid sequence" },
+  { text = "The melting point of a crystal" },
+  { text = "The gene that encodes the protein" },
+]
+
+[[lessons.quiz]]
+prompt = "Which interaction drives non-polar surfaces to associate by releasing ordered water?"
+explanation = "The hydrophobic effect releases structured water into bulk, favouring binding."
+options = [
+  { text = "The hydrophobic effect", correct = true },
+  { text = "A covalent bond" },
+  { text = "Nuclear forces" },
+  { text = "Gravity" },
+]
+
+[[lessons.quiz]]
+prompt = "The refined 'lock and key' picture that allows both partners to adjust is called:"
+explanation = "Induced fit recognises that protein and ligand reshape upon binding."
+options = [
+  { text = "Induced fit", correct = true },
+  { text = "Rigid docking only" },
+  { text = "Covalent capture" },
+  { text = "Denaturation" },
+]
+
+[[lessons]]
+title = "Binding affinity and free energy"
+type = "text"
+duration = "11 min"
+body = "02-binding-affinity-and-free-energy.md"
+
+[[lessons]]
+title = "Quiz: Binding affinity and free energy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A smaller dissociation constant Kd means:"
+explanation = "Kd has units of concentration; smaller Kd means tighter binding."
+options = [
+  { text = "Tighter binding", correct = true },
+  { text = "Weaker binding" },
+  { text = "No binding" },
+  { text = "A larger protein" },
+]
+
+[[lessons.quiz]]
+prompt = "At a ligand concentration equal to Kd, what fraction of protein is occupied?"
+explanation = "By definition, [L] = Kd gives 50 percent occupancy."
+options = [
+  { text = "About half", correct = true },
+  { text = "All of it" },
+  { text = "None of it" },
+  { text = "Exactly 10 percent" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is each tenfold gain in Kd worth only ~1.4 kcal/mol of free energy?"
+explanation = "dG = RT ln Kd, so affinity scales logarithmically with free energy."
+options = [
+  { text = "Because dG depends on the logarithm of Kd", correct = true },
+  { text = "Because energy is unrelated to Kd" },
+  { text = "Because Kd is always 1" },
+  { text = "Because temperature is zero" },
+]
+
+[[lessons]]
+title = "The binding site and the pose"
+type = "text"
+duration = "10 min"
+body = "04-the-binding-site-and-the-pose.md"
+
+[[lessons]]
+title = "Quiz: The binding site and the pose"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A docking 'pose' is best described as:"
+explanation = "A pose is one full placement of the ligand in the pocket."
+options = [
+  { text = "A candidate placement: position, orientation and conformation", correct = true },
+  { text = "The protein's secondary structure" },
+  { text = "A list of gene names" },
+  { text = "The crystal's space group" },
+]
+
+[[lessons.quiz]]
+prompt = "RMSD below which value is the usual threshold for a 'correct' pose?"
+explanation = "A pose within 2 A of the experimental structure is considered correct."
+options = [
+  { text = "2 Angstrom", correct = true },
+  { text = "20 Angstrom" },
+  { text = "2 nanometers" },
+  { text = "200 Angstrom" },
+]
+
+[[lessons.quiz]]
+prompt = "A site elsewhere on the protein than where the natural ligand binds is called:"
+explanation = "Orthosteric = native ligand site; allosteric = a different regulatory site."
+options = [
+  { text = "Allosteric", correct = true },
+  { text = "Orthosteric" },
+  { text = "Cytoplasmic" },
+  { text = "Hydrophilic" },
+]
+
+[[lessons]]
+title = "Conformational flexibility"
+type = "text"
+duration = "11 min"
+body = "06-conformational-flexibility.md"
+
+[[lessons]]
+title = "Quiz: Conformational flexibility"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What adds a torsional degree of freedom to a ligand?"
+explanation = "Rotatable single bonds create dihedral (torsion) degrees of freedom."
+options = [
+  { text = "Each rotatable bond", correct = true },
+  { text = "Each carbon atom" },
+  { text = "Each hydrogen bond" },
+  { text = "Each water molecule" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the number of conformers scale with rotatable bonds n?"
+explanation = "With k states per torsion, conformers grow like k^n."
+options = [
+  { text = "Roughly exponentially (about k^n)", correct = true },
+  { text = "Linearly with n" },
+  { text = "It stays constant" },
+  { text = "It decreases with n" },
+]
+
+[[lessons.quiz]]
+prompt = "Standard modern docking treats the ligand as:"
+explanation = "Flexible-ligand docking samples torsions and is now standard."
+options = [
+  { text = "Flexible (sampling torsions)", correct = true },
+  { text = "Always perfectly rigid" },
+  { text = "A single point" },
+  { text = "A sphere with no shape" },
+]
+
+[[lessons]]
+title = "Your first docking run"
+type = "text"
+duration = "12 min"
+body = "08-your-first-docking-run.md"
+
+[[lessons]]
+title = "Quiz: Your first docking run"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why re-dock a ligand whose bound structure is already known?"
+explanation = "Re-docking checks the method can recover a known pose before trusting it."
+options = [
+  { text = "To validate that the engine reproduces a known binding mode", correct = true },
+  { text = "To synthesise the compound" },
+  { text = "To sequence the protein" },
+  { text = "To measure the protein's mass" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of these is a free, widely used docking engine?"
+explanation = "AutoDock/Vina are free, popular docking engines."
+options = [
+  { text = "AutoDock Vina", correct = true },
+  { text = "BLAST" },
+  { text = "Clustal Omega" },
+  { text = "Gaussian blur" },
+]
+
+[[lessons.quiz]]
+prompt = "A correct first step before docking the receptor is to:"
+explanation = "Receptor preparation includes hydrogens, protonation states and charges."
+options = [
+  { text = "Add hydrogens and assign protonation/charges", correct = true },
+  { text = "Delete the entire active site" },
+  { text = "Translate the sequence to RNA" },
+  { text = "Heat the crystal" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Binding free energy relates to the dissociation constant by:"
+explanation = "Free energy is the logarithm of Kd scaled by RT."
+options = [
+  { text = "dG = RT ln Kd", correct = true },
+  { text = "dG = Kd squared" },
+  { text = "dG = 1 / Kd" },
+  { text = "dG = Kd + RT" },
+]
+
+[[lessons.quiz]]
+prompt = "Which set lists non-covalent binding interactions?"
+explanation = "These non-covalent forces dominate reversible ligand binding."
+options = [
+  { text = "Hydrogen bonds, salt bridges, van der Waals, hydrophobic", correct = true },
+  { text = "Peptide bonds and disulfides only" },
+  { text = "Only covalent bonds" },
+  { text = "Only metallic bonds" },
+]
+
+[[lessons.quiz]]
+prompt = "A pose is judged correct when its RMSD to the crystal pose is:"
+explanation = "The conventional success threshold is 2 A."
+options = [
+  { text = "Below about 2 Angstrom", correct = true },
+  { text = "Above 10 Angstrom" },
+  { text = "Exactly 0 always" },
+  { text = "Any value at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Increasing ligand and receptor flexibility tends to:"
+explanation = "Flexibility improves realism at the cost of a bigger search space."
+options = [
+  { text = "Make the model more realistic but the search larger", correct = true },
+  { text = "Always make docking faster" },
+  { text = "Remove the need for scoring" },
+  { text = "Eliminate all conformers" },
+]
+
+[[lessons.quiz]]
+prompt = "The active site of an enzyme is an example of:"
+explanation = "Docking targets a defined pocket such as an enzyme active site."
+options = [
+  { text = "A binding pocket where docking occurs", correct = true },
+  { text = "A random surface patch ignored by docking" },
+  { text = "The mRNA of the gene" },
+  { text = "A lipid membrane" },
+]
+
+[[lessons.quiz]]
+prompt = "At [ligand] = Kd the protein is approximately:"
+explanation = "Kd is the concentration giving 50 percent occupancy."
+options = [
+  { text = "Half occupied", correct = true },
+  { text = "Fully unoccupied" },
+  { text = "Fully occupied" },
+  { text = "Denatured" },
+]

@@ -1,0 +1,314 @@
+title = "Sequence Analysis & Alignment — Intermediate"
+description = "The core quantitative methods of sequence comparison: dynamic-programming alignment with Needleman-Wunsch (global) and Smith-Waterman (local), substitution matrices (PAM and BLOSUM) and affine gap penalties, heuristic database search with BLAST and its E-value statistics, and multiple sequence alignment with progressive methods. Includes interactive plots of scoring and search statistics."
+level = "Intermediate"
+
+[[lessons]]
+title = "Global alignment with Needleman-Wunsch"
+type = "text"
+duration = "13 min"
+body = "00-global-alignment-with-needleman-wunsch.md"
+
+[[lessons]]
+title = "Quiz: Global alignment with Needleman-Wunsch"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Needleman-Wunsch computes which kind of alignment?"
+explanation = "Needleman-Wunsch aligns two sequences over their full length."
+options = [
+  { text = "A global, end-to-end alignment", correct = true },
+  { text = "A local sub-region alignment" },
+  { text = "A structural superposition" },
+  { text = "A random alignment" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the time complexity of filling the DP matrix for two sequences of length m and n?"
+explanation = "Dynamic programming fills m*n cells."
+options = [
+  { text = "O(mn)", correct = true },
+  { text = "O(2^n)" },
+  { text = "O(log n)" },
+  { text = "O(1)" },
+]
+
+[[lessons.quiz]]
+prompt = "After filling the matrix, how is the alignment recovered?"
+explanation = "Traceback from F(m,n) reconstructs the optimal global alignment."
+options = [
+  { text = "By traceback from the bottom-right corner", correct = true },
+  { text = "By sorting the rows" },
+  { text = "By deleting all gaps" },
+  { text = "By a BLAST search" },
+]
+
+[[lessons]]
+title = "Local alignment with Smith-Waterman"
+type = "text"
+duration = "12 min"
+body = "02-local-alignment-with-smith-waterman.md"
+
+[[lessons]]
+title = "Quiz: Local alignment with Smith-Waterman"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What single change turns global DP into Smith-Waterman local alignment?"
+explanation = "The 0 floor plus traceback from the max cell yields local alignment."
+options = [
+  { text = "Adding a zero option so scores cannot go negative", correct = true },
+  { text = "Removing all gap penalties" },
+  { text = "Doubling the match score" },
+  { text = "Reversing one sequence" },
+]
+
+[[lessons.quiz]]
+prompt = "Where does Smith-Waterman traceback begin?"
+explanation = "Local alignment starts traceback at the matrix maximum."
+options = [
+  { text = "From the maximum-scoring cell", correct = true },
+  { text = "From the bottom-right corner" },
+  { text = "From the top-left corner" },
+  { text = "From a random cell" },
+]
+
+[[lessons.quiz]]
+prompt = "Local alignment is preferred when sequences share:"
+explanation = "It finds the best subsegment, ideal for shared domains."
+options = [
+  { text = "Only a conserved region or domain", correct = true },
+  { text = "Identical full lengths" },
+  { text = "No similarity at all" },
+  { text = "The same name" },
+]
+
+[[lessons]]
+title = "Substitution matrices: PAM and BLOSUM"
+type = "text"
+duration = "13 min"
+body = "04-substitution-matrices-pam-and-blosum.md"
+
+[[lessons]]
+title = "Quiz: Substitution matrices: PAM and BLOSUM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A substitution matrix score s(a,b) is fundamentally a:"
+explanation = "Scores are log-odds of observed over chance frequencies."
+options = [
+  { text = "Log-odds of observed vs expected substitution frequency", correct = true },
+  { text = "Molecular weight difference" },
+  { text = "Count of hydrogen bonds" },
+  { text = "Random value" },
+]
+
+[[lessons.quiz]]
+prompt = "BLOSUM62 is built from blocks at what identity level?"
+explanation = "The number in BLOSUM is the clustering identity threshold."
+options = [
+  { text = "62% identity", correct = true },
+  { text = "250% identity" },
+  { text = "6.2% identity" },
+  { text = "100% identity" },
+]
+
+[[lessons.quiz]]
+prompt = "For PAM and BLOSUM, the numbering runs in opposite directions. Which is true?"
+explanation = "PAM250 is for distant relatives; BLOSUM80 is for close ones."
+options = [
+  { text = "Higher PAM means more divergence; higher BLOSUM means less divergence", correct = true },
+  { text = "Higher numbers always mean more divergence in both" },
+  { text = "The numbers are arbitrary and meaningless" },
+  { text = "Both decrease with divergence" },
+]
+
+[[lessons]]
+title = "Affine gap penalties and gap models"
+type = "text"
+duration = "12 min"
+body = "06-affine-gap-penalties-and-gap-models.md"
+
+[[lessons]]
+title = "Quiz: Affine gap penalties and gap models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The affine gap cost for a gap of length g is:"
+explanation = "Affine cost pays one opening plus per-residue extension."
+options = [
+  { text = "o + e*g (opening plus extension)", correct = true },
+  { text = "o*g only" },
+  { text = "a fixed value independent of g" },
+  { text = "a reward proportional to g" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does biology favour the affine model over a linear one?"
+explanation = "A single long indel is more plausible than many scattered ones."
+options = [
+  { text = "It prefers fewer, longer indels over many short ones", correct = true },
+  { text = "It makes alignments shorter" },
+  { text = "It removes all gaps" },
+  { text = "It rewards mismatches" },
+]
+
+[[lessons.quiz]]
+prompt = "Which algorithm implements affine gaps while keeping O(mn) time?"
+explanation = "Gotoh's algorithm uses match and two gap matrices."
+options = [
+  { text = "Gotoh (three DP matrices)", correct = true },
+  { text = "BLAST" },
+  { text = "Neighbor-joining" },
+  { text = "Gibbs sampling" },
+]
+
+[[lessons]]
+title = "BLAST and E-value statistics"
+type = "text"
+duration = "13 min"
+body = "08-blast-and-e-value-statistics.md"
+
+[[lessons]]
+title = "Quiz: BLAST and E-value statistics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "BLAST speeds up search using which strategy?"
+explanation = "It finds word (k-mer) hits, then extends them into HSPs."
+options = [
+  { text = "Seed-and-extend from short word hits", correct = true },
+  { text = "Full Smith-Waterman against every entry" },
+  { text = "Random sampling of the database" },
+  { text = "Sorting the database alphabetically" },
+]
+
+[[lessons.quiz]]
+prompt = "The BLAST E-value measures what?"
+explanation = "E = K*m*n*exp(-lambda*S); lower E means stronger evidence."
+options = [
+  { text = "The number of hits of that score expected by chance in the database", correct = true },
+  { text = "The percent identity of the hit" },
+  { text = "The length of the query" },
+  { text = "The number of gaps" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the E-value change as the alignment score rises?"
+explanation = "E decays as exp(-lambda*S), so higher scores are far more significant."
+options = [
+  { text = "It falls exponentially", correct = true },
+  { text = "It rises linearly" },
+  { text = "It stays constant" },
+  { text = "It oscillates" },
+]
+
+[[lessons]]
+title = "Multiple sequence alignment basics"
+type = "text"
+duration = "12 min"
+body = "10-multiple-sequence-alignment-basics.md"
+
+[[lessons]]
+title = "Quiz: Multiple sequence alignment basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Optimal MSA by dynamic programming is:"
+explanation = "Exact MSA cost grows like L^N, so heuristics are used."
+options = [
+  { text = "NP-hard, scaling about L^N", correct = true },
+  { text = "Always O(mn)" },
+  { text = "Constant time" },
+  { text = "Solvable by sorting" },
+]
+
+[[lessons.quiz]]
+prompt = "The dominant MSA heuristic is:"
+explanation = "Progressive methods align from most to least similar via a guide tree."
+options = [
+  { text = "Progressive alignment guided by a tree", correct = true },
+  { text = "Random pairing" },
+  { text = "Brute-force enumeration" },
+  { text = "Reverse complementation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a widely used MSA tool?"
+explanation = "MAFFT, MUSCLE and Clustal Omega are common MSA tools."
+options = [
+  { text = "MAFFT", correct = true },
+  { text = "GATK" },
+  { text = "Bowtie2" },
+  { text = "Salmon" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which algorithm gives the optimal global alignment of two sequences?"
+explanation = "Needleman-Wunsch is exact global DP alignment."
+options = [
+  { text = "Needleman-Wunsch", correct = true },
+  { text = "Smith-Waterman" },
+  { text = "Neighbor-joining" },
+  { text = "MEME" },
+]
+
+[[lessons.quiz]]
+prompt = "Smith-Waterman differs from Needleman-Wunsch chiefly by:"
+explanation = "These two changes produce a local alignment."
+options = [
+  { text = "A zero floor and traceback from the maximum cell", correct = true },
+  { text = "Using no scoring matrix" },
+  { text = "Aligning three sequences at once" },
+  { text = "Skipping dynamic programming" },
+]
+
+[[lessons.quiz]]
+prompt = "Which matrix is the default for protein BLAST?"
+explanation = "BLOSUM62 is the standard general-purpose protein matrix."
+options = [
+  { text = "BLOSUM62", correct = true },
+  { text = "PAM1" },
+  { text = "Identity matrix" },
+  { text = "A random matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "An affine gap penalty for length g equals:"
+explanation = "Opening cost plus per-residue extension cost."
+options = [
+  { text = "o + e*g", correct = true },
+  { text = "e*g only" },
+  { text = "a constant" },
+  { text = "a positive reward" },
+]
+
+[[lessons.quiz]]
+prompt = "A BLAST E-value of 1e-20 versus 1.0 means the 1e-20 hit is:"
+explanation = "Smaller E-values indicate stronger evidence of homology."
+options = [
+  { text = "Far more significant (fewer chance hits expected)", correct = true },
+  { text = "Less significant" },
+  { text = "Equally significant" },
+  { text = "A sequencing error" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are MSAs computed with heuristics rather than exact DP?"
+explanation = "The exponential cost in the number of sequences forces heuristics."
+options = [
+  { text = "Exact MSA is NP-hard and scales like L^N", correct = true },
+  { text = "Exact MSA is too fast to be useful" },
+  { text = "Heuristics are always more accurate" },
+  { text = "DP cannot handle proteins" },
+]

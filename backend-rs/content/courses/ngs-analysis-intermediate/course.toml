@@ -1,0 +1,314 @@
+title = "Next-Generation Sequencing Analysis — Intermediate"
+description = "The quantitative core of resequencing analysis. Read alignment and the SAM/BAM format, the alignment-cleanup steps before calling, probabilistic variant calling and genotype likelihoods, the VCF format and variant filtering, plus annotation. Real tools (BWA-MEM, minimap2, samtools, GATK, bcftools) with interactive plots and pipeline diagrams."
+level = "Intermediate"
+
+[[lessons]]
+title = "Read alignment and the SAM/BAM format"
+type = "text"
+duration = "12 min"
+body = "00-read-alignment-and-the-sam-bam-format.md"
+
+[[lessons]]
+title = "Quiz: Read alignment and the SAM/BAM format"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do short-read aligners use a BWT / FM-index?"
+explanation = "BWA-MEM and Bowtie2 seed with the FM-index, then extend."
+options = [
+  { text = "To find exact-match seeds against the reference quickly", correct = true },
+  { text = "To call variants directly" },
+  { text = "To translate DNA into protein" },
+  { text = "To compress the FASTQ file" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a CIGAR string encode?"
+explanation = "CIGAR uses M, I, D, S operations to describe the alignment."
+options = [
+  { text = "Matches, insertions, deletions and clips in the alignment", correct = true },
+  { text = "The sample name" },
+  { text = "The genome size" },
+  { text = "The Phred quality of the read only" },
+]
+
+[[lessons.quiz]]
+prompt = "MAPQ in a BAM record measures:"
+explanation = "MAPQ is the Phred-scaled probability of mis-mapping."
+options = [
+  { text = "Confidence that the read is placed at the right locus", correct = true },
+  { text = "The per-base sequencing quality" },
+  { text = "The number of duplicates" },
+  { text = "The insert size" },
+]
+
+[[lessons]]
+title = "Alignment cleanup: duplicates and recalibration"
+type = "text"
+duration = "11 min"
+body = "02-alignment-cleanup-duplicates-and-recalibration.md"
+
+[[lessons]]
+title = "Quiz: Alignment cleanup: duplicates and recalibration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are PCR/optical duplicates marked before calling?"
+explanation = "Duplicates share a fragment, so they are flagged and excluded."
+options = [
+  { text = "They are not independent evidence and inflate confidence", correct = true },
+  { text = "They contain the only real variants" },
+  { text = "They improve coverage uniformity" },
+  { text = "They must be translated" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Base Quality Score Recalibration (BQSR) fix?"
+explanation = "BQSR re-estimates quality from empirical error at non-variant sites."
+options = [
+  { text = "Systematically miscalibrated reported Phred scores", correct = true },
+  { text = "The chromosome count" },
+  { text = "The reference genome version" },
+  { text = "The adapter sequence" },
+]
+
+[[lessons.quiz]]
+prompt = "BQSR builds its error model using which resource?"
+explanation = "Masking known sites lets remaining mismatches estimate the error rate."
+options = [
+  { text = "A known-variant mask (e.g. dbSNP) to ignore true variants", correct = true },
+  { text = "The FASTQ identifiers only" },
+  { text = "The CIGAR strings alone" },
+  { text = "A random subset of bases with no mask" },
+]
+
+[[lessons]]
+title = "Variant calling and genotype likelihoods"
+type = "text"
+duration = "12 min"
+body = "04-variant-calling-and-genotype-likelihoods.md"
+
+[[lessons]]
+title = "Quiz: Variant calling and genotype likelihoods"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a genotype likelihood P(reads | G) represent?"
+explanation = "Callers score each candidate genotype against the pileup."
+options = [
+  { text = "How well genotype G explains the observed read bases", correct = true },
+  { text = "The depth of coverage" },
+  { text = "The length of the read" },
+  { text = "The GC content" },
+]
+
+[[lessons.quiz]]
+prompt = "What advance do HaplotypeCaller and DeepVariant share?"
+explanation = "Local reassembly fixes alignment artifacts, especially around indels."
+options = [
+  { text = "Local reassembly of active regions into candidate haplotypes", correct = true },
+  { text = "They skip alignment entirely" },
+  { text = "They only call from Sanger traces" },
+  { text = "They ignore base qualities" },
+]
+
+[[lessons.quiz]]
+prompt = "Expected allele balance at a true heterozygous site is about:"
+explanation = "A het carries each allele on ~half its reads."
+options = [
+  { text = "0.5", correct = true },
+  { text = "0.0" },
+  { text = "1.0" },
+  { text = "0.1" },
+]
+
+[[lessons]]
+title = "The VCF format"
+type = "text"
+duration = "11 min"
+body = "06-the-vcf-format.md"
+
+[[lessons]]
+title = "Quiz: The VCF format"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which are the eight fixed VCF columns?"
+explanation = "Those eight precede FORMAT and per-sample columns."
+options = [
+  { text = "CHROM, POS, ID, REF, ALT, QUAL, FILTER, INFO", correct = true },
+  { text = "NAME, FLAG, POS, MAPQ, CIGAR, SEQ, QUAL, TAG" },
+  { text = "CHROM, START, END, STRAND, NAME, SCORE, GENE, EXON" },
+  { text = "READ, R1, R2, GC, DUP, ADAPTER, LEN, Q" },
+]
+
+[[lessons.quiz]]
+prompt = "In the per-sample FORMAT fields, what does GT hold?"
+explanation = "GT is the called genotype; DP/AD/GQ/PL carry the rest."
+options = [
+  { text = "The genotype, e.g. 0/1", correct = true },
+  { text = "The total depth" },
+  { text = "The allele frequency" },
+  { text = "The mapping quality" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a gVCF add over a plain VCF?"
+explanation = "gVCF stores reference-confidence so cohorts can be jointly genotyped."
+options = [
+  { text = "Confidence records for non-variant blocks for joint genotyping", correct = true },
+  { text = "Only the header lines" },
+  { text = "Raw FASTQ reads" },
+  { text = "The reference FASTA" },
+]
+
+[[lessons]]
+title = "Variant filtering"
+type = "text"
+duration = "11 min"
+body = "08-variant-filtering.md"
+
+[[lessons]]
+title = "Quiz: Variant filtering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Hard filtering of variants works by:"
+explanation = "Hard filters use simple cutoffs; good for small cohorts."
+options = [
+  { text = "Applying fixed thresholds on INFO annotations (QD, FS, MQ...)", correct = true },
+  { text = "Training a neural network per sample" },
+  { text = "Re-aligning every read" },
+  { text = "Removing the header" },
+]
+
+[[lessons.quiz]]
+prompt = "What does VQSR produce for each variant?"
+explanation = "VQSR fits a Gaussian mixture to known true sites and scores calls."
+options = [
+  { text = "A VQSLOD log-odds of being a true variant", correct = true },
+  { text = "A new CIGAR string" },
+  { text = "A raw Phred base quality" },
+  { text = "An adapter match score" },
+]
+
+[[lessons.quiz]]
+prompt = "In the VCF FILTER column, what does PASS mean?"
+explanation = "PASS is the keep flag; other values name the failed filter."
+options = [
+  { text = "The variant passed all applied filters", correct = true },
+  { text = "The variant failed every filter" },
+  { text = "The site was not tested" },
+  { text = "The read was a duplicate" },
+]
+
+[[lessons]]
+title = "Variant annotation"
+type = "text"
+duration = "10 min"
+body = "10-variant-annotation.md"
+
+[[lessons]]
+title = "Quiz: Variant annotation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which tool predicts a variant's functional consequence?"
+explanation = "VEP, SnpEff and ANNOVAR annotate consequence and databases."
+options = [
+  { text = "VEP (Ensembl) or SnpEff", correct = true },
+  { text = "samtools sort" },
+  { text = "FastQC" },
+  { text = "bridge amplification" },
+]
+
+[[lessons.quiz]]
+prompt = "Which database gives population allele frequencies for prioritization?"
+explanation = "gnomAD frequencies help flag rare vs common variants."
+options = [
+  { text = "gnomAD", correct = true },
+  { text = "GIAB truth set" },
+  { text = "The CIGAR table" },
+  { text = "The flow-cell manifest" },
+]
+
+[[lessons.quiz]]
+prompt = "A high-priority candidate variant is typically:"
+explanation = "Rarity plus predicted damage in a disease gene drives prioritization."
+options = [
+  { text = "Rare, protein-truncating, in a relevant gene, high impact score", correct = true },
+  { text = "Common and synonymous" },
+  { text = "Outside any gene and benign" },
+  { text = "Present in every sample equally" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What output format does an aligner like BWA-MEM produce?"
+explanation = "Alignment yields SAM (text) or compressed BAM."
+options = [
+  { text = "SAM/BAM alignments", correct = true },
+  { text = "A VCF of variants" },
+  { text = "A FASTQ of raw reads" },
+  { text = "A FASTA reference" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two cleanup steps precede GATK variant calling?"
+explanation = "MarkDuplicates then BQSR produce an analysis-ready BAM."
+options = [
+  { text = "Duplicate marking and base quality recalibration", correct = true },
+  { text = "Adapter trimming and FastQC" },
+  { text = "Annotation and prioritization" },
+  { text = "Assembly and scaffolding" },
+]
+
+[[lessons.quiz]]
+prompt = "A genotype likelihood compares candidate genotypes by:"
+explanation = "P(reads|G) scores 0/0, 0/1, 1/1 against the pileup."
+options = [
+  { text = "How well each explains the read bases and their qualities", correct = true },
+  { text = "The number of chromosomes" },
+  { text = "The adapter content" },
+  { text = "The file size of the BAM" },
+]
+
+[[lessons.quiz]]
+prompt = "In a VCF, the GT:DP:AD:GQ:PL fields belong to which part?"
+explanation = "FORMAT defines keys; each sample column supplies their values."
+options = [
+  { text = "The per-sample columns under FORMAT", correct = true },
+  { text = "The ## header only" },
+  { text = "The CHROM field" },
+  { text = "The INFO field exclusively" },
+]
+
+[[lessons.quiz]]
+prompt = "VQSR differs from hard filtering because it:"
+explanation = "VQSR is model-based (Gaussian mixture); hard filters are fixed cutoffs."
+options = [
+  { text = "Learns the annotation distribution of known true variants", correct = true },
+  { text = "Uses a single fixed QUAL cutoff" },
+  { text = "Ignores all annotations" },
+  { text = "Requires no truth data at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Annotation tools like VEP attach which of the following?"
+explanation = "Annotation adds biological/clinical meaning to a call."
+options = [
+  { text = "Consequence, population frequency and deleteriousness scores", correct = true },
+  { text = "New CIGAR strings" },
+  { text = "Raw flow-cell images" },
+  { text = "Adapter sequences" },
+]

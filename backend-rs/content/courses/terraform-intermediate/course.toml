@@ -1,0 +1,181 @@
+title = "Terraform — Intermediate"
+description = "Scale beyond a single file: remote state and locking, reusable modules, and dynamic config with expressions, count/for_each and data sources."
+level = "Intermediate"
+
+[[lessons]]
+title = "State, backends & workspaces"
+type = "text"
+duration = "9 min"
+body = "00-state-backends-workspaces.md"
+
+[[lessons]]
+title = "Quiz: State, backends & workspaces"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does a local terraform.tfstate file not work well for teams?"
+explanation = "A local state file breaks for teams because two people applying at once corrupts it."
+options = [
+  { text = "It cannot store more than one resource at a time" },
+  { text = "Two people applying at once can corrupt it", correct = true },
+  { text = "It is encrypted and unreadable by other users" },
+  { text = "It only works on the machine that ran terraform init" },
+]
+
+[[lessons.quiz]]
+prompt = "In the example S3 backend, what is the dynamodb_table used for?"
+explanation = "The dynamodb_table provides state locking so only one apply runs at a time."
+options = [
+  { text = "State locking", correct = true },
+  { text = "Storing the state file contents" },
+  { text = "Encrypting the bucket" },
+  { text = "Selecting the AWS region" },
+]
+
+[[lessons.quiz]]
+prompt = "What do Terraform workspaces let you do?"
+explanation = "Workspaces let one config manage multiple instances such as dev and staging with separate state."
+options = [
+  { text = "Run multiple applies on the same state simultaneously" },
+  { text = "Use one config to manage multiple instances with separate state", correct = true },
+  { text = "Replace the need for a remote backend entirely" },
+  { text = "Encrypt the state file at rest automatically" },
+]
+
+[[lessons]]
+title = "Modules"
+type = "text"
+duration = "9 min"
+body = "02-modules.md"
+
+[[lessons]]
+title = "Quiz: Modules"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a module in Terraform?"
+explanation = "A module is a reusable bundle of resources with inputs and outputs, the unit of DRY in Terraform."
+options = [
+  { text = "A reusable bundle of resources with inputs and outputs", correct = true },
+  { text = "A single resource block defined inline" },
+  { text = "A remote backend used for storing state" },
+  { text = "A workspace that isolates state per environment" },
+]
+
+[[lessons.quiz]]
+prompt = "What can a module source point at besides a local path?"
+explanation = "source can point at a local path, the Terraform Registry, or a git repo."
+options = [
+  { text = "Only other local directories" },
+  { text = "The Terraform Registry or a git repo", correct = true },
+  { text = "A DynamoDB lock table" },
+  { text = "An S3 backend bucket" },
+]
+
+[[lessons.quiz]]
+prompt = "How would you reference the id output of a module named web?"
+explanation = "A module output is referenced as module.web.id."
+options = [
+  { text = "aws_instance.web.id" },
+  { text = "output.web.id" },
+  { text = "module.web.id", correct = true },
+  { text = "var.web.id" },
+]
+
+[[lessons]]
+title = "Expressions, loops & data sources"
+type = "text"
+duration = "9 min"
+body = "04-expressions-loops-data-sources.md"
+
+[[lessons]]
+title = "Quiz: Expressions, loops & data sources"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is for_each usually safer than count?"
+explanation = "for_each is safer because adding or removing an item does not reindex the others, unlike count."
+options = [
+  { text = "It runs the apply faster than count" },
+  { text = "Adding or removing an item does not reindex the others", correct = true },
+  { text = "It does not require a provider to be configured" },
+  { text = "It works without referencing any variables" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a data source let you do?"
+explanation = "A data source reads existing infrastructure so you can reference it in your config."
+options = [
+  { text = "Read existing infrastructure", correct = true },
+  { text = "Create many copies of a resource" },
+  { text = "Lock the remote state file" },
+  { text = "Define reusable input variables" },
+]
+
+[[lessons.quiz]]
+prompt = "Where are values like project and env defined in the lesson example?"
+explanation = "The common_tags map with project and env is defined inside a locals block."
+options = [
+  { text = "In a data source" },
+  { text = "In a locals block", correct = true },
+  { text = "In a backend block" },
+  { text = "In an output block" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "What two things does a remote backend provide that a local state file does not?"
+explanation = "A remote backend stores state centrally and locks it so only one apply runs at a time."
+options = [
+  { text = "Central storage and locking so only one apply runs at a time", correct = true },
+  { text = "Automatic module versioning and a registry" },
+  { text = "Built-in functions and data sources" },
+  { text = "count and for_each looping support" },
+]
+
+[[lessons.quiz]]
+prompt = "Which Terraform feature is the unit of DRY for packaging reusable resources?"
+explanation = "A module is the reusable bundle of resources with inputs and outputs, the unit of DRY in Terraform."
+options = [
+  { text = "Workspaces" },
+  { text = "Modules", correct = true },
+  { text = "Data sources" },
+  { text = "Locals" },
+]
+
+[[lessons.quiz]]
+prompt = "When creating many resources, why might you choose for_each over count?"
+explanation = "for_each keys resources by name, so adding or removing an item does not reindex the others."
+options = [
+  { text = "for_each is the only one that supports tags" },
+  { text = "Removing an item with for_each does not reindex the rest", correct = true },
+  { text = "count cannot create more than one resource" },
+  { text = "for_each does not require a provider" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you read an existing AMI rather than create one?"
+explanation = "Data sources like data aws_ami read existing infrastructure for reference in config."
+options = [
+  { text = "With a module call" },
+  { text = "With a data source such as data aws_ami", correct = true },
+  { text = "With a workspace" },
+  { text = "With a locals block" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the dynamodb_table in the S3 backend example handle?"
+explanation = "The dynamodb_table provides state locking in the S3 backend configuration."
+options = [
+  { text = "State locking", correct = true },
+  { text = "Storing the state file" },
+  { text = "Selecting the region" },
+  { text = "Versioning the bucket" },
+]

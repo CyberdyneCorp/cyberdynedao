@@ -1,0 +1,314 @@
+title = "Machine Learning for Life Sciences — Intermediate"
+description = "The core quantitative toolkit: cross-validation for small biological datasets, regularisation (ridge, lasso, elastic net) for high-dimensional omics, classification metrics and ROC/PR curves, tree ensembles (random forests, gradient boosting), unsupervised structure with PCA and clustering, and feature selection without leakage. Includes interactive plots of ROC, regularisation paths and variance explained."
+level = "Intermediate"
+
+[[lessons]]
+title = "Cross-validation for small biological datasets"
+type = "text"
+duration = "12 min"
+body = "00-cross-validation-for-small-biological-datasets.md"
+
+[[lessons]]
+title = "Quiz: Cross-validation for small biological datasets"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In k-fold cross-validation, how is each example used?"
+explanation = "Each fold serves as the held-out test once while the rest train."
+options = [
+  { text = "It is tested exactly once across the rotation of folds", correct = true },
+  { text = "It is never tested" },
+  { text = "It is tested in every fold" },
+  { text = "It is only used for scaling" },
+]
+
+[[lessons.quiz]]
+prompt = "Where must preprocessing such as scaling be fit in cross-validation?"
+explanation = "Fitting on the full data leaks test information into training."
+options = [
+  { text = "Inside each training fold only", correct = true },
+  { text = "On the full dataset before splitting" },
+  { text = "On the test folds only" },
+  { text = "It does not matter" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is stratified cross-validation used for imbalanced classes?"
+explanation = "Stratification keeps each fold representative of the class balance."
+options = [
+  { text = "It preserves class proportions in each fold", correct = true },
+  { text = "It removes the minority class" },
+  { text = "It doubles the dataset" },
+  { text = "It eliminates the need for a test set" },
+]
+
+[[lessons]]
+title = "Regularisation: ridge, lasso and elastic net"
+type = "text"
+duration = "13 min"
+body = "02-regularisation-ridge-lasso-and-elastic-net.md"
+
+[[lessons]]
+title = "Quiz: Regularisation: ridge, lasso and elastic net"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which regularisation can drive some coefficients exactly to zero?"
+explanation = "The L1 penalty yields sparse solutions, selecting features."
+options = [
+  { text = "Lasso (L1)", correct = true },
+  { text = "Ridge (L2)" },
+  { text = "No penalty" },
+  { text = "Standardisation" },
+]
+
+[[lessons.quiz]]
+prompt = "Ridge regression (L2) handles correlated features by doing what?"
+explanation = "L2 shrinks coefficients gradually and spreads weight across correlates."
+options = [
+  { text = "Shrinking all weights smoothly without forcing them to zero", correct = true },
+  { text = "Deleting all but one feature" },
+  { text = "Increasing weights without limit" },
+  { text = "Ignoring the loss term" },
+]
+
+[[lessons.quiz]]
+prompt = "As the regularisation strength lambda increases, coefficient magnitudes do what?"
+explanation = "Stronger penalties push weights toward zero (the regularisation path)."
+options = [
+  { text = "Shrink toward zero", correct = true },
+  { text = "Grow without bound" },
+  { text = "Stay exactly constant" },
+  { text = "Become negative infinity" },
+]
+
+[[lessons]]
+title = "Classification metrics and ROC/PR curves"
+type = "text"
+duration = "13 min"
+body = "04-classification-metrics-and-roc-pr-curves.md"
+
+[[lessons]]
+title = "Quiz: Classification metrics and ROC/PR curves"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Sensitivity (recall) is defined as which ratio?"
+explanation = "Recall is the fraction of true positives correctly identified."
+options = [
+  { text = "TP / (TP + FN)", correct = true },
+  { text = "TN / (TN + FP)" },
+  { text = "TP / (TP + FP)" },
+  { text = "FP / (FP + TN)" },
+]
+
+[[lessons.quiz]]
+prompt = "An AUROC of 0.5 indicates what?"
+explanation = "0.5 is chance; 1.0 is perfect ranking."
+options = [
+  { text = "Performance no better than random", correct = true },
+  { text = "A perfect classifier" },
+  { text = "Perfect calibration" },
+  { text = "Zero false positives" },
+]
+
+[[lessons.quiz]]
+prompt = "For very rare positives, which curve is more informative than ROC?"
+explanation = "PR focuses on positives and is not flattered by abundant true negatives."
+options = [
+  { text = "Precision-recall (PR) curve", correct = true },
+  { text = "ROC curve" },
+  { text = "Scree plot" },
+  { text = "Dendrogram" },
+]
+
+[[lessons]]
+title = "Tree ensembles: random forests and gradient boosting"
+type = "text"
+duration = "12 min"
+body = "06-tree-ensembles-random-forests-and-gradient-boosting.md"
+
+[[lessons]]
+title = "Quiz: Tree ensembles: random forests and gradient boosting"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a random forest reduce error compared with a single tree?"
+explanation = "Bagging and random feature subsets decorrelate trees and cut variance."
+options = [
+  { text = "By averaging many decorrelated trees, lowering variance", correct = true },
+  { text = "By adding trees sequentially to fit residuals" },
+  { text = "By using a single very deep tree" },
+  { text = "By removing all randomness" },
+]
+
+[[lessons.quiz]]
+prompt = "Gradient boosting builds its trees in what manner?"
+explanation = "Boosting adds trees that correct the ensemble's mistakes, reducing bias."
+options = [
+  { text = "Sequentially, each fitting the current residual errors", correct = true },
+  { text = "All in parallel on bootstrap samples" },
+  { text = "Randomly with no objective" },
+  { text = "As a single linear model" },
+]
+
+[[lessons.quiz]]
+prompt = "Feature importance from tree ensembles indicates what?"
+explanation = "Importance flags predictive features but does not prove causality."
+options = [
+  { text = "Association, not proven causation", correct = true },
+  { text = "Definitive causal effects" },
+  { text = "The true biological mechanism" },
+  { text = "Nothing useful at all" },
+]
+
+[[lessons]]
+title = "Unsupervised structure: PCA and clustering"
+type = "text"
+duration = "12 min"
+body = "08-unsupervised-structure-pca-and-clustering.md"
+
+[[lessons]]
+title = "Quiz: Unsupervised structure: PCA and clustering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Principal component analysis finds directions that do what?"
+explanation = "PCs are orthogonal axes of greatest variance."
+options = [
+  { text = "Capture maximal variance in the data", correct = true },
+  { text = "Maximise the number of features" },
+  { text = "Require labels to compute" },
+  { text = "Minimise the variance" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should clustering be done on the data rather than a UMAP/t-SNE embedding?"
+explanation = "UMAP/t-SNE are for visualisation and warp distances."
+options = [
+  { text = "Non-linear embeddings distort global distances", correct = true },
+  { text = "Embeddings have more samples" },
+  { text = "Embeddings are always labelled" },
+  { text = "Clustering cannot use numbers" },
+]
+
+[[lessons.quiz]]
+prompt = "A scree plot of cumulative variance explained typically shows what?"
+explanation = "Most signal concentrates in the leading components."
+options = [
+  { text = "First components capture most variance, then it saturates", correct = true },
+  { text = "Variance increasing without bound" },
+  { text = "All components equally important" },
+  { text = "Variance decreasing to negative values" },
+]
+
+[[lessons]]
+title = "Feature selection without leakage"
+type = "text"
+duration = "11 min"
+body = "10-feature-selection-without-leakage.md"
+
+[[lessons]]
+title = "Quiz: Feature selection without leakage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Lasso and tree importance are which kind of feature selection?"
+explanation = "Embedded methods select features as part of model training."
+options = [
+  { text = "Embedded (selection happens during fitting)", correct = true },
+  { text = "Filter (univariate ranking)" },
+  { text = "Wrapper (subset search)" },
+  { text = "No selection" },
+]
+
+[[lessons.quiz]]
+prompt = "Selection leakage occurs when features are chosen how?"
+explanation = "Choosing features on all data, including test, inflates performance."
+options = [
+  { text = "Using the whole dataset before cross-validation", correct = true },
+  { text = "Inside each training fold only" },
+  { text = "On an independent dataset" },
+  { text = "After the model is deployed" },
+]
+
+[[lessons.quiz]]
+prompt = "As more features are screened, the best chance correlation tends to do what?"
+explanation = "More comparisons raise the maximum spurious correlation expected."
+options = [
+  { text = "Rise, making false discovery likely without correction", correct = true },
+  { text = "Fall toward zero" },
+  { text = "Stay exactly constant" },
+  { text = "Become impossible to occur" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the main advantage of k-fold cross-validation over a single split?"
+explanation = "Rotating folds tests every example and averages the scores."
+options = [
+  { text = "It uses scarce data efficiently and gives a more stable estimate", correct = true },
+  { text = "It guarantees zero error" },
+  { text = "It removes the need for a model" },
+  { text = "It always uses 50% for testing" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method performs automatic feature selection via sparsity?"
+explanation = "L1 drives some coefficients exactly to zero."
+options = [
+  { text = "Lasso (L1)", correct = true },
+  { text = "Ridge (L2)" },
+  { text = "k-means" },
+  { text = "PCA" },
+]
+
+[[lessons.quiz]]
+prompt = "For imbalanced classification, which metric is most appropriate?"
+explanation = "PR-based metrics reflect performance on rare positives."
+options = [
+  { text = "Area under the precision-recall curve (AUPRC)", correct = true },
+  { text = "Plain accuracy" },
+  { text = "Number of features" },
+  { text = "Training loss only" },
+]
+
+[[lessons.quiz]]
+prompt = "Random forests primarily reduce which source of error?"
+explanation = "Bagging lowers variance; boosting targets bias."
+options = [
+  { text = "Variance, via averaging decorrelated trees", correct = true },
+  { text = "Bias, via sequential residual fitting" },
+  { text = "Irreducible noise" },
+  { text = "Label leakage" },
+]
+
+[[lessons.quiz]]
+prompt = "PCA is best described as which kind of technique?"
+explanation = "PCA compresses features by variance without using labels."
+options = [
+  { text = "Unsupervised dimensionality reduction", correct = true },
+  { text = "Supervised classification" },
+  { text = "A regularisation penalty" },
+  { text = "A resampling method" },
+]
+
+[[lessons.quiz]]
+prompt = "To avoid leakage, feature selection in a CV workflow must be placed where?"
+explanation = "Re-selecting features per training fold keeps the estimate honest."
+options = [
+  { text = "Inside each training fold", correct = true },
+  { text = "Once on the full dataset beforehand" },
+  { text = "On the held-out test fold" },
+  { text = "After reporting the final score" },
+]

@@ -1,0 +1,314 @@
+title = "Generative Design & AI for CAD — Advanced"
+description = "State-of-the-art AI for CAD. Covers deep generative models (VAEs, GANs, diffusion) over geometry, neural surrogates and physics-informed networks, Bayesian optimization for expensive design loops, deep reinforcement learning for sequential CAD construction, large-language/multimodal models as CAD copilots, and automated evaluation and selection of candidates. Worked code in Python and MATLAB."
+level = "Advanced"
+
+[[lessons]]
+title = "Deep generative models of geometry"
+type = "text"
+duration = "13 min"
+body = "00-deep-generative-models-of-geometry.md"
+
+[[lessons]]
+title = "Quiz: Deep generative models of geometry"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Unlike classical topology optimization, a deep generative model:"
+explanation = "Trained on a corpus, it maps a latent vector to plausible new shapes."
+options = [
+  { text = "learns a distribution over geometry and samples new shapes", correct = true },
+  { text = "solves one PDE exactly" },
+  { text = "requires no data" },
+  { text = "only produces 2D drawings" },
+]
+
+[[lessons.quiz]]
+prompt = "Which model family is currently state of the art for fidelity and diversity, underpinning text-to-3D?"
+explanation = "Diffusion models learn to denoise and lead in generative fidelity."
+options = [
+  { text = "diffusion models", correct = true },
+  { text = "linear regression" },
+  { text = "k-means clustering" },
+  { text = "decision stumps" },
+]
+
+[[lessons.quiz]]
+prompt = "As the latent dimension grows, reconstruction error tends to fall but:"
+explanation = "Higher capacity lowers reconstruction error but complicates the search."
+options = [
+  { text = "the latent space becomes harder to search", correct = true },
+  { text = "the model needs no training" },
+  { text = "shapes become impossible" },
+  { text = "error grows instead" },
+]
+
+[[lessons]]
+title = "Neural surrogates and physics-informed networks"
+type = "text"
+duration = "13 min"
+body = "02-neural-surrogates-and-physics-informed-networks.md"
+
+[[lessons]]
+title = "Quiz: Neural surrogates and physics-informed networks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A neural surrogate inside a design loop replaces the:"
+explanation = "Once trained, the network predicts simulation outputs in milliseconds."
+options = [
+  { text = "expensive FEA/CFD solver with a fast learned predictor", correct = true },
+  { text = "CAD kernel with pixels" },
+  { text = "optimizer with a constant" },
+  { text = "mesh with a drawing" },
+]
+
+[[lessons.quiz]]
+prompt = "A physics-informed neural network (PINN) adds to its loss the:"
+explanation = "The PDE-residual term forces predictions to obey the physics."
+options = [
+  { text = "residual of the governing PDE", correct = true },
+  { text = "file size of the mesh" },
+  { text = "number of training epochs" },
+  { text = "colour histogram" },
+]
+
+[[lessons.quiz]]
+prompt = "Adding the physics term in a PINN typically:"
+explanation = "Physics constraints let the model generalize with less data."
+options = [
+  { text = "reduces the amount of training data needed for a target accuracy", correct = true },
+  { text = "requires far more data" },
+  { text = "removes the need for any network" },
+  { text = "guarantees zero error always" },
+]
+
+[[lessons]]
+title = "Bayesian optimization for expensive designs"
+type = "text"
+duration = "13 min"
+body = "04-bayesian-optimization-for-expensive-designs.md"
+
+[[lessons]]
+title = "Quiz: Bayesian optimization for expensive designs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Bayesian optimization is most appropriate when each evaluation is:"
+explanation = "BO is built for costly black-box objectives with few allowed trials."
+options = [
+  { text = "very expensive, so the evaluation budget is tiny", correct = true },
+  { text = "free and instant" },
+  { text = "purely random" },
+  { text = "impossible to measure" },
+]
+
+[[lessons.quiz]]
+prompt = "The acquisition function in Bayesian optimization balances:"
+explanation = "Expected Improvement trades off mean (exploit) and variance (explore)."
+options = [
+  { text = "exploiting good regions against exploring uncertain ones", correct = true },
+  { text = "mesh size against colour" },
+  { text = "file format against units" },
+  { text = "CPU against GPU only" },
+]
+
+[[lessons.quiz]]
+prompt = "The probabilistic surrogate most often used in Bayesian optimization is a:"
+explanation = "A GP gives a posterior mean and variance that drive the acquisition."
+options = [
+  { text = "Gaussian process", correct = true },
+  { text = "hash table" },
+  { text = "linked list" },
+  { text = "finite-state machine" },
+]
+
+[[lessons]]
+title = "Reinforcement learning for sequential CAD"
+type = "text"
+duration = "13 min"
+body = "06-reinforcement-learning-for-sequential-cad.md"
+
+[[lessons]]
+title = "Quiz: Reinforcement learning for sequential CAD"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is reinforcement learning a natural fit for CAD construction?"
+explanation = "Sketch-extrude-fillet-pattern is a sequence of actions an agent can learn."
+options = [
+  { text = "a model is built as a sequence of operations - a sequential decision problem", correct = true },
+  { text = "CAD has no operations" },
+  { text = "geometry never changes" },
+  { text = "there are no rewards possible" },
+]
+
+[[lessons.quiz]]
+prompt = "In RL the policy pi_theta(a|s) is trained to maximize:"
+explanation = "The objective is expected cumulative discounted reward."
+options = [
+  { text = "expected discounted return (sum of gamma^t r_t)", correct = true },
+  { text = "the mesh element count" },
+  { text = "the file size" },
+  { text = "the number of colours" },
+]
+
+[[lessons.quiz]]
+prompt = "The discount factor gamma (0 < gamma < 1) makes the agent:"
+explanation = "Discounting future rewards keeps the return finite and favours sooner gains."
+options = [
+  { text = "weight near-term rewards more than distant ones", correct = true },
+  { text = "ignore all rewards" },
+  { text = "only consider the final reward" },
+  { text = "maximize file size" },
+]
+
+[[lessons]]
+title = "LLM and multimodal copilots for CAD"
+type = "text"
+duration = "12 min"
+body = "08-llm-and-multimodal-copilots-for-cad.md"
+
+[[lessons]]
+title = "Quiz: LLM and multimodal copilots for CAD"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The most reliable LLM-for-CAD pattern today is to have the model:"
+explanation = "Deterministic CAD kernels build exact geometry from generated code."
+options = [
+  { text = "generate CAD-API code that a deterministic kernel executes", correct = true },
+  { text = "paint the final geometry pixel by pixel" },
+  { text = "guess dimensions without any kernel" },
+  { text = "skip verification entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "Retrieval-augmented generation in a CAD copilot is used to:"
+explanation = "Retrieval keeps generated designs consistent with valid, approved data."
+options = [
+  { text = "ground output in company standards and the parts library", correct = true },
+  { text = "increase the latent dimension" },
+  { text = "delete the constraints" },
+  { text = "replace the CAD kernel" },
+]
+
+[[lessons.quiz]]
+prompt = "Even with a capable copilot, generated designs still require:"
+explanation = "Capability is rising, but verification against physics and process remains essential."
+options = [
+  { text = "FEA and manufacturing verification", correct = true },
+  { text = "no checks at all" },
+  { text = "removal of all constraints" },
+  { text = "a colour change only" },
+]
+
+[[lessons]]
+title = "Automated evaluation and candidate selection"
+type = "text"
+duration = "13 min"
+body = "10-automated-evaluation-and-candidate-selection.md"
+
+[[lessons]]
+title = "Quiz: Automated evaluation and candidate selection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a high-throughput pipeline, the bottleneck shifts to:"
+explanation = "When generation is cheap, consistent scoring and selection dominate."
+options = [
+  { text = "evaluating and selecting among many candidates", correct = true },
+  { text = "drawing each part by hand" },
+  { text = "choosing a font" },
+  { text = "printing the manual" },
+]
+
+[[lessons.quiz]]
+prompt = "Why normalize each metric to [0, 1] before a weighted score?"
+explanation = "Normalization lets a weighted sum combine metrics with different units."
+options = [
+  { text = "to put incomparable units (kg, MPa, cost) on equal footing", correct = true },
+  { text = "to delete the worst candidate" },
+  { text = "to increase the mass" },
+  { text = "to skip the Pareto step" },
+]
+
+[[lessons.quiz]]
+prompt = "A robust selection scheme first screens candidates on:"
+explanation = "Screen out infeasible designs, then rank survivors on the Pareto front."
+options = [
+  { text = "hard constraints such as safety factor and manufacturability", correct = true },
+  { text = "alphabetical order of names" },
+  { text = "generation timestamp" },
+  { text = "colour preference" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A deep generative model produces geometry by:"
+explanation = "VAEs, GANs and diffusion models map latent vectors to shapes."
+options = [
+  { text = "sampling a learned latent space of shapes", correct = true },
+  { text = "solving one fixed PDE" },
+  { text = "using no training data" },
+  { text = "editing a spreadsheet" },
+]
+
+[[lessons.quiz]]
+prompt = "A physics-informed neural network differs from a plain data-driven net by:"
+explanation = "The PDE-residual term enforces physical consistency and cuts data needs."
+options = [
+  { text = "including the PDE residual in its training loss", correct = true },
+  { text = "never using data" },
+  { text = "ignoring the governing equations" },
+  { text = "running only on CPUs" },
+]
+
+[[lessons.quiz]]
+prompt = "Bayesian optimization chooses the next design using an acquisition function over a:"
+explanation = "The GP posterior drives Expected Improvement to balance explore/exploit."
+options = [
+  { text = "Gaussian-process surrogate of the objective", correct = true },
+  { text = "random number alone" },
+  { text = "fixed lookup table" },
+  { text = "CAD drawing" },
+]
+
+[[lessons.quiz]]
+prompt = "Reinforcement learning suits CAD because design is a:"
+explanation = "The agent learns a policy over CAD actions to maximize discounted return."
+options = [
+  { text = "sequence of operations - a sequential decision problem", correct = true },
+  { text = "single static image" },
+  { text = "problem with no actions" },
+  { text = "purely random process" },
+]
+
+[[lessons.quiz]]
+prompt = "The most dependable way to use an LLM copilot for CAD is to have it:"
+explanation = "Deterministic kernels build exact geometry; verification stays essential."
+options = [
+  { text = "emit code executed by a deterministic CAD kernel, then verify", correct = true },
+  { text = "hand-draw the final part" },
+  { text = "skip all simulation" },
+  { text = "ignore company standards" },
+]
+
+[[lessons.quiz]]
+prompt = "An automated selection pipeline should ultimately:"
+explanation = "Automate the grind; reserve the final judgment for the human."
+options = [
+  { text = "screen, build a Pareto front, score, and hand a short list to the engineer", correct = true },
+  { text = "auto-ship the first candidate" },
+  { text = "hide all metrics" },
+  { text = "pick the heaviest design" },
+]

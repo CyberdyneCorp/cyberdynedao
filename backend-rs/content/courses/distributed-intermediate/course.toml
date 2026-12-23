@@ -1,0 +1,116 @@
+title = "Distributed Systems — Intermediate"
+description = "The working machinery: vector clocks that detect causality vs concurrency, quorum reads and writes, leader election by majority, and gossip/epidemic protocols — with runnable vector-clock, quorum, leader-election, and gossip simulations."
+level = "Intermediate"
+
+[[lessons]]
+title = "Vector clocks & causality"
+type = "text"
+duration = "10 min"
+body = "00-vector-clocks-causality.md"
+
+[[lessons]]
+title = "Vector clocks: detecting concurrency"
+type = "code"
+duration = "14 min"
+body = "01-vector-clocks-detecting-concurrency.md"
+
+[[lessons]]
+title = "Quorums: the overlap trick"
+type = "text"
+duration = "9 min"
+body = "02-quorums-the-overlap-trick.md"
+
+[[lessons]]
+title = "Quorum reads & writes"
+type = "code"
+duration = "13 min"
+body = "03-quorum-reads-writes.md"
+
+[[lessons]]
+title = "Leader election"
+type = "text"
+duration = "10 min"
+body = "04-leader-election.md"
+
+[[lessons]]
+title = "Raft-style leader election"
+type = "code"
+duration = "12 min"
+body = "05-raft-style-leader-election.md"
+
+[[lessons]]
+title = "Gossip & anti-entropy"
+type = "text"
+duration = "10 min"
+body = "06-gossip-anti-entropy.md"
+
+[[lessons]]
+title = "Epidemic gossip spread"
+type = "code"
+duration = "11 min"
+body = "07-epidemic-gossip-spread.md"
+
+[[lessons]]
+title = "Quiz: Clocks, Quorums & Gossip"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What can vector clocks detect that Lamport clocks cannot?"
+explanation = "Comparing vector timestamps reveals concurrency (neither ≤ the other) — the conflicts a replicated system must reconcile."
+options = [
+  { text = "Whether two events are concurrent (causally independent) vs causally ordered", correct = true },
+  { text = "The exact wall-clock time" },
+  { text = "The CPU temperature" },
+  { text = "Which node has the most memory" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does W + R > N guarantee a read sees the latest write?"
+explanation = "Overlapping quorums (pigeonhole) mean the reader always queries at least one replica holding the newest version."
+options = [
+  { text = "The read quorum and write quorum are forced to overlap in at least one replica", correct = true },
+  { text = "It makes writes faster" },
+  { text = "It encrypts the data" },
+  { text = "It removes the need for versions" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must a leader be elected by a majority?"
+explanation = "Majority overlap guarantees a unique leader per term; a minority partition can't elect one, avoiding two leaders."
+options = [
+  { text = "Two majorities always overlap, so at most one candidate can win a term — preventing split brain", correct = true },
+  { text = "Majorities are faster to count" },
+  { text = "It uses less memory" },
+  { text = "Minorities are always offline" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how many rounds does gossip need to reach all N nodes?"
+explanation = "Each informed node also spreads, so informed count doubles per round → ~log₂(N) rounds; ~17 for 100k nodes."
+options = [
+  { text = "About log₂(N), because the informed set doubles each round", correct = true },
+  { text = "About N rounds" },
+  { text = "Exactly 1 round" },
+  { text = "About N² rounds" },
+]
+
+[[lessons.quiz]]
+prompt = "What is anti-entropy in a gossip-based system?"
+explanation = "Anti-entropy reconciles replicas after failures; Merkle trees let peers find the differences cheaply."
+options = [
+  { text = "Periodically comparing replicas and exchanging missing data to repair divergence (often via Merkle trees)", correct = true },
+  { text = "Encrypting all messages" },
+  { text = "Electing a leader" },
+  { text = "Deleting old data" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main cost of gossip protocols?"
+explanation = "Gossip is decentralised and robust but converges over several rounds and re-delivers known info; per-node load stays constant."
+options = [
+  { text = "Eventual (not immediate) consistency and some redundant messages", correct = true },
+  { text = "They need a central coordinator" },
+  { text = "They cannot tolerate node failure" },
+  { text = "Per-node load grows linearly with cluster size" },
+]

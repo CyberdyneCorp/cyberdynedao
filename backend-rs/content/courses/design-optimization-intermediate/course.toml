@@ -1,0 +1,314 @@
+title = "Engineering Design Optimization — Intermediate"
+description = "The core quantitative machinery of optimization: gradients and the necessary conditions for an unconstrained minimum; line-search and Newton-type descent; the KKT conditions and Lagrange multipliers for constraints; penalty and SQP approaches; and the two workhorse gradient-free methods, genetic algorithms and particle swarm. Runnable Python optimization loops throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Gradients and optimality conditions"
+type = "text"
+duration = "12 min"
+body = "00-gradients-and-optimality-conditions.md"
+
+[[lessons]]
+title = "Quiz: Gradients and optimality conditions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The first-order necessary condition for an unconstrained local minimum is:"
+explanation = "A stationary point has a vanishing gradient."
+options = [
+  { text = "the gradient is zero, grad f = 0", correct = true },
+  { text = "the gradient is maximal" },
+  { text = "the Hessian is negative definite" },
+  { text = "the objective is zero" },
+]
+
+[[lessons.quiz]]
+prompt = "A stationary point is confirmed as a strict local minimum when its Hessian is:"
+explanation = "Positive definite curvature means a true minimum, not a saddle."
+options = [
+  { text = "positive definite", correct = true },
+  { text = "negative definite" },
+  { text = "indefinite" },
+  { text = "singular and zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is grad f = 0 necessary but not sufficient for a minimum?"
+explanation = "The second-order test distinguishes minima from saddles and maxima."
+options = [
+  { text = "maxima and saddle points are also stationary", correct = true },
+  { text = "it never holds at a minimum" },
+  { text = "it only holds for linear functions" },
+  { text = "constraints make it irrelevant" },
+]
+
+[[lessons]]
+title = "Line search and Newton methods"
+type = "text"
+duration = "12 min"
+body = "02-line-search-and-newton-methods.md"
+
+[[lessons]]
+title = "Quiz: Line search and Newton methods"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Steepest descent uses the search direction:"
+explanation = "It moves opposite the direction of steepest increase."
+options = [
+  { text = "the negative gradient, -grad f", correct = true },
+  { text = "the positive gradient, +grad f" },
+  { text = "a random direction" },
+  { text = "the Hessian itself" },
+]
+
+[[lessons.quiz]]
+prompt = "Newton's method gains fast (quadratic) convergence by using:"
+explanation = "Newton solves Hessian * p = -gradient for the direction."
+options = [
+  { text = "curvature from the Hessian", correct = true },
+  { text = "only the function value" },
+  { text = "a fixed unit step always" },
+  { text = "random restarts" },
+]
+
+[[lessons.quiz]]
+prompt = "The Armijo condition in a backtracking line search ensures:"
+explanation = "Armijo requires enough decrease relative to the slope."
+options = [
+  { text = "a sufficient decrease in the objective for the chosen step", correct = true },
+  { text = "the step is always exactly 1.0" },
+  { text = "the gradient becomes zero in one step" },
+  { text = "the Hessian is positive definite" },
+]
+
+[[lessons]]
+title = "KKT conditions and Lagrange multipliers"
+type = "text"
+duration = "12 min"
+body = "04-kkt-conditions-and-lagrange-multipliers.md"
+
+[[lessons]]
+title = "Quiz: KKT conditions and Lagrange multipliers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Complementary slackness in the KKT conditions states that:"
+explanation = "lambda_i * g_i = 0, so slack and multiplier cannot both be nonzero."
+options = [
+  { text = "either a constraint is active or its multiplier is zero", correct = true },
+  { text = "all multipliers must be negative" },
+  { text = "the objective gradient is zero at the optimum" },
+  { text = "equality constraints can be ignored" },
+]
+
+[[lessons.quiz]]
+prompt = "Inequality-constraint multipliers in the KKT conditions must satisfy:"
+explanation = "Dual feasibility requires non-negative multipliers for inequalities."
+options = [
+  { text = "lambda_i >= 0", correct = true },
+  { text = "lambda_i <= 0" },
+  { text = "lambda_i = 1" },
+  { text = "lambda_i is unrestricted" },
+]
+
+[[lessons.quiz]]
+prompt = "A Lagrange multiplier can be interpreted as a:"
+explanation = "It tells how much the optimal objective improves per unit of relaxation."
+options = [
+  { text = "shadow price - the sensitivity of the optimum to relaxing that constraint", correct = true },
+  { text = "random scaling factor" },
+  { text = "count of design variables" },
+  { text = "step length of the line search" },
+]
+
+[[lessons]]
+title = "Penalty and SQP methods"
+type = "text"
+duration = "12 min"
+body = "06-penalty-and-sqp-methods.md"
+
+[[lessons]]
+title = "Quiz: Penalty and SQP methods"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A quadratic penalty method handles constraints by:"
+explanation = "As the penalty weight grows, the minimizer approaches the constrained optimum."
+options = [
+  { text = "adding a growing cost for violations and solving unconstrained subproblems", correct = true },
+  { text = "deleting the constraints entirely" },
+  { text = "converting the objective to its negative" },
+  { text = "requiring exact second derivatives of the objective" },
+]
+
+[[lessons.quiz]]
+prompt = "A drawback of using a very large penalty weight is:"
+explanation = "Large weights distort the problem and hurt the solver."
+options = [
+  { text = "the subproblem becomes ill-conditioned", correct = true },
+  { text = "the optimum disappears" },
+  { text = "constraints are always violated" },
+  { text = "the objective becomes convex automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "Sequential Quadratic Programming (SQP) works by, at each step:"
+explanation = "SQP solves a QP subproblem for the search direction each iteration."
+options = [
+  { text = "solving a quadratic model of the objective with linearized constraints", correct = true },
+  { text = "evaluating only random points" },
+  { text = "ignoring the KKT conditions" },
+  { text = "fitting a Gaussian process" },
+]
+
+[[lessons]]
+title = "Genetic algorithms"
+type = "text"
+duration = "12 min"
+body = "08-genetic-algorithms.md"
+
+[[lessons]]
+title = "Quiz: Genetic algorithms"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The core operators of a genetic algorithm are:"
+explanation = "A GA selects fit parents, recombines them, and mutates for diversity."
+options = [
+  { text = "selection, crossover and mutation", correct = true },
+  { text = "gradient, Hessian and line search" },
+  { text = "inertia, cognitive and social terms" },
+  { text = "DOE, surrogate and infill" },
+]
+
+[[lessons.quiz]]
+prompt = "Mutation in a GA primarily serves to:"
+explanation = "Mutation prevents premature convergence by maintaining diversity."
+options = [
+  { text = "inject random variation and preserve population diversity", correct = true },
+  { text = "guarantee a convex problem" },
+  { text = "compute exact gradients" },
+  { text = "remove all constraints" },
+]
+
+[[lessons.quiz]]
+prompt = "Genetic algorithms are well suited to problems that are:"
+explanation = "They need only function values and can escape local optima."
+options = [
+  { text = "multimodal, discrete or black-box, where gradients are unavailable", correct = true },
+  { text = "strictly convex with cheap gradients" },
+  { text = "one-dimensional and linear only" },
+  { text = "limited to a single function evaluation" },
+]
+
+[[lessons]]
+title = "Particle swarm optimization"
+type = "text"
+duration = "12 min"
+body = "10-particle-swarm-optimization.md"
+
+[[lessons]]
+title = "Quiz: Particle swarm optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In PSO, each particle's velocity update combines its inertia with attraction to:"
+explanation = "Velocity blends inertia, cognitive (personal best) and social (global best) terms."
+options = [
+  { text = "its personal best and the swarm's global best", correct = true },
+  { text = "the gradient and the Hessian" },
+  { text = "two fixed grid points" },
+  { text = "the constraint multipliers" },
+]
+
+[[lessons.quiz]]
+prompt = "The inertia weight w in PSO controls the balance between:"
+explanation = "Higher inertia favors exploration; lower favors local refinement."
+options = [
+  { text = "exploration and exploitation", correct = true },
+  { text = "feasibility and infeasibility" },
+  { text = "convexity and concavity" },
+  { text = "mean and variance" },
+]
+
+[[lessons.quiz]]
+prompt = "A practical advantage of PSO over gradient methods is that it:"
+explanation = "PSO uses only function values and has few parameters."
+options = [
+  { text = "needs no gradients and is simple to implement", correct = true },
+  { text = "always converges in one iteration" },
+  { text = "requires the exact Hessian" },
+  { text = "only works on convex problems" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The first-order optimality condition for an unconstrained minimum is:"
+explanation = "Stationarity: the gradient vanishes."
+options = [
+  { text = "grad f = 0", correct = true },
+  { text = "Hessian = 0" },
+  { text = "f = 0" },
+  { text = "grad f is maximal" },
+]
+
+[[lessons.quiz]]
+prompt = "Newton's method converges fast because it uses:"
+explanation = "Curvature gives quadratic local convergence."
+options = [
+  { text = "second-order curvature from the Hessian", correct = true },
+  { text = "a random search direction" },
+  { text = "only the objective value" },
+  { text = "a constant step of zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Complementary slackness says, for each inequality constraint:"
+explanation = "Either the constraint is active or its multiplier is zero."
+options = [
+  { text = "lambda_i * g_i = 0", correct = true },
+  { text = "lambda_i + g_i = 1" },
+  { text = "lambda_i = g_i" },
+  { text = "g_i must be positive" },
+]
+
+[[lessons.quiz]]
+prompt = "SQP solves, at each iteration, a subproblem that is:"
+explanation = "It uses a QP model to get the next search direction."
+options = [
+  { text = "a quadratic program with linearized constraints", correct = true },
+  { text = "a full nonlinear black box" },
+  { text = "a Gaussian-process fit" },
+  { text = "a random sampling step" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method is gradient-free and population-based?"
+explanation = "PSO evolves a swarm using only function values."
+options = [
+  { text = "particle swarm optimization", correct = true },
+  { text = "Newton's method" },
+  { text = "steepest descent" },
+  { text = "interior-point method" },
+]
+
+[[lessons.quiz]]
+prompt = "A Lagrange multiplier at the optimum represents the:"
+explanation = "It is the shadow price of the constraint."
+options = [
+  { text = "sensitivity of the optimal objective to relaxing that constraint", correct = true },
+  { text = "number of iterations used" },
+  { text = "step length of the search" },
+  { text = "population size of a GA" },
+]

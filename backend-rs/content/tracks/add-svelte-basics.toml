@@ -1,0 +1,24 @@
+extends = "computer-engineering"
+
+[[modules]]
+slug = "svelte-basics"
+title = "Svelte — Basics"
+category = "Web Development"
+level = "Beginner"
+duration = "2 hr"
+icon = "🔥"
+description = "User interfaces with modern Svelte (runes): single-file components, $state and $derived, props, events, two-way bindings, logic blocks, effects and composition — one diagram and one realistic example per lesson."
+topics = ["Components & Runes", "Props & State", "Events & Bindings", "Logic Blocks & Effects"]
+courseSlugs = ["svelte-basics"]
+
+[modules.translations.pt-BR]
+title = "Svelte — Fundamentos"
+description = "Interfaces de usuário com Svelte moderno (runes): componentes de arquivo único, $state e $derived, props, eventos, bindings bidirecionais, blocos de lógica, efeitos e composição — um diagrama e um exemplo realista por lição."
+
+[modules.translations.es]
+title = "Svelte — Fundamentos"
+description = "Interfaces de usuario con Svelte moderno (runes): componentes de archivo único, $state y $derived, props, eventos, bindings bidireccionales, bloques de lógica, efectos y composición — un diagrama y un ejemplo realista por lección."
+
+[modules.translations.fr]
+title = "Svelte — Les bases"
+description = "Interfaces utilisateur avec Svelte moderne (runes) : composants monofichiers, $state et $derived, props, événements, liaisons bidirectionnelles, blocs logiques, effets et composition — un diagramme et un exemple réaliste par leçon."

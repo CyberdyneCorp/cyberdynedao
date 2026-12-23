@@ -1,0 +1,273 @@
+title = "Molecular Docking & Virtual Screening — Intermediate"
+description = "The quantitative core of docking. We cover the families of scoring functions and what they approximate, the search algorithms that explore pose space, how flexibility is sampled, how poses are validated, and how single-target docking scales up toward screening. Includes binding-energy plots, search-convergence curves and pipeline diagrams."
+level = "Intermediate"
+
+[[lessons]]
+title = "Scoring functions: families and form"
+type = "text"
+duration = "12 min"
+body = "00-scoring-functions-families-and-form.md"
+
+[[lessons]]
+title = "Quiz: Scoring functions: families and form"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which scoring family derives pairwise potentials from observed PDB distances?"
+explanation = "Knowledge-based scores use atom-pair statistics from known structures."
+options = [
+  { text = "Knowledge-based (statistical potentials)", correct = true },
+  { text = "Force-field based" },
+  { text = "Empirical regression" },
+  { text = "Random sampling" },
+]
+
+[[lessons.quiz]]
+prompt = "The Lennard-Jones potential models which interaction?"
+explanation = "LJ captures vdW: attractive at medium range, steeply repulsive on clash."
+options = [
+  { text = "Van der Waals attraction and short-range repulsion", correct = true },
+  { text = "Covalent bond breaking" },
+  { text = "Solvent pH" },
+  { text = "Gene expression" },
+]
+
+[[lessons.quiz]]
+prompt = "Empirical scoring functions get their term weights from:"
+explanation = "Empirical scores regress weighted terms against measured affinities."
+options = [
+  { text = "Fitting to experimental affinity data", correct = true },
+  { text = "Random guesses" },
+  { text = "Protein sequence only" },
+  { text = "The PDB header text" },
+]
+
+[[lessons]]
+title = "Search algorithms for pose space"
+type = "text"
+duration = "12 min"
+body = "02-search-algorithms-for-pose-space.md"
+
+[[lessons]]
+title = "Quiz: Search algorithms for pose space"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Rigid placement of a ligand in a pocket is how many dimensional?"
+explanation = "Position and orientation give six rigid-body degrees of freedom."
+options = [
+  { text = "6 (3 translation + 3 rotation)", correct = true },
+  { text = "1" },
+  { text = "100" },
+  { text = "0" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a stochastic search method used in docking?"
+explanation = "GOLD/AutoDock use genetic algorithms; Vina uses a Monte Carlo variant."
+options = [
+  { text = "Genetic algorithm / Monte Carlo", correct = true },
+  { text = "Exhaustive enumeration of all poses" },
+  { text = "Gel electrophoresis" },
+  { text = "Mass spectrometry" },
+]
+
+[[lessons.quiz]]
+prompt = "The Metropolis criterion lets a search accept a worse pose to:"
+explanation = "Accepting some uphill moves prevents getting trapped in local minima."
+options = [
+  { text = "Escape local minima", correct = true },
+  { text = "Guarantee the global minimum instantly" },
+  { text = "Avoid scoring entirely" },
+  { text = "Stop the search" },
+]
+
+[[lessons]]
+title = "Modelling flexibility"
+type = "text"
+duration = "11 min"
+body = "04-modelling-flexibility.md"
+
+[[lessons]]
+title = "Quiz: Modelling flexibility"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Soft docking improves tolerance to small clashes by:"
+explanation = "Soft docking dampens the steep repulsion to mimic minor side-chain give."
+options = [
+  { text = "Softening the repulsive van der Waals wall", correct = true },
+  { text = "Deleting the ligand" },
+  { text = "Removing all hydrogen bonds" },
+  { text = "Freezing the temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Ensemble docking handles receptor flexibility by:"
+explanation = "Ensemble docking uses multiple snapshots (crystal/NMR/MD) and keeps the best."
+options = [
+  { text = "Docking against several receptor conformations", correct = true },
+  { text = "Using a single rigid structure only" },
+  { text = "Ignoring the receptor" },
+  { text = "Randomising atom elements" },
+]
+
+[[lessons.quiz]]
+prompt = "Side-chain flexibility is commonly sampled using:"
+explanation = "Selected pocket residues sample discrete rotamers from a library."
+options = [
+  { text = "Rotamer libraries", correct = true },
+  { text = "Codon tables" },
+  { text = "BLAST hits" },
+  { text = "Buffer recipes" },
+]
+
+[[lessons]]
+title = "Pose validation and metrics"
+type = "text"
+duration = "11 min"
+body = "06-pose-validation-and-metrics.md"
+
+[[lessons]]
+title = "Quiz: Pose validation and metrics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Re-docking validation measures success primarily by:"
+explanation = "Re-docking checks geometric agreement via RMSD, usually under 2 A."
+options = [
+  { text = "RMSD of the top pose to the crystal pose", correct = true },
+  { text = "The molecule's molecular weight" },
+  { text = "The number of atoms" },
+  { text = "The protein's pI" },
+]
+
+[[lessons.quiz]]
+prompt = "An interaction fingerprint encodes:"
+explanation = "IFPs are bit vectors of contact types for comparing binding modes."
+options = [
+  { text = "Which contacts (H-bond, hydrophobic, ionic) a pose makes", correct = true },
+  { text = "The DNA sequence" },
+  { text = "The assay temperature" },
+  { text = "The pixel colors of a render" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can clustering poses beat taking the single best score?"
+explanation = "Score-RMSD discordance means a populated cluster is often more reliable."
+options = [
+  { text = "The best-scoring pose is not always the most native-like", correct = true },
+  { text = "Clustering is required by law" },
+  { text = "Scores are always exactly correct" },
+  { text = "Poses never recur" },
+]
+
+[[lessons]]
+title = "From single docking to screening"
+type = "text"
+duration = "12 min"
+body = "08-from-single-docking-to-screening.md"
+
+[[lessons]]
+title = "Quiz: From single docking to screening"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The main goal of virtual screening is:"
+explanation = "VS prioritises a few candidates; enrichment, not perfect affinity, matters."
+options = [
+  { text = "Enrichment: getting true binders to the top of the ranking", correct = true },
+  { text = "Perfect absolute affinity for every molecule" },
+  { text = "Synthesising every compound" },
+  { text = "Sequencing the library" },
+]
+
+[[lessons.quiz]]
+prompt = "Lipinski's rule of five is used as a:"
+explanation = "Rule-of-five filters prune drug-unlikely chemistry cheaply."
+options = [
+  { text = "Physicochemical filter before docking", correct = true },
+  { text = "Scoring function" },
+  { text = "Search algorithm" },
+  { text = "Crystallisation method" },
+]
+
+[[lessons.quiz]]
+prompt = "The enrichment factor at the top x% compares:"
+explanation = "EF measures how much more concentrated actives are versus random."
+options = [
+  { text = "The hit rate there to random selection", correct = true },
+  { text = "Two proteins' sequences" },
+  { text = "The assay pH to 7" },
+  { text = "Atom counts of decoys" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which scoring family learns its mapping from data rather than a fixed form?"
+explanation = "ML scoring functions learn affinity from descriptors and examples."
+options = [
+  { text = "Machine-learning scoring", correct = true },
+  { text = "Force-field based" },
+  { text = "Knowledge-based" },
+  { text = "Empirical regression" },
+]
+
+[[lessons.quiz]]
+prompt = "Flexible-ligand docking, versus rigid, primarily increases:"
+explanation = "Each sampled torsion adds a dimension to the search space."
+options = [
+  { text = "The dimensionality of the search", correct = true },
+  { text = "The molecular weight" },
+  { text = "The crystal resolution" },
+  { text = "The protein's charge" },
+]
+
+[[lessons.quiz]]
+prompt = "A good virtual screen's cumulative-actives curve relative to random is:"
+explanation = "Enriched screens recover actives faster than random selection."
+options = [
+  { text = "Above the diagonal (finds actives early)", correct = true },
+  { text = "Below the diagonal" },
+  { text = "Exactly the diagonal" },
+  { text = "A vertical line at the end" },
+]
+
+[[lessons.quiz]]
+prompt = "Simulated annealing and genetic algorithms are examples of:"
+explanation = "They are stochastic samplers of pose space."
+options = [
+  { text = "Stochastic search methods", correct = true },
+  { text = "Scoring functions" },
+  { text = "File formats" },
+  { text = "Crystallisation buffers" },
+]
+
+[[lessons.quiz]]
+prompt = "PAINS substructure filtering is done to:"
+explanation = "PAINS filters drop frequent false-positive chemotypes."
+options = [
+  { text = "Remove promiscuous/reactive compounds before docking", correct = true },
+  { text = "Add hydrogens to the receptor" },
+  { text = "Increase the library size" },
+  { text = "Compute the ROC curve" },
+]
+
+[[lessons.quiz]]
+prompt = "The conventional RMSD threshold for a correct re-docked pose is:"
+explanation = "Two angstrom is the standard pose-prediction success cutoff."
+options = [
+  { text = "About 2 Angstrom", correct = true },
+  { text = "About 10 Angstrom" },
+  { text = "0 exactly" },
+  { text = "Any value" },
+]

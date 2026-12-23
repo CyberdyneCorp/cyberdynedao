@@ -1,0 +1,128 @@
+title = "Transformers & LLMs — Advanced"
+description = "The architecture behind modern AI. Build intuition and the math for self-attention, implement scaled dot-product attention from scratch in NumPy, understand positional encodings and the full Transformer block, then see how GPT-style LLMs are trained and used (fine-tuning, RAG, agents)."
+level = "Advanced"
+
+[[lessons]]
+title = "From RNNs to attention"
+type = "text"
+duration = "9 min"
+body = "00-from-rnns-to-attention.md"
+
+[[lessons]]
+title = "Self-attention: Q, K, V"
+type = "text"
+duration = "13 min"
+body = "01-self-attention-q-k-v.md"
+
+[[lessons]]
+title = "Multi-head attention"
+type = "text"
+duration = "9 min"
+body = "02-multi-head-attention.md"
+
+[[lessons]]
+title = "Self-attention from scratch (NumPy)"
+type = "code"
+duration = "15 min"
+body = "03-self-attention-from-scratch-numpy.md"
+
+[[lessons]]
+title = "Positional encoding"
+type = "text"
+duration = "10 min"
+body = "04-positional-encoding.md"
+
+[[lessons]]
+title = "The Transformer block"
+type = "text"
+duration = "11 min"
+body = "05-the-transformer-block.md"
+
+[[lessons]]
+title = "The original architecture"
+type = "text"
+duration = "9 min"
+body = "06-the-original-architecture.md"
+
+[[lessons]]
+title = "A minimal block in PyTorch (read-along)"
+type = "text"
+duration = "9 min"
+body = "07-a-minimal-block-in-pytorch-read-along.md"
+
+[[lessons]]
+title = "GPT & large language models"
+type = "text"
+duration = "11 min"
+body = "08-gpt-large-language-models.md"
+
+[[lessons]]
+title = "Using LLMs: fine-tuning, RAG & agents"
+type = "text"
+duration = "11 min"
+body = "09-using-llms-fine-tuning-rag-agents.md"
+
+[[lessons]]
+title = "Quiz: Transformers & LLMs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the scaled dot-product attention formula?"
+explanation = "Query–key dot products are scaled by √dₖ, softmaxed into weights, then used to average the values."
+options = [
+  { text = "softmax(Q·Kᵀ / √dₖ) · V", correct = true },
+  { text = "softmax(Q + K + V)" },
+  { text = "Q · K · V" },
+  { text = "σ(Q·Kᵀ) − V" },
+]
+
+[[lessons.quiz]]
+prompt = "Why divide the attention scores by √dₖ?"
+explanation = "Scaling keeps the logits in a range where softmax has useful gradients."
+options = [
+  { text = "Large dₖ makes dot products big, saturating softmax and killing gradients; scaling fixes it", correct = true },
+  { text = "To make the weights negative" },
+  { text = "To reduce the number of parameters" },
+  { text = "To convert values into queries" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do Transformers need positional encodings?"
+explanation = "Attention has no inherent sense of order; positional encodings inject it."
+options = [
+  { text = "Self-attention is permutation-invariant, so order must be added explicitly", correct = true },
+  { text = "To reduce memory usage" },
+  { text = "Because tokens have no embeddings otherwise" },
+  { text = "To replace the softmax" },
+]
+
+[[lessons.quiz]]
+prompt = "What do residual connections + LayerNorm enable in a Transformer block?"
+explanation = "Residuals prevent vanishing gradients across depth; LayerNorm keeps activations stable."
+options = [
+  { text = "Training very deep stacks by giving gradients a direct path and stabilising activations", correct = true },
+  { text = "Removing the need for attention" },
+  { text = "Turning the decoder into an encoder" },
+  { text = "Eliminating the feed-forward network" },
+]
+
+[[lessons.quiz]]
+prompt = "What objective is a GPT-style model trained on?"
+explanation = "Decoder-only LLMs are trained to predict the next token given all previous ones."
+options = [
+  { text = "Predicting the next token, autoregressively, with masked self-attention", correct = true },
+  { text = "Classifying sentences into topics" },
+  { text = "Reconstructing shuffled pixels" },
+  { text = "Minimising the distance between two images" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem does Retrieval-Augmented Generation (RAG) solve?"
+explanation = "RAG retrieves relevant documents into the prompt, so frozen-weight models answer from current, private data."
+options = [
+  { text = "It grounds answers in your own/up-to-date documents without retraining the model", correct = true },
+  { text = "It makes the model train faster on GPUs" },
+  { text = "It removes the need for tokenisation" },
+  { text = "It converts an encoder into a decoder" },
+]

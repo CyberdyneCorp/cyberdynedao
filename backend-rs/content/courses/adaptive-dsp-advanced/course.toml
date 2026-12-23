@@ -1,0 +1,314 @@
+title = "Adaptive & Array Signal Processing — Advanced"
+description = "Processing in space: sensor arrays. The spatial signal model and steering vectors, delay-and-sum beamforming and the array beam pattern, optimal & adaptive beamforming (MVDR / Capon and LCMV), super-resolution direction-of-arrival estimation (MUSIC, ESPRIT), high-resolution parametric / AR spectral estimation, and a capstone case study on interference nulling and source localization. Interactive beam-pattern and pseudo-spectrum plots plus a beamformer block diagram."
+level = "Advanced"
+
+[[lessons]]
+title = "Sensor arrays & the spatial signal model"
+type = "text"
+duration = "11 min"
+body = "00-sensor-arrays-the-spatial-signal-model.md"
+
+[[lessons]]
+title = "Quiz: Sensor arrays & the spatial signal model"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a sensor array let you exploit that a single sensor cannot?"
+explanation = "Multiple spatially separated sensors capture direction/phase information."
+options = [
+  { text = "The spatial structure of the wavefield (direction)", correct = true },
+  { text = "A higher sampling rate in time" },
+  { text = "Lower quantization noise" },
+  { text = "A wider supply-voltage range" },
+]
+
+[[lessons.quiz]]
+prompt = "For a uniform linear array, the inter-element phase shift depends on:"
+explanation = "The steering vector phase is `2*pi*d/lambda * sin(theta)` per element."
+options = [
+  { text = "the angle of arrival and element spacing", correct = true },
+  { text = "only the carrier amplitude" },
+  { text = "the ADC resolution" },
+  { text = "the number of FFT points" },
+]
+
+[[lessons.quiz]]
+prompt = "Spacing array elements much more than half a wavelength apart causes:"
+explanation = "Like temporal aliasing, under-sampling space creates ambiguous grating lobes."
+options = [
+  { text = "spatial aliasing (grating lobes)", correct = true },
+  { text = "higher thermal noise" },
+  { text = "loss of time resolution" },
+  { text = "DC offset" },
+]
+
+[[lessons]]
+title = "Beamforming: delay-and-sum & the beam pattern"
+type = "text"
+duration = "12 min"
+body = "02-beamforming-delay-and-sum-the-beam-pattern.md"
+
+[[lessons]]
+title = "Quiz: Beamforming: delay-and-sum & the beam pattern"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Delay-and-sum beamforming steers the array by:"
+explanation = "Aligning delays makes signals from the look direction sum in phase."
+options = [
+  { text = "applying phase/delay so a chosen direction adds coherently", correct = true },
+  { text = "increasing each element's gain" },
+  { text = "low-pass filtering each channel" },
+  { text = "randomizing the element phases" },
+]
+
+[[lessons.quiz]]
+prompt = "Increasing the number of array elements primarily:"
+explanation = "Beamwidth scales inversely with aperture/element count."
+options = [
+  { text = "narrows the main beam (better angular resolution)", correct = true },
+  { text = "raises the sampling rate" },
+  { text = "removes all sidelobes" },
+  { text = "eliminates noise entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "Amplitude tapering (windowing) across the array is used to:"
+explanation = "Same trade-off as FFT windowing: lower sidelobes vs wider main lobe."
+options = [
+  { text = "reduce sidelobe levels (at some main-beam widening)", correct = true },
+  { text = "increase spatial aliasing" },
+  { text = "shorten the time record" },
+  { text = "add quantization noise" },
+]
+
+[[lessons]]
+title = "Optimal & adaptive beamforming (MVDR / LCMV)"
+type = "text"
+duration = "12 min"
+body = "04-optimal-adaptive-beamforming-mvdr-lcmv.md"
+
+[[lessons]]
+title = "Quiz: Optimal & adaptive beamforming (MVDR / LCMV)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The MVDR (Capon) beamformer minimizes output power while:"
+explanation = "MVDR: minimize variance subject to a distortionless constraint on the look angle."
+options = [
+  { text = "keeping unit gain toward the desired direction", correct = true },
+  { text = "maximizing total noise" },
+  { text = "nulling the desired signal" },
+  { text = "fixing all weights to one" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with delay-and-sum, adaptive beamformers can:"
+explanation = "Adaptive weights use the data covariance to null interference directions."
+options = [
+  { text = "place deep nulls on interferers", correct = true },
+  { text = "only widen the beam" },
+  { text = "never reject interference" },
+  { text = "work without any data" },
+]
+
+[[lessons.quiz]]
+prompt = "LCMV generalizes MVDR by allowing:"
+explanation = "Linearly Constrained Minimum Variance imposes several response constraints."
+options = [
+  { text = "multiple linear constraints on the response", correct = true },
+  { text = "only a single fixed weight" },
+  { text = "no constraints at all" },
+  { text = "time-domain decimation" },
+]
+
+[[lessons]]
+title = "Direction-of-arrival estimation (MUSIC, ESPRIT)"
+type = "text"
+duration = "12 min"
+body = "06-direction-of-arrival-estimation-music-esprit.md"
+
+[[lessons]]
+title = "Quiz: Direction-of-arrival estimation (MUSIC, ESPRIT)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "MUSIC estimates directions of arrival by exploiting:"
+explanation = "MUSIC peaks where the steering vector is orthogonal to the noise subspace."
+options = [
+  { text = "orthogonality between signal and noise subspaces", correct = true },
+  { text = "the mean of the time samples" },
+  { text = "the supply current" },
+  { text = "a single snapshot only" },
+]
+
+[[lessons.quiz]]
+prompt = "A key advantage of subspace DOA methods over beam-scanning is:"
+explanation = "MUSIC/ESPRIT resolve closely spaced sources beyond the Rayleigh limit."
+options = [
+  { text = "super-resolution beyond the beamwidth limit", correct = true },
+  { text = "they need no array" },
+  { text = "they ignore the covariance matrix" },
+  { text = "they require only one sensor" },
+]
+
+[[lessons.quiz]]
+prompt = "ESPRIT relies on the array having:"
+explanation = "ESPRIT uses the rotational invariance of two displaced sub-arrays."
+options = [
+  { text = "a rotational/translational shift-invariance structure", correct = true },
+  { text = "exactly two elements always" },
+  { text = "no calibration ever" },
+  { text = "a logarithmic spacing" },
+]
+
+[[lessons]]
+title = "High-resolution spectral estimation (parametric, AR)"
+type = "text"
+duration = "11 min"
+body = "08-high-resolution-spectral-estimation-parametric-ar.md"
+
+[[lessons]]
+title = "Quiz: High-resolution spectral estimation (parametric, AR)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Parametric (e.g. AR) spectral estimation can outperform the periodogram when:"
+explanation = "AR modeling gives higher resolution from short records if the model is appropriate."
+options = [
+  { text = "the data record is short and the model fits", correct = true },
+  { text = "infinite data is available" },
+  { text = "the signal is pure white noise" },
+  { text = "the model order is zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Choosing too high an AR model order tends to cause:"
+explanation = "Order selection (AIC/MDL) balances resolution against spurious peaks."
+options = [
+  { text = "spurious spectral peaks (overfitting)", correct = true },
+  { text = "guaranteed perfect estimates" },
+  { text = "zero variance" },
+  { text = "loss of all peaks" },
+]
+
+[[lessons.quiz]]
+prompt = "The Yule-Walker equations relate AR coefficients to:"
+explanation = "AR parameters are solved from the signal's autocorrelation."
+options = [
+  { text = "the autocorrelation sequence", correct = true },
+  { text = "the supply voltage" },
+  { text = "the FFT twiddle factors" },
+  { text = "the sampling jitter" },
+]
+
+[[lessons]]
+title = "Case study: interference nulling & source localization"
+type = "text"
+duration = "12 min"
+body = "10-case-study-interference-nulling-source-localization.md"
+
+[[lessons]]
+title = "Quiz: Case study: interference nulling & source localization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "To suppress a strong interferer from a known direction, an adaptive array:"
+explanation = "Adaptive nulling places a spatial null on the interferer."
+options = [
+  { text = "steers a null toward that direction", correct = true },
+  { text = "increases gain toward it" },
+  { text = "ignores the covariance matrix" },
+  { text = "shuts off all elements" },
+]
+
+[[lessons.quiz]]
+prompt = "Combining beamforming with DOA estimation enables:"
+explanation = "Estimate where sources are (DOA), then beamform/null accordingly."
+options = [
+  { text = "locating sources and then spatially filtering them", correct = true },
+  { text = "only louder output" },
+  { text = "removing the need for sensors" },
+  { text = "time reversal of causality" },
+]
+
+[[lessons.quiz]]
+prompt = "A practical limit on the number of interferers an N-element array can null is:"
+explanation = "An N-element array has roughly N-1 spatial degrees of freedom for nulls."
+options = [
+  { text = "about N-1 (degrees of freedom)", correct = true },
+  { text = "unlimited" },
+  { text = "exactly N+5" },
+  { text = "always one" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Array signal processing exploits which dimension that single-sensor DSP ignores?"
+explanation = "Arrays add the spatial dimension."
+options = [
+  { text = "space (direction of arrival)", correct = true },
+  { text = "supply voltage" },
+  { text = "clock jitter" },
+  { text = "bit depth" },
+]
+
+[[lessons.quiz]]
+prompt = "Delay-and-sum vs MVDR: the adaptive MVDR beamformer additionally:"
+explanation = "MVDR adapts weights to minimize interference+noise power."
+options = [
+  { text = "nulls interferers using the data covariance", correct = true },
+  { text = "cannot steer the beam" },
+  { text = "needs no data" },
+  { text = "only works at DC" },
+]
+
+[[lessons.quiz]]
+prompt = "MUSIC achieves super-resolution by using the:"
+explanation = "Eigen-decomposition separates signal and noise subspaces."
+options = [
+  { text = "noise-subspace orthogonality of the covariance matrix", correct = true },
+  { text = "time average of one snapshot" },
+  { text = "largest signal amplitude only" },
+  { text = "array supply current" },
+]
+
+[[lessons.quiz]]
+prompt = "Spatial aliasing (grating lobes) is avoided by element spacing of:"
+explanation = "Spacing <= lambda/2 prevents spatial aliasing."
+options = [
+  { text = "about half a wavelength or less", correct = true },
+  { text = "ten wavelengths" },
+  { text = "any spacing" },
+  { text = "zero spacing" },
+]
+
+[[lessons.quiz]]
+prompt = "An AR (parametric) spectrum is preferred over a periodogram mainly for:"
+explanation = "Parametric methods give higher resolution from limited data."
+options = [
+  { text = "short data records, given a suitable model order", correct = true },
+  { text = "infinite data only" },
+  { text = "white noise only" },
+  { text = "zero-order models" },
+]
+
+[[lessons.quiz]]
+prompt = "An N-element adaptive array can place roughly how many independent nulls?"
+explanation = "Degrees of freedom ~ N-1."
+options = [
+  { text = "N - 1", correct = true },
+  { text = "N + 10" },
+  { text = "infinite" },
+  { text = "always 1" },
+]

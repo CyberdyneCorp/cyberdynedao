@@ -1,0 +1,273 @@
+title = "Fluid Mechanics — Basics"
+description = "Build physical intuition for fluids: what a fluid is and the continuum hypothesis, the key properties (density, viscosity, surface tension), hydrostatic pressure and manometry, buoyancy and Archimedes' principle, and a first look at flow kinematics. Interactive plots and diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "What is a fluid? The continuum hypothesis"
+type = "text"
+duration = "10 min"
+body = "00-what-is-a-fluid-the-continuum-hypothesis.md"
+
+[[lessons]]
+title = "Quiz: What is a fluid? The continuum hypothesis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes a fluid from a solid?"
+explanation = "A fluid cannot resist shear at rest; it keeps deforming as long as shear is applied."
+options = [
+  { text = "A fluid deforms continuously under any shear stress", correct = true },
+  { text = "A fluid cannot transmit pressure" },
+  { text = "A fluid has no mass" },
+  { text = "A fluid always has higher density than a solid" },
+]
+
+[[lessons.quiz]]
+prompt = "The continuum hypothesis is valid when the Knudsen number is:"
+explanation = "Kn = lambda/L << 1 means the molecular mean free path is tiny compared to the scale of interest."
+options = [
+  { text = "much less than 1", correct = true },
+  { text = "much greater than 1" },
+  { text = "exactly equal to 1" },
+  { text = "negative" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about liquids and gases is correct?"
+explanation = "Liquids and gases are both fluids; the main difference is compressibility."
+options = [
+  { text = "Both are fluids; gases are far more compressible than liquids", correct = true },
+  { text = "Only liquids are fluids" },
+  { text = "Only gases are fluids" },
+  { text = "Liquids are more compressible than gases" },
+]
+
+[[lessons]]
+title = "Fluid properties: density, viscosity, surface tension"
+type = "text"
+duration = "12 min"
+body = "02-fluid-properties-density-viscosity-surface-tension.md"
+
+[[lessons]]
+title = "Quiz: Fluid properties: density, viscosity, surface tension"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Newton's law of viscosity relates shear stress to:"
+explanation = "tau = mu (du/dy): shear stress is proportional to the strain rate."
+options = [
+  { text = "the velocity gradient du/dy", correct = true },
+  { text = "the absolute velocity u" },
+  { text = "the pressure" },
+  { text = "the density only" },
+]
+
+[[lessons.quiz]]
+prompt = "Kinematic viscosity nu is defined as:"
+explanation = "Kinematic viscosity is dynamic viscosity divided by density, nu = mu/rho."
+options = [
+  { text = "mu / rho", correct = true },
+  { text = "mu * rho" },
+  { text = "rho / mu" },
+  { text = "mu * g" },
+]
+
+[[lessons.quiz]]
+prompt = "The pressure jump across a spherical droplet of radius R is:"
+explanation = "Young-Laplace for a sphere gives delta p = 2 sigma / R."
+options = [
+  { text = "2 sigma / R", correct = true },
+  { text = "sigma / R" },
+  { text = "sigma R" },
+  { text = "4 sigma R" },
+]
+
+[[lessons]]
+title = "Hydrostatic pressure and manometry"
+type = "text"
+duration = "12 min"
+body = "04-hydrostatic-pressure-and-manometry.md"
+
+[[lessons]]
+title = "Quiz: Hydrostatic pressure and manometry"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a constant-density liquid, gauge pressure with depth h is:"
+explanation = "Integrating dp/dz = -rho g gives p = p0 + rho g h."
+options = [
+  { text = "rho g h", correct = true },
+  { text = "rho g / h" },
+  { text = "h / (rho g)" },
+  { text = "rho / (g h)" },
+]
+
+[[lessons.quiz]]
+prompt = "The hydrostatic paradox states that pressure at a given depth:"
+explanation = "Pressure depends only on depth and density, not on the vessel shape."
+options = [
+  { text = "is independent of the container shape", correct = true },
+  { text = "depends on the total weight of liquid" },
+  { text = "is larger in a wider tank" },
+  { text = "depends on the surface area" },
+]
+
+[[lessons.quiz]]
+prompt = "Gauge pressure is related to absolute pressure by:"
+explanation = "Gauge pressure is measured relative to atmospheric pressure."
+options = [
+  { text = "p_gauge = p_abs - p_atm", correct = true },
+  { text = "p_gauge = p_abs + p_atm" },
+  { text = "p_gauge = p_atm - p_abs" },
+  { text = "p_gauge = p_abs * p_atm" },
+]
+
+[[lessons]]
+title = "Forces on submerged surfaces and buoyancy"
+type = "text"
+duration = "12 min"
+body = "06-forces-on-submerged-surfaces-and-buoyancy.md"
+
+[[lessons]]
+title = "Quiz: Forces on submerged surfaces and buoyancy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The resultant hydrostatic force on a flat submerged plate is:"
+explanation = "F_R = p_c A = rho g h_c A, with h_c the depth of the centroid."
+options = [
+  { text = "rho g h_c A, using the centroid depth", correct = true },
+  { text = "rho g h_max A" },
+  { text = "zero" },
+  { text = "rho g A only" },
+]
+
+[[lessons.quiz]]
+prompt = "The centre of pressure on a vertical surface lies:"
+explanation = "Because pressure grows with depth, the resultant acts below the centroid."
+options = [
+  { text = "below the centroid", correct = true },
+  { text = "above the centroid" },
+  { text = "exactly at the centroid" },
+  { text = "at the free surface" },
+]
+
+[[lessons.quiz]]
+prompt = "Archimedes' principle says the buoyant force equals:"
+explanation = "F_B = rho_fluid g V_disp, the weight of the fluid displaced."
+options = [
+  { text = "the weight of the displaced fluid", correct = true },
+  { text = "the weight of the body" },
+  { text = "the volume of the body" },
+  { text = "the surface area times pressure" },
+]
+
+[[lessons]]
+title = "Flow kinematics: streamlines, steady vs unsteady"
+type = "text"
+duration = "11 min"
+body = "08-flow-kinematics-streamlines-steady-vs-unsteady.md"
+
+[[lessons]]
+title = "Quiz: Flow kinematics: streamlines, steady vs unsteady"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A flow is steady when:"
+explanation = "Steady means d/dt = 0 at every fixed point in the field."
+options = [
+  { text = "the partial time derivative is zero everywhere", correct = true },
+  { text = "the velocity is zero" },
+  { text = "the density is constant" },
+  { text = "streamlines are straight" },
+]
+
+[[lessons.quiz]]
+prompt = "Streamlines, pathlines and streaklines coincide:"
+explanation = "In steady flow the three families of curves are identical."
+options = [
+  { text = "only in steady flow", correct = true },
+  { text = "only in unsteady flow" },
+  { text = "never" },
+  { text = "only for compressible flow" },
+]
+
+[[lessons.quiz]]
+prompt = "The convective acceleration term lets a particle accelerate when:"
+explanation = "The (u . grad)u term gives acceleration through a nozzle even when the flow is steady."
+options = [
+  { text = "it moves into a region of different velocity, even in steady flow", correct = true },
+  { text = "only the flow is unsteady" },
+  { text = "the density changes" },
+  { text = "the pressure is zero" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A Newtonian fluid is one whose shear stress is:"
+explanation = "Newtonian: tau = mu (du/dy), a linear stress-strain-rate relation."
+options = [
+  { text = "linearly proportional to the strain rate", correct = true },
+  { text = "independent of the strain rate" },
+  { text = "proportional to the square of the strain rate" },
+  { text = "proportional to pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "Pressure in a static fluid increases with depth as:"
+explanation = "Hydrostatics gives p = p0 + rho g h below the surface."
+options = [
+  { text = "p = p0 + rho g h", correct = true },
+  { text = "p = p0 - rho g h" },
+  { text = "p = p0 / (rho g h)" },
+  { text = "p = p0 rho g h" },
+]
+
+[[lessons.quiz]]
+prompt = "A body floats when:"
+explanation = "Floating equilibrium: F_B = weight, with F_B = rho_fluid g V_disp."
+options = [
+  { text = "the buoyant force equals its weight", correct = true },
+  { text = "its density equals atmospheric pressure" },
+  { text = "it displaces no fluid" },
+  { text = "the buoyant force is zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Kinematic viscosity has units of:"
+explanation = "nu = mu/rho has units of m^2/s; dynamic viscosity mu is in Pa.s."
+options = [
+  { text = "m^2/s", correct = true },
+  { text = "Pa.s" },
+  { text = "kg/m^3" },
+  { text = "N/m" },
+]
+
+[[lessons.quiz]]
+prompt = "Surface tension is responsible for:"
+explanation = "Surface tension drives capillary rise and the Young-Laplace pressure jump."
+options = [
+  { text = "capillary rise and the pressure jump across a curved interface", correct = true },
+  { text = "the linear pressure-depth relation" },
+  { text = "turbulent mixing" },
+  { text = "buoyancy" },
+]
+
+[[lessons.quiz]]
+prompt = "The Eulerian description of a flow records:"
+explanation = "Eulerian uses u(x,y,z,t) at fixed points; Lagrangian follows particles."
+options = [
+  { text = "the velocity field at fixed points in space", correct = true },
+  { text = "the trajectory of each labelled particle" },
+  { text = "only the average speed" },
+  { text = "the molecular positions" },
+]

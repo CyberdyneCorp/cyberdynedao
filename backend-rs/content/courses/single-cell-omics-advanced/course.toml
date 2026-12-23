@@ -1,0 +1,273 @@
+title = "Single-Cell & Spatial Omics — Advanced"
+description = "State-of-the-art single-cell and spatial methods. Trajectory inference and pseudotime, RNA velocity, batch integration and deep generative models (Harmony, scVI), foundation models for single cells, and the rise of spatial transcriptomics — imaging- and sequencing-based — with cell-cell communication. Frontier methods with interactive plots and pipeline diagrams."
+level = "Advanced"
+
+[[lessons]]
+title = "Trajectory inference and pseudotime"
+type = "text"
+duration = "12 min"
+body = "00-trajectory-inference-and-pseudotime.md"
+
+[[lessons]]
+title = "Quiz: Trajectory inference and pseudotime"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does pseudotime estimate?"
+explanation = "Pseudotime is a similarity-based ordering, not a real clock."
+options = [
+  { text = "How far a cell has progressed along a continuous process", correct = true },
+  { text = "The literal age of the cell in hours" },
+  { text = "The cell's chromosome count" },
+  { text = "The sequencing depth" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool abstracts clusters into a coarse connectivity graph?"
+explanation = "PAGA preserves global topology as a cluster-level graph."
+options = [
+  { text = "PAGA", correct = true },
+  { text = "Cell Ranger" },
+  { text = "BLAST" },
+  { text = "FastQC" },
+]
+
+[[lessons.quiz]]
+prompt = "Trajectory inference is appropriate when the biology is:"
+explanation = "Continua such as differentiation suit pseudotime ordering."
+options = [
+  { text = "Continuous, like differentiation", correct = true },
+  { text = "A set of fully discrete, unrelated types" },
+  { text = "Purely about DNA mutations" },
+  { text = "Independent of expression" },
+]
+
+[[lessons]]
+title = "RNA velocity"
+type = "text"
+duration = "11 min"
+body = "02-rna-velocity.md"
+
+[[lessons]]
+title = "Quiz: RNA velocity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "RNA velocity infers direction of change by comparing:"
+explanation = "Excess unspliced signals up-regulation; the ratio gives direction."
+options = [
+  { text = "Unspliced (intronic) vs spliced (mature) mRNA", correct = true },
+  { text = "DNA vs RNA" },
+  { text = "Protein vs lipid" },
+  { text = "Two different cells' totals" },
+]
+
+[[lessons.quiz]]
+prompt = "In the kinetic model, gamma represents:"
+explanation = "alpha=transcription, beta=splicing, gamma=degradation."
+options = [
+  { text = "The degradation rate of spliced mRNA", correct = true },
+  { text = "The transcription rate" },
+  { text = "The splicing rate" },
+  { text = "The sequencing depth" },
+]
+
+[[lessons.quiz]]
+prompt = "A gene point lying below the steady-state line indicates:"
+explanation = "Below the line = more unspliced than steady state = increasing."
+options = [
+  { text = "Excess unspliced RNA, i.e. up-regulation", correct = true },
+  { text = "The gene is being degraded" },
+  { text = "The cell is dead" },
+  { text = "No transcription at all" },
+]
+
+[[lessons]]
+title = "Batch effects and data integration"
+type = "text"
+duration = "12 min"
+body = "04-batch-effects-and-data-integration.md"
+
+[[lessons]]
+title = "Quiz: Batch effects and data integration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A failure mode of unintegrated multi-batch data is that cells:"
+explanation = "Technical batch variation can dominate biological signal."
+options = [
+  { text = "Cluster by batch instead of by cell type", correct = true },
+  { text = "Lose their barcodes" },
+  { text = "All become doublets" },
+  { text = "Cannot be sequenced" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Harmony perform integration?"
+explanation = "Harmony corrects PCA coordinates iteratively per soft cluster."
+options = [
+  { text = "Iterative clustering with soft cluster-specific linear corrections", correct = true },
+  { text = "By deleting one batch entirely" },
+  { text = "By folding proteins" },
+  { text = "By aligning DNA reads" },
+]
+
+[[lessons.quiz]]
+prompt = "The central trade-off in integration is between:"
+explanation = "Over-correction erases biology; under-correction leaves batch effects."
+options = [
+  { text = "Batch mixing and conservation of biological signal", correct = true },
+  { text = "Read length and depth" },
+  { text = "GC content and gene length" },
+  { text = "Speed and color" },
+]
+
+[[lessons]]
+title = "Deep generative and foundation models"
+type = "text"
+duration = "12 min"
+body = "06-deep-generative-and-foundation-models.md"
+
+[[lessons]]
+title = "Quiz: Deep generative and foundation models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "scVI models single-cell counts using which likelihood?"
+explanation = "scVI is a VAE with an (ZI)NB count likelihood."
+options = [
+  { text = "Zero-inflated or standard negative binomial", correct = true },
+  { text = "Gaussian on raw counts" },
+  { text = "Uniform distribution" },
+  { text = "Binomial on DNA bases" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a single-cell foundation model (e.g. scGPT, Geneformer)?"
+explanation = "They learn general gene co-expression grammar for transfer tasks."
+options = [
+  { text = "A transformer pretrained on millions of cells, then fine-tuned", correct = true },
+  { text = "A read aligner" },
+  { text = "A microfluidic device" },
+  { text = "A staining protocol" },
+]
+
+[[lessons.quiz]]
+prompt = "A benefit of scVI's latent space is that it:"
+explanation = "The encoder yields an integrated latent z for downstream use."
+options = [
+  { text = "Provides a batch-corrected low-dimensional representation", correct = true },
+  { text = "Returns the raw FASTQ" },
+  { text = "Outputs protein crystal structures" },
+  { text = "Removes the need for any sequencing" },
+]
+
+[[lessons]]
+title = "Spatial transcriptomics"
+type = "text"
+duration = "12 min"
+body = "08-spatial-transcriptomics.md"
+
+[[lessons]]
+title = "Quiz: Spatial transcriptomics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does spatial transcriptomics preserve that scRNA-seq discards?"
+explanation = "ST retains where expression occurs in the tissue."
+options = [
+  { text = "The tissue coordinates of each measurement", correct = true },
+  { text = "The DNA sequence" },
+  { text = "The UMI tags" },
+  { text = "The sequencing depth" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is an imaging-based, subcellular-resolution spatial method?"
+explanation = "MERFISH/Xenium use combinatorial smFISH at subcellular resolution."
+options = [
+  { text = "MERFISH / Xenium", correct = true },
+  { text = "Visium" },
+  { text = "Bulk RNA-seq" },
+  { text = "Sanger sequencing" },
+]
+
+[[lessons.quiz]]
+prompt = "The key trade-off between spatial technology families is:"
+explanation = "Imaging is targeted/high-res; sequencing is whole-tx/coarser."
+options = [
+  { text = "Resolution (imaging) vs transcriptome-wide coverage (sequencing)", correct = true },
+  { text = "Price vs color" },
+  { text = "DNA vs protein" },
+  { text = "Speed vs barcode length" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Pseudotime provides an ordering; RNA velocity adds:"
+explanation = "Velocity uses spliced/unspliced ratios to orient the trajectory."
+options = [
+  { text = "The direction (arrow of time) of the process", correct = true },
+  { text = "The exact cell age" },
+  { text = "The DNA mutation rate" },
+  { text = "The library size" },
+]
+
+[[lessons.quiz]]
+prompt = "A correctly integrated dataset should show high batch mixing while:"
+explanation = "Good integration balances mixing against biology conservation."
+options = [
+  { text = "Preserving cell-type (biological) structure", correct = true },
+  { text = "Merging all cell types into one" },
+  { text = "Removing all cells" },
+  { text = "Maximizing the mitochondrial fraction" },
+]
+
+[[lessons.quiz]]
+prompt = "scVI is best described as a:"
+explanation = "scVI learns a batch-conditioned latent space from counts."
+options = [
+  { text = "Variational autoencoder with a negative-binomial count model", correct = true },
+  { text = "Read aligner" },
+  { text = "Phylogenetics tool" },
+  { text = "Microscope" },
+]
+
+[[lessons.quiz]]
+prompt = "Single-cell foundation models gain capability primarily by:"
+explanation = "Scale of pretraining drives transferable performance."
+options = [
+  { text = "Pretraining on tens of millions of cells, then fine-tuning", correct = true },
+  { text = "Using only one labelled sample" },
+  { text = "Avoiding any neural network" },
+  { text = "Sequencing deeper per cell" },
+]
+
+[[lessons.quiz]]
+prompt = "Visium (sequencing-based ST) differs from Xenium (imaging-based) in that Visium:"
+explanation = "Sequencing ST trades resolution for transcriptome-wide coverage."
+options = [
+  { text = "Covers the whole transcriptome but at coarser spot resolution", correct = true },
+  { text = "Has subcellular resolution and a tiny gene panel" },
+  { text = "Cannot retain spatial coordinates" },
+  { text = "Sequences DNA only" },
+]
+
+[[lessons.quiz]]
+prompt = "Deconvolving a multi-cell Visium spot into cell-type proportions uses tools like:"
+explanation = "These methods estimate cell-type composition within spots."
+options = [
+  { text = "cell2location / RCTD", correct = true },
+  { text = "BLAST / Bowtie" },
+  { text = "PyMOL / Chimera" },
+  { text = "ImageJ / Fiji only" },
+]

@@ -1,0 +1,314 @@
+title = "Adaptive & Array Signal Processing — Intermediate"
+description = "The adaptive-filter algorithms, in depth. The LMS update and its step-size / convergence trade-offs, normalized LMS and robust variants, and the fast-converging RLS algorithm with its cost. Then the three classic applications worked end to end: adaptive noise cancellation, acoustic echo cancellation, and adaptive equalization with channel tracking. Interactive convergence plots and a noise-canceller block diagram."
+level = "Intermediate"
+
+[[lessons]]
+title = "The LMS algorithm"
+type = "text"
+duration = "12 min"
+body = "00-the-lms-algorithm.md"
+
+[[lessons]]
+title = "Quiz: The LMS algorithm"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the LMS weight update rule?"
+explanation = "LMS replaces the true gradient with its instantaneous value, giving the update w[n+1] = w[n] + mu e[n] x[n]."
+options = [
+  { text = "w[n+1] = w[n] - R^{-1} p" },
+  { text = "w[n+1] = w[n] + mu e[n] x[n]", correct = true },
+  { text = "w[n+1] = w[n] x[n]" },
+  { text = "w[n+1] = mu / (e[n] x[n])" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the per-sample computational cost of LMS for an M-tap filter?"
+explanation = "LMS needs only O(M) multiplies per sample, with no matrix operations."
+options = [
+  { text = "O(M^2)" },
+  { text = "O(M log M)" },
+  { text = "O(M)", correct = true },
+  { text = "O(M^3)" },
+]
+
+[[lessons.quiz]]
+prompt = "What is 'misadjustment' in LMS?"
+explanation = "Misadjustment is the excess steady-state MSE from the noisy gradient; it grows with the step size mu."
+options = [
+  { text = "The filter converging to the wrong length" },
+  { text = "The excess MSE caused by the weights jittering around the optimum due to the noisy gradient, growing with mu", correct = true },
+  { text = "A bias in the desired signal" },
+  { text = "The delay before adaptation starts" },
+]
+
+[[lessons]]
+title = "Normalized LMS & variants"
+type = "text"
+duration = "10 min"
+body = "02-normalized-lms-variants.md"
+
+[[lessons]]
+title = "Quiz: Normalized LMS & variants"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What problem does normalized LMS (NLMS) solve compared to plain LMS?"
+explanation = "NLMS normalises the step by the input energy, so stability no longer depends on the (possibly unknown, changing) input power."
+options = [
+  { text = "It removes the need for a desired signal" },
+  { text = "It makes the effective step size independent of input power by dividing by ||x||^2", correct = true },
+  { text = "It always converges to a different solution" },
+  { text = "It eliminates all computation" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the stability range for the normalized step size in NLMS?"
+explanation = "Because the step is normalised by input energy, the dimensionless step is simply bounded by 0 < mu_tilde < 2."
+options = [
+  { text = "0 < mu_tilde < 2", correct = true },
+  { text = "0 < mu_tilde < lambda_max" },
+  { text = "mu_tilde > 10" },
+  { text = "any negative value" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does NLMS include a small constant epsilon in the denominator?"
+explanation = "The epsilon prevents division by a near-zero input energy during silent passages."
+options = [
+  { text = "To increase the filter length" },
+  { text = "To guard against dividing by zero (or near-zero) input energy during silence", correct = true },
+  { text = "To bias the weights toward zero" },
+  { text = "To slow convergence on loud inputs" },
+]
+
+[[lessons]]
+title = "The RLS algorithm"
+type = "text"
+duration = "12 min"
+body = "04-the-rls-algorithm.md"
+
+[[lessons]]
+title = "Quiz: The RLS algorithm"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Roughly how fast does RLS converge?"
+explanation = "RLS converges in roughly 2M iterations and is essentially insensitive to the eigenvalue spread that slows LMS."
+options = [
+  { text = "In about 2M iterations, largely independent of eigenvalue spread", correct = true },
+  { text = "Slower than LMS in all cases" },
+  { text = "Only after infinite iterations" },
+  { text = "Exactly M^2 iterations regardless of M" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of the forgetting factor lambda in RLS?"
+explanation = "lambda exponentially down-weights past errors, controlling the effective memory window of about 1/(1-lambda) samples."
+options = [
+  { text = "It sets the filter length" },
+  { text = "It down-weights old data (0 < lambda <= 1), giving a memory of about 1/(1-lambda) samples", correct = true },
+  { text = "It is the LMS step size" },
+  { text = "It is the number of sensors" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main cost of RLS relative to LMS?"
+explanation = "RLS costs O(M^2) per sample, stores an M x M matrix, and can be numerically fragile, motivating square-root/QR forms."
+options = [
+  { text = "It cannot track changes" },
+  { text = "O(M^2) computation per sample, an M x M matrix to store, and possible numerical instability", correct = true },
+  { text = "It needs the desired signal to be white" },
+  { text = "It only works offline" },
+]
+
+[[lessons]]
+title = "Adaptive noise cancellation"
+type = "text"
+duration = "11 min"
+body = "06-adaptive-noise-cancellation.md"
+
+[[lessons]]
+title = "Quiz: Adaptive noise cancellation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In adaptive noise cancellation, what is the cleaned output that we keep?"
+explanation = "The error e[n] = d[n] - y[n] is approximately the signal s[n], so the error itself is the desired clean output."
+options = [
+  { text = "The filter output y[n]" },
+  { text = "The error signal e[n] = d[n] - y[n], which approximates the clean signal", correct = true },
+  { text = "The reference input" },
+  { text = "The weight vector" },
+]
+
+[[lessons.quiz]]
+prompt = "What must be true of the reference input for noise cancellation to work?"
+explanation = "The reference must be correlated with the corrupting noise (so the filter can predict it) and ideally contain none of the signal."
+options = [
+  { text = "It must be uncorrelated with the noise" },
+  { text = "It must be a copy of the clean signal" },
+  { text = "It must be correlated with the noise but ideally free of the signal", correct = true },
+  { text = "It must be white noise" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens if the reference input also contains some of the signal?"
+explanation = "Signal leakage into the reference causes the filter to cancel part of the signal, distorting the output."
+options = [
+  { text = "Convergence speeds up" },
+  { text = "The filter cancels part of the signal too, causing signal distortion", correct = true },
+  { text = "Nothing changes" },
+  { text = "The noise is amplified" },
+]
+
+[[lessons]]
+title = "Adaptive echo cancellation"
+type = "text"
+duration = "11 min"
+body = "08-adaptive-echo-cancellation.md"
+
+[[lessons]]
+title = "Quiz: Adaptive echo cancellation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Acoustic echo cancellation is an instance of which adaptive-filter configuration?"
+explanation = "The filter, driven by the known loudspeaker signal, identifies the room's echo-path impulse response."
+options = [
+  { text = "Inverse modelling" },
+  { text = "System identification, where the filter models the unknown echo path", correct = true },
+  { text = "Prediction" },
+  { text = "Noise whitening" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a double-talk detector (DTD) needed in echo cancellation?"
+explanation = "During double-talk the near-end speech looks like a large error; the DTD freezes adaptation to protect the weights."
+options = [
+  { text = "To increase the sampling rate" },
+  { text = "To freeze adaptation when the near-end speaks, so near-end speech does not corrupt the weights", correct = true },
+  { text = "To lengthen the filter" },
+  { text = "To remove the loudspeaker signal" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are echo cancellers often implemented with frequency-domain / block NLMS?"
+explanation = "Room echo paths are long (thousands of taps), so FFT-based block processing makes the long filter affordable."
+options = [
+  { text = "Because echo paths are very short" },
+  { text = "Because reverberant echo paths can be thousands of taps, and block/FFT methods cut the cost", correct = true },
+  { text = "Because NLMS cannot run in the time domain" },
+  { text = "Because the desired signal is unknown" },
+]
+
+[[lessons]]
+title = "Adaptive equalization & channel tracking"
+type = "text"
+duration = "12 min"
+body = "10-adaptive-equalization-channel-tracking.md"
+
+[[lessons]]
+title = "Quiz: Adaptive equalization & channel tracking"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What impairment does an adaptive equalizer combat?"
+explanation = "An equalizer inverts the channel to undo inter-symbol interference, reopening the eye diagram."
+options = [
+  { text = "Quantization noise only" },
+  { text = "Inter-symbol interference (ISI) caused by the channel smearing symbols together", correct = true },
+  { text = "Loudspeaker nonlinearity" },
+  { text = "Sampling jitter only" },
+]
+
+[[lessons.quiz]]
+prompt = "After the training phase, how does a decision-directed equalizer obtain its desired signal?"
+explanation = "Once the eye is open and errors are low, the receiver trusts its own decisions as d[n] to track slow channel drift."
+options = [
+  { text = "It keeps using the original training sequence forever" },
+  { text = "It uses its own hard decisions as the desired symbols and keeps adapting", correct = true },
+  { text = "It stops adapting entirely" },
+  { text = "It uses white noise" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can a zero-forcing (pure inverse) equalizer be undesirable?"
+explanation = "A pure inverse spikes wherever the channel dips, amplifying noise there; the MMSE equalizer balances ISI against noise instead."
+options = [
+  { text = "It cannot remove ISI" },
+  { text = "Where the channel has a deep null, the inverse has huge gain and amplifies noise (noise enhancement)", correct = true },
+  { text = "It requires no training" },
+  { text = "It only works with RLS" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which best summarises the LMS vs RLS trade-off?"
+explanation = "LMS is cheap (O(M)) but eigenvalue-spread limited; RLS converges in ~2M iterations regardless of spread, at O(M^2) cost."
+options = [
+  { text = "RLS is cheaper and slower than LMS" },
+  { text = "LMS is O(M) and slow on coloured inputs; RLS is O(M^2) but converges fast and is spread-insensitive", correct = true },
+  { text = "They have identical cost and speed" },
+  { text = "LMS needs a matrix inverse and RLS does not" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes NLMS preferable to plain LMS for speech-like, time-varying-power inputs?"
+explanation = "NLMS divides by the input energy, keeping the effective step size and stability independent of the changing input power."
+options = [
+  { text = "It uses a fixed step independent of the data" },
+  { text = "Its step is normalised by input energy, so it stays stable and fast as input power varies", correct = true },
+  { text = "It ignores the error signal" },
+  { text = "It requires no reference input" },
+]
+
+[[lessons.quiz]]
+prompt = "Across noise cancellation, echo cancellation and equalization, what supplies the desired signal d[n]?"
+explanation = "Each application constructs d[n] from its structure: the noisy primary, the echo-carrying mic, or known training symbols / decisions."
+options = [
+  { text = "Always white noise" },
+  { text = "The wiring of each problem: the noisy primary, the mic, or known training/decisions respectively", correct = true },
+  { text = "The filter's own weights" },
+  { text = "A fixed constant" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the danger of double-talk in an echo canceller, and the fix?"
+explanation = "Simultaneous near-end speech corrupts the adaptive weights, so a DTD freezes adaptation during double-talk."
+options = [
+  { text = "It speeds convergence; no fix needed" },
+  { text = "Near-end speech corrupts the weights; a double-talk detector freezes adaptation", correct = true },
+  { text = "It mutes the far end; increase mu" },
+  { text = "It shortens the echo path; lengthen the filter" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does inverting a channel with a deep spectral null cause trouble?"
+explanation = "The inverse 1/C spikes wherever C dips, amplifying noise at those frequencies; MMSE equalization trades ISI against this noise enhancement."
+options = [
+  { text = "It removes all signal" },
+  { text = "The equalizer gain spikes at the null, enhancing noise there", correct = true },
+  { text = "It converts ISI into white noise" },
+  { text = "It makes the channel time-invariant" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of the forgetting factor lambda when RLS is used to track a changing channel?"
+explanation = "lambda controls how quickly old data is forgotten, setting the tracking window of roughly 1/(1-lambda) samples."
+options = [
+  { text = "It fixes the number of taps" },
+  { text = "It down-weights old data so the filter follows recent changes, with memory about 1/(1-lambda)", correct = true },
+  { text = "It is the same as the LMS step size bound" },
+  { text = "It guarantees zero misadjustment" },
+]

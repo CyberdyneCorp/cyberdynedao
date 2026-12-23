@@ -1,0 +1,304 @@
+title = "Mathematics — Complex Analysis"
+description = "Calculus in the complex plane and why engineers love it: complex numbers and the Argand plane, polar form and Euler's formula, analytic functions and conformal maps, contour integrals and residues, and poles & stability — the language of signals, control and electromagnetics, with a Mandelbrot code lab."
+level = "Advanced"
+
+[[lessons]]
+title = "Complex numbers & the complex plane"
+type = "text"
+duration = "12 min"
+body = "00-complex-numbers-the-complex-plane.md"
+
+[[lessons]]
+title = "Quiz: Complex numbers & the complex plane"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the complex number z = a + bi, what does i satisfy?"
+explanation = "A complex number z = a + bi is defined with i where i squared equals -1."
+options = [
+  { text = "i squared equals 1" },
+  { text = "i squared equals -1", correct = true },
+  { text = "i equals the square root of 2" },
+  { text = "i equals a divided by b" },
+]
+
+[[lessons.quiz]]
+prompt = "Geometrically, what does multiplying a complex number by i do?"
+explanation = "The lesson shows that multiplying by i rotates the number 90 degrees, since i times (a + bi) equals -b + ai."
+options = [
+  { text = "It doubles its modulus" },
+  { text = "It rotates it by 90 degrees", correct = true },
+  { text = "It reflects it across the real axis" },
+  { text = "It shifts it one unit to the right" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the modulus of z = a + bi defined in the lesson?"
+explanation = "The modulus |z| is its length, given by the square root of a squared plus b squared."
+options = [
+  { text = "As the angle arg z that z makes" },
+  { text = "As a plus b" },
+  { text = "As the square root of a squared plus b squared", correct = true },
+  { text = "As a times b" },
+]
+
+[[lessons]]
+title = "Polar form & Euler's formula"
+type = "text"
+duration = "12 min"
+body = "02-polar-form-euler-s-formula.md"
+
+[[lessons]]
+title = "Quiz: Polar form & Euler's formula"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Euler's formula state about e to the i theta?"
+explanation = "Euler's formula gives e to the i theta as cos theta plus i sin theta."
+options = [
+  { text = "It equals cos theta plus i sin theta", correct = true },
+  { text = "It equals sin theta plus i cos theta" },
+  { text = "It equals cos theta minus i sin theta" },
+  { text = "It equals theta plus i" },
+]
+
+[[lessons.quiz]]
+prompt = "In polar form, how do you multiply two complex numbers r1 e^(i theta1) and r2 e^(i theta2)?"
+explanation = "Polar multiplication multiplies the lengths and adds the angles, giving r1 r2 e^(i(theta1 + theta2))."
+options = [
+  { text = "Add the lengths and multiply the angles" },
+  { text = "Multiply the lengths and add the angles", correct = true },
+  { text = "Multiply both the lengths and the angles" },
+  { text = "Subtract the lengths and subtract the angles" },
+]
+
+[[lessons.quiz]]
+prompt = "The lesson says the roots of unity are the backbone of which algorithm?"
+explanation = "The roots of unity, equally spaced on the unit circle, are the backbone of the FFT."
+options = [
+  { text = "Gaussian elimination" },
+  { text = "The simplex method" },
+  { text = "The FFT", correct = true },
+  { text = "Gradient descent" },
+]
+
+[[lessons]]
+title = "Functions, analyticity & conformal maps"
+type = "text"
+duration = "13 min"
+body = "04-functions-analyticity-conformal-maps.md"
+
+[[lessons]]
+title = "Quiz: Functions, analyticity & conformal maps"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What conditions must an analytic (holomorphic) function satisfy?"
+explanation = "Analyticity requires the Cauchy-Riemann equations relating the partials of u and v."
+options = [
+  { text = "The Cauchy-Riemann equations", correct = true },
+  { text = "The Pythagorean theorem" },
+  { text = "The normal equations" },
+  { text = "The KKT conditions" },
+]
+
+[[lessons.quiz]]
+prompt = "What property of the real and imaginary parts follows from analyticity?"
+explanation = "A consequence is that the real and imaginary parts are harmonic, solving Laplace's equation."
+options = [
+  { text = "They are always linear" },
+  { text = "They are harmonic and solve Laplace's equation", correct = true },
+  { text = "They are always periodic" },
+  { text = "They are discontinuous" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are analytic maps described as conformal?"
+explanation = "Analytic maps are conformal, meaning they preserve angles."
+options = [
+  { text = "They preserve angles", correct = true },
+  { text = "They preserve total area" },
+  { text = "They reverse orientation" },
+  { text = "They eliminate all curvature" },
+]
+
+[[lessons]]
+title = "Contour integrals & residues"
+type = "text"
+duration = "13 min"
+body = "06-contour-integrals-residues.md"
+
+[[lessons]]
+title = "Quiz: Contour integrals & residues"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to Cauchy's theorem, what is the integral of an analytic function around any closed loop?"
+explanation = "Cauchy's theorem states the integral of an analytic function around any closed loop is zero."
+options = [
+  { text = "Equal to the area enclosed" },
+  { text = "Zero", correct = true },
+  { text = "Equal to 2 pi i times the radius" },
+  { text = "Infinite" },
+]
+
+[[lessons.quiz]]
+prompt = "By the residue theorem, what is the integral around a loop containing poles?"
+explanation = "The residue theorem gives the integral as 2 pi i times the sum of the residues at the enclosed poles."
+options = [
+  { text = "Zero regardless of the poles" },
+  { text = "2 pi i times the sum of the residues at those poles", correct = true },
+  { text = "The product of the pole locations" },
+  { text = "Pi times the number of poles" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a pole, as described in the lesson?"
+explanation = "A pole is where a function shoots to infinity, such as 1/z blowing up at the origin."
+options = [
+  { text = "A point where a function shoots to infinity, like 1/z at the origin", correct = true },
+  { text = "A point where the function is zero" },
+  { text = "The center of the contour" },
+  { text = "Any point on the real axis" },
+]
+
+[[lessons]]
+title = "Poles, transforms & stability"
+type = "text"
+duration = "12 min"
+body = "08-poles-transforms-stability.md"
+
+[[lessons]]
+title = "Quiz: Poles, transforms & stability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is the Fourier transform related to the Laplace transform?"
+explanation = "The Fourier transform is the special case of the Laplace transform with s = i omega, the imaginary axis."
+options = [
+  { text = "It is the Laplace transform with s set to zero" },
+  { text = "It is the special case s = i omega, the imaginary axis", correct = true },
+  { text = "It is the Laplace transform squared" },
+  { text = "It is the inverse of the Laplace transform" },
+]
+
+[[lessons.quiz]]
+prompt = "For a pole at s = sigma + i omega, which part decides stability?"
+explanation = "Since the time response is e^(sigma t) cos(omega t), the real part sigma sets stability."
+options = [
+  { text = "The imaginary part omega" },
+  { text = "The real part sigma", correct = true },
+  { text = "The modulus of s" },
+  { text = "The argument of s" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a pole in the left half-plane (sigma less than 0) imply?"
+explanation = "With sigma less than 0 the response decays, making the system stable."
+options = [
+  { text = "The response grows, so the system is unstable" },
+  { text = "The response decays, so the system is stable", correct = true },
+  { text = "Pure oscillation with no decay" },
+  { text = "The transfer function has no denominator" },
+]
+
+[[lessons]]
+title = "Lab: complex arithmetic & the Mandelbrot set"
+type = "code"
+duration = "12 min"
+body = "10-lab-complex-arithmetic-the-mandelbrot-set.md"
+
+[[lessons]]
+title = "Quiz: Lab: complex arithmetic & the Mandelbrot set"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what is the product (1 + 2i) times (3 + i)?"
+explanation = "The lab computes the real part as ar*br - ai*bi and the imaginary part as ar*bi + ai*br, giving 1 + 7i."
+options = [
+  { text = "4 + 3i" },
+  { text = "1 + 7i", correct = true },
+  { text = "3 + 2i" },
+  { text = "5 + 5i" },
+]
+
+[[lessons.quiz]]
+prompt = "Which iteration defines the Mandelbrot set in the lab?"
+explanation = "The Mandelbrot set is defined purely by the iteration z mapped to z squared plus c, starting from 0."
+options = [
+  { text = "z mapped to z squared plus c", correct = true },
+  { text = "z mapped to z plus c squared" },
+  { text = "z mapped to 2 times z plus c" },
+  { text = "z mapped to c divided by z" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab, how is a point c judged to be inside the set?"
+explanation = "A point is in the set when the magnitude of z stays bounded as z is iterated; the code caps iterations and checks zr*zr + zi*zi against 4."
+options = [
+  { text = "If z reaches exactly zero" },
+  { text = "If the magnitude of z stays bounded under iteration", correct = true },
+  { text = "If c lies on the real axis" },
+  { text = "If the first iteration overflows" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the Argand plane?"
+explanation = "The Argand plane plots z = a + bi as a point with real part on the horizontal axis and imaginary part on the vertical."
+options = [
+  { text = "The plane where a complex number a + bi is plotted with real part horizontal and imaginary part vertical", correct = true },
+  { text = "A 3D surface used only for harmonic functions" },
+  { text = "The set of all roots of unity" },
+  { text = "The contour used in Cauchy's theorem" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Euler's identity e^(i pi) + 1 = 0 follow from?"
+explanation = "Euler's identity falls straight out of Euler's formula evaluated at theta equal to pi."
+options = [
+  { text = "The Cauchy-Riemann equations" },
+  { text = "Euler's formula e^(i theta) = cos theta + i sin theta", correct = true },
+  { text = "The residue theorem" },
+  { text = "The least-squares normal equations" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can hard real integrals be evaluated by closing a contour and summing residues?"
+explanation = "The residue theorem lets a hard real integral be computed by closing a contour in the complex plane and summing the enclosed residues."
+options = [
+  { text = "Because every real integral equals zero" },
+  { text = "Because the residue theorem relates the closed contour integral to 2 pi i times the sum of residues at enclosed poles", correct = true },
+  { text = "Because conformal maps preserve area" },
+  { text = "Because the Fourier transform removes all poles" },
+]
+
+[[lessons.quiz]]
+prompt = "In control and filter design, where should poles be placed for a stable system?"
+explanation = "Poles in the left half-plane give a decaying response, so the system is stable."
+options = [
+  { text = "On the imaginary axis" },
+  { text = "In the right half-plane" },
+  { text = "In the left half-plane", correct = true },
+  { text = "At the origin only" },
+]
+
+[[lessons.quiz]]
+prompt = "What does multiplying complex numbers in polar form do to their lengths and angles?"
+explanation = "In polar form, multiplication multiplies the lengths and adds the angles."
+options = [
+  { text = "Multiplies the lengths and adds the angles", correct = true },
+  { text = "Adds the lengths and multiplies the angles" },
+  { text = "Adds both lengths and angles" },
+  { text = "Multiplies both lengths and angles" },
+]

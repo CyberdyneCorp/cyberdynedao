@@ -1,0 +1,273 @@
+title = "Systems & Network Biology — Advanced"
+description = "State of the art and applied. Integrating multi-omics layers; reconstructing networks from single-cell data with machine learning; whole-cell and digital-twin modelling; design principles of synthetic circuits; and the emergent collective behaviour of cell populations. Connects modern computational and AI methods to mechanistic models."
+level = "Advanced"
+
+[[lessons]]
+title = "Multi-omics data integration"
+type = "text"
+duration = "12 min"
+body = "00-multi-omics-data-integration.md"
+
+[[lessons]]
+title = "Quiz: Multi-omics data integration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the central challenge of multi-omics integration?"
+explanation = "Each layer is a different view of the same underlying state."
+options = [
+  { text = "Combining noisy layers of different scale into a coherent model", correct = true },
+  { text = "Sequencing a single gene" },
+  { text = "Avoiding all computation" },
+  { text = "Measuring only one omics layer" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method learns shared latent factors across omics layers?"
+explanation = "MOFA factorises multiple layers into shared latent factors."
+options = [
+  { text = "MOFA (multi-omics factor analysis)", correct = true },
+  { text = "Smith-Waterman" },
+  { text = "Gillespie SSA" },
+  { text = "Linear programming" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does explained variance saturate with the number of latent factors?"
+explanation = "Most joint variance lies along a handful of axes."
+options = [
+  { text = "A few factors capture most of the joint variation", correct = true },
+  { text = "Each factor explains exactly the same amount" },
+  { text = "Factors add no information" },
+  { text = "Variance is always zero" },
+]
+
+[[lessons]]
+title = "Single-cell network inference"
+type = "text"
+duration = "12 min"
+body = "02-single-cell-network-inference.md"
+
+[[lessons]]
+title = "Quiz: Single-cell network inference"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is single-cell RNA-seq valuable for network inference?"
+explanation = "Thousands of individual cells provide the data GRN inference needs."
+options = [
+  { text = "It exposes heterogeneity and gives many observations to infer regulation", correct = true },
+  { text = "It measures only one cell ever" },
+  { text = "It removes all biological variation" },
+  { text = "It cannot detect gene expression" },
+]
+
+[[lessons.quiz]]
+prompt = "What does RNA velocity use to infer the direction of change?"
+explanation = "Unspliced/spliced ratios indicate where expression is heading."
+options = [
+  { text = "The ratio of unspliced to spliced reads", correct = true },
+  { text = "The total genome size" },
+  { text = "The number of chromosomes" },
+  { text = "The protein melting temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool adds motif-based pruning to single-cell GRN inference?"
+explanation = "SCENIC keeps edges supported by regulator binding motifs."
+options = [
+  { text = "SCENIC", correct = true },
+  { text = "COBRApy" },
+  { text = "BLAST" },
+  { text = "ImageJ" },
+]
+
+[[lessons]]
+title = "Whole-cell models and digital twins"
+type = "text"
+duration = "12 min"
+body = "04-whole-cell-models-and-digital-twins.md"
+
+[[lessons]]
+title = "Quiz: Whole-cell models and digital twins"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a whole-cell model aim to simulate?"
+explanation = "The 2012 M. genitalium model coupled 28 sub-models."
+options = [
+  { text = "Every known molecular function of a cell simultaneously", correct = true },
+  { text = "Only the metabolism of one pathway" },
+  { text = "Just the genome sequence" },
+  { text = "A single enzyme reaction" },
+]
+
+[[lessons.quiz]]
+prompt = "Whole-cell models are described as which kind of approach?"
+explanation = "They combine FBA, ODEs and stochastic processes synchronised each step."
+options = [
+  { text = "Multi-scale and hybrid (different formalisms per process)", correct = true },
+  { text = "Single-equation linear only" },
+  { text = "Purely statistical with no mechanism" },
+  { text = "Sequence alignment only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a biological digital twin?"
+explanation = "Digital twins are data-fed in-silico replicas of a specific system."
+options = [
+  { text = "A continuously updated computational replica used to predict interventions", correct = true },
+  { text = "A cloned laboratory animal" },
+  { text = "A backup DNA sample" },
+  { text = "A second physical microscope" },
+]
+
+[[lessons]]
+title = "Synthetic biology design principles"
+type = "text"
+duration = "12 min"
+body = "06-synthetic-biology-design-principles.md"
+
+[[lessons]]
+title = "Quiz: Synthetic biology design principles"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the genetic toggle switch (Gardner et al. 2000) implement?"
+explanation = "Two cross-repressing genes give two stable states (memory)."
+options = [
+  { text = "Bistable memory from two mutually repressing genes", correct = true },
+  { text = "A sustained oscillation" },
+  { text = "A metabolic flux maximiser" },
+  { text = "A sequence aligner" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the synthetic-biology engineering cycle?"
+explanation = "Model-guided design iterates through build, test and learn."
+options = [
+  { text = "Design - Build - Test - Learn", correct = true },
+  { text = "Measure - Forget - Repeat" },
+  { text = "Sequence - Stop" },
+  { text = "Sample - Discard" },
+]
+
+[[lessons.quiz]]
+prompt = "Which real-world constraint couples otherwise separate synthetic circuits?"
+explanation = "Shared cellular machinery makes parts interfere via load."
+options = [
+  { text = "Load and resource competition for shared ribosomes/polymerase", correct = true },
+  { text = "The color of the colony" },
+  { text = "The lab's room temperature alone" },
+  { text = "The font of the part labels" },
+]
+
+[[lessons]]
+title = "Emergent and collective behaviour"
+type = "text"
+duration = "12 min"
+body = "08-emergent-and-collective-behaviour.md"
+
+[[lessons]]
+title = "Quiz: Emergent and collective behaviour"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does quorum sensing let a bacterial population do?"
+explanation = "An autoinducer reports density and triggers a group decision."
+options = [
+  { text = "Coordinate a synchronous response above a density threshold", correct = true },
+  { text = "Replicate faster than physics allows" },
+  { text = "Ignore all neighbours" },
+  { text = "Permanently stop dividing" },
+]
+
+[[lessons.quiz]]
+prompt = "Turing reaction-diffusion patterns require what ingredients?"
+explanation = "Differential diffusion of activator and inhibitor breaks symmetry."
+options = [
+  { text = "A short-range activator and a long-range inhibitor", correct = true },
+  { text = "Only a single diffusing species" },
+  { text = "No diffusion at all" },
+  { text = "A perfectly uniform field forever" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the common principle behind these collective phenomena?"
+explanation = "Coupled local interactions self-organise into global patterns."
+options = [
+  { text = "Local rules plus coupling produce global order (emergence)", correct = true },
+  { text = "A single cell dictates everything" },
+  { text = "Order requires no interactions" },
+  { text = "Randomness alone with no rules" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which method integrates multiple omics layers into shared latent factors?"
+explanation = "MOFA learns latent factors explaining joint variation."
+options = [
+  { text = "MOFA", correct = true },
+  { text = "FBA" },
+  { text = "BLAST" },
+  { text = "Gillespie SSA" },
+]
+
+[[lessons.quiz]]
+prompt = "What does RNA velocity add to a static single-cell snapshot?"
+explanation = "Unspliced/spliced ratios infer dynamics from a snapshot."
+options = [
+  { text = "A direction of future expression change", correct = true },
+  { text = "The genome assembly" },
+  { text = "The protein structure" },
+  { text = "The metabolic flux cone" },
+]
+
+[[lessons.quiz]]
+prompt = "The 2012 whole-cell model of M. genitalium is notable because it"
+explanation = "It integrated 28 sub-models across formalisms."
+options = [
+  { text = "Predicted phenotype from genotype by coupling many sub-models", correct = true },
+  { text = "Modelled only glycolysis" },
+  { text = "Used a single ODE" },
+  { text = "Ignored metabolism entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "The repressilator and toggle switch are foundational examples of what field?"
+explanation = "Both are engineered genetic circuits."
+options = [
+  { text = "Synthetic biology", correct = true },
+  { text = "Sanger sequencing" },
+  { text = "X-ray crystallography" },
+  { text = "Mass spectrometry" },
+]
+
+[[lessons.quiz]]
+prompt = "Quorum sensing produces what type of input-output behaviour?"
+explanation = "Response is near-zero below and saturating above a critical density."
+options = [
+  { text = "A sharp, density-dependent switch", correct = true },
+  { text = "A perfectly linear response" },
+  { text = "No response at any density" },
+  { text = "A decaying exponential to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "What unifies quorum sensing, synchronised clocks and Turing patterns?"
+explanation = "Collective behaviour emerges from coupled local interactions."
+options = [
+  { text = "Emergence: local rules plus coupling yield global order", correct = true },
+  { text = "They all require a single cell only" },
+  { text = "They forbid any interaction" },
+  { text = "They are purely random with no structure" },
+]

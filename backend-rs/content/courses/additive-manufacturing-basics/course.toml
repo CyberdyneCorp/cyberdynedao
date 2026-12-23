@@ -1,0 +1,273 @@
+title = "Additive Manufacturing — Basics"
+description = "The foundations of additive manufacturing: what 'building layer by layer' means, the seven ASTM/ISO process families, and a hands-on tour of the two most accessible processes — fused filament fabrication (FFF) and stereolithography (SLA). Covers the digital thread (CAD -> STL -> slicer -> G-code), layer height and resolution, and basic part quality. Interactive plots and process diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "What is additive manufacturing?"
+type = "text"
+duration = "10 min"
+body = "00-what-is-additive-manufacturing.md"
+
+[[lessons]]
+title = "Quiz: What is additive manufacturing?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does additive manufacturing build a part?"
+explanation = "AM is additive - material is added layer by layer, unlike subtractive or formative methods."
+options = [
+  { text = "By adding material layer upon layer from a 3D model", correct = true },
+  { text = "By removing material from a solid billet" },
+  { text = "By pouring molten metal into a mould" },
+  { text = "By forging a heated blank between dies" },
+]
+
+[[lessons.quiz]]
+prompt = "A key economic advantage of AM is that cost is largely decoupled from:"
+explanation = "An internal channel or lattice costs little more than a solid block, so complexity is nearly free."
+options = [
+  { text = "geometric complexity", correct = true },
+  { text = "material density" },
+  { text = "the operator's wage" },
+  { text = "electricity price" },
+]
+
+[[lessons.quiz]]
+prompt = "For a fixed part height, halving the layer thickness will:"
+explanation = "Number of layers N = H/t, so halving t doubles N (and roughly doubles build time)."
+options = [
+  { text = "double the number of layers", correct = true },
+  { text = "halve the number of layers" },
+  { text = "leave the layer count unchanged" },
+  { text = "eliminate the need for supports" },
+]
+
+[[lessons]]
+title = "The seven AM process families"
+type = "text"
+duration = "11 min"
+body = "02-the-seven-am-process-families.md"
+
+[[lessons]]
+title = "Quiz: The seven AM process families"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which standard defines AM terminology and the process families?"
+explanation = "ISO/ASTM 52900 is the foundational AM terminology standard."
+options = [
+  { text = "ISO/ASTM 52900", correct = true },
+  { text = "ISO 9001" },
+  { text = "ASME Y14.5" },
+  { text = "IEC 61131" },
+]
+
+[[lessons.quiz]]
+prompt = "Which family uses a laser or projector to cure liquid resin?"
+explanation = "Vat photopolymerization (SLA/DLP) cures liquid photopolymer with light."
+options = [
+  { text = "Vat photopolymerization", correct = true },
+  { text = "Material extrusion" },
+  { text = "Binder jetting" },
+  { text = "Sheet lamination" },
+]
+
+[[lessons.quiz]]
+prompt = "Powder bed fusion fuses material using:"
+explanation = "PBF (SLS/SLM/DMLS/EBM) sinters or melts a powder bed with a laser or electron beam."
+options = [
+  { text = "a focused laser or electron beam on a powder bed", correct = true },
+  { text = "a heated nozzle extruding filament" },
+  { text = "jetted droplets of photopolymer" },
+  { text = "bonded and cut sheets of material" },
+]
+
+[[lessons]]
+title = "Fused filament fabrication (FFF/FDM)"
+type = "text"
+duration = "12 min"
+body = "04-fused-filament-fabrication-fff-fdm.md"
+
+[[lessons]]
+title = "Quiz: Fused filament fabrication (FFF/FDM)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In FFF, the volumetric flow rate needed is approximately:"
+explanation = "Vdot = w * h * v; the hot end's melt rate caps achievable speed."
+options = [
+  { text = "line width x layer height x print speed", correct = true },
+  { text = "nozzle diameter divided by speed" },
+  { text = "layer height divided by speed" },
+  { text = "filament diameter times bed temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "FFF parts are mechanically anisotropic mainly because:"
+explanation = "Layer-to-layer adhesion in Z is weaker than the continuous material in the XY plane."
+options = [
+  { text = "inter-layer (Z) bonds are weaker than beads within a layer", correct = true },
+  { text = "the filament is stronger when heated" },
+  { text = "infill is always 100 percent" },
+  { text = "the bed temperature varies randomly" },
+]
+
+[[lessons.quiz]]
+prompt = "A typical FFF nozzle diameter is about:"
+explanation = "0.4 mm is the common default nozzle size for FFF printers."
+options = [
+  { text = "0.4 mm", correct = true },
+  { text = "4 mm" },
+  { text = "0.01 mm" },
+  { text = "2 mm" },
+]
+
+[[lessons]]
+title = "Stereolithography (SLA/DLP)"
+type = "text"
+duration = "11 min"
+body = "06-stereolithography-sla-dlp.md"
+
+[[lessons]]
+title = "Quiz: Stereolithography (SLA/DLP)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Jacobs working curve relates cure depth to exposure as:"
+explanation = "Cure depth grows logarithmically with exposure above the critical energy Ec."
+options = [
+  { text = "Cd = Dp * ln(E/Ec)", correct = true },
+  { text = "Cd = Dp * E / Ec" },
+  { text = "Cd = E / (Dp * Ec)" },
+  { text = "Cd = Ec * ln(E * Dp)" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with FFF, SLA typically offers:"
+explanation = "Tiny laser spot or LCD pixel gives 25-100 um layers and sharp detail."
+options = [
+  { text = "finer resolution and smoother surfaces", correct = true },
+  { text = "stronger inter-layer bonds always" },
+  { text = "no post-processing" },
+  { text = "cheaper feedstock per kilogram" },
+]
+
+[[lessons.quiz]]
+prompt = "After printing, an SLA part is typically washed and then:"
+explanation = "Wash in IPA, remove supports, then UV post-cure to fully crosslink the resin."
+options = [
+  { text = "UV post-cured to reach full mechanical properties", correct = true },
+  { text = "quenched in water to harden it" },
+  { text = "sintered in a furnace" },
+  { text = "electroplated" },
+]
+
+[[lessons]]
+title = "The digital workflow: CAD to G-code"
+type = "text"
+duration = "11 min"
+body = "08-the-digital-workflow-cad-to-g-code.md"
+
+[[lessons]]
+title = "Quiz: The digital workflow: CAD to G-code"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An STL file represents a part as:"
+explanation = "STL stores the surface as tessellated triangles; 3MF adds units, color and materials."
+options = [
+  { text = "a triangle mesh of its surface", correct = true },
+  { text = "a parametric B-rep solid" },
+  { text = "a stack of bitmap images" },
+  { text = "a list of G-code commands" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the slicer produce as its final output?"
+explanation = "The slicer intersects the mesh into layers and emits machine G-code."
+options = [
+  { text = "G-code with motion and extrusion commands", correct = true },
+  { text = "a CAD assembly" },
+  { text = "an STL mesh" },
+  { text = "a CMM inspection report" },
+]
+
+[[lessons.quiz]]
+prompt = "Exporting an STL with too coarse a tessellation causes:"
+explanation = "Chord error delta = R(1 - cos(theta/2)) grows with facet angle, showing facets."
+options = [
+  { text = "visible facets / chord error on curved surfaces", correct = true },
+  { text = "a perfectly smooth surface" },
+  { text = "loss of all infill" },
+  { text = "automatic support generation" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Additive manufacturing is best described as:"
+explanation = "AM adds material layer by layer, the defining characteristic."
+options = [
+  { text = "building a part layer by layer from a 3D model", correct = true },
+  { text = "machining a part from a billet" },
+  { text = "casting a part in a mould" },
+  { text = "stamping sheet metal" },
+]
+
+[[lessons.quiz]]
+prompt = "Which process family is fused filament fabrication part of?"
+explanation = "FFF/FDM is a material-extrusion process."
+options = [
+  { text = "Material extrusion", correct = true },
+  { text = "Vat photopolymerization" },
+  { text = "Powder bed fusion" },
+  { text = "Binder jetting" },
+]
+
+[[lessons.quiz]]
+prompt = "Stereolithography belongs to which family?"
+explanation = "SLA/DLP cure liquid resin and are vat photopolymerization."
+options = [
+  { text = "Vat photopolymerization", correct = true },
+  { text = "Material extrusion" },
+  { text = "Directed energy deposition" },
+  { text = "Sheet lamination" },
+]
+
+[[lessons.quiz]]
+prompt = "In FFF, doubling layer height at fixed volumetric flow will:"
+explanation = "Vdot = w*h*v, so larger h means lower achievable v for fixed flow."
+options = [
+  { text = "roughly halve the maximum print speed", correct = true },
+  { text = "double the maximum print speed" },
+  { text = "leave print speed unchanged" },
+  { text = "require a smaller nozzle" },
+]
+
+[[lessons.quiz]]
+prompt = "Which file format adds units, color and material data beyond STL?"
+explanation = "3MF is a richer AM format carrying units, color and materials."
+options = [
+  { text = "3MF", correct = true },
+  { text = "CSV" },
+  { text = "DXF" },
+  { text = "PDF" },
+]
+
+[[lessons.quiz]]
+prompt = "A major advantage of AM relative to machining is:"
+explanation = "AM cost is largely decoupled from geometric complexity."
+options = [
+  { text = "complex internal geometry adds little cost", correct = true },
+  { text = "it always produces stronger parts" },
+  { text = "it needs no digital model" },
+  { text = "it never requires post-processing" },
+]

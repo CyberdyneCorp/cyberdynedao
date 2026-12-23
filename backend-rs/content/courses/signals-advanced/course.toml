@@ -1,0 +1,304 @@
+title = "Signals & Systems — Advanced"
+description = "Transforms and design: the Laplace transform and transfer functions, the z-transform and difference equations, frequency response and Bode plots, FIR/IIR filter design, and real-world applications — dual MATLAB/Python with a runnable filter-design lab."
+level = "Advanced"
+
+[[lessons]]
+title = "The Laplace transform & transfer functions"
+type = "text"
+duration = "12 min"
+body = "00-the-laplace-transform-transfer-functions.md"
+
+[[lessons]]
+title = "Quiz: The Laplace transform & transfer functions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Laplace transform, what does the complex variable s equal?"
+explanation = "Laplace uses the complex frequency s = sigma + j*omega, generalising the Fourier transform."
+options = [
+  { text = "j*omega only, with no real part" },
+  { text = "sigma + j*omega, a real part plus an imaginary part", correct = true },
+  { text = "e to the power j*omega" },
+  { text = "the sum from n=0 of x[n] times z to the minus n" },
+]
+
+[[lessons.quiz]]
+prompt = "A continuous-time LTI system is stable if and only if every pole has what property?"
+explanation = "Continuous LTI stability requires all poles in the left half-plane, i.e. Re(s) < 0."
+options = [
+  { text = "a positive real part" },
+  { text = "a negative real part, lying in the left half-plane", correct = true },
+  { text = "magnitude less than one" },
+  { text = "zero imaginary part" },
+]
+
+[[lessons.quiz]]
+prompt = "In the transfer function H(s) = Y(s)/X(s), what are the roots of the numerator called?"
+explanation = "Numerator roots are the zeros; denominator roots are the poles."
+options = [
+  { text = "poles" },
+  { text = "zeros", correct = true },
+  { text = "taps" },
+  { text = "residues" },
+]
+
+[[lessons]]
+title = "The z-transform & difference equations"
+type = "text"
+duration = "11 min"
+body = "02-the-z-transform-difference-equations.md"
+
+[[lessons]]
+title = "Quiz: The z-transform & difference equations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a discrete-time system, the z-transform is defined as which sum?"
+explanation = "The z-transform is X(z) = sum over n of x[n] times z to the minus n."
+options = [
+  { text = "the integral from 0 of x(t) times e to the minus s*t dt" },
+  { text = "the sum from n=0 of x[n] times z to the minus n", correct = true },
+  { text = "the sum of b_k times x[n-k]" },
+  { text = "20 times log base 10 of the magnitude of H" },
+]
+
+[[lessons.quiz]]
+prompt = "A discrete-time system is stable when its poles lie where?"
+explanation = "Discrete stability requires all poles inside the unit circle, |z| < 1."
+options = [
+  { text = "in the left half-plane" },
+  { text = "inside the unit circle, with magnitude of z less than one", correct = true },
+  { text = "on the imaginary axis" },
+  { text = "outside the unit circle" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a difference equation in this context?"
+explanation = "A digital filter is a difference equation giving y[n] from past inputs and outputs."
+options = [
+  { text = "an integral relating a signal to its spectrum" },
+  { text = "each output sample computed from past inputs and outputs", correct = true },
+  { text = "the truncation of an ideal sinc response" },
+  { text = "a plot of magnitude versus log-frequency" },
+]
+
+[[lessons]]
+title = "Frequency response & Bode plots"
+type = "text"
+duration = "11 min"
+body = "04-frequency-response-bode-plots.md"
+
+[[lessons]]
+title = "Quiz: Frequency response & Bode plots"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do you obtain the frequency response of a continuous transfer function?"
+explanation = "Setting s = j*omega evaluates H on the frequency axis to give H(j*omega)."
+options = [
+  { text = "evaluate it at s = j*omega along the frequency axis", correct = true },
+  { text = "take the roots of its denominator" },
+  { text = "integrate it from zero to infinity" },
+  { text = "convolve it with a windowed sinc" },
+]
+
+[[lessons.quiz]]
+prompt = "On a Bode plot the magnitude is plotted in decibels using which expression?"
+explanation = "Bode magnitude in dB is 20 times log base 10 of the magnitude of H."
+options = [
+  { text = "10 times log base 10 of the magnitude of H" },
+  { text = "20 times log base 10 of the magnitude of H", correct = true },
+  { text = "the square root of one plus omega squared" },
+  { text = "the angle of H in degrees" },
+]
+
+[[lessons.quiz]]
+prompt = "At the cutoff frequency omega_c of a first-order low-pass, the magnitude equals what?"
+explanation = "At omega_c the magnitude is 1/sqrt(2), about 0.707, the -3 dB half-power point."
+options = [
+  { text = "one, full passband gain" },
+  { text = "about 0.707, the -3 dB half-power point", correct = true },
+  { text = "zero" },
+  { text = "about 1.414" },
+]
+
+[[lessons]]
+title = "FIR & IIR filter design"
+type = "text"
+duration = "11 min"
+body = "06-fir-iir-filter-design.md"
+
+[[lessons]]
+title = "Quiz: FIR & IIR filter design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which statement about FIR filters is correct?"
+explanation = "FIR filters have no feedback (a_k = 0), so they are always stable."
+options = [
+  { text = "they use feedback and can be unstable" },
+  { text = "they have no feedback and are always stable", correct = true },
+  { text = "they always have nonlinear phase" },
+  { text = "they are cheapest for a sharp cutoff" },
+]
+
+[[lessons.quiz]]
+prompt = "A practical FIR low-pass is built from which design?"
+explanation = "A practical FIR low-pass is a windowed sinc: the ideal sinc truncated and tapered."
+options = [
+  { text = "a Butterworth analog prototype" },
+  { text = "a windowed sinc: an ideal sinc truncated and tapered", correct = true },
+  { text = "a recursive difference equation with feedback" },
+  { text = "a Chebyshev recursion" },
+]
+
+[[lessons.quiz]]
+prompt = "When should you prefer an IIR filter over an FIR filter?"
+explanation = "IIR is chosen for a sharp cutoff cheaply; FIR is chosen for linear phase."
+options = [
+  { text = "when you need exactly linear phase for audio or comms" },
+  { text = "when you need a sharp cutoff cheaply, as in control loops", correct = true },
+  { text = "when you need guaranteed stability" },
+  { text = "when you want no feedback" },
+]
+
+[[lessons]]
+title = "Lab: design & apply a low-pass filter"
+type = "code"
+duration = "12 min"
+body = "08-lab-design-apply-a-low-pass-filter.md"
+
+[[lessons]]
+title = "Quiz: Lab: design & apply a low-pass filter"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how is the FIR low-pass impulse response h constructed?"
+explanation = "The lab builds h as np.sinc times np.hamming, then divides by its sum."
+options = [
+  { text = "a sinc multiplied by a Hamming window, then normalised", correct = true },
+  { text = "a Butterworth recursion run with feedback" },
+  { text = "the roots of a denominator polynomial" },
+  { text = "an FFT of the noisy signal" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the filter h divided by its sum (h /= h.sum())?"
+explanation = "Dividing by the sum normalises to unit DC gain so the wanted signal level is kept."
+options = [
+  { text = "to set unit DC gain so the passband level is preserved", correct = true },
+  { text = "to make the filter unstable" },
+  { text = "to convert it to an IIR filter" },
+  { text = "to shift the cutoff to the Nyquist frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "The lab signal mixes a wanted 4 Hz sine with what interference?"
+explanation = "The noisy signal is 4 Hz plus 0.6 times an 80 Hz sine, which the low-pass removes."
+options = [
+  { text = "an 80 Hz sine removed by the low-pass", correct = true },
+  { text = "a 4 Hz sine that the filter amplifies" },
+  { text = "white noise that the FFT cannot see" },
+  { text = "a DC offset added by the window" },
+]
+
+[[lessons]]
+title = "Applications & use cases"
+type = "text"
+duration = "9 min"
+body = "10-applications-use-cases.md"
+
+[[lessons]]
+title = "Quiz: Applications & use cases"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which application is built directly on the FFT according to the lesson?"
+explanation = "The lesson states OFDM (Wi-Fi, 5G, LTE) is built directly on the FFT."
+options = [
+  { text = "OFDM in Wi-Fi, 5G and LTE", correct = true },
+  { text = "a Butterworth control loop" },
+  { text = "a windowed-sinc taper" },
+  { text = "a pole-zero stability check" },
+]
+
+[[lessons.quiz]]
+prompt = "In biomedical pipelines like ECG and EEG, what does a notch filter do?"
+explanation = "ECG/EEG pipelines notch out 50/60 Hz mains hum and band-pass the physiological band."
+options = [
+  { text = "removes 50/60 Hz mains hum", correct = true },
+  { text = "compresses images with the DCT" },
+  { text = "shifts a message up to a carrier" },
+  { text = "performs Doppler processing" },
+]
+
+[[lessons.quiz]]
+prompt = "Which four ideas does the lesson call the whole subject?"
+explanation = "The throughline names sampling, spectra, convolution and poles/zeros as the whole subject."
+options = [
+  { text = "Laplace, z-transform, Bode plots and windows" },
+  { text = "sampling, spectra, convolution and poles/zeros", correct = true },
+  { text = "FIR, IIR, FFT and DCT" },
+  { text = "audio, biomedical, radar and control" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Match each transform to its domain: Laplace and z-transform handle what?"
+explanation = "Laplace generalises Fourier for continuous signals; the z-transform plays that role for discrete signals."
+options = [
+  { text = "Laplace is discrete-time and the z-transform is continuous-time" },
+  { text = "Laplace is continuous-time and the z-transform is discrete-time", correct = true },
+  { text = "both are continuous-time only" },
+  { text = "both are discrete-time only" },
+]
+
+[[lessons.quiz]]
+prompt = "How do continuous and discrete stability conditions differ?"
+explanation = "Continuous stability is Re(s) < 0 (left half-plane); discrete stability is |z| < 1 (inside the unit circle)."
+options = [
+  { text = "both require poles in the left half-plane" },
+  { text = "continuous needs poles in the left half-plane; discrete needs poles inside the unit circle", correct = true },
+  { text = "continuous needs poles inside the unit circle; discrete needs the left half-plane" },
+  { text = "both require poles outside the unit circle" },
+]
+
+[[lessons.quiz]]
+prompt = "A first-order low-pass rolls off above its cutoff at what rate?"
+explanation = "A first-order low-pass rolls off above its cutoff at -20 dB per decade."
+options = [
+  { text = "-20 dB per decade", correct = true },
+  { text = "-3 dB per decade" },
+  { text = "+20 dB per decade" },
+  { text = "0 dB per decade" },
+]
+
+[[lessons.quiz]]
+prompt = "Which trade-off correctly contrasts FIR and IIR filters?"
+explanation = "FIR offers linear phase and guaranteed stability; IIR offers a cheap sharp cutoff via feedback."
+options = [
+  { text = "FIR can be unstable; IIR is always stable" },
+  { text = "FIR can give exactly linear phase; IIR can give a sharp cutoff cheaply", correct = true },
+  { text = "FIR uses feedback; IIR uses none" },
+  { text = "FIR is cheapest for sharp cutoffs; IIR needs more taps" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does shaping a signal with an LTI filter work as described in the track?"
+explanation = "An LTI filter shapes a spectrum because convolution in time equals multiplication in frequency."
+options = [
+  { text = "convolution in time equals multiplication in frequency", correct = true },
+  { text = "convolution in time equals addition in frequency" },
+  { text = "filtering moves all poles into the right half-plane" },
+  { text = "the z-transform converts FIR filters into IIR filters" },
+]

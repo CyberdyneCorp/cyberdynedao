@@ -1,0 +1,467 @@
+title = "Environmental Process Engineering"
+description = "Making chemical processes clean: water and wastewater treatment, air pollution control, solid and hazardous waste management, life-cycle assessment, emissions and carbon accounting, green chemistry and the circular economy - grounded in real design equations, mass balances and standards, with a worked calculation and a diagram in every lesson."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is environmental process engineering about?"
+explanation = "It spans prevention, minimization, treatment and recovery across water, air and solid streams - not just end-of-pipe cleanup."
+options = [
+  { text = "Only cleaning up spills after they happen" },
+  { text = "Designing and operating processes so unwanted streams are prevented, minimized, treated, or turned back into resources", correct = true },
+  { text = "Writing environmental laws" },
+  { text = "Selling carbon credits" },
+]
+
+[[lessons.quiz]]
+prompt = "How is each content lesson structured in this course?"
+explanation = "Explanation + a concrete equation or balance + a mermaid diagram + a checkpoint quiz, lesson after lesson."
+options = [
+  { text = "Only a list of regulations to memorize" },
+  { text = "A direct explanation, a real design equation or worked calculation, and a process diagram, then a short quiz", correct = true },
+  { text = "A video with no text" },
+  { text = "Pure history with no engineering" },
+]
+
+[[lessons]]
+title = "Environmental regulations and pollution prevention"
+type = "text"
+duration = "10 min"
+body = "02-environmental-regulations-and-pollution-prevention.md"
+
+[[lessons]]
+title = "Quiz: Environmental regulations and pollution prevention"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the most preferred tier of the pollution prevention hierarchy?"
+explanation = "Prevention at the source is cheapest and most effective; treatment and disposal sit lower in the hierarchy."
+options = [
+  { text = "Disposal to landfill" },
+  { text = "End-of-pipe treatment" },
+  { text = "Source reduction - changing the process so the pollutant is never created", correct = true },
+  { text = "Diluting the stream with clean water" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do discharge permits cap the mass load, not just the concentration?"
+explanation = "Load L = Q * C; diluting raises Q and lowers C so L stays the same. Capping the load closes that loophole."
+options = [
+  { text = "Concentration is impossible to measure" },
+  { text = "Because dilution is not treatment - adding clean water lowers concentration but the mass of pollutant released is unchanged", correct = true },
+  { text = "Because flow is always constant" },
+  { text = "To make permits easier to write" },
+]
+
+[[lessons.quiz]]
+prompt = "Which US statute governs hazardous and solid waste?"
+explanation = "RCRA covers solid and hazardous waste; the Clean Water Act (via NPDES permits) covers water discharges and the Clean Air Act covers air."
+options = [
+  { text = "The Clean Water Act" },
+  { text = "The Clean Air Act" },
+  { text = "RCRA - the Resource Conservation and Recovery Act", correct = true },
+  { text = "NPDES" },
+]
+
+[[lessons]]
+title = "Water and wastewater treatment"
+type = "text"
+duration = "11 min"
+body = "04-water-and-wastewater-treatment.md"
+
+[[lessons]]
+title = "Quiz: Water and wastewater treatment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does secondary (biological) treatment such as activated sludge remove?"
+explanation = "Microbes consume the dissolved organics (BOD); a clarifier then settles the biomass, most of which is recycled."
+options = [
+  { text = "Only large floating debris" },
+  { text = "Dissolved organic matter, measured as BOD, using microorganisms in an aerated tank", correct = true },
+  { text = "Only dissolved salts" },
+  { text = "Nothing - it is purely decorative" },
+]
+
+[[lessons.quiz]]
+prompt = "A 4000 m3 aeration tank treats 16000 m3/day. What is the hydraulic retention time?"
+explanation = "HRT = V / Q = 4000 / 16000 = 0.25 day = 6 hours."
+options = [
+  { text = "4 days" },
+  { text = "0.25 day, that is 6 hours", correct = true },
+  { text = "16 hours" },
+  { text = "1 day" },
+]
+
+[[lessons.quiz]]
+prompt = "Influent BOD is 300 mg/L and effluent BOD is 30 mg/L. What is the removal efficiency?"
+explanation = "eta = (300 - 30) / 300 = 270/300 = 0.90 = 90 percent."
+options = [
+  { text = "30 percent" },
+  { text = "70 percent" },
+  { text = "90 percent", correct = true },
+  { text = "10 percent" },
+]
+
+[[lessons]]
+title = "Air pollution control"
+type = "text"
+duration = "11 min"
+body = "06-air-pollution-control.md"
+
+[[lessons]]
+title = "Quiz: Air pollution control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which device is best suited to capturing high volumes of fine particulate matter?"
+explanation = "Cyclones only catch coarse PM; ESPs and baghouses handle fine particulate at high efficiency. SCR and carbon target gases, not PM."
+options = [
+  { text = "A cyclone alone" },
+  { text = "An electrostatic precipitator or a fabric-filter baghouse", correct = true },
+  { text = "An SCR unit" },
+  { text = "An activated-carbon adsorber" },
+]
+
+[[lessons.quiz]]
+prompt = "A cyclone (70 percent) feeds a baghouse (99 percent) in series. What is the overall collection efficiency?"
+explanation = "Multiply penetrations: 0.30 * 0.01 = 0.003, so eta = 1 - 0.003 = 99.7 percent. Efficiencies do not simply add."
+options = [
+  { text = "84.5 percent" },
+  { text = "99.7 percent", correct = true },
+  { text = "169 percent" },
+  { text = "70 percent" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a limestone scrubber (flue-gas desulfurization) remove?"
+explanation = "FGD absorbers react SO2 with a limestone slurry to make gypsum. NOx control is SCR; PM control is filters or ESPs."
+options = [
+  { text = "Fine particulate only" },
+  { text = "NOx by reduction to nitrogen" },
+  { text = "SO2, capturing it in a liquid and forming gypsum", correct = true },
+  { text = "Carbon dioxide" },
+]
+
+[[lessons]]
+title = "Solid and hazardous waste treatment"
+type = "text"
+duration = "11 min"
+body = "08-solid-and-hazardous-waste-treatment.md"
+
+[[lessons]]
+title = "Quiz: Solid and hazardous waste treatment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the purpose of stabilization and solidification?"
+explanation = "Solidification traps contaminants (often in cement) to stop leaching; a leaching test then confirms it worked."
+options = [
+  { text = "To dilute the waste with water" },
+  { text = "To bind contaminants such as heavy metals into a solid matrix so they cannot leach out", correct = true },
+  { text = "To make the waste burn more easily" },
+  { text = "To relabel hazardous waste as non-hazardous without treating it" },
+]
+
+[[lessons.quiz]]
+prompt = "A TCLP test measures leachate lead at 2.5 mg/L against a 5.0 mg/L limit. What does this mean?"
+explanation = "2.5 mg/L is below the 5.0 mg/L regulatory limit, so the stabilized waste passes the leaching test."
+options = [
+  { text = "The waste fails and must be re-treated" },
+  { text = "The waste passes - leachate is below the limit, so it may go to a suitable landfill", correct = true },
+  { text = "The test is invalid" },
+  { text = "The lead concentration doubled during the test" },
+]
+
+[[lessons.quiz]]
+prompt = "Under RCRA, how is hazardous waste tracked?"
+explanation = "RCRA imposes cradle-to-grave tracking so hazardous waste is accounted for from generation to final disposal."
+options = [
+  { text = "It is not tracked once it leaves the plant" },
+  { text = "Cradle to grave - from generation through treatment to final disposal, with licensed handlers", correct = true },
+  { text = "Only at the point of disposal" },
+  { text = "Only while it is being generated" },
+]
+
+[[lessons]]
+title = "Life-cycle assessment"
+type = "text"
+duration = "11 min"
+body = "10-life-cycle-assessment.md"
+
+[[lessons]]
+title = "Quiz: Life-cycle assessment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a cradle-to-grave life-cycle assessment prevent?"
+explanation = "LCA tallies impacts across the whole life so you optimize the total, not one stage at another stage's expense."
+options = [
+  { text = "Any use of energy" },
+  { text = "Burden shifting - improving one stage while unknowingly making another stage worse overall", correct = true },
+  { text = "The need for any measurement" },
+  { text = "Products from ever being recycled" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the functional unit central to an LCA?"
+explanation = "All inputs and impacts are normalized to the functional unit (e.g. one use), so comparisons are fair."
+options = [
+  { text = "It sets the color of the report" },
+  { text = "It is the common basis that lets alternatives be compared on equal terms per unit of service delivered", correct = true },
+  { text = "It is only used for pricing" },
+  { text = "It replaces the inventory step" },
+]
+
+[[lessons.quiz]]
+prompt = "A mug costs 1050 g CO2e to make plus 12 g per wash; a paper cup is 18 g per use. After how many uses does the mug break even?"
+explanation = "1050 + 12N = 18N gives 6N = 1050, so N = 175 uses to break even."
+options = [
+  { text = "58 uses" },
+  { text = "175 uses", correct = true },
+  { text = "1050 uses" },
+  { text = "12 uses" },
+]
+
+[[lessons]]
+title = "Emissions and carbon accounting"
+type = "text"
+duration = "11 min"
+body = "12-emissions-and-carbon-accounting.md"
+
+[[lessons]]
+title = "Quiz: Emissions and carbon accounting"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does CO2 equivalent (CO2e) let you do?"
+explanation = "CO2e = mass times GWP, so methane, CO2 and others add up on a common climate-impact basis."
+options = [
+  { text = "Ignore gases other than CO2" },
+  { text = "Express different greenhouse gases in a common currency by weighting each by its global warming potential", correct = true },
+  { text = "Convert mass into money" },
+  { text = "Measure only methane" },
+]
+
+[[lessons.quiz]]
+prompt = "Purchased electricity emissions fall under which GHG Protocol scope?"
+explanation = "Scope 2 covers indirect emissions from purchased energy; Scope 1 is direct on-site, Scope 3 is the rest of the value chain."
+options = [
+  { text = "Scope 1" },
+  { text = "Scope 2", correct = true },
+  { text = "Scope 3" },
+  { text = "They are not counted" },
+]
+
+[[lessons.quiz]]
+prompt = "Burning 500000 m3 of gas at 1.9 kg CO2 per m3 emits how much?"
+explanation = "500000 * 1.9 = 950000 kg = 950 t CO2 (activity data times emission factor)."
+options = [
+  { text = "95 t CO2" },
+  { text = "950 t CO2", correct = true },
+  { text = "9500 t CO2" },
+  { text = "1.9 t CO2" },
+]
+
+[[lessons]]
+title = "Green chemistry and cleaner production"
+type = "text"
+duration = "11 min"
+body = "14-green-chemistry-and-cleaner-production.md"
+
+[[lessons]]
+title = "Quiz: Green chemistry and cleaner production"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does atom economy measure?"
+explanation = "Atom economy = product atoms over total reactant atoms; a high value means little of the input is destined to be byproduct."
+options = [
+  { text = "The monetary cost of atoms" },
+  { text = "The fraction of reactant atoms that end up in the desired product - higher means less inherent waste", correct = true },
+  { text = "The number of reaction steps" },
+  { text = "The energy used per reaction" },
+]
+
+[[lessons.quiz]]
+prompt = "A process makes 100 kg of product and generates 3500 kg of waste. What is its E-factor?"
+explanation = "E-factor = waste mass / product mass = 3500 / 100 = 35."
+options = [
+  { text = "0.03" },
+  { text = "35 kg waste per kg product", correct = true },
+  { text = "3500" },
+  { text = "100" },
+]
+
+[[lessons.quiz]]
+prompt = "Which idea best captures the core of green chemistry and cleaner production?"
+explanation = "Both prevent waste at the source - catalysis, safer solvents, better feedstocks - rather than treating it end-of-pipe."
+options = [
+  { text = "Treat waste more efficiently after the reaction" },
+  { text = "Prevent waste and hazard at the source by redesigning the chemistry and process", correct = true },
+  { text = "Dilute waste before discharge" },
+  { text = "Move production to a less regulated country" },
+]
+
+[[lessons]]
+title = "Resource recovery and the circular economy"
+type = "text"
+duration = "11 min"
+body = "16-resource-recovery-and-the-circular-economy.md"
+
+[[lessons]]
+title = "Quiz: Resource recovery and the circular economy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the core idea of a circular economy?"
+explanation = "Circular thinking closes loops - energy, material and water recovery, and industrial symbiosis - versus the linear take-make-dispose model."
+options = [
+  { text = "Take, make, use, dispose as fast as possible" },
+  { text = "Loop materials and energy back into use so waste becomes a resource instead of being disposed", correct = true },
+  { text = "Ban all manufacturing" },
+  { text = "Only recycle paper" },
+]
+
+[[lessons.quiz]]
+prompt = "Anaerobic digestion of organic waste primarily produces what useful output?"
+explanation = "Digestion converts organic waste to methane-rich biogas, an energy recovery route."
+options = [
+  { text = "Chlorine gas" },
+  { text = "Biogas (methane) that can be burned for energy", correct = true },
+  { text = "Pure hydrogen only" },
+  { text = "Drinking water" },
+]
+
+[[lessons.quiz]]
+prompt = "650 t of 1000 t of plastic waste are recycled. What is the material recovery rate?"
+explanation = "Recovery rate = recovered / total = 650 / 1000 = 0.65 = 65 percent."
+options = [
+  { text = "35 percent" },
+  { text = "65 percent", correct = true },
+  { text = "6.5 percent" },
+  { text = "100 percent" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What is the most preferred tier of the pollution prevention hierarchy?"
+explanation = "Prevention at the source beats reuse, treatment, and disposal on both cost and effectiveness."
+options = [
+  { text = "Disposal" },
+  { text = "End-of-pipe treatment" },
+  { text = "Source reduction - not creating the pollutant in the first place", correct = true },
+  { text = "Dilution" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do discharge permits cap mass load rather than concentration alone?"
+explanation = "Diluting lowers concentration but not the mass discharged; capping the load closes that loophole."
+options = [
+  { text = "Concentration cannot be measured" },
+  { text = "Because dilution is not treatment - the load L = Q * C is unchanged when you add clean water", correct = true },
+  { text = "Because flow never varies" },
+  { text = "To simplify the paperwork" },
+]
+
+[[lessons.quiz]]
+prompt = "Which stage of wastewater treatment uses microorganisms to remove dissolved organics (BOD)?"
+explanation = "Secondary treatment (activated sludge) is the biological step that consumes dissolved organic matter."
+options = [
+  { text = "Primary sedimentation" },
+  { text = "Secondary biological treatment, e.g. activated sludge", correct = true },
+  { text = "Screening" },
+  { text = "Disinfection" },
+]
+
+[[lessons.quiz]]
+prompt = "Influent BOD is 250 mg/L, effluent is 20 mg/L. What is the removal efficiency?"
+explanation = "eta = (250 - 20) / 250 = 230/250 = 0.92 = 92 percent."
+options = [
+  { text = "80 percent" },
+  { text = "92 percent", correct = true },
+  { text = "20 percent" },
+  { text = "8 percent" },
+]
+
+[[lessons.quiz]]
+prompt = "A cyclone at 70 percent feeds a baghouse at 99 percent in series. Overall efficiency is closest to:"
+explanation = "Multiply penetrations: 0.30 * 0.01 = 0.003; eta = 1 - 0.003 = 99.7 percent. Efficiencies do not add."
+options = [
+  { text = "85 percent" },
+  { text = "99.7 percent", correct = true },
+  { text = "169 percent" },
+  { text = "70 percent" },
+]
+
+[[lessons.quiz]]
+prompt = "A stabilized waste leaches lead at 2.5 mg/L against a 5.0 mg/L TCLP limit. The result is:"
+explanation = "2.5 mg/L is below the 5.0 mg/L limit, so the leaching test passes."
+options = [
+  { text = "A failure - re-treat the waste" },
+  { text = "A pass - it may go to a suitable landfill", correct = true },
+  { text = "Inconclusive" },
+  { text = "A doubling of the lead content" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the functional unit provide in a life-cycle assessment?"
+explanation = "Every input and impact is normalized to the functional unit, making comparisons fair."
+options = [
+  { text = "The report's file format" },
+  { text = "A common basis of service so alternatives are compared on equal terms per unit delivered", correct = true },
+  { text = "The price of the product" },
+  { text = "The color coding of impacts" },
+]
+
+[[lessons.quiz]]
+prompt = "Purchased electricity emissions belong to which GHG Protocol scope?"
+explanation = "Scope 2 is indirect emissions from purchased energy; Scope 1 is direct, Scope 3 is the wider value chain."
+options = [
+  { text = "Scope 1" },
+  { text = "Scope 2", correct = true },
+  { text = "Scope 3" },
+  { text = "None" },
+]
+
+[[lessons.quiz]]
+prompt = "A process makes 100 kg of product with 3500 kg of waste. Its E-factor is:"
+explanation = "E-factor = waste mass / product mass = 3500 / 100 = 35 kg waste per kg product."
+options = [
+  { text = "0.03" },
+  { text = "35", correct = true },
+  { text = "100" },
+  { text = "3500" },
+]
+
+[[lessons.quiz]]
+prompt = "In a circular economy, a treatment residue such as biogas or recovered phosphorus is best seen as:"
+explanation = "Circular design recovers energy, materials and water - one plant's waste becomes another's feedstock."
+options = [
+  { text = "A cost to be disposed of as fast as possible" },
+  { text = "A misplaced resource to recover and loop back into use", correct = true },
+  { text = "Something to dilute and discharge" },
+  { text = "Irrelevant to process design" },
+]

@@ -1,0 +1,110 @@
+title = "Mobile Robotics & Autonomy — Intermediate"
+description = "Knowing where you are despite noise and drift: the localization problem, belief and the recursive Bayes filter, histogram/Markov localization, the EKF, occupancy-grid mapping, and the particle filter (Monte-Carlo localization) with low-variance resampling. With runnable Bayes-filter and particle-filter labs and an interactive belief plot."
+level = "Intermediate"
+
+[[lessons]]
+title = "The localization problem & belief"
+type = "text"
+duration = "10 min"
+body = "00-the-localization-problem-belief.md"
+
+[[lessons]]
+title = "The Bayes filter"
+type = "text"
+duration = "12 min"
+body = "01-the-bayes-filter.md"
+
+[[lessons]]
+title = "Histogram & Markov localization"
+type = "text"
+duration = "11 min"
+body = "02-histogram-markov-localization.md"
+
+[[lessons]]
+title = "1-D histogram Bayes localization"
+type = "code"
+duration = "14 min"
+body = "03-1-d-histogram-bayes-localization.md"
+
+[[lessons]]
+title = "EKF localization & occupancy grids"
+type = "text"
+duration = "12 min"
+body = "04-ekf-localization-occupancy-grids.md"
+
+[[lessons]]
+title = "Particle filters & Monte-Carlo localization"
+type = "text"
+duration = "12 min"
+body = "05-particle-filters-monte-carlo-localization.md"
+
+[[lessons]]
+title = "Particle filter with low-variance resampling"
+type = "code"
+duration = "15 min"
+body = "06-particle-filter-with-low-variance-resampling.md"
+
+[[lessons]]
+title = "Quiz: Localization, Bayes & Particle Filters"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the two steps of the Bayes filter?"
+explanation = "Predict moves/blurs the belief (uncertainty grows); correct sharpens it toward poses consistent with z. Every localizer is this loop."
+options = [
+  { text = "Prediction (motion model: shift and blur the belief) and Correction (measurement model: reweight by sensor likelihood and normalize)", correct = true },
+  { text = "Integration and differentiation" },
+  { text = "Encoding and decoding" },
+  { text = "Sampling and rejecting" },
+]
+
+[[lessons.quiz]]
+prompt = "Why represent the robot's position as a belief (distribution) rather than a single point?"
+explanation = "A peaked belief = confident, flat = lost; multi-modal beliefs hold several hypotheses when the robot is globally lost among look-alike places."
+options = [
+  { text = "Motion and sensors are noisy; a distribution honestly captures uncertainty and can hold multiple hypotheses (key for global localization)", correct = true },
+  { text = "To use more memory on purpose" },
+  { text = "Because robots cannot measure position at all" },
+  { text = "Points are illegal in probability" },
+]
+
+[[lessons.quiz]]
+prompt = "What can a histogram/particle filter do that a Kalman/EKF cannot?"
+explanation = "The EKF's Gaussian is unimodal — one hypothesis. Grid/particle representations hold many peaks, enabling global localization the EKF can't."
+options = [
+  { text = "Represent a multi-modal belief (several hypotheses) and perform global localization / kidnapped-robot recovery", correct = true },
+  { text = "Run faster with less memory" },
+  { text = "Guarantee optimality for linear-Gaussian systems" },
+  { text = "Avoid any need for a motion model" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the EKF linearize the motion and measurement models?"
+explanation = "The plain KF needs linear models; the EKF linearizes nonlinear ones around the current estimate. Strong nonlinearity or a bad init can make it diverge."
+options = [
+  { text = "Robot motion and sensors are nonlinear, so the EKF uses Jacobians (first-order Taylor) each step to apply the linear Kalman equations", correct = true },
+  { text = "To make the belief multi-modal" },
+  { text = "Because linear models are always exact" },
+  { text = "To avoid computing a Kalman gain" },
+]
+
+[[lessons.quiz]]
+prompt = "In a particle filter, what does resampling accomplish?"
+explanation = "Without resampling, weight collapses onto one particle (degeneracy). Resampling concentrates particles where evidence points; weights then reset uniform."
+options = [
+  { text = "Draw a new particle set in proportion to weights — copying high-weight particles and culling low-weight ones — to fight degeneracy and focus computation", correct = true },
+  { text = "It adds a fixed amount to every particle's weight" },
+  { text = "It deletes the measurement" },
+  { text = "It converts particles to a single Gaussian" },
+]
+
+[[lessons.quiz]]
+prompt = "Why prefer low-variance (systematic) resampling over naive independent draws?"
+explanation = "Systematic resampling steps through the cumulative weights at fixed intervals from one random offset r∈[0,1/M): even coverage, O(M), far less sampling noise."
+options = [
+  { text = "It uses a single random start with even strides — O(M), lower variance, and is less likely to randomly kill good particles", correct = true },
+  { text = "It needs M independent random numbers per step" },
+  { text = "It increases the spread of the particle cloud" },
+  { text = "It only works for Gaussian beliefs" },
+]

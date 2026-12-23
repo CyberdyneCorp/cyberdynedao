@@ -1,0 +1,181 @@
+title = "Ansible — Advanced"
+description = "Operate Ansible at scale: encrypting secrets with Vault, dynamic inventory and execution strategies, and testing/CI with Molecule and collections."
+level = "Advanced"
+
+[[lessons]]
+title = "Ansible Vault & secrets"
+type = "text"
+duration = "9 min"
+body = "00-ansible-vault-secrets.md"
+
+[[lessons]]
+title = "Quiz: Ansible Vault & secrets"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the purpose of Ansible Vault?"
+explanation = "Ansible Vault encrypts secrets like passwords, API keys, and certificates so they are not stored in plaintext in git."
+options = [
+  { text = "To store inventory hosts for cloud providers" },
+  { text = "To encrypt secrets such as passwords, API keys, and certificates", correct = true },
+  { text = "To run long tasks without blocking the playbook" },
+  { text = "To lint playbooks for best practices" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command supplies the vault key from a file at run time?"
+explanation = "The --vault-password-file flag reads the vault key from a file rather than prompting for it."
+options = [
+  { text = "ansible-playbook site.yml --ask-vault-pass" },
+  { text = "ansible-vault edit secrets.yml" },
+  { text = "ansible-playbook site.yml --vault-password-file ~/.vault_pass", correct = true },
+  { text = "ansible-vault encrypt group_vars/prod/vault.yml" },
+]
+
+[[lessons.quiz]]
+prompt = "What convention does the lesson recommend for organizing variables?"
+explanation = "The convention keeps public vars in vars.yml and secret ones in an encrypted vault.yml referenced from the same group."
+options = [
+  { text = "Keep public vars in vars.yml and secret ones in an encrypted vault.yml", correct = true },
+  { text = "Store all variables, public and secret, in a single encrypted file" },
+  { text = "Encrypt every variable file regardless of sensitivity" },
+  { text = "Never use group_vars for secrets" },
+]
+
+[[lessons]]
+title = "Dynamic inventory & scaling"
+type = "text"
+duration = "9 min"
+body = "02-dynamic-inventory-scaling.md"
+
+[[lessons]]
+title = "Quiz: Dynamic inventory & scaling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is dynamic inventory used instead of a static inventory file in the cloud?"
+explanation = "Dynamic inventory queries the source of truth (AWS, GCP, Azure, k8s) at run time because cloud hosts come and go."
+options = [
+  { text = "Because static files cannot store group variables" },
+  { text = "Because cloud hosts come and go, so it queries the source of truth at run time", correct = true },
+  { text = "Because dynamic inventory encrypts host names automatically" },
+  { text = "Because static inventory is incompatible with roles" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the serial keyword accomplish in a play?"
+explanation = "serial does rolling updates, applying changes to N hosts at a time so a bad change does not hit the whole fleet."
+options = [
+  { text = "It runs hosts independently rather than in lockstep" },
+  { text = "It controls the number of parallel forks" },
+  { text = "It performs rolling updates, N hosts at a time", correct = true },
+  { text = "It delegates a task to a different host" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the free strategy do compared to the default linear strategy?"
+explanation = "The free strategy lets hosts run independently, whereas the default linear strategy runs them in lockstep."
+options = [
+  { text = "It lets hosts run independently instead of in lockstep", correct = true },
+  { text = "It runs all hosts in strict lockstep order" },
+  { text = "It limits parallelism to a single fork" },
+  { text = "It runs a task on a delegated host" },
+]
+
+[[lessons]]
+title = "Testing, CI & collections"
+type = "text"
+duration = "9 min"
+body = "04-testing-ci-collections.md"
+
+[[lessons]]
+title = "Quiz: Testing, CI & collections"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does ansible-playbook site.yml --check do?"
+explanation = "The --check flag performs a dry run that reports what would change while making no changes."
+options = [
+  { text = "It encrypts the playbook with Vault" },
+  { text = "It performs a dry run that reports changes but makes none", correct = true },
+  { text = "It installs collections from Galaxy" },
+  { text = "It spins up a container to test a role" },
+]
+
+[[lessons.quiz]]
+prompt = "What sequence does molecule test run?"
+explanation = "molecule test runs create, converge, idempotence, verify, then destroy."
+options = [
+  { text = "lint -> encrypt -> deploy -> audit" },
+  { text = "create -> converge -> idempotence -> verify -> destroy", correct = true },
+  { text = "install -> graph -> serial -> destroy" },
+  { text = "check -> diff -> converge -> publish" },
+]
+
+[[lessons.quiz]]
+prompt = "How are Ansible modules now packaged and installed?"
+explanation = "Modules ship in collections such as ansible.builtin and community.general, installed via ansible-galaxy."
+options = [
+  { text = "As collections versioned and installed via Galaxy", correct = true },
+  { text = "As encrypted vault files" },
+  { text = "As inventory plugins loaded at run time" },
+  { text = "As standalone binaries from each cloud provider" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "Which tool encrypts secrets so they are not stored in plaintext in git?"
+explanation = "Ansible Vault encrypts secrets such as passwords and API keys."
+options = [
+  { text = "Molecule" },
+  { text = "ansible-lint" },
+  { text = "Ansible Vault", correct = true },
+  { text = "ansible-galaxy" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the core quality gate for automation described in the course?"
+explanation = "The core quality gate is --check plus an idempotence test: a second run must report zero changed."
+options = [
+  { text = "Running --check plus an idempotence test where the second run reports zero changed", correct = true },
+  { text = "Encrypting every variable with Vault" },
+  { text = "Using the free strategy on all plays" },
+  { text = "Installing the latest collections before each run" },
+]
+
+[[lessons.quiz]]
+prompt = "Which keyword runs a task on a different host, for example to update a load balancer?"
+explanation = "delegate_to runs a task on a different host, such as updating a load balancer."
+options = [
+  { text = "serial" },
+  { text = "delegate_to", correct = true },
+  { text = "forks" },
+  { text = "async" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does dynamic inventory suit cloud environments?"
+explanation = "Dynamic inventory queries the cloud source of truth at run time, fitting environments where hosts come and go."
+options = [
+  { text = "It encrypts host data at rest" },
+  { text = "It queries the source of truth at run time as hosts come and go", correct = true },
+  { text = "It removes the need for inventory plugins" },
+  { text = "It guarantees idempotent playbook runs" },
+]
+
+[[lessons.quiz]]
+prompt = "For teams, what does AWX / Ansible Automation Platform add on top of Ansible?"
+explanation = "AWX / Ansible Automation Platform adds a UI, scheduling, RBAC, and audit on top of Ansible."
+options = [
+  { text = "A UI, scheduling, RBAC, and audit", correct = true },
+  { text = "Automatic encryption of all playbooks" },
+  { text = "A replacement for collections" },
+  { text = "A dynamic inventory plugin for AWS only" },
+]

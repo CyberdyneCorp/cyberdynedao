@@ -1,0 +1,314 @@
+title = "General & Inorganic Chemistry — Intermediate"
+description = "The quantitative core of general chemistry: chemical equilibrium and Le Chatelier's principle, acids and bases with pH and buffers, thermochemistry and enthalpy, chemical kinetics and rate laws, electrochemistry and cell potentials, and solubility/precipitation equilibria. Worked equations, titration curves and Arrhenius plots."
+level = "Intermediate"
+
+[[lessons]]
+title = "Chemical equilibrium"
+type = "text"
+duration = "13 min"
+body = "00-chemical-equilibrium.md"
+
+[[lessons]]
+title = "Quiz: Chemical equilibrium"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "At dynamic equilibrium, what is true of the forward and reverse rates?"
+explanation = "Equilibrium is dynamic: forward and reverse rates are equal."
+options = [
+  { text = "They are equal", correct = true },
+  { text = "The forward rate is zero" },
+  { text = "Both rates are zero" },
+  { text = "The reverse rate is always larger" },
+]
+
+[[lessons.quiz]]
+prompt = "If the reaction quotient Q is less than K, the reaction will do what?"
+explanation = "Q < K means too few products, so the reaction proceeds forward."
+options = [
+  { text = "Shift forward to make more products", correct = true },
+  { text = "Shift reverse" },
+  { text = "Stay exactly as is" },
+  { text = "Stop completely" },
+]
+
+[[lessons.quiz]]
+prompt = "By Le Chatelier's principle, compressing a gas-phase equilibrium favours which side?"
+explanation = "Higher pressure shifts toward fewer gas moles to relieve the stress."
+options = [
+  { text = "The side with more moles of gas" },
+  { text = "The side with fewer moles of gas", correct = true },
+  { text = "Neither side" },
+  { text = "The side with heavier molecules" },
+]
+
+[[lessons]]
+title = "Acids, bases and pH"
+type = "text"
+duration = "14 min"
+body = "02-acids-bases-and-ph.md"
+
+[[lessons]]
+title = "Quiz: Acids, bases and pH"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Bronsted-Lowry model, an acid is defined as what?"
+explanation = "A Bronsted-Lowry acid donates a proton (H+)."
+options = [
+  { text = "A proton donor", correct = true },
+  { text = "A proton acceptor" },
+  { text = "An electron-pair donor" },
+  { text = "A hydroxide producer only" },
+]
+
+[[lessons.quiz]]
+prompt = "A solution with pH 3 compared to pH 5 has how much higher H+ concentration?"
+explanation = "Each pH unit is a factor of 10; two units is 100 times."
+options = [
+  { text = "2 times" },
+  { text = "10 times" },
+  { text = "100 times", correct = true },
+  { text = "1000 times" },
+]
+
+[[lessons.quiz]]
+prompt = "A buffer resists pH change most effectively near which condition?"
+explanation = "Buffering is strongest when pH equals pKa and the conjugate ratio is balanced."
+options = [
+  { text = "pH = pKa", correct = true },
+  { text = "pH = 0" },
+  { text = "pH = 14" },
+  { text = "Where all acid is dissociated" },
+]
+
+[[lessons]]
+title = "Thermochemistry and enthalpy"
+type = "text"
+duration = "12 min"
+body = "04-thermochemistry-and-enthalpy.md"
+
+[[lessons]]
+title = "Quiz: Thermochemistry and enthalpy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A reaction with a negative enthalpy change is described as what?"
+explanation = "Negative delta H means heat is released, an exothermic reaction."
+options = [
+  { text = "Endothermic" },
+  { text = "Exothermic", correct = true },
+  { text = "Athermic" },
+  { text = "Catalytic" },
+]
+
+[[lessons.quiz]]
+prompt = "Hess's law works because enthalpy is which kind of quantity?"
+explanation = "Enthalpy is a state function, so step enthalpies sum to the overall value."
+options = [
+  { text = "A path-dependent quantity" },
+  { text = "A state function", correct = true },
+  { text = "A rate constant" },
+  { text = "An entropy term" },
+]
+
+[[lessons.quiz]]
+prompt = "Which equation determines whether a process is spontaneous?"
+explanation = "A negative Gibbs free energy delta G = delta H - T delta S means spontaneous."
+options = [
+  { text = "Delta G = Delta H - T Delta S", correct = true },
+  { text = "Delta G = Delta H + T Delta S" },
+  { text = "Delta G = q m c" },
+  { text = "Delta G = PV" },
+]
+
+[[lessons]]
+title = "Chemical kinetics"
+type = "text"
+duration = "14 min"
+body = "06-chemical-kinetics.md"
+
+[[lessons]]
+title = "Quiz: Chemical kinetics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Reaction orders in a rate law are determined how?"
+explanation = "Orders must be found experimentally, not read off coefficients."
+options = [
+  { text = "From the balanced equation's coefficients" },
+  { text = "Experimentally", correct = true },
+  { text = "From the molar masses" },
+  { text = "From the equilibrium constant" },
+]
+
+[[lessons.quiz]]
+prompt = "A first-order reaction has a half-life that does what?"
+explanation = "For first order, t_1/2 = ln2 / k is independent of concentration."
+options = [
+  { text = "Stays constant regardless of concentration", correct = true },
+  { text = "Doubles each cycle" },
+  { text = "Depends strongly on initial concentration" },
+  { text = "Is always one second" },
+]
+
+[[lessons.quiz]]
+prompt = "A catalyst speeds a reaction by doing what?"
+explanation = "A catalyst provides a lower-Ea path and is not consumed."
+options = [
+  { text = "Lowering the activation energy via a new pathway", correct = true },
+  { text = "Raising the activation energy" },
+  { text = "Shifting the equilibrium toward products" },
+  { text = "Being consumed in the reaction" },
+]
+
+[[lessons]]
+title = "Electrochemistry"
+type = "text"
+duration = "13 min"
+body = "08-electrochemistry.md"
+
+[[lessons]]
+title = "Quiz: Electrochemistry"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In an electrochemical cell, oxidation occurs at which electrode?"
+explanation = "Oxidation always occurs at the anode."
+options = [
+  { text = "The anode", correct = true },
+  { text = "The cathode" },
+  { text = "The salt bridge" },
+  { text = "Both electrodes equally" },
+]
+
+[[lessons.quiz]]
+prompt = "A galvanic cell is characterised by a cell potential that is what?"
+explanation = "A positive E_cell indicates a spontaneous galvanic cell."
+options = [
+  { text = "Positive and spontaneous", correct = true },
+  { text = "Negative and nonspontaneous" },
+  { text = "Always exactly zero" },
+  { text = "Independent of the reaction" },
+]
+
+[[lessons.quiz]]
+prompt = "The Nernst equation corrects cell potential for what?"
+explanation = "The Nernst equation adjusts E for concentrations via ln Q."
+options = [
+  { text = "Non-standard concentrations (the quotient Q)", correct = true },
+  { text = "The colour of the electrodes" },
+  { text = "The mass of the wire" },
+  { text = "Atmospheric pressure only" },
+]
+
+[[lessons]]
+title = "Solubility and precipitation"
+type = "text"
+duration = "11 min"
+body = "10-solubility-and-precipitation.md"
+
+[[lessons]]
+title = "Quiz: Solubility and precipitation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The solubility product Ksp describes equilibrium for what?"
+explanation = "Ksp is the equilibrium constant for a slightly soluble ionic solid."
+options = [
+  { text = "A sparingly soluble salt with its dissolved ions", correct = true },
+  { text = "A gas dissolving in a liquid only" },
+  { text = "A weak acid dissociation" },
+  { text = "A catalysed reaction" },
+]
+
+[[lessons.quiz]]
+prompt = "A precipitate forms when the ion product Q satisfies which condition?"
+explanation = "When Q exceeds Ksp the solution is supersaturated and a solid precipitates."
+options = [
+  { text = "Q > Ksp", correct = true },
+  { text = "Q < Ksp" },
+  { text = "Q = 0" },
+  { text = "Q equals the pH" },
+]
+
+[[lessons.quiz]]
+prompt = "The common-ion effect does what to a salt's solubility?"
+explanation = "Adding a shared ion shifts equilibrium back toward the solid, lowering solubility."
+options = [
+  { text = "Decreases it", correct = true },
+  { text = "Increases it" },
+  { text = "Leaves it unchanged" },
+  { text = "Makes it infinite" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A large equilibrium constant K indicates a mixture that favours what?"
+explanation = "A large K means products dominate at equilibrium."
+options = [
+  { text = "Products", correct = true },
+  { text = "Reactants" },
+  { text = "Neither side" },
+  { text = "Only the solvent" },
+]
+
+[[lessons.quiz]]
+prompt = "The Henderson-Hasselbalch equation relates pH to which ratio?"
+explanation = "pH = pKa + log([A-]/[HA])."
+options = [
+  { text = "Conjugate base to acid, [A-]/[HA]", correct = true },
+  { text = "Acid to water" },
+  { text = "Hydroxide to chloride" },
+  { text = "Moles to volume" },
+]
+
+[[lessons.quiz]]
+prompt = "Calorimetry computes heat using which relation?"
+explanation = "Heat absorbed is mass times specific heat times temperature change."
+options = [
+  { text = "q = m c delta T", correct = true },
+  { text = "q = nRT" },
+  { text = "q = k [A]" },
+  { text = "q = -nFE" },
+]
+
+[[lessons.quiz]]
+prompt = "The Arrhenius equation shows that rate constant k depends on temperature how?"
+explanation = "k = A exp(-Ea/RT) gives an exponential temperature dependence."
+options = [
+  { text = "Exponentially through exp(-Ea/RT)", correct = true },
+  { text = "Linearly with T" },
+  { text = "Inversely with T squared" },
+  { text = "Not at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Standard cell potential relates to free energy by which expression?"
+explanation = "Delta G = -nFE_cell links electrochemistry to thermodynamics."
+options = [
+  { text = "Delta G = -nFE", correct = true },
+  { text = "Delta G = nFE" },
+  { text = "Delta G = E/nF" },
+  { text = "Delta G = nF/E" },
+]
+
+[[lessons.quiz]]
+prompt = "Comparing Q to Ksp lets you predict what?"
+explanation = "Q > Ksp predicts precipitation; Q < Ksp means more can dissolve."
+options = [
+  { text = "Whether a precipitate will form", correct = true },
+  { text = "The reaction rate" },
+  { text = "The activation energy" },
+  { text = "The molar mass" },
+]

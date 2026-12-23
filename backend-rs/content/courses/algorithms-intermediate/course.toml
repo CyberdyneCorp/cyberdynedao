@@ -1,0 +1,263 @@
+title = "Algorithms — Data Structures & Graphs"
+description = "The efficient toolkit: divide-and-conquer sorting (merge & quick), the core data structures (stack, queue, hash map, heap, BST), and graph traversal (BFS & DFS). Animated split/search trees and graph traversals, with MATLAB and Python code and a runnable lab."
+level = "Intermediate"
+
+[[lessons]]
+title = "Divide & conquer: merge & quick sort"
+type = "text"
+duration = "13 min"
+body = "00-divide-conquer-merge-quick-sort.md"
+
+[[lessons]]
+title = "Quiz: Divide & conquer: merge & quick sort"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What time complexity do both merge sort and quick sort run in?"
+explanation = "The lesson states both run in O(n log n) because the split tree has log n levels each costing O(n)."
+options = [
+  { text = "O(n)" },
+  { text = "O(n log n)", correct = true },
+  { text = "O(n^2)" },
+  { text = "O(log n)" },
+]
+
+[[lessons.quiz]]
+prompt = "How does quick sort compare to merge sort according to the lesson?"
+explanation = "Quick sort is cache-friendly and in-place but O(n^2) worst case, while merge sort guarantees O(n log n) and is stable."
+options = [
+  { text = "Quick sort is fastest in practice but O(n^2) worst case; merge sort guarantees O(n log n) and is stable", correct = true },
+  { text = "Quick sort is always faster and never degrades to O(n^2)" },
+  { text = "Merge sort is in-place while quick sort needs extra memory" },
+  { text = "Both are unstable and both guarantee O(n log n) worst case" },
+]
+
+[[lessons.quiz]]
+prompt = "Which recurrence describes the runtime of these divide-and-conquer sorts?"
+explanation = "The lesson gives T(n) = 2 T(n/2) + O(n), which the Master theorem solves to Theta(n log n)."
+options = [
+  { text = "T(n) = T(n-1) + O(1)" },
+  { text = "T(n) = 2 T(n/2) + O(n)", correct = true },
+  { text = "T(n) = T(n/2) + O(1)" },
+  { text = "T(n) = 2 T(n) + O(n)" },
+]
+
+[[lessons]]
+title = "Core data structures"
+type = "text"
+duration = "13 min"
+body = "02-core-data-structures.md"
+
+[[lessons]]
+title = "Quiz: Core data structures"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What ordering discipline does a stack follow?"
+explanation = "The lesson labels the stack LIFO and uses it for undo, DFS, and the call stack."
+options = [
+  { text = "FIFO (first in, first out)" },
+  { text = "LIFO (last in, first out)", correct = true },
+  { text = "Sorted by key" },
+  { text = "Random access by index" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lesson, how does a hash map compute which bucket a key goes in?"
+explanation = "A hash map turns a key into a bucket index with a hash function, shown here as key mod m, giving near-constant lookup."
+options = [
+  { text = "It sorts the keys and uses binary search" },
+  { text = "It applies a hash function such as key mod m", correct = true },
+  { text = "It stores every key in a single bucket" },
+  { text = "It uses the heap parent-child index formula" },
+]
+
+[[lessons.quiz]]
+prompt = "Which structure is described as a priority queue with min/max in O(log n) operations?"
+explanation = "The lesson lists the heap as the priority queue used by Dijkstra and scheduling, with O(log n) operations."
+options = [
+  { text = "The heap", correct = true },
+  { text = "The queue" },
+  { text = "The array / list" },
+  { text = "The hash map" },
+]
+
+[[lessons]]
+title = "Trees, heaps & the BST"
+type = "text"
+duration = "12 min"
+body = "04-trees-heaps-the-bst.md"
+
+[[lessons]]
+title = "Quiz: Trees, heaps & the BST"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a binary search tree organize its keys?"
+explanation = "A BST keeps smaller keys left and larger keys right, so a search follows a single root-to-leaf path."
+options = [
+  { text = "Smaller keys left, larger keys right", correct = true },
+  { text = "All keys in insertion order in a flat array" },
+  { text = "Larger keys left, smaller keys right" },
+  { text = "Keys hashed into buckets" },
+]
+
+[[lessons.quiz]]
+prompt = "What can cause a BST to degrade to O(n) search time?"
+explanation = "Unbalanced inserts degrade a BST to O(n), like a linked list; self-balancing trees keep it O(log n)."
+options = [
+  { text = "Using a balanced red-black variant" },
+  { text = "Unbalanced inserts that make it behave like a linked list", correct = true },
+  { text = "Storing the tree as a flat array" },
+  { text = "Searching for a key that is present" },
+]
+
+[[lessons.quiz]]
+prompt = "In a heap stored as a flat array, where are the children of the node at index i?"
+explanation = "The lesson states that for a node at index i, the children are at 2i+1 and 2i+2."
+options = [
+  { text = "At i-1 and i-2" },
+  { text = "At 2i+1 and 2i+2", correct = true },
+  { text = "At i/2 and i/2+1" },
+  { text = "At 2i and 2i+1" },
+]
+
+[[lessons]]
+title = "Graph traversal: BFS & DFS"
+type = "text"
+duration = "13 min"
+body = "06-graph-traversal-bfs-dfs.md"
+
+[[lessons]]
+title = "Quiz: Graph traversal: BFS & DFS"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the time complexity of both BFS and DFS on a graph?"
+explanation = "The lesson states both BFS and DFS visit every reachable node in O(V+E)."
+options = [
+  { text = "O(V log V)" },
+  { text = "O(V+E)", correct = true },
+  { text = "O(V*E)" },
+  { text = "O(V^2)" },
+]
+
+[[lessons.quiz]]
+prompt = "Which data structure does BFS use, and what kind of path does it find?"
+explanation = "BFS uses a queue and explores in expanding rings, so it finds the fewest-hops path."
+options = [
+  { text = "A stack, finding the deepest path" },
+  { text = "A queue, finding the fewest-hops path", correct = true },
+  { text = "A heap, finding the cheapest path" },
+  { text = "A hash map, finding any path" },
+]
+
+[[lessons.quiz]]
+prompt = "Which traversal uses a stack or recursion and is good for cycle detection and topological sort?"
+explanation = "DFS uses a stack or recursion, dives as deep as possible then backtracks, and is great for cycle detection and topological sort."
+options = [
+  { text = "BFS" },
+  { text = "DFS", correct = true },
+  { text = "Dijkstra" },
+  { text = "Binary search" },
+]
+
+[[lessons]]
+title = "Lab: BFS & DFS on a graph"
+type = "code"
+duration = "12 min"
+body = "08-lab-bfs-dfs-on-a-graph.md"
+
+[[lessons]]
+title = "Quiz: Lab: BFS & DFS on a graph"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how is BFS implemented using a plain list as a queue?"
+explanation = "The BFS lab uses a list as a queue and pops from the front with queue.pop(0)."
+options = [
+  { text = "By popping from the front with queue.pop(0)", correct = true },
+  { text = "By popping from the end with stack.pop()" },
+  { text = "By sorting the list each iteration" },
+  { text = "By using recursion instead of a loop" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lab's DFS pop nodes from its list used as a stack?"
+explanation = "The DFS lab uses a list as a stack, popping from the end with pop(), iteratively with no recursion."
+options = [
+  { text = "From the front with pop(0)" },
+  { text = "From the end with pop(), iteratively without recursion", correct = true },
+  { text = "By recursion on each neighbour" },
+  { text = "In sorted order of node label" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lab comments, how do the BFS and DFS orders differ?"
+explanation = "The lab notes that BFS order is by distance from A while DFS plunges down one branch first."
+options = [
+  { text = "BFS order is by distance from A; DFS plunges down one branch first", correct = true },
+  { text = "DFS order is by distance from A; BFS dives down one branch first" },
+  { text = "Both produce the identical visit order" },
+  { text = "BFS visits nodes in alphabetical order only" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which recurrence and result characterize merge and quick sort?"
+explanation = "Divide-and-conquer sorts obey T(n) = 2 T(n/2) + O(n), which the Master theorem solves to Theta(n log n)."
+options = [
+  { text = "T(n) = 2 T(n/2) + O(n), giving Theta(n log n)", correct = true },
+  { text = "T(n) = T(n-1) + O(1), giving O(n)" },
+  { text = "T(n) = T(n/2) + O(1), giving O(log n)" },
+  { text = "T(n) = 2 T(n) + O(n), giving O(2^n)" },
+]
+
+[[lessons.quiz]]
+prompt = "Which structure gives near-constant average lookup by hashing a key to a bucket?"
+explanation = "A hash map uses a hash function such as key mod m to give O(1) average lookup."
+options = [
+  { text = "Binary search tree" },
+  { text = "Hash map", correct = true },
+  { text = "Heap" },
+  { text = "Stack" },
+]
+
+[[lessons.quiz]]
+prompt = "Which traversal finds the fewest-hops path and which data structure does it use?"
+explanation = "BFS uses a queue and explores in expanding rings, finding the fewest-hops path."
+options = [
+  { text = "DFS, using a queue" },
+  { text = "BFS, using a queue", correct = true },
+  { text = "BFS, using a stack" },
+  { text = "DFS, using a heap" },
+]
+
+[[lessons.quiz]]
+prompt = "For a heap stored as a flat array, what are the child indices of node i and its key operation cost?"
+explanation = "A heap places children at 2i+1 and 2i+2, gives min/max in O(1), and insert/extract in O(log n)."
+options = [
+  { text = "Children at 2i+1 and 2i+2, with insert/extract in O(log n)", correct = true },
+  { text = "Children at i-1 and i-2, with insert/extract in O(1)" },
+  { text = "Children at i/2, with insert/extract in O(n)" },
+  { text = "Children at 2i and 2i+1, with insert/extract in O(n log n)" },
+]
+
+[[lessons.quiz]]
+prompt = "What time complexity do both BFS and DFS achieve when traversing a graph?"
+explanation = "Both BFS and DFS visit every reachable node in O(V+E)."
+options = [
+  { text = "O(V+E)", correct = true },
+  { text = "O(V*E)" },
+  { text = "O(V^2)" },
+  { text = "O(E log V)" },
+]

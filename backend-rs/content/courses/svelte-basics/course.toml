@@ -1,0 +1,467 @@
+title = "Svelte — Basics"
+description = "Build user interfaces with modern Svelte (runes) from zero: single-file components, reactive state with $state and $derived, props, events, two-way bindings, lists, effects and data loading - explained directly, with small realistic examples (a profile card, a counter, a todo list) and a diagram in every lesson."
+level = "Beginner"
+
+[[lessons]]
+title = "Welcome — how this course works"
+type = "text"
+duration = "4 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome — how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What version and style of Svelte does this course teach?"
+explanation = "All examples use the runes API ($state, $derived, $props, $effect) - how Svelte has been written since version 5."
+options = [
+  { text = "Svelte 3 with reactive $: statements" },
+  { text = "Modern Svelte (version 5) with runes", correct = true },
+  { text = "Svelte with class components" },
+  { text = "SvelteKit server routes only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the headline difference between Svelte and most other UI frameworks?"
+explanation = "Svelte moves the framework's work to the build step, shipping small, direct DOM-updating code to the browser."
+options = [
+  { text = "It only runs on the server" },
+  { text = "It requires TypeScript" },
+  { text = "It is a compiler: components become plain JavaScript at build time instead of being interpreted at runtime", correct = true },
+  { text = "It renders to canvas instead of the DOM" },
+]
+
+[[lessons]]
+title = "What is Svelte and why a compiler?"
+type = "text"
+duration = "8 min"
+body = "02-what-is-svelte-and-why-a-compiler.md"
+
+[[lessons]]
+title = "Quiz: What is Svelte and why a compiler?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does Svelte update the page when state changes?"
+explanation = "Because components are compiled, Svelte knows at build time which node uses which state - no runtime diffing needed."
+options = [
+  { text = "It re-renders the whole app and diffs a virtual DOM" },
+  { text = "The compiler generated code that updates exactly the DOM nodes that depend on the changed state", correct = true },
+  { text = "It reloads the page section via AJAX" },
+  { text = "It queries the DOM for elements marked dirty" },
+]
+
+[[lessons.quiz]]
+prompt = "In the counter example, why does count++ update the button text without any setter function?"
+explanation = "$state marks the variable as reactive; from then on plain assignments are the update API."
+options = [
+  { text = "Svelte polls all variables every animation frame" },
+  { text = "The ++ operator is overloaded by the framework at runtime" },
+  { text = "It does not - a setter is still required" },
+  { text = "count is declared with $state, so the compiler wires assignments to the DOM updates that depend on it", correct = true },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a direct consequence of having no framework runtime?"
+explanation = "The compiled components are the app - there is no library interpreting them, which keeps payloads small."
+options = [
+  { text = "Smaller JavaScript bundles shipped to the browser", correct = true },
+  { text = "Svelte apps cannot use npm packages" },
+  { text = "Components must be written in plain HTML files" },
+  { text = "The browser must support WebAssembly" },
+]
+
+[[lessons]]
+title = "Single-file components"
+type = "text"
+duration = "9 min"
+body = "04-single-file-components.md"
+
+[[lessons]]
+title = "Quiz: Single-file components"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the three sections a .svelte file can contain?"
+explanation = "Logic in <script>, HTML markup, and a <style> block - all optional, all in one file."
+options = [
+  { text = "template, controller and module" },
+  { text = "script, markup and style", correct = true },
+  { text = "header, body and footer" },
+  { text = "state, props and events" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to CSS written in a component's <style> block?"
+explanation = "Scoped styles by default: each component's rules are rewritten with a unique class so components never fight over CSS."
+options = [
+  { text = "It applies globally to the whole app" },
+  { text = "It must be imported by every other component" },
+  { text = "It is scoped to that component only - the compiler makes sure it cannot leak", correct = true },
+  { text = "It is ignored unless marked with !important" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Svelte markup differ from React's JSX?"
+explanation = "Svelte templates stay close to real HTML; the compiler handles the rest."
+options = [
+  { text = "It is plain HTML - class works, multiple root elements are fine, and braces embed expressions", correct = true },
+  { text = "It uses XML namespaces for every tag" },
+  { text = "Expressions are embedded with %% instead of braces" },
+  { text = "It requires a single root div per component" },
+]
+
+[[lessons]]
+title = "Reactivity — $state and $derived"
+type = "text"
+duration = "10 min"
+body = "06-reactivity-state-and-derived.md"
+
+[[lessons]]
+title = "Quiz: Reactivity — $state and $derived"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do you update an array declared with $state in Svelte?"
+explanation = "$state wraps objects and arrays in a deep reactive proxy, so ordinary JavaScript mutations trigger updates."
+options = [
+  { text = "Only by replacing it with a spread: todos = [...todos, x]" },
+  { text = "By calling setTodos with a new array" },
+  { text = "Plain mutations like todos.push(x) work - $state proxies track them deeply", correct = true },
+  { text = "Arrays cannot be reactive in Svelte" },
+]
+
+[[lessons.quiz]]
+prompt = "What is $derived for?"
+explanation = "remaining = $derived(todos.filter(...).length) stays correct by construction - no manual syncing."
+options = [
+  { text = "Values computed from other state that re-compute automatically when their dependencies change", correct = true },
+  { text = "Importing state from another component" },
+  { text = "Persisting state to localStorage" },
+  { text = "Declaring props with default values" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should the remaining-tasks count be $derived instead of its own $state?"
+explanation = "Derive what you can, store only what you must - the same principle as every declarative framework."
+options = [
+  { text = "$state cannot hold numbers" },
+  { text = "Storing derivable data creates a second source of truth that can drift out of sync", correct = true },
+  { text = "$derived is the only rune allowed in markup" },
+  { text = "It renders faster on the first paint" },
+]
+
+[[lessons]]
+title = "Props — component inputs with $props"
+type = "text"
+duration = "9 min"
+body = "08-props-component-inputs-with-props.md"
+
+[[lessons]]
+title = "Quiz: Props — component inputs with $props"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a modern Svelte component declare its props?"
+explanation = "Destructuring $props() declares the inputs, with plain destructuring defaults for optional ones."
+options = [
+  { text = "export let label - one export per prop" },
+  { text = "this.props.label inside a class" },
+  { text = "let { label, color = 'gray' } = $props()", correct = true },
+  { text = "Reading window.svelteProps at mount" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you give a prop a default value?"
+explanation = "It is plain JavaScript destructuring - the default applies when the parent omits the prop."
+options = [
+  { text = "A destructuring default: let { color = 'gray' } = $props()", correct = true },
+  { text = "A separate defaults.json file" },
+  { text = "Calling setDefault('color', 'gray')" },
+  { text = "Props cannot have defaults in Svelte" },
+]
+
+[[lessons.quiz]]
+prompt = "What does {@render children()} do in a component?"
+explanation = "Nested content arrives as the children snippet prop; @render places it - the basis of wrapper components like Card."
+options = [
+  { text = "Re-renders the whole component tree" },
+  { text = "Renders the content the parent nested between the component's opening and closing tags", correct = true },
+  { text = "Renders the component's own markup recursively" },
+  { text = "Imports a child component by name" },
+]
+
+[[lessons]]
+title = "Events and two-way bindings"
+type = "text"
+duration = "10 min"
+body = "10-events-and-two-way-bindings.md"
+
+[[lessons]]
+title = "Quiz: Events and two-way bindings"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How are click handlers written in modern Svelte?"
+explanation = "Svelte 5 events are plain lowercase attributes taking a function value."
+options = [
+  { text = "onClick={handler} - camelCase like JSX" },
+  { text = "onclick={handler} - lowercase, like an HTML attribute", correct = true },
+  { text = "on:click|handler as a directive with a pipe" },
+  { text = "addEventListener inside the style block" },
+]
+
+[[lessons.quiz]]
+prompt = "What does bind:value={email} on an input do?"
+explanation = "bind:value replaces the manual value/onChange pair - one source of truth in both directions."
+options = [
+  { text = "Validates the input as an email address" },
+  { text = "Copies the input's initial value into state once" },
+  { text = "Two-way binds the field and the state: typing updates email, assigning to email updates the field", correct = true },
+  { text = "Prevents the input from being edited" },
+]
+
+[[lessons.quiz]]
+prompt = "Why call event.preventDefault() in a form's onsubmit handler?"
+explanation = "Browsers navigate on form submit by default; an app handling the data itself cancels that."
+options = [
+  { text = "To stop the browser's default full-page reload on submit", correct = true },
+  { text = "To prevent Svelte from recompiling" },
+  { text = "To clear all $state in the component" },
+  { text = "To disable the submit button permanently" },
+]
+
+[[lessons]]
+title = "Logic in markup — if and each blocks"
+type = "text"
+duration = "9 min"
+body = "12-logic-in-markup-if-and-each-blocks.md"
+
+[[lessons]]
+title = "Quiz: Logic in markup — if and each blocks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What do the #, : and / prefixes mean in Svelte blocks?"
+explanation = "{#if} ... {:else} ... {/if} and {#each} ... {/each} all follow the same open/continue/close grammar."
+options = [
+  { text = "# opens a block, : continues it, / closes it", correct = true },
+  { text = "They are comment markers of different priorities" },
+  { text = "# is for CSS ids, : for pseudo-classes, / for paths" },
+  { text = "They mark compile errors to fix" },
+]
+
+[[lessons.quiz]]
+prompt = "In {#each todos as todo (todo.id)}, what is (todo.id)?"
+explanation = "Keyed each-blocks track items by identity instead of position - the same reason React lists need key props."
+options = [
+  { text = "A filter that skips items without an id" },
+  { text = "The sort order for the list" },
+  { text = "The key - a stable identity so reorders and inserts update the right rows", correct = true },
+  { text = "A performance hint with no behavioral effect" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you render an empty state when an each block's list has no items?"
+explanation = "{#each} ... {:else} <empty state/> {/each} keeps the empty case next to the list it belongs to."
+options = [
+  { text = "Wrap the list in a try/catch block" },
+  { text = "An {:else} branch inside the each block", correct = true },
+  { text = "Svelte renders 'empty' automatically" },
+  { text = "A second component with a media query" },
+]
+
+[[lessons]]
+title = "$effect and loading data"
+type = "text"
+duration = "10 min"
+body = "14-effect-and-loading-data.md"
+
+[[lessons]]
+title = "Quiz: $effect and loading data"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does $effect know when to re-run?"
+explanation = "Dependencies are tracked automatically from what the effect actually reads - no array to maintain or lie about."
+options = [
+  { text = "You pass it a dependency array as the second argument" },
+  { text = "It tracks which reactive state the function reads and re-runs when any of it changes", correct = true },
+  { text = "It re-runs on every animation frame" },
+  { text = "It never re-runs - effects fire once" },
+]
+
+[[lessons.quiz]]
+prompt = "What renders each of a promise's three states inline in markup?"
+explanation = "The await block handles pending, resolved and rejected states right where the data is used."
+options = [
+  { text = "{#promise} ... {/promise}" },
+  { text = "{#if loading} with a manual flag only" },
+  { text = "{#await promise} ... {:then value} ... {:catch error} ... {/await}", correct = true },
+  { text = "A try/catch around the markup" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the function returned from a $effect for?"
+explanation = "Effects that start something must stop it: cancel fetches, clear timers, unsubscribe - in the returned cleanup."
+options = [
+  { text = "Cleanup - it runs before the effect re-runs and when the component is destroyed", correct = true },
+  { text = "It becomes the effect's derived value" },
+  { text = "It renders the loading fallback" },
+  { text = "It is called to validate the effect's dependencies" },
+]
+
+[[lessons]]
+title = "Composition — lifting state up"
+type = "text"
+duration = "10 min"
+body = "16-composition-lifting-state-up.md"
+
+[[lessons]]
+title = "Quiz: Composition — lifting state up"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Two sibling components need to share changing data. Where does the $state go?"
+explanation = "Lifting state up: one owner, one source of truth, siblings receive values and callbacks."
+options = [
+  { text = "Duplicated in both, synced with effects" },
+  { text = "In the closest common parent, passed down as props", correct = true },
+  { text = "In the browser's sessionStorage" },
+  { text = "In a global window variable" },
+]
+
+[[lessons.quiz]]
+prompt = "How does TodoInput add a todo it does not own?"
+explanation = "Values down, callbacks up: the parent hands a function; the child calls it with the new text."
+options = [
+  { text = "It pushes directly into the todos prop" },
+  { text = "It emits a DOM CustomEvent the parent listens to" },
+  { text = "It calls the onAdd callback prop so the owner updates its own state", correct = true },
+  { text = "It re-imports TodoApp and mutates its module state" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is toggleTodo allowed to write todo.done = !todo.done directly?"
+explanation = "Deep reactivity is a Svelte signature: plain JavaScript mutation is the update API, with the owner still in control."
+options = [
+  { text = "It is a bug that happens to work in dev mode" },
+  { text = "Svelte re-renders everything every second anyway" },
+  { text = "done is not reactive, so no update is needed" },
+  { text = "$state is deeply reactive - mutating a proxied object triggers the exact updates that depend on it", correct = true },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What fundamentally distinguishes Svelte from runtime frameworks like React?"
+explanation = "The framework disappears at build time; the browser receives small, targeted update code."
+options = [
+  { text = "Components compile to plain JavaScript at build time that updates the DOM directly - no virtual DOM diffing at runtime", correct = true },
+  { text = "Svelte runs components in a Web Worker" },
+  { text = "Svelte apps cannot run in the browser" },
+  { text = "Svelte re-renders the full page on every change" },
+]
+
+[[lessons.quiz]]
+prompt = "Which snippet declares reactive component state in modern Svelte?"
+explanation = "$state is the rune for reactive data; assignments and mutations then drive updates."
+options = [
+  { text = "let count = $state(0)", correct = true },
+  { text = "const [count, setCount] = useState(0)" },
+  { text = "let count = reactive(0)" },
+  { text = "$: count = 0" },
+]
+
+[[lessons.quiz]]
+prompt = "Where does scoped CSS for a component live?"
+explanation = "Each .svelte file's style block applies only to that component - no leaking, no configuration."
+options = [
+  { text = "In a .module.css file next to the component" },
+  { text = "In the component's <style> block - scoped by default", correct = true },
+  { text = "Inline on every element, required by the compiler" },
+  { text = "In a global stylesheet with data attributes you write" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a component declare an optional prop with a default?"
+explanation = "Destructure $props() with a plain destructuring default."
+options = [
+  { text = "let { color = 'gray' } = $props()", correct = true },
+  { text = "export let color default 'gray'" },
+  { text = "defineProps({ color: 'gray' })" },
+  { text = "this.color = this.props.color or 'gray'" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is the correct two-way binding between an input and state?"
+explanation = "bind:value keeps the field and the state in lockstep in both directions - Svelte's form shortcut."
+options = [
+  { text = "<input value={email} onChange={setEmail} />" },
+  { text = "<input model='email' />" },
+  { text = "<input bind:value={email} />", correct = true },
+  { text = "<input sync={email} />" },
+]
+
+[[lessons.quiz]]
+prompt = "In an each block, why write {#each todos as todo (todo.id)} instead of omitting the parentheses?"
+explanation = "Unkeyed lists match by position; keyed lists match by identity - essential once the list can change shape."
+options = [
+  { text = "The key gives rows identity so reorders and inserts update the right rows", correct = true },
+  { text = "It sorts the list by id automatically" },
+  { text = "The syntax is invalid without it" },
+  { text = "It caches the list between page loads" },
+]
+
+[[lessons.quiz]]
+prompt = "todos is $state([]). Which update is WRONG in Svelte?"
+explanation = "Deep $state proxies make mutation and replacement both valid - unlike frameworks where only replacement triggers updates."
+options = [
+  { text = "todos.push(newTodo)" },
+  { text = "todos = [...todos, newTodo]" },
+  { text = "todos[0].done = true" },
+  { text = "None of them - all three are valid reactive updates", correct = true },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main difference between $derived and $effect?"
+explanation = "Compute values with $derived; reach outside the component with $effect - and never use an effect to compute what a derived can express."
+options = [
+  { text = "They are aliases for the same rune" },
+  { text = "$derived runs only once; $effect runs continuously" },
+  { text = "$derived computes a value from state; $effect performs side effects like fetching or subscribing", correct = true },
+  { text = "$effect is for CSS, $derived for JavaScript" },
+]
+
+[[lessons.quiz]]
+prompt = "A component fetches /api/users/{userId} in a $effect. The parent changes userId. What happens?"
+explanation = "Automatic dependency tracking: reading userId inside the effect subscribes to it; cleanup runs before each re-run."
+options = [
+  { text = "Nothing - effects ignore prop changes" },
+  { text = "The cleanup runs, then the effect re-runs with the new userId, because the effect reads it", correct = true },
+  { text = "The component unmounts and remounts" },
+  { text = "Svelte throws unless a dependency array lists userId" },
+]
+
+[[lessons.quiz]]
+prompt = "The todo app keeps todos in TodoApp and hands TodoInput an onAdd callback. What principle is that?"
+explanation = "The universal composition shape: the closest common parent owns the shared state."
+options = [
+  { text = "Server-side rendering" },
+  { text = "Dependency injection via context" },
+  { text = "Lifting state up: one owner, values down as props, changes up as callbacks", correct = true },
+  { text = "Publish-subscribe with a global event bus" },
+]

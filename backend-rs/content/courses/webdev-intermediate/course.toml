@@ -1,0 +1,110 @@
+title = "Web Development — Intermediate"
+description = "From pages to applications: client-server architectures (SPA vs SSR), component frameworks and reactivity, building and consuming REST APIs, authentication (cookies, sessions, JWT, OAuth), and databases/ORMs — with runnable REST-router and request-validation labs."
+level = "Intermediate"
+
+[[lessons]]
+title = "Architectures: SSR, SPA & beyond"
+type = "text"
+duration = "10 min"
+body = "00-architectures-ssr-spa-beyond.md"
+
+[[lessons]]
+title = "Frontend frameworks & reactivity"
+type = "text"
+duration = "11 min"
+body = "01-frontend-frameworks-reactivity.md"
+
+[[lessons]]
+title = "Building & consuming REST APIs"
+type = "text"
+duration = "11 min"
+body = "02-building-consuming-rest-apis.md"
+
+[[lessons]]
+title = "A REST request router"
+type = "code"
+duration = "13 min"
+body = "03-a-rest-request-router.md"
+
+[[lessons]]
+title = "Authentication & sessions"
+type = "text"
+duration = "11 min"
+body = "04-authentication-sessions.md"
+
+[[lessons]]
+title = "Validate & sanitize untrusted input"
+type = "code"
+duration = "12 min"
+body = "05-validate-sanitize-untrusted-input.md"
+
+[[lessons]]
+title = "Databases & ORMs in web apps"
+type = "text"
+duration = "10 min"
+body = "06-databases-orms-in-web-apps.md"
+
+[[lessons]]
+title = "Quiz: Apps, APIs & Auth"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What's the key trade-off between an SPA and server-side rendering (SSR)?"
+explanation = "SPAs render in the browser (app-like, heavier first load); SSR renders HTML on the server (fast first paint, SEO). Meta-frameworks mix per route."
+options = [
+  { text = "SPA gives fluid interaction but slower first paint and SEO effort; SSR gives fast first paint and SEO at server cost", correct = true },
+  { text = "SSR cannot produce HTML" },
+  { text = "SPAs are always faster in every way" },
+  { text = "They are identical" },
+]
+
+[[lessons.quiz]]
+prompt = "What does reactivity in a frontend framework mean?"
+explanation = "Declarative UI: state changes drive precise DOM updates (via virtual DOM, a compiler, or signals) — no manual DOM poking."
+options = [
+  { text = "You describe UI as a function of state, and the framework updates only the DOM parts that depend on changed state", correct = true },
+  { text = "The page reloads fully on every change" },
+  { text = "You manually call querySelector for every update" },
+  { text = "It disables JavaScript" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a core REST convention?"
+explanation = "REST models resources (nouns) acted on by methods (verbs), with correct status codes, JSON, statelessness, and versioning."
+options = [
+  { text = "Use nouns in paths and HTTP methods as the verbs (GET /courses, not /getCourses)", correct = true },
+  { text = "Put verbs in the path and ignore status codes" },
+  { text = "Always use POST for everything" },
+  { text = "Keep per-client session state on the server" },
+]
+
+[[lessons.quiz]]
+prompt = "What's the main difference between session cookies and JWT tokens for auth?"
+explanation = "Session = server-stored id in a cookie (revocable, stateful); JWT = signed self-contained token (stateless, scalable, hard to revoke)."
+options = [
+  { text = "Sessions are stateful and easy to revoke (server stores them); JWTs are stateless and scale but are hard to revoke before expiry", correct = true },
+  { text = "JWTs store passwords in plaintext" },
+  { text = "Sessions cannot use cookies" },
+  { text = "They are the same thing" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must input validation happen on the server even if the frontend validates too?"
+explanation = "Anything from the client can be forged; the server must independently validate every request (reject with 400/422)."
+options = [
+  { text = "The client is untrusted — frontend checks can be bypassed, so the server is the only place to enforce correctness and security", correct = true },
+  { text = "Server validation is faster" },
+  { text = "Frontend validation is impossible" },
+  { text = "It isn't necessary if the frontend validates" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the N+1 query problem?"
+explanation = "Lazy-loading a relation per item is a classic performance killer; fix it with eager loading / a join."
+options = [
+  { text = "Looping over N records and lazily loading a relation fires 1+N queries instead of a single join", correct = true },
+  { text = "Running out of database connections" },
+  { text = "A type of SQL injection" },
+  { text = "Having one extra column" },
+]

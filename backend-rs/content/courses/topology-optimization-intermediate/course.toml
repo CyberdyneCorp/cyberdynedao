@@ -1,0 +1,273 @@
+title = "Topology Optimization — Intermediate"
+description = "The core quantitative machinery of density-based topology optimization: the finite-element compliance problem, adjoint sensitivity analysis, sensitivity vs density filtering, the optimality-criteria and MMA update schemes, Heaviside projection for crisp boundaries, and the classic 88-line MATLAB/Python implementation. Includes runnable code and plots."
+level = "Intermediate"
+
+[[lessons]]
+title = "The discrete compliance problem in FE"
+type = "text"
+duration = "12 min"
+body = "00-the-discrete-compliance-problem-in-fe.md"
+
+[[lessons]]
+title = "Quiz: The discrete compliance problem in FE"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In FE, compliance separates as a sum over elements because:"
+explanation = "c = sum_e E_e(rho) ue^T k0 ue separates cleanly per element."
+options = [
+  { text = "each element shares a reference k0 scaled by its SIMP modulus", correct = true },
+  { text = "all elements have identical displacements" },
+  { text = "the load is the same on every node" },
+  { text = "the mesh is one element" },
+]
+
+[[lessons.quiz]]
+prompt = "The global stiffness K is obtained by:"
+explanation = "Element matrices are scattered into the global DOFs and summed."
+options = [
+  { text = "assembling element contributions E_e * k0 into shared DOFs", correct = true },
+  { text = "multiplying all element matrices together" },
+  { text = "inverting the load vector" },
+  { text = "averaging the densities" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a Cholesky factorisation appropriate for K u = F here?"
+explanation = "The constrained elastic stiffness matrix is SPD."
+options = [
+  { text = "K is symmetric positive definite", correct = true },
+  { text = "K is non-symmetric" },
+  { text = "K is singular by design" },
+  { text = "F is complex valued" },
+]
+
+[[lessons]]
+title = "Adjoint sensitivity analysis"
+type = "text"
+duration = "13 min"
+body = "02-adjoint-sensitivity-analysis.md"
+
+[[lessons]]
+title = "Quiz: Adjoint sensitivity analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The adjoint method is used because it computes:"
+explanation = "Adjoint gives the full gradient cheaply, essential for millions of variables."
+options = [
+  { text = "all element sensitivities at the cost of about one extra solve", correct = true },
+  { text = "only one sensitivity per run" },
+  { text = "sensitivities by expensive finite differences" },
+  { text = "the displacements, not the gradients" },
+]
+
+[[lessons.quiz]]
+prompt = "For minimum compliance the sensitivity dc/drho is:"
+explanation = "dc/drho = -p rho^(p-1)(E0-Emin) ue^T k0 ue is non-positive."
+options = [
+  { text = "always negative: more material lowers compliance", correct = true },
+  { text = "always positive" },
+  { text = "always zero" },
+  { text = "equal to the volume fraction" },
+]
+
+[[lessons.quiz]]
+prompt = "Compliance is self-adjoint, which means:"
+explanation = "Self-adjointness reuses the displacement field for the gradient."
+options = [
+  { text = "the adjoint vector equals -u, so no second solve is needed", correct = true },
+  { text = "a second full linear solve is always required" },
+  { text = "the gradient cannot be computed" },
+  { text = "the problem has no constraints" },
+]
+
+[[lessons]]
+title = "Sensitivity and density filtering"
+type = "text"
+duration = "12 min"
+body = "04-sensitivity-and-density-filtering.md"
+
+[[lessons]]
+title = "Quiz: Sensitivity and density filtering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The sensitivity filter (Sigmund) smooths:"
+explanation = "It averages dc/drho over a neighbourhood with cone weights."
+options = [
+  { text = "the gradients before the update", correct = true },
+  { text = "the displacement field" },
+  { text = "the load vector" },
+  { text = "the element connectivity" },
+]
+
+[[lessons.quiz]]
+prompt = "An advantage of the density filter over the sensitivity filter is:"
+explanation = "Smoothing densities and differentiating through is consistent and extensible."
+options = [
+  { text = "it is chain-rule consistent and easy to extend with projection", correct = true },
+  { text = "it needs no filter radius" },
+  { text = "it ignores neighbouring elements" },
+  { text = "it removes the volume constraint" },
+]
+
+[[lessons.quiz]]
+prompt = "Increasing the filter radius rmin tends to produce:"
+explanation = "rmin directly sets the minimum length scale."
+options = [
+  { text = "fewer, thicker members (larger minimum feature size)", correct = true },
+  { text = "more, thinner members" },
+  { text = "a checkerboard" },
+  { text = "a singular stiffness matrix" },
+]
+
+[[lessons]]
+title = "Optimality criteria and MMA updates"
+type = "text"
+duration = "13 min"
+body = "06-optimality-criteria-and-mma-updates.md"
+
+[[lessons]]
+title = "Quiz: Optimality criteria and MMA updates"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Optimality Criteria (OC) update is best suited to:"
+explanation = "OC is a fast fixed-point scheme tailored to one volume constraint."
+options = [
+  { text = "single volume-constrained compliance problems", correct = true },
+  { text = "many simultaneous constraints" },
+  { text = "non-differentiable objectives" },
+  { text = "problems with no constraints" },
+]
+
+[[lessons.quiz]]
+prompt = "In OC, the Lagrange multiplier lambda is found each iteration by:"
+explanation = "A bisection on lambda enforces the target volume."
+options = [
+  { text = "bisection to satisfy the volume constraint", correct = true },
+  { text = "a single matrix inversion" },
+  { text = "ignoring the volume entirely" },
+  { text = "setting lambda = 0" },
+]
+
+[[lessons.quiz]]
+prompt = "The Method of Moving Asymptotes (MMA) is preferred when:"
+explanation = "MMA builds a convex separable subproblem and handles many constraints."
+options = [
+  { text = "there are many constraints (stress, multiple loads, etc.)", correct = true },
+  { text = "there is exactly one volume constraint and nothing else" },
+  { text = "no gradients are available" },
+  { text = "the problem is one element" },
+]
+
+[[lessons]]
+title = "Heaviside projection for crisp designs"
+type = "text"
+duration = "11 min"
+body = "08-heaviside-projection-for-crisp-designs.md"
+
+[[lessons]]
+title = "Quiz: Heaviside projection for crisp designs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Heaviside projection is applied to:"
+explanation = "It sharpens the blurred boundary left by density filtering."
+options = [
+  { text = "push filtered densities toward 0 or 1 around a threshold", correct = true },
+  { text = "remove the volume constraint" },
+  { text = "increase compliance" },
+  { text = "randomise the densities" },
+]
+
+[[lessons.quiz]]
+prompt = "As the projection sharpness beta increases, the design becomes:"
+explanation = "Large beta approaches a true step function."
+options = [
+  { text = "more nearly black-and-white (closer to 0/1)", correct = true },
+  { text = "greyer and more blurred" },
+  { text = "independent of the densities" },
+  { text = "unconstrained in volume" },
+]
+
+[[lessons.quiz]]
+prompt = "Beta is typically increased gradually (continuation) so that:"
+explanation = "Continuation avoids getting stuck in poor local minima."
+options = [
+  { text = "the problem stays smooth early and crisp late", correct = true },
+  { text = "the solver never converges" },
+  { text = "the volume constraint is dropped" },
+  { text = "the mesh is refined automatically" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Compliance in the discrete FE form is written as:"
+explanation = "Each element contributes its SIMP-scaled strain energy."
+options = [
+  { text = "a sum over elements of E_e(rho) ue^T k0 ue", correct = true },
+  { text = "the product of all element matrices" },
+  { text = "the inverse of the load vector" },
+  { text = "the determinant of K" },
+]
+
+[[lessons.quiz]]
+prompt = "The compliance sensitivity is dc/drho ="
+explanation = "Negative and proportional to element strain energy."
+options = [
+  { text = "-p rho^(p-1) (E0-Emin) ue^T k0 ue", correct = true },
+  { text = "+p rho^(p-1) (E0-Emin) ue^T k0 ue" },
+  { text = "zero for all elements" },
+  { text = "the volume fraction" },
+]
+
+[[lessons.quiz]]
+prompt = "The key benefit of the adjoint method is:"
+explanation = "Adjoint sensitivity scales to millions of design variables."
+options = [
+  { text = "full gradient at roughly the cost of one extra solve", correct = true },
+  { text = "avoiding any linear solve" },
+  { text = "computing only one derivative" },
+  { text = "eliminating the need for sensitivities" },
+]
+
+[[lessons.quiz]]
+prompt = "Filtering with radius rmin is needed to:"
+explanation = "It regularises the otherwise mesh-dependent problem."
+options = [
+  { text = "set a minimum length scale and remove checkerboards", correct = true },
+  { text = "make the matrix singular" },
+  { text = "increase compliance on purpose" },
+  { text = "remove the equilibrium equation" },
+]
+
+[[lessons.quiz]]
+prompt = "Choose OC over MMA when:"
+explanation = "OC is the simple, fast choice for one-constraint compliance."
+options = [
+  { text = "the only constraint is a single volume budget", correct = true },
+  { text = "there are many stress constraints" },
+  { text = "no gradient is available" },
+  { text = "the objective is non-smooth" },
+]
+
+[[lessons.quiz]]
+prompt = "Heaviside projection combined with robust formulations mainly delivers:"
+explanation = "Eroded/dilated projections enforce length scale and sharpen edges."
+options = [
+  { text = "crisp 0/1 boundaries with a guaranteed minimum length scale", correct = true },
+  { text = "a greyer design" },
+  { text = "a faster linear solve" },
+  { text = "removal of the volume constraint" },
+]

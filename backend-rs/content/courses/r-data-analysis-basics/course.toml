@@ -1,0 +1,314 @@
+title = "R & Data Analysis — Basics"
+description = "Start from zero in R: the interactive console and RStudio, atomic vectors and vectorised arithmetic, the major data structures, and the data frame that anchors every analysis. You will read in a dataset, subset and summarise it, and make a first plot — the foundation the tidyverse and Bioconductor build on."
+level = "Beginner"
+
+[[lessons]]
+title = "What is R and the RStudio workflow"
+type = "text"
+duration = "10 min"
+body = "00-what-is-r-and-the-rstudio-workflow.md"
+
+[[lessons]]
+title = "Quiz: What is R and the RStudio workflow"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which operator is the conventional way to assign a value in R?"
+explanation = "R uses the arrow <- for assignment; == is the equality test."
+options = [
+  { text = "<-", correct = true },
+  { text = "==" },
+  { text = "=>" },
+  { text = ":=" },
+]
+
+[[lessons.quiz]]
+prompt = "Why prefer writing a script or Quarto document over typing only at the console?"
+explanation = "A saved script captures every step so the whole analysis can be re-run."
+options = [
+  { text = "It makes the analysis reproducible and re-runnable", correct = true },
+  { text = "Scripts run faster than the console" },
+  { text = "The console cannot load packages" },
+  { text = "Scripts skip the need to install packages" },
+]
+
+[[lessons.quiz]]
+prompt = "What does it mean that R is 'vectorised'?"
+explanation = "Vectorised operations act element-wise across an entire vector without an explicit loop."
+options = [
+  { text = "Operations apply to whole vectors at once", correct = true },
+  { text = "All data must be stored as images" },
+  { text = "You must write explicit for-loops for arithmetic" },
+  { text = "Vectors can only hold one element" },
+]
+
+[[lessons]]
+title = "Atomic vectors and vectorised arithmetic"
+type = "text"
+duration = "11 min"
+body = "02-atomic-vectors-and-vectorised-arithmetic.md"
+
+[[lessons]]
+title = "Quiz: Atomic vectors and vectorised arithmetic"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What happens in R when two vectors of different lengths are added?"
+explanation = "R recycles the shorter vector, which is powerful but a common source of silent bugs."
+options = [
+  { text = "The shorter one is recycled to match the longer", correct = true },
+  { text = "R always raises an error" },
+  { text = "The longer one is truncated to the shorter" },
+  { text = "Only the first element of each is used" },
+]
+
+[[lessons.quiz]]
+prompt = "Indexing in R is:"
+explanation = "R vectors are indexed starting at 1."
+options = [
+  { text = "1-based", correct = true },
+  { text = "0-based" },
+  { text = "Random" },
+  { text = "Only by name, never by position" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you skip missing values in many summary functions?"
+explanation = "Functions like mean() ignore NA only when na.rm = TRUE is set."
+options = [
+  { text = "Pass na.rm = TRUE", correct = true },
+  { text = "Pass skip = TRUE" },
+  { text = "Convert NA to 0 first, always" },
+  { text = "Missing values are skipped automatically" },
+]
+
+[[lessons]]
+title = "Data structures: lists, factors and data frames"
+type = "text"
+duration = "12 min"
+body = "04-data-structures-lists-factors-and-data-frames.md"
+
+[[lessons]]
+title = "Quiz: Data structures: lists, factors and data frames"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which structure can hold elements of different types, including other lists?"
+explanation = "Lists are heterogeneous containers; atomic vectors and matrices hold one type only."
+options = [
+  { text = "A list", correct = true },
+  { text = "An atomic vector" },
+  { text = "A matrix" },
+  { text = "A factor" },
+]
+
+[[lessons.quiz]]
+prompt = "A data frame is best described as:"
+explanation = "Each column can be a different type but all columns share the same length."
+options = [
+  { text = "A list of equal-length columns of possibly different types", correct = true },
+  { text = "A single atomic vector" },
+  { text = "A matrix where every column is the same type" },
+  { text = "A function that returns rows" },
+]
+
+[[lessons.quiz]]
+prompt = "A factor stores a categorical variable as:"
+explanation = "Factors are integer codes with an attached vector of levels."
+options = [
+  { text = "Integer codes plus a set of levels", correct = true },
+  { text = "Raw character strings only" },
+  { text = "Floating-point numbers" },
+  { text = "A nested list of dates" },
+]
+
+[[lessons]]
+title = "Importing and inspecting data"
+type = "text"
+duration = "10 min"
+body = "06-importing-and-inspecting-data.md"
+
+[[lessons]]
+title = "Quiz: Importing and inspecting data"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which function gives a fast import returning a tibble with inferred types?"
+explanation = "read_csv from readr is the fast tidyverse CSV reader producing a tibble."
+options = [
+  { text = "readr::read_csv()", correct = true },
+  { text = "plot()" },
+  { text = "summary()" },
+  { text = "library()" },
+]
+
+[[lessons.quiz]]
+prompt = "A stray 'N/A' string in a numeric column typically causes:"
+explanation = "A non-numeric token coerces the entire column to character, so inspect types early."
+options = [
+  { text = "The whole column to be read as character", correct = true },
+  { text = "The file to fail to open" },
+  { text = "R to delete the column" },
+  { text = "All numbers to round to integers" },
+]
+
+[[lessons.quiz]]
+prompt = "Which call reports the number of missing values per column?"
+explanation = "is.na() flags NA per cell; colSums adds them per column."
+options = [
+  { text = "colSums(is.na(df))", correct = true },
+  { text = "nrow(df)" },
+  { text = "names(df)" },
+  { text = "plot(df)" },
+]
+
+[[lessons]]
+title = "Subsetting, summarising and tabulating"
+type = "text"
+duration = "11 min"
+body = "08-subsetting-summarising-and-tabulating.md"
+
+[[lessons]]
+title = "Quiz: Subsetting, summarising and tabulating"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In base R, df[df$group == 'treat', ] does what?"
+explanation = "A logical condition before the comma selects matching rows."
+options = [
+  { text = "Keeps the rows where group equals 'treat'", correct = true },
+  { text = "Drops the group column" },
+  { text = "Sorts the data by group" },
+  { text = "Renames the group column" },
+]
+
+[[lessons.quiz]]
+prompt = "Which function builds a frequency table of a categorical variable?"
+explanation = "table() counts occurrences of each level."
+options = [
+  { text = "table()", correct = true },
+  { text = "mean()" },
+  { text = "hist()" },
+  { text = "lm()" },
+]
+
+[[lessons.quiz]]
+prompt = "aggregate(expr ~ group, data = d, FUN = mean) computes:"
+explanation = "It applies the function per group defined by the right-hand side of the formula."
+options = [
+  { text = "The mean of expr within each group", correct = true },
+  { text = "The total number of rows" },
+  { text = "A scatter plot of expr vs group" },
+  { text = "The correlation between expr and group" },
+]
+
+[[lessons]]
+title = "A first plot with base graphics"
+type = "text"
+duration = "10 min"
+body = "10-a-first-plot-with-base-graphics.md"
+
+[[lessons]]
+title = "Quiz: A first plot with base graphics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which base function shows the distribution of a single numeric variable?"
+explanation = "A histogram displays the distribution of one numeric variable."
+options = [
+  { text = "hist()", correct = true },
+  { text = "aggregate()" },
+  { text = "table()" },
+  { text = "summary()" },
+]
+
+[[lessons.quiz]]
+prompt = "boxplot(expr ~ group, data = d) is useful for:"
+explanation = "A grouped boxplot compares the distribution of a variable across categories."
+options = [
+  { text = "Comparing the spread of expr across groups", correct = true },
+  { text = "Fitting a regression model" },
+  { text = "Reading a CSV file" },
+  { text = "Joining two tables" },
+]
+
+[[lessons.quiz]]
+prompt = "A scatter of response vs dose often follows which shape for a logistic dose-response?"
+explanation = "Logistic dose-response rises in an S-shape, the basis of EC50 estimation."
+options = [
+  { text = "A sigmoid (S-shaped) curve", correct = true },
+  { text = "A perfectly flat line" },
+  { text = "A vertical line" },
+  { text = "A decreasing straight line through the origin" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which assignment and comment characters does R use?"
+explanation = "R assigns with <- and starts comments with #."
+options = [
+  { text = "<- to assign, # to comment", correct = true },
+  { text = "= to comment, // to assign" },
+  { text = ":= to assign, ; to comment" },
+  { text = "<- to comment, # to assign" },
+]
+
+[[lessons.quiz]]
+prompt = "An atomic vector requires that all elements:"
+explanation = "Atomic vectors are homogeneous; mixed types need a list."
+options = [
+  { text = "Share a single type", correct = true },
+  { text = "Be of different types" },
+  { text = "Be character strings" },
+  { text = "Be missing" },
+]
+
+[[lessons.quiz]]
+prompt = "Which structure anchors most data analysis in R?"
+explanation = "Rows as observations and columns as variables make the data frame central."
+options = [
+  { text = "The data frame (or tibble)", correct = true },
+  { text = "The single scalar" },
+  { text = "The S4 object" },
+  { text = "The environment" },
+]
+
+[[lessons.quiz]]
+prompt = "Before any statistics you should:"
+explanation = "head, str, summary and missing-value checks catch most problems early."
+options = [
+  { text = "Inspect dimensions, types and missing values", correct = true },
+  { text = "Immediately publish results" },
+  { text = "Delete all rows with any value" },
+  { text = "Run a t-test without looking at the data" },
+]
+
+[[lessons.quiz]]
+prompt = "Logical subsetting df[df$x > 2, ] returns:"
+explanation = "A logical vector before the comma filters rows."
+options = [
+  { text = "Rows where x exceeds 2", correct = true },
+  { text = "The mean of x" },
+  { text = "A sorted copy of df" },
+  { text = "Only the x column" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is the recommended habit for understanding data quickly?"
+explanation = "Visualising data exposes structure that single statistics hide."
+options = [
+  { text = "Plot early and often", correct = true },
+  { text = "Avoid plots until the end" },
+  { text = "Trust summary statistics alone" },
+  { text = "Never use histograms" },
+]

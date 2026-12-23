@@ -1,0 +1,467 @@
+title = "Concrete Technology"
+description = "The science and practice of concrete - mix design, fresh and hardened behavior, admixtures, durability, and modern special and low-carbon concretes. Every lesson explains one idea directly, works a real mix-design calculation or formula, and draws the idea as a diagram, grounded in ABNT NBR, ACI and Eurocode practice."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does this course frame concrete?"
+explanation = "Concrete is engineered; strength, durability, cost and carbon trace back to controllable choices - above all the water-cement ratio."
+options = [
+  { text = "As a fixed recipe that cannot be changed" },
+  { text = "As a designed composite whose fresh and hardened behavior you can predict and control through a few key choices", correct = true },
+  { text = "As a purely decorative finish material" },
+  { text = "As a material that only structural engineers ever touch" },
+]
+
+[[lessons.quiz]]
+prompt = "Which single parameter does the course keep returning to as the master control on concrete quality?"
+explanation = "The water-cement (w/c) ratio governs strength, permeability and durability - it is the recurring theme of the whole course."
+options = [
+  { text = "The color of the aggregate" },
+  { text = "The brand printed on the cement bag" },
+  { text = "The water-cement ratio", correct = true },
+  { text = "The time of day the concrete is poured" },
+]
+
+[[lessons]]
+title = "Concrete constituents and cement hydration"
+type = "text"
+duration = "10 min"
+body = "02-concrete-constituents-and-cement-hydration.md"
+
+[[lessons]]
+title = "Quiz: Concrete constituents and cement hydration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which hydration product is the main source of concrete strength?"
+explanation = "C-S-H is the binding gel that glues the composite together; CH keeps the pore solution alkaline but contributes little strength."
+options = [
+  { text = "Calcium hydroxide (CH)" },
+  { text = "Calcium silicate hydrate (C-S-H)", correct = true },
+  { text = "Gypsum" },
+  { text = "Unreacted clinker" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does calcium hydroxide (portlandite) matter even though it adds little strength?"
+explanation = "The alkaline reserve forms a passive film on rebar; losing it (e.g. by carbonation) is what lets reinforcement corrode."
+options = [
+  { text = "It makes the concrete lighter" },
+  { text = "It speeds up drying" },
+  { text = "It keeps the pore water highly alkaline (pH around 13), which passivates and protects the steel reinforcement", correct = true },
+  { text = "It gives concrete its gray color" },
+]
+
+[[lessons.quiz]]
+prompt = "Cement hydration is best described as..."
+explanation = "Hydration is chemistry, not drying - which is exactly why curing (keeping it moist) is essential."
+options = [
+  { text = "simply the water evaporating and the mix drying out" },
+  { text = "an exothermic chemical reaction between cement and water that needs moisture and time to complete", correct = true },
+  { text = "a purely physical stacking of aggregate particles" },
+  { text = "a reaction that stops the moment mixing ends" },
+]
+
+[[lessons]]
+title = "Mix design - water-cement ratio and proportioning"
+type = "text"
+duration = "12 min"
+body = "04-mix-design-water-cement-ratio-and-proportioning.md"
+
+[[lessons]]
+title = "Quiz: Mix design - water-cement ratio and proportioning"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to Abrams' law, the compressive strength of workable concrete depends primarily on..."
+explanation = "Lower w/c means fewer capillary pores, so higher strength and lower permeability - the central law of mix design."
+options = [
+  { text = "the brand of cement" },
+  { text = "the water-cement ratio", correct = true },
+  { text = "the color of the sand" },
+  { text = "the ambient humidity on delivery day" },
+]
+
+[[lessons.quiz]]
+prompt = "Why design for a mean strength f_cm above the characteristic f_ck?"
+explanation = "Production varies; targeting the mean above f_ck by 1.65 standard deviations gives the required 95% confidence on f_ck."
+options = [
+  { text = "To waste cement on purpose" },
+  { text = "To account for the natural scatter of concrete production, so the characteristic value is still met (f_cm = f_ck + 1.65 s)", correct = true },
+  { text = "Because codes forbid using f_ck directly" },
+  { text = "To make the concrete cure faster" },
+]
+
+[[lessons.quiz]]
+prompt = "If the strength curve allows w/c = 0.55 but the durability exposure class caps it at 0.45, what w/c do you use?"
+explanation = "You always take the lower w/c - both strength and durability must be satisfied, so the more demanding limit wins."
+options = [
+  { text = "0.55, because strength governs" },
+  { text = "0.50, the average of the two" },
+  { text = "0.45, the stricter (lower) of the two limits", correct = true },
+  { text = "Any value, w/c does not matter here" },
+]
+
+[[lessons]]
+title = "Fresh concrete - workability, slump and placing"
+type = "text"
+duration = "10 min"
+body = "06-fresh-concrete-workability-slump-and-placing.md"
+
+[[lessons]]
+title = "Quiz: Fresh concrete - workability, slump and placing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the slump test measure?"
+explanation = "Slump is a quick field index of consistency; it does not measure strength, though a sudden slump change can signal a problem."
+options = [
+  { text = "The compressive strength of hardened concrete" },
+  { text = "The consistency/workability of fresh concrete - how far it slumps down from a standard cone", correct = true },
+  { text = "The chloride content of the mix" },
+  { text = "The final set time" },
+]
+
+[[lessons.quiz]]
+prompt = "A truck arrives too stiff to place. What is the correct fix?"
+explanation = "Adding water raises w/c and permanently cuts strength and durability; a superplasticizer gives flow at the same w/c."
+options = [
+  { text = "Add water from the site hose until it flows" },
+  { text = "Re-dose with a water-reducer/superplasticizer, which adds flowability without raising the w/c ratio", correct = true },
+  { text = "Place it stiff and hope vibration is enough" },
+  { text = "Add extra cement powder on top" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is proper compaction (vibration) important for fresh concrete?"
+explanation = "Entrapped air is a defect; vibration consolidates the concrete, but over-vibration causes segregation."
+options = [
+  { text = "It speeds up hydration chemically" },
+  { text = "It changes the cement type" },
+  { text = "It removes entrapped air voids - each ~1% of trapped air can cost roughly 5% of strength", correct = true },
+  { text = "It is only cosmetic and has no effect on strength" },
+]
+
+[[lessons]]
+title = "Hardened concrete and compressive strength"
+type = "text"
+duration = "11 min"
+body = "08-hardened-concrete-and-compressive-strength.md"
+
+[[lessons]]
+title = "Quiz: Hardened concrete and compressive strength"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the characteristic compressive strength f_ck represent?"
+explanation = "f_ck is a lower characteristic (5% fractile) value - that is why the mix is designed for a higher mean f_cm."
+options = [
+  { text = "The average of all test results" },
+  { text = "The strength below which no more than 5% of results are expected to fall", correct = true },
+  { text = "The single highest result recorded" },
+  { text = "The tensile strength of the concrete" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is concrete almost always used together with steel reinforcement?"
+explanation = "Concrete handles compression well but cracks under tension; rebar carries the tension in beams, slabs and columns."
+options = [
+  { text = "Steel makes the concrete cheaper" },
+  { text = "Concrete is weak in tension (about ten times weaker than in compression), so steel carries the tensile forces", correct = true },
+  { text = "Steel speeds up hydration" },
+  { text = "It is only for decorative reasons" },
+]
+
+[[lessons.quiz]]
+prompt = "A 150 mm diameter cylinder fails at 636 kN. Its compressive strength is closest to..."
+explanation = "A = pi/4 x 150^2 = 17671 mm^2; fc = 636000 N / 17671 mm^2 ~ 36 MPa."
+options = [
+  { text = "about 4 MPa" },
+  { text = "about 18 MPa" },
+  { text = "about 36 MPa", correct = true },
+  { text = "about 90 MPa" },
+]
+
+[[lessons]]
+title = "Admixtures and mineral additions"
+type = "text"
+duration = "11 min"
+body = "10-admixtures-and-mineral-additions.md"
+
+[[lessons]]
+title = "Quiz: Admixtures and mineral additions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the primary benefit of a superplasticizer (high-range water reducer)?"
+explanation = "Superplasticizers decouple flow from water content - the key to self-compacting and high-performance concrete."
+options = [
+  { text = "It replaces the cement entirely" },
+  { text = "It disperses cement particles so you get workability at a lower w/c (more strength) or high flow at the same w/c", correct = true },
+  { text = "It colors the concrete" },
+  { text = "It permanently stops hydration" },
+]
+
+[[lessons.quiz]]
+prompt = "How do pozzolanic SCMs like fly ash or silica fume improve concrete?"
+explanation = "The pozzolanic reaction consumes the weak, soluble CH and produces more strength gel - and replacing clinker cuts CO2."
+options = [
+  { text = "By evaporating faster" },
+  { text = "They react with the calcium hydroxide (CH) from hydration to form additional C-S-H, giving denser, less permeable concrete", correct = true },
+  { text = "By adding chloride to speed setting" },
+  { text = "By increasing the w/c ratio" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should chloride-based accelerators be avoided in reinforced concrete?"
+explanation = "Chlorides break down the passive film on rebar; non-chloride accelerators are used where reinforcement is present."
+options = [
+  { text = "They make concrete too strong" },
+  { text = "They slow setting too much" },
+  { text = "Chlorides promote corrosion of the steel reinforcement", correct = true },
+  { text = "They have no effect and are simply a waste" },
+]
+
+[[lessons]]
+title = "Durability, shrinkage and creep"
+type = "text"
+duration = "12 min"
+body = "12-durability-shrinkage-and-creep.md"
+
+[[lessons]]
+title = "Quiz: Durability, shrinkage and creep"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the front-line defense against most durability problems?"
+explanation = "Durability is a transport problem; a dense, low-permeability, well-cured cover keeps water and ions out."
+options = [
+  { text = "A high w/c ratio for easy placing" },
+  { text = "A low w/c dense paste, adequate cover over the rebar, and good curing - so aggressive agents cannot penetrate", correct = true },
+  { text = "Painting the surface a light color" },
+  { text = "Using the maximum possible aggregate size" },
+]
+
+[[lessons.quiz]]
+prompt = "How does carbonation lead to reinforcement corrosion?"
+explanation = "Carbonation consumes the alkaline reserve; without high pH the rebar depassivates - which is why cover depth is a durability design value."
+options = [
+  { text = "It makes the concrete lighter" },
+  { text = "CO2 reacts with calcium hydroxide, lowering the pH; when the carbonation front reaches the steel, its passive film breaks and it corrodes", correct = true },
+  { text = "It adds chlorides to the mix" },
+  { text = "It increases the concrete's compressive strength" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between shrinkage and creep?"
+explanation = "Drying shrinkage happens regardless of load; creep is the slow strain that grows while a load is held - both cause cracking and deflection."
+options = [
+  { text = "They are the same phenomenon" },
+  { text = "Shrinkage is volume loss mainly from water leaving (even unloaded); creep is time-dependent strain under sustained load", correct = true },
+  { text = "Shrinkage only happens under load; creep only when unloaded" },
+  { text = "Both only occur during the first hour after mixing" },
+]
+
+[[lessons]]
+title = "Special concretes - self-compacting, high-performance, fiber-reinforced"
+type = "text"
+duration = "11 min"
+body = "14-special-concretes-self-compacting-high-performance-fiber-rei.md"
+
+[[lessons]]
+title = "Quiz: Special concretes - self-compacting, high-performance, fiber-reinforced"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What defines self-compacting concrete (SCC)?"
+explanation = "SCC balances high fluidity (superplasticizer) with cohesion; it is accepted by the slump-flow test, not the slump cone."
+options = [
+  { text = "It sets in under one minute" },
+  { text = "It flows and consolidates under its own weight without vibration, while resisting segregation", correct = true },
+  { text = "It contains no cement" },
+  { text = "It can only be used underwater" },
+]
+
+[[lessons.quiz]]
+prompt = "What combination typically produces high-performance/high-strength concrete?"
+explanation = "Very low w/c (0.20-0.35) plus silica fume fills the finest pores and strengthens the paste-aggregate transition zone."
+options = [
+  { text = "A high w/c ratio and coarse aggregate only" },
+  { text = "A very low w/c ratio, a strong superplasticizer, and silica fume to densify the paste and interface", correct = true },
+  { text = "Extra mixing water and no admixtures" },
+  { text = "Air entrainment as the main ingredient" },
+]
+
+[[lessons.quiz]]
+prompt = "What do fibers mainly contribute to fiber-reinforced concrete?"
+explanation = "Fibers do not add much strength; they hold cracks together, adding toughness - valuable in slabs, shotcrete and precast."
+options = [
+  { text = "A large increase in compressive strength" },
+  { text = "Faster hydration" },
+  { text = "Post-crack toughness, ductility and crack control - they bridge cracks rather than raising raw strength", correct = true },
+  { text = "A lower cement cost only" },
+]
+
+[[lessons]]
+title = "Low-carbon and sustainable concrete"
+type = "text"
+duration = "11 min"
+body = "16-low-carbon-and-sustainable-concrete.md"
+
+[[lessons]]
+title = "Quiz: Low-carbon and sustainable concrete"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Where does most of concrete's CO2 footprint come from?"
+explanation = "About 60% of cement CO2 is process emissions from CaCO3 -> CaO + CO2; clinker is the hotspot, so reducing it is the main lever."
+options = [
+  { text = "The mixing water" },
+  { text = "The aggregates" },
+  { text = "The clinker in cement - largely process CO2 from calcining limestone plus the fuel to fire the kiln", correct = true },
+  { text = "The steel formwork" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the single biggest near-term strategy to cut concrete's carbon?"
+explanation = "SCMs and blended cements like LC3 replace clinker with lower-carbon, often performance-improving materials - the biggest lever today."
+options = [
+  { text = "Adding more mixing water" },
+  { text = "Clinker substitution - replacing part of the clinker with SCMs such as fly ash, slag or calcined clay (e.g. LC3)", correct = true },
+  { text = "Using a darker cement color" },
+  { text = "Increasing the w/c ratio to use less cement" },
+]
+
+[[lessons.quiz]]
+prompt = "Why report embodied carbon per MPa of strength, not just per cubic meter?"
+explanation = "Normalizing GWP by f_ck credits mixes that achieve the required performance with less carbon - a fairer functional comparison."
+options = [
+  { text = "Because volume is impossible to measure" },
+  { text = "It rewards strength-efficient mixes - a higher-strength low-carbon concrete may deliver the same capacity with less material", correct = true },
+  { text = "Because codes forbid per-cubic-meter reporting" },
+  { text = "It has no engineering meaning" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "Which hydration product gives concrete its strength?"
+explanation = "C-S-H is the binding gel; CH provides the alkaline reserve that protects steel but little strength."
+options = [
+  { text = "Calcium hydroxide (CH)" },
+  { text = "Calcium silicate hydrate (C-S-H)", correct = true },
+  { text = "Gypsum" },
+  { text = "Ettringite only" },
+]
+
+[[lessons.quiz]]
+prompt = "Abrams' law says that, for workable concrete, compressive strength depends mainly on..."
+explanation = "Lower w/c -> fewer capillary pores -> higher strength and lower permeability."
+options = [
+  { text = "the cement brand" },
+  { text = "the water-cement ratio", correct = true },
+  { text = "the ambient temperature at delivery" },
+  { text = "the shape of the formwork" },
+]
+
+[[lessons.quiz]]
+prompt = "You design for f_ck = 25 MPa with a standard deviation s = 4 MPa. The target mean strength f_cm is about..."
+explanation = "f_cm = f_ck + 1.65 s = 25 + 1.65 x 4 = 31.6 MPa."
+options = [
+  { text = "about 25 MPa" },
+  { text = "about 31.6 MPa", correct = true },
+  { text = "about 20 MPa" },
+  { text = "about 50 MPa" },
+]
+
+[[lessons.quiz]]
+prompt = "A truck of concrete is too stiff to place well. The correct action is to..."
+explanation = "Adding water raises w/c and destroys strength and durability; a water-reducer restores workability at the same w/c."
+options = [
+  { text = "add water from the hose to loosen it" },
+  { text = "re-dose with a superplasticizer, gaining flow without raising the w/c ratio", correct = true },
+  { text = "place it as is and skip vibration" },
+  { text = "add dry cement on top" },
+]
+
+[[lessons.quiz]]
+prompt = "Concrete is typically combined with steel reinforcement because concrete is..."
+explanation = "Concrete is strong in compression but about ten times weaker in tension; rebar takes the tension."
+options = [
+  { text = "weak in compression" },
+  { text = "weak in tension, while steel carries the tensile forces", correct = true },
+  { text = "unable to resist any load alone" },
+  { text = "too light without steel" },
+]
+
+[[lessons.quiz]]
+prompt = "How do pozzolanic SCMs (fly ash, silica fume) improve concrete?"
+explanation = "The pozzolanic reaction consumes weak CH and makes more strength gel - and replacing clinker lowers CO2."
+options = [
+  { text = "They evaporate faster than water" },
+  { text = "They react with calcium hydroxide to form extra C-S-H, giving a denser, less permeable, more durable paste", correct = true },
+  { text = "They raise the w/c ratio" },
+  { text = "They add chlorides to accelerate setting" },
+]
+
+[[lessons.quiz]]
+prompt = "Which best explains why adequate cover over the rebar is a durability requirement?"
+explanation = "Carbonation depth grows as x = k*sqrt(t); the cover is sized so the front stays short of the rebar over the service life."
+options = [
+  { text = "It makes the concrete cheaper" },
+  { text = "The cover must be deep enough that the carbonation (and chloride) front does not reach the steel within the design life", correct = true },
+  { text = "Cover has no effect on corrosion" },
+  { text = "It only affects the concrete color" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the key difference between shrinkage and creep?"
+explanation = "Drying shrinkage happens regardless of load; creep is time-dependent strain under a held load - both drive cracking and deflection."
+options = [
+  { text = "They are identical" },
+  { text = "Shrinkage is volume change mainly from water loss even when unloaded; creep is strain that grows under sustained load", correct = true },
+  { text = "Shrinkage needs load; creep needs no load" },
+  { text = "Both finish within one hour of casting" },
+]
+
+[[lessons.quiz]]
+prompt = "Self-compacting concrete (SCC) is accepted in the field using which test?"
+explanation = "SCC flows under its own weight; its consistency is measured by the spread diameter (slump-flow), often with T500 and the J-ring."
+options = [
+  { text = "The standard slump cone height" },
+  { text = "The slump-flow (spread diameter) test", correct = true },
+  { text = "The 28-day cylinder crush only" },
+  { text = "The carbonation depth test" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the single biggest near-term lever to reduce concrete's carbon footprint?"
+explanation = "Clinker is the CO2 hotspot, so replacing it with lower-carbon SCMs is the main lever - judged by embodied carbon per m3 and per MPa."
+options = [
+  { text = "Using more mixing water" },
+  { text = "Substituting clinker with SCMs and blended cements such as LC3 (limestone calcined clay), while optimizing the mix", correct = true },
+  { text = "Increasing the w/c ratio" },
+  { text = "Painting structures white" },
+]

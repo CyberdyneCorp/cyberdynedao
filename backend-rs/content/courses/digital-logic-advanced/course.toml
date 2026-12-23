@@ -1,0 +1,304 @@
+title = "Digital Logic — Advanced: Datapaths, RTL & Verification"
+description = "Build real hardware: arithmetic datapaths and pipelining, advanced SystemVerilog/VHDL (parameters, interfaces, packages, generate), memories and FIFOs, modern CocoTB verification (constrained-random, scoreboards, coverage), and the FPGA/ASIC synthesis flow - with use cases that tie it together."
+level = "Advanced"
+
+[[lessons]]
+title = "Datapaths & arithmetic"
+type = "text"
+duration = "12 min"
+body = "00-datapaths-arithmetic.md"
+
+[[lessons]]
+title = "Quiz: Datapaths & arithmetic"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the role of the datapath versus the control path?"
+explanation = "A datapath has adders, multipliers, ALUs and registers; the FSM control path tells it what to do when."
+options = [
+  { text = "The datapath moves and transforms data while an FSM control path says when", correct = true },
+  { text = "The datapath decides timing while the control path holds the registers" },
+  { text = "The control path performs the arithmetic and the datapath sequences it" },
+  { text = "They are two names for the same combinational block" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a ripple-carry adder get slower as the width N grows?"
+explanation = "In a ripple-carry adder the carry propagates serially through every full adder, so delay scales with N."
+options = [
+  { text = "The carry must ripple through all N stages so delay grows with N", correct = true },
+  { text = "Each stage needs an extra clock cycle to settle" },
+  { text = "The generate and propagate signals are computed in parallel" },
+  { text = "Wider operands need more registers in the control path" },
+]
+
+[[lessons.quiz]]
+prompt = "In a pipelined multiplier, what improves when you split the path with registers?"
+explanation = "Pipelining keeps the same nanosecond latency but lets you clock faster and get a result every cycle."
+options = [
+  { text = "Throughput: a result every cycle once the pipe is full, at a faster clock", correct = true },
+  { text = "Latency in nanoseconds drops to zero" },
+  { text = "Area shrinks because fewer gates are needed" },
+  { text = "The carry-lookahead logic is no longer required" },
+]
+
+[[lessons]]
+title = "Advanced SystemVerilog & VHDL"
+type = "text"
+duration = "13 min"
+body = "02-advanced-systemverilog-vhdl.md"
+
+[[lessons]]
+title = "Quiz: Advanced SystemVerilog & VHDL"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which pair are the compile-time constant features in SystemVerilog and VHDL?"
+explanation = "SystemVerilog uses parameter and VHDL uses generic for compile-time constants."
+options = [
+  { text = "parameter in SystemVerilog and generic in VHDL", correct = true },
+  { text = "interface in SystemVerilog and record in VHDL" },
+  { text = "package in SystemVerilog and generate in VHDL" },
+  { text = "struct in SystemVerilog and array in VHDL" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes a SystemVerilog interface a standout feature?"
+explanation = "Interfaces (with modports) bundle data, valid, ready and more into a single connection."
+options = [
+  { text = "It bundles a whole bus into one connection, cutting port lists to one", correct = true },
+  { text = "It runs only in simulation and is stripped before synthesis" },
+  { text = "It replaces the need for any package definitions" },
+  { text = "It computes carries in parallel like a lookahead adder" },
+]
+
+[[lessons.quiz]]
+prompt = "Which construct is simulation-only and NOT part of the synthesizable subset?"
+explanation = "always_comb, always_ff, generate and parameters synthesize; initial, #delays, class and fork/join are sim-only."
+options = [
+  { text = "initial blocks with #delays and fork/join", correct = true },
+  { text = "always_comb combinational logic" },
+  { text = "always_ff sequential logic" },
+  { text = "generate loops with parameters" },
+]
+
+[[lessons]]
+title = "Memories, FIFOs & LFSRs"
+type = "text"
+duration = "12 min"
+body = "04-memories-fifos-lfsrs.md"
+
+[[lessons]]
+title = "Quiz: Memories, FIFOs & LFSRs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do you get block RAM on an FPGA or ASIC in your HDL?"
+explanation = "You write a memory template (e.g. a registered read) and the synthesizer infers block RAM."
+options = [
+  { text = "Write a memory pattern the tool recognizes and it infers block RAM", correct = true },
+  { text = "Instantiate the RAM primitive by its vendor name directly" },
+  { text = "Use an initial block to preload the memory contents" },
+  { text = "Declare the array inside an interface so it is bundled" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the standard safe way to move a bus across clock domains?"
+explanation = "An async FIFO with Gray-coded pointers is the bus-level answer for crossing clock domains safely."
+options = [
+  { text = "An asynchronous FIFO with Gray-coded pointers through synchronizers", correct = true },
+  { text = "A single flip-flop on each bus bit" },
+  { text = "A ripple-carry adder between the two domains" },
+  { text = "A combinational read from block RAM" },
+]
+
+[[lessons.quiz]]
+prompt = "What property does a maximal-length LFSR have?"
+explanation = "A maximal-length LFSR with correct taps visits every nonzero state, useful for pseudo-random patterns and CRCs."
+options = [
+  { text = "With the right taps it cycles through all 2^n - 1 nonzero states", correct = true },
+  { text = "It cycles through all 2^n states including zero" },
+  { text = "It generates true random numbers from thermal noise" },
+  { text = "It infers a block RAM instead of flip-flops" },
+]
+
+[[lessons]]
+title = "Advanced verification with CocoTB"
+type = "text"
+duration = "13 min"
+body = "06-advanced-verification-with-cocotb.md"
+
+[[lessons]]
+title = "Quiz: Advanced verification with CocoTB"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the modern alternative to directed tests that miss corner cases?"
+explanation = "Modern verification uses constrained-random stimulus, scoreboards and coverage instead of only directed tests."
+options = [
+  { text = "Constrained-random stimulus with self-checking scoreboards and coverage", correct = true },
+  { text = "Running the same fixed vectors more times" },
+  { text = "Manually reading the waveform after each run" },
+  { text = "Synthesizing the design and checking timing" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a reference model (scoreboard) in CocoTB?"
+explanation = "The reference model computes the golden answer independently; a gap between it and the DUT is a bug."
+options = [
+  { text = "Compute the expected result independently and compare to the DUT", correct = true },
+  { text = "Track which input ops were actually exercised" },
+  { text = "Drive random values onto the bus protocol" },
+  { text = "Map the RTL onto the target primitives" },
+]
+
+[[lessons.quiz]]
+prompt = "CocoTB's Python verification methodology mirrors which SystemVerilog approach?"
+explanation = "CocoTB mirrors UVM (drivers, monitors, scoreboards, coverage) but in Python."
+options = [
+  { text = "UVM, the SystemVerilog verification methodology", correct = true },
+  { text = "The synthesizable subset of SystemVerilog" },
+  { text = "The generate construct for repeated hardware" },
+  { text = "Static timing analysis of the critical path" },
+]
+
+[[lessons]]
+title = "FPGA vs. ASIC & the synthesis flow"
+type = "text"
+duration = "11 min"
+body = "08-fpga-vs-asic-the-synthesis-flow.md"
+
+[[lessons]]
+title = "Quiz: FPGA vs. ASIC & the synthesis flow"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes an FPGA from an ASIC?"
+explanation = "FPGAs are reconfigurable (LUTs, FFs, DSPs, block RAM); ASICs are custom silicon with high up-front cost."
+options = [
+  { text = "An FPGA is a reconfigurable chip while an ASIC is custom-fabricated silicon", correct = true },
+  { text = "An FPGA has huge up-front mask cost while an ASIC reprograms in minutes" },
+  { text = "An ASIC is reconfigurable while an FPGA needs a fab spin" },
+  { text = "Both are reprogrammed by editing the RTL at runtime" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct order of the RTL-to-hardware flow?"
+explanation = "The flow is synthesis to a gate netlist, then place and route, then static timing analysis, then the bitstream or layout."
+options = [
+  { text = "Synthesis, then place and route, then timing analysis, then bitstream or layout", correct = true },
+  { text = "Place and route, then synthesis, then bitstream, then timing analysis" },
+  { text = "Timing analysis, then synthesis, then place and route, then layout" },
+  { text = "Synthesis, then timing analysis, then bitstream, then place and route" },
+]
+
+[[lessons.quiz]]
+prompt = "What does static timing analysis check for every register-to-register path?"
+explanation = "STA checks the setup equation Tclk >= tcq + tlogic + tsu over real wire delays and reports the worst (critical) path."
+options = [
+  { text = "That Tclk is at least tcq plus tlogic plus tsu, reporting the critical path", correct = true },
+  { text = "That the design infers block RAM correctly" },
+  { text = "That the random coverage hit every op" },
+  { text = "That the FIFO pointers are Gray coded" },
+]
+
+[[lessons]]
+title = "Applications & the throughline"
+type = "text"
+duration = "10 min"
+body = "10-applications-the-throughline.md"
+
+[[lessons]]
+title = "Quiz: Applications & the throughline"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How are processors like CPUs and GPUs described in hardware terms?"
+explanation = "CPUs, GPUs and microcontrollers are datapaths (ALUs, register files, pipelines) steered by FSMs."
+options = [
+  { text = "Datapaths such as ALUs, register files and pipelines steered by FSMs", correct = true },
+  { text = "Pure combinational logic with no memory or control" },
+  { text = "Only constrained-random testbenches in CocoTB" },
+  { text = "Asynchronous FIFOs with no datapath" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is true about SystemVerilog versus VHDL in the real world?"
+explanation = "SystemVerilog leads US semiconductors and verification; VHDL is strong in Europe, defense and aerospace for its strict typing."
+options = [
+  { text = "SystemVerilog dominates US semiconductors and verification while VHDL is strong in Europe and aerospace", correct = true },
+  { text = "VHDL has unmatched testbench features and dominates verification" },
+  { text = "Only one of them is still used in industry today" },
+  { text = "Neither can be verified using CocoTB or Python" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the throughline of digital design according to the lesson?"
+explanation = "The discipline is the same set of ideas: combinational logic, memory, clocking, FSMs, datapaths and verification."
+options = [
+  { text = "Gates make combinational logic, flip-flops add memory, FSMs add control, datapaths do the work, and verification proves it", correct = true },
+  { text = "Every design must be hand-drawn at the gate level" },
+  { text = "Simulation passing always guarantees the chip works" },
+  { text = "Verification can be skipped once synthesis succeeds" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which adder computes carries in parallel using generate and propagate signals?"
+explanation = "A carry-lookahead adder uses gi (generate) and pi (propagate) to compute carries in parallel."
+options = [
+  { text = "Carry-lookahead adder", correct = true },
+  { text = "Ripple-carry adder" },
+  { text = "Linear-feedback shift register" },
+  { text = "Asynchronous FIFO" },
+]
+
+[[lessons.quiz]]
+prompt = "Pipelining a long combinational path primarily improves which metric?"
+explanation = "Pipelining raises throughput and clock rate while keeping nanosecond latency roughly the same."
+options = [
+  { text = "Throughput, by allowing a faster clock and a result every cycle", correct = true },
+  { text = "Latency in nanoseconds, which drops to zero" },
+  { text = "Area, by removing all registers" },
+  { text = "Code coverage in the testbench" },
+]
+
+[[lessons.quiz]]
+prompt = "Which feature is part of the synthesizable subset rather than simulation-only?"
+explanation = "generate, parameters, always_comb and always_ff synthesize; class, dynamic arrays, fork/join and initial are sim-only."
+options = [
+  { text = "generate loops with parameters", correct = true },
+  { text = "fork/join" },
+  { text = "class and dynamic arrays" },
+  { text = "initial blocks with #delays" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is an asynchronous FIFO with Gray-coded pointers used between clock domains?"
+explanation = "Gray-coded pointers through synchronizers make the async FIFO the safe bus-level clock-domain crossing."
+options = [
+  { text = "It safely moves a bus across clock domains through synchronizers", correct = true },
+  { text = "It infers a faster block RAM than a single-port memory" },
+  { text = "It computes the critical path during timing analysis" },
+  { text = "It replaces the reference model in a scoreboard" },
+]
+
+[[lessons.quiz]]
+prompt = "A design passes CocoTB but fails at the target clock. What does this illustrate?"
+explanation = "A design can pass simulation yet fail static timing analysis; timing closure means fixing the critical path."
+options = [
+  { text = "It simulates is not it works; you must read the timing report and fix the critical path", correct = true },
+  { text = "Constrained-random stimulus was not used" },
+  { text = "The reference model had a coverage hole" },
+  { text = "The FIFO pointers were not Gray coded" },
+]

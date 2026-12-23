@@ -1,0 +1,273 @@
+title = "Mechanical Vibrations — Basics"
+description = "Build physical intuition for oscillation: the spring-mass-damper model, natural frequency, simple harmonic motion, free response and the meaning of damping. Lots of plots and worked numbers, minimal heavy math."
+level = "Beginner"
+
+[[lessons]]
+title = "What vibration is and why it matters"
+type = "text"
+duration = "10 min"
+body = "00-what-vibration-is-and-why-it-matters.md"
+
+[[lessons]]
+title = "Quiz: What vibration is and why it matters"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which three physical ingredients let a system vibrate?"
+explanation = "Mass stores kinetic energy, stiffness stores potential energy, and damping removes energy."
+options = [
+  { text = "Inertia, elasticity, and energy dissipation", correct = true },
+  { text = "Friction, gravity, and pressure" },
+  { text = "Voltage, current, and resistance" },
+  { text = "Temperature, volume, and entropy" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a degree of freedom (DOF) count?"
+explanation = "DOF count equals the number of independent coordinates, and it sets the number of natural frequencies."
+options = [
+  { text = "Independent coordinates needed to describe the configuration", correct = true },
+  { text = "The number of springs in a system" },
+  { text = "The amount of damping present" },
+  { text = "The total mass of the system" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do engineers usually want to reduce vibration?"
+explanation = "Cyclic stress fatigues materials, and oscillation causes noise and precision loss."
+options = [
+  { text = "Oscillating stress drives fatigue, noise, and loss of precision", correct = true },
+  { text = "Vibration always increases efficiency" },
+  { text = "Vibration adds mass to a structure" },
+  { text = "Vibration is required for static equilibrium" },
+]
+
+[[lessons]]
+title = "The spring-mass-damper model"
+type = "text"
+duration = "12 min"
+body = "02-the-spring-mass-damper-model.md"
+
+[[lessons]]
+title = "Quiz: The spring-mass-damper model"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the equation of motion of a forced single-DOF spring-mass-damper?"
+explanation = "Newton's law gives inertia m x'', viscous damping c x', and spring force k x balancing F(t)."
+options = [
+  { text = "m x'' + c x' + k x = F(t)", correct = true },
+  { text = "m x'' + k x' + c x = F(t)" },
+  { text = "c x'' + m x' + k x = F(t)" },
+  { text = "m x' + c x + k = F(t)" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the undamped natural frequency defined?"
+explanation = "Dividing the EOM by m gives omega_n = sqrt(k/m)."
+options = [
+  { text = "omega_n = sqrt(k/m)", correct = true },
+  { text = "omega_n = sqrt(m/k)" },
+  { text = "omega_n = k/m" },
+  { text = "omega_n = c/(2 m)" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the damping ratio zeta?"
+explanation = "Zeta is dimensionless, comparing actual damping c to critical damping 2 sqrt(k m)."
+options = [
+  { text = "zeta = c / (2 sqrt(k m))", correct = true },
+  { text = "zeta = c / (k m)" },
+  { text = "zeta = 2 sqrt(k m) / c" },
+  { text = "zeta = k / (2 m)" },
+]
+
+[[lessons]]
+title = "Free vibration and simple harmonic motion"
+type = "text"
+duration = "12 min"
+body = "04-free-vibration-and-simple-harmonic-motion.md"
+
+[[lessons]]
+title = "Quiz: Free vibration and simple harmonic motion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In undamped free vibration, the oscillation frequency depends on what?"
+explanation = "For SHM the frequency omega_n = sqrt(k/m) is independent of amplitude."
+options = [
+  { text = "Only m and k, not the amplitude", correct = true },
+  { text = "The initial amplitude only" },
+  { text = "The damping coefficient c" },
+  { text = "The applied force magnitude" },
+]
+
+[[lessons.quiz]]
+prompt = "For m = 0.5 kg and k = 200 N/m, the natural frequency is about?"
+explanation = "omega_n = sqrt(200/0.5) = 20 rad/s, so f_n = 20/(2 pi) ~ 3.18 Hz."
+options = [
+  { text = "About 3.2 Hz", correct = true },
+  { text = "About 20 Hz" },
+  { text = "About 0.3 Hz" },
+  { text = "About 64 Hz" },
+]
+
+[[lessons.quiz]]
+prompt = "In undamped SHM, the total mechanical energy does what?"
+explanation = "With no damping nothing dissipates energy, so the total stays constant."
+options = [
+  { text = "Stays constant, sloshing between kinetic and potential", correct = true },
+  { text = "Decays exponentially" },
+  { text = "Grows without bound" },
+  { text = "Is entirely dissipated each cycle" },
+]
+
+[[lessons]]
+title = "Damping and the decay of free vibration"
+type = "text"
+duration = "12 min"
+body = "06-damping-and-the-decay-of-free-vibration.md"
+
+[[lessons]]
+title = "Quiz: Damping and the decay of free vibration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which damping condition gives oscillation inside a decaying envelope?"
+explanation = "Underdamped systems oscillate at omega_d inside an exp(-zeta omega_n t) envelope."
+options = [
+  { text = "Underdamped, 0 < zeta < 1", correct = true },
+  { text = "Critically damped, zeta = 1" },
+  { text = "Overdamped, zeta > 1" },
+  { text = "Undamped, zeta = 0" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the damped natural frequency omega_d?"
+explanation = "Damping lowers the oscillation frequency by the factor sqrt(1 - zeta^2)."
+options = [
+  { text = "omega_d = omega_n sqrt(1 - zeta^2)", correct = true },
+  { text = "omega_d = omega_n sqrt(1 + zeta^2)" },
+  { text = "omega_d = omega_n / zeta" },
+  { text = "omega_d = omega_n (1 - zeta)" },
+]
+
+[[lessons.quiz]]
+prompt = "The logarithmic decrement is measured from what?"
+explanation = "delta = ln(x_i / x_{i+1}) reads off successive peaks and yields zeta."
+options = [
+  { text = "The ratio of successive peak amplitudes in a ring-down", correct = true },
+  { text = "The steady-state forced amplitude" },
+  { text = "The applied force frequency" },
+  { text = "The static deflection under gravity" },
+]
+
+[[lessons]]
+title = "Forced vibration and resonance, intuitively"
+type = "text"
+duration = "11 min"
+body = "08-forced-vibration-and-resonance-intuitively.md"
+
+[[lessons]]
+title = "Quiz: Forced vibration and resonance, intuitively"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "At steady state, a harmonically forced system oscillates at which frequency?"
+explanation = "After transients decay the response is at the drive frequency, not omega_n."
+options = [
+  { text = "The driving frequency omega", correct = true },
+  { text = "Its own natural frequency omega_n" },
+  { text = "The damped frequency omega_d" },
+  { text = "Zero frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Resonance occurs when the frequency ratio r = omega/omega_n is approximately?"
+explanation = "When r ~ 1 the force pushes in step with the motion and amplitude balloons."
+options = [
+  { text = "Near 1", correct = true },
+  { text = "Near 0" },
+  { text = "Much greater than 10" },
+  { text = "Exactly 0.5" },
+]
+
+[[lessons.quiz]]
+prompt = "At resonance, what keeps the amplitude finite?"
+explanation = "Only damping limits the peak; at r = 1 amplification is roughly 1/(2 zeta)."
+options = [
+  { text = "Damping", correct = true },
+  { text = "Increasing the stiffness" },
+  { text = "Increasing the mass" },
+  { text = "Removing the force" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which single equation models a forced single-DOF system?"
+explanation = "Inertia, damping, and stiffness terms balance the applied force."
+options = [
+  { text = "m x'' + c x' + k x = F(t)", correct = true },
+  { text = "k x'' + c x' + m x = F(t)" },
+  { text = "m x' + c x = F(t)" },
+  { text = "x'' + x = 0 always" },
+]
+
+[[lessons.quiz]]
+prompt = "Natural frequency omega_n equals?"
+explanation = "omega_n = sqrt(k/m); higher stiffness or lower mass raises it."
+options = [
+  { text = "sqrt(k/m)", correct = true },
+  { text = "sqrt(m/k)" },
+  { text = "c/(2 m)" },
+  { text = "k m" },
+]
+
+[[lessons.quiz]]
+prompt = "A damping ratio of zeta = 1 corresponds to which case?"
+explanation = "zeta = 1 returns to equilibrium fastest without oscillating."
+options = [
+  { text = "Critically damped: fastest return with no overshoot", correct = true },
+  { text = "Underdamped with many oscillations" },
+  { text = "Undamped, never decaying" },
+  { text = "Resonant amplification" },
+]
+
+[[lessons.quiz]]
+prompt = "In undamped SHM, what is true about the period?"
+explanation = "SHM is isochronous: frequency depends only on m and k."
+options = [
+  { text = "It is independent of amplitude", correct = true },
+  { text = "It doubles when amplitude doubles" },
+  { text = "It depends on the initial velocity only" },
+  { text = "It depends on the damping c" },
+]
+
+[[lessons.quiz]]
+prompt = "Vibration isolation and resonance avoidance matter mainly because?"
+explanation = "Repeated stress cycles fatigue parts, and resonance can be destructive."
+options = [
+  { text = "Cyclic stress causes fatigue and unwanted noise/motion", correct = true },
+  { text = "Vibration always saves energy" },
+  { text = "Higher amplitude is always desirable" },
+  { text = "It eliminates the need for damping" },
+]
+
+[[lessons.quiz]]
+prompt = "The damped natural frequency omega_d is always?"
+explanation = "omega_d = omega_n sqrt(1 - zeta^2) < omega_n when 0 < zeta < 1."
+options = [
+  { text = "Slightly lower than omega_n for an underdamped system", correct = true },
+  { text = "Higher than omega_n" },
+  { text = "Equal to the drive frequency" },
+  { text = "Zero for any damping" },
+]

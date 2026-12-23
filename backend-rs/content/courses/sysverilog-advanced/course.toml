@@ -1,0 +1,182 @@
+title = "SystemVerilog for Digital Design -- Advanced: Pipelining, Generics & Verification"
+description = "Production-grade SystemVerilog: pipelining with stall/flush control, parameterization and generate for reusable hardware, interfaces, packages and structs for clean designs, and verification with testbenches, SystemVerilog Assertions (SVA) and functional coverage -- the skills that turn RTL into a taped-out design."
+level = "Advanced"
+
+[[lessons]]
+title = "Pipelining RTL: stalls and flushes"
+type = "text"
+duration = "13 min"
+body = "00-pipelining-rtl-stalls-and-flushes.md"
+
+[[lessons]]
+title = "Quiz: Pipelining RTL: stalls and flushes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does asserting 'flush' on a pipeline register do?"
+explanation = "Flush squashes the stage by loading a bubble; stall instead holds the current value."
+options = [
+  { text = "Holds the current value" },
+  { text = "Injects a zero/NOP bubble into the stage", correct = true },
+  { text = "Doubles the clock speed" },
+  { text = "Disables the reset" },
+]
+
+[[lessons.quiz]]
+prompt = "Pipelining a 2-stage MAC primarily improves which metric?"
+explanation = "Pipelining raises throughput (results per cycle); a single result's latency is unchanged or slightly higher."
+options = [
+  { text = "The latency of a single result" },
+  { text = "Throughput -- one result per cycle once full", correct = true },
+  { text = "Power consumption" },
+  { text = "The number of registers needed" },
+]
+
+[[lessons]]
+title = "Parameterization and generate"
+type = "text"
+duration = "12 min"
+body = "02-parameterization-and-generate.md"
+
+[[lessons]]
+title = "Quiz: Parameterization and generate"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When does a generate-for loop run?"
+explanation = "generate elaborates once at build time into concurrent hardware; its bounds must be constants."
+options = [
+  { text = "Every clock cycle at runtime" },
+  { text = "Once at build/elaboration time, laying out parallel hardware", correct = true },
+  { text = "Only in simulation" },
+  { text = "When reset is asserted" },
+]
+
+[[lessons.quiz]]
+prompt = "What must the condition of a generate-if be?"
+explanation = "generate-if includes or excludes hardware at elaboration, so its condition must be a constant."
+options = [
+  { text = "A runtime signal" },
+  { text = "A compile-time constant (parameter/localparam)", correct = true },
+  { text = "Always true" },
+  { text = "A clock edge" },
+]
+
+[[lessons]]
+title = "Interfaces, packages, and structs"
+type = "text"
+duration = "12 min"
+body = "04-interfaces-packages-and-structs.md"
+
+[[lessons]]
+title = "Quiz: Interfaces, packages, and structs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What problem does a SystemVerilog 'interface' solve?"
+explanation = "An interface groups related signals (and modports for direction) so a module takes one port instead of many loose wires."
+options = [
+  { text = "It speeds up the clock" },
+  { text = "It bundles a bus's signals + protocol into one typed port", correct = true },
+  { text = "It replaces always_ff" },
+  { text = "It initializes memory" },
+]
+
+[[lessons.quiz]]
+prompt = "Why put XLEN and the opcode enum in a package?"
+explanation = "A package centralizes shared types/constants; importing it keeps all modules consistent and avoids drift."
+options = [
+  { text = "Packages run faster" },
+  { text = "Every module that imports it shares one definition, kept in sync", correct = true },
+  { text = "It is the only place enums are allowed" },
+  { text = "To avoid using parameters" },
+]
+
+[[lessons]]
+title = "Verification: testbenches, assertions, and coverage"
+type = "text"
+duration = "13 min"
+body = "06-verification-testbenches-assertions-and-coverage.md"
+
+[[lessons]]
+title = "Quiz: Verification: testbenches, assertions, and coverage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the SVA property 'req |-> ##[1:4] gnt' assert?"
+explanation = "The implication |-> with ##[1:4] requires gnt within 1 to 4 cycles of each req; the tool checks it every cycle."
+options = [
+  { text = "req and gnt are always equal" },
+  { text = "After req, gnt must arrive 1 to 4 cycles later", correct = true },
+  { text = "gnt must precede req" },
+  { text = "req happens at most 4 times" },
+]
+
+[[lessons.quiz]]
+prompt = "What does functional coverage tell you that a passing testbench does not?"
+explanation = "Passing checks only cover the cases you ran; coverage measures how much of the design space was hit -- needed for signoff."
+options = [
+  { text = "Whether the checks passed" },
+  { text = "What fraction of the intended behaviour you actually exercised", correct = true },
+  { text = "The clock frequency" },
+  { text = "The gate count" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "In a stalled pipeline register (stall=1, flush=0), what does q do?"
+explanation = "Stall holds the register: with stall asserted and no flush, q retains its value so the stage freezes."
+options = [
+  { text = "Loads d" },
+  { text = "Keeps its current value", correct = true },
+  { text = "Goes to zero" },
+  { text = "Becomes unknown" },
+]
+
+[[lessons.quiz]]
+prompt = "What builds an N-bit ripple-carry adder bit by bit in reusable RTL?"
+explanation = "generate-for with a genvar elaborates one full-adder slice per bit into parallel hardware."
+options = [
+  { text = "A runtime for-loop in always_ff" },
+  { text = "A genvar generate-for over the bit slices", correct = true },
+  { text = "A single assign with no parameters" },
+  { text = "A covergroup" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a key benefit of passing a packed struct through a pipeline register?"
+explanation = "A packed struct bundles related fields into one vector, so the pipeline carries them together and edits happen in a single definition."
+options = [
+  { text = "It runs without a clock" },
+  { text = "The whole bundle moves as one typed signal, changed in one place", correct = true },
+  { text = "It removes the need for reset" },
+  { text = "It halves the latency" },
+]
+
+[[lessons.quiz]]
+prompt = "What is 'coverage closure'?"
+explanation = "Signoff requires both: every check passes AND coverage of the intended behaviour is complete."
+options = [
+  { text = "Closing the simulator window" },
+  { text = "Reaching full functional coverage with all checks passing", correct = true },
+  { text = "Disabling assertions" },
+  { text = "Routing the chip" },
+]
+
+[[lessons.quiz]]
+prompt = "How is a simulation clock typically generated in a testbench?"
+explanation = "Toggling clk every fixed delay (e.g. #5) creates a free-running clock for the testbench to drive the DUT."
+options = [
+  { text = "assign clk = 1;" },
+  { text = "always #5 clk = ~clk;", correct = true },
+  { text = "always_comb clk = ~clk;" },
+  { text = "It is driven by the DUT" },
+]
