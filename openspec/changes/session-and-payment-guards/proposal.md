@@ -26,5 +26,5 @@ have refused.
   `checkout.session.async_payment_succeeded` and
   `checkout.session.async_payment_failed`. No migration.
 - **Clients**: a stored session id of another account answers `404`.
-- **Rust port**: `backend-rs` needs the same changes before it replaces this
-  service.
+- **Rust port**: `backend-rs` behaves the same, and reads `FORWARDED_ALLOW_IPS`
+  as uvicorn does.

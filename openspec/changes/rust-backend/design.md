@@ -48,16 +48,9 @@ tests import Python internals, so they cannot run against another implementation
 - Simultaneous requests cannot pass a quota together, lose a quiz attempt or award one
   certificate twice.
 - A refused upload batch leaves no files behind.
-- Licence e-mails are sent after the order is committed, and payment payloads are not logged.
+- Payment payloads are not logged.
+- A malformed `FORWARDED_ALLOW_IPS` stops the start. Uvicorn silently trusts no one it cannot read.
 - On shutdown, unfinished translation jobs return to the queue.
-- `academy-backup restore` gives each quiz to its own lesson. Python shifts quizzes when a quiz
-  lesson has none.
-
-## Defects kept, to fix after cutover
-
-Kept so that both services can be compared. Each fix needs a regression test. Some requests that
-deserve a 4xx answer 500: an unknown notebook `type`, a blank course, lesson or post title, a quiz
-for an unknown lesson.
 
 ## Risks
 

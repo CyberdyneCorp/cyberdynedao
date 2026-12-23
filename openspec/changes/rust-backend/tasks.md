@@ -27,4 +27,4 @@
 - [ ] 4.3 Rehearse migration on a copy of the production database
 - [ ] 4.4 Switch compose, docs and authoring skills; remove `backend/`
 - [ ] 4.5 Compare live YouTube answers from the production network (`tools/youtube_expected.py`)
-- [ ] 4.6 Fix the defects kept for comparison
+- [x] 4.6 Fix the defects kept for comparison, as in `session-and-payment-guards`
