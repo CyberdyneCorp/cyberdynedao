@@ -25,6 +25,7 @@
 - [x] 4.1 All 141 operations match in the differential harness
 - [x] 4.2 Memory and latency measured against the Python baseline
 - [ ] 4.3 Rehearse migration on a copy of the production database
-- [ ] 4.4 Switch compose, docs and authoring skills; remove `backend/`
+- [x] 4.4 Switch compose, docs and authoring skills
+- [ ] 4.7 Remove `backend/`, its CI job and the comparison tools, once a rollback is no longer wanted
 - [ ] 4.5 Compare live YouTube answers from the production network (`tools/youtube_expected.py`)
 - [x] 4.6 Fix the defects kept for comparison, as in `session-and-payment-guards`

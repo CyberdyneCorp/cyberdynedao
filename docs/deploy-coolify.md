@@ -39,8 +39,7 @@ Set these in **Application → Environment Variables**. The compose references e
 | `LOG_LEVEL` | `INFO` |
 | `CORS_ORIGINS` | Comma-separated; must include the frontend FQDN |
 | `PUBLIC_SITE_URL` | Frontend FQDN — used by the RSS feed |
-| `WEB_CONCURRENCY` | uvicorn workers. Default `2` (Docker) so one slow request can't stall the launch burst. Raise per replica capacity; set `1` to force single-worker. |
-| `TRANSLATION_WORKER_COUNT` | Per-worker translation pool. Default `4`. Effective LLM concurrency is `WEB_CONCURRENCY × TRANSLATION_WORKER_COUNT`. |
+| `TRANSLATION_WORKER_COUNT` | Translation jobs that run at once, in total. Default `8`. A value set for the Python backend counted per worker: double it. |
 | `SEED_ACADEMY_ON_BOOT` | Default `true` (seed reconciles on every boot). Set `false` to move seeding to the release step below. |
 
 ### CyberdyneAuth (Phase 1+)
@@ -101,9 +100,8 @@ these are read by `Settings` at process start, not baked into anything.
 | `SENTRY_DSN` | The on/off switch. Unset/empty → the SDK never starts. Write-only (it cannot read issues), so **"Is secret?" is not required**. The `ingest.de.…` host means events are stored in the EU. |
 | `SENTRY_RELEASE` | Optional. `backend@<git-sha>`; enables regression detection. |
 | `SENTRY_TRACES_SAMPLE_RATE` | Optional, default `0.1`. Transactions only — errors are never sampled. |
-| `SENTRY_PROFILES_SAMPLE_RATE` | Optional, default `0.1`, applied **to traced transactions**. |
 | `SENTRY_ENABLE_LOGS` | Optional, default `true` (WARNING+ only). |
-| `SENTRY_SEND_PII` | Optional, default `false`. On → request headers/cookies/body/IP are attached, with credential headers redacted by `before_send`. |
+| `SENTRY_SEND_PII` | Optional, default `false`. On → request headers/cookies/body/IP are attached, with credential headers redacted. |
 
 The frontend is a **separate deployable** and is not instrumented by this
 config. When it is, it needs its **own** Sentry project and DSN, exposed as a
@@ -140,24 +138,20 @@ this deployment does not do.
 ## 3b · Cold start — seed as a release step (issue #259)
 
 By default the container seeds the full Academy catalogue on every boot
-(`seed_academy --on-boot`, gated by `SEED_ACADEMY_ON_BOOT`). That reconcile
-briefly blocks `uvicorn` and, combined with a single worker + a cold JWKS
-fetch, made the first launch after a deploy slow.
-
-Two things now mitigate this out of the box: `WEB_CONCURRENCY` defaults to
-`2`, and each worker prewarms the JWKS key set + a DB connection on startup so
-the first authenticated request is fast.
+(`cyberdyne-server seed --on-boot`, gated by `SEED_ACADEMY_ON_BOOT`) before it serves: about 1 s when nothing changed, and
+about 18 s on an empty database. The service then prewarms the JWKS key set
+and a DB connection, so the first authenticated request is fast.
 
 To take seeding off the boot path entirely, set `SEED_ACADEMY_ON_BOOT=false`
 and run the seed as a **release/deploy step** (Coolify: *Application →
 Advanced → Post-deployment command*, or a pre-deploy job):
 
 ```bash
-python -m cyberdyne_backend.cli.seed_academy   # no --on-boot → always seeds
+cyberdyne-server seed   # no --on-boot → always seeds
 ```
 
 The seed is idempotent and non-destructive, so it is safe to run on every
-deploy. Boot then only runs `alembic upgrade head` before `uvicorn`.
+deploy. Boot then only applies migrations before serving.
 
 ## 3c · Verify Sentry after setting the DSN
 
@@ -172,7 +166,7 @@ A `200` plus nothing in the Sentry UI means the project is inbound-filtering
 or rate-limiting, not that the network is broken.
 
 To prove the *app* is wired, confirm the boot line in the container log —
-`sentry initialised (environment=… release=… traces_rate=… pii=…)`:
+`sentry started`, with `environment` and `release`:
 
 ```bash
 python3 ~/.claude/skills/coolify/coolify_cli.py --server cyberdyne \
@@ -195,6 +189,14 @@ curl -sSI https://cyberdyne.coolify.cyberdynecorp.ai/
 curl -s https://api.cyberdyne.coolify.cyberdynecorp.ai/openapi.json \
   | python -c "import json,sys; print('\n'.join(sorted(json.load(sys.stdin)['paths'])))"
 ```
+
+## 4b · Rolling back to the Python backend
+
+`backend/` still holds the Python service. Revert the Compose change (`context: ./backend`, its
+health check, `WEB_CONCURRENCY`) and redeploy. The Rust service adopts the database at Alembic's
+last revision and only adds the table `_sqlx_migrations`, so nothing has to be undone. This holds
+until a migration newer than the baseline is added to `backend-rs/migrations/`. The Python seed
+also lacks courses authored since the switch; it leaves them in place.
 
 ## 5 · 503 "no available server" — the playbook
 

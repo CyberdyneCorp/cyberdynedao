@@ -1,0 +1,44 @@
+# Copy to backend-rs/content/tracks/<track>-path.toml and delete these comments.
+[[paths]]
+slug = "<track-slug>"
+title = "<Track Title>"
+description = "<Two or three sentences on the whole track.>"
+moduleSlugs = ["<module-slug>"] # in learning order
+estimatedTime = "<N-M weeks>"
+icon = "<one emoji>"
+
+[paths.translations.pt-BR]
+title = "<Título>"
+description = "<Descrição>"
+
+[paths.translations.es]
+title = "<Título>"
+description = "<Descripción>"
+
+[paths.translations.fr]
+title = "<Titre>"
+description = "<Description>"
+
+# One per stage of the track:
+[[modules]]
+slug = "<module-slug>"
+title = "<Module Title>"
+category = "<Category>"
+level = "Beginner" # Beginner | Intermediate | Advanced
+duration = "<N hr>"
+icon = "<one emoji>"
+description = "<One sentence for the track page.>"
+topics = ["<Topic 1>", "<Topic 2>", "<Topic 3>"]
+courseSlugs = ["<course-slug>"]
+
+[modules.translations.pt-BR]
+title = "<Título>"
+description = "<Descrição>"
+
+[modules.translations.es]
+title = "<Título>"
+description = "<Descripción>"
+
+[modules.translations.fr]
+title = "<Titre>"
+description = "<Description>"

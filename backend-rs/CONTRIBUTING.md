@@ -47,6 +47,9 @@ matched by slug and lessons by title, so renaming a lesson creates a new one, wh
 progress, translations and hand-authored lessons stay. Containers run `seed --on-boot`, which
 `SEED_ACADEMY_ON_BOOT=false` turns off.
 
+Courses are written here, not in `backend/`. `tools/export_seed.py` and `tools/export_tracks.py`
+made these files from the Python seed: running them again would undo later edits.
+
 ## Checks
 
 ```sh
@@ -59,7 +62,7 @@ cargo test --workspace -- --include-ignored --skip live_
 Tests that need PostgreSQL are marked `#[ignore = "needs TEST_DATABASE_URL"]`; each gets a
 database of its own. `live_…` tests ask real outside services and are run by hand. Every bug fix comes with a regression test.
 
-### Against the Python service, until cutover
+### Against the Python service, while `backend/` exists
 
 ```sh
 PARITY_DATABASE_URL=postgresql://…/seeded ../backend/.venv/bin/python tools/differential.py

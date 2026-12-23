@@ -1,10 +1,10 @@
 # Cyberdyne DAO Terminal
 
-A futuristic terminal-style application — a SvelteKit frontend (Web3Auth + WalletConnect, retro cyberpunk aesthetic) backed by a hexagonal FastAPI service that powers the **Cyberdyne Academy** learning platform, an AI Tutor agent, and a marketplace, plus on-chain smart contracts.
+A futuristic terminal-style application — a SvelteKit frontend (Web3Auth + WalletConnect, retro cyberpunk aesthetic) backed by a hexagonal Rust service that powers the **Cyberdyne Academy** learning platform, an AI Tutor agent, and a marketplace, plus on-chain smart contracts.
 
 ## 🏗️ Project Structure
 
-This is a monorepo with three application areas — `frontend/`, `backend/`, and `contracts/` — plus shared docs and specs:
+This is a monorepo with three application areas — `frontend/`, `backend-rs/`, and `contracts/` — plus shared docs and specs:
 
 ```
 cyberdynedao/
@@ -16,16 +16,11 @@ cyberdynedao/
 │   ├── contracts/            # Solidity sources
 │   ├── test/ · scripts/      # Contract tests & deployment scripts
 │   └── hardhat.config.js
-├── backend/                  # Hexagonal FastAPI service (Python 3.12, uv)
-│   ├── src/cyberdyne_backend/
-│   │   ├── domain/           # entities, value objects, ports — pure, no I/O
-│   │   ├── application/      # use cases / orchestration
-│   │   ├── adapters/         # inbound (FastAPI routers) + outbound (clients, persistence)
-│   │   ├── infrastructure/   # settings, logging, container wiring
-│   │   └── main.py           # ASGI app factory
-│   ├── alembic/              # database migrations
-│   └── tests/                # unit + integration tests
-├── backend-rs/               # The same service in Rust, not deployed yet (see its CONTRIBUTING.md)
+├── backend-rs/               # Hexagonal backend in Rust (see its CONTRIBUTING.md)
+│   ├── crates/               # domain · application · adapters · http · server · testkit
+│   ├── content/              # Academy courses and learning tracks, as data files
+│   └── migrations/           # database migrations
+├── backend/                  # The Python service it replaced, kept for rollback
 └── frontend/                 # SvelteKit application
     ├── src/lib/              # components, web3, stores, utils, types
     ├── src/routes/           # SvelteKit pages

@@ -1,0 +1,47 @@
+# Copy to backend-rs/content/courses/<slug>/course.toml and delete these comments.
+title = "<Course Title>"
+description = "<One or two sentences for the catalogue.>"
+level = "Beginner" # Beginner | Intermediate | Advanced
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "4 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "<Question?>"
+explanation = "<Why the right answer is right.>"
+options = [
+  { text = "<Wrong>" },
+  { text = "<Right>", correct = true },
+  { text = "<Wrong>" },
+  { text = "<Wrong>" },
+]
+
+# A video, with "## Summary", "## Main ideas" and "## Mindmap" in its body:
+# [[lessons]]
+# title = "Video: <Title>"
+# type = "video"
+# duration = "<N min>"
+# content_url = "https://www.youtube.com/watch?v=<id>"
+# body = "02-video-<title>.md"
+
+# More lessons, each followed by its quiz. Then, last, 8-12 questions on the whole course:
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "<Question?>"
+explanation = "<Why.>"
+options = [
+  { text = "<Right>", correct = true },
+  { text = "<Wrong>" },
+]
