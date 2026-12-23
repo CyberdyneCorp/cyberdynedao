@@ -49,7 +49,7 @@ The marketplace fulfils orders on Stripe webhooks. To exercise that flow locally
 stripe listen --forward-to localhost:8000/api/v1/stripe/webhook
 ```
 
-Use the `whsec_…` it prints as `STRIPE_WEBHOOK_SECRET`. **Never point your dev box at the production Stripe webhook endpoint.** With no `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` set, the backend falls back to the mock Stripe adapters (checkout + a verifier that trusts every payload) — fine for local dev, unsafe anywhere shared.
+Use the `whsec_…` it prints as `STRIPE_WEBHOOK_SECRET`. **Never point your dev box at the production Stripe webhook endpoint.** With no `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` set, the backend falls back to the mock Stripe adapters (checkout + a verifier that trusts every payload) — for local dev only. With `ENVIRONMENT` `staging` or `production`, a missing webhook secret refuses every event instead.
 
 ## Tests
 
