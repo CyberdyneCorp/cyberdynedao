@@ -73,7 +73,8 @@ def test_set_and_list_deadline(enrolled: None, both_client: TestClient) -> None:
     assert initial[0]["dueAt"] is None
 
     # Admin sets a deadline far in the future → upcoming.
-    due = (_NOW + timedelta(days=30)).isoformat()
+    # Relative to the real clock: the endpoint compares against it, not _NOW.
+    due = (datetime.now(UTC) + timedelta(days=30)).isoformat()
     resp = both_client.patch(
         f"/api/v1/admin/learning/enrollments/{_USER}/p1/deadline",
         json={"dueAt": due},
