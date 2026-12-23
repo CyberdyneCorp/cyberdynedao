@@ -104,3 +104,20 @@ def test_notes_are_user_scoped(app: FastAPI, _prepared_schema: None) -> None:
     assert other.get("/api/v1/lessons/l1/notes").json() == []
     assert other.patch(f"/api/v1/notes/{nid}", json={"body": "x"}).status_code == 404
     assert other.delete(f"/api/v1/notes/{nid}").status_code == 404
+
+
+def test_another_users_note_id_conflicts(app: FastAPI, _prepared_schema: None) -> None:
+    # Regression: answered 500 and left the insert to the primary key.
+    payload = {**_payload("mine"), "id": str(uuid.uuid4())}
+    client = TestClient(app)
+    app.dependency_overrides[require_principal] = lambda: _principal(_USER)
+    assert client.post("/api/v1/lessons/l1/notes", json=payload).status_code == 201
+
+    app.dependency_overrides[require_principal] = lambda: _principal(_OTHER)
+    taken = client.post("/api/v1/lessons/l1/notes", json={**payload, "body": "theirs"})
+    assert taken.status_code == 409
+
+    app.dependency_overrides[require_principal] = lambda: _principal(_USER)
+    notes = client.get("/api/v1/lessons/l1/notes").json()
+    items = notes["items"] if isinstance(notes, dict) else notes
+    assert [note["body"] for note in items] == ["mine"]

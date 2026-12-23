@@ -15,6 +15,7 @@ from cyberdyne_backend.adapters.outbound.persistence.lesson_notes.models import 
 )
 from cyberdyne_backend.domain.lesson_notes import (
     LessonNote,
+    LessonNoteIdTakenError,
     LessonNoteNotFoundError,
     LessonNotePage,
 )
@@ -78,6 +79,8 @@ class SqlAlchemyLessonNoteRepository:
             existing.updated_at = note.updated_at
             await self._session.flush()
             return False
+        if await self._session.get(LessonNoteRow, note.id) is not None:
+            raise LessonNoteIdTakenError(f"note id {note.id} is already in use")
         self._session.add(
             LessonNoteRow(
                 id=note.id,

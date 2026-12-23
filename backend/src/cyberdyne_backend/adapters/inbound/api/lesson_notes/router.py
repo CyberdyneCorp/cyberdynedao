@@ -32,6 +32,7 @@ from cyberdyne_backend.domain.auth_identity import UserPrincipal
 from cyberdyne_backend.domain.lesson_notes import (
     InvalidLessonNoteError,
     LessonNote,
+    LessonNoteIdTakenError,
     LessonNoteNotFoundError,
     LessonNotePage,
 )
@@ -111,6 +112,8 @@ async def sync_lesson_note(
         )
     except InvalidLessonNoteError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except LessonNoteIdTakenError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
     response.status_code = 201 if result.created else 200
     return _note_response(result.note)
 

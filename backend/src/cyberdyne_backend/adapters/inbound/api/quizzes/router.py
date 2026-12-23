@@ -56,6 +56,7 @@ from cyberdyne_backend.domain.quizzes import (
     Quiz,
     QuizAttempt,
     QuizCatalogPage,
+    QuizLessonNotFoundError,
     QuizNotFoundError,
 )
 
@@ -367,6 +368,8 @@ async def upsert_quiz(
         )
     except InvalidQuizError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except QuizLessonNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
     return _editor_response(quiz)
 
 

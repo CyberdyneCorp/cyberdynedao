@@ -187,7 +187,10 @@ async def list_notes(
     """List the learner's notes. ``due=true`` returns only notes whose
     spaced-review schedule is due now (``nextReviewAt <= now``)."""
     user = _require_user(principal)
-    note_type = parse_note_type(type) if type is not None else None
+    try:
+        note_type = parse_note_type(type) if type is not None else None
+    except InvalidNoteError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     page = await use_case.execute(
         user_id=user.user_id, type=note_type, query=q, due=due, cursor=cursor, limit=limit
     )

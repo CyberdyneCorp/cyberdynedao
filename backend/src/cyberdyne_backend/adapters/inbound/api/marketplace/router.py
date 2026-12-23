@@ -35,6 +35,7 @@ from cyberdyne_backend.domain.marketplace import (
     LicenseAlreadyRevokedError,
     LicenseKey,
     Order,
+    OrderNotFoundError,
     Product,
     ProductNotFoundError,
     StripeSignatureError,
@@ -271,6 +272,8 @@ async def revoke_license(
 ) -> LicenseKeyResponse:
     try:
         lic = await use_case.execute(license_id)
+    except OrderNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
     except LicenseAlreadyRevokedError as exc:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
     return _license_response(lic)

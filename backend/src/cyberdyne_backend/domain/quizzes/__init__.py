@@ -35,6 +35,7 @@ from cyberdyne_backend.domain.quizzes.entities import (
 from cyberdyne_backend.domain.quizzes.errors import (
     InvalidAttemptError,
     InvalidQuizError,
+    QuizLessonNotFoundError,
     QuizNotFoundError,
 )
 from cyberdyne_backend.domain.quizzes.ports import (
@@ -63,6 +64,7 @@ __all__ = [
     "QuizAttempt",
     "QuizCatalogPage",
     "QuizCatalogReader",
+    "QuizLessonNotFoundError",
     "QuizNotFoundError",
     "QuizRepository",
     "QuizSummary",
