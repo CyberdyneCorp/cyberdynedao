@@ -1,0 +1,314 @@
+title = "Biochemistry — Intermediate"
+description = "The quantitative core of biochemistry: how proteins fold into functional shapes, how enzymes accelerate reactions and how we measure them with Michaelis–Menten kinetics and inhibition analysis, the thermodynamics of ATP and redox coupling, and the central catabolic pathways — glycolysis, the citric acid cycle and oxidative phosphorylation. Interactive kinetics and energetics plots throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Protein structure: four levels"
+type = "text"
+duration = "11 min"
+body = "00-protein-structure-four-levels.md"
+
+[[lessons]]
+title = "Quiz: Protein structure: four levels"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The primary structure of a protein is its:"
+explanation = "Primary structure is the covalent order of amino acids set by the gene."
+options = [
+  { text = "amino-acid sequence", correct = true },
+  { text = "alpha-helices and beta-sheets" },
+  { text = "overall 3D fold" },
+  { text = "multi-subunit assembly" },
+]
+
+[[lessons.quiz]]
+prompt = "An alpha-helix and a beta-sheet are examples of:"
+explanation = "Secondary structure is local backbone folding stabilised by hydrogen bonds."
+options = [
+  { text = "secondary structure", correct = true },
+  { text = "primary structure" },
+  { text = "quaternary structure" },
+  { text = "denatured states" },
+]
+
+[[lessons.quiz]]
+prompt = "Quaternary structure refers to:"
+explanation = "Quaternary structure is how multiple folded chains assemble, as in haemoglobin."
+options = [
+  { text = "the assembly of multiple polypeptide subunits", correct = true },
+  { text = "the linear sequence of residues" },
+  { text = "a single alpha-helix" },
+  { text = "the peptide bond geometry" },
+]
+
+[[lessons]]
+title = "Enzymes and catalysis"
+type = "text"
+duration = "11 min"
+body = "02-enzymes-and-catalysis.md"
+
+[[lessons]]
+title = "Quiz: Enzymes and catalysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Enzymes speed up reactions by:"
+explanation = "Enzymes stabilise the transition state, lowering Ea without altering equilibrium."
+options = [
+  { text = "lowering the activation energy", correct = true },
+  { text = "changing the equilibrium constant" },
+  { text = "increasing the free-energy difference" },
+  { text = "being consumed in the reaction" },
+]
+
+[[lessons.quiz]]
+prompt = "The modern view of substrate binding is best described as:"
+explanation = "Induced fit captures the conformational adjustment of the active site on binding."
+options = [
+  { text = "induced fit, with the active site adjusting to the substrate", correct = true },
+  { text = "a rigid lock and key that never changes shape" },
+  { text = "random collision with no specificity" },
+  { text = "permanent covalent attachment to the substrate" },
+]
+
+[[lessons.quiz]]
+prompt = "An enzyme changes which of the following?"
+explanation = "Catalysts accelerate the approach to equilibrium but do not shift it."
+options = [
+  { text = "the rate at which equilibrium is reached", correct = true },
+  { text = "the position of equilibrium" },
+  { text = "the overall free-energy change of the reaction" },
+  { text = "the thermodynamic favourability of the reaction" },
+]
+
+[[lessons]]
+title = "Michaelis-Menten kinetics"
+type = "text"
+duration = "12 min"
+body = "04-michaelis-menten-kinetics.md"
+
+[[lessons]]
+title = "Quiz: Michaelis-Menten kinetics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Michaelis-Menten equation, Km is:"
+explanation = "Km is [S] at which v0 = Vmax/2; a low Km indicates tight binding."
+options = [
+  { text = "the substrate concentration giving half-maximal velocity", correct = true },
+  { text = "the maximum reaction velocity" },
+  { text = "the turnover number kcat" },
+  { text = "the total enzyme concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "Vmax is reached when:"
+explanation = "At saturating [S] essentially all enzyme is in the ES form, giving Vmax."
+options = [
+  { text = "the enzyme is saturated with substrate", correct = true },
+  { text = "substrate concentration is zero" },
+  { text = "the inhibitor concentration is maximal" },
+  { text = "temperature is at absolute zero" },
+]
+
+[[lessons.quiz]]
+prompt = "The specificity constant kcat/Km measures:"
+explanation = "kcat/Km gauges efficiency and cannot exceed the diffusion-controlled limit."
+options = [
+  { text = "catalytic efficiency, bounded by the diffusion limit", correct = true },
+  { text = "the molecular weight of the enzyme" },
+  { text = "the pH optimum" },
+  { text = "the number of subunits" },
+]
+
+[[lessons]]
+title = "Enzyme inhibition"
+type = "text"
+duration = "11 min"
+body = "06-enzyme-inhibition.md"
+
+[[lessons]]
+title = "Quiz: Enzyme inhibition"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A competitive inhibitor affects the kinetics by:"
+explanation = "It competes for the active site; saturating substrate still reaches the same Vmax."
+options = [
+  { text = "raising the apparent Km while Vmax is unchanged", correct = true },
+  { text = "lowering Vmax while Km is unchanged" },
+  { text = "lowering both Km and Vmax" },
+  { text = "raising both Km and Vmax" },
+]
+
+[[lessons.quiz]]
+prompt = "A noncompetitive inhibitor typically:"
+explanation = "Binding away from the active site reduces Vmax without changing apparent affinity."
+options = [
+  { text = "lowers Vmax while leaving Km unchanged", correct = true },
+  { text = "raises Km while leaving Vmax unchanged" },
+  { text = "has no effect on the enzyme" },
+  { text = "only binds the free substrate" },
+]
+
+[[lessons.quiz]]
+prompt = "Aspirin acetylating cyclooxygenase is an example of:"
+explanation = "A covalent modification permanently disables the enzyme."
+options = [
+  { text = "irreversible (covalent) inhibition", correct = true },
+  { text = "competitive inhibition" },
+  { text = "uncompetitive inhibition" },
+  { text = "allosteric activation" },
+]
+
+[[lessons]]
+title = "Bioenergetics: ATP and redox"
+type = "text"
+duration = "11 min"
+body = "08-bioenergetics-atp-and-redox.md"
+
+[[lessons]]
+title = "Quiz: Bioenergetics: ATP and redox"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A reaction is spontaneous (exergonic) when:"
+explanation = "Negative Gibbs free-energy change indicates a spontaneous reaction."
+options = [
+  { text = "delta G is negative", correct = true },
+  { text = "delta G is positive" },
+  { text = "delta G is zero" },
+  { text = "enthalpy is positive" },
+]
+
+[[lessons.quiz]]
+prompt = "Cells run endergonic reactions by:"
+explanation = "Energetic coupling, often to ATP hydrolysis, drives unfavourable reactions."
+options = [
+  { text = "coupling them to exergonic reactions like ATP hydrolysis", correct = true },
+  { text = "lowering the temperature to zero" },
+  { text = "removing all enzymes" },
+  { text = "increasing the pH indefinitely" },
+]
+
+[[lessons.quiz]]
+prompt = "NAD+ and FAD function in metabolism as:"
+explanation = "They shuttle electrons as NADH and FADH2 in redox reactions."
+options = [
+  { text = "electron (reducing-power) carriers", correct = true },
+  { text = "structural membrane lipids" },
+  { text = "genetic information carriers" },
+  { text = "primary osmotic solutes" },
+]
+
+[[lessons]]
+title = "Glycolysis and the citric acid cycle"
+type = "text"
+duration = "12 min"
+body = "10-glycolysis-and-the-citric-acid-cycle.md"
+
+[[lessons]]
+title = "Quiz: Glycolysis and the citric acid cycle"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The net ATP yield of glycolysis per glucose is:"
+explanation = "Investment costs 2 ATP and payoff makes 4, for a net of 2 ATP plus 2 NADH."
+options = [
+  { text = "2 ATP (and 2 NADH)", correct = true },
+  { text = "36 ATP" },
+  { text = "0 ATP" },
+  { text = "4 ATP with no NADH" },
+]
+
+[[lessons.quiz]]
+prompt = "Pyruvate is converted to acetyl-CoA by:"
+explanation = "The pyruvate dehydrogenase complex oxidatively decarboxylates pyruvate to acetyl-CoA."
+options = [
+  { text = "pyruvate dehydrogenase", correct = true },
+  { text = "phosphofructokinase-1" },
+  { text = "ATP synthase" },
+  { text = "hexokinase" },
+]
+
+[[lessons.quiz]]
+prompt = "The main energy products harvested per turn of the citric acid cycle are:"
+explanation = "Each acetyl-CoA turn yields 3 NADH, 1 FADH2, 1 GTP and 2 CO2."
+options = [
+  { text = "3 NADH, 1 FADH2 and 1 GTP", correct = true },
+  { text = "4 ATP directly" },
+  { text = "only CO2" },
+  { text = "2 NADH and nothing else" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which level of structure is set directly by the gene sequence?"
+explanation = "The gene specifies the amino-acid sequence, i.e. primary structure."
+options = [
+  { text = "Primary structure", correct = true },
+  { text = "Secondary structure" },
+  { text = "Tertiary structure" },
+  { text = "Quaternary structure" },
+]
+
+[[lessons.quiz]]
+prompt = "Catalytic efficiency of an enzyme is best captured by:"
+explanation = "The specificity constant kcat/Km combines turnover and affinity."
+options = [
+  { text = "kcat/Km", correct = true },
+  { text = "Km alone" },
+  { text = "Vmax alone" },
+  { text = "the molecular weight" },
+]
+
+[[lessons.quiz]]
+prompt = "A competitive inhibitor can be overcome by:"
+explanation = "High substrate outcompetes a competitive inhibitor, restoring Vmax."
+options = [
+  { text = "increasing substrate concentration", correct = true },
+  { text = "lowering substrate concentration" },
+  { text = "removing the enzyme" },
+  { text = "decreasing temperature only" },
+]
+
+[[lessons.quiz]]
+prompt = "The approximate free energy released by ATP hydrolysis under standard conditions is:"
+explanation = "Standard ATP hydrolysis releases roughly -30.5 kJ/mol (more in the cell)."
+options = [
+  { text = "about -30.5 kJ/mol", correct = true },
+  { text = "about +30.5 kJ/mol" },
+  { text = "about -300 kJ/mol" },
+  { text = "zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Glycolysis occurs in the cytosol and produces which final product?"
+explanation = "Glycolysis splits glucose into two pyruvate in the cytosol."
+options = [
+  { text = "pyruvate", correct = true },
+  { text = "acetyl-CoA" },
+  { text = "citrate" },
+  { text = "oxaloacetate" },
+]
+
+[[lessons.quiz]]
+prompt = "The reducing equivalents (NADH, FADH2) from glycolysis and the TCA cycle are used to:"
+explanation = "Their electrons feed the electron transport chain to power ATP synthesis."
+options = [
+  { text = "drive oxidative phosphorylation to make ATP", correct = true },
+  { text = "store genetic information" },
+  { text = "build the plasma membrane" },
+  { text = "lower the cell's pH directly" },
+]

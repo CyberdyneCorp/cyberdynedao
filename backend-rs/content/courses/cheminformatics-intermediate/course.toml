@@ -1,0 +1,273 @@
+title = "Cheminformatics — Intermediate"
+description = "The core quantitative methods: molecular descriptors and Lipinski-style drug-likeness, the major fingerprint families (MACCS, ECFP/Morgan, Daylight path), the Tanimoto and Dice similarity coefficients, substructure search and SMARTS, and the foundations of QSAR modelling. Worked equations with interactive plots and method diagrams."
+level = "Intermediate"
+
+[[lessons]]
+title = "Molecular descriptors and drug-likeness"
+type = "text"
+duration = "12 min"
+body = "00-molecular-descriptors-and-drug-likeness.md"
+
+[[lessons]]
+title = "Quiz: Molecular descriptors and drug-likeness"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a molecular descriptor?"
+explanation = "Descriptors are numeric features derived from structure."
+options = [
+  { text = "A number computed from structure that summarises a property", correct = true },
+  { text = "A 3D rendering of the molecule" },
+  { text = "A reaction mechanism" },
+  { text = "The price of a reagent" },
+]
+
+[[lessons.quiz]]
+prompt = "Lipinski's Rule of Five flags poor oral absorption when MW exceeds:"
+explanation = "One of the rules is molecular weight <= 500."
+options = [
+  { text = "500", correct = true },
+  { text = "50" },
+  { text = "5000" },
+  { text = "100000" },
+]
+
+[[lessons.quiz]]
+prompt = "What does logP measure?"
+explanation = "logP is the octanol-water partition coefficient."
+options = [
+  { text = "Octanol-water partition coefficient (lipophilicity)", correct = true },
+  { text = "Molecular weight" },
+  { text = "Number of rings" },
+  { text = "Melting point" },
+]
+
+[[lessons]]
+title = "Molecular fingerprints"
+type = "text"
+duration = "12 min"
+body = "02-molecular-fingerprints.md"
+
+[[lessons]]
+title = "Quiz: Molecular fingerprints"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a molecular fingerprint?"
+explanation = "Fingerprints are bit-vectors enabling fast bitwise comparison."
+options = [
+  { text = "A fixed bit-vector encoding a molecule's features", correct = true },
+  { text = "A 3D coordinate file" },
+  { text = "A reaction yield" },
+  { text = "A protein sequence" },
+]
+
+[[lessons.quiz]]
+prompt = "Which fingerprint family encodes circular atom neighbourhoods?"
+explanation = "ECFP/Morgan hash circular environments out to a given radius."
+options = [
+  { text = "ECFP / Morgan", correct = true },
+  { text = "MACCS structural keys" },
+  { text = "Daylight path-based only" },
+  { text = "InChIKey" },
+]
+
+[[lessons.quiz]]
+prompt = "What does ECFP4 mean by the '4'?"
+explanation = "ECFP4 uses a diameter of 4 (radius 2) around each atom."
+options = [
+  { text = "Diameter 4, i.e. radius 2", correct = true },
+  { text = "Four bits total" },
+  { text = "Four molecules compared" },
+  { text = "Four rings required" },
+]
+
+[[lessons]]
+title = "Molecular similarity and the Tanimoto coefficient"
+type = "text"
+duration = "12 min"
+body = "04-molecular-similarity-and-the-tanimoto-coefficient.md"
+
+[[lessons]]
+title = "Quiz: Molecular similarity and the Tanimoto coefficient"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Tanimoto coefficient for bit-vectors equals:"
+explanation = "Tanimoto = shared bits / union of set bits."
+options = [
+  { text = "c / (a + b - c)", correct = true },
+  { text = "a + b + c" },
+  { text = "c / (a * b)" },
+  { text = "(a - b) / c" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the range of the Tanimoto coefficient?"
+explanation = "0 means no shared features, 1 means identical fingerprints."
+options = [
+  { text = "0 to 1", correct = true },
+  { text = "-1 to 1" },
+  { text = "0 to 100" },
+  { text = "1 to infinity" },
+]
+
+[[lessons.quiz]]
+prompt = "The similarity principle states that:"
+explanation = "It is an empirical tendency, broken by activity cliffs."
+options = [
+  { text = "Structurally similar molecules tend to have similar bioactivity", correct = true },
+  { text = "All molecules have identical activity" },
+  { text = "Similarity guarantees identical activity" },
+  { text = "Larger molecules are always more active" },
+]
+
+[[lessons]]
+title = "Substructure search and SMARTS"
+type = "text"
+duration = "11 min"
+body = "06-substructure-search-and-smarts.md"
+
+[[lessons]]
+title = "Quiz: Substructure search and SMARTS"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Substructure search is formally which problem?"
+explanation = "Matching a pattern inside a molecule is subgraph isomorphism."
+options = [
+  { text = "Subgraph isomorphism", correct = true },
+  { text = "Sorting" },
+  { text = "Matrix inversion" },
+  { text = "Shortest path" },
+]
+
+[[lessons.quiz]]
+prompt = "SMARTS is best described as:"
+explanation = "SMARTS expresses atom and bond constraints for matching."
+options = [
+  { text = "A query language extending SMILES with wildcards and logic", correct = true },
+  { text = "A 3D file format" },
+  { text = "A clustering algorithm" },
+  { text = "A database schema" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do databases run a fingerprint screen before subgraph matching?"
+explanation = "The screen is a cheap necessary condition that shrinks the candidate set."
+options = [
+  { text = "A query can match only if its bits are a subset of the molecule's bits, cheaply discarding non-matches", correct = true },
+  { text = "To compute molecular weight" },
+  { text = "To draw 2D structures" },
+  { text = "Because VF2 is impossible to run" },
+]
+
+[[lessons]]
+title = "Foundations of QSAR modelling"
+type = "text"
+duration = "12 min"
+body = "08-foundations-of-qsar-modelling.md"
+
+[[lessons]]
+title = "Quiz: Foundations of QSAR modelling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "QSAR models predict what from structure-derived features?"
+explanation = "QSAR maps features to a measured property."
+options = [
+  { text = "A property such as potency, solubility or toxicity", correct = true },
+  { text = "The exact 3D crystal structure" },
+  { text = "The name of the chemist" },
+  { text = "The reagent supplier" },
+]
+
+[[lessons.quiz]]
+prompt = "The Hansch equation relates activity primarily to:"
+explanation = "Hansch analysis uses logP and substituent constants like sigma."
+options = [
+  { text = "Lipophilicity (logP) and electronic terms", correct = true },
+  { text = "Only molecular weight" },
+  { text = "Only the melting point" },
+  { text = "The number of atoms only" },
+]
+
+[[lessons.quiz]]
+prompt = "A QSAR model should only be trusted within its:"
+explanation = "Predictions are reliable only in the descriptor region the training set covers."
+options = [
+  { text = "Applicability domain", correct = true },
+  { text = "Country of origin" },
+  { text = "File format" },
+  { text = "Color scheme" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which is a Lipinski Rule-of-Five criterion?"
+explanation = "Rule of Five: MW<=500, logP<=5, HBD<=5, HBA<=10."
+options = [
+  { text = "Hydrogen-bond donors <= 5", correct = true },
+  { text = "Molecular weight >= 5000" },
+  { text = "logP <= 50" },
+  { text = "Ring count exactly 1" },
+]
+
+[[lessons.quiz]]
+prompt = "ECFP/Morgan fingerprints are the de-facto standard for:"
+explanation = "Circular fingerprints capture local environments well."
+options = [
+  { text = "Similarity search and ML features", correct = true },
+  { text = "Storing 3D coordinates" },
+  { text = "Measuring melting points" },
+  { text = "Naming molecules" },
+]
+
+[[lessons.quiz]]
+prompt = "If a=12, b=10 and c=6 shared bits, the Tanimoto coefficient is:"
+explanation = "T = c/(a+b-c) = 6/(12+10-6) = 6/16."
+options = [
+  { text = "6 / 16 = 0.375", correct = true },
+  { text = "6 / 22" },
+  { text = "6 / 120" },
+  { text = "12 / 10" },
+]
+
+[[lessons.quiz]]
+prompt = "The Dice coefficient is defined as:"
+explanation = "Dice weights the intersection more heavily than Tanimoto."
+options = [
+  { text = "2c / (a + b)", correct = true },
+  { text = "c / (a + b - c)" },
+  { text = "c / (a * b)" },
+  { text = "(a + b) / c" },
+]
+
+[[lessons.quiz]]
+prompt = "A fingerprint screen before VF2 matching works because it is:"
+explanation = "Every query bit must be set in a true match, so the screen filters cheaply."
+options = [
+  { text = "A necessary condition that cheaply rules out non-matches", correct = true },
+  { text = "A sufficient condition that confirms all matches" },
+  { text = "A way to compute logP" },
+  { text = "A 3D alignment method" },
+]
+
+[[lessons.quiz]]
+prompt = "Overfitting in QSAR shows up as:"
+explanation = "The U-shaped generalisation curve signals overfitting at high complexity."
+options = [
+  { text = "Training error falling while test error eventually rises", correct = true },
+  { text = "Both errors always falling forever" },
+  { text = "Test error always lower than training error" },
+  { text = "No relationship between complexity and error" },
+]

@@ -1,0 +1,314 @@
+title = "Engineering Dynamics — Basics"
+description = "Build physical intuition for motion: position, velocity and acceleration; rectilinear and projectile motion; relative motion; and a first reading of Newton's second law. Plenty of plots and worked numbers, minimal heavy math."
+level = "Beginner"
+
+[[lessons]]
+title = "What dynamics studies"
+type = "text"
+duration = "10 min"
+body = "00-what-dynamics-studies.md"
+
+[[lessons]]
+title = "Quiz: What dynamics studies"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes kinematics from kinetics?"
+explanation = "Kinematics is the geometry of motion (x, v, a); kinetics connects forces to that motion via Newton's laws."
+options = [
+  { text = "Kinematics describes motion; kinetics links forces to motion", correct = true },
+  { text = "Kinematics deals with forces; kinetics ignores them" },
+  { text = "They are two names for the same thing" },
+  { text = "Kinematics applies only to rigid bodies" },
+]
+
+[[lessons.quiz]]
+prompt = "When is the particle model appropriate?"
+explanation = "A particle has all mass at a point; it is valid when orientation/rotation does not matter."
+options = [
+  { text = "When the body's rotation and size can be ignored", correct = true },
+  { text = "Only when the body is literally a single atom" },
+  { text = "Whenever the body is spinning quickly" },
+  { text = "Only for bodies in static equilibrium" },
+]
+
+[[lessons.quiz]]
+prompt = "For constant acceleration, which equation is correct?"
+explanation = "Integrating constant acceleration twice gives x = x0 + v0 t + (1/2) a t^2."
+options = [
+  { text = "x = x0 + v0 t + (1/2) a t^2", correct = true },
+  { text = "x = x0 + (1/2) v0 t^2" },
+  { text = "v = v0 + (1/2) a t^2" },
+  { text = "x = v0 + a t" },
+]
+
+[[lessons]]
+title = "Rectilinear motion: position, velocity, acceleration"
+type = "text"
+duration = "12 min"
+body = "02-rectilinear-motion-position-velocity-acceleration.md"
+
+[[lessons]]
+title = "Quiz: Rectilinear motion: position, velocity, acceleration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "On a velocity-time graph, what does the area under the curve represent?"
+explanation = "Area under v(t) is the integral of velocity, which is displacement; the slope is acceleration."
+options = [
+  { text = "Displacement", correct = true },
+  { text = "Acceleration" },
+  { text = "Jerk" },
+  { text = "Force" },
+]
+
+[[lessons.quiz]]
+prompt = "A car brakes from 25 m/s at -6 m/s^2. Its approximate stopping distance is?"
+explanation = "d = v0^2/(2|a|) = 625/12 ~= 52 m."
+options = [
+  { text = "About 52 m", correct = true },
+  { text = "About 25 m" },
+  { text = "About 150 m" },
+  { text = "About 4 m" },
+]
+
+[[lessons.quiz]]
+prompt = "The identity a dx = v dv is most useful when?"
+explanation = "It eliminates time, giving v^2 = v0^2 + 2 integral(a dx) when a depends on x."
+options = [
+  { text = "Acceleration is known as a function of position", correct = true },
+  { text = "Acceleration is always zero" },
+  { text = "Time is the only known variable" },
+  { text = "The motion is two-dimensional" },
+]
+
+[[lessons]]
+title = "Curvilinear motion and projectiles"
+type = "text"
+duration = "12 min"
+body = "04-curvilinear-motion-and-projectiles.md"
+
+[[lessons]]
+title = "Quiz: Curvilinear motion and projectiles"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "During projectile flight (no drag), the horizontal velocity is?"
+explanation = "Gravity acts only vertically, so the horizontal component stays constant."
+options = [
+  { text = "Constant, because there is no horizontal force", correct = true },
+  { text = "Increasing due to gravity" },
+  { text = "Zero throughout" },
+  { text = "Equal to the vertical velocity" },
+]
+
+[[lessons.quiz]]
+prompt = "On flat ground, range is maximized at which launch angle?"
+explanation = "R = v0^2 sin(2 theta)/g is largest when sin(2 theta) = 1, i.e. theta = 45 degrees."
+options = [
+  { text = "45 degrees", correct = true },
+  { text = "30 degrees" },
+  { text = "60 degrees" },
+  { text = "90 degrees" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do the x and y motions of a projectile decouple?"
+explanation = "With constant acceleration only in y, each component integrates independently."
+options = [
+  { text = "Because the acceleration (gravity) is constant and purely vertical", correct = true },
+  { text = "Because air resistance couples them" },
+  { text = "Because horizontal velocity is zero" },
+  { text = "Because the path is a straight line" },
+]
+
+[[lessons]]
+title = "Normal and tangential acceleration"
+type = "text"
+duration = "11 min"
+body = "06-normal-and-tangential-acceleration.md"
+
+[[lessons]]
+title = "Quiz: Normal and tangential acceleration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which acceleration component changes the direction of motion?"
+explanation = "The normal component points toward the center of curvature and turns the velocity vector."
+options = [
+  { text = "Normal acceleration a_n = v^2/rho", correct = true },
+  { text = "Tangential acceleration a_t = dv/dt" },
+  { text = "Gravitational acceleration only" },
+  { text = "None of them" },
+]
+
+[[lessons.quiz]]
+prompt = "A body moving at constant speed around a curve has?"
+explanation = "Constant speed means a_t = 0, but turning means a_n = v^2/rho is not zero."
+options = [
+  { text = "Zero tangential but nonzero normal acceleration", correct = true },
+  { text = "Zero total acceleration" },
+  { text = "Nonzero tangential acceleration" },
+  { text = "Zero normal acceleration" },
+]
+
+[[lessons.quiz]]
+prompt = "At v = 20 m/s on a curve of radius 50 m, the normal acceleration is?"
+explanation = "a_n = v^2/rho = 400/50 = 8 m/s^2."
+options = [
+  { text = "8 m/s^2", correct = true },
+  { text = "0.4 m/s^2" },
+  { text = "400 m/s^2" },
+  { text = "2.5 m/s^2" },
+]
+
+[[lessons]]
+title = "Relative motion of particles"
+type = "text"
+duration = "10 min"
+body = "08-relative-motion-of-particles.md"
+
+[[lessons]]
+title = "Quiz: Relative motion of particles"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For non-rotating translating frames, how do velocities combine?"
+explanation = "Relative motion adds vectorially: v_B equals v_A plus the velocity of B relative to A."
+options = [
+  { text = "v_B = v_A + v_B/A (vector addition)", correct = true },
+  { text = "v_B = v_A - v_B/A only along x" },
+  { text = "v_B = v_A * v_B/A" },
+  { text = "Velocities cannot be related between frames" },
+]
+
+[[lessons.quiz]]
+prompt = "A boat does 3 m/s relative to water against a 1.5 m/s current. To cross straight, aim?"
+explanation = "sin(alpha) = 1.5/3 = 0.5, so alpha = 30 degrees upstream cancels the drift."
+options = [
+  { text = "30 degrees upstream", correct = true },
+  { text = "Straight across (0 degrees)" },
+  { text = "60 degrees upstream" },
+  { text = "Straight downstream" },
+]
+
+[[lessons.quiz]]
+prompt = "The term v_B/A means?"
+explanation = "v_B/A is the velocity of B measured in A's (translating) frame."
+options = [
+  { text = "The velocity of B as seen from A", correct = true },
+  { text = "The velocity of A as seen from B" },
+  { text = "The sum of both speeds" },
+  { text = "The acceleration of B" },
+]
+
+[[lessons]]
+title = "Newton's second law: a first look"
+type = "text"
+duration = "11 min"
+body = "10-newton-s-second-law-a-first-look.md"
+
+[[lessons]]
+title = "Quiz: Newton's second law: a first look"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Newton's second law in vector form states?"
+explanation = "The net force equals mass times acceleration, component by component."
+options = [
+  { text = "Sum of forces = m a", correct = true },
+  { text = "Sum of forces = m v" },
+  { text = "Sum of forces = 0 always" },
+  { text = "Sum of forces = m / a" },
+]
+
+[[lessons.quiz]]
+prompt = "On a frictionless incline of angle theta, a block's acceleration is?"
+explanation = "Only the weight component m g sin(theta) acts along the slope, so a = g sin(theta), mass cancels."
+options = [
+  { text = "g sin(theta), independent of mass", correct = true },
+  { text = "g cos(theta), proportional to mass" },
+  { text = "g, regardless of angle" },
+  { text = "Zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Why draw a free-body diagram first?"
+explanation = "An FBD isolates the body and exposes all external forces so the equations of motion can be written correctly."
+options = [
+  { text = "To isolate the body and show every external force before writing equations", correct = true },
+  { text = "To compute energy directly" },
+  { text = "Because it replaces Newton's law" },
+  { text = "To find the natural frequency" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which pair correctly defines velocity and acceleration?"
+explanation = "Velocity is the time derivative of position; acceleration is the time derivative of velocity."
+options = [
+  { text = "v = dx/dt and a = dv/dt", correct = true },
+  { text = "v = dv/dt and a = dx/dt" },
+  { text = "v = integral of a and a = integral of v" },
+  { text = "v = a t^2 and a = v t" },
+]
+
+[[lessons.quiz]]
+prompt = "A projectile launched at 20 m/s and 45 degrees has a range of about?"
+explanation = "R = v0^2 sin(2 theta)/g = 400 * 1 / 9.81 ~= 41 m."
+options = [
+  { text = "About 41 m", correct = true },
+  { text = "About 20 m" },
+  { text = "About 80 m" },
+  { text = "About 4 m" },
+]
+
+[[lessons.quiz]]
+prompt = "Centripetal (normal) acceleration depends on?"
+explanation = "a_n = v^2/rho points toward the center of curvature."
+options = [
+  { text = "Speed squared divided by radius of curvature", correct = true },
+  { text = "Speed divided by radius" },
+  { text = "Radius divided by speed" },
+  { text = "Only the tangential force" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about relative velocity is correct?"
+explanation = "Velocities add vectorially; v_B/A is the negative of v_A/B."
+options = [
+  { text = "v_B = v_A + v_B/A for translating frames", correct = true },
+  { text = "Relative velocity is always zero" },
+  { text = "v_B/A equals v_A/B" },
+  { text = "Velocities multiply between frames" },
+]
+
+[[lessons.quiz]]
+prompt = "Weight and mass differ how?"
+explanation = "Mass is constant inertia; weight W = m g is a force that varies with g."
+options = [
+  { text = "Mass is inertia (kg); weight is the gravitational force m g (N)", correct = true },
+  { text = "They are identical quantities" },
+  { text = "Weight is measured in kilograms" },
+  { text = "Mass changes with location, weight does not" },
+]
+
+[[lessons.quiz]]
+prompt = "A block on a frictionless 30 degree incline accelerates at about?"
+explanation = "a = g sin(30) = 9.81 * 0.5 ~= 4.9 m/s^2, independent of mass."
+options = [
+  { text = "About 4.9 m/s^2", correct = true },
+  { text = "About 9.8 m/s^2" },
+  { text = "About 8.5 m/s^2" },
+  { text = "Zero" },
+]

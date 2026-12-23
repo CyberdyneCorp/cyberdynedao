@@ -1,0 +1,273 @@
+title = "Mechanics of Materials — Intermediate"
+description = "The core quantitative methods of mechanics of materials: axial deformation of bars and statically indeterminate assemblies, torsion of circular shafts, shear-force and bending-moment diagrams, the flexure formula for bending stress and the transverse shear stress formula. Worked equations, plots and Python computations throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Axial deformation and indeterminate bars"
+type = "text"
+duration = "13 min"
+body = "00-axial-deformation-and-indeterminate-bars.md"
+
+[[lessons]]
+title = "Quiz: Axial deformation and indeterminate bars"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A bar is statically indeterminate when:"
+explanation = "Indeterminacy means more unknown reactions than equilibrium equations."
+options = [
+  { text = "equilibrium alone cannot determine all the reactions", correct = true },
+  { text = "it carries no load" },
+  { text = "its area is constant" },
+  { text = "it is made of a single material" },
+]
+
+[[lessons.quiz]]
+prompt = "To solve an indeterminate axial problem you add which equation type to equilibrium?"
+explanation = "Compatibility (geometry of deformation) plus the force-deformation law closes the system."
+options = [
+  { text = "a compatibility (deformation) condition", correct = true },
+  { text = "a second equilibrium equation only" },
+  { text = "a power-balance equation" },
+  { text = "a fatigue criterion" },
+]
+
+[[lessons.quiz]]
+prompt = "The thermal stress in a fully restrained bar heated by delta_T is:"
+explanation = "A restrained bar cannot expand, so sigma = E*alpha*delta_T develops."
+options = [
+  { text = "sigma = E times alpha times delta_T", correct = true },
+  { text = "sigma = alpha times delta_T" },
+  { text = "sigma = E divided by (alpha delta_T)" },
+  { text = "sigma = zero, always" },
+]
+
+[[lessons]]
+title = "Torsion of circular shafts"
+type = "text"
+duration = "12 min"
+body = "02-torsion-of-circular-shafts.md"
+
+[[lessons]]
+title = "Quiz: Torsion of circular shafts"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the torsion formula, shear stress across a circular shaft:"
+explanation = "tau = T rho / J grows linearly with radial position rho."
+options = [
+  { text = "increases linearly from zero at the centre to a maximum at the surface", correct = true },
+  { text = "is uniform across the section" },
+  { text = "is maximum at the centre" },
+  { text = "is zero at the surface" },
+]
+
+[[lessons.quiz]]
+prompt = "The angle of twist of a circular shaft is:"
+explanation = "phi = TL/(GJ), with J the polar moment of inertia."
+options = [
+  { text = "phi = T L / (G J)", correct = true },
+  { text = "phi = G J / (T L)" },
+  { text = "phi = T J / (G L)" },
+  { text = "phi = L / (T G J)" },
+]
+
+[[lessons.quiz]]
+prompt = "A hollow circular shaft is more efficient than a solid one because:"
+explanation = "Stress is lowest near the axis, so a tube gives similar J at much lower weight."
+options = [
+  { text = "material near the axis carries little stress, so removing it saves weight", correct = true },
+  { text = "the centre carries the most stress" },
+  { text = "it has zero polar moment of inertia" },
+  { text = "shear stress is highest at the centre" },
+]
+
+[[lessons]]
+title = "Shear force and bending moment diagrams"
+type = "text"
+duration = "13 min"
+body = "04-shear-force-and-bending-moment-diagrams.md"
+
+[[lessons]]
+title = "Quiz: Shear force and bending moment diagrams"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The relationship between bending moment and shear force is:"
+explanation = "Shear is the slope of the moment diagram: dM/dx = V."
+options = [
+  { text = "dM/dx = V", correct = true },
+  { text = "dV/dx = M" },
+  { text = "M = V squared" },
+  { text = "M and V are unrelated" },
+]
+
+[[lessons.quiz]]
+prompt = "The bending moment is extreme at the section where:"
+explanation = "Since dM/dx = V, M is extreme where V crosses zero."
+options = [
+  { text = "the shear force is zero", correct = true },
+  { text = "the shear force is maximum" },
+  { text = "the load is zero" },
+  { text = "the deflection is zero" },
+]
+
+[[lessons.quiz]]
+prompt = "For a simply supported beam of span L with a central point load P, the maximum moment is:"
+explanation = "Reactions are P/2 each, giving M_max = (P/2)(L/2) = PL/4 at midspan."
+options = [
+  { text = "P L / 4", correct = true },
+  { text = "P L / 2" },
+  { text = "P L / 8" },
+  { text = "P L" },
+]
+
+[[lessons]]
+title = "Bending stress and the flexure formula"
+type = "text"
+duration = "12 min"
+body = "06-bending-stress-and-the-flexure-formula.md"
+
+[[lessons]]
+title = "Quiz: Bending stress and the flexure formula"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The flexure formula gives bending stress as:"
+explanation = "Bending stress varies linearly with y: sigma = -M y / I."
+options = [
+  { text = "sigma = M y / I (linear in distance from the neutral axis)", correct = true },
+  { text = "sigma = M I / y" },
+  { text = "sigma = V Q / (I t)" },
+  { text = "sigma = T r / J" },
+]
+
+[[lessons.quiz]]
+prompt = "Bending stress is zero at the:"
+explanation = "Strain and stress are zero on the neutral axis and largest at the extreme fibres."
+options = [
+  { text = "neutral axis (centroid)", correct = true },
+  { text = "top fibre" },
+  { text = "bottom fibre" },
+  { text = "supports" },
+]
+
+[[lessons.quiz]]
+prompt = "For a rectangular section b x h, the second moment of area is:"
+explanation = "I = bh^3/12, so depth h dominates bending stiffness."
+options = [
+  { text = "I = b h^3 / 12", correct = true },
+  { text = "I = b h / 12" },
+  { text = "I = b^3 h / 12" },
+  { text = "I = h / (12 b)" },
+]
+
+[[lessons]]
+title = "Transverse shear stress in beams"
+type = "text"
+duration = "11 min"
+body = "08-transverse-shear-stress-in-beams.md"
+
+[[lessons]]
+title = "Quiz: Transverse shear stress in beams"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The transverse shear stress in a beam is given by:"
+explanation = "The shear formula is tau = VQ/(It), with Q the first moment of area."
+options = [
+  { text = "tau = V Q / (I t)", correct = true },
+  { text = "tau = M y / I" },
+  { text = "tau = T r / J" },
+  { text = "tau = N / A" },
+]
+
+[[lessons.quiz]]
+prompt = "Across a rectangular section, transverse shear stress is maximum at the:"
+explanation = "Shear stress is parabolic, zero at the top/bottom and peak at the neutral axis."
+options = [
+  { text = "neutral axis", correct = true },
+  { text = "top and bottom fibres" },
+  { text = "supports only" },
+  { text = "corners" },
+]
+
+[[lessons.quiz]]
+prompt = "For a rectangular section the maximum shear stress equals:"
+explanation = "tau_max = (3/2) V/A for a rectangular cross-section."
+options = [
+  { text = "1.5 times the average V/A", correct = true },
+  { text = "the average V/A" },
+  { text = "0.5 times V/A" },
+  { text = "3 times V/A" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Axial deformation of a uniform bar is:"
+explanation = "delta = NL/(AE)."
+options = [
+  { text = "delta = N L / (A E)", correct = true },
+  { text = "delta = A E / (N L)" },
+  { text = "delta = N A / (E L)" },
+  { text = "delta = E / (N L A)" },
+]
+
+[[lessons.quiz]]
+prompt = "The polar moment of inertia J appears in the formula for:"
+explanation = "J governs torsion: tau = T rho / J and phi = TL/(GJ)."
+options = [
+  { text = "torsional shear stress and angle of twist", correct = true },
+  { text = "bending stress" },
+  { text = "axial deformation" },
+  { text = "buckling load" },
+]
+
+[[lessons.quiz]]
+prompt = "Distributed load w(x) relates to shear by:"
+explanation = "The load is the negative slope of the shear diagram."
+options = [
+  { text = "dV/dx = -w", correct = true },
+  { text = "dV/dx = +M" },
+  { text = "V = w squared" },
+  { text = "w = V times M" },
+]
+
+[[lessons.quiz]]
+prompt = "The section modulus S is defined as:"
+explanation = "S = I/c; maximum bending stress is M/S."
+options = [
+  { text = "I / c", correct = true },
+  { text = "I times c" },
+  { text = "c / I" },
+  { text = "M / I" },
+]
+
+[[lessons.quiz]]
+prompt = "An I-beam concentrates area in its flanges to:"
+explanation = "Pushing area far from the neutral axis raises I efficiently."
+options = [
+  { text = "maximize the second moment of area I for a given weight", correct = true },
+  { text = "reduce the second moment of area" },
+  { text = "eliminate shear stress" },
+  { text = "increase Poisson's ratio" },
+]
+
+[[lessons.quiz]]
+prompt = "Power transmitted by a rotating shaft relates to torque and speed by:"
+explanation = "P = T*omega, so T = P/omega for a given angular speed."
+options = [
+  { text = "P = T times omega", correct = true },
+  { text = "P = T divided by omega" },
+  { text = "P = omega divided by T" },
+  { text = "P = T plus omega" },
+]

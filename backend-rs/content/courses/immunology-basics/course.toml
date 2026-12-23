@@ -1,0 +1,273 @@
+title = "Immunology — Basics"
+description = "The immune system from the ground up: the layered defences from physical barriers to innate and adaptive immunity, the cells and molecules of innate immunity, pattern recognition and inflammation, the complement cascade, and a first look at how lymphocytes provide specificity and memory. Built on real molecular detail with interactive plots and pathway diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "What the immune system defends and how"
+type = "text"
+duration = "10 min"
+body = "00-what-the-immune-system-defends-and-how.md"
+
+[[lessons]]
+title = "Quiz: What the immune system defends and how"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the central problem the immune system must solve?"
+explanation = "Immunity must destroy pathogens and cancer while sparing self."
+options = [
+  { text = "Discriminating dangerous threats from healthy self tissue", correct = true },
+  { text = "Producing energy for the cell" },
+  { text = "Replicating DNA accurately" },
+  { text = "Transporting oxygen in the blood" },
+]
+
+[[lessons.quiz]]
+prompt = "How does innate immunity differ from adaptive immunity in timing?"
+explanation = "Innate is fast and fixed; adaptive is slower, specific and improves with experience."
+options = [
+  { text = "Innate responds in minutes to hours; adaptive takes days", correct = true },
+  { text = "Adaptive responds first, innate later" },
+  { text = "Both respond at exactly the same speed" },
+  { text = "Innate takes weeks while adaptive is instant" },
+]
+
+[[lessons.quiz]]
+prompt = "Which feature is unique to adaptive immunity?"
+explanation = "Adaptive immunity leaves memory, making recall responses faster and larger."
+options = [
+  { text = "Immunological memory of past exposures", correct = true },
+  { text = "Use of physical barriers like skin" },
+  { text = "The same response on every exposure" },
+  { text = "Germline-encoded fixed receptors only" },
+]
+
+[[lessons]]
+title = "Innate immunity: cells and barriers"
+type = "text"
+duration = "11 min"
+body = "02-innate-immunity-cells-and-barriers.md"
+
+[[lessons]]
+title = "Quiz: Innate immunity: cells and barriers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which cell is typically the first phagocyte to arrive at a wound?"
+explanation = "Neutrophils are abundant, short-lived first responders."
+options = [
+  { text = "The neutrophil", correct = true },
+  { text = "The B cell" },
+  { text = "The plasma cell" },
+  { text = "The memory T cell" },
+]
+
+[[lessons.quiz]]
+prompt = "How do NK cells decide to kill a target?"
+explanation = "NK cells target stressed or infected cells that downregulate MHC-I."
+options = [
+  { text = "They kill cells that have lowered MHC-I (missing-self)", correct = true },
+  { text = "They require a specific antibody for every target" },
+  { text = "They only kill cells with high MHC-I" },
+  { text = "They engulf bacteria by phagocytosis" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the NADPH oxidase respiratory burst produce inside the phagosome?"
+explanation = "The respiratory burst floods the phagosome with microbicidal ROS."
+options = [
+  { text = "Reactive oxygen species that kill the engulfed microbe", correct = true },
+  { text = "Antibodies" },
+  { text = "New ribosomes" },
+  { text = "Glucose for the cell" },
+]
+
+[[lessons]]
+title = "Pattern recognition and inflammation"
+type = "text"
+duration = "12 min"
+body = "04-pattern-recognition-and-inflammation.md"
+
+[[lessons]]
+title = "Quiz: Pattern recognition and inflammation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What do pattern recognition receptors (PRRs) recognize?"
+explanation = "PRRs bind conserved PAMPs like LPS that microbes cannot easily lose."
+options = [
+  { text = "Conserved molecular patterns shared by classes of microbes (PAMPs)", correct = true },
+  { text = "A single unique antigen per receptor" },
+  { text = "Only host self proteins" },
+  { text = "Random sequences with no pattern" },
+]
+
+[[lessons.quiz]]
+prompt = "TLR4 engagement signals through MyD88 to activate which transcription factor?"
+explanation = "TLR signaling activates NF-kB to transcribe TNF, IL-1, IL-6 and chemokines."
+options = [
+  { text = "NF-kB, driving inflammatory cytokine genes", correct = true },
+  { text = "Hemoglobin" },
+  { text = "DNA polymerase" },
+  { text = "The proteasome" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a DAMP?"
+explanation = "DAMPs are damage-associated molecular patterns from injured host tissue."
+options = [
+  { text = "A danger signal released by damaged self cells, such as ATP or HMGB1", correct = true },
+  { text = "A microbial sugar only" },
+  { text = "A type of antibody" },
+  { text = "A complement protein" },
+]
+
+[[lessons]]
+title = "The complement cascade"
+type = "text"
+duration = "11 min"
+body = "06-the-complement-cascade.md"
+
+[[lessons]]
+title = "Quiz: The complement cascade"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What kind of system is complement?"
+explanation = "Complement is an amplifying cascade of ~30 plasma proteins."
+options = [
+  { text = "A proteolytic cascade that amplifies as each component cleaves the next", correct = true },
+  { text = "A single membrane protein" },
+  { text = "A type of T-cell receptor" },
+  { text = "A DNA repair pathway" },
+]
+
+[[lessons.quiz]]
+prompt = "Which complement function is performed by C3b?"
+explanation = "C3b opsonizes targets; C5b-C9 forms the MAC; C3a/C5a are anaphylatoxins."
+options = [
+  { text = "Opsonization: coating microbes for phagocytosis", correct = true },
+  { text = "Forming the membrane attack complex alone" },
+  { text = "Cleaving DNA" },
+  { text = "Presenting antigen on MHC" },
+]
+
+[[lessons.quiz]]
+prompt = "All three complement pathways converge on cleaving which component?"
+explanation = "Classical, lectin and alternative pathways all generate a C3 convertase."
+options = [
+  { text = "C3", correct = true },
+  { text = "IgE" },
+  { text = "CD4" },
+  { text = "Lysozyme" },
+]
+
+[[lessons]]
+title = "Adaptive immunity and clonal selection"
+type = "text"
+duration = "12 min"
+body = "08-adaptive-immunity-and-clonal-selection.md"
+
+[[lessons]]
+title = "Quiz: Adaptive immunity and clonal selection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is the diversity of antigen receptors generated?"
+explanation = "V(D)J recombination builds a repertoire of ~10^11 distinct receptors."
+options = [
+  { text = "V(D)J recombination shuffles gene segments in each lymphocyte", correct = true },
+  { text = "Each receptor is copied from a single fixed gene" },
+  { text = "Receptors are absorbed from food" },
+  { text = "Complement assembles them" },
+]
+
+[[lessons.quiz]]
+prompt = "What does clonal selection state?"
+explanation = "Burnet's clonal selection: antigen selects matching clones to expand."
+options = [
+  { text = "Antigen selects and expands the rare pre-existing clones whose receptor fits it", correct = true },
+  { text = "Antigen creates a brand-new receptor on demand" },
+  { text = "All lymphocytes respond to every antigen equally" },
+  { text = "Lymphocytes never proliferate" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a secondary response faster and stronger than a primary one?"
+explanation = "Surviving memory lymphocytes give the faster, larger secondary response."
+options = [
+  { text = "Memory clones persist and respond rapidly on re-exposure", correct = true },
+  { text = "The pathogen is weaker the second time" },
+  { text = "Barriers improve permanently" },
+  { text = "Complement is no longer needed" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Place the layers of defense in the order a pathogen encounters them."
+explanation = "Defense is layered: physical barriers, fast innate, then slow specific adaptive."
+options = [
+  { text = "Barriers, then innate immunity, then adaptive immunity", correct = true },
+  { text = "Adaptive, then innate, then barriers" },
+  { text = "Innate, then barriers, then adaptive" },
+  { text = "Adaptive and barriers simultaneously, innate never" },
+]
+
+[[lessons.quiz]]
+prompt = "Which cell bridges innate and adaptive immunity by presenting antigen?"
+explanation = "Dendritic cells are professional antigen-presenting cells that prime T cells."
+options = [
+  { text = "The dendritic cell", correct = true },
+  { text = "The erythrocyte" },
+  { text = "The platelet" },
+  { text = "The neutrophil only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of the membrane attack complex (C5b-C9)?"
+explanation = "The MAC lyses pathogens; host cells are protected by CD55/CD59."
+options = [
+  { text = "It punches pores in the target membrane, causing lysis", correct = true },
+  { text = "It transcribes cytokine genes" },
+  { text = "It recombines antibody genes" },
+  { text = "It transports peptides into the ER" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about innate immunity is correct?"
+explanation = "Innate immunity is rapid, fixed in specificity and evolutionarily ancient."
+options = [
+  { text = "It is fast, germline-encoded and the same on each exposure", correct = true },
+  { text = "It is slow and improves with memory" },
+  { text = "It uses V(D)J-recombined receptors" },
+  { text = "It is unique to vertebrates" },
+]
+
+[[lessons.quiz]]
+prompt = "What does opsonization accomplish?"
+explanation = "Opsonins like C3b and antibody tag microbes for phagocytosis."
+options = [
+  { text = "It coats a microbe to make it easier for phagocytes to engulf", correct = true },
+  { text = "It directly synthesizes ATP" },
+  { text = "It mutates antibody genes" },
+  { text = "It builds the plasma membrane" },
+]
+
+[[lessons.quiz]]
+prompt = "Two features define adaptive immunity. Which pair is correct?"
+explanation = "Each clone is specific, and surviving memory clones speed up recall responses."
+options = [
+  { text = "Specificity and memory", correct = true },
+  { text = "Speed and non-specificity" },
+  { text = "Lysozyme and mucus" },
+  { text = "Phagocytosis and the respiratory burst" },
+]

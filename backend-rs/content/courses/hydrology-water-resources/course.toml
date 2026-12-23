@@ -1,0 +1,467 @@
+title = "Hydrology & Water Resources"
+description = "Quantifying water in the environment - the hydrologic cycle, rainfall, watersheds, runoff and floods - to design resilient water infrastructure under a changing climate. Every lesson pairs a direct explanation with a worked hydrologic calculation and a diagram, grounded in standard practice (rational method, SCS curve number, IDF curves, flood frequency)."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is hydrology, in one line?"
+explanation = "Hydrology quantifies the movement and storage of water; water resources engineering turns that into design."
+options = [
+  { text = "The study of ocean currents only" },
+  { text = "The science of water on and below the land surface - how much falls, where it goes, and how fast it moves", correct = true },
+  { text = "The chemistry of drinking water treatment" },
+  { text = "A method for pouring concrete underwater" },
+]
+
+[[lessons.quiz]]
+prompt = "How is each content lesson structured in this course?"
+explanation = "Explanation plus a concrete calculation plus a diagram, then a checkpoint quiz - and a final quiz at the end."
+options = [
+  { text = "Pure theory with no numbers" },
+  { text = "A direct explanation, a worked hydrologic calculation, and a diagram, followed by a short quiz", correct = true },
+  { text = "Only multiple-choice questions" },
+  { text = "A video with no text" },
+]
+
+[[lessons]]
+title = "The hydrologic cycle"
+type = "text"
+duration = "9 min"
+body = "02-the-hydrologic-cycle.md"
+
+[[lessons]]
+title = "Quiz: The hydrologic cycle"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What drives the hydrologic cycle?"
+explanation = "The sun lifts water into the atmosphere; gravity brings it back down and moves it seaward. Water is conserved, not created."
+options = [
+  { text = "Only ocean tides" },
+  { text = "Solar energy (evaporation) and gravity (precipitation and flow), circulating a fixed amount of water", correct = true },
+  { text = "Chemical reactions in the soil" },
+  { text = "Human pumping alone" },
+]
+
+[[lessons.quiz]]
+prompt = "In the water balance dS = P - Q - ET, what does a positive dS mean?"
+explanation = "Inputs exceeded outputs, so storage grew. Negative dS is a drawdown (drought) signal."
+options = [
+  { text = "The basin lost stored water" },
+  { text = "Water was added to storage - soil moisture and aquifers recharged over the period", correct = true },
+  { text = "Precipitation was zero" },
+  { text = "Evapotranspiration exceeded precipitation" },
+]
+
+[[lessons.quiz]]
+prompt = "A basin gets 1000 mm of rain and produces 300 mm of runoff. What is the runoff coefficient?"
+explanation = "C = Q / P = 300 / 1000 = 0.30. The rest was lost to ET, infiltration, and storage."
+options = [
+  { text = "0.03" },
+  { text = "3.3" },
+  { text = "0.30 - about 30 percent of rain became streamflow", correct = true },
+  { text = "It cannot be computed" },
+]
+
+[[lessons]]
+title = "Precipitation and rainfall analysis"
+type = "text"
+duration = "10 min"
+body = "04-precipitation-and-rainfall-analysis.md"
+
+[[lessons]]
+title = "Quiz: Precipitation and rainfall analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do the Thiessen and isohyetal methods exist instead of just averaging the gauges?"
+explanation = "A plain mean assumes each gauge represents equal area; Thiessen and isohyetal account for the area each gauge actually represents."
+options = [
+  { text = "They are older and slower" },
+  { text = "They weight point gauges by area, giving a better basin average when gauges are unevenly spaced or terrain varies", correct = true },
+  { text = "They ignore the rainfall data" },
+  { text = "They only work for a single gauge" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Thiessen method, each gauge is weighted by..."
+explanation = "Areal average = sum(P times area) divided by total area, where each area is the Thiessen polygon nearest that gauge."
+options = [
+  { text = "its elevation" },
+  { text = "the area of the polygon closest to that gauge", correct = true },
+  { text = "the number of tips of its bucket" },
+  { text = "the distance to the basin outlet" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a change of slope in a double-mass curve indicate?"
+explanation = "The curve should be a straight line if the station is consistent with its neighbors; a slope break flags a data problem."
+options = [
+  { text = "A leap year" },
+  { text = "An inconsistency in the gauge record - the station was likely moved or its exposure changed and needs correction", correct = true },
+  { text = "That rainfall stopped forever" },
+  { text = "That the basin doubled in area" },
+]
+
+[[lessons]]
+title = "Infiltration and evapotranspiration"
+type = "text"
+duration = "10 min"
+body = "06-infiltration-and-evapotranspiration.md"
+
+[[lessons]]
+title = "Quiz: Infiltration and evapotranspiration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to Horton's model, how does infiltration capacity change during a storm?"
+explanation = "f(t) = fc + (f0 - fc) e^(-kt): dry soil accepts water fast, then the rate falls toward the saturated capacity fc."
+options = [
+  { text = "It stays constant" },
+  { text = "It starts high on dry soil and decays exponentially toward a lower steady rate as the soil saturates", correct = true },
+  { text = "It increases without limit" },
+  { text = "It is always zero" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between potential ET and actual ET?"
+explanation = "In a wet climate actual ET approaches PET; in a dry one, actual ET falls short because there is not enough water to meet demand."
+options = [
+  { text = "They are identical" },
+  { text = "Potential ET is the atmospheric demand if water were unlimited; actual ET is capped by the water actually available", correct = true },
+  { text = "Potential ET only happens at night" },
+  { text = "Actual ET ignores plants" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do infiltration and ET matter for flood design?"
+explanation = "The loss processes decide how much of the storm becomes the runoff a culvert or channel must carry."
+options = [
+  { text = "They do not - only rainfall matters" },
+  { text = "Runoff equals rainfall minus losses; underestimating the losses overestimates runoff, and vice versa", correct = true },
+  { text = "They only matter for groundwater" },
+  { text = "They replace the need to measure rainfall" },
+]
+
+[[lessons]]
+title = "Watersheds and hydrographs"
+type = "text"
+duration = "10 min"
+body = "08-watersheds-and-hydrographs.md"
+
+[[lessons]]
+title = "Quiz: Watersheds and hydrographs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a watershed?"
+explanation = "Hydrologic design is always for a watershed at a chosen outlet point; the divide (ridgeline) sets its boundary."
+options = [
+  { text = "A building that stores water" },
+  { text = "The area of land that drains to a common outlet, bounded by the drainage divide", correct = true },
+  { text = "A single rain gauge" },
+  { text = "The channel bed only" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a longer time of concentration imply about the hydrograph?"
+explanation = "Steep, paved basins have short tc and peaky hydrographs; flat, porous basins have long tc and muted ones."
+options = [
+  { text = "A faster, sharper peak" },
+  { text = "A slower, flatter response - water takes longer to reach the outlet", correct = true },
+  { text = "No runoff at all" },
+  { text = "A doubling of rainfall" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a unit hydrograph?"
+explanation = "It treats the basin as linear: scale by rainfall amount and add shifted copies to build the response to a real storm. It is a cornerstone of applied hydrology because it turns a complex basin into a reusable, linear response function."
+options = [
+  { text = "The hydrograph of the largest flood on record" },
+  { text = "The basin response to one unit of runoff over a set duration, scaled and summed to model any storm", correct = true },
+  { text = "A gauge reading in metric units" },
+  { text = "The baseflow with no storm" },
+]
+
+[[lessons]]
+title = "Rainfall-runoff modeling (rational method, SCS)"
+type = "text"
+duration = "11 min"
+body = "10-rainfall-runoff-modeling-rational-method-scs.md"
+
+[[lessons]]
+title = "Quiz: Rainfall-runoff modeling (rational method, SCS)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the rational method Q = C i A, what is i?"
+explanation = "The storm must last at least tc so the whole basin contributes; i is read from an IDF curve at that duration."
+options = [
+  { text = "The infiltration rate" },
+  { text = "The design rainfall intensity, taken for a duration equal to the time of concentration", correct = true },
+  { text = "The basin slope" },
+  { text = "The number of gauges" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the rational method restricted to small catchments?"
+explanation = "Over a large, mixed basin rainfall and C vary too much; the SCS method is used instead."
+options = [
+  { text = "Because the arithmetic is hard for big ones" },
+  { text = "Its assumptions - uniform rainfall and a constant runoff coefficient over the basin - only hold for small areas", correct = true },
+  { text = "Large basins never flood" },
+  { text = "It requires a curve number" },
+]
+
+[[lessons.quiz]]
+prompt = "In the SCS method, what does a high curve number (CN near 100) represent?"
+explanation = "CN encodes soil and land use; high CN means low retention S, so more of the rain runs off."
+options = [
+  { text = "A porous, forested basin with little runoff" },
+  { text = "An impervious, paved surface that produces a large fraction of the rainfall as runoff", correct = true },
+  { text = "A basin with no rainfall" },
+  { text = "A measurement error" },
+]
+
+[[lessons]]
+title = "Peak flow and IDF curves"
+type = "text"
+duration = "10 min"
+body = "12-peak-flow-and-idf-curves.md"
+
+[[lessons]]
+title = "Quiz: Peak flow and IDF curves"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an IDF curve relate?"
+explanation = "Intensity-Duration-Frequency: for a chosen frequency, intensity versus duration."
+options = [
+  { text = "Infiltration, drainage, and flow" },
+  { text = "Rainfall intensity to storm duration for a given return period (frequency)", correct = true },
+  { text = "Irrigation demand to farm size" },
+  { text = "Ice, dew, and frost" },
+]
+
+[[lessons.quiz]]
+prompt = "How does rainfall intensity change as storm duration increases?"
+explanation = "That is why the IDF curve slopes downward with duration; a 10-minute cloudburst has a higher mm/hr than a 6-hour rain."
+options = [
+  { text = "It increases" },
+  { text = "It decreases - short bursts are more intense than long soaks", correct = true },
+  { text = "It stays exactly constant" },
+  { text = "It becomes negative" },
+]
+
+[[lessons.quiz]]
+prompt = "In the rational method, why is the design storm duration set equal to the time of concentration?"
+explanation = "Shorter storms are more intense but do not engage the whole basin; the peak comes from duration equal to tc. This trade-off - higher intensity for short storms versus full basin contribution at tc - is why tc is the critical duration."
+options = [
+  { text = "To make the arithmetic simpler" },
+  { text = "A storm shorter than tc never has the whole basin contributing at once, so tc gives the largest peak", correct = true },
+  { text = "Because IDF curves only exist at tc" },
+  { text = "To ignore the smallest basins" },
+]
+
+[[lessons]]
+title = "Floods and extreme events (return period, frequency)"
+type = "text"
+duration = "11 min"
+body = "14-floods-and-extreme-events-return-period-frequency.md"
+
+[[lessons]]
+title = "Quiz: Floods and extreme events (return period, frequency)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a '100-year flood' actually mean?"
+explanation = "Return period is an average annual probability; two 100-year floods can occur in back-to-back years."
+options = [
+  { text = "It happens exactly once every 100 years on a schedule" },
+  { text = "It has a 1 percent chance (p = 1/100) of being equaled or exceeded in any given year", correct = true },
+  { text = "It is the largest flood physically possible" },
+  { text = "It only happens in the 100th year" },
+]
+
+[[lessons.quiz]]
+prompt = "A structure with a 30-year life is designed for the 100-year flood (p = 0.01). Roughly what is the chance that flood is exceeded at least once in its life?"
+explanation = "R = 1 - (1 - 0.01)^30 = 1 - 0.74 = 0.26. Rarity per year still adds up to real risk over a long life."
+options = [
+  { text = "About 1 percent" },
+  { text = "Exactly 0 percent - it is safe" },
+  { text = "About 26 percent - R = 1 - (0.99)^30", correct = true },
+  { text = "Exactly 100 percent" },
+]
+
+[[lessons.quiz]]
+prompt = "What key assumption does classical flood frequency analysis make?"
+explanation = "Fitting a distribution to the record assumes the past represents the future - an assumption climate change challenges."
+options = [
+  { text = "That rainfall is always zero" },
+  { text = "Stationarity - that the statistical properties of the flow record do not change over time", correct = true },
+  { text = "That the basin has no soil" },
+  { text = "That every year has the same flood" },
+]
+
+[[lessons]]
+title = "Climate change and water resources management"
+type = "text"
+duration = "11 min"
+body = "16-climate-change-and-water-resources-management.md"
+
+[[lessons]]
+title = "Quiz: Climate change and water resources management"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does 'stationarity is dead' mean for hydrologic design?"
+explanation = "A warming climate shifts the distribution of extremes; sizing purely from historical records can underestimate future risk."
+options = [
+  { text = "Rivers have stopped flowing" },
+  { text = "The past statistical record no longer reliably predicts future extremes, so design must account for change", correct = true },
+  { text = "Rain gauges must stay in one place" },
+  { text = "Floods no longer occur" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a warmer atmosphere intensify extreme rainfall?"
+explanation = "More available moisture means heavier cloudbursts, which is why old IDF curves can underestimate future intensities."
+options = [
+  { text = "Warm air is heavier and falls faster" },
+  { text = "Warmer air holds more moisture (about 7 percent per degree C, Clausius-Clapeyron), fueling more intense storms", correct = true },
+  { text = "It stops evaporation entirely" },
+  { text = "It removes all clouds" },
+]
+
+[[lessons.quiz]]
+prompt = "How does green infrastructure (LID) help a catchment adapt?"
+explanation = "By soaking up and slowing runoff, LID offsets the higher peaks that intensified storms would otherwise produce."
+options = [
+  { text = "It paves over the soil to speed runoff" },
+  { text = "It restores infiltration and storage - rain gardens, permeable pavement, detention - so the basin behaves like a lower curve number", correct = true },
+  { text = "It removes all vegetation" },
+  { text = "It only works in dry climates" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "In the water balance dS = P - Q - ET, what is Q?"
+explanation = "P is input; Q, ET are outputs; dS is the change in stored water."
+options = [
+  { text = "The rainfall input" },
+  { text = "The runoff or streamflow leaving the watershed", correct = true },
+  { text = "The evapotranspiration" },
+  { text = "The change in storage" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method weights each rain gauge by the area of its nearest polygon to get a basin average?"
+explanation = "Thiessen areal average = sum(P times polygon area) / total area."
+options = [
+  { text = "Arithmetic mean" },
+  { text = "Thiessen polygon method", correct = true },
+  { text = "Horton's equation" },
+  { text = "Gumbel analysis" },
+]
+
+[[lessons.quiz]]
+prompt = "Horton's infiltration equation describes capacity that..."
+explanation = "f(t) = fc + (f0 - fc) e^(-kt); the soil accepts less as it wets up."
+options = [
+  { text = "stays constant through the storm" },
+  { text = "starts high on dry soil and decays exponentially to a steady saturated rate", correct = true },
+  { text = "increases without bound" },
+  { text = "is always equal to rainfall" },
+]
+
+[[lessons.quiz]]
+prompt = "On a hydrograph, what is the recession (falling) limb?"
+explanation = "Rising limb up to the peak, then the recession limb as the basin empties toward baseflow."
+options = [
+  { text = "The rise before the peak" },
+  { text = "The declining discharge after the peak as basin storage drains", correct = true },
+  { text = "The flat baseflow before the storm" },
+  { text = "The rainfall hyetograph" },
+]
+
+[[lessons.quiz]]
+prompt = "In the rational method Q = C i A, what does the runoff coefficient C represent?"
+explanation = "Paved surfaces have C near 0.9; porous vegetated ones much lower."
+options = [
+  { text = "The basin area in km2" },
+  { text = "The fraction of rainfall that becomes runoff, from 0 to 1 depending on land cover", correct = true },
+  { text = "The rainfall intensity" },
+  { text = "The time of concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "In the SCS method, a higher curve number (CN) means..."
+explanation = "S = 25400/CN - 254; high CN means small S, so more of the rain runs off."
+options = [
+  { text = "more retention and less runoff" },
+  { text = "less retention S and more runoff - toward impervious, paved conditions", correct = true },
+  { text = "no effect on runoff" },
+  { text = "colder soil" },
+]
+
+[[lessons.quiz]]
+prompt = "In the rational method, what design storm duration gives the largest peak flow?"
+explanation = "Shorter storms are more intense but do not engage the whole basin; the peak occurs when duration equals tc."
+options = [
+  { text = "The shortest possible storm" },
+  { text = "A duration equal to the time of concentration", correct = true },
+  { text = "A 24-hour storm always" },
+  { text = "Duration does not matter" },
+]
+
+[[lessons.quiz]]
+prompt = "A '50-year flood' has an annual exceedance probability of..."
+explanation = "p = 1/T = 1/50 = 0.02. Return period is the inverse of annual exceedance probability."
+options = [
+  { text = "0.50" },
+  { text = "0.02 - a 2 percent chance in any given year", correct = true },
+  { text = "50 percent every year" },
+  { text = "zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is 'stationarity' a problem for flood frequency analysis under climate change?"
+explanation = "Warmer air intensifies extremes, so historical records can underestimate future design floods."
+options = [
+  { text = "It makes the math impossible" },
+  { text = "It assumes the statistics of the past predict the future, which a warming climate violates", correct = true },
+  { text = "It only applies to groundwater" },
+  { text = "It requires more than one gauge" },
+]
+
+[[lessons.quiz]]
+prompt = "A region expects a 20 percent increase in extreme rainfall intensity. Using the rational method, how does the design peak flow change (all else equal)?"
+explanation = "In Q = C i A, Q scales directly with i; a 20 percent higher intensity gives a 20 percent higher peak, so structures may need upsizing. This is why agencies apply climate change factors to design intensities and add freeboard or green infrastructure."
+options = [
+  { text = "It stays the same" },
+  { text = "It rises by about 20 percent, since Q is proportional to intensity i", correct = true },
+  { text = "It falls by 20 percent" },
+  { text = "It doubles" },
+]

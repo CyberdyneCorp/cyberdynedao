@@ -1,0 +1,345 @@
+title = "Digital Communications & Coding Theory -- Advanced: Coding, OFDM & MIMO"
+description = "The modern physical layer: linear block and cyclic codes (Hamming, CRC, syndrome decoding), convolutional codes and the Viterbi algorithm, modern near-capacity codes (turbo, LDPC, polar), OFDM (multicarrier, FFT, cyclic prefix, PAPR), MIMO and spatial multiplexing, and the throughline across 5G, Wi-Fi and satellite -- dual MATLAB/Python, interactive plots, and a runnable OFDM / coding-gain lab."
+level = "Advanced"
+
+[[lessons]]
+title = "Linear block and cyclic codes"
+type = "text"
+duration = "12 min"
+body = "00-linear-block-and-cyclic-codes.md"
+
+[[lessons]]
+title = "Quiz: Linear block and cyclic codes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a linear block code, how many errors can it correct in terms of its minimum Hamming distance d_min?"
+explanation = "A code can detect d_min - 1 errors and correct floor((d_min - 1) / 2) errors."
+options = [
+  { text = "d_min errors" },
+  { text = "floor((d_min - 1) / 2) errors", correct = true },
+  { text = "d_min - 1 errors" },
+  { text = "2 * d_min errors" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the minimum Hamming distance of the Hamming(7,4) code?"
+explanation = "Hamming(7,4) has d_min = 3, so it corrects any single-bit error in 7 bits."
+options = [
+  { text = "2" },
+  { text = "3", correct = true },
+  { text = "4" },
+  { text = "7" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a CRC (Cyclic Redundancy Check) do with errors it finds?"
+explanation = "CRCs guard Ethernet frames, ZIP files, and disk sectors by detecting errors; you then retransmit."
+options = [
+  { text = "It corrects them using syndrome decoding" },
+  { text = "It detects them so you retransmit, rather than correcting them", correct = true },
+  { text = "It increases the code rate to compensate" },
+  { text = "It converts them into erasures for FEC" },
+]
+
+[[lessons]]
+title = "Convolutional codes and the Viterbi algorithm"
+type = "text"
+duration = "12 min"
+body = "02-convolutional-codes-and-the-viterbi-algorithm.md"
+
+[[lessons]]
+title = "Quiz: Convolutional codes and the Viterbi algorithm"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a convolutional code differ from a block code?"
+explanation = "Convolutional codes are coding with memory: each output bit depends on the current and a few past input bits."
+options = [
+  { text = "It chops data into independent blocks" },
+  { text = "It slides a shift register over the bit stream so each output depends on current and past inputs", correct = true },
+  { text = "It only works on a single bit at a time with no memory" },
+  { text = "It requires a parity-check matrix instead of an encoder" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the Viterbi algorithm find the maximum-likelihood path through the trellis?"
+explanation = "Viterbi uses dynamic programming to find the maximum-likelihood path in linear time by keeping one survivor per state."
+options = [
+  { text = "By brute-force checking every possible path" },
+  { text = "In linear time, keeping only the single best surviving path at each state", correct = true },
+  { text = "By using a parity-check matrix syndrome" },
+  { text = "By interleaving two decoders that pass probabilities" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how much coding gain does soft-decision decoding buy over hard-decision?"
+explanation = "Soft-decision Viterbi uses the analog received values with Euclidean distance and buys roughly 2 dB of coding gain."
+options = [
+  { text = "About 2 dB", correct = true },
+  { text = "About 10 dB" },
+  { text = "Zero, they are equivalent" },
+  { text = "About 0.5 dB" },
+]
+
+[[lessons]]
+title = "Modern codes: turbo, LDPC & polar"
+type = "text"
+duration = "12 min"
+body = "04-modern-codes-turbo-ldpc-polar.md"
+
+[[lessons]]
+title = "Quiz: Modern codes: turbo, LDPC & polar"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What structural feature defines turbo codes?"
+explanation = "Turbo codes use two simple convolutional encoders separated by an interleaver, with decoders iterating soft probabilities."
+options = [
+  { text = "A single dense parity-check matrix" },
+  { text = "Two convolutional encoders separated by an interleaver, decoded by passing soft probabilities", correct = true },
+  { text = "Channel polarization into perfect and useless channels" },
+  { text = "A shift register with no feedback" },
+]
+
+[[lessons.quiz]]
+prompt = "How are LDPC codes typically visualized and decoded?"
+explanation = "LDPC uses a huge but sparse parity-check matrix visualized as a Tanner graph; decoding passes belief messages along edges."
+options = [
+  { text = "As a trellis decoded by Viterbi" },
+  { text = "As a sparse parity-check matrix shown as a bipartite Tanner graph with belief message passing", correct = true },
+  { text = "As an interleaver between two encoders" },
+  { text = "As a polynomial division by a generator" },
+]
+
+[[lessons.quiz]]
+prompt = "In 5G NR, which code is used for control channels?"
+explanation = "5G NR uses LDPC for data channels and polar for control channels; polar codes are provably capacity-achieving."
+options = [
+  { text = "Turbo" },
+  { text = "Polar", correct = true },
+  { text = "LDPC" },
+  { text = "Reed-Solomon" },
+]
+
+[[lessons]]
+title = "OFDM"
+type = "text"
+duration = "13 min"
+body = "06-ofdm.md"
+
+[[lessons]]
+title = "Quiz: OFDM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does OFDM use many narrow subcarriers instead of one wideband carrier?"
+explanation = "Each subcarrier is so narrow that its channel looks flat, sidestepping frequency-selective fading."
+options = [
+  { text = "To increase the peak-to-average power ratio" },
+  { text = "So each subcarrier is narrow enough that its own channel looks flat", correct = true },
+  { text = "To avoid using the FFT in hardware" },
+  { text = "To eliminate the need for any coding" },
+]
+
+[[lessons.quiz]]
+prompt = "How are the orthogonal OFDM subcarriers generated and recovered cheaply?"
+explanation = "An inverse FFT at the transmitter and an FFT at the receiver compute the set of orthogonal tones."
+options = [
+  { text = "By an IFFT at the transmitter and an FFT at the receiver", correct = true },
+  { text = "By matrix multiplication with a generator matrix" },
+  { text = "By a shift-register polynomial division" },
+  { text = "By beamforming weights across antennas" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main drawback (the catch) of OFDM?"
+explanation = "Summing many subcarriers occasionally lines them up, producing a large PAPR that hurts amplifier efficiency."
+options = [
+  { text = "It cannot handle multipath at all" },
+  { text = "A large peak-to-average power ratio (PAPR) that stresses the power amplifier", correct = true },
+  { text = "It requires a back-channel for every symbol" },
+  { text = "It only works with a single antenna" },
+]
+
+[[lessons]]
+title = "MIMO and spatial multiplexing"
+type = "text"
+duration = "12 min"
+body = "08-mimo-and-spatial-multiplexing.md"
+
+[[lessons]]
+title = "Quiz: MIMO and spatial multiplexing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does spatial multiplexing do with multiple antennas?"
+explanation = "Spatial multiplexing sends independent streams; the receiver separates them, multiplying capacity by min(Nt, Nr)."
+options = [
+  { text = "Sends the same data over independent paths for reliability" },
+  { text = "Sends independent data streams from each antenna, multiplying capacity by min(Nt, Nr)", correct = true },
+  { text = "Adds a cyclic prefix to each antenna" },
+  { text = "Reduces the number of subcarriers needed" },
+]
+
+[[lessons.quiz]]
+prompt = "What does diversity provide in a MIMO system?"
+explanation = "Diversity sends the same data over independent fading paths so it is unlikely all fade at once, improving reliability."
+options = [
+  { text = "More bits at the cost of bandwidth" },
+  { text = "More reliability by sending the same data over independent fading paths", correct = true },
+  { text = "Lower PAPR on the uplink" },
+  { text = "A larger minimum Hamming distance" },
+]
+
+[[lessons.quiz]]
+prompt = "What does beamforming do when the transmitter has channel knowledge?"
+explanation = "Beamforming weights the antennas so signals add in phase at the receiver and cancel elsewhere, a steerable beam with no moving parts."
+options = [
+  { text = "It weights the antennas so signals add in phase at the intended receiver and cancel elsewhere", correct = true },
+  { text = "It physically rotates the antennas toward the user" },
+  { text = "It removes the cyclic prefix from each subcarrier" },
+  { text = "It switches the code from LDPC to polar" },
+]
+
+[[lessons]]
+title = "Lab: OFDM symbol & coding gain"
+type = "code"
+duration = "14 min"
+body = "10-lab-ofdm-symbol-coding-gain.md"
+
+[[lessons]]
+title = "Quiz: Lab: OFDM symbol & coding gain"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, why must the multipath channel h be shorter than the cyclic prefix?"
+explanation = "If delay spread is shorter than the CP, multipath echoes fall in the disposable prefix and equalization is one division per subcarrier."
+options = [
+  { text = "So the IFFT runs faster" },
+  { text = "So echoes only smear into the disposable prefix and each subcarrier sees a clean single multiply", correct = true },
+  { text = "So the QPSK symbols have unit energy" },
+  { text = "So the Hamming code can correct two errors" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lab equalize the recovered OFDM subcarriers?"
+explanation = "After the FFT, the lab divides Y by the channel frequency response Hf, a one-tap per-subcarrier equalizer."
+options = [
+  { text = "By a one-tap per-subcarrier divide Y / Hf", correct = true },
+  { text = "By running the Viterbi algorithm" },
+  { text = "By multiplying by the generator matrix G" },
+  { text = "By averaging across all subcarriers" },
+]
+
+[[lessons.quiz]]
+prompt = "In the coding-gain experiment, why is each coded channel bit given Ec = (4/7) * Eb?"
+explanation = "Both links get the same energy per information bit; the rate-4/7 Hamming code spreads Eb over 7 channel bits, so Ec = (4/7) Eb."
+options = [
+  { text = "Because the code adds extra power" },
+  { text = "Because the rate-4/7 code spreads the same energy per information bit across more channel bits", correct = true },
+  { text = "Because hard-decision decoding doubles the energy" },
+  { text = "Because QPSK uses 4 bits per symbol" },
+]
+
+[[lessons]]
+title = "Applications: 5G, Wi-Fi & satellite"
+type = "text"
+duration = "11 min"
+body = "12-applications-5g-wi-fi-satellite.md"
+
+[[lessons]]
+title = "Quiz: Applications: 5G, Wi-Fi & satellite"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which waveform does 5G NR use on the uplink to lower PAPR?"
+explanation = "5G NR uses OFDM downlink and DFT-spread OFDM uplink to lower PAPR and save phone battery and amplifier headroom."
+options = [
+  { text = "Plain OFDM" },
+  { text = "DFT-spread OFDM", correct = true },
+  { text = "Single-carrier QAM with no FFT" },
+  { text = "MU-MIMO without OFDM" },
+]
+
+[[lessons.quiz]]
+prompt = "What coding does DVB-S2 satellite use?"
+explanation = "Satellite is power-limited and bandwidth-rich: DVB-S2 uses LDPC + BCH with low-order modulation."
+options = [
+  { text = "Polar plus CRC" },
+  { text = "LDPC plus BCH", correct = true },
+  { text = "Turbo only" },
+  { text = "Hamming(7,4)" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does Wi-Fi lean on robust coding and retransmission rather than raw link margin?"
+explanation = "Wi-Fi operates in unlicensed bands, so it relies on robust coding and a CRC + ARQ back-channel rather than raw link margin."
+options = [
+  { text = "Because it has no FFT hardware" },
+  { text = "Because it operates in unlicensed bands", correct = true },
+  { text = "Because it only uses a single antenna" },
+  { text = "Because it cannot use OFDM" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which property of a code determines both how many errors it can detect and correct?"
+explanation = "A code detects d_min - 1 errors and corrects floor((d_min - 1) / 2) errors."
+options = [
+  { text = "The code rate k/n" },
+  { text = "The minimum Hamming distance d_min", correct = true },
+  { text = "The constraint length K" },
+  { text = "The number of subcarriers N" },
+]
+
+[[lessons.quiz]]
+prompt = "Which decoding approach is paired with which code family?"
+explanation = "Convolutional codes use Viterbi over a trellis; LDPC uses belief message passing on a Tanner graph."
+options = [
+  { text = "Viterbi for convolutional codes, message passing for LDPC", correct = true },
+  { text = "Viterbi for LDPC, syndrome decoding for convolutional codes" },
+  { text = "Polarization for turbo codes, interleaving for polar codes" },
+  { text = "FFT for Hamming codes, CRC for OFDM" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the cyclic prefix in OFDM provide ISI immunity?"
+explanation = "If the delay spread is shorter than the CP, multipath echoes fall in the disposable prefix and each subcarrier sees a clean single multiply."
+options = [
+  { text = "It increases the minimum Hamming distance of the subcarriers" },
+  { text = "It copies the end of each symbol to its front so echoes smear only into the disposable prefix", correct = true },
+  { text = "It doubles the energy of each subcarrier" },
+  { text = "It removes the need for an FFT at the receiver" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the combined benefit of MIMO plus OFDM in a modern high-rate link?"
+explanation = "MIMO + OFDM lets you solve a flat MIMO problem per subcarrier, the combination behind every modern high-rate link."
+options = [
+  { text = "It eliminates the need for any channel coding" },
+  { text = "The OFDM cyclic prefix turns the frequency-selective MIMO channel into many flat MIMO sub-channels solved one subcarrier at a time", correct = true },
+  { text = "It removes PAPR entirely" },
+  { text = "It forces every system onto the Shannon limit exactly" },
+]
+
+[[lessons.quiz]]
+prompt = "Which 5G NR pairing of code and channel is correct?"
+explanation = "5G NR uses LDPC on the data channel and polar on the control channel."
+options = [
+  { text = "LDPC for data, polar for control", correct = true },
+  { text = "Polar for data, LDPC for control" },
+  { text = "Turbo for data, Hamming for control" },
+  { text = "CRC for data, BCH for control" },
+]

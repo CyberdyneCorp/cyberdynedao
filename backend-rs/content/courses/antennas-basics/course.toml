@@ -1,0 +1,116 @@
+title = "Antennas & Propagation — Basics"
+description = "How antennas turn signals into radio waves and back: radiation patterns, beamwidth, directivity and gain, impedance and polarization, the dipole, and free-space propagation via the Friis equation. With runnable Python labs, MATLAB equivalents, and an interactive dipole pattern."
+level = "Beginner"
+
+[[lessons]]
+title = "What is an antenna?"
+type = "text"
+duration = "10 min"
+body = "00-what-is-an-antenna.md"
+
+[[lessons]]
+title = "Radiation pattern, beamwidth, directivity & gain"
+type = "text"
+duration = "11 min"
+body = "01-radiation-pattern-beamwidth-directivity-gain.md"
+
+[[lessons]]
+title = "Directivity & beamwidth from a pattern"
+type = "code"
+duration = "13 min"
+body = "02-directivity-beamwidth-from-a-pattern.md"
+
+[[lessons]]
+title = "Impedance, VSWR, bandwidth & polarization"
+type = "text"
+duration = "11 min"
+body = "03-impedance-vswr-bandwidth-polarization.md"
+
+[[lessons]]
+title = "The dipole & monopole"
+type = "text"
+duration = "10 min"
+body = "04-the-dipole-monopole.md"
+
+[[lessons]]
+title = "Half-wave dipole radiation pattern"
+type = "code"
+duration = "13 min"
+body = "05-half-wave-dipole-radiation-pattern.md"
+
+[[lessons]]
+title = "Free-space propagation & the Friis equation"
+type = "text"
+duration = "11 min"
+body = "06-free-space-propagation-the-friis-equation.md"
+
+[[lessons]]
+title = "Friis link budget (Python + MATLAB)"
+type = "code"
+duration = "13 min"
+body = "07-friis-link-budget-python-matlab.md"
+
+[[lessons]]
+title = "Quiz: Antenna Fundamentals"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an antenna fundamentally do?"
+explanation = "An antenna is a transducer; 'gain' is concentration of energy into a beam (like a flashlight reflector), not amplification. Reciprocity makes TX/RX behaviour identical."
+options = [
+  { text = "Transduce guided waves to/from free-space EM waves, shaping and directing (not amplifying) the energy", correct = true },
+  { text = "Amplify the total radiated power" },
+  { text = "Generate electrical energy" },
+  { text = "Convert AC to DC" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between directivity and gain?"
+explanation = "D measures focusing vs isotropic; G = e·D folds in losses (heat). Gain (dBi) is what a link budget uses."
+options = [
+  { text = "Gain = directivity × radiation efficiency; directivity is the ideal (lossless) focusing", correct = true },
+  { text = "They are identical" },
+  { text = "Gain ignores direction" },
+  { text = "Directivity includes losses, gain does not" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the key numbers for a half-wave dipole?"
+explanation = "The λ/2 dipole resonates near 73 Ω with a broad doughnut pattern: 2.15 dBi, ~78° HPBW, max broadside, nulls off the ends."
+options = [
+  { text = "~73 Ω input impedance, ~2.15 dBi directivity, ~78° HPBW, doughnut pattern with nulls along the axis", correct = true },
+  { text = "50 Ω, 30 dBi, 1° HPBW" },
+  { text = "0 Ω, 0 dBi, isotropic" },
+  { text = "100 Ω, 10 dBi, pencil beam" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does higher antenna gain imply a narrower beam?"
+explanation = "D = 4π/Ω_A: higher gain = smaller beam solid angle = narrower beam. A dish has huge gain but must be aimed precisely."
+options = [
+  { text = "An antenna can't create energy, so concentrating power in one direction means radiating less elsewhere (smaller beam solid angle)", correct = true },
+  { text = "Gain adds power from the supply" },
+  { text = "Narrow beams use less bandwidth" },
+  { text = "It doesn't — gain and beamwidth are unrelated" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Friis equation, how does free-space path loss change with distance?"
+explanation = "The inverse-square law (power spread over a sphere of area ∝ d²) gives 20log10(d); ×2 distance = +6 dB loss, ×10 = +20 dB."
+options = [
+  { text = "Power falls as 1/d² → FSPL rises 20 dB/decade; doubling distance loses 6 dB", correct = true },
+  { text = "Power falls as 1/d → 10 dB/decade" },
+  { text = "Loss is constant with distance" },
+  { text = "Power increases with distance" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must transmit and receive antenna polarizations match?"
+explanation = "Linear polarizations must align or you lose power (up to a total null when orthogonal); circular polarization is robust to orientation but costs ~3 dB when sense-mismatched."
+options = [
+  { text = "Cross-polarization causes polarization loss (a vertically-polarized wave barely couples to a horizontal antenna)", correct = true },
+  { text = "Polarization has no effect on a link" },
+  { text = "Matching polarization reduces gain" },
+  { text = "Only circular polarization matters" },
+]

@@ -1,0 +1,467 @@
+title = "Surveying & Geoprocessing"
+description = "Measuring and modeling the land - from total-station traverses and leveling to GNSS, drones, photogrammetry and GIS for civil projects. Every lesson gives a direct explanation, a worked formula or computation, and a diagram, grounded in real practice and standards (NBR 13133, ABNT, IBGE/SIRGAS2000)."
+level = "Beginner"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What do surveying and geoprocessing together accomplish?"
+explanation = "Surveying measures the ground; geoprocessing models and analyzes that data - the two feed the design."
+options = [
+  { text = "They design the structure's foundations" },
+  { text = "They measure the land (positions, distances, angles, heights) and model and analyze it on a computer, turning terrain into coordinates, contours, volumes and maps", correct = true },
+  { text = "They only produce legal property documents" },
+  { text = "They replace the need for a project design" },
+]
+
+[[lessons.quiz]]
+prompt = "How is each lesson in this course structured?"
+explanation = "Explain, show a worked example, draw it, then check with a quiz."
+options = [
+  { text = "A long theory text with no examples" },
+  { text = "A direct explanation, one concrete formula or computation, and a diagram, followed by a short quiz", correct = true },
+  { text = "Only multiple-choice questions" },
+  { text = "A video with no reading" },
+]
+
+[[lessons]]
+title = "Coordinate systems, datums and georeferencing"
+type = "text"
+duration = "10 min"
+body = "02-coordinate-systems-datums-and-georeferencing.md"
+
+[[lessons]]
+title = "Quiz: Coordinate systems, datums and georeferencing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a geodetic datum?"
+explanation = "A datum ties a mathematical ellipsoid to the real Earth; different datums shift the same point by tens of metres."
+options = [
+  { text = "A single point measured in the field" },
+  { text = "A reference ellipsoid plus its orientation and origin fixed to the Earth (for example SIRGAS2000 in Brazil)", correct = true },
+  { text = "The elevation of the sea at one moment" },
+  { text = "A brand of survey instrument" },
+]
+
+[[lessons.quiz]]
+prompt = "GNSS gives an ellipsoidal height h = 700.000 m and the geoid model gives N = -5.000 m. What is the orthometric height H?"
+explanation = "H = h - N = 700.000 - (-5.000) = 705.000 m."
+options = [
+  { text = "695.000 m" },
+  { text = "705.000 m", correct = true },
+  { text = "700.000 m" },
+  { text = "-5.000 m" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the UTM projection provide?"
+explanation = "UTM projects the curved Earth onto zones so distances and areas can be computed in metres."
+options = [
+  { text = "Latitude and longitude in degrees only" },
+  { text = "A flat plane with Easting and Northing in metres, in 6-degree zones, so simple planar geometry can be used", correct = true },
+  { text = "The exact shape of the geoid" },
+  { text = "A 3D model of the building" },
+]
+
+[[lessons]]
+title = "Distance, angle and leveling measurement"
+type = "text"
+duration = "10 min"
+body = "04-distance-angle-and-leveling-measurement.md"
+
+[[lessons]]
+title = "Quiz: Distance, angle and leveling measurement"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A slope distance DI = 100.000 m is measured with a zenith angle Z = 90 deg. What is the horizontal distance DH = DI * sin(Z)?"
+explanation = "At Z = 90 deg the line of sight is horizontal, sin(90) = 1, so DH = DI = 100.000 m."
+options = [
+  { text = "0.000 m" },
+  { text = "100.000 m", correct = true },
+  { text = "50.000 m" },
+  { text = "90.000 m" },
+]
+
+[[lessons.quiz]]
+prompt = "In differential leveling, how is the elevation of a new point found?"
+explanation = "Add the backsight on the known point and subtract the foresight on the new point: H_new = H_known + BS - FS."
+options = [
+  { text = "H_new = backsight only" },
+  { text = "H_new = H_known + (backsight - foresight)", correct = true },
+  { text = "H_new = foresight - backsight" },
+  { text = "H_new = the average of the two staff readings" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an azimuth?"
+explanation = "Azimuth is the clockwise angle from North; it orients each line of the survey."
+options = [
+  { text = "The vertical angle from the horizon" },
+  { text = "A direction measured clockwise from North, from 0 to 360 degrees", correct = true },
+  { text = "The slope distance between two points" },
+  { text = "The height of the instrument above the ground" },
+]
+
+[[lessons]]
+title = "Traverses and planimetric surveys (error compensation)"
+type = "text"
+duration = "11 min"
+body = "06-traverses-and-planimetric-surveys-error-compensation.md"
+
+[[lessons]]
+title = "Quiz: Traverses and planimetric surveys (error compensation)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a traverse line, how are the coordinate increments computed from distance D and azimuth Az?"
+explanation = "East uses the sine of the azimuth, North uses the cosine, since azimuth is measured from North."
+options = [
+  { text = "dE = D * cos(Az), dN = D * sin(Az)" },
+  { text = "dE = D * sin(Az), dN = D * cos(Az)", correct = true },
+  { text = "dE = D + Az, dN = D - Az" },
+  { text = "dE = D / Az, dN = D * Az" },
+]
+
+[[lessons.quiz]]
+prompt = "A closed loop has eE = +0.030 m and eN = +0.040 m. What is the linear closure error e = sqrt(eE^2 + eN^2)?"
+explanation = "sqrt(0.030^2 + 0.040^2) = sqrt(0.0025) = 0.050 m (a 3-4-5 triangle)."
+options = [
+  { text = "0.070 m" },
+  { text = "0.050 m", correct = true },
+  { text = "0.010 m" },
+  { text = "0.025 m" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Compass (Bowditch) rule do?"
+explanation = "Bowditch spreads the closure error across lines proportionally to length - longer lines get a larger correction."
+options = [
+  { text = "Removes the need to measure azimuths" },
+  { text = "Distributes the misclosure to each line in proportion to its length to adjust the coordinates", correct = true },
+  { text = "Deletes the line with the largest error" },
+  { text = "Doubles every measured distance" },
+]
+
+[[lessons]]
+title = "Altimetry, contour lines and earthwork volumes"
+type = "text"
+duration = "11 min"
+body = "08-altimetry-contour-lines-and-earthwork-volumes.md"
+
+[[lessons]]
+title = "Quiz: Altimetry, contour lines and earthwork volumes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What do contour lines represent?"
+explanation = "Each contour joins points at the same height; their spacing shows how steep the ground is."
+options = [
+  { text = "Lines of equal slope" },
+  { text = "Property boundaries" },
+  { text = "Lines connecting points of equal elevation", correct = true },
+  { text = "The path of surface water only" },
+]
+
+[[lessons.quiz]]
+prompt = "Two cross-sections A1 = 20 m2 and A2 = 40 m2 are L = 10 m apart. By average end area, V = (A1 + A2)/2 * L equals?"
+explanation = "V = (20 + 40)/2 * 10 = 30 * 10 = 300 m3."
+options = [
+  { text = "300 m3", correct = true },
+  { text = "600 m3" },
+  { text = "60 m3" },
+  { text = "150 m3" },
+]
+
+[[lessons.quiz]]
+prompt = "Where contour lines are drawn very close together, the ground is…"
+explanation = "Close spacing means a large height change over a short horizontal distance - a steep slope."
+options = [
+  { text = "flat" },
+  { text = "steep", correct = true },
+  { text = "underwater" },
+  { text = "perfectly level" },
+]
+
+[[lessons]]
+title = "Total stations and electronic data collection"
+type = "text"
+duration = "10 min"
+body = "10-total-stations-and-electronic-data-collection.md"
+
+[[lessons]]
+title = "Quiz: Total stations and electronic data collection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What three functions does a total station combine?"
+explanation = "EDM (distance) + theodolite (angles) + computer (record and process) in a single instrument."
+options = [
+  { text = "GPS receiver, camera and radio" },
+  { text = "Electronic distance measurement, an electronic theodolite for angles, and an onboard computer to record and compute", correct = true },
+  { text = "Level, plumb bob and measuring tape" },
+  { text = "Drone, prism and staff" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is exporting field data as a coordinate file (for example CSV) an improvement over hand-written notebooks?"
+explanation = "Digital capture and export cuts out re-typing readings, a common source of blunders."
+options = [
+  { text = "It makes the instrument cheaper" },
+  { text = "It removes manual transcription, eliminating a whole class of copying errors and feeding CAD and GIS directly", correct = true },
+  { text = "It increases the measurement range" },
+  { text = "It removes the need to know the datum" },
+]
+
+[[lessons.quiz]]
+prompt = "What can a robotic total station do that a conventional one cannot?"
+explanation = "Robotic instruments lock onto and follow the prism, enabling one-person operation."
+options = [
+  { text = "Measure without any target at all times" },
+  { text = "Track the prism automatically so a single person can run the survey", correct = true },
+  { text = "Position points using satellites only" },
+  { text = "Fly over the site" },
+]
+
+[[lessons]]
+title = "GNSS positioning (RTK, PPP)"
+type = "text"
+duration = "11 min"
+body = "12-gnss-positioning-rtk-ppp.md"
+
+[[lessons]]
+title = "Quiz: GNSS positioning (RTK, PPP)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the key idea of RTK positioning?"
+explanation = "RTK = base + rover + real-time corrections -> centimetre accuracy as you move."
+options = [
+  { text = "A single receiver working alone in real time" },
+  { text = "A base on a known point streams corrections to a moving rover, giving centimetre positions in real time", correct = true },
+  { text = "Averaging a phone GPS for an hour" },
+  { text = "Using only one satellite" },
+]
+
+[[lessons.quiz]]
+prompt = "How does PPP differ from RTK?"
+explanation = "PPP reaches high accuracy from one receiver using precise products, trading real-time speed for convergence time."
+options = [
+  { text = "PPP needs two receivers and a radio link" },
+  { text = "PPP uses a single receiver with precise orbit and clock products and no local base, but needs longer to converge", correct = true },
+  { text = "PPP is only accurate to several metres" },
+  { text = "PPP works without any satellites" },
+]
+
+[[lessons.quiz]]
+prompt = "At minimum, how many satellites does a receiver need to fix its 3D position?"
+explanation = "Four unknowns (X, Y, Z and clock bias) require at least four satellite ranges."
+options = [
+  { text = "One" },
+  { text = "Two" },
+  { text = "Four - three coordinates plus the receiver clock error", correct = true },
+  { text = "Ten" },
+]
+
+[[lessons]]
+title = "Drones and photogrammetry"
+type = "text"
+duration = "11 min"
+body = "14-drones-and-photogrammetry.md"
+
+[[lessons]]
+title = "Quiz: Drones and photogrammetry"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is an orthomosaic?"
+explanation = "An orthomosaic removes perspective and relief distortion so every pixel sits at its true map position."
+options = [
+  { text = "A single raw drone photo" },
+  { text = "A geometrically corrected aerial image at true map scale, on which distances can be measured", correct = true },
+  { text = "A list of GNSS coordinates" },
+  { text = "A contour map with no image" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are Ground Control Points (GCPs) used in drone mapping?"
+explanation = "GCPs tie the image-based model to real coordinates, controlling position and scale."
+options = [
+  { text = "To make the drone fly faster" },
+  { text = "They are targets surveyed with GNSS/RTK that georeference and scale the photogrammetric model accurately", correct = true },
+  { text = "To increase battery life" },
+  { text = "To replace the camera" },
+]
+
+[[lessons.quiz]]
+prompt = "If you halve the flight height (all else equal), the Ground Sampling Distance (GSD) will…"
+explanation = "GSD is proportional to flight height, so flying lower halves the GSD and increases detail (at the cost of more photos)."
+options = [
+  { text = "double, giving coarser pixels" },
+  { text = "halve, giving finer detail", correct = true },
+  { text = "stay the same" },
+  { text = "become zero" },
+]
+
+[[lessons]]
+title = "GIS and remote sensing for civil engineering"
+type = "text"
+duration = "11 min"
+body = "16-gis-and-remote-sensing-for-civil-engineering.md"
+
+[[lessons]]
+title = "Quiz: GIS and remote sensing for civil engineering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between vector and raster data in a GIS?"
+explanation = "Vector = discrete features with attribute tables; raster = a value grid (e.g. a DTM or an image)."
+options = [
+  { text = "Vector is 3D, raster is 2D" },
+  { text = "Vector stores points, lines and polygons with attributes; raster stores a grid of cells each holding a value", correct = true },
+  { text = "They are the same thing" },
+  { text = "Vector is only for satellite images" },
+]
+
+[[lessons.quiz]]
+prompt = "For a pixel with NIR = 0.60 and RED = 0.20, NDVI = (NIR - RED) / (NIR + RED) equals?"
+explanation = "(0.60 - 0.20) / (0.60 + 0.20) = 0.40 / 0.80 = 0.50 - a vegetated pixel."
+options = [
+  { text = "0.50", correct = true },
+  { text = "0.80" },
+  { text = "0.40" },
+  { text = "1.00" },
+]
+
+[[lessons.quiz]]
+prompt = "How does GIS support a civil project like a new road?"
+explanation = "GIS overlays and analyzes located data to inform routing, drainage and suitability decisions."
+options = [
+  { text = "It pours the concrete" },
+  { text = "By overlaying layers (slope, soil, zoning, flood) to analyze route selection and site suitability", correct = true },
+  { text = "It replaces the structural design" },
+  { text = "It measures angles in the field" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "Why must every coordinate be accompanied by its datum and projection?"
+explanation = "Mixing datums (e.g. SAD69 vs SIRGAS2000) or ignoring the projection is a classic, costly mistake."
+options = [
+  { text = "It is a legal formality with no practical effect" },
+  { text = "Different datums shift the same point by tens of metres and the projection defines how curved Earth maps to the plane - without them a coordinate is ambiguous", correct = true },
+  { text = "Because instruments require it to power on" },
+  { text = "Only for coordinates measured by drone" },
+]
+
+[[lessons.quiz]]
+prompt = "GNSS gives h = 850.000 m and the geoid model gives N = -8.000 m. The orthometric height H = h - N is…"
+explanation = "H = 850.000 - (-8.000) = 858.000 m."
+options = [
+  { text = "842.000 m" },
+  { text = "858.000 m", correct = true },
+  { text = "850.000 m" },
+  { text = "8.000 m" },
+]
+
+[[lessons.quiz]]
+prompt = "A slope distance of 200.000 m is measured with a zenith angle of 90 deg. The horizontal distance DH = DI * sin(Z) is…"
+explanation = "sin(90 deg) = 1, so DH = DI = 200.000 m (the line of sight is horizontal)."
+options = [
+  { text = "0.000 m" },
+  { text = "100.000 m" },
+  { text = "200.000 m", correct = true },
+  { text = "141.400 m" },
+]
+
+[[lessons.quiz]]
+prompt = "A closed traverse has misclosure eE = 0.060 m, eN = 0.080 m over a 2000 m perimeter. The linear closure e = sqrt(eE^2 + eN^2) is…"
+explanation = "sqrt(0.060^2 + 0.080^2) = sqrt(0.010) = 0.100 m; relative precision 0.100/2000 = 1:20000."
+options = [
+  { text = "0.100 m", correct = true },
+  { text = "0.140 m" },
+  { text = "0.020 m" },
+  { text = "0.050 m" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Compass (Bowditch) rule do to a traverse?"
+explanation = "Bowditch spreads misclosure proportionally to line length - the standard planimetric adjustment."
+options = [
+  { text = "Eliminates the need to measure the last line" },
+  { text = "Distributes the closure error across the lines in proportion to their length to adjust the coordinates", correct = true },
+  { text = "Converts azimuths to bearings" },
+  { text = "Sets the contour interval" },
+]
+
+[[lessons.quiz]]
+prompt = "Two cross-sections A1 = 30 m2 and A2 = 50 m2 lie L = 25 m apart. The average-end-area volume V = (A1 + A2)/2 * L is…"
+explanation = "V = (30 + 50)/2 * 25 = 40 * 25 = 1000 m3."
+options = [
+  { text = "1000 m3", correct = true },
+  { text = "2000 m3" },
+  { text = "500 m3" },
+  { text = "80 m3" },
+]
+
+[[lessons.quiz]]
+prompt = "What three instruments does a total station integrate?"
+explanation = "Distance + angles + computing in one instrument, exporting coordinates digitally."
+options = [
+  { text = "GNSS receiver, camera and drone" },
+  { text = "EDM for distance, an electronic theodolite for angles, and an onboard computer to record and compute coordinates", correct = true },
+  { text = "Level, tape and plumb bob" },
+  { text = "Prism, staff and tripod" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about RTK versus PPP is correct?"
+explanation = "RTK trades a base station for instant centimetres; PPP trades a base for convergence time from one receiver."
+options = [
+  { text = "Both need two receivers and a radio link" },
+  { text = "RTK uses a base and rover for real-time centimetres; PPP uses a single receiver with precise products and needs convergence time", correct = true },
+  { text = "PPP is real-time, RTK is post-processed only" },
+  { text = "Neither can reach centimetre accuracy" },
+]
+
+[[lessons.quiz]]
+prompt = "In drone photogrammetry, what most directly sets the resolution and accuracy of the products?"
+explanation = "Smaller GSD (lower flight) plus surveyed GCPs give a sharper, well-georeferenced model."
+options = [
+  { text = "The colour of the drone" },
+  { text = "The Ground Sampling Distance (driven by flight height and sensor) together with ground control points", correct = true },
+  { text = "The number of propellers" },
+  { text = "The time of day only" },
+]
+
+[[lessons.quiz]]
+prompt = "For a pixel with NIR = 0.40 and RED = 0.40, the NDVI = (NIR - RED)/(NIR + RED) is…"
+explanation = "(0.40 - 0.40)/(0.40 + 0.40) = 0/0.80 = 0.00 - near-zero NDVI indicates bare soil or non-vegetated surface."
+options = [
+  { text = "1.00" },
+  { text = "0.00", correct = true },
+  { text = "-1.00" },
+  { text = "0.50" },
+]

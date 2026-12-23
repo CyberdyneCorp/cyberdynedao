@@ -1,0 +1,304 @@
+title = "Battery Management & Energy Storage -- Basics"
+description = "Batteries from the ground up: electrochemical fundamentals (cells, anode/cathode/electrolyte, redox, voltage and capacity), the major chemistries and their tradeoffs, cell characteristics (OCV vs SoC, C-rate, internal resistance, the discharge curve), the equivalent-circuit model (Rint and RC), and safety and degradation - with side-by-side MATLAB and Python, interactive plots, and a runnable discharge-curve lab."
+level = "Beginner"
+
+[[lessons]]
+title = "Electrochemical fundamentals"
+type = "text"
+duration = "11 min"
+body = "00-electrochemical-fundamentals.md"
+
+[[lessons]]
+title = "Quiz: Electrochemical fundamentals"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "On discharge, what happens at the anode of a cell?"
+explanation = "The anode is the negative electrode; on discharge it is oxidized and gives up electrons."
+options = [
+  { text = "It accepts electrons (reduction)" },
+  { text = "It gives up electrons (oxidation)", correct = true },
+  { text = "It only carries ions internally" },
+  { text = "It blocks electrons from leaving" },
+]
+
+[[lessons.quiz]]
+prompt = "A 3.2 Ah cell at 3.7 V nominal stores roughly how much energy?"
+explanation = "Energy is capacity times voltage: 3.2 Ah times 3.7 V is about 11.8 Wh."
+options = [
+  { text = "About 3.2 Wh" },
+  { text = "About 3.7 Wh" },
+  { text = "About 11.8 Wh", correct = true },
+  { text = "About 100 Wh" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should two cells with the same Ah be compared in Wh rather than Ah?"
+explanation = "Ah is charge and Wh is energy; differing voltages mean different stored energy for the same Ah."
+options = [
+  { text = "Because Ah is energy and Wh is charge" },
+  { text = "Because cells with the same Ah but different voltages store different energy", correct = true },
+  { text = "Because Ah always equals Wh for any cell" },
+  { text = "Because voltage has no effect on stored energy" },
+]
+
+[[lessons]]
+title = "Battery chemistries & tradeoffs"
+type = "text"
+duration = "12 min"
+body = "02-battery-chemistries-tradeoffs.md"
+
+[[lessons]]
+title = "Quiz: Battery chemistries & tradeoffs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which chemistry is described as very safe with long cycle life and low cost, but lower energy density?"
+explanation = "LFP is very safe with long cycle life and cheap, at the cost of lower energy density."
+options = [
+  { text = "Li-ion NMC/LCO" },
+  { text = "Lead-acid" },
+  { text = "LiFePO4 (LFP)", correct = true },
+  { text = "NiMH" },
+]
+
+[[lessons.quiz]]
+prompt = "For a phone, which property do you maximize when picking a chemistry?"
+explanation = "Phones maximize Wh/kg, favoring NMC/LCO; safety/cycle-life and surge power matter more for other uses."
+options = [
+  { text = "Surge power (lead-acid)" },
+  { text = "Energy density in Wh/kg (NMC/LCO)", correct = true },
+  { text = "Lowest possible cost regardless of weight" },
+  { text = "Cycle life above all else" },
+]
+
+[[lessons.quiz]]
+prompt = "On a Ragone-style energy vs power map, where does a supercapacitor sit?"
+explanation = "A supercapacitor occupies the extreme high-power, low-energy corner of the map."
+options = [
+  { text = "High energy, low power" },
+  { text = "Extreme high power, low energy", correct = true },
+  { text = "Balanced middle of the map" },
+  { text = "Lowest power and lowest energy" },
+]
+
+[[lessons]]
+title = "Cell characteristics: OCV, C-rate & internal resistance"
+type = "text"
+duration = "12 min"
+body = "04-cell-characteristics-ocv-c-rate-internal-resistance.md"
+
+[[lessons]]
+title = "Quiz: Cell characteristics: OCV, C-rate & internal resistance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Open-circuit voltage (OCV) is best described as a function of what?"
+explanation = "A rested cell settles to its OCV, which is a function of state of charge."
+options = [
+  { text = "The discharge current only" },
+  { text = "The internal resistance only" },
+  { text = "State of charge (SoC)", correct = true },
+  { text = "The ambient temperature only" },
+]
+
+[[lessons.quiz]]
+prompt = "A 3 Ah cell discharged at 2C draws how much current?"
+explanation = "C-rate times capacity gives current: 2C times 3 Ah is 6 A."
+options = [
+  { text = "1.5 A" },
+  { text = "3 A" },
+  { text = "6 A", correct = true },
+  { text = "12 A" },
+]
+
+[[lessons.quiz]]
+prompt = "Under load, how does internal resistance R0 affect terminal voltage?"
+explanation = "Under load the terminal voltage is OCV minus the I*R0 drop, and the cell heats by I^2*R0."
+options = [
+  { text = "Vterm = OCV(SoC) - I*R0, so it drops below OCV", correct = true },
+  { text = "Vterm = OCV(SoC) + I*R0, so it rises above OCV" },
+  { text = "It has no effect on terminal voltage" },
+  { text = "It only changes the OCV-SoC curve shape" },
+]
+
+[[lessons]]
+title = "The equivalent-circuit model: Rint & RC"
+type = "text"
+duration = "12 min"
+body = "06-the-equivalent-circuit-model-rint-rc.md"
+
+[[lessons]]
+title = "Quiz: The equivalent-circuit model: Rint & RC"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Rint model consist of?"
+explanation = "The Rint model is an OCV(SoC) source in series with a single internal resistance R0."
+options = [
+  { text = "An OCV(SoC) source in series with R0", correct = true },
+  { text = "Two parallel RC branches only" },
+  { text = "A capacitor in series with the load" },
+  { text = "An OCV source with no resistance at all" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Thevenin/RC model, what does the parallel RC branch model?"
+explanation = "The RC branch models polarization, the slow relaxation seen after current stops, with tau = R1*C1."
+options = [
+  { text = "The instant ohmic voltage drop" },
+  { text = "Polarization: the slow voltage recovery over seconds to minutes", correct = true },
+  { text = "The total stored energy" },
+  { text = "The cut-off voltage threshold" },
+]
+
+[[lessons.quiz]]
+prompt = "For an RC branch with R1 = 0.02 ohm and C1 = 800 F, the time constant tau is about?"
+explanation = "tau = R1*C1 = 0.02 times 800 = 16 s."
+options = [
+  { text = "0.4 s" },
+  { text = "16 s", correct = true },
+  { text = "160 s" },
+  { text = "800 s" },
+]
+
+[[lessons]]
+title = "Safety & degradation basics"
+type = "text"
+duration = "11 min"
+body = "08-safety-degradation-basics.md"
+
+[[lessons]]
+title = "Quiz: Safety & degradation basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What makes thermal runaway a self-reinforcing loop?"
+explanation = "Heat triggers exothermic reactions that produce more heat, accelerating until runaway."
+options = [
+  { text = "Exothermic reactions generate more heat, which speeds up the reactions", correct = true },
+  { text = "Cooling rises exponentially while heat rises linearly" },
+  { text = "The cell voltage rises without any heat" },
+  { text = "Ions stop moving through the electrolyte" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can a small overheat run away past a tipping point?"
+explanation = "Generation rises roughly exponentially with temperature while cooling rises only linearly; past the crossover, generation wins."
+options = [
+  { text = "Heat generation rises linearly while cooling rises exponentially" },
+  { text = "Heat generation rises roughly exponentially while cooling rises only linearly", correct = true },
+  { text = "Both heat generation and cooling are constant" },
+  { text = "Cooling always exceeds heat generation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two effects dominate cell aging?"
+explanation = "Aging shows up as capacity fade (less usable Ah) and resistance growth (R0 rises)."
+options = [
+  { text = "Capacity fade and resistance growth", correct = true },
+  { text = "Voltage gain and capacity gain" },
+  { text = "Falling internal resistance and rising capacity" },
+  { text = "Electrolyte freezing and anode plating only" },
+]
+
+[[lessons]]
+title = "Lab: discharge curve from a cell model"
+type = "code"
+duration = "13 min"
+body = "10-lab-discharge-curve-from-a-cell-model.md"
+
+[[lessons]]
+title = "Quiz: Lab: discharge curve from a cell model"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how is state of charge updated each time step?"
+explanation = "The lab drops SoC by coulomb counting each second, subtracting (I*dt)/Q_coulomb."
+options = [
+  { text = "By coulomb counting: soc = soc - (I*dt)/Q_coulomb", correct = true },
+  { text = "By reading OCV directly each step" },
+  { text = "By adding I*R0 to the previous SoC" },
+  { text = "By holding SoC constant until cut-off" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the lab's terminal voltage computed at each step?"
+explanation = "Terminal voltage is OCV(SoC) minus the I*R0 ohmic drop minus the polarization branch voltage v1."
+options = [
+  { text = "vterm = ocv - I*R0 - v1", correct = true },
+  { text = "vterm = ocv + I*R0 + v1" },
+  { text = "vterm = ocv only" },
+  { text = "vterm = I*R0 - ocv" },
+]
+
+[[lessons.quiz]]
+prompt = "Per the lab's suggested experiments, what happens if you raise R0 to 0.15 (an aged cell)?"
+explanation = "A higher R0 models an aged cell: every discharge curve sags more and reaches cut-off sooner."
+options = [
+  { text = "Every curve sags and cuts off sooner", correct = true },
+  { text = "Every curve rises and lasts longer" },
+  { text = "The curves are unchanged" },
+  { text = "The cut-off voltage disappears" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the correct relationship between charge, voltage, and energy?"
+explanation = "Energy is capacity times nominal voltage: Wh = Ah times V."
+options = [
+  { text = "Energy (Wh) = capacity (Ah) times voltage (V)", correct = true },
+  { text = "Energy (Ah) = capacity (Wh) times voltage (V)" },
+  { text = "Energy equals capacity divided by voltage" },
+  { text = "Energy equals voltage divided by capacity" },
+]
+
+[[lessons.quiz]]
+prompt = "Which chemistry pairing matches its typical strength?"
+explanation = "LFP is prized for safety and long cycle life; LCO has the highest energy but is least safe."
+options = [
+  { text = "Lead-acid: highest energy density" },
+  { text = "LFP: very safe with long cycle life", correct = true },
+  { text = "NiMH: best energy density and lightest" },
+  { text = "LCO: safest chemistry of all" },
+]
+
+[[lessons.quiz]]
+prompt = "A flat OCV-SoC curve (LFP) creates which estimation challenge?"
+explanation = "Because the curve is flat, a millivolt of voltage error maps to a large SoC error, so gauges lean on coulomb counting."
+options = [
+  { text = "A tiny voltage error maps to a huge SoC error", correct = true },
+  { text = "It makes coulomb counting impossible" },
+  { text = "It eliminates the need for any SoC estimation" },
+  { text = "It makes terminal voltage independent of current" },
+]
+
+[[lessons.quiz]]
+prompt = "Which RC-model statement is correct for terminal voltage under load?"
+explanation = "The first-order Thevenin model gives Vterm = OCV(SoC) - I*R0 - V1 with polarization time constant tau = R1*C1."
+options = [
+  { text = "Vterm = OCV(SoC) - I*R0 - V1 with tau = R1*C1", correct = true },
+  { text = "Vterm = OCV(SoC) + I*R0 + V1 with tau = R1/C1" },
+  { text = "Vterm = OCV(SoC) only, ignoring R0 and V1" },
+  { text = "Vterm = I*R0 - V1, ignoring OCV" },
+]
+
+[[lessons.quiz]]
+prompt = "Which set of conditions accelerates battery aging?"
+explanation = "Aging accelerates with high temperature, high SoC, deep discharge, and high C-rate; cool storage and shallow cycling extend life."
+options = [
+  { text = "High temperature, high SoC, deep discharge, and high C-rate", correct = true },
+  { text = "Low temperature, mid SoC, shallow cycling, and low C-rate" },
+  { text = "Storing cool at a mid charge level" },
+  { text = "Hiding the top and bottom few percent of the pack" },
+]

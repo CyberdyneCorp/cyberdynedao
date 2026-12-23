@@ -1,0 +1,314 @@
+title = "Protein-Ligand Binding & Free-Energy Methods — Advanced"
+description = "State-of-the-art rigorous affinity prediction. Covers alchemical free-energy perturbation (FEP) and the Zwanzig equation, thermodynamic integration, optimal estimators (BAR/MBAR), absolute binding free energy with restraints, enhanced sampling (replica exchange, metadynamics), and machine-learning approaches to scoring and free energy. Interactive plots of dV/dλ, overlap and convergence, plus workflow diagrams for production FEP campaigns."
+level = "Advanced"
+
+[[lessons]]
+title = "Free-energy perturbation (FEP)"
+type = "text"
+duration = "12 min"
+body = "00-free-energy-perturbation-fep.md"
+
+[[lessons]]
+title = "Quiz: Free-energy perturbation (FEP)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Zwanzig equation computes ΔG between two states from:"
+explanation = "ΔG = -RT ln <exp(-(H_B - H_A)/RT)>_A, averaged over state A."
+options = [
+  { text = "The exponential average of the energy difference sampled from one state", correct = true },
+  { text = "The arithmetic mean of atomic masses" },
+  { text = "A single docking score" },
+  { text = "The molecular weight ratio" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are intermediate lambda windows inserted in FEP?"
+explanation = "Without overlap the exponential average is biased; windows bridge the gap."
+options = [
+  { text = "To ensure neighbouring states overlap in phase space for reliable estimates", correct = true },
+  { text = "To increase the molecular weight" },
+  { text = "To remove the need for a force field" },
+  { text = "To eliminate sampling entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "Poor overlap between two states in FEP leads to:"
+explanation = "If B's important configurations are rare under A, the estimate is unreliable."
+options = [
+  { text = "Biased estimates dominated by a few rare snapshots", correct = true },
+  { text = "Perfectly accurate results" },
+  { text = "Faster convergence" },
+  { text = "Lower computational cost with no downside" },
+]
+
+[[lessons]]
+title = "Thermodynamic integration"
+type = "text"
+duration = "11 min"
+body = "02-thermodynamic-integration.md"
+
+[[lessons]]
+title = "Quiz: Thermodynamic integration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Thermodynamic integration computes ΔG by:"
+explanation = "ΔG = integral over lambda of <dH/dlambda>_lambda."
+options = [
+  { text = "Integrating the ensemble average of the Hamiltonian derivative over lambda", correct = true },
+  { text = "Taking a single exponential average" },
+  { text = "Counting hydrogen bonds" },
+  { text = "Measuring molecular weight" },
+]
+
+[[lessons.quiz]]
+prompt = "Soft-core potentials are used in alchemical transformations to:"
+explanation = "Soft-core scaling smoothly removes interactions so endpoint terms stay finite."
+options = [
+  { text = "Avoid singularities when atoms appear or disappear near the endpoints", correct = true },
+  { text = "Increase electrostatic repulsion to infinity" },
+  { text = "Make the ligand heavier" },
+  { text = "Disable van der Waals forces permanently" },
+]
+
+[[lessons.quiz]]
+prompt = "TI and FEP are best described as:"
+explanation = "They share the lambda path; the estimator choice often matters more than TI vs FEP."
+options = [
+  { text = "Two views of the same alchemical lambda path", correct = true },
+  { text = "Completely unrelated methods" },
+  { text = "Methods that ignore the force field" },
+  { text = "Docking algorithms" },
+]
+
+[[lessons]]
+title = "BAR, MBAR and convergence"
+type = "text"
+duration = "11 min"
+body = "04-bar-mbar-and-convergence.md"
+
+[[lessons]]
+title = "Quiz: BAR, MBAR and convergence"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What advantage does BAR have over one-directional Zwanzig averaging?"
+explanation = "BAR optimally fuses forward and reverse work between two states."
+options = [
+  { text = "It combines forward and reverse sampling for minimum-variance estimates", correct = true },
+  { text = "It ignores half of the data" },
+  { text = "It requires no simulation" },
+  { text = "It works only at zero temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the statistical error of a free-energy estimate scale with uncorrelated samples N?"
+explanation = "Halving the error requires about four times the sampling."
+options = [
+  { text = "Roughly as 1/sqrt(N)", correct = true },
+  { text = "As N squared" },
+  { text = "Linearly with N" },
+  { text = "Independent of N" },
+]
+
+[[lessons.quiz]]
+prompt = "Which diagnostic helps confirm FEP convergence?"
+explanation = "Overlap and hysteresis reveal whether windows and sampling are adequate."
+options = [
+  { text = "The MBAR overlap matrix and forward/reverse hysteresis", correct = true },
+  { text = "The molecular weight of the ligand" },
+  { text = "The number of carbon atoms" },
+  { text = "The color of the simulation box" },
+]
+
+[[lessons]]
+title = "Absolute binding free energy with restraints"
+type = "text"
+duration = "12 min"
+body = "06-absolute-binding-free-energy-with-restraints.md"
+
+[[lessons]]
+title = "Quiz: Absolute binding free energy with restraints"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are restraints (e.g. Boresch restraints) needed in absolute binding free-energy calculations?"
+explanation = "Without restraints the decoupled ligand drifts away and the integral diverges."
+options = [
+  { text = "To keep the decoupling ligand in place as its interactions vanish", correct = true },
+  { text = "To speed up integration by removing the force field" },
+  { text = "To increase the molecular weight" },
+  { text = "To break covalent bonds" },
+]
+
+[[lessons.quiz]]
+prompt = "The double-decoupling method computes ΔG_bind by decoupling the ligand in:"
+explanation = "DDM uses a thermodynamic cycle over site and solvent decoupling legs."
+options = [
+  { text = "Both the binding site and bulk solvent, then taking the difference", correct = true },
+  { text = "The binding site only" },
+  { text = "Bulk solvent only" },
+  { text = "Neither environment" },
+]
+
+[[lessons.quiz]]
+prompt = "The known analytical free energy of the restraints is:"
+explanation = "The restraint contribution is corrected analytically, with a standard-state term."
+options = [
+  { text = "Subtracted via the thermodynamic cycle to recover the true ΔG_bind", correct = true },
+  { text = "Ignored entirely" },
+  { text = "Added to the molecular weight" },
+  { text = "Used to define the force field" },
+]
+
+[[lessons]]
+title = "Enhanced sampling methods"
+type = "text"
+duration = "11 min"
+body = "08-enhanced-sampling-methods.md"
+
+[[lessons]]
+title = "Quiz: Enhanced sampling methods"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does metadynamics do to escape free-energy wells?"
+explanation = "Accumulating Gaussian bias fills wells and reconstructs the free-energy surface."
+options = [
+  { text = "Deposits a history-dependent bias along collective variables", correct = true },
+  { text = "Lowers the temperature to zero" },
+  { text = "Removes all atoms from the system" },
+  { text = "Freezes the protein rigidly" },
+]
+
+[[lessons.quiz]]
+prompt = "Replica exchange accelerates sampling by:"
+explanation = "High-temperature (or different-lambda) replicas cross barriers and pass states down."
+options = [
+  { text = "Swapping configurations between replicas at different temperatures or lambda values", correct = true },
+  { text = "Deleting high-energy configurations" },
+  { text = "Running a single short simulation" },
+  { text = "Disabling the thermostat" },
+]
+
+[[lessons.quiz]]
+prompt = "Umbrella sampling recovers the potential of mean force by:"
+explanation = "Biased windows are unbiased and stitched together (e.g. via WHAM) into the PMF."
+options = [
+  { text = "Restraining a collective variable to overlapping windows and recombining with WHAM", correct = true },
+  { text = "Using a single unbiased trajectory" },
+  { text = "Counting atoms" },
+  { text = "Measuring molecular weight" },
+]
+
+[[lessons]]
+title = "Machine learning for affinity prediction"
+type = "text"
+duration = "12 min"
+body = "10-machine-learning-for-affinity-prediction.md"
+
+[[lessons]]
+title = "Quiz: Machine learning for affinity prediction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the central caveat when evaluating ML scoring models?"
+explanation = "Generalisation is the key risk; honest tests need scaffold- and target-split sets."
+options = [
+  { text = "They may memorise the protein or ligand instead of learning the interaction", correct = true },
+  { text = "They are always slower than FEP" },
+  { text = "They cannot use any structural data" },
+  { text = "They require breaking covalent bonds" },
+]
+
+[[lessons.quiz]]
+prompt = "How are graph neural networks applied to protein-ligand affinity?"
+explanation = "GNNs learn directly from the atom-and-bond graph of the complex."
+options = [
+  { text = "By treating the complex as a graph of atoms and contacts to learn interaction features", correct = true },
+  { text = "By ignoring all structural information" },
+  { text = "By solving the Schrodinger equation exactly" },
+  { text = "By measuring only molecular weight" },
+]
+
+[[lessons.quiz]]
+prompt = "How is ML best combined with rigorous FEP in a campaign?"
+explanation = "Active learning triages large libraries, reserving expensive FEP for promising compounds."
+options = [
+  { text = "Use cheap ML to prioritise candidates, then run FEP on the most informative ones (active learning)", correct = true },
+  { text = "Replace all physics-based methods entirely" },
+  { text = "Use ML only after the drug is approved" },
+  { text = "Avoid ML because it is always wrong" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The Zwanzig (FEP) equation requires which condition to be reliable?"
+explanation = "Poor overlap biases the exponential average; windows restore overlap."
+options = [
+  { text = "Phase-space overlap between the two states", correct = true },
+  { text = "Identical molecular weights" },
+  { text = "Zero temperature" },
+  { text = "No force field" },
+]
+
+[[lessons.quiz]]
+prompt = "Thermodynamic integration integrates which quantity over lambda?"
+explanation = "TI integrates <dH/dlambda> across the alchemical path."
+options = [
+  { text = "The ensemble average of dH/dlambda", correct = true },
+  { text = "The molecular weight" },
+  { text = "The number of atoms" },
+  { text = "A single docking score" },
+]
+
+[[lessons.quiz]]
+prompt = "MBAR is preferred over single-direction averaging because it:"
+explanation = "Multistate BAR extracts maximal information and rigorous uncertainties."
+options = [
+  { text = "Uses all windows together for minimum-variance estimates with error bars", correct = true },
+  { text = "Ignores most of the data" },
+  { text = "Requires no sampling" },
+  { text = "Works only for a single state" },
+]
+
+[[lessons.quiz]]
+prompt = "Absolute binding free energy calculations use restraints to:"
+explanation = "Boresch restraints prevent divergence; their analytic free energy is corrected out."
+options = [
+  { text = "Hold the ligand in the pocket as its interactions are switched off", correct = true },
+  { text = "Add mass to the protein" },
+  { text = "Break the thermodynamic cycle" },
+  { text = "Disable solvation" },
+]
+
+[[lessons.quiz]]
+prompt = "Enhanced-sampling methods are needed because:"
+explanation = "Sidechain flips, loop motions and water exchange need accelerated barrier crossing."
+options = [
+  { text = "Slow motions can be missed in short simulations, biasing free energies", correct = true },
+  { text = "Force fields are exact" },
+  { text = "Entropy is always zero" },
+  { text = "Sampling is never a problem" },
+]
+
+[[lessons.quiz]]
+prompt = "The safest role for ML affinity models in a real campaign is to:"
+explanation = "Generalisation limits make ML best for triage, not as a final arbiter."
+options = [
+  { text = "Prioritise compounds for rigorous FEP or experimental testing", correct = true },
+  { text = "Fully replace experiments and physics" },
+  { text = "Be ignored entirely" },
+  { text = "Set the standard-state concentration" },
+]

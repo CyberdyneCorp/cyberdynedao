@@ -1,0 +1,314 @@
+title = "Transcriptomics (RNA-Seq) — Advanced"
+description = "State-of-the-art and applied transcriptomics. Pathway and gene-set enrichment, weighted gene co-expression networks (WGCNA), isoform and transcript-level inference, single-cell RNA-seq and its computational stack, long-read and spatial methods, and deep-learning models for expression. Rigorous methods with interactive plots and pipeline diagrams."
+level = "Advanced"
+
+[[lessons]]
+title = "Pathway and gene-set enrichment analysis"
+type = "text"
+duration = "13 min"
+body = "00-pathway-and-gene-set-enrichment-analysis.md"
+
+[[lessons]]
+title = "Quiz: Pathway and gene-set enrichment analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does GSEA compute as it walks a ranked gene list?"
+explanation = "ES is the maximum deviation of the running sum from zero."
+options = [
+  { text = "A running enrichment score, max deviation gives the ES", correct = true },
+  { text = "A negative binomial dispersion" },
+  { text = "A size factor per sample" },
+  { text = "A poly(A) tail length" },
+]
+
+[[lessons.quiz]]
+prompt = "How is GSEA significance typically established?"
+explanation = "Permutation builds the null; FDR adjusts for many sets."
+options = [
+  { text = "By permutation of sample labels or genes, with FDR adjustment", correct = true },
+  { text = "By a single Wald test" },
+  { text = "By raw p-value with no correction" },
+  { text = "By counting exons" },
+]
+
+[[lessons.quiz]]
+prompt = "Which resource provides curated gene-set collections like Hallmark?"
+explanation = "MSigDB hosts Hallmark, C2 and GO collections."
+options = [
+  { text = "MSigDB", correct = true },
+  { text = "FASTQ" },
+  { text = "STAR index" },
+  { text = "Phred table" },
+]
+
+[[lessons]]
+title = "Co-expression networks and WGCNA"
+type = "text"
+duration = "13 min"
+body = "02-co-expression-networks-and-wgcna.md"
+
+[[lessons]]
+title = "Quiz: Co-expression networks and WGCNA"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does WGCNA's soft-thresholding power beta do?"
+explanation = "a_ij = |cor|^beta suppresses weak, noisy correlations."
+options = [
+  { text = "Raises absolute correlations to a power, emphasizing strong links", correct = true },
+  { text = "Sets all correlations to 0 or 1" },
+  { text = "Removes the correlation step entirely" },
+  { text = "Normalizes counts to TPM" },
+]
+
+[[lessons.quiz]]
+prompt = "How does WGCNA summarize a module?"
+explanation = "The eigengene is correlated with traits; central genes are hubs."
+options = [
+  { text = "By its module eigengene (first principal component)", correct = true },
+  { text = "By the longest gene in it" },
+  { text = "By the total read count" },
+  { text = "By the GC content" },
+]
+
+[[lessons.quiz]]
+prompt = "What topology does soft-thresholding help the network approximate?"
+explanation = "Biological networks tend toward scale-free structure."
+options = [
+  { text = "Scale-free topology", correct = true },
+  { text = "A perfectly random graph" },
+  { text = "A fully connected clique" },
+  { text = "A linear chain" },
+]
+
+[[lessons]]
+title = "Isoform and transcript-level quantification"
+type = "text"
+duration = "13 min"
+body = "04-isoform-and-transcript-level-quantification.md"
+
+[[lessons]]
+title = "Quiz: Isoform and transcript-level quantification"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is isoform quantification harder than gene-level counting?"
+explanation = "Shared exons make read-to-isoform assignment uncertain."
+options = [
+  { text = "Reads from shared exons are ambiguous among isoforms", correct = true },
+  { text = "Isoforms have no exons" },
+  { text = "Reads never map to transcripts" },
+  { text = "All isoforms are identical" },
+]
+
+[[lessons.quiz]]
+prompt = "What algorithm do salmon, kallisto and RSEM use to assign ambiguous reads?"
+explanation = "EM maximizes the likelihood of the observed reads over transcripts."
+options = [
+  { text = "Expectation-maximization (EM)", correct = true },
+  { text = "Bonferroni correction" },
+  { text = "Principal component analysis" },
+  { text = "Hierarchical clustering" },
+]
+
+[[lessons.quiz]]
+prompt = "What does rMATS quantify for splicing events?"
+explanation = "PSI measures inclusion of an exon/event across conditions."
+options = [
+  { text = "Percent spliced-in (PSI)", correct = true },
+  { text = "Size factors" },
+  { text = "Phred quality scores" },
+  { text = "GC bias" },
+]
+
+[[lessons]]
+title = "Single-cell RNA-seq"
+type = "text"
+duration = "13 min"
+body = "06-single-cell-rna-seq.md"
+
+[[lessons]]
+title = "Quiz: Single-cell RNA-seq"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a unique molecular identifier (UMI) enable?"
+explanation = "UMIs tag each original molecule, so duplicates collapse."
+options = [
+  { text = "Collapsing PCR duplicates to true molecule counts", correct = true },
+  { text = "Sorting cells by size" },
+  { text = "Aligning to the genome" },
+  { text = "Removing introns" },
+]
+
+[[lessons.quiz]]
+prompt = "What characterizes scRNA-seq data statistically?"
+explanation = "Most genes are zero in any given cell."
+options = [
+  { text = "High sparsity (many zeros / dropout) and high dimensionality", correct = true },
+  { text = "Dense matrices with no zeros" },
+  { text = "Only a handful of genes measured" },
+  { text = "Continuous negative values" },
+]
+
+[[lessons.quiz]]
+prompt = "Which step typically precedes UMAP and clustering in a standard pipeline?"
+explanation = "PCA reduces dimensions before UMAP/Leiden clustering."
+options = [
+  { text = "PCA for dimensionality reduction", correct = true },
+  { text = "Final pathway enrichment" },
+  { text = "Adapter ligation" },
+  { text = "rRNA depletion" },
+]
+
+[[lessons]]
+title = "Long-read, spatial and deep learning"
+type = "text"
+duration = "12 min"
+body = "08-long-read-spatial-and-deep-learning.md"
+
+[[lessons]]
+title = "Quiz: Long-read, spatial and deep learning"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What key advantage do long-read RNA-seq platforms offer?"
+explanation = "Nanopore and PacBio capture whole isoforms despite higher error."
+options = [
+  { text = "Reading full-length isoforms directly", correct = true },
+  { text = "Lower per-base error than short reads" },
+  { text = "No need for any RNA at all" },
+  { text = "Elimination of splicing" },
+]
+
+[[lessons.quiz]]
+prompt = "What does spatial transcriptomics preserve that bulk and single-cell lose?"
+explanation = "Spatial methods map expression onto histology positions."
+options = [
+  { text = "The tissue coordinates of each measurement", correct = true },
+  { text = "The DNA methylation state" },
+  { text = "The poly(A) tail" },
+  { text = "The sequencing adapter" },
+]
+
+[[lessons.quiz]]
+prompt = "Which model predicts expression directly from DNA sequence?"
+explanation = "Enformer and Borzoi use transformers over genomic sequence."
+options = [
+  { text = "Enformer / Borzoi (transformer models)", correct = true },
+  { text = "DESeq2" },
+  { text = "featureCounts" },
+  { text = "TMM" },
+]
+
+[[lessons]]
+title = "Multi-omics integration and applications"
+type = "text"
+duration = "12 min"
+body = "10-multi-omics-integration-and-applications.md"
+
+[[lessons]]
+title = "Quiz: Multi-omics integration and applications"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does eQTL mapping associate?"
+explanation = "eQTLs link genotype to expression (e.g. GTEx)."
+options = [
+  { text = "Genetic variants with gene expression levels", correct = true },
+  { text = "Proteins with metabolites only" },
+  { text = "Read length with GC content" },
+  { text = "Adapters with lanes" },
+]
+
+[[lessons.quiz]]
+prompt = "What does CIBERSORTx perform on bulk RNA-seq?"
+explanation = "Deconvolution estimates cell-type composition of bulk samples."
+options = [
+  { text = "Deconvolution into cell-type proportions", correct = true },
+  { text = "Genome assembly" },
+  { text = "Adapter trimming" },
+  { text = "Variant calling" },
+]
+
+[[lessons.quiz]]
+prompt = "Which platform measures RNA and chromatin accessibility in the same cell?"
+explanation = "Multi-modal single cell integrates RNA and ATAC per cell."
+options = [
+  { text = "10x Multiome (RNA + ATAC)", correct = true },
+  { text = "Sanger sequencing" },
+  { text = "Bulk poly(A) RNA-seq" },
+  { text = "Western blot" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the enrichment score (ES) in GSEA?"
+explanation = "GSEA walks the ranked list and records the peak deviation."
+options = [
+  { text = "The maximum deviation of the running sum from zero", correct = true },
+  { text = "The mean of all p-values" },
+  { text = "The total read count" },
+  { text = "The gene length sum" },
+]
+
+[[lessons.quiz]]
+prompt = "In WGCNA, what is a module eigengene?"
+explanation = "The eigengene is correlated with traits to find relevant modules."
+options = [
+  { text = "The first principal component summarizing a module", correct = true },
+  { text = "The longest gene in the module" },
+  { text = "The raw count of a hub gene" },
+  { text = "The GC content of the module" },
+]
+
+[[lessons.quiz]]
+prompt = "Which algorithm resolves ambiguous reads in transcript quantification?"
+explanation = "EM assigns reads probabilistically to transcripts."
+options = [
+  { text = "Expectation-maximization", correct = true },
+  { text = "Benjamini-Hochberg" },
+  { text = "Leiden clustering" },
+  { text = "Soft-thresholding" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main role of UMIs in droplet scRNA-seq?"
+explanation = "Each original molecule gets a unique tag."
+options = [
+  { text = "Counting true molecules by collapsing PCR duplicates", correct = true },
+  { text = "Encoding the cell type" },
+  { text = "Trimming adapters" },
+  { text = "Depleting rRNA" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a deep-learning foundation model for single-cell data?"
+explanation = "These are pretrained on millions of cells for transfer tasks."
+options = [
+  { text = "scGPT / Geneformer", correct = true },
+  { text = "STAR" },
+  { text = "HTSeq" },
+  { text = "kallisto" },
+]
+
+[[lessons.quiz]]
+prompt = "What does multi-omics integration aim to provide over RNA-seq alone?"
+explanation = "Combining layers (ATAC, methylation, genotype) links mechanism."
+options = [
+  { text = "A more mechanistic, multi-layer biological picture", correct = true },
+  { text = "Faster sequencing only" },
+  { text = "Removal of all replicates" },
+  { text = "Shorter reads" },
+]

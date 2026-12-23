@@ -1,0 +1,314 @@
+title = "Generative Design & AI for CAD — Basics"
+description = "The intuition behind generative design. Learn how a problem stated as goals, loads, materials and keep-out regions can drive a computer to propose geometry, how generative design differs from topology optimization and from traditional CAD, why one run yields many candidates, and how to read the trade-offs between them. Interactive plots and workflow diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "What is generative design?"
+type = "text"
+duration = "10 min"
+body = "00-what-is-generative-design.md"
+
+[[lessons]]
+title = "Quiz: What is generative design?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the engineer specify in a generative-design workflow?"
+explanation = "The engineer states what must be true; the algorithm searches for a how."
+options = [
+  { text = "the goals, loads, supports and constraints (the what)", correct = true },
+  { text = "the exact final geometry by hand" },
+  { text = "the toolpaths for the CNC machine" },
+  { text = "only the colour and finish" },
+]
+
+[[lessons.quiz]]
+prompt = "A defining feature of a generative-design run is that it produces:"
+explanation = "One run returns a portfolio of candidates with different trade-offs."
+options = [
+  { text = "many candidate designs to compare", correct = true },
+  { text = "exactly one final design" },
+  { text = "a 2D drawing only" },
+  { text = "a bill of materials only" },
+]
+
+[[lessons.quiz]]
+prompt = "Generative design pays off most when the design problem is:"
+explanation = "For complex multi-load problems the search reaches places intuition cannot."
+options = [
+  { text = "complex and hard to intuit by hand", correct = true },
+  { text = "trivially simple" },
+  { text = "already fully solved" },
+  { text = "purely aesthetic" },
+]
+
+[[lessons]]
+title = "Goals, constraints and the design space"
+type = "text"
+duration = "11 min"
+body = "02-goals-constraints-and-the-design-space.md"
+
+[[lessons]]
+title = "Quiz: Goals, constraints and the design space"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which three ingredients define a generative (optimization) problem?"
+explanation = "Generative design is an optimization problem: variables, objectives, constraints."
+options = [
+  { text = "design variables, objectives and constraints", correct = true },
+  { text = "colour, weight and price" },
+  { text = "mesh, solver and post-processor" },
+  { text = "sketch, extrude and fillet" },
+]
+
+[[lessons.quiz]]
+prompt = "A preserve (keep) region is geometry that the algorithm:"
+explanation = "Keep regions are mandatory geometry; keep-out regions forbid material."
+options = [
+  { text = "must not change - bolt bosses, bearing seats, mating faces", correct = true },
+  { text = "is free to delete entirely" },
+  { text = "must always fill with a lattice" },
+  { text = "uses only for colour" },
+]
+
+[[lessons.quiz]]
+prompt = "Adding more active constraints to a problem generally:"
+explanation = "Each constraint removes designs that no longer qualify."
+options = [
+  { text = "shrinks the feasible fraction of the design space", correct = true },
+  { text = "enlarges the feasible region" },
+  { text = "has no effect on feasibility" },
+  { text = "guarantees a lighter design" },
+]
+
+[[lessons]]
+title = "Generative design vs topology optimization"
+type = "text"
+duration = "11 min"
+body = "04-generative-design-vs-topology-optimization.md"
+
+[[lessons]]
+title = "Quiz: Generative design vs topology optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does generative design differ from topology optimization?"
+explanation = "Topology optimization is the solver; generative design is the workflow around it."
+options = [
+  { text = "it sweeps many materials/methods and returns a portfolio", correct = true },
+  { text = "it ignores physics entirely" },
+  { text = "it only works in 2D" },
+  { text = "it returns exactly one layout for one load case" },
+]
+
+[[lessons.quiz]]
+prompt = "The compliance C = U^T K U that both methods minimize is a measure of:"
+explanation = "Minimizing compliance is equivalent to maximizing stiffness."
+options = [
+  { text = "flexibility - lower compliance means stiffer", correct = true },
+  { text = "mass density" },
+  { text = "surface roughness" },
+  { text = "electrical resistance" },
+]
+
+[[lessons.quiz]]
+prompt = "As the allowed material volume fraction increases, achievable compliance:"
+explanation = "More material lowers compliance (raises stiffness) at the cost of mass."
+options = [
+  { text = "decreases - the part gets stiffer but heavier", correct = true },
+  { text = "increases without limit" },
+  { text = "stays exactly constant" },
+  { text = "becomes negative" },
+]
+
+[[lessons]]
+title = "How the generative engine iterates"
+type = "text"
+duration = "10 min"
+body = "06-how-the-generative-engine-iterates.md"
+
+[[lessons]]
+title = "Quiz: How the generative engine iterates"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the engine do inside each iteration of its loop?"
+explanation = "Propose, FEA-solve, score against goals/constraints, update, repeat."
+options = [
+  { text = "simulate with FEA, score, then update the material field", correct = true },
+  { text = "randomly recolour the part" },
+  { text = "export a drawing" },
+  { text = "ask the user to redraw" },
+]
+
+[[lessons.quiz]]
+prompt = "A typical objective-vs-iteration curve for a healthy run:"
+explanation = "Convergence shows fast early improvement that levels off near the optimum."
+options = [
+  { text = "falls quickly then flattens as it converges", correct = true },
+  { text = "rises steadily forever" },
+  { text = "oscillates with growing amplitude" },
+  { text = "stays flat from the first iteration" },
+]
+
+[[lessons.quiz]]
+prompt = "A common stopping rule ends the run when:"
+explanation = "Stop when successive objectives stop improving by more than the tolerance."
+options = [
+  { text = "the relative change in the objective drops below a tolerance", correct = true },
+  { text = "the part turns blue" },
+  { text = "the mesh is deleted" },
+  { text = "the user presses undo" },
+]
+
+[[lessons]]
+title = "Manufacturing constraints shape the result"
+type = "text"
+duration = "11 min"
+body = "08-manufacturing-constraints-shape-the-result.md"
+
+[[lessons]]
+title = "Quiz: Manufacturing constraints shape the result"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why fold the manufacturing method into the generative search?"
+explanation = "Different processes (additive, milling, casting) yield different buildable shapes."
+options = [
+  { text = "so every candidate is actually buildable", correct = true },
+  { text = "to make the run faster only" },
+  { text = "to change the material colour" },
+  { text = "it has no effect on geometry" },
+]
+
+[[lessons.quiz]]
+prompt = "Die casting imposes which characteristic requirement on geometry?"
+explanation = "Draft and uniform walls allow ejection and even cooling in casting."
+options = [
+  { text = "draft angles and fairly uniform wall thickness", correct = true },
+  { text = "dense internal lattices" },
+  { text = "zero-radius internal corners" },
+  { text = "unsupported overhangs everywhere" },
+]
+
+[[lessons.quiz]]
+prompt = "Relative to a freely optimized additive shape, a casting/milling-constrained part is usually:"
+explanation = "Process restrictions force extra material, raising mass for the same performance."
+options = [
+  { text = "heavier for the same stiffness target", correct = true },
+  { text = "always lighter" },
+  { text = "identical in mass" },
+  { text = "impossible to simulate" },
+]
+
+[[lessons]]
+title = "Reading and comparing candidates"
+type = "text"
+duration = "10 min"
+body = "10-reading-and-comparing-candidates.md"
+
+[[lessons]]
+title = "Quiz: Reading and comparing candidates"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A candidate is Pareto-optimal (non-dominated) when:"
+explanation = "Non-dominated designs form the trade-off frontier of good choices."
+options = [
+  { text = "no other candidate is better in one objective without being worse in another", correct = true },
+  { text = "it has the lowest mass only" },
+  { text = "it was generated first" },
+  { text = "it uses the most material" },
+]
+
+[[lessons.quiz]]
+prompt = "The safety factor is computed as:"
+explanation = "SF = yield / peak; a value above 1 (often >= 1.5) means it survives with margin."
+options = [
+  { text = "yield stress divided by peak stress", correct = true },
+  { text = "peak stress divided by mass" },
+  { text = "mass divided by volume" },
+  { text = "displacement times stiffness" },
+]
+
+[[lessons.quiz]]
+prompt = "When comparing candidates, why is a single ranking number insufficient?"
+explanation = "Mass, stiffness and cost compete; the Pareto view exposes the trade-offs."
+options = [
+  { text = "objectives conflict, so trade-offs must be weighed", correct = true },
+  { text = "all candidates are identical" },
+  { text = "metrics are never measurable" },
+  { text = "the engine forbids comparison" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Generative design is best described as:"
+explanation = "You specify what must be true; the computer searches for how."
+options = [
+  { text = "stating goals/constraints and letting an algorithm propose geometry", correct = true },
+  { text = "drawing a shape then checking it" },
+  { text = "machining a billet by hand" },
+  { text = "choosing a colour scheme" },
+]
+
+[[lessons.quiz]]
+prompt = "Topology optimization, relative to generative design, is:"
+explanation = "Generative design wraps topology optimization in a multi-objective workflow."
+options = [
+  { text = "the underlying solver for one well-posed problem", correct = true },
+  { text = "a broader workflow over many materials and methods" },
+  { text = "unrelated to compliance" },
+  { text = "a drawing tool" },
+]
+
+[[lessons.quiz]]
+prompt = "Compliance C = U^T K U is minimized in order to:"
+explanation = "Lower compliance means a stiffer structure."
+options = [
+  { text = "maximize stiffness", correct = true },
+  { text = "maximize mass" },
+  { text = "increase surface roughness" },
+  { text = "raise the temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "A keep-out (obstacle) region tells the engine that material is:"
+explanation = "Keep-out regions reserve clearance; preserve regions are mandatory geometry."
+options = [
+  { text = "forbidden there - clearance must be kept", correct = true },
+  { text = "mandatory there" },
+  { text = "optional and ignored" },
+  { text = "doubled there" },
+]
+
+[[lessons.quiz]]
+prompt = "Choosing casting over additive manufacturing for the same problem tends to:"
+explanation = "Manufacturing constraints cost performance; casting forces extra material."
+options = [
+  { text = "add mass because of draft and wall-thickness rules", correct = true },
+  { text = "always reduce mass" },
+  { text = "remove all constraints" },
+  { text = "make simulation unnecessary" },
+]
+
+[[lessons.quiz]]
+prompt = "The right way to pick a final candidate from a generative run is to:"
+explanation = "Filter infeasible designs, then weigh trade-offs on the non-dominated set."
+options = [
+  { text = "screen on constraints, then choose from the Pareto front by priorities", correct = true },
+  { text = "always pick the first one generated" },
+  { text = "pick the heaviest design" },
+  { text = "ignore the safety factor" },
+]

@@ -1,0 +1,273 @@
+title = "Sequence Analysis & Alignment — Basics"
+description = "The foundations of comparing biological sequences: what a sequence is, why homology and alignment matter, how matches, mismatches and gaps are scored, how identity and similarity differ, and how dot plots give a first visual picture of relatedness. Built on real biological detail with interactive plots and process diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "What sequence analysis is and why we align"
+type = "text"
+duration = "10 min"
+body = "00-what-sequence-analysis-is-and-why-we-align.md"
+
+[[lessons]]
+title = "Quiz: What sequence analysis is and why we align"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the central tool of sequence analysis?"
+explanation = "Alignment lines up corresponding residues to reveal shared signal."
+options = [
+  { text = "Alignment of corresponding residues", correct = true },
+  { text = "Centrifugation of cells" },
+  { text = "Gel electrophoresis" },
+  { text = "DNA replication" },
+]
+
+[[lessons.quiz]]
+prompt = "How do homology and similarity differ?"
+explanation = "Homology is a binary statement; similarity is measured as percent identity."
+options = [
+  { text = "Homology is shared ancestry (yes/no); similarity is a measurable quantity", correct = true },
+  { text = "They are exactly the same thing" },
+  { text = "Similarity is yes/no; homology is a percentage" },
+  { text = "Homology applies only to RNA" },
+]
+
+[[lessons.quiz]]
+prompt = "As evolutionary distance increases, sequence identity tends to do what?"
+explanation = "Related sequences diverge over time, so percent identity falls."
+options = [
+  { text = "Decay roughly exponentially", correct = true },
+  { text = "Increase steadily" },
+  { text = "Stay perfectly constant" },
+  { text = "Jump to 100%" },
+]
+
+[[lessons]]
+title = "Scoring matches, mismatches and gaps"
+type = "text"
+duration = "11 min"
+body = "02-scoring-matches-mismatches-and-gaps.md"
+
+[[lessons]]
+title = "Quiz: Scoring matches, mismatches and gaps"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a simple scheme, how is a gap treated relative to a match?"
+explanation = "Gaps are insertions/deletions and carry a penalty."
+options = [
+  { text = "It is penalised (negative)", correct = true },
+  { text = "It is rewarded (positive)" },
+  { text = "It is ignored entirely" },
+  { text = "It always scores zero" },
+]
+
+[[lessons.quiz]]
+prompt = "An affine gap model charges what?"
+explanation = "Affine cost is o + e*g, favouring fewer long gaps."
+options = [
+  { text = "An opening cost plus a per-residue extension cost", correct = true },
+  { text = "Only a single flat cost regardless of length" },
+  { text = "Nothing for the first ten residues" },
+  { text = "A reward that grows with gap length" },
+]
+
+[[lessons.quiz]]
+prompt = "The overall alignment score is computed how?"
+explanation = "The score is the sum of match, mismatch and gap contributions."
+options = [
+  { text = "By summing the scores of all columns", correct = true },
+  { text = "By taking the single best column" },
+  { text = "By multiplying mismatch counts" },
+  { text = "By counting gaps only" },
+]
+
+[[lessons]]
+title = "Identity, similarity and conservation"
+type = "text"
+duration = "11 min"
+body = "04-identity-similarity-and-conservation.md"
+
+[[lessons]]
+title = "Quiz: Identity, similarity and conservation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Percent identity counts what?"
+explanation = "Identity is the fraction of identical aligned positions."
+options = [
+  { text = "Aligned columns holding the same residue", correct = true },
+  { text = "Total length of the sequences" },
+  { text = "Number of gaps only" },
+  { text = "Chemically similar but different residues" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is similarity usually higher than identity for proteins?"
+explanation = "Similarity includes swaps between chemically alike amino acids."
+options = [
+  { text = "It also counts conservative substitutions", correct = true },
+  { text = "It excludes mismatches" },
+  { text = "It double-counts gaps" },
+  { text = "It ignores conserved residues" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the 'twilight zone' of sequence identity?"
+explanation = "Below roughly 30% identity, homology calls become unreliable."
+options = [
+  { text = "Below ~30% identity, where true homology is hard to distinguish from chance", correct = true },
+  { text = "Above 90% identity, where everything is certain" },
+  { text = "The region of a gene with no function" },
+  { text = "A type of substitution matrix" },
+]
+
+[[lessons]]
+title = "Dot plots: visualising sequence relatedness"
+type = "text"
+duration = "11 min"
+body = "06-dot-plots-visualising-sequence-relatedness.md"
+
+[[lessons]]
+title = "Quiz: Dot plots: visualising sequence relatedness"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a dot plot, a dot is placed where?"
+explanation = "A dot marks a match between the row and column residues."
+options = [
+  { text = "Two residues (one per axis) match", correct = true },
+  { text = "A gap is introduced" },
+  { text = "The sequences end" },
+  { text = "A mismatch occurs" },
+]
+
+[[lessons.quiz]]
+prompt = "A single strong main diagonal in a dot plot indicates what?"
+explanation = "One clean diagonal means the sequences align end to end."
+options = [
+  { text = "Global similarity between the two sequences", correct = true },
+  { text = "A complete lack of similarity" },
+  { text = "Only an inverted region" },
+  { text = "Random noise" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do dot plots use a window and threshold?"
+explanation = "A window/threshold plots a dot only when enough residues match, cutting noise."
+options = [
+  { text = "To suppress random single-residue match noise", correct = true },
+  { text = "To make the plot larger" },
+  { text = "To remove all the real signal" },
+  { text = "To convert DNA to protein" },
+]
+
+[[lessons]]
+title = "Sequence alphabets and substitution patterns"
+type = "text"
+duration = "11 min"
+body = "08-sequence-alphabets-and-substitution-patterns.md"
+
+[[lessons]]
+title = "Quiz: Sequence alphabets and substitution patterns"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In DNA, transitions versus transversions:"
+explanation = "Purine<->purine and pyrimidine<->pyrimidine (transitions) dominate."
+options = [
+  { text = "Transitions are more frequent than transversions", correct = true },
+  { text = "Transversions are far more frequent" },
+  { text = "They occur at exactly equal rates" },
+  { text = "Neither ever occurs" },
+]
+
+[[lessons.quiz]]
+prompt = "Substitution scores are typically expressed as what?"
+explanation = "A log-odds score is positive when a swap exceeds chance expectation."
+options = [
+  { text = "Log-odds of observed versus chance frequencies", correct = true },
+  { text = "Raw molecular weights" },
+  { text = "Random integers" },
+  { text = "Melting temperatures" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do chemically drastic amino-acid swaps score very negative?"
+explanation = "Rare, function-disrupting changes get the largest penalties."
+options = [
+  { text = "They are rare and usually deleterious", correct = true },
+  { text = "They are the most common substitutions" },
+  { text = "They never affect function" },
+  { text = "They increase sequence length" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What does sequence alignment fundamentally reveal?"
+explanation = "Alignment exposes homologous signal across related sequences."
+options = [
+  { text = "Shared ancestry, conservation and divergence", correct = true },
+  { text = "The melting point of DNA" },
+  { text = "The mass of a protein" },
+  { text = "The color of a cell" },
+]
+
+[[lessons.quiz]]
+prompt = "Which contributes a penalty to an alignment score?"
+explanation = "Gaps and mismatches are penalised; matches are rewarded."
+options = [
+  { text = "A gap", correct = true },
+  { text = "A match" },
+  { text = "A conserved residue" },
+  { text = "A high-information column" },
+]
+
+[[lessons.quiz]]
+prompt = "Similarity is always at least as high as identity because it includes:"
+explanation = "Similarity counts chemically conservative swaps in addition to identities."
+options = [
+  { text = "Conservative substitutions", correct = true },
+  { text = "Only identical residues" },
+  { text = "Gaps as matches" },
+  { text = "Reverse complements" },
+]
+
+[[lessons.quiz]]
+prompt = "A broken or shifted diagonal in a dot plot suggests:"
+explanation = "Indels shift the diagonal where the alignment jumps."
+options = [
+  { text = "An insertion or deletion (indel)", correct = true },
+  { text = "A perfect global match" },
+  { text = "No relationship at all" },
+  { text = "A scoring matrix error" },
+]
+
+[[lessons.quiz]]
+prompt = "Which DNA mutation type is generally most frequent?"
+explanation = "Transitions occur more often than transversions."
+options = [
+  { text = "Transitions", correct = true },
+  { text = "Transversions" },
+  { text = "Large inversions" },
+  { text = "Whole-genome duplications" },
+]
+
+[[lessons.quiz]]
+prompt = "Below roughly 30% identity, homology calls are:"
+explanation = "The twilight zone is where chance similarity mimics homology."
+options = [
+  { text = "Unreliable (the twilight zone)", correct = true },
+  { text = "Completely certain" },
+  { text = "Always false" },
+  { text = "Irrelevant" },
+]

@@ -1,0 +1,345 @@
+title = "Embedded Systems & Microcontrollers -- Advanced"
+description = "The advanced firmware layer: RTOS fundamentals (tasks, scheduler, preemption, context switch), synchronization (semaphores, mutexes, queues, priority inversion), DMA and high-throughput peripherals, debugging and testing (SWD/JTAG, logic analyzers, HIL), real-time scheduling theory, and real-world applications - with side-by-side C and Python, interactive plots, and a runnable preemptive-scheduler lab."
+level = "Advanced"
+
+[[lessons]]
+title = "RTOS fundamentals: tasks, scheduler & context switch"
+type = "text"
+duration = "13 min"
+body = "00-rtos-fundamentals-tasks-scheduler-context-switch.md"
+
+[[lessons]]
+title = "Quiz: RTOS fundamentals: tasks, scheduler & context switch"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In an RTOS, what is a task?"
+explanation = "A task is an independent function with its own stack; the scheduler shares the one CPU among tasks."
+options = [
+  { text = "A single global super-loop shared by all jobs" },
+  { text = "A function with its own stack that runs as if it owns the CPU", correct = true },
+  { text = "An interrupt service routine that never blocks" },
+  { text = "A fixed block of flash memory reserved by the linker" },
+]
+
+[[lessons.quiz]]
+prompt = "On a Cortex-M, where does a preemptive RTOS perform the context switch?"
+explanation = "On Cortex-M the kernel saves and restores CPU registers in the PendSV handler at a fixed, small cycle cost."
+options = [
+  { text = "In the PendSV handler", correct = true },
+  { text = "In the main super-loop" },
+  { text = "Inside the DMA controller" },
+  { text = "In the reset vector" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main drawback of a cooperative scheduler compared to a preemptive one?"
+explanation = "Cooperative tasks run until they voluntarily yield or block, so a greedy task that never yields starves the others."
+options = [
+  { text = "It requires expensive priority-inheritance hardware" },
+  { text = "It causes data races that preemptive schedulers avoid" },
+  { text = "One greedy task that never yields can hog the CPU", correct = true },
+  { text = "It cannot run more than one task at a time ever" },
+]
+
+[[lessons]]
+title = "RTOS synchronization: semaphores, mutexes & queues"
+type = "text"
+duration = "13 min"
+body = "02-rtos-synchronization-semaphores-mutexes-queues.md"
+
+[[lessons]]
+title = "Quiz: RTOS synchronization: semaphores, mutexes & queues"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which primitive is meant to protect a shared resource so only one owner uses it at a time?"
+explanation = "A mutex enforces mutual exclusion: only the task holding it runs the critical section while others block."
+options = [
+  { text = "A counting semaphore" },
+  { text = "A mutex", correct = true },
+  { text = "A queue" },
+  { text = "A binary semaphore" },
+]
+
+[[lessons.quiz]]
+prompt = "What famous spacecraft incident was caused by priority inversion in 1997?"
+explanation = "Priority inversion, where a low task holds a mutex a high task needs while a medium task preempts, stalled NASA's Mars Pathfinder in 1997."
+options = [
+  { text = "The Mars Pathfinder mission stalling", correct = true },
+  { text = "The Apollo 11 guidance computer overload" },
+  { text = "The Ariane 5 maiden flight failure" },
+  { text = "The Hubble mirror misfocus" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the recommended fix for priority inversion described in the lesson?"
+explanation = "Priority inheritance lets the low task temporarily run at the high task's priority so it finishes the critical section fast."
+options = [
+  { text = "Disabling all interrupts globally" },
+  { text = "Priority inheritance, where the low task temporarily inherits the high task's priority", correct = true },
+  { text = "Giving every task the same priority" },
+  { text = "Removing the mutex and sharing the variable directly" },
+]
+
+[[lessons]]
+title = "DMA & high-throughput peripherals"
+type = "text"
+duration = "12 min"
+body = "04-dma-high-throughput-peripherals.md"
+
+[[lessons]]
+title = "Quiz: DMA & high-throughput peripherals"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a DMA engine fundamentally do for high-throughput peripherals?"
+explanation = "DMA is a dedicated engine that shuttles data peripheral-to-memory (or memory-to-memory) on its own, freeing the CPU."
+options = [
+  { text = "Moves data between peripheral and memory without the CPU", correct = true },
+  { text = "Increases the CPU clock frequency during transfers" },
+  { text = "Compresses data before storing it in flash" },
+  { text = "Generates interrupts for every single byte transferred" },
+]
+
+[[lessons.quiz]]
+prompt = "In ping-pong (double) buffering, what happens while DMA fills buffer A?"
+explanation = "With two buffers, DMA fills one while the CPU processes the other, swapping on each completion interrupt so the CPU never races the DMA."
+options = [
+  { text = "The CPU also writes into buffer A to speed it up" },
+  { text = "The CPU processes the just-filled buffer B", correct = true },
+  { text = "Both buffers are paused until the IRQ fires" },
+  { text = "The DMA engine is disabled to avoid a race" },
+]
+
+[[lessons.quiz]]
+prompt = "Which hazard does the lesson warn about when using DMA on bigger parts like the Cortex-M7?"
+explanation = "On parts with cache, a buffer the CPU cached and the DMA wrote can disagree, so you flush/invalidate cache or use non-cached memory."
+options = [
+  { text = "Priority inversion between DMA channels" },
+  { text = "Cache coherency, where cached CPU data disagrees with DMA-written memory", correct = true },
+  { text = "Stack overflow inside the DMA controller" },
+  { text = "Jitter in the rate-monotonic schedule" },
+]
+
+[[lessons]]
+title = "Debugging & testing embedded systems"
+type = "text"
+duration = "12 min"
+body = "06-debugging-testing-embedded-systems.md"
+
+[[lessons]]
+title = "Quiz: Debugging & testing embedded systems"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What capability do SWD and JTAG give a firmware developer?"
+explanation = "SWD (2 pins) and JTAG, through a probe like ST-Link or J-Link, give breakpoints, single-stepping, and memory/register access."
+options = [
+  { text = "They compress logs sent over UART" },
+  { text = "Direct CPU control: breakpoints, single-step, and read/write of memory and registers", correct = true },
+  { text = "They move bulk data without the CPU" },
+  { text = "They guarantee tasks meet their deadlines" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can printf debugging over UART backfire inside a tight ISR?"
+explanation = "printf is cheap but changes timing; a print inside a tight ISR can mask or alter the timing-dependent bug being investigated."
+options = [
+  { text = "It permanently corrupts the flash memory" },
+  { text = "It changes timing and can break the very bug you are chasing", correct = true },
+  { text = "It disables the DMA engine" },
+  { text = "It requires a logic analyzer to read" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the key trick that makes embedded firmware testable on a PC?"
+explanation = "Pushing register pokes behind a thin driver layer leaves parsers, control laws, and state machines as plain C testable on the host."
+options = [
+  { text = "Running the full RTOS scheduler on the host" },
+  { text = "Separating logic from hardware so business logic is plain C you can unit-test on a PC", correct = true },
+  { text = "Replacing all interrupts with polling loops" },
+  { text = "Using only assembly so timing is exact" },
+]
+
+[[lessons]]
+title = "Real-time scheduling & constraints"
+type = "text"
+duration = "12 min"
+body = "08-real-time-scheduling-constraints.md"
+
+[[lessons]]
+title = "Quiz: Real-time scheduling & constraints"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does real-time actually mean according to the lesson?"
+explanation = "Real-time means on time every time; a system is real-time if missing a deadline is a failure."
+options = [
+  { text = "Running at the highest possible clock speed" },
+  { text = "On time, every time, so missing a deadline is a failure", correct = true },
+  { text = "Using as little power as possible" },
+  { text = "Processing data only when the CPU is idle" },
+]
+
+[[lessons.quiz]]
+prompt = "Under rate-monotonic scheduling, how are fixed priorities assigned?"
+explanation = "RMS assigns fixed priorities by rate: the most frequent (shortest-period) task gets the highest priority."
+options = [
+  { text = "The most frequent task gets the highest priority", correct = true },
+  { text = "The task with the longest period gets the highest priority" },
+  { text = "All tasks share one equal priority" },
+  { text = "Priority is assigned randomly at boot" },
+]
+
+[[lessons.quiz]]
+prompt = "What is WCET in real-time scheduling?"
+explanation = "WCET is the worst-case execution time; schedulability uses the worst case, not the average, because caches and interrupts make it hard to bound."
+options = [
+  { text = "The average time a task takes to run" },
+  { text = "The Worst-Case Execution Time, the longest a piece of code can take", correct = true },
+  { text = "The wake-up cost of exiting a sleep mode" },
+  { text = "The number of context switches per second" },
+]
+
+[[lessons]]
+title = "Lab: preemptive task scheduler & timing"
+type = "code"
+duration = "14 min"
+body = "10-lab-preemptive-task-scheduler-timing.md"
+
+[[lessons]]
+title = "Quiz: Lab: preemptive task scheduler & timing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how are task priorities assigned to the three periodic tasks?"
+explanation = "The lab uses rate-monotonic priorities: shorter period implies higher priority, with index 0 (A_fast) highest."
+options = [
+  { text = "Rate-monotonic: shorter period means higher priority", correct = true },
+  { text = "By alphabetical order of the task name" },
+  { text = "By longest compute time first" },
+  { text = "Round-robin with equal priority" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lab detect that a task missed its deadline?"
+explanation = "At each period boundary, if remaining[i] is still greater than 0 the previous job did not finish, which is recorded as a deadline miss."
+options = [
+  { text = "When the timeline array stays at -1 for too long" },
+  { text = "When a new job is released while the previous job's remaining work is still greater than zero", correct = true },
+  { text = "When utilization U drops below the RM bound" },
+  { text = "When two tasks have the same period" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lab's 'Try it yourself', what happens if you swap priorities so C_slow is highest?"
+explanation = "Giving C_slow the highest priority starves the fast task so it misses deadlines, illustrating why rate-monotonic ordering matters."
+options = [
+  { text = "The fast task starves and misses its deadline", correct = true },
+  { text = "All tasks finish with extra slack" },
+  { text = "The simulation refuses to start" },
+  { text = "DMA takes over the scheduling" },
+]
+
+[[lessons]]
+title = "Applications & the throughline"
+type = "text"
+duration = "11 min"
+body = "12-applications-the-throughline.md"
+
+[[lessons]]
+title = "Quiz: Applications & the throughline"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the worked fitness-wearable example, what dominates battery life?"
+explanation = "Battery life is dominated by the duty cycle of being awake, the single number a wearable's firmware fights for."
+options = [
+  { text = "The duty cycle of being awake", correct = true },
+  { text = "The size of the DMA buffer" },
+  { text = "The number of I2C sensors attached" },
+  { text = "The BLE radio's transmit frequency band" },
+]
+
+[[lessons.quiz]]
+prompt = "Which domain is associated with hard real-time, CAN bus, and safety in the applications table?"
+explanation = "The table maps Automotive to engine/brake/airbag control over CAN bus, leaning on hard real-time, watchdog, RTOS, and safety."
+options = [
+  { text = "Consumer appliances and toys" },
+  { text = "Automotive", correct = true },
+  { text = "IoT wearables" },
+  { text = "Industrial PLCs only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is Edge AI / TinyML as listed in the trends to watch?"
+explanation = "Edge AI / TinyML runs small neural nets on the MCU itself (keyword spotting, anomaly detection) without the cloud."
+options = [
+  { text = "Streaming all sensor data to the cloud for inference" },
+  { text = "Running small neural nets on the MCU itself, like keyword spotting", correct = true },
+  { text = "A new secure-boot signing standard" },
+  { text = "A DMA cache-coherency protocol" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which kernel mechanism lets a preemptive RTOS stop a running task to run a higher-priority one?"
+explanation = "A preemptive scheduler performs a context switch, saving and restoring registers, to run a higher-priority ready task."
+options = [
+  { text = "A context switch (e.g. via PendSV on Cortex-M)", correct = true },
+  { text = "A DMA completion interrupt" },
+  { text = "A rate-monotonic utilization test" },
+  { text = "A logic analyzer capture" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the cleanest synchronization pattern the course recommends to avoid most races?"
+explanation = "The lesson prefers queues over shared variables plus mutexes because passing messages sidesteps most concurrency races."
+options = [
+  { text = "Sharing global variables guarded by disabling interrupts" },
+  { text = "Passing messages through a queue instead of sharing memory", correct = true },
+  { text = "Busy-waiting in a tight spin loop" },
+  { text = "Giving every task the same priority" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is DMA the single biggest lever for throughput on an MCU?"
+explanation = "DMA moves data without the CPU, so per-sample CPU cost falls to roughly one interrupt per buffer instead of per byte."
+options = [
+  { text = "It raises the CPU clock during transfers" },
+  { text = "It moves bulk data without the CPU, dropping per-sample CPU cost to nearly zero", correct = true },
+  { text = "It compresses the data stream before storage" },
+  { text = "It guarantees deadlines under fixed priorities" },
+]
+
+[[lessons.quiz]]
+prompt = "As the number of tasks grows, the rate-monotonic utilization bound approaches which value?"
+explanation = "The RMS bound n(2^(1/n)-1) starts at 100% for one task and decreases toward ln 2, about 69%, as n grows."
+options = [
+  { text = "100%" },
+  { text = "About 69% (ln 2)", correct = true },
+  { text = "About 50%" },
+  { text = "About 25%" },
+]
+
+[[lessons.quiz]]
+prompt = "What practice do the fastest embedded teams follow for testing, per the course?"
+explanation = "Fast teams keep logic hardware-independent and unit-test it on the host in CI, reserving the probe, analyzer, and HIL for hardware-coupled bugs."
+options = [
+  { text = "Test only on target hardware with a HIL rig" },
+  { text = "Keep firmware logic hardware-independent and unit-test it on the host in CI", correct = true },
+  { text = "Rely solely on printf logging in production" },
+  { text = "Skip unit tests and use only an oscilloscope" },
+]

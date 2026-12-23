@@ -1,0 +1,104 @@
+title = "Hardware Verification — Intermediate"
+description = "The industry-standard methodology: UVM and why it exists, its components (driver, monitor, sequencer, agent, scoreboard, env), sequences and stimulus, functional coverage modeling, and SystemVerilog assertions. With runnable scoreboard and functional-coverage labs."
+level = "Intermediate"
+
+[[lessons]]
+title = "The UVM methodology"
+type = "text"
+duration = "11 min"
+body = "00-the-uvm-methodology.md"
+
+[[lessons]]
+title = "UVM components"
+type = "text"
+duration = "11 min"
+body = "01-uvm-components.md"
+
+[[lessons]]
+title = "A scoreboard / checker"
+type = "code"
+duration = "12 min"
+body = "02-a-scoreboard-checker.md"
+
+[[lessons]]
+title = "Sequences & stimulus generation"
+type = "text"
+duration = "10 min"
+body = "03-sequences-stimulus-generation.md"
+
+[[lessons]]
+title = "Functional coverage"
+type = "text"
+duration = "11 min"
+body = "04-functional-coverage.md"
+
+[[lessons]]
+title = "Functional coverage model"
+type = "code"
+duration = "13 min"
+body = "05-functional-coverage-model.md"
+
+[[lessons]]
+title = "Quiz: UVM, Scoreboards & Coverage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the main purpose of UVM?"
+explanation = "UVM standardizes testbench architecture (driver/monitor/sequencer/agent/scoreboard/env), reuse, phasing, config/factory, and reporting."
+options = [
+  { text = "A standard class library/methodology for building reusable, scalable verification environments with a common architecture", correct = true },
+  { text = "A language for designing RTL" },
+  { text = "A chip-fabrication process" },
+  { text = "A way to skip verification" },
+]
+
+[[lessons.quiz]]
+prompt = "In UVM, what is the role of the driver vs the sequence?"
+explanation = "Separating stimulus (sequences) from signaling (driver) lets you reuse scenarios across protocols and change timing without touching tests."
+options = [
+  { text = "The sequence decides WHAT transactions to send; the driver converts each transaction into pin-level activity (HOW)", correct = true },
+  { text = "They are the same component" },
+  { text = "The driver generates random stimulus; the sequence wiggles pins" },
+  { text = "Neither touches the DUT" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a scoreboard do?"
+explanation = "The scoreboard is the checker: it predicts (via the reference model) and compares, automatically detecting incorrect DUT behaviour."
+options = [
+  { text = "Compares the DUT's observed transactions against the reference model's expected results and flags mismatches", correct = true },
+  { text = "Generates the clock" },
+  { text = "Drives stimulus onto the DUT" },
+  { text = "Measures power consumption" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is functional coverage necessary even with 100% code coverage?"
+explanation = "You can execute every line with boring inputs; functional coverage (coverpoints + crosses) captures spec intent — the real 'are we done' metric."
+options = [
+  { text = "Code coverage only shows every line ran; functional coverage shows whether the intended scenarios/combinations were actually exercised", correct = true },
+  { text = "They are identical" },
+  { text = "Code coverage is always enough" },
+  { text = "Functional coverage measures speed" },
+]
+
+[[lessons.quiz]]
+prompt = "What does cross coverage add over individual coverpoints?"
+explanation = "Hitting every opcode and every length separately isn't the same as hitting every opcode×length combination, where corner-case interactions hide."
+options = [
+  { text = "It checks combinations (e.g. every opcode at every magnitude), catching interaction bugs single coverpoints miss", correct = true },
+  { text = "Nothing — it's the same" },
+  { text = "It measures code lines" },
+  { text = "It reduces the number of bins to track" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the coverage-driven verification loop?"
+explanation = "CDV uses randomness for bulk exploration, coverage to reveal gaps, and targeted stimulus to close them — a measurable path to sign-off."
+options = [
+  { text = "Run constrained-random → measure coverage → find holes → add directed tests/steer constraints → repeat until coverage closes", correct = true },
+  { text = "Write one test and ship" },
+  { text = "Only run directed tests" },
+  { text = "Disable coverage and randomize forever" },
+]

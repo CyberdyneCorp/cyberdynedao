@@ -1,0 +1,273 @@
+title = "Single-Cell & Spatial Omics — Intermediate"
+description = "The core quantitative pipeline. Normalization and variance stabilization, feature selection of highly variable genes, principal components and non-linear embeddings (UMAP/t-SNE), graph-based clustering with the Leiden algorithm, and principled cell-type annotation with marker genes. Practical, equation-grounded methods with interactive plots and diagrams."
+level = "Intermediate"
+
+[[lessons]]
+title = "Normalization and variance stabilization"
+type = "text"
+duration = "11 min"
+body = "00-normalization-and-variance-stabilization.md"
+
+[[lessons]]
+title = "Quiz: Normalization and variance stabilization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why must raw counts be normalized before comparing cells?"
+explanation = "Capture and depth vary per cell, so totals are not comparable."
+options = [
+  { text = "Cells differ in library size for technical reasons", correct = true },
+  { text = "Counts are always negative" },
+  { text = "Genes have different chromosome lengths" },
+  { text = "Normalization removes all biological signal" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the log(1+x) transform achieve?"
+explanation = "log1p compresses large values, stabilizing variance."
+options = [
+  { text = "Variance stabilization and taming the heavy right tail", correct = true },
+  { text = "It deletes lowly expressed genes" },
+  { text = "It converts counts to DNA sequence" },
+  { text = "It makes all genes equal" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method uses a regularized negative binomial and Pearson residuals?"
+explanation = "sctransform models counts with an NB and returns Pearson residuals."
+options = [
+  { text = "sctransform", correct = true },
+  { text = "BLAST" },
+  { text = "k-means" },
+  { text = "FASTQC" },
+]
+
+[[lessons]]
+title = "Highly variable genes and feature selection"
+type = "text"
+duration = "10 min"
+body = "02-highly-variable-genes-and-feature-selection.md"
+
+[[lessons]]
+title = "Quiz: Highly variable genes and feature selection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why select highly variable genes (HVGs) before analysis?"
+explanation = "Restricting to ~2000 HVGs sharpens structure and speeds analysis."
+options = [
+  { text = "Most genes add noise; HVGs carry cell-type signal", correct = true },
+  { text = "HVGs are the longest genes" },
+  { text = "Using all genes is computationally impossible" },
+  { text = "HVGs are the only protein-coding genes" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can't you just rank genes by raw variance?"
+explanation = "HVG methods correct for the mean-variance trend before ranking."
+options = [
+  { text = "Variance rises with the mean under technical noise", correct = true },
+  { text = "Variance is always zero" },
+  { text = "Highly expressed genes have no variance" },
+  { text = "Variance equals the gene length" },
+]
+
+[[lessons.quiz]]
+prompt = "A highly variable gene is one whose variance is:"
+explanation = "Excess variance above the fitted trend marks an HVG."
+options = [
+  { text = "Above the expected technical mean-variance trend", correct = true },
+  { text = "Exactly equal to its mean" },
+  { text = "Below the trend line" },
+  { text = "Always zero" },
+]
+
+[[lessons]]
+title = "Dimensionality reduction: PCA to UMAP"
+type = "text"
+duration = "12 min"
+body = "04-dimensionality-reduction-pca-to-umap.md"
+
+[[lessons]]
+title = "Quiz: Dimensionality reduction: PCA to UMAP"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is PCA used for in the single-cell pipeline?"
+explanation = "PCA denoises and provides the space for neighbour-graph construction."
+options = [
+  { text = "Linear reduction to ~30-50 components feeding the kNN graph", correct = true },
+  { text = "Aligning DNA sequences" },
+  { text = "Counting UMIs" },
+  { text = "Calling variants" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a scree/elbow plot help decide?"
+explanation = "The elbow marks where additional PCs add little variance."
+options = [
+  { text = "How many principal components to retain", correct = true },
+  { text = "How many cells to load" },
+  { text = "Which barcode is a doublet" },
+  { text = "The mitochondrial threshold" },
+]
+
+[[lessons.quiz]]
+prompt = "A correct caution about UMAP/t-SNE embeddings is that:"
+explanation = "They are non-linear visualization tools, not metric spaces."
+options = [
+  { text = "Distances and cluster sizes are not quantitatively meaningful", correct = true },
+  { text = "They are exact and should drive clustering directly" },
+  { text = "They are linear projections" },
+  { text = "They preserve global distances perfectly" },
+]
+
+[[lessons]]
+title = "Graph-based clustering with Leiden"
+type = "text"
+duration = "11 min"
+body = "06-graph-based-clustering-with-leiden.md"
+
+[[lessons]]
+title = "Quiz: Graph-based clustering with Leiden"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What structure does single-cell graph clustering operate on?"
+explanation = "Cells are linked to nearest neighbours, then partitioned."
+options = [
+  { text = "A k-nearest-neighbour (or SNN) graph in PC space", correct = true },
+  { text = "A phylogenetic tree of genes" },
+  { text = "The raw FASTQ files" },
+  { text = "A protein structure" },
+]
+
+[[lessons.quiz]]
+prompt = "What did Leiden improve over the Louvain algorithm?"
+explanation = "Louvain could yield disconnected clusters; Leiden fixes this."
+options = [
+  { text = "It guarantees well-connected communities", correct = true },
+  { text = "It runs only on DNA sequences" },
+  { text = "It removes the resolution parameter" },
+  { text = "It eliminates the need for a graph" },
+]
+
+[[lessons.quiz]]
+prompt = "Raising the Leiden resolution parameter tends to:"
+explanation = "Higher resolution increases granularity."
+options = [
+  { text = "Produce more, smaller clusters", correct = true },
+  { text = "Produce fewer, larger clusters" },
+  { text = "Have no effect on cluster count" },
+  { text = "Delete the graph" },
+]
+
+[[lessons]]
+title = "Cell-type annotation with marker genes"
+type = "text"
+duration = "11 min"
+body = "08-cell-type-annotation-with-marker-genes.md"
+
+[[lessons]]
+title = "Quiz: Cell-type annotation with marker genes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How are cluster marker genes typically identified?"
+explanation = "Wilcoxon/t-test DE finds genes up in the cluster vs all others."
+options = [
+  { text = "Differential expression of a cluster versus the rest", correct = true },
+  { text = "By gene length" },
+  { text = "By chromosome position" },
+  { text = "Randomly" },
+]
+
+[[lessons.quiz]]
+prompt = "CD3D/CD3E are canonical markers of which cell type?"
+explanation = "CD3 components mark T cells; CD19/MS4A1 mark B cells."
+options = [
+  { text = "T cells", correct = true },
+  { text = "B cells" },
+  { text = "Endothelial cells" },
+  { text = "Erythrocytes" },
+]
+
+[[lessons.quiz]]
+prompt = "A reference-based annotation tool such as SingleR or CellTypist works by:"
+explanation = "These classifiers transfer labels from an annotated reference."
+options = [
+  { text = "Projecting query cells onto a labelled reference", correct = true },
+  { text = "Aligning reads to a genome" },
+  { text = "Folding proteins" },
+  { text = "Counting UMIs" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The standard normalization recipe scales each cell by its total counts and then:"
+explanation = "CP10K scaling followed by log1p is the classic pipeline."
+options = [
+  { text = "Applies a log(1+x) transform", correct = true },
+  { text = "Squares the values" },
+  { text = "Multiplies by gene length" },
+  { text = "Discards all zeros" },
+]
+
+[[lessons.quiz]]
+prompt = "Feature selection keeps roughly how many genes for downstream analysis?"
+explanation = "HVG selection focuses on the most informative ~2-3k genes."
+options = [
+  { text = "About 2000-3000 highly variable genes", correct = true },
+  { text = "All 20000 genes" },
+  { text = "Exactly 50 genes" },
+  { text = "Only mitochondrial genes" },
+]
+
+[[lessons.quiz]]
+prompt = "The correct order of the embedding/clustering pipeline is:"
+explanation = "PCA and the neighbour graph precede community detection."
+options = [
+  { text = "Normalize -> HVG -> PCA -> kNN graph -> Leiden", correct = true },
+  { text = "Leiden -> PCA -> normalize -> HVG" },
+  { text = "PCA -> normalize -> Leiden -> HVG" },
+  { text = "kNN -> HVG -> normalize -> PCA" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with k-means, single-cell clustering usually uses:"
+explanation = "Neighbour-graph community detection dominates the field."
+options = [
+  { text = "Graph-based community detection (Leiden/Louvain)", correct = true },
+  { text = "Hierarchical DNA alignment" },
+  { text = "Linear regression" },
+  { text = "Principal curves only" },
+]
+
+[[lessons.quiz]]
+prompt = "Annotating a cluster as a cell type relies primarily on:"
+explanation = "DE markers are matched to canonical cell-type signatures."
+options = [
+  { text = "Matching up-regulated marker genes to known signatures", correct = true },
+  { text = "The cluster's number" },
+  { text = "Its position in the UMAP plot only" },
+  { text = "Its total UMI count" },
+]
+
+[[lessons.quiz]]
+prompt = "UMAP and t-SNE in this pipeline are best used for:"
+explanation = "They display structure; clustering uses the graph in PC space."
+options = [
+  { text = "Visualization, not as the metric basis for clustering", correct = true },
+  { text = "Exact distance computation" },
+  { text = "Variant calling" },
+  { text = "Library-size normalization" },
+]

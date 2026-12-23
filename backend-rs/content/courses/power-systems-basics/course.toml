@@ -1,0 +1,345 @@
+title = "Power Systems & the Grid -- Basics"
+description = "How the electric grid works from the ground up: AC power (RMS, real, reactive and apparent power, power factor), three-phase systems, the per-unit system and phasors, the generation-transmission-distribution chain, and power transformers - with side-by-side MATLAB and Python, interactive plots, and a runnable power-triangle / three-phase lab."
+level = "Beginner"
+
+[[lessons]]
+title = "AC power: RMS, real, reactive & apparent power"
+type = "text"
+duration = "12 min"
+body = "00-ac-power-rms-real-reactive-apparent-power.md"
+
+[[lessons]]
+title = "Quiz: AC power: RMS, real, reactive & apparent power"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a sinusoid, how is the RMS value related to the peak value?"
+explanation = "RMS equals peak divided by sqrt(2), so a 230 V outlet has a peak about 1.41 times higher."
+options = [
+  { text = "V_rms = V_peak times sqrt(2)" },
+  { text = "V_rms = V_peak divided by sqrt(2)", correct = true },
+  { text = "V_rms = V_peak divided by 2" },
+  { text = "V_rms = V_peak (they are equal)" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of the three powers is measured in volt-amperes reactive (var) and does no net work?"
+explanation = "Reactive power Q sloshes back and forth doing no net work and is measured in var."
+options = [
+  { text = "Real (active) power P" },
+  { text = "Reactive power Q", correct = true },
+  { text = "Apparent power S" },
+  { text = "Power factor pf" },
+]
+
+[[lessons.quiz]]
+prompt = "A load runs at power factor 0.7. Roughly what does this mean for the current the wires carry?"
+explanation = "Power factor is pf = cos(phi) = P/S; a pf of 0.7 means the wires carry about 1.4x more current than the real power alone needs."
+options = [
+  { text = "The wires carry about 1.4 times more current than the real power needs", correct = true },
+  { text = "All the current does useful work" },
+  { text = "The reactive power is zero" },
+  { text = "The apparent power equals the real power" },
+]
+
+[[lessons]]
+title = "The power triangle & power-factor correction"
+type = "text"
+duration = "11 min"
+body = "02-the-power-triangle-power-factor-correction.md"
+
+[[lessons]]
+title = "Quiz: The power triangle & power-factor correction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the power triangle, which relationship is correct?"
+explanation = "The three powers form a right triangle with S as the hypotenuse, so S squared = P squared + Q squared."
+options = [
+  { text = "S = P + Q" },
+  { text = "S squared = P squared + Q squared", correct = true },
+  { text = "P squared = S squared + Q squared" },
+  { text = "Q = S times P" },
+]
+
+[[lessons.quiz]]
+prompt = "To correct an inductive motor's power factor, what is placed in parallel and why?"
+explanation = "A parallel capacitor supplies reactive power locally, cancelling the motor's Q so the grid only delivers real power."
+options = [
+  { text = "A capacitor, because it supplies reactive power locally", correct = true },
+  { text = "An inductor, because it absorbs the motor's real power" },
+  { text = "A resistor, because it dissipates the reactive power" },
+  { text = "Another motor, because it doubles the apparent power" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the lesson recommend aiming for a corrected pf near 0.95 to 0.98 rather than exactly 1.0?"
+explanation = "Too much capacitance pushes the pf leading, which can raise voltage and cause resonance with the system inductance, so aim for about 0.95 to 0.98."
+options = [
+  { text = "Over-correcting pushes pf leading, which can raise voltage and cause resonance", correct = true },
+  { text = "A pf of 1.0 is physically impossible to reach" },
+  { text = "Utilities penalize any pf above 0.9" },
+  { text = "Capacitors cannot supply enough var to reach 1.0" },
+]
+
+[[lessons]]
+title = "Three-phase systems: wye, delta & balanced power"
+type = "text"
+duration = "12 min"
+body = "04-three-phase-systems-wye-delta-balanced-power.md"
+
+[[lessons]]
+title = "Quiz: Three-phase systems: wye, delta & balanced power"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "By how many degrees is each of the three balanced phase voltages shifted from the next?"
+explanation = "The three sinusoids are each shifted 120 degrees, so they sum to zero at every instant."
+options = [
+  { text = "90 degrees" },
+  { text = "120 degrees", correct = true },
+  { text = "180 degrees" },
+  { text = "60 degrees" },
+]
+
+[[lessons.quiz]]
+prompt = "In a wye (star) connection, how do line and phase voltages relate?"
+explanation = "In wye, V_line = sqrt(3) times V_phase, while line and phase currents are equal."
+options = [
+  { text = "V_line = V_phase" },
+  { text = "V_line = sqrt(3) times V_phase", correct = true },
+  { text = "V_line = V_phase divided by sqrt(3)" },
+  { text = "V_line = 3 times V_phase" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the total real power of a balanced three-phase load in line quantities?"
+explanation = "Balanced three-phase power in line quantities is P = sqrt(3) times V_line times I_line times cos(phi)."
+options = [
+  { text = "P = V_line times I_line times cos(phi)" },
+  { text = "P = sqrt(3) times V_line times I_line times cos(phi)", correct = true },
+  { text = "P = 3 times V_line times I_line" },
+  { text = "P = V_line times I_line divided by sqrt(3)" },
+]
+
+[[lessons]]
+title = "The per-unit system & phasors"
+type = "text"
+duration = "11 min"
+body = "06-the-per-unit-system-phasors.md"
+
+[[lessons]]
+title = "Quiz: The per-unit system & phasors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is a per-unit value defined?"
+explanation = "A per-unit value is the actual value divided by a chosen base value."
+options = [
+  { text = "Actual value divided by base value", correct = true },
+  { text = "Base value divided by actual value" },
+  { text = "Actual value times base value" },
+  { text = "Actual value minus base value" },
+]
+
+[[lessons.quiz]]
+prompt = "A major convenience of per-unit is that a transformer's per-unit impedance is what?"
+explanation = "A transformer's per-unit impedance is the same on both sides, so transformers practically vanish (no turns-ratio juggling)."
+options = [
+  { text = "The same on both sides, so transformers nearly vanish from the math", correct = true },
+  { text = "Always exactly 1.0 pu" },
+  { text = "Doubled on the high-voltage side" },
+  { text = "Different by the turns ratio on each side" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a phasor capture about a steady AC sinusoid?"
+explanation = "A phasor is a complex number holding magnitude and angle, so V = I times Z becomes complex multiplication."
+options = [
+  { text = "Its magnitude and angle as a complex number", correct = true },
+  { text = "Only its frequency" },
+  { text = "Only its instantaneous value at t = 0" },
+  { text = "Its RMS value but not its phase" },
+]
+
+[[lessons]]
+title = "The power grid overview: generation, transmission & distribution"
+type = "text"
+duration = "12 min"
+body = "08-the-power-grid-overview-generation-transmission-distribution.md"
+
+[[lessons]]
+title = "Quiz: The power grid overview: generation, transmission & distribution"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is voltage stepped way up to 110 to 765 kV for transmission?"
+explanation = "Line loss is I squared times R; for fixed power, raising voltage slashes current, and loss falls with the square of that current."
+options = [
+  { text = "Raising V lowers current I, and loss falls with the square of current", correct = true },
+  { text = "Higher voltage increases the current and therefore the power" },
+  { text = "High voltage is safer for nearby homes" },
+  { text = "Transformers only work above 100 kV" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the typical voltage at which power plants generate AC before step-up?"
+explanation = "Generators produce AC at 10 to 25 kV, then step-up transformers raise it for transmission."
+options = [
+  { text = "120 to 400 V" },
+  { text = "10 to 25 kV", correct = true },
+  { text = "110 to 765 kV" },
+  { text = "4 to 35 kV" },
+]
+
+[[lessons.quiz]]
+prompt = "How do the transmission and distribution network topologies typically differ?"
+explanation = "Transmission is meshed so power can reroute around outages; distribution is usually radial, simpler but a fault darkens everything downstream."
+options = [
+  { text = "Transmission is meshed (looped) while distribution is usually radial (tree-like)", correct = true },
+  { text = "Transmission is radial while distribution is meshed" },
+  { text = "Both are always fully meshed" },
+  { text = "Both are always radial" },
+]
+
+[[lessons]]
+title = "Transformers in power systems"
+type = "text"
+duration = "11 min"
+body = "10-transformers-in-power-systems.md"
+
+[[lessons]]
+title = "Quiz: Transformers in power systems"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does the turns ratio a = N1/N2 relate voltage and current?"
+explanation = "Voltage steps by the turns ratio a while current steps inversely, so V1/V2 = a and I1/I2 = 1/a and power is nearly conserved."
+options = [
+  { text = "V1/V2 = a and I1/I2 = 1/a", correct = true },
+  { text = "V1/V2 = 1/a and I1/I2 = a" },
+  { text = "V1/V2 = a and I1/I2 = a" },
+  { text = "V1/V2 = 1/a and I1/I2 = 1/a" },
+]
+
+[[lessons.quiz]]
+prompt = "What does an on-load tap changer (OLTC) do?"
+explanation = "An OLTC adjusts taps automatically while energized, holding downstream voltage steady as load varies through the day."
+options = [
+  { text = "Adjusts winding taps automatically while energized to hold downstream voltage steady", correct = true },
+  { text = "Disconnects the transformer during faults" },
+  { text = "Converts AC to DC inside the transformer" },
+  { text = "Changes the 50/60 Hz frequency of the output" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is delta-wye the workhorse step-down connection?"
+explanation = "Delta-wye gives a wye secondary with a neutral for distribution while the delta primary traps harmonic currents; it adds a fixed 30-degree phase shift."
+options = [
+  { text = "The wye secondary provides a neutral for distribution while the delta primary traps harmonics", correct = true },
+  { text = "It eliminates the need for any insulation" },
+  { text = "It removes the 30-degree phase shift entirely" },
+  { text = "It is the only connection that conserves power" },
+]
+
+[[lessons]]
+title = "Lab: power triangle, PF correction & three-phase waveforms"
+type = "code"
+duration = "13 min"
+body = "12-lab-power-triangle-pf-correction-three-phase-waveforms.md"
+
+[[lessons]]
+title = "Quiz: Lab: power triangle, PF correction & three-phase waveforms"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, the load is 230 V rms, 10 A rms at pf 0.75. How is apparent power S computed?"
+explanation = "Apparent power S = Vrms times Irms = 230 times 10; real power then uses cos(phi) and reactive power uses sin(phi)."
+options = [
+  { text = "S = Vrms times Irms", correct = true },
+  { text = "S = Vrms times Irms times cos(phi)" },
+  { text = "S = Vrms divided by Irms" },
+  { text = "S = Vrms times Irms times sin(phi)" },
+]
+
+[[lessons.quiz]]
+prompt = "After correcting from pf 0.75 to pf 0.95, how much reactive power must the capacitor supply (Qc)?"
+explanation = "The capacitor supplies Qc = Q1 - Q2, the reduction in reactive power from before to after correction."
+options = [
+  { text = "Qc = Q1 minus Q2 (the difference in reactive power)", correct = true },
+  { text = "Qc = Q1 plus Q2" },
+  { text = "Qc = P times Q2" },
+  { text = "Qc = S minus P" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the lab plot of the three phase voltages a, b, c demonstrate when summed?"
+explanation = "The balanced three-phase voltages sum to zero (a+b+c = 0), which is why a balanced load needs no neutral current."
+options = [
+  { text = "a + b + c equals zero at every instant", correct = true },
+  { text = "a + b + c equals three times the peak" },
+  { text = "a + b + c grows over time" },
+  { text = "a + b + c equals the apparent power" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which formula correctly gives the real power of a single-phase AC load?"
+explanation = "Real power P = Vrms times Irms times cos(phi); the sin term gives reactive power Q and the product alone gives apparent power S."
+options = [
+  { text = "P = Vrms times Irms times cos(phi)", correct = true },
+  { text = "P = Vrms times Irms times sin(phi)" },
+  { text = "P = Vrms times Irms" },
+  { text = "P = Vrms divided by Irms" },
+]
+
+[[lessons.quiz]]
+prompt = "A factory at pf 0.75 adds capacitors to reach pf 0.95. What is the main benefit?"
+explanation = "Capacitor banks supply reactive power locally, cutting line current (about 20%) and erasing the utility's power-factor penalty."
+options = [
+  { text = "Lower line current and removal of the utility power-factor penalty", correct = true },
+  { text = "Higher reactive power drawn from the grid" },
+  { text = "An increase in the real power consumed" },
+  { text = "A change in the 50/60 Hz system frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does long-distance transmission use very high voltage?"
+explanation = "Since loss is I squared times R and power is V times I, raising V lowers I, and loss drops with the square of current."
+options = [
+  { text = "For fixed power, high voltage means low current, and I squared R loss falls with current squared", correct = true },
+  { text = "High voltage increases current and thus delivered power" },
+  { text = "High voltage lets transformers be removed" },
+  { text = "High voltage eliminates reactive power" },
+]
+
+[[lessons.quiz]]
+prompt = "In the per-unit system, why do balanced three-phase systems get drawn as a single-line diagram?"
+explanation = "A balanced three-phase system is symmetric, so engineers draw one line standing for all three phases with standard component symbols."
+options = [
+  { text = "Because the system is symmetric, one line can represent all three phases", correct = true },
+  { text = "Because only one phase actually carries power" },
+  { text = "Because per-unit removes two of the three phases" },
+  { text = "Because the neutral carries the other two phases" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a transformer with turns ratio a do to voltage and current between primary and secondary?"
+explanation = "Volts trade for amps: stepping voltage up by a steps current down by a, so S = VI is nearly conserved."
+options = [
+  { text = "Steps voltage up by a and current down by a, conserving power", correct = true },
+  { text = "Steps both voltage and current up by a" },
+  { text = "Steps voltage down by a and current down by a" },
+  { text = "Leaves voltage unchanged but doubles current" },
+]

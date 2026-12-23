@@ -1,0 +1,304 @@
+title = "Sensors & Instrumentation -- Basics"
+description = "The measurement chain from the ground up: sensors and transducers, their transfer functions and specs, signal conditioning (amplify, filter, level-shift), Wheatstone bridges and resistive sensors, measurement fundamentals (accuracy, error, calibration, SI units), and noise/grounding - with side-by-side MATLAB and Python, interactive plots, and a runnable bridge/linearization lab."
+level = "Beginner"
+
+[[lessons]]
+title = "Sensors & transducers overview"
+type = "text"
+duration = "11 min"
+body = "00-sensors-transducers-overview.md"
+
+[[lessons]]
+title = "Quiz: Sensors & transducers overview"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the ideal sensor transfer function y = S x + b, what does S represent?"
+explanation = "S is the sensitivity: the output per unit input, such as mV per degree C. The steeper the line, the more sensitive the sensor."
+options = [
+  { text = "the offset of the output" },
+  { text = "the sensitivity, output per unit input", correct = true },
+  { text = "the measurable range or span" },
+  { text = "the hysteresis error" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between a sensor and a transducer?"
+explanation = "A transducer is the broader term for any device that converts one form of energy to another, and every sensor is a transducer."
+options = [
+  { text = "A transducer is electrical while a sensor is mechanical" },
+  { text = "They are unrelated devices" },
+  { text = "A transducer converts one form of energy to another, and every sensor is a transducer", correct = true },
+  { text = "A sensor always outputs a digital signal" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the lesson stress checking the range or span of a sensor first?"
+explanation = "A sensor measuring outside its span saturates or breaks, so the numbers it returns are garbage; always check range first."
+options = [
+  { text = "Because outside its span the sensor saturates or breaks and its readings are garbage", correct = true },
+  { text = "Because range determines the sensor color code" },
+  { text = "Because the span sets the sensor sensitivity directly" },
+  { text = "Because range is unrelated to accuracy" },
+]
+
+[[lessons]]
+title = "Signal conditioning"
+type = "text"
+duration = "11 min"
+body = "02-signal-conditioning.md"
+
+[[lessons]]
+title = "Quiz: Signal conditioning"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the three core jobs of signal conditioning between a sensor and the ADC?"
+explanation = "Signal conditioning amplifies a small signal, filters out high-frequency noise, and level-shifts it into the ADC input window."
+options = [
+  { text = "Sampling, quantization, and encoding" },
+  { text = "Amplification, filtering, and level shifting", correct = true },
+  { text = "Calibration, averaging, and grounding" },
+  { text = "Modulation, rectification, and storage" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the lesson recommend amplifying the sensor signal early, close to the sensor?"
+explanation = "Once noise rides on a tiny signal, no later amplifier can separate them, so you amplify early and send the bigger signal down the wire."
+options = [
+  { text = "Because op-amps only work near sensors" },
+  { text = "Because early amplification reduces the cable cost" },
+  { text = "Once noise rides on a tiny signal no later amplifier can separate them, so gain first then send the bigger signal", correct = true },
+  { text = "Because the ADC requires a negative voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the RC cutoff frequency of the low-pass filter used in conditioning?"
+explanation = "The RC low-pass cutoff is fc = 1 / (2 pi R C), and it doubles as the anti-aliasing filter before sampling."
+options = [
+  { text = "fc = 2 pi R C" },
+  { text = "fc = R C / (2 pi)" },
+  { text = "fc = 1 / (2 pi R C)", correct = true },
+  { text = "fc = 1 / (R + C)" },
+]
+
+[[lessons]]
+title = "Bridges & resistive sensors"
+type = "text"
+duration = "12 min"
+body = "04-bridges-resistive-sensors.md"
+
+[[lessons]]
+title = "Quiz: Bridges & resistive sensors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is the Wheatstone bridge so useful for resistive sensors?"
+explanation = "When balanced the bridge output is zero, so a small resistance change produces a clean differential voltage starting from zero that you then amplify."
+options = [
+  { text = "It increases the baseline resistance of the sensor" },
+  { text = "It turns a tiny resistance change into a clean differential voltage starting from zero", correct = true },
+  { text = "It removes the need for an excitation voltage" },
+  { text = "It converts resistance directly into a digital code" },
+]
+
+[[lessons.quiz]]
+prompt = "For a metal foil strain gauge, the gauge factor GF is approximately what value?"
+explanation = "The gauge factor GF is about 2 for metal foil and links strain to resistance change via dR/R = GF times strain."
+options = [
+  { text = "about 0.5" },
+  { text = "about 2", correct = true },
+  { text = "about 10" },
+  { text = "about 100" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the lesson recommend a half or full bridge over a quarter bridge when possible?"
+explanation = "Using two or four active gauges doubles or quadruples sensitivity and cancels temperature drift because all arms drift together."
+options = [
+  { text = "It needs a smaller excitation voltage" },
+  { text = "It removes the need for amplification" },
+  { text = "It doubles or quadruples sensitivity and cancels temperature drift because all arms drift together", correct = true },
+  { text = "It makes the thermistor perfectly linear" },
+]
+
+[[lessons]]
+title = "Measurement fundamentals"
+type = "text"
+duration = "11 min"
+body = "06-measurement-fundamentals.md"
+
+[[lessons]]
+title = "Quiz: Measurement fundamentals"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do accuracy and precision differ?"
+explanation = "Accuracy is how close readings are to the true value, while precision is how close repeated readings are to each other regardless of correctness."
+options = [
+  { text = "Accuracy is closeness to the true value while precision is closeness of repeated readings to each other", correct = true },
+  { text = "Accuracy is closeness of repeated readings while precision is closeness to the true value" },
+  { text = "They mean the same thing" },
+  { text = "Accuracy applies only to digital instruments" },
+]
+
+[[lessons.quiz]]
+prompt = "Which type of error can you average down rather than calibrate out?"
+explanation = "Random error can be averaged away with precision improving as 1 over sqrt(N), while systematic error must be calibrated out."
+options = [
+  { text = "Systematic error" },
+  { text = "Random error, since precision improves as 1 over sqrt(N)", correct = true },
+  { text = "Quantization error from the SI units" },
+  { text = "Hysteresis error" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the approximate resolution of a 12-bit ADC over a 3.3 V range?"
+explanation = "Resolution is 3.3 V divided by 2 to the 12th, which is about 0.8 mV per LSB."
+options = [
+  { text = "about 0.8 mV", correct = true },
+  { text = "about 3.3 mV" },
+  { text = "about 12 mV" },
+  { text = "about 0.08 mV" },
+]
+
+[[lessons]]
+title = "Noise & grounding in measurement"
+type = "text"
+duration = "11 min"
+body = "08-noise-grounding-in-measurement.md"
+
+[[lessons]]
+title = "Quiz: Noise & grounding in measurement"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the single best defence against common-mode interference described in the lesson?"
+explanation = "Measuring differentially cancels common-mode interference because it couples almost equally into both wires, so the difference cancels it."
+options = [
+  { text = "Increasing the sensor excitation voltage" },
+  { text = "Measuring differentially, reading the difference between two wires routed together", correct = true },
+  { text = "Lowering the sample rate" },
+  { text = "Using a longer unshielded cable" },
+]
+
+[[lessons.quiz]]
+prompt = "Thermal (Johnson) noise increases with which set of factors?"
+explanation = "Thermal noise follows vn = sqrt(4 kB T R df), so its floor rises with resistance, bandwidth, and temperature."
+options = [
+  { text = "Resistance, bandwidth, and temperature", correct = true },
+  { text = "Sample rate, gain, and cable length" },
+  { text = "Capacitance, current, and frequency" },
+  { text = "Offset, span, and hysteresis" },
+]
+
+[[lessons.quiz]]
+prompt = "To avoid a ground loop, how should a cable shield be grounded?"
+explanation = "A shield should be grounded at one end only to avoid forming a ground loop; a single-point or star ground also cures loops."
+options = [
+  { text = "At both ends for redundancy" },
+  { text = "At one end only", correct = true },
+  { text = "Never grounded at all" },
+  { text = "Through every device on the bus" },
+]
+
+[[lessons]]
+title = "Lab: Wheatstone bridge & sensor linearization"
+type = "code"
+duration = "13 min"
+body = "10-lab-wheatstone-bridge-sensor-linearization.md"
+
+[[lessons]]
+title = "Quiz: Lab: Wheatstone bridge & sensor linearization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how is the NTC thermistor read before linearization?"
+explanation = "The lab reads the thermistor as the top half of a voltage divider with a fixed 10k resistor, giving a divider voltage nonlinear in temperature."
+options = [
+  { text = "Directly as a four-arm full bridge" },
+  { text = "As the top half of a divider with a fixed 10k resistor", correct = true },
+  { text = "Through an I2C digital interface" },
+  { text = "By measuring its excitation current" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the lab fit to recover temperature from the divider voltage?"
+explanation = "The lab fits a cubic polynomial with np.polyfit so temperature is recovered as a function of the divider voltage."
+options = [
+  { text = "A linear two-point calibration" },
+  { text = "A cubic polynomial via np.polyfit", correct = true },
+  { text = "A Kalman filter" },
+  { text = "A moving-average filter" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the try-it-yourself notes, fitting a quadratic instead of a cubic will do what?"
+explanation = "The notes say fitting a quadratic instead of a cubic makes max_err grow, since the lower-order fit tracks the curve less well."
+options = [
+  { text = "Make max_err grow", correct = true },
+  { text = "Eliminate the bridge output entirely" },
+  { text = "Double the gauge factor" },
+  { text = "Remove all temperature dependence" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which ordering correctly describes the front-end measurement chain in the Basics course?"
+explanation = "Signal conditioning sits between the sensor and the ADC and amplifies, filters, then level-shifts before the ADC."
+options = [
+  { text = "ADC, then sensor, then amplify, then filter" },
+  { text = "Sensor, then amplify, then filter, then level shift, then ADC", correct = true },
+  { text = "Filter, then sensor, then ADC, then amplify" },
+  { text = "Sensor, then ADC, then amplify, then filter" },
+]
+
+[[lessons.quiz]]
+prompt = "A quarter-bridge with one varying arm produces an output that is best described how?"
+explanation = "For one varying arm the output is nearly linear in the fractional change dR/R but bends slightly, which is why the linear x/4 approximation diverges at the extremes."
+options = [
+  { text = "Exactly linear in the fractional change for all values" },
+  { text = "Nearly linear in the fractional change dR/R but bends slightly", correct = true },
+  { text = "Completely independent of the resistance change" },
+  { text = "Zero regardless of the resistance change" },
+]
+
+[[lessons.quiz]]
+prompt = "You take repeated readings and they cluster tightly but are all offset from the true value. What do you have and how do you fix it?"
+explanation = "A tight but offset cluster is precise yet biased, which is systematic error you calibrate out rather than average away."
+options = [
+  { text = "Random error, fixed by averaging" },
+  { text = "Systematic error (bias), fixed by calibration", correct = true },
+  { text = "Quantization error, fixed by oversampling" },
+  { text = "Hysteresis, fixed by shielding" },
+]
+
+[[lessons.quiz]]
+prompt = "Which combination best fights mains hum on a small sensor signal, per the noise lesson?"
+explanation = "Mains hum is common-mode, so a differential measurement with a high-CMRR instrumentation amplifier plus a single-point star ground rejects it best."
+options = [
+  { text = "Single-ended measurement with a long unshielded cable" },
+  { text = "Differential measurement with a high-CMRR instrumentation amplifier and a single-point ground", correct = true },
+  { text = "Raising the ADC reference voltage" },
+  { text = "Grounding the shield at both ends" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a thermocouple signal need amplification before the ADC?"
+explanation = "A thermocouple puts out only microvolts per degree, which is useless until amplified to use the ADC full range."
+options = [
+  { text = "Because it outputs only microvolts per degree, too small for the ADC range", correct = true },
+  { text = "Because it outputs a digital code that must be decoded" },
+  { text = "Because it swings far above the ADC input window" },
+  { text = "Because it is perfectly linear and needs no conditioning" },
+]

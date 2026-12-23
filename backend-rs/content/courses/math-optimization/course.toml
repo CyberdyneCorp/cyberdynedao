@@ -1,0 +1,263 @@
+title = "Mathematics — Optimization & Backpropagation"
+description = "The math that trains models and optimises systems: the multivariable chain rule and computational graphs, backpropagation (reverse-mode autodiff), linear programming, and convex quadratic optimization with Lagrange multipliers and the KKT conditions. Builds on the gradients and linear algebra from the Intermediate course."
+level = "Advanced"
+
+[[lessons]]
+title = "The chain rule & computational graphs"
+type = "text"
+duration = "12 min"
+body = "00-the-chain-rule-computational-graphs.md"
+
+[[lessons]]
+title = "Quiz: The chain rule & computational graphs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to the chain rule as stated, the derivative of f(g(x)) equals what?"
+explanation = "The chain rule multiplies the outer slope evaluated at g(x) by the inner slope g'(x)."
+options = [
+  { text = "f'(x) times g'(x)" },
+  { text = "f'(g(x)) times g'(x)", correct = true },
+  { text = "f(g'(x)) plus g(f'(x))" },
+  { text = "f'(g(x)) plus g'(x)" },
+]
+
+[[lessons.quiz]]
+prompt = "For h(x) = sin(x^2), what does the lesson give as h'(x)?"
+explanation = "Following the path x -> x^2 -> sin, the slope is cos(x^2) times the inner derivative 2x."
+options = [
+  { text = "cos(x^2) times 2x", correct = true },
+  { text = "sin(2x) times x^2" },
+  { text = "2x times sin(x^2)" },
+  { text = "cos(2x)" },
+]
+
+[[lessons.quiz]]
+prompt = "In the multivariable chain rule on a computational graph, what do you do when a quantity feeds several paths?"
+explanation = "The lesson says if a quantity feeds several paths you add the contributions from each path."
+options = [
+  { text = "Take the maximum contribution among the paths" },
+  { text = "Multiply the contributions from all paths together" },
+  { text = "Add the contributions from each path", correct = true },
+  { text = "Average the contributions across the paths" },
+]
+
+[[lessons]]
+title = "Backpropagation: gradients through a graph"
+type = "text"
+duration = "14 min"
+body = "02-backpropagation-gradients-through-a-graph.md"
+
+[[lessons]]
+title = "Quiz: Backpropagation: gradients through a graph"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does backpropagation organize the chain rule to be cheap?"
+explanation = "Backprop does a single forward pass then a single backward pass instead of recomputing every path."
+options = [
+  { text = "It recomputes every path from scratch each time" },
+  { text = "It sweeps the graph once forward then once backward", correct = true },
+  { text = "It only ever sweeps the graph forward" },
+  { text = "It randomly samples a subset of paths each step" },
+]
+
+[[lessons.quiz]]
+prompt = "What value does the backward pass start with at the loss node?"
+explanation = "The backward pass begins with dL/dL = 1 and pushes gradients right to left."
+options = [
+  { text = "dL/dL = 1", correct = true },
+  { text = "dL/dL = 0" },
+  { text = "the learning rate eta" },
+  { text = "the squared error of the prediction" },
+]
+
+[[lessons.quiz]]
+prompt = "For a linear neuron yhat = wx + b with L = (yhat - y)^2, what is dL/dw?"
+explanation = "The lesson gives dL/dw = 2(yhat - y) times x."
+options = [
+  { text = "2(yhat - y)" },
+  { text = "2(yhat - y) times x", correct = true },
+  { text = "(yhat - y)^2 times x" },
+  { text = "x squared" },
+]
+
+[[lessons]]
+title = "Linear optimization (Linear Programming)"
+type = "text"
+duration = "13 min"
+body = "04-linear-optimization-linear-programming.md"
+
+[[lessons]]
+title = "Quiz: Linear optimization (Linear Programming)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a linear program, where does the optimum sit?"
+explanation = "Pushing the objective contours as far as possible lands the optimum at a vertex of the feasible region."
+options = [
+  { text = "At the centre of the feasible region" },
+  { text = "At a corner (vertex) of the feasible region", correct = true },
+  { text = "Anywhere along an edge with equal value" },
+  { text = "Outside the feasible region where cost is highest" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the simplex algorithm walk from vertex to vertex?"
+explanation = "Since the LP optimum is always at a vertex, simplex just walks vertex to vertex."
+options = [
+  { text = "Because the optimum of an LP sits at a corner of the region", correct = true },
+  { text = "Because the feasible region has no interior points" },
+  { text = "Because the objective is nonlinear" },
+  { text = "Because vertices are the only feasible points" },
+]
+
+[[lessons.quiz]]
+prompt = "What do the dual variables of an LP represent, per the lesson?"
+explanation = "The dual variables are the shadow prices: the gain in the optimum per unit of relaxed constraint."
+options = [
+  { text = "The number of constraints" },
+  { text = "The shadow prices, how much the optimum improves per unit of relaxed constraint", correct = true },
+  { text = "The slack in each inequality" },
+  { text = "The coordinates of the optimal vertex" },
+]
+
+[[lessons]]
+title = "Quadratic optimization & Lagrange multipliers"
+type = "text"
+duration = "14 min"
+body = "06-quadratic-optimization-lagrange-multipliers.md"
+
+[[lessons]]
+title = "Quiz: Quadratic optimization & Lagrange multipliers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When Q is positive (semi)definite in a QP, what is true of the objective?"
+explanation = "A positive (semi)definite Q makes the objective a convex bowl, so a local minimum is global."
+options = [
+  { text = "It is a convex bowl, so any local minimum is the global one", correct = true },
+  { text = "It has many disconnected minima" },
+  { text = "It is linear in the variables" },
+  { text = "It is unbounded below" },
+]
+
+[[lessons.quiz]]
+prompt = "What kind of optimization problem is least-squares line fitting?"
+explanation = "Minimising the sum of squared residuals is an unconstrained convex QP solved by the normal equations."
+options = [
+  { text = "A linear program" },
+  { text = "An unconstrained convex QP", correct = true },
+  { text = "A nonconvex constrained problem" },
+  { text = "An integer program" },
+]
+
+[[lessons.quiz]]
+prompt = "At the optimum of f subject to an equality constraint g(x) = 0, the Lagrange condition states that the gradients are what?"
+explanation = "Tangency of the contour and the constraint means the gradients are parallel: grad f = lambda grad g."
+options = [
+  { text = "Orthogonal: grad f dotted with grad g is zero" },
+  { text = "Parallel: grad f = lambda grad g", correct = true },
+  { text = "Both zero at the optimum" },
+  { text = "Equal in magnitude but opposite in sign" },
+]
+
+[[lessons]]
+title = "Lab: backprop & a constrained QP in code"
+type = "code"
+duration = "12 min"
+body = "08-lab-backprop-a-constrained-qp-in-code.md"
+
+[[lessons]]
+title = "Quiz: Lab: backprop & a constrained QP in code"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, fitting yhat = w*x + b by gradient descent is described as backprop for what?"
+explanation = "The lab comments that linear regression by gradient descent is backprop for a 1-neuron net."
+options = [
+  { text = "A two-layer network" },
+  { text = "A 1-neuron net", correct = true },
+  { text = "A convolutional layer" },
+  { text = "A decision tree" },
+]
+
+[[lessons.quiz]]
+prompt = "For the equality-constrained QP min x^2 + y^2 s.t. x + y = c, what is the optimum?"
+explanation = "Lagrange gives 2x = 2y = lambda so x = y, and x + y = c yields x = y = c/2."
+options = [
+  { text = "x = 0, y = c" },
+  { text = "x = y = c/2", correct = true },
+  { text = "x = c, y = c" },
+  { text = "x = y = c" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lab sanity-check the QP optimum numerically?"
+explanation = "The lab steps downhill on x^2+y^2 and projects back onto x+y=c each iteration (projected gradient descent)."
+options = [
+  { text = "By projected gradient descent: step downhill then project onto the line x+y=c", correct = true },
+  { text = "By exhaustively trying every integer pair" },
+  { text = "By calling a library QP solver" },
+  { text = "By inverting the matrix Q directly" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is backpropagation, fundamentally?"
+explanation = "Backprop is the chain rule arranged as a single forward pass plus a single backward pass."
+options = [
+  { text = "A way to randomly perturb weights until the loss drops" },
+  { text = "The chain rule organised into one forward and one backward sweep of the graph", correct = true },
+  { text = "A method that only works without any hidden composition" },
+  { text = "A replacement for gradient descent that needs no derivatives" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement correctly contrasts a linear program (LP) with a quadratic program (QP)?"
+explanation = "An LP optimises a linear objective subject to linear inequalities; a QP minimises a quadratic objective under linear constraints."
+options = [
+  { text = "An LP has a linear objective; a QP has a quadratic objective with linear constraints", correct = true },
+  { text = "An LP has a quadratic objective; a QP has a linear objective" },
+  { text = "Both have quadratic objectives and nonlinear constraints" },
+  { text = "Neither can have inequality constraints" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is training a network with millions of weights about as cheap as one forward pass?"
+explanation = "A single backward sweep yields all gradients at once, so cost is comparable to one forward pass."
+options = [
+  { text = "Because every parameter's gradient comes out of a single backward sweep", correct = true },
+  { text = "Because gradients are estimated rather than computed exactly" },
+  { text = "Because only one weight is updated per epoch" },
+  { text = "Because the loss surface is always a perfect bowl" },
+]
+
+[[lessons.quiz]]
+prompt = "Which condition characterises a constrained optimum via Lagrange multipliers for an equality constraint?"
+explanation = "At a constrained optimum the objective contour is tangent to the constraint, so grad f = lambda grad g."
+options = [
+  { text = "grad f = lambda grad g, the gradients are parallel at tangency", correct = true },
+  { text = "grad f equals zero on its own" },
+  { text = "grad g equals zero on its own" },
+  { text = "grad f and grad g are perpendicular" },
+]
+
+[[lessons.quiz]]
+prompt = "Per the lesson, which real-world tasks are quadratic programs?"
+explanation = "The lesson lists the SVM margin and the Markowitz portfolio (and MPC) as QP applications."
+options = [
+  { text = "Dijkstra shortest path and BFS traversal" },
+  { text = "SVM margin maximisation and the Markowitz minimum-variance portfolio", correct = true },
+  { text = "Sorting and hashing" },
+  { text = "Computing an adjacency matrix" },
+]

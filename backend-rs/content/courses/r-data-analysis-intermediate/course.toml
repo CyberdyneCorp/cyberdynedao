@@ -1,0 +1,314 @@
+title = "R & Data Analysis — Intermediate"
+description = "Work like a modern R analyst: reshape and transform with dplyr and tidyr, master the ggplot2 grammar of graphics, fit and interpret linear and generalised linear models, run the core hypothesis tests correctly, and package an analysis into a reproducible Quarto report."
+level = "Intermediate"
+
+[[lessons]]
+title = "The tidyverse and dplyr verbs"
+type = "text"
+duration = "12 min"
+body = "00-the-tidyverse-and-dplyr-verbs.md"
+
+[[lessons]]
+title = "Quiz: The tidyverse and dplyr verbs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the pipe |> do?"
+explanation = "The pipe chains operations so code reads top-to-bottom."
+options = [
+  { text = "Passes the left value as the first argument of the next call", correct = true },
+  { text = "Multiplies two vectors" },
+  { text = "Comments out a line" },
+  { text = "Imports a package" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pair implements split-apply-combine in dplyr?"
+explanation = "group_by defines the groups and summarise collapses each to a summary."
+options = [
+  { text = "group_by() then summarise()", correct = true },
+  { text = "select() then arrange()" },
+  { text = "filter() then rename()" },
+  { text = "read_csv() then library()" },
+]
+
+[[lessons.quiz]]
+prompt = "Which verb adds or transforms a column?"
+explanation = "mutate() creates or modifies columns; filter selects rows."
+options = [
+  { text = "mutate()", correct = true },
+  { text = "filter()" },
+  { text = "arrange()" },
+  { text = "select()" },
+]
+
+[[lessons]]
+title = "Reshaping and joining with tidyr"
+type = "text"
+duration = "11 min"
+body = "02-reshaping-and-joining-with-tidyr.md"
+
+[[lessons]]
+title = "Quiz: Reshaping and joining with tidyr"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "pivot_longer() converts data:"
+explanation = "It gathers wide columns into key/value rows; pivot_wider does the reverse."
+options = [
+  { text = "From wide to long form", correct = true },
+  { text = "From long to wide form" },
+  { text = "From numeric to character" },
+  { text = "From a tibble to a matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "A left_join(a, b) keeps:"
+explanation = "left_join retains every row of the left table, filling unmatched right columns with NA."
+options = [
+  { text = "All rows of a, with NA where b has no match", correct = true },
+  { text = "Only rows present in both a and b" },
+  { text = "Only rows unique to b" },
+  { text = "No rows at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the long format preferred for ggplot2 and modelling?"
+explanation = "Tidy long data maps cleanly onto aesthetics and model formulas."
+options = [
+  { text = "It is tidy: one observation per row, one variable per column", correct = true },
+  { text = "It uses less memory than any other layout" },
+  { text = "It cannot contain missing values" },
+  { text = "It removes the need for metadata" },
+]
+
+[[lessons]]
+title = "ggplot2 and the grammar of graphics"
+type = "text"
+duration = "12 min"
+body = "04-ggplot2-and-the-grammar-of-graphics.md"
+
+[[lessons]]
+title = "Quiz: ggplot2 and the grammar of graphics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In ggplot2, what does aes() specify?"
+explanation = "aes maps variables like x, y and colour to visual properties."
+options = [
+  { text = "The mapping from variables to visual channels", correct = true },
+  { text = "The file path to save the plot" },
+  { text = "The statistical test to run" },
+  { text = "The number of CPU cores" },
+]
+
+[[lessons.quiz]]
+prompt = "Layers in ggplot2 are combined with:"
+explanation = "ggplot2 adds geoms, scales and themes with +."
+options = [
+  { text = "The + operator", correct = true },
+  { text = "The |> pipe" },
+  { text = "A comma" },
+  { text = "The %in% operator" },
+]
+
+[[lessons.quiz]]
+prompt = "facet_wrap(~ group) produces:"
+explanation = "Faceting splits the plot into one panel per level of the faceting variable."
+options = [
+  { text = "Small multiples, one panel per group", correct = true },
+  { text = "A single merged panel" },
+  { text = "A statistical summary table" },
+  { text = "A log-scaled axis" },
+]
+
+[[lessons]]
+title = "Linear models with lm()"
+type = "text"
+duration = "12 min"
+body = "06-linear-models-with-lm.md"
+
+[[lessons]]
+title = "Quiz: Linear models with lm()"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "lm() fits its coefficients by:"
+explanation = "lm minimises the sum of squared residuals (OLS)."
+options = [
+  { text = "Ordinary least squares", correct = true },
+  { text = "Maximum entropy" },
+  { text = "Random sampling" },
+  { text = "Gradient-free search only" },
+]
+
+[[lessons.quiz]]
+prompt = "A coefficient beta_j in a multiple linear model represents:"
+explanation = "Each slope is a partial effect with the other predictors held constant."
+options = [
+  { text = "The expected change in y per unit of x_j, holding others fixed", correct = true },
+  { text = "The correlation between y and x_j ignoring others" },
+  { text = "The residual standard error" },
+  { text = "The total variance of y" },
+]
+
+[[lessons.quiz]]
+prompt = "Which diagnostic checks the constant-variance and linearity assumptions?"
+explanation = "plot(fit) gives residuals vs fitted for linearity and homoscedasticity."
+options = [
+  { text = "Residuals-vs-fitted plot", correct = true },
+  { text = "A bar chart of coefficients" },
+  { text = "The correlation matrix of predictors" },
+  { text = "The number of rows" },
+]
+
+[[lessons]]
+title = "GLMs and hypothesis testing"
+type = "text"
+duration = "12 min"
+body = "08-glms-and-hypothesis-testing.md"
+
+[[lessons]]
+title = "Quiz: GLMs and hypothesis testing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a binary outcome you fit a GLM with which family and link?"
+explanation = "Logistic regression models a binary response with the binomial family and logit link."
+options = [
+  { text = "Binomial family, logit link (logistic regression)", correct = true },
+  { text = "Poisson family, log link" },
+  { text = "Gaussian family, identity link" },
+  { text = "Gamma family, inverse link" },
+]
+
+[[lessons.quiz]]
+prompt = "Which test compares the means of more than two groups?"
+explanation = "ANOVA generalises the two-sample t-test to several group means."
+options = [
+  { text = "ANOVA", correct = true },
+  { text = "Chi-square test" },
+  { text = "Paired t-test for two groups only" },
+  { text = "Pearson correlation" },
+]
+
+[[lessons.quiz]]
+prompt = "A p-value is:"
+explanation = "It quantifies evidence against the null, not the probability the null holds."
+options = [
+  { text = "The probability of data this extreme if the null were true", correct = true },
+  { text = "The probability the null hypothesis is true" },
+  { text = "The probability the alternative is true" },
+  { text = "The effect size" },
+]
+
+[[lessons]]
+title = "Reproducible analysis with Quarto"
+type = "text"
+duration = "10 min"
+body = "10-reproducible-analysis-with-quarto.md"
+
+[[lessons]]
+title = "Quiz: Reproducible analysis with Quarto"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Quarto (.qmd) documents:"
+explanation = "Quarto renders code chunks with their output into HTML/PDF/Word."
+options = [
+  { text = "Interleave prose, code and output and render to a report", correct = true },
+  { text = "Only store raw data" },
+  { text = "Replace the need for any code" },
+  { text = "Are a type of database" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool pins package versions for a restorable environment?"
+explanation = "renv records and restores the exact package versions used."
+options = [
+  { text = "renv", correct = true },
+  { text = "ggplot2" },
+  { text = "dplyr" },
+  { text = "table()" },
+]
+
+[[lessons.quiz]]
+prompt = "Why call set.seed(42) before random steps?"
+explanation = "Fixing the seed makes pseudo-random output deterministic and reproducible."
+options = [
+  { text = "So the random results reproduce exactly on re-run", correct = true },
+  { text = "To make the analysis run faster" },
+  { text = "To install packages" },
+  { text = "To remove missing values" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The five core dplyr verbs include filter, select, mutate, arrange and:"
+explanation = "summarise (with group_by) collapses groups to summaries."
+options = [
+  { text = "summarise", correct = true },
+  { text = "ggplot" },
+  { text = "read_csv" },
+  { text = "install.packages" },
+]
+
+[[lessons.quiz]]
+prompt = "pivot_wider() is the inverse of:"
+explanation = "The two pivot functions reshape between wide and long form."
+options = [
+  { text = "pivot_longer()", correct = true },
+  { text = "left_join()" },
+  { text = "mutate()" },
+  { text = "lm()" },
+]
+
+[[lessons.quiz]]
+prompt = "A ggplot2 plot is built from data, an aesthetic mapping and:"
+explanation = "Geoms (points, lines, bars) draw the mapped data."
+options = [
+  { text = "one or more geoms", correct = true },
+  { text = "a single p-value" },
+  { text = "a database connection" },
+  { text = "a random seed" },
+]
+
+[[lessons.quiz]]
+prompt = "Count data with over-dispersion are best modelled with:"
+explanation = "Counts use a log-link GLM; over-dispersion favours the negative binomial."
+options = [
+  { text = "A Poisson or negative-binomial GLM", correct = true },
+  { text = "An ordinary least-squares line on the raw counts" },
+  { text = "A logistic regression on the counts" },
+  { text = "No model at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Benjamini-Hochberg adjustment is most relevant when you:"
+explanation = "BH controls the FDR across many simultaneous tests (covered further in Advanced)."
+options = [
+  { text = "Test many hypotheses and want to control the false discovery rate", correct = true },
+  { text = "Fit a single linear model" },
+  { text = "Read a CSV file" },
+  { text = "Make one boxplot" },
+]
+
+[[lessons.quiz]]
+prompt = "The cornerstone of a reproducible R analysis is:"
+explanation = "Automating every step from data to output keeps results re-runnable."
+options = [
+  { text = "One document that runs top to bottom from data to report", correct = true },
+  { text = "Many undocumented manual console steps" },
+  { text = "Storing results only as screenshots" },
+  { text = "Avoiding version control" },
+]

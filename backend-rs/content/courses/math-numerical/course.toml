@@ -1,0 +1,263 @@
+title = "Mathematics — Numerical Methods"
+description = "How computers actually do maths: floating-point error and conditioning, root-finding (bisection & Newton), interpolation and curve fitting (and the Runge trap), and the stability of numerical integration. The practical core of scientific computing and simulation, with a pure-Python solver lab."
+level = "Advanced"
+
+[[lessons]]
+title = "Floating point, error & conditioning"
+type = "text"
+duration = "11 min"
+body = "00-floating-point-error-conditioning.md"
+
+[[lessons]]
+title = "Quiz: Floating point, error & conditioning"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does the lesson say 0.1 + 0.2 is not exactly equal to 0.3?"
+explanation = "Floating point stores reals in finite precision, so almost every number is slightly rounded."
+options = [
+  { text = "Python rounds all decimals up by default" },
+  { text = "Computers store reals in finite precision, so most numbers are slightly rounded", correct = true },
+  { text = "Addition is not associative on real numbers" },
+  { text = "The numbers exceed the maximum representable value" },
+]
+
+[[lessons.quiz]]
+prompt = "How does round-off error behave as the step size gets smaller?"
+explanation = "Round-off is accumulated tiny representation errors and gets worse with more operations and smaller steps."
+options = [
+  { text = "It rises, because more operations accumulate tiny representation errors", correct = true },
+  { text = "It falls, like truncation error" },
+  { text = "It stays constant regardless of step size" },
+  { text = "It disappears entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "What is catastrophic cancellation as described in the lesson?"
+explanation = "Catastrophic cancellation is subtracting two nearly-equal numbers, which destroys significant digits."
+options = [
+  { text = "Multiplying two very large numbers and overflowing" },
+  { text = "Subtracting two nearly-equal numbers, which destroys significant digits", correct = true },
+  { text = "Dividing by a number close to zero" },
+  { text = "Rounding a number to the nearest integer" },
+]
+
+[[lessons]]
+title = "Root-finding: bisection & Newton"
+type = "text"
+duration = "13 min"
+body = "02-root-finding-bisection-newton.md"
+
+[[lessons]]
+title = "Quiz: Root-finding: bisection & Newton"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the lesson say about bisection's convergence?"
+explanation = "Bisection always converges if f changes sign across the interval, gaining one bit of accuracy per step."
+options = [
+  { text = "It always converges, gaining one bit of accuracy per step", correct = true },
+  { text = "It converges quadratically, doubling correct digits per step" },
+  { text = "It only converges when f is differentiable" },
+  { text = "It may diverge from a bad starting point" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the Newton update formula given in the lesson?"
+explanation = "Newton's method follows the tangent down to the axis using x_{n+1} = x_n - f(x_n)/f'(x_n)."
+options = [
+  { text = "x_{n+1} = x_n + f(x_n)/f'(x_n)" },
+  { text = "x_{n+1} = x_n - f(x_n)/f'(x_n)", correct = true },
+  { text = "x_{n+1} = (a + b)/2" },
+  { text = "x_{n+1} = x_n - f'(x_n)/f(x_n)" },
+]
+
+[[lessons.quiz]]
+prompt = "When can Newton's method diverge according to the lesson?"
+explanation = "Newton can diverge from a bad start or where f' is approximately zero, so robust solvers blend it with bisection."
+options = [
+  { text = "Only when the function has no real root" },
+  { text = "From a bad start or where the derivative is approximately zero", correct = true },
+  { text = "Whenever the interval does not change sign" },
+  { text = "Only on polynomials of degree higher than two" },
+]
+
+[[lessons]]
+title = "Interpolation & curve fitting"
+type = "text"
+duration = "12 min"
+body = "04-interpolation-curve-fitting.md"
+
+[[lessons]]
+title = "Quiz: Interpolation & curve fitting"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does the lesson distinguish interpolation from fitting?"
+explanation = "Interpolation passes through the points; least-squares fitting finds a simple curve near noisy points without hitting each one."
+options = [
+  { text = "Interpolation passes a curve through the points, while fitting finds a curve near noisy points", correct = true },
+  { text = "Interpolation only works on linear data, fitting on nonlinear data" },
+  { text = "Interpolation uses least squares, fitting passes through every point" },
+  { text = "They are two names for the same operation" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the Runge phenomenon?"
+explanation = "Fitting a single high-degree polynomial to many points oscillates wildly between them, the Runge phenomenon."
+options = [
+  { text = "A single high-degree polynomial oscillates wildly between the data points", correct = true },
+  { text = "Splines fail to connect smoothly at the knots" },
+  { text = "Round-off error grows as the step size shrinks" },
+  { text = "A least-squares fit ignores outliers in the data" },
+]
+
+[[lessons.quiz]]
+prompt = "What fix does the lesson recommend for the Runge trap?"
+explanation = "The fix is cubic splines, low-degree polynomials stitched smoothly piece by piece."
+options = [
+  { text = "Use an even higher-degree polynomial" },
+  { text = "Use cubic splines, low-degree polynomials stitched smoothly piece by piece", correct = true },
+  { text = "Add more data points and refit a single polynomial" },
+  { text = "Switch from interpolation to Newton's method" },
+]
+
+[[lessons]]
+title = "Stability & integrating ODEs"
+type = "text"
+duration = "12 min"
+body = "06-stability-integrating-odes.md"
+
+[[lessons]]
+title = "Quiz: Stability & integrating ODEs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the explicit Euler step given in the lesson?"
+explanation = "The simplest stepper is explicit Euler: y_{n+1} = y_n + h f(t_n, y_n)."
+options = [
+  { text = "y_{n+1} = y_n + h f(t_n, y_n)", correct = true },
+  { text = "y_{n+1} = y_n - f(y_n)/f'(y_n)" },
+  { text = "y_{n+1} = (y_n + y_{n-1})/2" },
+  { text = "y_{n+1} = y_n times e raised to minus k h" },
+]
+
+[[lessons.quiz]]
+prompt = "For decay y' = -k y, what is the Euler stability condition?"
+explanation = "Euler multiplies by (1 - kh) each step, so it is stable only when |1 - kh| < 1, meaning h < 2/k."
+options = [
+  { text = "h < 1/k" },
+  { text = "h < 2/k", correct = true },
+  { text = "h > 2/k" },
+  { text = "h equals k/2" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the lesson recommend for stiff systems with very different time scales?"
+explanation = "Stiff systems force tiny explicit steps, so implicit methods like backward Euler are used to stay stable at large h."
+options = [
+  { text = "Explicit Euler with a tiny fixed step" },
+  { text = "Implicit methods like backward Euler, which stay stable at large h", correct = true },
+  { text = "Bisection on the time axis" },
+  { text = "Cubic spline interpolation of the solution" },
+]
+
+[[lessons]]
+title = "Lab: root-finding & a stable integrator"
+type = "code"
+duration = "12 min"
+body = "08-lab-root-finding-a-stable-integrator.md"
+
+[[lessons]]
+title = "Quiz: Lab: root-finding & a stable integrator"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, which equation is solved for its root sqrt(2)?"
+explanation = "The lab solves f(x) = x^2 - 2 = 0, whose root is sqrt(2) = 1.41421356."
+options = [
+  { text = "f(x) = x^2 - 2 = 0", correct = true },
+  { text = "f(x) = 1/(1 + 25 x^2)" },
+  { text = "y' = -k y" },
+  { text = "f(x) = 2x" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the lab note about Newton versus bisection step counts?"
+explanation = "The lab notes Newton reaches full precision in about 5 steps while bisection needs about 50."
+options = [
+  { text = "Newton reaches full precision in about 5 steps while bisection needs about 50", correct = true },
+  { text = "Both reach full precision in about 8 steps" },
+  { text = "Bisection is faster, needing only about 5 steps" },
+  { text = "Newton needs 50 steps and bisection needs 5" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the lab's Euler run with h = 0.6 oscillate and explode?"
+explanation = "With k = 4 and h = 0.6, k h = 2.4 so |1 - k h| = 1.4 > 1, making the result oscillate and explode."
+options = [
+  { text = "Because k h = 2.4, so |1 - k h| = 1.4 which is greater than 1", correct = true },
+  { text = "Because round-off error dominates at large steps" },
+  { text = "Because the true answer e^(-8) is negative" },
+  { text = "Because bisection failed to bracket the root" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which pairing of error sources matches the lesson's U-shaped total error?"
+explanation = "Shrinking the step lowers truncation but raises round-off, so total error is U-shaped with a sweet spot."
+options = [
+  { text = "Round-off rises as the step shrinks while truncation falls", correct = true },
+  { text = "Both round-off and truncation fall as the step shrinks" },
+  { text = "Truncation rises as the step shrinks while round-off falls" },
+  { text = "Both round-off and truncation are independent of step size" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about root-finding methods is correct?"
+explanation = "Bisection always converges but slowly; Newton converges quadratically when it works but can diverge."
+options = [
+  { text = "Bisection converges quadratically and Newton always converges" },
+  { text = "Bisection always converges but is slow while Newton converges quadratically when it works", correct = true },
+  { text = "Both bisection and Newton gain one bit of accuracy per step" },
+  { text = "Newton always converges and never needs a derivative" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the recommended remedy for the Runge phenomenon?"
+explanation = "Cubic splines avoid the wild oscillation of a single high-degree polynomial in the Runge phenomenon."
+options = [
+  { text = "Higher-degree single polynomials" },
+  { text = "Cubic splines, low-degree polynomials stitched smoothly", correct = true },
+  { text = "Catastrophic cancellation" },
+  { text = "Backward Euler integration" },
+]
+
+[[lessons.quiz]]
+prompt = "For y' = -k y integrated with explicit Euler, when does the simulation stay stable?"
+explanation = "Explicit Euler is stable for decay only when |1 - kh| < 1, which means h < 2/k."
+options = [
+  { text = "When h is greater than 2/k" },
+  { text = "When |1 - kh| < 1, equivalently h < 2/k", correct = true },
+  { text = "When h equals 1/k exactly" },
+  { text = "Always, regardless of step size" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method does the lesson highlight for far less error at the same step size h?"
+explanation = "Higher-order methods like RK4 take cleverly weighted sub-steps for far less error at the same h."
+options = [
+  { text = "Bisection" },
+  { text = "RK4 (Runge-Kutta), using cleverly weighted sub-steps", correct = true },
+  { text = "Explicit Euler with a larger h" },
+  { text = "Linear interpolation" },
+]

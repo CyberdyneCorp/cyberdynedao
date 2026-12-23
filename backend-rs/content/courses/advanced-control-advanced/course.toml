@@ -1,0 +1,314 @@
+title = "Advanced Control Systems — Advanced"
+description = "The research-grade toolkit: nonlinear control by feedback linearization and sliding modes, model predictive control (MPC) with constraints and a receding horizon, robust control and H-infinity for uncertainty, adaptive control, optimal estimation with the Kalman filter (LQG), and a full design case study that ties the whole track together."
+level = "Advanced"
+
+[[lessons]]
+title = "Nonlinear control: feedback linearization & sliding mode"
+type = "text"
+duration = "13 min"
+body = "00-nonlinear-control-feedback-linearization-sliding-mode.md"
+
+[[lessons]]
+title = "Quiz: Nonlinear control: feedback linearization & sliding mode"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Feedback linearization works by:"
+explanation = "It transforms nonlinear dynamics into linear ones via cancellation."
+options = [
+  { text = "cancelling nonlinear terms via a control transform", correct = true },
+  { text = "ignoring the nonlinearity" },
+  { text = "adding random noise" },
+  { text = "removing all feedback" },
+]
+
+[[lessons.quiz]]
+prompt = "A defining feature of sliding-mode control is:"
+explanation = "The state is forced onto and along a sliding manifold."
+options = [
+  { text = "robust switching onto a sliding surface", correct = true },
+  { text = "a fixed linear gain" },
+  { text = "no feedback" },
+  { text = "open-loop operation" },
+]
+
+[[lessons.quiz]]
+prompt = "A practical drawback of ideal sliding mode is:"
+explanation = "Switching causes chattering, mitigated by boundary layers."
+options = [
+  { text = "chattering from high-frequency switching", correct = true },
+  { text = "zero robustness" },
+  { text = "inability to reject disturbances" },
+  { text = "needing no model" },
+]
+
+[[lessons]]
+title = "Model predictive control (MPC)"
+type = "text"
+duration = "13 min"
+body = "02-model-predictive-control-mpc.md"
+
+[[lessons]]
+title = "Quiz: Model predictive control (MPC)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "MPC computes control by:"
+explanation = "It solves a constrained optimization over a moving horizon."
+options = [
+  { text = "optimizing over a finite receding horizon each step", correct = true },
+  { text = "a single fixed gain" },
+  { text = "random search" },
+  { text = "ignoring constraints" },
+]
+
+[[lessons.quiz]]
+prompt = "A major advantage of MPC is:"
+explanation = "MPC handles constraints directly."
+options = [
+  { text = "explicit handling of input/state constraints", correct = true },
+  { text = "no computation needed" },
+  { text = "guaranteed for unstable plants only" },
+  { text = "ignoring the model" },
+]
+
+[[lessons.quiz]]
+prompt = "MPC's main cost is:"
+explanation = "Solving an optimization every step is expensive."
+options = [
+  { text = "online computational load", correct = true },
+  { text = "lack of a model" },
+  { text = "no tuning knobs" },
+  { text = "inability to predict" },
+]
+
+[[lessons]]
+title = "Robust control & uncertainty (H-infinity)"
+type = "text"
+duration = "12 min"
+body = "04-robust-control-uncertainty-h-infinity.md"
+
+[[lessons]]
+title = "Quiz: Robust control & uncertainty (H-infinity)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Robust control explicitly accounts for:"
+explanation = "Robust design guarantees performance despite uncertainty."
+options = [
+  { text = "model uncertainty and disturbances", correct = true },
+  { text = "only nominal models" },
+  { text = "the sampling clock" },
+  { text = "actuator color" },
+]
+
+[[lessons.quiz]]
+prompt = "H-infinity control minimizes:"
+explanation = "It bounds the worst-case (infinity-norm) gain."
+options = [
+  { text = "the worst-case gain from disturbance to output", correct = true },
+  { text = "the number of states" },
+  { text = "the pole count" },
+  { text = "the input offset" },
+]
+
+[[lessons.quiz]]
+prompt = "There is a fundamental trade-off in robust control between:"
+explanation = "More robustness often costs nominal performance."
+options = [
+  { text = "robustness and nominal performance", correct = true },
+  { text = "poles and zeros only" },
+  { text = "input and output names" },
+  { text = "color and size" },
+]
+
+[[lessons]]
+title = "Adaptive control"
+type = "text"
+duration = "11 min"
+body = "06-adaptive-control.md"
+
+[[lessons]]
+title = "Quiz: Adaptive control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Adaptive control is useful when:"
+explanation = "It adjusts the controller online as parameters change."
+options = [
+  { text = "plant parameters are unknown or vary over time", correct = true },
+  { text = "the model is perfectly known" },
+  { text = "there are no inputs" },
+  { text = "the plant is static" },
+]
+
+[[lessons.quiz]]
+prompt = "Model-reference adaptive control (MRAC) drives the plant to behave like:"
+explanation = "MRAC matches a desired reference model."
+options = [
+  { text = "a chosen reference model", correct = true },
+  { text = "an integrator only" },
+  { text = "an open loop" },
+  { text = "a random system" },
+]
+
+[[lessons.quiz]]
+prompt = "A key concern in adaptive control is:"
+explanation = "Adaptation must remain stable (e.g. via Lyapunov design)."
+options = [
+  { text = "stability of the adaptation law", correct = true },
+  { text = "the wire color" },
+  { text = "the sample bit depth" },
+  { text = "the display" },
+]
+
+[[lessons]]
+title = "Optimal estimation & LQG (the Kalman filter)"
+type = "text"
+duration = "12 min"
+body = "08-optimal-estimation-lqg-the-kalman-filter.md"
+
+[[lessons]]
+title = "Quiz: Optimal estimation & LQG (the Kalman filter)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Kalman filter is the optimal estimator for:"
+explanation = "It is the optimal linear-Gaussian state estimator."
+options = [
+  { text = "linear systems with Gaussian noise", correct = true },
+  { text = "nonlinear chaotic-only systems" },
+  { text = "noise-free systems only" },
+  { text = "static signals only" },
+]
+
+[[lessons.quiz]]
+prompt = "LQG combines:"
+explanation = "LQG = LQR + Kalman estimator (by separation)."
+options = [
+  { text = "an LQR controller with a Kalman filter", correct = true },
+  { text = "two LQR controllers" },
+  { text = "two observers" },
+  { text = "no estimator" },
+]
+
+[[lessons.quiz]]
+prompt = "The Kalman filter balances:"
+explanation = "The gain weights prediction vs measurement by their covariances."
+options = [
+  { text = "model prediction against measurement via the Kalman gain", correct = true },
+  { text = "only measurements" },
+  { text = "only the model" },
+  { text = "neither" },
+]
+
+[[lessons]]
+title = "A design case study"
+type = "text"
+duration = "12 min"
+body = "10-a-design-case-study.md"
+
+[[lessons]]
+title = "Quiz: A design case study"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A sensible control design workflow is:"
+explanation = "Iterative model-based design and validation."
+options = [
+  { text = "model -> analyze -> design -> simulate -> validate", correct = true },
+  { text = "deploy first, model never" },
+  { text = "random tuning only" },
+  { text = "ignore the plant" },
+]
+
+[[lessons.quiz]]
+prompt = "When the full state is unmeasured, the design adds:"
+explanation = "Estimate the state for feedback."
+options = [
+  { text = "an observer/estimator", correct = true },
+  { text = "more sensors than states" },
+  { text = "nothing" },
+  { text = "a larger reference" },
+]
+
+[[lessons.quiz]]
+prompt = "Robustness should be verified against:"
+explanation = "Check performance under uncertainty."
+options = [
+  { text = "model uncertainty and disturbances", correct = true },
+  { text = "only the nominal model" },
+  { text = "the UI theme" },
+  { text = "the compiler" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Feedback linearization:"
+explanation = "Transforms to linear dynamics."
+options = [
+  { text = "cancels nonlinearities via a control law", correct = true },
+  { text = "adds noise" },
+  { text = "removes feedback" },
+  { text = "is open loop" },
+]
+
+[[lessons.quiz]]
+prompt = "MPC's key strength:"
+explanation = "Receding-horizon constrained optimization."
+options = [
+  { text = "constraint handling over a horizon", correct = true },
+  { text = "no computation" },
+  { text = "fixed gain" },
+  { text = "ignores model" },
+]
+
+[[lessons.quiz]]
+prompt = "H-infinity minimizes:"
+explanation = "Worst-case norm."
+options = [
+  { text = "worst-case disturbance-to-output gain", correct = true },
+  { text = "pole count" },
+  { text = "offset" },
+  { text = "bandwidth" },
+]
+
+[[lessons.quiz]]
+prompt = "Adaptive control suits:"
+explanation = "Online parameter adaptation."
+options = [
+  { text = "unknown/time-varying parameters", correct = true },
+  { text = "perfectly known plants" },
+  { text = "static signals" },
+  { text = "no-input plants" },
+]
+
+[[lessons.quiz]]
+prompt = "The Kalman filter is optimal for:"
+explanation = "Linear-Gaussian optimal estimator."
+options = [
+  { text = "linear Gaussian systems", correct = true },
+  { text = "nonlinear only" },
+  { text = "noise-free only" },
+  { text = "static only" },
+]
+
+[[lessons.quiz]]
+prompt = "LQG ="
+explanation = "By the separation principle."
+options = [
+  { text = "LQR + Kalman filter", correct = true },
+  { text = "two observers" },
+  { text = "no controller" },
+  { text = "PID only" },
+]

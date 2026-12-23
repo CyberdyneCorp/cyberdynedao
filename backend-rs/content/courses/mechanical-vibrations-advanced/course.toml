@@ -1,0 +1,314 @@
+title = "Mechanical Vibrations — Advanced"
+description = "Multi-DOF and continuous systems: equations of motion in matrix form, the eigenvalue problem, mode shapes and modal superposition, vibration of strings and beams, plus the computational and data-driven side — FEA modal analysis, FRF identification and optimization of damping treatments."
+level = "Advanced"
+
+[[lessons]]
+title = "Multi-DOF systems in matrix form"
+type = "text"
+duration = "14 min"
+body = "00-multi-dof-systems-in-matrix-form.md"
+
+[[lessons]]
+title = "Quiz: Multi-DOF systems in matrix form"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The matrix equation of motion for an n-DOF system is?"
+explanation = "Mass, damping, and stiffness matrices multiply the acceleration, velocity, and displacement vectors."
+options = [
+  { text = "M x'' + C x' + K x = f(t)", correct = true },
+  { text = "K x'' + C x' + M x = f(t)" },
+  { text = "M x'' + K x' + C x = f(t)" },
+  { text = "C x'' + M x' + K x = f(t)" },
+]
+
+[[lessons.quiz]]
+prompt = "Off-diagonal terms in the stiffness matrix K represent?"
+explanation = "Shared elements create off-diagonal -k terms that couple the masses."
+options = [
+  { text = "Coupling between coordinates through shared springs", correct = true },
+  { text = "The total mass of the system" },
+  { text = "Pure damping effects" },
+  { text = "External forcing" },
+]
+
+[[lessons.quiz]]
+prompt = "How are global stiffness matrices typically built in practice?"
+explanation = "Each element contributes a local stiffness pattern summed into the global K, as in FEA."
+options = [
+  { text = "By assembling element contributions into the global matrix", correct = true },
+  { text = "By inverting the mass matrix" },
+  { text = "By measuring damping ratios" },
+  { text = "By solving the wave equation analytically" },
+]
+
+[[lessons]]
+title = "The eigenvalue problem and mode shapes"
+type = "text"
+duration = "14 min"
+body = "02-the-eigenvalue-problem-and-mode-shapes.md"
+
+[[lessons]]
+title = "Quiz: The eigenvalue problem and mode shapes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Natural frequencies of an undamped MDOF system come from?"
+explanation = "The generalized eigenvalue problem (K - omega^2 M) phi = 0 yields the natural frequencies."
+options = [
+  { text = "det(K - omega^2 M) = 0", correct = true },
+  { text = "det(K + C) = 0" },
+  { text = "trace(M) = 0" },
+  { text = "det(M) = 0" },
+]
+
+[[lessons.quiz]]
+prompt = "A mode shape (eigenvector) represents?"
+explanation = "Each eigenvector is the spatial pattern of motion at its natural frequency."
+options = [
+  { text = "The relative deformation pattern when the structure rings at that frequency", correct = true },
+  { text = "The total applied force" },
+  { text = "The damping ratio" },
+  { text = "The static deflection under gravity" },
+]
+
+[[lessons.quiz]]
+prompt = "Mode shapes are orthogonal with respect to?"
+explanation = "phi_i^T M phi_j = 0 and phi_i^T K phi_j = 0 for i != j, which decouples the system."
+options = [
+  { text = "Both the mass and stiffness matrices", correct = true },
+  { text = "The damping matrix only" },
+  { text = "The identity matrix only" },
+  { text = "No matrix at all" },
+]
+
+[[lessons]]
+title = "Modal analysis and modal superposition"
+type = "text"
+duration = "14 min"
+body = "04-modal-analysis-and-modal-superposition.md"
+
+[[lessons]]
+title = "Quiz: Modal analysis and modal superposition"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Transforming to modal coordinates x = Phi q does what to the equations?"
+explanation = "Orthogonality diagonalizes M and K, giving one independent SDOF equation per mode."
+options = [
+  { text = "Decouples them into independent SDOF equations", correct = true },
+  { text = "Couples them more strongly" },
+  { text = "Removes all damping" },
+  { text = "Makes them nonlinear" },
+]
+
+[[lessons.quiz]]
+prompt = "Modal truncation is useful because?"
+explanation = "Keeping a handful of low modes makes huge models tractable."
+options = [
+  { text = "Only the first few modes usually dominate the response", correct = true },
+  { text = "Higher modes are always the most important" },
+  { text = "It eliminates the need for mode shapes" },
+  { text = "It increases the number of DOFs" },
+]
+
+[[lessons.quiz]]
+prompt = "Rayleigh (proportional) damping C = alpha M + beta K is convenient because?"
+explanation = "Proportional damping preserves modal orthogonality so the decoupled equations stay valid."
+options = [
+  { text = "It keeps the modes uncoupled", correct = true },
+  { text = "It removes the stiffness matrix" },
+  { text = "It forces all modes to the same frequency" },
+  { text = "It makes the system undamped" },
+]
+
+[[lessons]]
+title = "Continuous systems: strings and beams"
+type = "text"
+duration = "14 min"
+body = "06-continuous-systems-strings-and-beams.md"
+
+[[lessons]]
+title = "Quiz: Continuous systems: strings and beams"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A vibrating string has natural frequencies that are?"
+explanation = "String modes follow omega_n = (n pi / L) sqrt(T/rho), a harmonic series."
+options = [
+  { text = "A harmonic series, integer multiples of the fundamental", correct = true },
+  { text = "Non-harmonic and irregular" },
+  { text = "Always a single frequency" },
+  { text = "Independent of tension" },
+]
+
+[[lessons.quiz]]
+prompt = "The Euler-Bernoulli beam equation involves which spatial derivative of w?"
+explanation = "Flexural rigidity multiplies the fourth spatial derivative in the beam PDE."
+options = [
+  { text = "The fourth derivative (EI w_xxxx)", correct = true },
+  { text = "The first derivative" },
+  { text = "The second derivative only" },
+  { text = "No spatial derivative" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with a string, beam overtones are?"
+explanation = "Beam frequencies scale with (beta_n L)^2, which are not integer-related."
+options = [
+  { text = "Not harmonic (not integer multiples)", correct = true },
+  { text = "Exactly harmonic" },
+  { text = "Always identical to string overtones" },
+  { text = "Independent of boundary conditions" },
+]
+
+[[lessons]]
+title = "Computational modal analysis with FEA"
+type = "text"
+duration = "13 min"
+body = "08-computational-modal-analysis-with-fea.md"
+
+[[lessons]]
+title = "Quiz: Computational modal analysis with FEA"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "FEA modal analysis ultimately solves which problem?"
+explanation = "FEA assembles M and K, then solves the same eigenproblem with many DOFs."
+options = [
+  { text = "The generalized eigenproblem (K - omega^2 M) phi = 0", correct = true },
+  { text = "A linear static equation only" },
+  { text = "A heat-conduction equation" },
+  { text = "A pure optimization problem" },
+]
+
+[[lessons.quiz]]
+prompt = "Why solve only the lowest k modes with shift-invert in large models?"
+explanation = "Sparse shift-invert efficiently extracts the few low modes that dominate the dynamics."
+options = [
+  { text = "The lowest modes are the engineering-relevant ones and full solves are costly", correct = true },
+  { text = "Higher modes are easier to compute" },
+  { text = "Shift-invert only works on the highest modes" },
+  { text = "It removes the need for boundary conditions" },
+]
+
+[[lessons.quiz]]
+prompt = "The modal assurance criterion (MAC) is used to?"
+explanation = "MAC quantifies correlation between FE and test mode shapes for validation."
+options = [
+  { text = "Compare computed mode shapes against measured ones", correct = true },
+  { text = "Apply boundary conditions" },
+  { text = "Mesh the geometry" },
+  { text = "Compute the damping matrix" },
+]
+
+[[lessons]]
+title = "Experimental FRF identification and damping optimization"
+type = "text"
+duration = "13 min"
+body = "10-experimental-frf-identification-and-damping-optimization.md"
+
+[[lessons]]
+title = "Quiz: Experimental FRF identification and damping optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A frequency-response function (FRF) is estimated as?"
+explanation = "H(omega) = output/input; curve-fitting its peaks recovers modal parameters."
+options = [
+  { text = "The ratio of measured output to measured input", correct = true },
+  { text = "The mass divided by stiffness" },
+  { text = "The static deflection" },
+  { text = "The product of all natural frequencies" },
+]
+
+[[lessons.quiz]]
+prompt = "The H1 estimator S_fx/S_ff is preferred when?"
+explanation = "H1 from cross/auto spectra is robust to output noise; coherence flags bad bands."
+options = [
+  { text = "Output (response) noise dominates", correct = true },
+  { text = "There is no measurement noise" },
+  { text = "Input (force) noise dominates" },
+  { text = "The system is perfectly linear and noise-free" },
+]
+
+[[lessons.quiz]]
+prompt = "Optimizing a damping treatment typically means?"
+explanation = "Optimizers tune TMD/layer/mount parameters to minimize peak or RMS response."
+options = [
+  { text = "Choosing parameters to minimize a vibration objective under constraints", correct = true },
+  { text = "Maximizing the peak response" },
+  { text = "Removing all sensors" },
+  { text = "Ignoring mass and cost limits" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Natural frequencies of an MDOF system are found from?"
+explanation = "The generalized eigenvalue problem gives the n natural frequencies."
+options = [
+  { text = "det(K - omega^2 M) = 0", correct = true },
+  { text = "det(M) = 0" },
+  { text = "trace(C) = 0" },
+  { text = "Inverting K only" },
+]
+
+[[lessons.quiz]]
+prompt = "Mode shapes are orthogonal with respect to?"
+explanation = "This orthogonality decouples the equations in modal coordinates."
+options = [
+  { text = "The mass and stiffness matrices", correct = true },
+  { text = "The damping matrix alone" },
+  { text = "No matrices" },
+  { text = "Only the forcing vector" },
+]
+
+[[lessons.quiz]]
+prompt = "Modal superposition lets you?"
+explanation = "After decoupling, each modal coordinate is a familiar SDOF system."
+options = [
+  { text = "Solve an n-DOF problem as n independent SDOF problems and sum them", correct = true },
+  { text = "Avoid finding any natural frequencies" },
+  { text = "Eliminate the mass matrix" },
+  { text = "Make the response nonlinear" },
+]
+
+[[lessons.quiz]]
+prompt = "Euler-Bernoulli beam frequencies scale with?"
+explanation = "Beam overtones are non-harmonic, set by transcendental roots beta_n L."
+options = [
+  { text = "(beta_n L)^2 times sqrt(EI/(rho A L^4))", correct = true },
+  { text = "Integer multiples of a fundamental" },
+  { text = "The damping ratio only" },
+  { text = "The applied force amplitude" },
+]
+
+[[lessons.quiz]]
+prompt = "FEA modal analysis differs from analytic MDOF analysis mainly in that it?"
+explanation = "FEA assembles M and K from elements, then solves the same eigenproblem at scale."
+options = [
+  { text = "Discretizes complex geometry into many elements and solves a sparse eigenproblem", correct = true },
+  { text = "Avoids solving any eigenvalue problem" },
+  { text = "Ignores boundary conditions" },
+  { text = "Works only for single-DOF systems" },
+]
+
+[[lessons.quiz]]
+prompt = "Experimental modal analysis recovers modal parameters by?"
+explanation = "Peaks in the FRF yield natural frequencies, damping, and mode shapes."
+options = [
+  { text = "Curve-fitting measured frequency-response functions", correct = true },
+  { text = "Measuring static deflection only" },
+  { text = "Computing the determinant of M" },
+  { text = "Assuming zero damping" },
+]

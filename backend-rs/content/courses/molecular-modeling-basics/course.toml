@@ -1,0 +1,314 @@
+title = "Molecular Modeling & Visualization — Basics"
+description = "An intuitive introduction to representing molecules on a computer. We build from atomic coordinates and file formats, through the idea of a potential energy surface and the bonded and non-bonded terms of a force field, to the difference between molecular mechanics and quantum methods and the basics of looking at structures in a viewer. Interactive plots and pipeline diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "Atomic coordinates and molecular representations"
+type = "text"
+duration = "10 min"
+body = "00-atomic-coordinates-and-molecular-representations.md"
+
+[[lessons]]
+title = "Quiz: Atomic coordinates and molecular representations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Cartesian molecular coordinates are usually expressed in which unit?"
+explanation = "Atomic positions are conventionally given in angstrom."
+options = [
+  { text = "Angstrom (1e-10 m)", correct = true },
+  { text = "Meters" },
+  { text = "Nanometers only" },
+  { text = "Degrees" },
+]
+
+[[lessons.quiz]]
+prompt = "Which file format adds explicit bonds and bond orders?"
+explanation = "SDF/MOL/MOL2 encode connectivity and bond orders; XYZ has coordinates only."
+options = [
+  { text = "SDF / MOL2", correct = true },
+  { text = "XYZ" },
+  { text = "Plain text only" },
+  { text = "A screenshot" },
+]
+
+[[lessons.quiz]]
+prompt = "In a Z-matrix, an atom is placed using:"
+explanation = "Z-matrices use internal coordinates: bond, angle and dihedral relative to placed atoms."
+options = [
+  { text = "a bond length, bond angle and dihedral", correct = true },
+  { text = "only its absolute (x,y,z)" },
+  { text = "its mass and charge" },
+  { text = "its color in the viewer" },
+]
+
+[[lessons]]
+title = "The potential energy surface"
+type = "text"
+duration = "11 min"
+body = "02-the-potential-energy-surface.md"
+
+[[lessons]]
+title = "Quiz: The potential energy surface"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "On the potential energy surface, a local minimum represents:"
+explanation = "Minima are stable geometries where the gradient is zero and curvature is positive."
+options = [
+  { text = "a stable conformer", correct = true },
+  { text = "a transition state" },
+  { text = "a broken bond" },
+  { text = "the highest-energy structure" },
+]
+
+[[lessons.quiz]]
+prompt = "A saddle point linking two minima corresponds to:"
+explanation = "A first-order saddle point is a transition state between two minima."
+options = [
+  { text = "a transition state", correct = true },
+  { text = "the global minimum" },
+  { text = "an isolated atom" },
+  { text = "a solvent molecule" },
+]
+
+[[lessons.quiz]]
+prompt = "Treating energy as a function of nuclear positions is justified by:"
+explanation = "Born-Oppenheimer separates fast electronic motion from slow nuclear motion."
+options = [
+  { text = "the Born-Oppenheimer approximation", correct = true },
+  { text = "Hooke's law" },
+  { text = "the Henderson-Hasselbalch equation" },
+  { text = "Coulomb's law" },
+]
+
+[[lessons]]
+title = "Force fields and bonded terms"
+type = "text"
+duration = "11 min"
+body = "04-force-fields-and-bonded-terms.md"
+
+[[lessons]]
+title = "Quiz: Force fields and bonded terms"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Bond stretching in a typical force field is modeled as:"
+explanation = "Bonds use a harmonic term, 0.5 k (r - r0)^2."
+options = [
+  { text = "a harmonic (spring) potential", correct = true },
+  { text = "a Coulomb term" },
+  { text = "a Lennard-Jones term" },
+  { text = "a constant" },
+]
+
+[[lessons.quiz]]
+prompt = "Torsion (dihedral) terms are represented by:"
+explanation = "Torsions use a cosine series to capture multiple rotational minima."
+options = [
+  { text = "a periodic cosine series", correct = true },
+  { text = "a single harmonic well" },
+  { text = "an inverse-square law" },
+  { text = "a step function" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of these is a biomolecular force field?"
+explanation = "AMBER, CHARMM, OPLS and GROMOS are force fields; the others are tools/formats/databases."
+options = [
+  { text = "AMBER", correct = true },
+  { text = "PyMOL" },
+  { text = "BLAST" },
+  { text = "PDB" },
+]
+
+[[lessons]]
+title = "Non-bonded interactions: van der Waals and electrostatics"
+type = "text"
+duration = "11 min"
+body = "06-non-bonded-interactions-van-der-waals-and-electrostatics.md"
+
+[[lessons]]
+title = "Quiz: Non-bonded interactions: van der Waals and electrostatics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Lennard-Jones potential combines repulsion and attraction as:"
+explanation = "LJ uses an r^-12 repulsive and r^-6 attractive (dispersion) term."
+options = [
+  { text = "r^-12 repulsion and r^-6 dispersion", correct = true },
+  { text = "r^-1 and r^-2" },
+  { text = "only attraction" },
+  { text = "a harmonic spring" },
+]
+
+[[lessons.quiz]]
+prompt = "Electrostatic interactions between partial charges decay as:"
+explanation = "Coulomb's law gives a slow 1/r decay, requiring long-range treatment."
+options = [
+  { text = "1/r (Coulomb)", correct = true },
+  { text = "1/r^12" },
+  { text = "exponentially to zero immediately" },
+  { text = "they do not depend on distance" },
+]
+
+[[lessons.quiz]]
+prompt = "Particle Mesh Ewald (PME) is used to handle:"
+explanation = "PME efficiently sums the slowly decaying 1/r electrostatics under periodic boundaries."
+options = [
+  { text = "long-range electrostatics in periodic systems", correct = true },
+  { text = "bond stretching" },
+  { text = "adding hydrogens" },
+  { text = "rendering surfaces" },
+]
+
+[[lessons]]
+title = "Molecular mechanics vs quantum methods"
+type = "text"
+duration = "10 min"
+body = "08-molecular-mechanics-vs-quantum-methods.md"
+
+[[lessons]]
+title = "Quiz: Molecular mechanics vs quantum methods"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Compared with quantum methods, molecular mechanics is:"
+explanation = "MM is fast and treats atoms classically, so it cannot model bond breaking or electrons."
+options = [
+  { text = "faster but cannot break bonds", correct = true },
+  { text = "slower and more accurate for electronic states" },
+  { text = "able to model charge transfer explicitly" },
+  { text = "identical in cost" },
+]
+
+[[lessons.quiz]]
+prompt = "Which quantum method is described as the common workhorse?"
+explanation = "DFT is the widely used quantum workhorse between semi-empirical and post-Hartree-Fock."
+options = [
+  { text = "Density functional theory (DFT)", correct = true },
+  { text = "Steepest descent" },
+  { text = "Gasteiger charges" },
+  { text = "Distance geometry" },
+]
+
+[[lessons.quiz]]
+prompt = "A QM/MM scheme is useful because it:"
+explanation = "QM/MM combines quantum accuracy locally with cheap MM for the surroundings."
+options = [
+  { text = "treats a small reactive region with QM and the rest with MM", correct = true },
+  { text = "uses QM for the entire system" },
+  { text = "ignores the solvent entirely" },
+  { text = "only renders pictures" },
+]
+
+[[lessons]]
+title = "Visualizing molecules"
+type = "text"
+duration = "10 min"
+body = "10-visualizing-molecules.md"
+
+[[lessons]]
+title = "Quiz: Visualizing molecules"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A cartoon (ribbon) representation is best for showing:"
+explanation = "Cartoon views abstract the backbone into helices and sheets to show the fold."
+options = [
+  { text = "the secondary-structure fold of a protein", correct = true },
+  { text = "exact partial charges" },
+  { text = "individual hydrogen positions" },
+  { text = "the file format" },
+]
+
+[[lessons.quiz]]
+prompt = "Space-filling (CPK) representation draws atoms using:"
+explanation = "CPK/space-filling spheres use van der Waals radii to show shape and packing."
+options = [
+  { text = "van der Waals radii", correct = true },
+  { text = "bond orders only" },
+  { text = "residue numbers" },
+  { text = "partial charges" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a molecular visualization tool?"
+explanation = "PyMOL, VMD and ChimeraX are viewers; the others are force fields/charge/water models."
+options = [
+  { text = "PyMOL", correct = true },
+  { text = "AMBER" },
+  { text = "RESP" },
+  { text = "TIP3P" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The potential energy surface maps energy as a function of:"
+explanation = "The PES is E as a function of the atomic coordinates."
+options = [
+  { text = "atomic positions", correct = true },
+  { text = "time only" },
+  { text = "temperature only" },
+  { text = "pH" },
+]
+
+[[lessons.quiz]]
+prompt = "Which term is NOT a bonded force-field term?"
+explanation = "Van der Waals is a non-bonded term; the others are bonded."
+options = [
+  { text = "Van der Waals", correct = true },
+  { text = "Bond stretch" },
+  { text = "Angle bend" },
+  { text = "Torsion" },
+]
+
+[[lessons.quiz]]
+prompt = "The Lennard-Jones potential has its minimum where:"
+explanation = "The LJ well sits where the r^-12 repulsion and r^-6 attraction balance."
+options = [
+  { text = "attraction and repulsion balance", correct = true },
+  { text = "the distance is zero" },
+  { text = "the distance is infinite" },
+  { text = "the charge is zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Quantum methods are needed (over MM) mainly to model:"
+explanation = "QM captures electrons explicitly, enabling bond breaking and charge transfer."
+options = [
+  { text = "bond breaking and electronic effects", correct = true },
+  { text = "large systems quickly" },
+  { text = "simple geometry rendering" },
+  { text = "file conversion" },
+]
+
+[[lessons.quiz]]
+prompt = "An XYZ file contains:"
+explanation = "XYZ is a bare list of elements and (x,y,z) positions."
+options = [
+  { text = "element symbols and coordinates", correct = true },
+  { text = "explicit bond orders" },
+  { text = "secondary-structure annotation" },
+  { text = "partial charges and pKa values" },
+]
+
+[[lessons.quiz]]
+prompt = "A surface representation in a viewer is most useful for:"
+explanation = "Molecular/solvent-accessible surfaces expose pockets and overall shape."
+options = [
+  { text = "revealing binding pockets and shape", correct = true },
+  { text = "listing atom indices" },
+  { text = "showing the force-field name" },
+  { text = "counting iterations" },
+]

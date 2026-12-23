@@ -1,0 +1,314 @@
+title = "Biological Databases & Data Management — Advanced"
+description = "State-of-the-art biological data access and stewardship: the Ensembl genome resource and coordinate systems, programmatic REST and GraphQL APIs with robust pagination and rate handling, the FAIR principles and persistent identifiers, scalable storage for petabyte sequencing archives, and AI-era resources such as AlphaFold DB and learned embedding search. Interactive scaling plots and pipeline diagrams throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "Ensembl, genome browsers and coordinates"
+type = "text"
+duration = "12 min"
+body = "00-ensembl-genome-browsers-and-coordinates.md"
+
+[[lessons]]
+title = "Quiz: Ensembl, genome browsers and coordinates"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is a genomic coordinate meaningless without its assembly?"
+explanation = "Assembly revisions (GRCh37 to GRCh38) shift coordinates, so the assembly must be declared."
+options = [
+  { text = "The same locus has different coordinates across assemblies", correct = true },
+  { text = "Coordinates are encrypted per user" },
+  { text = "Assemblies have no coordinate system" },
+  { text = "Coordinates are random integers" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a tool like liftOver/CrossMap do?"
+explanation = "Liftover remaps coordinates from one assembly to another, though not all regions map."
+options = [
+  { text = "Remap features between genome assemblies", correct = true },
+  { text = "Compress FASTQ reads" },
+  { text = "Predict 3D structures" },
+  { text = "Issue DOIs" },
+]
+
+[[lessons.quiz]]
+prompt = "BioMart is most useful for:"
+explanation = "BioMart lets users export filtered, joined tables from Ensembl-style resources."
+options = [
+  { text = "pulling custom tabular slices without writing SQL", correct = true },
+  { text = "aligning raw reads" },
+  { text = "rate limiting an API" },
+  { text = "storing atomic coordinates" },
+]
+
+[[lessons]]
+title = "REST and GraphQL APIs for data access"
+type = "text"
+duration = "13 min"
+body = "02-rest-and-graphql-apis-for-data-access.md"
+
+[[lessons]]
+title = "Quiz: REST and GraphQL APIs for data access"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An HTTP 429 status code from an API means:"
+explanation = "429 signals rate limiting; a robust client retries with backoff."
+options = [
+  { text = "too many requests; the client should back off", correct = true },
+  { text = "the resource was found successfully" },
+  { text = "the record does not exist" },
+  { text = "the request was unauthorised" },
+]
+
+[[lessons.quiz]]
+prompt = "Exponential backoff means the wait between retries:"
+explanation = "Backoff multiplies the delay each attempt to relieve an overloaded server."
+options = [
+  { text = "grows exponentially with the attempt number", correct = true },
+  { text = "is a fixed constant" },
+  { text = "shrinks toward zero" },
+  { text = "is chosen by the server header only" },
+]
+
+[[lessons.quiz]]
+prompt = "A key advantage of GraphQL over fixed REST endpoints is:"
+explanation = "GraphQL avoids over- and under-fetching by letting clients shape the response."
+options = [
+  { text = "the client requests exactly the fields it needs in one query", correct = true },
+  { text = "it cannot be rate limited" },
+  { text = "it returns only HTML" },
+  { text = "it needs no schema" },
+]
+
+[[lessons]]
+title = "FAIR principles and persistent identifiers"
+type = "text"
+duration = "12 min"
+body = "04-fair-principles-and-persistent-identifiers.md"
+
+[[lessons]]
+title = "Quiz: FAIR principles and persistent identifiers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the 'F' in FAIR stand for?"
+explanation = "FAIR is Findable, Accessible, Interoperable, Reusable."
+options = [
+  { text = "Findable", correct = true },
+  { text = "Free" },
+  { text = "Fast" },
+  { text = "Federated" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a persistent identifier (PID) central to FAIR data?"
+explanation = "PIDs (DOIs, accessions, ORCIDs) give stable, resolvable references."
+options = [
+  { text = "It resolves to the resource even when URLs change", correct = true },
+  { text = "It compresses the data" },
+  { text = "It makes the data open by default" },
+  { text = "It deletes old versions" },
+]
+
+[[lessons.quiz]]
+prompt = "Can data be FAIR yet not open?"
+explanation = "FAIR is about good stewardship; access can still be authorised/controlled."
+options = [
+  { text = "Yes; controlled-access human data can still be FAIR", correct = true },
+  { text = "No; FAIR means fully public" },
+  { text = "Only if it has no metadata" },
+  { text = "Only for protein structures" },
+]
+
+[[lessons]]
+title = "Scaling storage for petabyte archives"
+type = "text"
+duration = "12 min"
+body = "06-scaling-storage-for-petabyte-archives.md"
+
+[[lessons]]
+title = "Quiz: Scaling storage for petabyte archives"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does CRAM achieve strong compression of aligned reads?"
+explanation = "CRAM is reference-based, encoding only deviations from the reference."
+options = [
+  { text = "By storing differences against a reference plus binned qualities", correct = true },
+  { text = "By deleting all the reads" },
+  { text = "By converting reads to protein" },
+  { text = "By encrypting the file" },
+]
+
+[[lessons.quiz]]
+prompt = "The principle 'move compute to data' means:"
+explanation = "Data gravity makes it cheaper to bring computation to petabyte archives."
+options = [
+  { text = "run analyses in the cloud next to the archive instead of downloading it", correct = true },
+  { text = "download everything to a laptop first" },
+  { text = "store data only on tape" },
+  { text = "disable all indexes" },
+]
+
+[[lessons.quiz]]
+prompt = "Which columnar format is common for distributed analytical queries?"
+explanation = "Parquet is a columnar format scanned efficiently by Spark/BigQuery-style engines."
+options = [
+  { text = "Parquet", correct = true },
+  { text = "FASTA" },
+  { text = "mmCIF" },
+  { text = "GenBank flat file" },
+]
+
+[[lessons]]
+title = "AI-era resources: AlphaFold DB and embeddings"
+type = "text"
+duration = "13 min"
+body = "08-ai-era-resources-alphafold-db-and-embeddings.md"
+
+[[lessons]]
+title = "Quiz: AI-era resources: AlphaFold DB and embeddings"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the pLDDT score in AlphaFold DB report?"
+explanation = "pLDDT is a per-residue confidence; low-confidence regions are unreliable."
+options = [
+  { text = "Per-residue confidence in the predicted structure", correct = true },
+  { text = "The experimental X-ray resolution" },
+  { text = "The number of database records" },
+  { text = "The sequence length" },
+]
+
+[[lessons.quiz]]
+prompt = "Embedding-based search retrieves homologues by:"
+explanation = "Models like ESM map sequences to vectors; ANN indexes find close ones."
+options = [
+  { text = "nearest neighbours of dense vectors from a protein language model", correct = true },
+  { text = "exact string matching of accessions" },
+  { text = "comparing file sizes" },
+  { text = "reading PubMed abstracts" },
+]
+
+[[lessons.quiz]]
+prompt = "An approximate-nearest-neighbour index (e.g. HNSW) makes vector search:"
+explanation = "ANN indexes avoid an exhaustive O(n) scan, retrieving in roughly logarithmic time."
+options = [
+  { text = "scale roughly sub-linearly in collection size", correct = true },
+  { text = "require comparing against every entry" },
+  { text = "impossible above a million records" },
+  { text = "identical in cost to BLAST" },
+]
+
+[[lessons]]
+title = "Integrating data and provenance pipelines"
+type = "text"
+duration = "11 min"
+body = "10-integrating-data-and-provenance-pipelines.md"
+
+[[lessons]]
+title = "Quiz: Integrating data and provenance pipelines"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The recurring obstacle when joining Ensembl, UniProt and AlphaFold is:"
+explanation = "Each resource uses its own IDs, so mapping/xrefs are needed to integrate."
+options = [
+  { text = "identifier mapping between different accessions", correct = true },
+  { text = "lack of any data" },
+  { text = "incompatible electricity standards" },
+  { text = "missing FASTA headers" },
+]
+
+[[lessons.quiz]]
+prompt = "Why run integration in a workflow manager like Nextflow or Snakemake?"
+explanation = "Workflow managers record steps, tool versions and provenance for rerunnability."
+options = [
+  { text = "To declare inputs/outputs and capture reproducible provenance", correct = true },
+  { text = "To avoid using any databases" },
+  { text = "To remove version numbers" },
+  { text = "To prevent parallel execution" },
+]
+
+[[lessons.quiz]]
+prompt = "A knowledge graph queried with SPARQL is an example of:"
+explanation = "RDF triple stores/knowledge graphs precompute the integrated, queryable view."
+options = [
+  { text = "materialising an integrated view of many sources once", correct = true },
+  { text = "a raw FASTQ archive" },
+  { text = "a rate-limiting policy" },
+  { text = "an image compression codec" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Why must every coordinate-based analysis declare its genome assembly?"
+explanation = "Assembly revisions shift coordinates, so the assembly is part of any locus."
+options = [
+  { text = "The same locus maps to different coordinates across assemblies", correct = true },
+  { text = "Assemblies change the DNA alphabet" },
+  { text = "Coordinates are otherwise encrypted" },
+  { text = "It selects the file format" },
+]
+
+[[lessons.quiz]]
+prompt = "A robust API client handling HTTP 429 should:"
+explanation = "429 means rate limited; backoff relieves the server and recovers gracefully."
+options = [
+  { text = "retry with exponential backoff", correct = true },
+  { text = "retry instantly forever" },
+  { text = "treat it as success" },
+  { text = "delete its local cache" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is NOT one of the FAIR principles?"
+explanation = "FAIR is Findable, Accessible, Interoperable, Reusable; 'open' is separate."
+options = [
+  { text = "Free", correct = true },
+  { text = "Findable" },
+  { text = "Interoperable" },
+  { text = "Reusable" },
+]
+
+[[lessons.quiz]]
+prompt = "CRAM reduces sequencing archive size mainly by:"
+explanation = "CRAM encodes differences from a reference plus binned qualities."
+options = [
+  { text = "reference-based compression of aligned reads", correct = true },
+  { text = "discarding all metadata" },
+  { text = "storing only protein sequences" },
+  { text = "converting to FASTA" },
+]
+
+[[lessons.quiz]]
+prompt = "AlphaFold DB differs from the experimental PDB because it stores:"
+explanation = "AlphaFold DB holds 200M+ predicted models annotated with pLDDT and PAE."
+options = [
+  { text = "predicted structures with per-residue confidence", correct = true },
+  { text = "only crystallography data" },
+  { text = "raw sequencing reads" },
+  { text = "relational schemas" },
+]
+
+[[lessons.quiz]]
+prompt = "The throughline of modern biological data management is that data is valuable when it is:"
+explanation = "FAIR identifiers, versioning, indexing and reproducible integration make data useful."
+options = [
+  { text = "findable, queryable, versioned and reproducibly combined", correct = true },
+  { text = "stored on a single laptop" },
+  { text = "never given an identifier" },
+  { text = "kept in fixed-width text only" },
+]

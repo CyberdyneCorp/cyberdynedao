@@ -1,0 +1,314 @@
+title = "Software Quality — Intermediate"
+description = "Standards and practice: the ISO/IEC 25010 product quality model, the SQuaRE framework and quality-in-use (effectiveness, productivity, safety, satisfaction), reviews/inspections/audits, the defect lifecycle and defect-removal efficiency, the reliability metrics that matter (MTBF, MTTR, availability), and a quality-scorecard lab."
+level = "Intermediate"
+
+[[lessons]]
+title = "The ISO/IEC 25010 product quality model"
+type = "text"
+duration = "10 min"
+body = "00-the-iso-iec-25010-product-quality-model.md"
+
+[[lessons]]
+title = "Quiz: The ISO/IEC 25010 product quality model"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the ISO/IEC 25010 product quality model provide?"
+explanation = "25010 defines eight characteristics, each with sub-characteristics."
+options = [
+  { text = "Eight top-level quality characteristics to evaluate software against", correct = true },
+  { text = "A programming language specification" },
+  { text = "A list of approved cloud providers" },
+  { text = "A single overall quality score formula" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of these is one of the eight ISO/IEC 25010 characteristics?"
+explanation = "Maintainability is one of the eight product-quality characteristics."
+options = [
+  { text = "Maintainability", correct = true },
+  { text = "Profitability" },
+  { text = "Marketability" },
+  { text = "Headcount" },
+]
+
+[[lessons.quiz]]
+prompt = "The 25010 product model describes quality of:"
+explanation = "Product quality is the artifact view; quality in use is outcomes."
+options = [
+  { text = "The software artifact itself", correct = true },
+  { text = "Only the user's real-world outcomes" },
+  { text = "The development team's morale" },
+  { text = "The sales pipeline" },
+]
+
+[[lessons]]
+title = "SQuaRE & quality in use"
+type = "text"
+duration = "9 min"
+body = "02-square-quality-in-use.md"
+
+[[lessons]]
+title = "Quiz: SQuaRE & quality in use"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the four quality-in-use characteristics in SQuaRE?"
+explanation = "Quality in use = effectiveness, productivity, safety, satisfaction."
+options = [
+  { text = "Effectiveness, productivity, safety, satisfaction", correct = true },
+  { text = "Speed, size, security, scalability" },
+  { text = "Cost, schedule, scope, staffing" },
+  { text = "Correctness, completeness, clarity, coverage" },
+]
+
+[[lessons.quiz]]
+prompt = "In quality in use, 'effectiveness' means:"
+explanation = "Effectiveness is about the user accurately achieving their goals."
+options = [
+  { text = "The user achieves their goals", correct = true },
+  { text = "The CPU usage is low" },
+  { text = "The code compiles quickly" },
+  { text = "The binary is small" },
+]
+
+[[lessons.quiz]]
+prompt = "How does quality in use differ from product quality?"
+explanation = "Quality in use is context- and outcome-oriented."
+options = [
+  { text = "It measures the outcomes of a user pursuing a goal in a real context, not the artifact's properties", correct = true },
+  { text = "It only measures lines of code" },
+  { text = "It ignores the user entirely" },
+  { text = "It is identical to product quality" },
+]
+
+[[lessons]]
+title = "Reviews, inspections & audits"
+type = "text"
+duration = "9 min"
+body = "04-reviews-inspections-audits.md"
+
+[[lessons]]
+title = "Quiz: Reviews, inspections & audits"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which is the MOST formal static quality technique, with defined roles and checklists?"
+explanation = "Inspections (Fagan) use roles, entry/exit criteria, and checklists."
+options = [
+  { text = "Inspection", correct = true },
+  { text = "Walkthrough" },
+  { text = "Coffee chat" },
+  { text = "Smoke test" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the primary purpose of an audit?"
+explanation = "An audit is an independent compliance check of process/standards."
+options = [
+  { text = "Independently check that the process and standards were actually followed", correct = true },
+  { text = "Run the unit-test suite" },
+  { text = "Measure CPU performance" },
+  { text = "Generate random test inputs" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are reviews and inspections high-ROI quality activities?"
+explanation = "Static techniques shift detection left, where defects cost less."
+options = [
+  { text = "They catch defects early, before code runs, where fixing is far cheaper", correct = true },
+  { text = "They replace the need for requirements" },
+  { text = "They only work after release" },
+  { text = "They eliminate the need to write code" },
+]
+
+[[lessons]]
+title = "Defect management & the defect lifecycle"
+type = "text"
+duration = "9 min"
+body = "06-defect-management-the-defect-lifecycle.md"
+
+[[lessons]]
+title = "Quiz: Defect management & the defect lifecycle"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the defect lifecycle, what happens when a retest of a 'Fixed' defect fails?"
+explanation = "A failed retest reopens the defect for more work."
+options = [
+  { text = "It is reopened and goes back into progress", correct = true },
+  { text = "It is automatically closed" },
+  { text = "It is deleted permanently" },
+  { text = "It becomes a new feature" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between severity and priority?"
+explanation = "A high-severity bug can be low priority, and vice versa."
+options = [
+  { text = "Severity is technical impact; priority is business urgency", correct = true },
+  { text = "Severity is business urgency; priority is technical impact" },
+  { text = "They always have the same value" },
+  { text = "Severity is the fix time; priority is the line number" },
+]
+
+[[lessons.quiz]]
+prompt = "Why track defects with consistent states, severity, and root cause?"
+explanation = "Structured defect data feeds metrics like DRE and reveals where defects enter the process."
+options = [
+  { text = "It turns bug-fixing into data that drives metrics and process improvement", correct = true },
+  { text = "To make the backlog look larger" },
+  { text = "To slow down developers" },
+  { text = "To avoid writing tests" },
+]
+
+[[lessons]]
+title = "Quality metrics that matter (MTBF, MTTR, availability, DRE)"
+type = "text"
+duration = "10 min"
+body = "08-quality-metrics-that-matter-mtbf-mttr-availability-dre.md"
+
+[[lessons]]
+title = "Quiz: Quality metrics that matter (MTBF, MTTR, availability, DRE)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is availability computed from MTBF and MTTR?"
+explanation = "Availability = MTBF / (MTBF + MTTR)."
+options = [
+  { text = "MTBF / (MTBF + MTTR)", correct = true },
+  { text = "MTTR / (MTBF + MTTR)" },
+  { text = "MTBF * MTTR" },
+  { text = "MTBF - MTTR" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Defect Removal Efficiency (DRE) measure?"
+explanation = "DRE = defects found before release / total defects found."
+options = [
+  { text = "The fraction of defects caught before release out of all defects", correct = true },
+  { text = "The average response latency" },
+  { text = "The number of lines of code" },
+  { text = "The time to compile" },
+]
+
+[[lessons.quiz]]
+prompt = "For a fixed MTBF, what raises availability the most?"
+explanation = "With MTBF fixed, smaller MTTR pushes availability toward 1."
+options = [
+  { text = "Reducing MTTR (recovering faster)", correct = true },
+  { text = "Increasing MTTR" },
+  { text = "Adding more lines of code" },
+  { text = "Lowering DRE" },
+]
+
+[[lessons]]
+title = "Lab: a quality scorecard (availability & DRE)"
+type = "code"
+duration = "13 min"
+body = "10-lab-a-quality-scorecard-availability-dre.md"
+
+[[lessons]]
+title = "Quiz: Lab: a quality scorecard (availability & DRE)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, MTTR is computed as:"
+explanation = "MTTR = total downtime / incidents."
+options = [
+  { text = "Downtime hours divided by the number of incidents", correct = true },
+  { text = "Operating hours divided by failures" },
+  { text = "Defects divided by KLOC" },
+  { text = "Incidents multiplied by downtime" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab, what range must availability fall within?"
+explanation = "Availability is a fraction in (0, 1); the lab asserts this."
+options = [
+  { text = "Strictly between 0 and 1", correct = true },
+  { text = "Any value above 1" },
+  { text = "Exactly 0" },
+  { text = "Between 1 and 100 with no upper bound" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab's letter-grade logic, what earns extra points?"
+explanation = "Points accrue as availability and DRE cross higher thresholds."
+options = [
+  { text = "Higher availability and higher DRE thresholds", correct = true },
+  { text = "More lines of code" },
+  { text = "A larger defect count" },
+  { text = "A longer MTTR" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The ISO/IEC 25010 product quality model consists of:"
+explanation = "25010 has eight product-quality characteristics."
+options = [
+  { text = "Eight quality characteristics", correct = true },
+  { text = "Five maturity levels" },
+  { text = "Four quality-in-use factors" },
+  { text = "Three levels of concern" },
+]
+
+[[lessons.quiz]]
+prompt = "Quality in use (SQuaRE) is made up of:"
+explanation = "Those four are the quality-in-use characteristics."
+options = [
+  { text = "Effectiveness, productivity, safety, satisfaction", correct = true },
+  { text = "Functionality, reliability, usability, portability" },
+  { text = "Plan, do, check, act" },
+  { text = "Initial, managed, defined, optimizing" },
+]
+
+[[lessons.quiz]]
+prompt = "Which static technique is an independent check that the process was followed?"
+explanation = "An audit independently verifies process/standards compliance."
+options = [
+  { text = "Audit", correct = true },
+  { text = "Walkthrough" },
+  { text = "Inspection" },
+  { text = "Technical review" },
+]
+
+[[lessons.quiz]]
+prompt = "Severity vs priority is best summarised as:"
+explanation = "They are independent axes of a defect."
+options = [
+  { text = "Severity = technical impact; priority = business urgency", correct = true },
+  { text = "Both mean the same thing" },
+  { text = "Severity = urgency; priority = impact" },
+  { text = "Severity = fix cost; priority = bug id" },
+]
+
+[[lessons.quiz]]
+prompt = "Availability equals:"
+explanation = "Availability = MTBF / (MTBF + MTTR)."
+options = [
+  { text = "MTBF / (MTBF + MTTR)", correct = true },
+  { text = "MTTR / MTBF" },
+  { text = "MTBF + MTTR" },
+  { text = "Defects / KLOC" },
+]
+
+[[lessons.quiz]]
+prompt = "A high Defect Removal Efficiency (DRE) means:"
+explanation = "High DRE = few escaped defects, a strong process signal."
+options = [
+  { text = "Most defects are caught before they reach users", correct = true },
+  { text = "Most defects escape to production" },
+  { text = "The system has low availability" },
+  { text = "MTTR is very high" },
+]

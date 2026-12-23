@@ -1,0 +1,467 @@
+title = "Process Design & Simulation"
+description = "Turning chemistry into a plant: flowsheets and P&IDs, steady-state and dynamic simulation in Aspen Plus, HYSYS and DWSIM, thermodynamic method selection, heat integration and pinch analysis, the link to process economics, and digital twins - with a worked example and a diagram in every lesson."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the core aim of process design and simulation?"
+explanation = "Design takes a reaction and defines the equipment, conditions, balances and economics of a full plant; the simulator is the tool."
+options = [
+  { text = "To improve a single reaction yield in the lab" },
+  { text = "To turn chemistry into a working plant - equipment, conditions, and balances - and prove it on a simulator before construction", correct = true },
+  { text = "To write the plant operating manual only" },
+  { text = "To market the final product" },
+]
+
+[[lessons.quiz]]
+prompt = "How is each content lesson structured in this course?"
+explanation = "Explain, show a worked example, draw the diagram, then check understanding with a quiz."
+options = [
+  { text = "A long theory dump with no examples" },
+  { text = "One idea explained directly, a concrete worked example (flowsheet, spec table, or calculation), and a diagram, then a short quiz", correct = true },
+  { text = "Only multiple-choice questions" },
+  { text = "A list of software download links" },
+]
+
+[[lessons]]
+title = "The process design workflow"
+type = "text"
+duration = "10 min"
+body = "02-the-process-design-workflow.md"
+
+[[lessons]]
+title = "Quiz: The process design workflow"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is it so important to get the early design phases right?"
+explanation = "Roughly 80 percent of lifetime cost is committed in concept and conceptual design; that is where simulation pays off most."
+options = [
+  { text = "Because software licences are cheaper early on" },
+  { text = "The earliest phases lock in most of the eventual cost while using little engineering effort - changes get far more expensive later", correct = true },
+  { text = "Because detailed design is optional" },
+  { text = "Because P&IDs are drawn first" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Block Flow Diagram (BFD) show?"
+explanation = "A BFD is the coarse map: reaction, separation, purification blocks and the streams; detail comes later in PFDs and P&IDs."
+options = [
+  { text = "Every valve, instrument and pipe spec" },
+  { text = "The major process sections as a few boxes with the streams between them - the highest-level view", correct = true },
+  { text = "The detailed control logic" },
+  { text = "The plant's financial statements" },
+]
+
+[[lessons.quiz]]
+prompt = "In Douglas' hierarchy, why decide the outer levels (batch/continuous, input-output) before the inner ones (separations, heat integration)?"
+explanation = "The hierarchy is outer-to-inner: each level's choice bounds the options available at the next."
+options = [
+  { text = "Because inner levels are unimportant" },
+  { text = "Outer decisions constrain everything inside them, so settling them first avoids reworking the inner structure", correct = true },
+  { text = "Because heat integration is always done first" },
+  { text = "Because the simulator requires that order" },
+]
+
+[[lessons]]
+title = "Process flowsheets and P&IDs"
+type = "text"
+duration = "10 min"
+body = "04-process-flowsheets-and-p-ids.md"
+
+[[lessons]]
+title = "Quiz: Process flowsheets and P&IDs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes a P&ID from a PFD?"
+explanation = "PFD = what the process does (with a stream table); P&ID = how it is plumbed, measured and controlled - the construction and HAZOP master."
+options = [
+  { text = "The P&ID has fewer details than the PFD" },
+  { text = "The P&ID adds everything needed to build and operate - every pipe, valve, instrument and control loop - while the PFD shows main equipment, major streams and conditions", correct = true },
+  { text = "They are the same drawing with different titles" },
+  { text = "The PFD shows the control system, the P&ID does not" },
+]
+
+[[lessons.quiz]]
+prompt = "In the ISA-5.1 tag TIC-101, what does the tag tell you?"
+explanation = "First letter is the measured variable (T), following letters the function (Indicating Controller), number is the loop."
+options = [
+  { text = "Tank Inlet Connection number 101" },
+  { text = "A Temperature Indicating Controller on loop 101 - variable T, functions Indicate and Control", correct = true },
+  { text = "Total Instrument Count of 101" },
+  { text = "A pressure relief valve" },
+]
+
+[[lessons.quiz]]
+prompt = "What information does a PFD's stream table carry?"
+explanation = "The stream table quantifies each PFD stream - the numeric backbone of the mass and energy balance."
+options = [
+  { text = "Valve part numbers and pipe schedules" },
+  { text = "For each numbered stream: flow rate, temperature, pressure and composition", correct = true },
+  { text = "The wiring diagram of the control room" },
+  { text = "The plant's maintenance schedule" },
+]
+
+[[lessons]]
+title = "Steady-state process simulation (Aspen Plus, HYSYS, DWSIM)"
+type = "text"
+duration = "11 min"
+body = "06-steady-state-process-simulation-aspen-plus-hysys-dwsim.md"
+
+[[lessons]]
+title = "Quiz: Steady-state process simulation (Aspen Plus, HYSYS, DWSIM)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a steady-state process simulator compute?"
+explanation = "Steady state assumes nothing changes with time; the solver closes all balances and phase equilibria at once. (Time behaviour is dynamic simulation.)"
+options = [
+  { text = "How the plant behaves second-by-second during a startup" },
+  { text = "The time-invariant solution of the flowsheet - mass, energy and phase-equilibrium balances over connected unit-operation blocks", correct = true },
+  { text = "Only the piping layout" },
+  { text = "The plant's financial accounts" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a sequential-modular solver handle a recycle stream?"
+explanation = "Tear-and-iterate: block-by-block in flow order, updating the torn stream until inputs and outputs match."
+options = [
+  { text = "It ignores the recycle" },
+  { text = "It tears the recycle, guesses that stream, marches through the blocks, and iterates the guess until the loop converges", correct = true },
+  { text = "It requires the user to solve it by hand" },
+  { text = "It deletes the recycle to simplify" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about the tools is correct?"
+explanation = "Aspen Plus for chemicals, HYSYS for oil/gas/refining, DWSIM free and open-source - all share the block-and-stream model."
+options = [
+  { text = "DWSIM is a paid tool with no unit operations" },
+  { text = "DWSIM is a free, open-source simulator with the same core concepts (unit ops, streams, property packages), good for learning; HYSYS is strong in oil and gas", correct = true },
+  { text = "HYSYS cannot handle hydrocarbons" },
+  { text = "Aspen Plus has no recycle handling" },
+]
+
+[[lessons]]
+title = "Thermodynamic method selection"
+type = "text"
+duration = "11 min"
+body = "08-thermodynamic-method-selection.md"
+
+[[lessons]]
+title = "Quiz: Thermodynamic method selection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is the thermodynamic method the most important choice in a simulation?"
+explanation = "The property method decides what boils and dissolves; a converged run on wrong thermodynamics is still wrong."
+options = [
+  { text = "It changes the colour of the flowsheet" },
+  { text = "It sets phase equilibrium (K-values) and enthalpies, so a wrong method makes every downstream result wrong even though the solver converges", correct = true },
+  { text = "It only affects the report formatting" },
+  { text = "It has no effect on distillation columns" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method family suits non-polar hydrocarbons and gases at high pressure?"
+explanation = "EOS methods (PR, SRK) handle vapor and liquid together and excel for non-polar systems and high pressure."
+options = [
+  { text = "Activity-coefficient models like NRTL" },
+  { text = "Equation-of-state methods such as Peng-Robinson or SRK", correct = true },
+  { text = "Electrolyte NRTL" },
+  { text = "Ideal gas only, always" },
+]
+
+[[lessons.quiz]]
+prompt = "A mixture of water and ethanol that forms an azeotrope should be modelled with…"
+explanation = "Strongly non-ideal polar liquids and azeotropes need activity models with good binary interaction parameters."
+options = [
+  { text = "Peng-Robinson alone, because it is simplest" },
+  { text = "an activity-coefficient model (NRTL or UNIQUAC) with binary parameters regressed to VLE data", correct = true },
+  { text = "no property method at all" },
+  { text = "an ideal solution assumption" },
+]
+
+[[lessons]]
+title = "Heat integration and pinch analysis"
+type = "text"
+duration = "11 min"
+body = "10-heat-integration-and-pinch-analysis.md"
+
+[[lessons]]
+title = "Quiz: Heat integration and pinch analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the 'pinch' in pinch analysis?"
+explanation = "Slide the composite curves to delta-T-min; the closest point is the pinch, and it sets the minimum hot and cold utilities."
+options = [
+  { text = "The hottest stream in the plant" },
+  { text = "The point of closest approach between the hot and cold composite curves - set by delta-T-min - which fixes the minimum utility targets", correct = true },
+  { text = "A type of valve" },
+  { text = "The largest heat exchanger" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is one of the golden rules of pinch design?"
+explanation = "No cross-pinch heat, no hot utility below, no cold utility above - each violation adds avoidable utility cost."
+options = [
+  { text = "Always transfer heat across the pinch" },
+  { text = "Do not transfer heat across the pinch - doing so forces both extra hot and extra cold utility", correct = true },
+  { text = "Use hot utility below the pinch freely" },
+  { text = "Ignore delta-T-min entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the trade-off in choosing a smaller delta-T-min?"
+explanation = "A tighter approach recovers more heat (less utility) but demands more area (more capital) - the classic pinch trade-off."
+options = [
+  { text = "It has no effect on cost" },
+  { text = "Smaller delta-T-min lowers utility use but needs larger, more expensive heat exchangers - an energy-versus-capital trade", correct = true },
+  { text = "It always reduces both utilities and exchanger size" },
+  { text = "It only changes the drawing, not the cost" },
+]
+
+[[lessons]]
+title = "Linking design to process economics"
+type = "text"
+duration = "11 min"
+body = "12-linking-design-to-process-economics.md"
+
+[[lessons]]
+title = "Quiz: Linking design to process economics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the 'six-tenths rule' describe?"
+explanation = "Cost_2 = Cost_1 * (Size_2/Size_1)^0.6; bigger single units are cheaper per unit of capacity."
+options = [
+  { text = "Six-tenths of a plant must be built first" },
+  { text = "Equipment cost scales with size to about the 0.6 power, so doubling capacity costs far less than double - economy of scale", correct = true },
+  { text = "Sixty percent of streams are recycled" },
+  { text = "The discount rate is always 0.6" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between CAPEX and OPEX?"
+explanation = "CAPEX builds it (multiplied up by Lang factors); OPEX runs it - both feed into NPV over the plant life."
+options = [
+  { text = "They are the same, measured in different currencies" },
+  { text = "CAPEX is the one-time cost to build the plant; OPEX is the recurring cost to run it (feed, utilities, labour, maintenance)", correct = true },
+  { text = "CAPEX is only labour; OPEX is only equipment" },
+  { text = "OPEX is paid once, CAPEX every year" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use NPV or payback rather than judging a design by equipment size alone?"
+explanation = "NPV/payback weigh capital against operating cash flows over the plant life; size alone hides the CAPEX-OPEX trade."
+options = [
+  { text = "Because size cannot be measured" },
+  { text = "Because profitability combines CAPEX and OPEX over time with the time value of money - a bigger unit can still be the more profitable choice", correct = true },
+  { text = "Because NPV ignores operating cost" },
+  { text = "Because payback is the same as CAPEX" },
+]
+
+[[lessons]]
+title = "Dynamic simulation"
+type = "text"
+duration = "11 min"
+body = "14-dynamic-simulation.md"
+
+[[lessons]]
+title = "Quiz: Dynamic simulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a dynamic simulation differ from a steady-state one?"
+explanation = "Accumulation = In - Out + Generation - Consumption; steady state is the special case where every d/dt = 0."
+options = [
+  { text = "It uses different chemistry" },
+  { text = "It keeps the accumulation (d/dt) terms and integrates over time, so results are trajectories rather than single steady values", correct = true },
+  { text = "It cannot model reactors" },
+  { text = "It ignores mass balances" },
+]
+
+[[lessons.quiz]]
+prompt = "Which task genuinely requires a dynamic model?"
+explanation = "Control tuning, startup/shutdown, and safety transients are time-dependent - only a dynamic model shows them."
+options = [
+  { text = "Closing a single steady mass balance" },
+  { text = "Designing and tuning control loops, and studying startup, disturbances or a cooling-failure transient", correct = true },
+  { text = "Reading a stream table" },
+  { text = "Choosing a property method" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do equipment holdup and vessel volume matter in dynamics but not in steady state?"
+explanation = "Holdup, volume and thermal inertia govern the trajectory; steady state only reports the endpoint."
+options = [
+  { text = "They never matter" },
+  { text = "They set the time constants - how fast and smoothly the plant moves between states - which steady state, having no time, cannot capture", correct = true },
+  { text = "They only affect the drawing" },
+  { text = "They change the chemistry of the reaction" },
+]
+
+[[lessons]]
+title = "Digital twins of processes"
+type = "text"
+duration = "11 min"
+body = "16-digital-twins-of-processes.md"
+
+[[lessons]]
+title = "Quiz: Digital twins of processes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes a digital twin from an ordinary design simulation?"
+explanation = "Design simulation models a plant that might exist; a twin mirrors the plant that does exist, in real time."
+options = [
+  { text = "A twin uses no thermodynamics" },
+  { text = "A twin runs alongside an existing plant, continuously fed with live sensor data and reconciled to mirror the real operating state", correct = true },
+  { text = "A twin is only a drawing" },
+  { text = "A twin cannot be updated" },
+]
+
+[[lessons.quiz]]
+prompt = "What separates a digital 'shadow' from a true digital 'twin'?"
+explanation = "Model = static; shadow = one-way data in; twin = two-way feedback - that returning loop is the defining feature."
+options = [
+  { text = "Nothing, the terms are identical" },
+  { text = "A shadow has data flowing one way (plant into model); a true twin closes the loop with model-driven decisions flowing back to the plant", correct = true },
+  { text = "A shadow needs no sensors" },
+  { text = "A twin never uses plant data" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a digital twin perform data reconciliation?"
+explanation = "Reconciliation forces noisy measurements to obey conservation laws, giving a trustworthy state for monitoring and optimization."
+options = [
+  { text = "To delete the sensor readings" },
+  { text = "Because raw measurements carry error; reconciling them against the mass and energy balances yields one consistent, corrected picture of the plant", correct = true },
+  { text = "To slow the model down" },
+  { text = "Because balances are optional" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "Why does the early, conceptual phase of process design deserve the most care?"
+explanation = "Roughly 80 percent of cost is locked in early; cheap changes on the computer, ruinous changes on built steel."
+options = [
+  { text = "Because it is the most fun" },
+  { text = "It commits most of the plant's lifetime cost while using little effort - and a simulator lets you try structures cheaply there", correct = true },
+  { text = "Because detailed design is skipped" },
+  { text = "Because P&IDs are drawn first" },
+]
+
+[[lessons.quiz]]
+prompt = "A P&ID differs from a PFD because it…"
+explanation = "PFD = what the process does with a stream table; P&ID = how it is plumbed, measured and controlled."
+options = [
+  { text = "shows less detail" },
+  { text = "adds every pipe, valve, instrument and control loop needed to build and operate the plant - the construction and HAZOP master", correct = true },
+  { text = "omits the equipment" },
+  { text = "shows only economics" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a steady-state simulator do with a recycle stream?"
+explanation = "Sequential-modular solvers tear-and-iterate recycles to convergence."
+options = [
+  { text = "Deletes it" },
+  { text = "Tears it, guesses the stream, marches through the blocks and iterates until the loop converges", correct = true },
+  { text = "Solves it only by hand" },
+  { text = "Ignores mass balance on it" },
+]
+
+[[lessons.quiz]]
+prompt = "For a high-pressure natural-gas (non-polar) system, the best property method family is…"
+explanation = "EOS methods handle non-polar vapor and liquid at high pressure; activity models are for polar, non-ideal liquids."
+options = [
+  { text = "activity-coefficient models like NRTL" },
+  { text = "an equation of state such as Peng-Robinson or SRK", correct = true },
+  { text = "electrolyte NRTL" },
+  { text = "no method at all" },
+]
+
+[[lessons.quiz]]
+prompt = "In pinch analysis, what does the pinch point fix before any exchanger is drawn?"
+explanation = "Composite curves at delta-T-min give the pinch and the utility targets; then you design a network that never crosses the pinch."
+options = [
+  { text = "The plant's revenue" },
+  { text = "The minimum hot and cold utility targets - the least energy the process can possibly need", correct = true },
+  { text = "The number of pumps" },
+  { text = "The control loop tuning" },
+]
+
+[[lessons.quiz]]
+prompt = "Which golden rule keeps a heat-exchanger network at its energy target?"
+explanation = "Cross-pinch heat transfer forces extra hot AND cold utility - pure waste."
+options = [
+  { text = "Transfer as much heat across the pinch as possible" },
+  { text = "Never transfer heat across the pinch", correct = true },
+  { text = "Use hot utility below the pinch" },
+  { text = "Ignore delta-T-min" },
+]
+
+[[lessons.quiz]]
+prompt = "By the six-tenths rule, doubling equipment capacity roughly…"
+explanation = "Cost scales with size^0.6, so 2^0.6 is about 1.5 - bigger units are cheaper per unit of capacity."
+options = [
+  { text = "doubles the cost" },
+  { text = "raises the cost by about 50 percent, not 100 percent - economy of scale", correct = true },
+  { text = "halves the cost" },
+  { text = "leaves cost unchanged" },
+]
+
+[[lessons.quiz]]
+prompt = "What fundamentally separates a dynamic simulation from a steady-state one?"
+explanation = "Dynamics show the trajectory (startup, disturbances, control); steady state shows only the destination."
+options = [
+  { text = "Different chemistry" },
+  { text = "The dynamic model keeps the accumulation (d/dt) terms and integrates over time; steady state sets every d/dt to zero", correct = true },
+  { text = "Dynamics cannot model reactors" },
+  { text = "Steady state uses no property method" },
+]
+
+[[lessons.quiz]]
+prompt = "A digital twin is best described as…"
+explanation = "Twin = data-fed, reconciled, two-way model of the real plant - often coupled with machine learning."
+options = [
+  { text = "a static drawing of a proposed plant" },
+  { text = "a live model of an existing plant, fed with real sensor data, reconciled to the balances, closing the loop back to operations", correct = true },
+  { text = "a spreadsheet of costs" },
+  { text = "a control valve" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a digital twin reconcile its incoming sensor data?"
+explanation = "Reconciliation forces noisy readings to obey conservation, giving a reliable state for monitoring, soft sensors and optimization."
+options = [
+  { text = "To discard the data" },
+  { text = "Because measurements carry error; reconciling them against mass and energy balances yields one consistent, trustworthy plant state", correct = true },
+  { text = "To make the model run slower" },
+  { text = "Because balances do not apply to real plants" },
+]

@@ -1,0 +1,273 @@
+title = "Deep Learning for Biology — Advanced"
+description = "The state of the art applied to biology: graph neural networks for molecules and interaction networks, protein and nucleotide language models, structure prediction with AlphaFold, generative models for molecular design, and the practicalities of training, evaluating and trusting these models. Interactive plots and architecture diagrams throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "Graph neural networks for molecules"
+type = "text"
+duration = "13 min"
+body = "00-graph-neural-networks-for-molecules.md"
+
+[[lessons]]
+title = "Quiz: Graph neural networks for molecules"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a GNN update a node's representation?"
+explanation = "Message passing aggregates neighbour information each round."
+options = [
+  { text = "By aggregating messages from its neighbours", correct = true },
+  { text = "By sorting all nodes alphabetically" },
+  { text = "By ignoring the graph structure" },
+  { text = "By a single global average only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is permutation invariance important for molecular GNNs?"
+explanation = "A molecule's identity is independent of atom indexing."
+options = [
+  { text = "Predictions should not depend on arbitrary atom ordering", correct = true },
+  { text = "It speeds up the optimiser" },
+  { text = "It removes the need for edges" },
+  { text = "It converts the graph to a sequence" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem arises from stacking too many message-passing layers?"
+explanation = "Deep GNNs can make all nodes look alike."
+options = [
+  { text = "Over-smoothing, where node representations converge", correct = true },
+  { text = "The graph loses all its edges" },
+  { text = "The atoms double in number" },
+  { text = "The model becomes linear" },
+]
+
+[[lessons]]
+title = "Protein language models"
+type = "text"
+duration = "13 min"
+body = "02-protein-language-models.md"
+
+[[lessons]]
+title = "Quiz: Protein language models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What self-supervised objective trains a protein language model?"
+explanation = "Residues are masked and predicted from context."
+options = [
+  { text = "Masked language modelling of residues", correct = true },
+  { text = "Predicting the next pixel" },
+  { text = "Clustering with k-means" },
+  { text = "Manual labelling of every residue" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a real protein language model?"
+explanation = "ESM-2 is a transformer-based protein language model."
+options = [
+  { text = "ESM-2", correct = true },
+  { text = "BLASTn" },
+  { text = "Clustal Omega" },
+  { text = "Bowtie2" },
+]
+
+[[lessons.quiz]]
+prompt = "What empirical trend do protein language models show with scale?"
+explanation = "They follow NLP-like scaling laws with diminishing returns."
+options = [
+  { text = "Capability improves roughly log-linearly with size and data", correct = true },
+  { text = "Performance is independent of model size" },
+  { text = "Larger models always perform worse" },
+  { text = "They require no data" },
+]
+
+[[lessons]]
+title = "Structure prediction with AlphaFold"
+type = "text"
+duration = "13 min"
+body = "04-structure-prediction-with-alphafold.md"
+
+[[lessons]]
+title = "Quiz: Structure prediction with AlphaFold"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What evolutionary information does AlphaFold exploit?"
+explanation = "Co-evolving residues signal spatial contacts."
+options = [
+  { text = "Co-variation in a multiple sequence alignment", correct = true },
+  { text = "The melting temperature of the protein" },
+  { text = "The organism's body weight" },
+  { text = "The sequencing machine model" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the AlphaFold pLDDT score measure?"
+explanation = "pLDDT (0-100) rates confidence; low values often flag disorder."
+options = [
+  { text = "Per-residue confidence in the predicted structure", correct = true },
+  { text = "The total number of atoms" },
+  { text = "The expression level of the gene" },
+  { text = "The learning rate used" },
+]
+
+[[lessons.quiz]]
+prompt = "Which component reasons jointly over the MSA and residue pairs?"
+explanation = "The Evoformer is AlphaFold2's central attention module."
+options = [
+  { text = "The Evoformer", correct = true },
+  { text = "A pooling layer" },
+  { text = "A k-nearest-neighbour search" },
+  { text = "A random forest" },
+]
+
+[[lessons]]
+title = "Generative models for molecular design"
+type = "text"
+duration = "13 min"
+body = "06-generative-models-for-molecular-design.md"
+
+[[lessons]]
+title = "Quiz: Generative models for molecular design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a diffusion model generate samples?"
+explanation = "Diffusion learns to reverse a noising process step by step."
+options = [
+  { text = "By iteratively denoising from random noise", correct = true },
+  { text = "By memorising the training set exactly" },
+  { text = "By a single linear projection" },
+  { text = "By sorting atoms by mass" },
+]
+
+[[lessons.quiz]]
+prompt = "What does ProteinMPNN do?"
+explanation = "ProteinMPNN performs inverse folding (sequence design)."
+options = [
+  { text = "Designs sequences that fold to a target backbone", correct = true },
+  { text = "Aligns two genomes" },
+  { text = "Counts sequencing reads" },
+  { text = "Measures gene expression" },
+]
+
+[[lessons.quiz]]
+prompt = "Why pair a generative model with a property predictor?"
+explanation = "Scoring guides sampling toward valid, high-affinity candidates."
+options = [
+  { text = "To enable goal-directed design toward desired properties", correct = true },
+  { text = "To remove the need for any training" },
+  { text = "To increase the learning rate" },
+  { text = "To convert proteins into DNA" },
+]
+
+[[lessons]]
+title = "Training, evaluation and trust in biological models"
+type = "text"
+duration = "12 min"
+body = "08-training-evaluation-and-trust-in-biological-models.md"
+
+[[lessons]]
+title = "Quiz: Training, evaluation and trust in biological models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is data leakage in a biological model?"
+explanation = "Similarity across splits inflates reported performance."
+options = [
+  { text = "Highly similar sequences appear in both train and test", correct = true },
+  { text = "Using too small a learning rate" },
+  { text = "Having too many GPUs" },
+  { text = "Storing data in a database" },
+]
+
+[[lessons.quiz]]
+prompt = "Which metric is appropriate for imbalanced classification?"
+explanation = "AUPRC is informative when positives are rare."
+options = [
+  { text = "AUPRC (area under precision-recall curve)", correct = true },
+  { text = "Raw accuracy alone" },
+  { text = "Sequence length" },
+  { text = "The number of epochs" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does calibration matter clinically?"
+explanation = "Clinicians may act on the probability, so it must be honest."
+options = [
+  { text = "Stated probabilities should match observed frequencies", correct = true },
+  { text = "It makes training faster" },
+  { text = "It removes the validation set" },
+  { text = "It reduces the number of layers" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the central operation of a graph neural network?"
+explanation = "GNNs aggregate neighbour messages to update nodes."
+options = [
+  { text = "Message passing between neighbouring nodes", correct = true },
+  { text = "Sliding convolution over pixels" },
+  { text = "Recurrent updates over time only" },
+  { text = "Global softmax over the dataset" },
+]
+
+[[lessons.quiz]]
+prompt = "Protein language models are trained mainly by:"
+explanation = "Masked language modelling needs no manual labels."
+options = [
+  { text = "Self-supervised masked residue prediction", correct = true },
+  { text = "Supervised labels for every protein function" },
+  { text = "Reinforcement learning from human feedback only" },
+  { text = "Hand-written rules" },
+]
+
+[[lessons.quiz]]
+prompt = "AlphaFold2's accuracy depends strongly on:"
+explanation = "More homologues give stronger co-evolution signal, up to saturation."
+options = [
+  { text = "The depth of the multiple sequence alignment", correct = true },
+  { text = "The color of the protein" },
+  { text = "The day of the week" },
+  { text = "The size of the lab" },
+]
+
+[[lessons.quiz]]
+prompt = "Diffusion models for protein design (e.g. RFdiffusion) work by:"
+explanation = "They denoise from random noise into valid backbones."
+options = [
+  { text = "Reversing a noising process to generate structures", correct = true },
+  { text = "Aligning sequences with dynamic programming" },
+  { text = "Counting k-mers" },
+  { text = "Running PCR in silico" },
+]
+
+[[lessons.quiz]]
+prompt = "To avoid leakage when splitting protein data, you should:"
+explanation = "Cluster-aware splits prevent near-duplicate leakage."
+options = [
+  { text = "Cluster by sequence identity and split between clusters", correct = true },
+  { text = "Split rows uniformly at random" },
+  { text = "Put every sequence in both train and test" },
+  { text = "Sort by length and take the first half" },
+]
+
+[[lessons.quiz]]
+prompt = "A well-calibrated model has a calibration curve that:"
+explanation = "Predicted probabilities should match observed frequencies."
+options = [
+  { text = "Lies close to the diagonal (predicted = observed)", correct = true },
+  { text = "Is flat at zero" },
+  { text = "Rises then crashes to zero" },
+  { text = "Is vertical" },
+]

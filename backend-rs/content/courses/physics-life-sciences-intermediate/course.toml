@@ -1,0 +1,314 @@
+title = "Physics for Life Sciences — Intermediate"
+description = "The quantitative core: thermodynamics and free energy of biomolecules, the diffusion equation and transport across membranes, enzyme kinetics, and the electrical physics of nerve and muscle from Nernst to Hodgkin-Huxley."
+level = "Intermediate"
+
+[[lessons]]
+title = "Thermodynamics and free energy in cells"
+type = "text"
+duration = "12 min"
+body = "00-thermodynamics-and-free-energy-in-cells.md"
+
+[[lessons]]
+title = "Quiz: Thermodynamics and free energy in cells"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A chemical process is spontaneous (proceeds forward) when:"
+explanation = "Spontaneity is governed by the sign of the Gibbs free energy change."
+options = [
+  { text = "delta G < 0", correct = true },
+  { text = "delta G > 0" },
+  { text = "delta H = 0" },
+  { text = "delta S = 0" },
+]
+
+[[lessons.quiz]]
+prompt = "How do cells drive an endergonic reaction forward?"
+explanation = "Coupling an unfavorable reaction to ATP hydrolysis makes the combined delta G negative."
+options = [
+  { text = "By coupling it to ATP hydrolysis so the total delta G is negative", correct = true },
+  { text = "By violating the second law of thermodynamics" },
+  { text = "By lowering the temperature to zero" },
+  { text = "By removing all enzymes" },
+]
+
+[[lessons.quiz]]
+prompt = "At equilibrium, the standard free energy relates to K_eq by:"
+explanation = "At equilibrium delta G = 0, giving delta G-standard = -RT ln K_eq."
+options = [
+  { text = "delta G-standard = -R*T*ln(K_eq)", correct = true },
+  { text = "delta G-standard = R*T*K_eq" },
+  { text = "delta G-standard = K_eq / RT" },
+  { text = "delta G-standard = 0 always" },
+]
+
+[[lessons]]
+title = "Diffusion and random walks"
+type = "text"
+duration = "12 min"
+body = "02-diffusion-and-random-walks.md"
+
+[[lessons]]
+title = "Quiz: Diffusion and random walks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Fick's first law states the diffusive flux is proportional to:"
+explanation = "J = -D dC/dx: flux flows down the concentration gradient."
+options = [
+  { text = "The negative concentration gradient", correct = true },
+  { text = "The concentration itself" },
+  { text = "Time" },
+  { text = "The square of concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "In a random walk, the mean-square displacement grows with time as:"
+explanation = "RMS displacement grows as sqrt(t), so mean-square displacement is linear in t."
+options = [
+  { text = "Linearly: <x^2> = 2*D*t", correct = true },
+  { text = "Quadratically with time" },
+  { text = "Independently of time" },
+  { text = "Exponentially with time" },
+]
+
+[[lessons.quiz]]
+prompt = "The Stokes-Einstein relation says the diffusion coefficient D is:"
+explanation = "D = kB*T/(6*pi*eta*r): smaller radius and lower viscosity give faster diffusion."
+options = [
+  { text = "Larger for smaller molecules in less viscous fluid", correct = true },
+  { text = "Independent of molecule size" },
+  { text = "Larger for larger molecules" },
+  { text = "Zero at body temperature" },
+]
+
+[[lessons]]
+title = "Membranes, osmosis and transport"
+type = "text"
+duration = "12 min"
+body = "04-membranes-osmosis-and-transport.md"
+
+[[lessons]]
+title = "Quiz: Membranes, osmosis and transport"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Osmotic pressure of a dilute solution is given (van 't Hoff) by:"
+explanation = "Osmotic pressure rises with the concentration of dissolved particles."
+options = [
+  { text = "Pi = i*c*R*T", correct = true },
+  { text = "Pi = c/RT" },
+  { text = "Pi = R*T/c" },
+  { text = "Pi = i + c + RT" },
+]
+
+[[lessons.quiz]]
+prompt = "The Na+/K+-ATPase is an example of which type of transport?"
+explanation = "It pumps ions against their gradients at the cost of ATP: 3 Na+ out, 2 K+ in."
+options = [
+  { text = "Active transport (ATP-driven, uphill)", correct = true },
+  { text = "Simple diffusion" },
+  { text = "Facilitated diffusion" },
+  { text = "Osmosis" },
+]
+
+[[lessons.quiz]]
+prompt = "A cell placed in a hypotonic solution will:"
+explanation = "Water moves into the cell down its chemical potential, swelling it."
+options = [
+  { text = "Swell as water enters", correct = true },
+  { text = "Shrink as water leaves" },
+  { text = "Stay exactly the same" },
+  { text = "Lose all its ions instantly" },
+]
+
+[[lessons]]
+title = "Enzyme kinetics: Michaelis-Menten"
+type = "text"
+duration = "12 min"
+body = "06-enzyme-kinetics-michaelis-menten.md"
+
+[[lessons]]
+title = "Quiz: Enzyme kinetics: Michaelis-Menten"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Michaelis-Menten equation, K_m is:"
+explanation = "K_m is [S] at which v = Vmax/2, an apparent affinity measure."
+options = [
+  { text = "The substrate concentration giving half-maximal rate", correct = true },
+  { text = "The maximum reaction velocity" },
+  { text = "The total enzyme concentration" },
+  { text = "The catalytic turnover number" },
+]
+
+[[lessons.quiz]]
+prompt = "At very high substrate concentration, the reaction rate:"
+explanation = "When all enzyme is occupied, rate saturates at Vmax = k_cat*[E]0."
+options = [
+  { text = "Plateaus at Vmax because enzymes are saturated", correct = true },
+  { text = "Increases without bound" },
+  { text = "Drops to zero" },
+  { text = "Becomes negative" },
+]
+
+[[lessons.quiz]]
+prompt = "The specificity constant gauging catalytic efficiency is:"
+explanation = "k_cat/K_m measures how efficiently an enzyme converts substrate at low [S]."
+options = [
+  { text = "k_cat / K_m", correct = true },
+  { text = "K_m / k_cat" },
+  { text = "Vmax * K_m" },
+  { text = "k_cat * Vmax" },
+]
+
+[[lessons]]
+title = "Bioelectricity: Nernst and membrane potentials"
+type = "text"
+duration = "12 min"
+body = "08-bioelectricity-nernst-and-membrane-potentials.md"
+
+[[lessons]]
+title = "Quiz: Bioelectricity: Nernst and membrane potentials"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Nernst equation gives the equilibrium potential of an ion from:"
+explanation = "E = (RT/zF) ln([out]/[in]) sets the equilibrium voltage for that ion."
+options = [
+  { text = "The log of its outside/inside concentration ratio", correct = true },
+  { text = "The membrane thickness only" },
+  { text = "The total ATP concentration" },
+  { text = "The cell volume" },
+]
+
+[[lessons.quiz]]
+prompt = "When several ions are permeant, the resting potential is best given by:"
+explanation = "GHK weights each ion by its permeability, dominated by the most permeant ion."
+options = [
+  { text = "The Goldman-Hodgkin-Katz equation weighting permeabilities", correct = true },
+  { text = "The Nernst equation for Na+ alone" },
+  { text = "Ohm's law" },
+  { text = "The ideal gas law" },
+]
+
+[[lessons.quiz]]
+prompt = "The membrane time constant tau = R_m*C_m for a typical cell is about:"
+explanation = "The RC product of the membrane is on the order of milliseconds."
+options = [
+  { text = "A few milliseconds", correct = true },
+  { text = "A few seconds" },
+  { text = "A few microseconds" },
+  { text = "A few minutes" },
+]
+
+[[lessons]]
+title = "The action potential and Hodgkin-Huxley"
+type = "text"
+duration = "12 min"
+body = "10-the-action-potential-and-hodgkin-huxley.md"
+
+[[lessons]]
+title = "Quiz: The action potential and Hodgkin-Huxley"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Hodgkin-Huxley model, the upstroke of the action potential is driven by:"
+explanation = "Voltage-gated Na+ channels open, depolarizing the membrane in a positive-feedback upstroke."
+options = [
+  { text = "Regenerative Na+ influx through voltage-gated channels", correct = true },
+  { text = "K+ efflux" },
+  { text = "Cl- influx" },
+  { text = "ATP synthesis" },
+]
+
+[[lessons.quiz]]
+prompt = "The action potential is described as 'all-or-none' because:"
+explanation = "The neuron is excitable: subthreshold does nothing, suprathreshold gives a full spike."
+options = [
+  { text = "Above threshold a full spike fires regardless of stimulus size", correct = true },
+  { text = "It happens only once per cell" },
+  { text = "It requires no ions" },
+  { text = "It is purely passive" },
+]
+
+[[lessons.quiz]]
+prompt = "Repolarization in the Hodgkin-Huxley model results from:"
+explanation = "K+ channels open with delay while Na+ channels inactivate, restoring rest."
+options = [
+  { text = "Delayed K+ efflux plus Na+ channel inactivation", correct = true },
+  { text = "More Na+ entering" },
+  { text = "The pump alone" },
+  { text = "Capacitor breakdown" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Cells make unfavorable reactions proceed by:"
+explanation = "Energetic coupling makes the combined delta G negative."
+options = [
+  { text = "Coupling them to ATP hydrolysis", correct = true },
+  { text = "Cooling the cytoplasm" },
+  { text = "Raising the activation barrier" },
+  { text = "Removing all substrate" },
+]
+
+[[lessons.quiz]]
+prompt = "Diffusion is effective over cellular distances but not whole organisms because:"
+explanation = "L^2/D grows fast, so large organisms need bulk transport."
+options = [
+  { text = "Time to diffuse scales as distance squared over D", correct = true },
+  { text = "Diffusion needs sunlight" },
+  { text = "Diffusion only moves charged particles" },
+  { text = "Diffusion stops above 37 C" },
+]
+
+[[lessons.quiz]]
+prompt = "K_m in Michaelis-Menten kinetics corresponds to:"
+explanation = "K_m is the substrate level giving v = Vmax/2."
+options = [
+  { text = "[S] at half-maximal velocity", correct = true },
+  { text = "The maximum velocity" },
+  { text = "Enzyme concentration" },
+  { text = "The turnover number" },
+]
+
+[[lessons.quiz]]
+prompt = "The Nernst potential depends on ion concentrations through a:"
+explanation = "E = (RT/zF) ln([out]/[in])."
+options = [
+  { text = "Logarithmic function of the concentration ratio", correct = true },
+  { text = "Linear function" },
+  { text = "Quadratic function" },
+  { text = "Constant independent of ratio" },
+]
+
+[[lessons.quiz]]
+prompt = "Active transport differs from facilitated diffusion in that it:"
+explanation = "Active transport pumps against the gradient at energetic cost."
+options = [
+  { text = "Moves solutes uphill using energy such as ATP", correct = true },
+  { text = "Never saturates" },
+  { text = "Requires no proteins" },
+  { text = "Only moves water" },
+]
+
+[[lessons.quiz]]
+prompt = "The all-or-none action potential upstroke is caused by:"
+explanation = "Regenerative Na+ influx produces the rapid depolarizing spike."
+options = [
+  { text = "Voltage-gated Na+ channel opening (positive feedback)", correct = true },
+  { text = "K+ leaving the cell" },
+  { text = "The Na+/K+ pump" },
+  { text = "Membrane capacitance discharging passively" },
+]

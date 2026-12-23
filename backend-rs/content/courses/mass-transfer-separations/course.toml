@@ -1,0 +1,467 @@
+title = "Mass Transfer & Separation Processes"
+description = "How species move and how mixtures are separated - diffusion, interphase transfer, and the workhorse separations of absorption, distillation, extraction and membranes. Each lesson pairs a direct explanation and a mermaid diagram with a worked design equation or a Python calculation grounded in real practice (McCabe-Thiele, Antoine, HTU-NTU, Sherwood and Schmidt numbers)."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What single physical idea underlies every separation in this course?"
+explanation = "A driving force (difference in potential) over a resistance gives a flux - the recurring theme of the course."
+options = [
+  { text = "Species are created and destroyed to balance a mixture" },
+  { text = "Species move from high to low chemical potential, driven by a concentration or activity difference", correct = true },
+  { text = "Heat always flows faster than mass" },
+  { text = "Every mixture separates itself given enough time at rest" },
+]
+
+[[lessons.quiz]]
+prompt = "How is each lesson structured?"
+explanation = "Explain one idea, show it concretely, draw it, then check understanding."
+options = [
+  { text = "Pure theory with no examples" },
+  { text = "A direct explanation, a worked equation or calculation, and a diagram, followed by a short quiz", correct = true },
+  { text = "Only a quiz, with no reading" },
+  { text = "A video lecture with no text" },
+]
+
+[[lessons]]
+title = "Molecular diffusion and Fick's law"
+type = "text"
+duration = "10 min"
+body = "02-molecular-diffusion-and-fick-s-law.md"
+
+[[lessons]]
+title = "Quiz: Molecular diffusion and Fick's law"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Fick's first law state?"
+explanation = "J_A = -D_AB (dC_A/dz): diffusivity times gradient, directed from high to low."
+options = [
+  { text = "Flux is proportional to temperature only" },
+  { text = "Molar flux is proportional to the concentration gradient, with diffusivity as the constant and a minus sign for the downhill direction", correct = true },
+  { text = "Flux is independent of concentration" },
+  { text = "Flux points up the concentration gradient" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how do gas, liquid and solid diffusivities compare?"
+explanation = "About 1e-5 (gas), 1e-9 (liquid), 1e-12 (solid) m^2/s - a huge range that shapes equipment design: liquid processes need far more interfacial area than gas ones."
+options = [
+  { text = "They are all about the same" },
+  { text = "Gases near 1e-5, liquids near 1e-9, solids near 1e-12 m^2/s - each phase is orders of magnitude slower than the last", correct = true },
+  { text = "Solids diffuse fastest" },
+  { text = "Liquids diffuse faster than gases" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does real separation equipment rely on convection rather than molecular diffusion alone?"
+explanation = "The sqrt(D.t) estimate shows diffusion is slow over macroscopic distances, so bulk flow does the long-range transport."
+options = [
+  { text = "Convection is cheaper to buy" },
+  { text = "Molecular diffusion moves mass only a fraction of a millimeter in a minute; convection is needed to move mass over useful distances", correct = true },
+  { text = "Diffusion violates the second law" },
+  { text = "Convection needs no driving force" },
+]
+
+[[lessons]]
+title = "Convective mass transfer and coefficients"
+type = "text"
+duration = "10 min"
+body = "04-convective-mass-transfer-and-coefficients.md"
+
+[[lessons]]
+title = "Quiz: Convective mass transfer and coefficients"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a convective mass transfer coefficient k_c represent?"
+explanation = "k_c bundles the boundary-layer physics; N_A = k_c (C_s - C_bulk), analogous to Newton's law of cooling."
+options = [
+  { text = "The diffusivity of the species" },
+  { text = "A lumped number capturing boundary-layer transfer, so flux equals k_c times a concentration difference", correct = true },
+  { text = "The equilibrium constant of the mixture" },
+  { text = "The total pressure of the system" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do packed and sprayed contactors use a volumetric coefficient k_c . a?"
+explanation = "In real contactors 'a' (m^2/m^3) is uncertain, so designers correlate the product k_c . a directly."
+options = [
+  { text = "Because area does not matter in these devices" },
+  { text = "The interfacial area is large and hard to measure, so k_c and the area per volume 'a' are lumped into one group", correct = true },
+  { text = "To avoid using diffusivity" },
+  { text = "Because k_c is zero in packing" },
+]
+
+[[lessons.quiz]]
+prompt = "How can you increase the total convective transfer rate W_A?"
+explanation = "W_A = k_c . A . (C_s - C_bulk); each factor is a lever, and equilibrium would zero the driving force."
+options = [
+  { text = "Reduce the interfacial area" },
+  { text = "Lower the fluid velocity" },
+  { text = "Increase k_c (more velocity or turbulence), the interfacial area, or the concentration driving force", correct = true },
+  { text = "Bring the phases to equilibrium" },
+]
+
+[[lessons]]
+title = "Interphase mass transfer and two-film theory"
+type = "text"
+duration = "11 min"
+body = "06-interphase-mass-transfer-and-two-film-theory.md"
+
+[[lessons]]
+title = "Quiz: Interphase mass transfer and two-film theory"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the core assumptions of two-film theory?"
+explanation = "Two stagnant films carry all the resistance; the interface itself is at equilibrium."
+options = [
+  { text = "There is no interface between the phases" },
+  { text = "All resistance sits in a stagnant film on each side, and the two phases are in equilibrium at the interface", correct = true },
+  { text = "Only the gas phase has any resistance" },
+  { text = "Equilibrium is reached in the bulk, not the interface" },
+]
+
+[[lessons.quiz]]
+prompt = "Why introduce an overall coefficient like K_y with a y_A* driving force?"
+explanation = "1/K_y = 1/k_y + m/k_x lets us use measurable bulk compositions and the star state."
+options = [
+  { text = "Because k_y and k_x are always equal" },
+  { text = "Interface compositions are hard to measure, so the two film resistances are combined and driven by the bulk versus its equilibrium value", correct = true },
+  { text = "To ignore the liquid film entirely" },
+  { text = "Because equilibrium does not apply" },
+]
+
+[[lessons.quiz]]
+prompt = "A sparingly soluble gas (large equilibrium slope m, like CO2 in water) is usually controlled by which film?"
+explanation = "Large m makes m/k_x dominate the resistance sum, so improving the liquid side speeds transfer. Small m (very soluble, e.g. ammonia) is gas-film controlled instead."
+options = [
+  { text = "The gas film" },
+  { text = "The liquid film - the m/k_x term dominates", correct = true },
+  { text = "Neither film - it is instantaneous" },
+  { text = "Both films equally, always" },
+]
+
+[[lessons]]
+title = "Gas absorption and stripping"
+type = "text"
+duration = "11 min"
+body = "08-gas-absorption-and-stripping.md"
+
+[[lessons]]
+title = "Quiz: Gas absorption and stripping"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do absorption and stripping relate?"
+explanation = "Absorption: gas to liquid. Stripping: liquid to gas, to regenerate the solvent."
+options = [
+  { text = "They are unrelated processes" },
+  { text = "Stripping is the reverse of absorption - the same equipment and math run to move solute out of the liquid instead of into it", correct = true },
+  { text = "Both add solute to the gas phase" },
+  { text = "Stripping only works for solids" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the slope of the operating line in a dilute absorber or stripper?"
+explanation = "A solute mass balance gives y = (L/G)x + constant; the slope is the liquid-to-gas flow ratio."
+options = [
+  { text = "The equilibrium constant m" },
+  { text = "The ratio L/G of liquid to gas molar flows", correct = true },
+  { text = "Always exactly 1.0" },
+  { text = "The column height Z" },
+]
+
+[[lessons.quiz]]
+prompt = "In the HTU-NTU method, what do HTU and NTU represent?"
+explanation = "Height = HTU (efficiency, from k_y.a) times NTU (difficulty, from the integral of dy/(y - y*))."
+options = [
+  { text = "Both are just the column diameter" },
+  { text = "HTU is the height of one transfer unit (contactor efficiency); NTU is the number of transfer units (how hard the separation is); Z = HTU . NTU", correct = true },
+  { text = "HTU is the number of trays, NTU the reflux ratio" },
+  { text = "They are the same quantity with different units" },
+]
+
+[[lessons]]
+title = "Distillation fundamentals (McCabe-Thiele)"
+type = "text"
+duration = "12 min"
+body = "10-distillation-fundamentals-mccabe-thiele.md"
+
+[[lessons]]
+title = "Quiz: Distillation fundamentals (McCabe-Thiele)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What property does distillation exploit to separate a mixture?"
+explanation = "Boil the mix; the more-volatile species concentrates in the vapor. Relative volatility alpha measures how easy the split is."
+options = [
+  { text = "Differences in density only" },
+  { text = "Differences in volatility - vapor is richer in the more-volatile component", correct = true },
+  { text = "Differences in electrical charge" },
+  { text = "Differences in molecular color" },
+]
+
+[[lessons.quiz]]
+prompt = "In McCabe-Thiele, what does each step between the operating line and the equilibrium curve represent?"
+explanation = "Each stair is a theoretical stage; count them to size the column (real trays via a stage efficiency)."
+options = [
+  { text = "One meter of column height" },
+  { text = "One theoretical (equilibrium) stage", correct = true },
+  { text = "One degree of temperature change" },
+  { text = "One unit of reflux ratio" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the trade-off set by the reflux ratio R?"
+explanation = "R_min gives infinite stages; total reflux gives minimum stages (Fenske). Real columns sit between, balancing capital and energy - the central economic decision in column design."
+options = [
+  { text = "More reflux always means both fewer stages and less energy" },
+  { text = "Higher R needs fewer stages (less capital) but more reboiler energy; lower R needs more stages but less energy", correct = true },
+  { text = "Reflux ratio has no effect on stage count" },
+  { text = "Minimum reflux gives the minimum number of stages" },
+]
+
+[[lessons]]
+title = "Liquid-liquid extraction"
+type = "text"
+duration = "11 min"
+body = "12-liquid-liquid-extraction.md"
+
+[[lessons]]
+title = "Quiz: Liquid-liquid extraction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When is liquid-liquid extraction chosen over distillation?"
+explanation = "Extraction sidesteps boiling, so it suits heat-sensitive or hard-to-distill mixtures."
+options = [
+  { text = "Always - it is cheaper in every case" },
+  { text = "When components are heat-sensitive, close-boiling, or azeotropic - where distillation is costly or infeasible", correct = true },
+  { text = "Only for gases" },
+  { text = "Only when no solvent exists" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the distribution (partition) coefficient K_D describe?"
+explanation = "K_D = y/x at equilibrium; a large, selective K_D means an effective solvent."
+options = [
+  { text = "The boiling point of the solvent" },
+  { text = "The equilibrium ratio of solute concentration in the extract to that in the raffinate", correct = true },
+  { text = "The density difference between phases" },
+  { text = "The number of stages required" },
+]
+
+[[lessons.quiz]]
+prompt = "Why run extraction as a countercurrent cascade of stages?"
+explanation = "Countercurrent staging keeps a driving force everywhere - the same advantage as in absorption - so few stages remove most of the solute."
+options = [
+  { text = "To heat the mixture more evenly" },
+  { text = "Fresh solvent meets the most-depleted feed at each stage, multiplying a modest per-stage split into near-complete recovery", correct = true },
+  { text = "Because a single stage is impossible to build" },
+  { text = "To eliminate the need for a solvent" },
+]
+
+[[lessons]]
+title = "Membrane separations"
+type = "text"
+duration = "11 min"
+body = "14-membrane-separations.md"
+
+[[lessons]]
+title = "Quiz: Membrane separations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a membrane separation work?"
+explanation = "No phase change needed: selectivity plus a driving force (often pressure) does the separation."
+options = [
+  { text = "By boiling the feed into vapor" },
+  { text = "A selective barrier lets some species permeate under a driving force, splitting feed into permeate and retentate", correct = true },
+  { text = "By freezing out the solute" },
+  { text = "By adding an immiscible solvent" },
+]
+
+[[lessons.quiz]]
+prompt = "In reverse osmosis, what is the net driving force for water flux?"
+explanation = "J_w = A_w (dP - d_pi): you must beat osmotic pressure before any net water crosses."
+options = [
+  { text = "The applied pressure alone" },
+  { text = "The applied pressure minus the osmotic pressure difference across the membrane", correct = true },
+  { text = "The osmotic pressure alone" },
+  { text = "The temperature difference" },
+]
+
+[[lessons.quiz]]
+prompt = "What are fouling and concentration polarization?"
+explanation = "Both degrade performance; crossflow, pretreatment and cleaning manage them. Rejection and flux are the two performance metrics, and fouling attacks flux over time."
+options = [
+  { text = "Ways to increase membrane flux" },
+  { text = "Fouling is buildup on the surface that cuts flux; concentration polarization is rejected solute piling up at the membrane face, raising local osmotic pressure", correct = true },
+  { text = "Types of membrane material" },
+  { text = "Names for the permeate and retentate streams" },
+]
+
+[[lessons]]
+title = "Dimensionless groups (Sherwood, Schmidt) and analogies"
+type = "text"
+duration = "11 min"
+body = "16-dimensionless-groups-sherwood-schmidt-and-analogies.md"
+
+[[lessons]]
+title = "Quiz: Dimensionless groups (Sherwood, Schmidt) and analogies"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Sherwood number represent?"
+explanation = "Sh is to mass transfer what Nu is to heat transfer: the dimensionless transfer coefficient."
+options = [
+  { text = "The ratio of heat to mass diffusivity" },
+  { text = "The dimensionless convective mass transfer coefficient, Sh = k_c L / D_AB - convective over diffusive transfer", correct = true },
+  { text = "The pressure drop across a column" },
+  { text = "The number of theoretical stages" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Schmidt number compare?"
+explanation = "Sc = nu/D_AB is the mass-transfer analogue of the Prandtl number (nu/alpha)."
+options = [
+  { text = "Inertial to viscous forces" },
+  { text = "Momentum diffusivity (kinematic viscosity) to mass diffusivity, Sc = nu / D_AB", correct = true },
+  { text = "Heat capacity to thermal conductivity" },
+  { text = "Reflux ratio to feed ratio" },
+]
+
+[[lessons.quiz]]
+prompt = "What practical payoff does the Chilton-Colburn analogy give?"
+explanation = "Momentum, heat and mass share the same eddies; one measurement (Nu) yields the other (Sh) for the same geometry. Correlations take the form Sh = f(Re, Sc), paralleling Nu = f(Re, Pr)."
+options = [
+  { text = "It removes the need for any driving force" },
+  { text = "It links heat and mass transfer (j_H = j_D), so a heat-transfer correlation predicts mass transfer by swapping Pr for Sc", correct = true },
+  { text = "It proves diffusion is instantaneous" },
+  { text = "It sets the osmotic pressure of a membrane" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What does Fick's first law relate?"
+explanation = "J_A = -D_AB (dC_A/dz): the microscopic driving force for diffusion."
+options = [
+  { text = "Pressure to temperature" },
+  { text = "Molar flux to the concentration gradient, through the diffusivity, pointing down the gradient", correct = true },
+  { text = "Reflux ratio to stage count" },
+  { text = "Osmotic pressure to salinity" },
+]
+
+[[lessons.quiz]]
+prompt = "A convective mass transfer coefficient k_c primarily does what?"
+explanation = "N_A = k_c (C_s - C_bulk); k_c grows with velocity and turbulence."
+options = [
+  { text = "Sets the equilibrium composition" },
+  { text = "Lumps the boundary-layer physics so flux equals k_c times a concentration difference", correct = true },
+  { text = "Equals the diffusivity exactly" },
+  { text = "Measures the column height" },
+]
+
+[[lessons.quiz]]
+prompt = "In two-film theory, where does the resistance to interphase transfer reside, and what holds at the interface?"
+explanation = "Two film resistances in series, equilibrium at the interface; combine into an overall K."
+options = [
+  { text = "All in the bulk; the interface is at high concentration" },
+  { text = "In stagnant films on each side of the interface, with the two phases in equilibrium at the interface itself", correct = true },
+  { text = "Only in the gas phase; the liquid has none" },
+  { text = "Nowhere - transfer is instantaneous" },
+]
+
+[[lessons.quiz]]
+prompt = "A sparingly soluble gas (large equilibrium slope m) is controlled by which film?"
+explanation = "Large m makes m/k_x the biggest term, so the liquid side controls (e.g. CO2 or O2 in water)."
+options = [
+  { text = "The gas film" },
+  { text = "The liquid film, since m/k_x dominates the resistance", correct = true },
+  { text = "Neither" },
+  { text = "The membrane film" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the slope of the operating line in a dilute absorber?"
+explanation = "A solute balance gives y = (L/G)x + const; height then is HTU . NTU."
+options = [
+  { text = "The relative volatility alpha" },
+  { text = "The liquid-to-gas molar flow ratio L/G", correct = true },
+  { text = "The distribution coefficient K_D" },
+  { text = "The Sherwood number" },
+]
+
+[[lessons.quiz]]
+prompt = "In distillation, what does relative volatility alpha tell you?"
+explanation = "alpha = 1 pinches (azeotrope-like); larger alpha eases the split. Fenske sets minimum stages at total reflux."
+options = [
+  { text = "Nothing about separability" },
+  { text = "How easy the split is - alpha near 1 means a very hard separation, larger alpha means fewer stages", correct = true },
+  { text = "The osmotic pressure of the feed" },
+  { text = "The membrane rejection" },
+]
+
+[[lessons.quiz]]
+prompt = "What trade-off does the reflux ratio govern in a distillation column?"
+explanation = "R_min gives infinite stages; total reflux gives minimum stages; real designs balance capital against energy."
+options = [
+  { text = "Feed temperature versus product purity" },
+  { text = "Number of stages (capital) versus reboiler energy - higher reflux needs fewer stages but more energy", correct = true },
+  { text = "Membrane flux versus rejection" },
+  { text = "Diffusivity versus viscosity" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the distribution coefficient K_D govern in liquid-liquid extraction?"
+explanation = "K_D = y/x; a countercurrent cascade turns a modest per-stage split into near-complete recovery."
+options = [
+  { text = "The boiling point of the raffinate" },
+  { text = "How the solute splits between extract and raffinate at equilibrium - larger K_D means a stronger, better solvent", correct = true },
+  { text = "The Reynolds number of the flow" },
+  { text = "The number of trays in a column" },
+]
+
+[[lessons.quiz]]
+prompt = "For reverse osmosis, the net driving force for water flux is:"
+explanation = "J_w = A_w (dP - d_pi): you must overcome osmotic pressure before net water permeates. Fouling is the practical limit."
+options = [
+  { text = "Applied pressure only" },
+  { text = "Osmotic pressure only" },
+  { text = "Applied pressure minus the osmotic pressure difference across the membrane", correct = true },
+  { text = "Temperature difference across the membrane" },
+]
+
+[[lessons.quiz]]
+prompt = "What do the Sherwood and Schmidt numbers do for mass transfer design?"
+explanation = "Sh = k_c L / D_AB, Sc = nu / D_AB; the Chilton-Colburn analogy (j_H = j_D) swaps Pr for Sc to turn one measurement into two."
+options = [
+  { text = "They measure column height directly" },
+  { text = "Sh is the dimensionless k_c and Sc is the momentum-to-mass diffusivity ratio; correlations Sh = f(Re, Sc) and analogies let heat data predict mass transfer", correct = true },
+  { text = "They set the reflux ratio" },
+  { text = "They define the distribution coefficient" },
+]

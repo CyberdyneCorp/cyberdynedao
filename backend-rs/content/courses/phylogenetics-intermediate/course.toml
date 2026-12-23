@@ -1,0 +1,273 @@
+title = "Phylogenetics & Molecular Evolution — Intermediate"
+description = "The core quantitative methods of modern phylogenetics. Maximum parsimony and homoplasy; continuous-time Markov substitution models from JC69 to GTR plus among-site rate variation; maximum likelihood and tree search; statistical confidence by bootstrap and likelihood-ratio tests; and model selection. Worked equations, plots and pipelines throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Maximum parsimony and homoplasy"
+type = "text"
+duration = "11 min"
+body = "00-maximum-parsimony-and-homoplasy.md"
+
+[[lessons]]
+title = "Quiz: Maximum parsimony and homoplasy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Maximum parsimony selects the tree that:"
+explanation = "MP minimizes the total number of evolutionary changes (tree length)."
+options = [
+  { text = "Requires the fewest character-state changes", correct = true },
+  { text = "Has the most changes" },
+  { text = "Has the longest branches" },
+  { text = "Maximizes the likelihood" },
+]
+
+[[lessons.quiz]]
+prompt = "Long-branch attraction is a failure mode in which:"
+explanation = "Independent changes on long branches coincide and mislead parsimony."
+options = [
+  { text = "Two unrelated long branches are grouped due to chance similarity", correct = true },
+  { text = "Short branches always merge" },
+  { text = "The root is removed" },
+  { text = "All taxa get equal branch lengths" },
+]
+
+[[lessons.quiz]]
+prompt = "The Fitch algorithm computes a character's minimum changes by:"
+explanation = "Empty intersection forces a union and adds one step."
+options = [
+  { text = "A post-order pass taking intersections or unions of child state sets", correct = true },
+  { text = "Random guessing" },
+  { text = "Exponentiating the rate matrix" },
+  { text = "Sampling from the posterior" },
+]
+
+[[lessons]]
+title = "Substitution models: from JC69 to GTR"
+type = "text"
+duration = "12 min"
+body = "02-substitution-models-from-jc69-to-gtr.md"
+
+[[lessons]]
+title = "Quiz: Substitution models: from JC69 to GTR"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Over a branch of length t, the transition probabilities are given by:"
+explanation = "Continuous-time Markov chains give P(t) = e^{Qt}."
+options = [
+  { text = "The matrix exponential P(t) = exp(Qt)", correct = true },
+  { text = "The determinant of Q" },
+  { text = "The inverse of Q" },
+  { text = "Q multiplied by t only" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes the GTR model from JC69?"
+explanation = "GTR is the most general time-reversible nucleotide model."
+options = [
+  { text = "GTR allows six exchangeability rates and unequal base frequencies", correct = true },
+  { text = "GTR assumes equal base frequencies and one rate" },
+  { text = "GTR ignores transitions" },
+  { text = "GTR cannot be time-reversible" },
+]
+
+[[lessons.quiz]]
+prompt = "Under JC69, the probability that a site differs from its ancestor:"
+explanation = "The equilibrium difference probability is 3/4, causing saturation."
+options = [
+  { text = "Rises and plateaus at 3/4 with time", correct = true },
+  { text = "Decreases to zero" },
+  { text = "Grows without bound" },
+  { text = "Stays exactly at p-distance" },
+]
+
+[[lessons]]
+title = "Among-site rate variation and the gamma model"
+type = "text"
+duration = "10 min"
+body = "04-among-site-rate-variation-and-the-gamma-model.md"
+
+[[lessons]]
+title = "Quiz: Among-site rate variation and the gamma model"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Among-site rate variation is commonly modelled with a:"
+explanation = "The +G model draws per-site rates from a gamma with shape alpha."
+options = [
+  { text = "Gamma distribution of site rates (mean 1, shape alpha)", correct = true },
+  { text = "Uniform rate for every site" },
+  { text = "Poisson tree prior" },
+  { text = "Linear rate increase" },
+]
+
+[[lessons.quiz]]
+prompt = "A small gamma shape parameter alpha (less than 1) implies:"
+explanation = "Small alpha gives an L-shaped density with extreme heterogeneity."
+options = [
+  { text = "Strong rate heterogeneity: most sites slow, a few fast", correct = true },
+  { text = "All sites evolve identically" },
+  { text = "No invariant sites" },
+  { text = "A strict molecular clock" },
+]
+
+[[lessons.quiz]]
+prompt = "The '+I' addition to a model accounts for:"
+explanation = "+I models a class of completely invariant positions."
+options = [
+  { text = "A proportion of invariant sites that never change", correct = true },
+  { text = "Insertions and deletions" },
+  { text = "The ingroup taxa" },
+  { text = "Internal nodes" },
+]
+
+[[lessons]]
+title = "Maximum likelihood and tree search"
+type = "text"
+duration = "12 min"
+body = "06-maximum-likelihood-and-tree-search.md"
+
+[[lessons]]
+title = "Quiz: Maximum likelihood and tree search"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Felsenstein's pruning algorithm computes the likelihood by:"
+explanation = "Pruning combines conditional likelihoods via transition probabilities."
+options = [
+  { text = "A post-order pass combining subtree conditional likelihoods", correct = true },
+  { text = "Counting parsimony steps" },
+  { text = "Resampling columns" },
+  { text = "Averaging distances" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is exhaustive topology search impossible for many taxa?"
+explanation = "The tree space explodes, so heuristic search is required."
+options = [
+  { text = "The number of trees grows super-exponentially, as (2n-5)!!", correct = true },
+  { text = "Each tree takes forever to draw" },
+  { text = "Likelihood cannot be computed" },
+  { text = "There are only a few possible trees" },
+]
+
+[[lessons.quiz]]
+prompt = "NNI, SPR and TBR are:"
+explanation = "They propose new topologies to climb toward higher likelihood."
+options = [
+  { text = "Topology rearrangement moves used in heuristic tree search", correct = true },
+  { text = "Substitution models" },
+  { text = "Distance corrections" },
+  { text = "Bootstrap methods" },
+]
+
+[[lessons]]
+title = "Bootstrap support and model selection"
+type = "text"
+duration = "11 min"
+body = "08-bootstrap-support-and-model-selection.md"
+
+[[lessons]]
+title = "Quiz: Bootstrap support and model selection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The nonparametric bootstrap assesses clade support by:"
+explanation = "Bootstrap support is the percentage of pseudo-replicates recovering a clade."
+options = [
+  { text = "Resampling alignment columns with replacement and re-inferring trees", correct = true },
+  { text = "Removing one taxon at a time" },
+  { text = "Changing the substitution model" },
+  { text = "Adding random sequences" },
+]
+
+[[lessons.quiz]]
+prompt = "Two nested substitution models are best compared with:"
+explanation = "The LRT applies to nested models; AIC/BIC handle non-nested ones."
+options = [
+  { text = "A likelihood-ratio test (chi-square distributed)", correct = true },
+  { text = "A bootstrap" },
+  { text = "A distance matrix" },
+  { text = "Midpoint rooting" },
+]
+
+[[lessons.quiz]]
+prompt = "The Akaike Information Criterion, AIC = 2k - 2lnL, penalizes:"
+explanation = "AIC trades model fit against parameter count to avoid overfitting."
+options = [
+  { text = "The number of parameters k", correct = true },
+  { text = "The number of taxa" },
+  { text = "The branch lengths" },
+  { text = "The alignment length only" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Maximum parsimony can be statistically inconsistent because of:"
+explanation = "LBA can drive parsimony to the wrong tree even with more data."
+options = [
+  { text = "Long-branch attraction under high homoplasy", correct = true },
+  { text = "Too few parameters in the rate matrix" },
+  { text = "Using an outgroup" },
+  { text = "Gamma-distributed rates" },
+]
+
+[[lessons.quiz]]
+prompt = "The substitution probability over time is obtained from the rate matrix by:"
+explanation = "Continuous-time Markov models give P(t) = e^{Qt}."
+options = [
+  { text = "Matrix exponentiation, P(t) = exp(Qt)", correct = true },
+  { text = "Bootstrapping" },
+  { text = "Taking the p-distance" },
+  { text = "Counting parsimony steps" },
+]
+
+[[lessons.quiz]]
+prompt = "The 'GTR+G+I' model name indicates:"
+explanation = "GTR substitution, +G rate variation, +I invariant class."
+options = [
+  { text = "General time-reversible substitution with gamma rates and invariant sites", correct = true },
+  { text = "Equal base frequencies and one rate" },
+  { text = "A distance-only method" },
+  { text = "A rooting procedure" },
+]
+
+[[lessons.quiz]]
+prompt = "Maximum likelihood searches tree space using:"
+explanation = "Heuristics are needed because exhaustive search is intractable."
+options = [
+  { text = "Heuristic rearrangements such as NNI, SPR and TBR", correct = true },
+  { text = "Exhaustive enumeration for any number of taxa" },
+  { text = "Random tree selection only" },
+  { text = "Midpoint rooting" },
+]
+
+[[lessons.quiz]]
+prompt = "Bootstrap support values are best interpreted as:"
+explanation = "They estimate repeatability of a clade under column resampling."
+options = [
+  { text = "The frequency with which a clade recurs across resampled datasets", correct = true },
+  { text = "The number of substitutions on a branch" },
+  { text = "The posterior probability of the tree" },
+  { text = "The gamma shape parameter" },
+]
+
+[[lessons.quiz]]
+prompt = "ModelFinder / ModelTest-NG choose a substitution model by:"
+explanation = "Information criteria balance fit against complexity."
+options = [
+  { text = "Ranking candidates with criteria like AIC or BIC", correct = true },
+  { text = "Picking the model with the most parameters" },
+  { text = "Using the longest branch" },
+  { text = "Resampling taxa" },
+]

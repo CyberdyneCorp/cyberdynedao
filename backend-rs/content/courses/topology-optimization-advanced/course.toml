@@ -1,0 +1,273 @@
+title = "Topology Optimization — Advanced"
+description = "State-of-the-art and applied topology optimization: level-set and phase-field methods, stress-constrained design, manufacturing constraints (overhang for additive manufacturing, casting, minimum length scale), large-scale 3D optimization, multiphysics and multi-material problems, and machine-learning surrogates and generative design. Includes runnable code and plots."
+level = "Advanced"
+
+[[lessons]]
+title = "Level-set and phase-field methods"
+type = "text"
+duration = "13 min"
+body = "00-level-set-and-phase-field-methods.md"
+
+[[lessons]]
+title = "Quiz: Level-set and phase-field methods"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A level-set method represents the structure as:"
+explanation = "Material is defined by the sign of the level-set function phi."
+options = [
+  { text = "the zero contour of a function phi: solid where phi >= 0", correct = true },
+  { text = "a density per element only" },
+  { text = "a fixed mesh of bars" },
+  { text = "a single global scalar" },
+]
+
+[[lessons.quiz]]
+prompt = "The boundary evolves by solving which equation?"
+explanation = "phi_t + Vn |grad phi| = 0 moves the boundary by the shape derivative."
+options = [
+  { text = "a Hamilton-Jacobi advection equation driven by Vn", correct = true },
+  { text = "the heat equation with no source" },
+  { text = "Bernoulli's equation" },
+  { text = "the ideal gas law" },
+]
+
+[[lessons.quiz]]
+prompt = "A classic limitation of basic level-set methods is:"
+explanation = "Topological derivatives or phase-field terms restore hole nucleation."
+options = [
+  { text = "difficulty nucleating new holes without topological derivatives", correct = true },
+  { text = "producing only grey boundaries" },
+  { text = "being unable to represent any boundary" },
+  { text = "requiring no shape derivative" },
+]
+
+[[lessons]]
+title = "Stress-constrained topology optimization"
+type = "text"
+duration = "13 min"
+body = "02-stress-constrained-topology-optimization.md"
+
+[[lessons]]
+title = "Quiz: Stress-constrained topology optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Minimum-compliance design alone does not guarantee:"
+explanation = "Stiffness is not strength; stress constraints must be added explicitly."
+options = [
+  { text = "that stresses stay below the yield limit (strength)", correct = true },
+  { text = "that the structure is stiff" },
+  { text = "that the volume constraint is met" },
+  { text = "that K u = F holds" },
+]
+
+[[lessons.quiz]]
+prompt = "The stress singularity phenomenon refers to:"
+explanation = "qp- or epsilon-relaxation is used to handle the singularity."
+options = [
+  { text = "relaxed stress constraints in voids blocking convergence to 0/1", correct = true },
+  { text = "the load going to infinity" },
+  { text = "the mesh becoming infinitely fine" },
+  { text = "the volume becoming negative" },
+]
+
+[[lessons.quiz]]
+prompt = "Aggregating many local stress constraints with a p-norm or KS function:"
+explanation = "As P grows the p-norm tends to the true max while staying smooth."
+options = [
+  { text = "approximates the maximum stress with a few smooth constraints", correct = true },
+  { text = "removes all stress constraints" },
+  { text = "makes the problem non-differentiable" },
+  { text = "increases the number of constraints to millions" },
+]
+
+[[lessons]]
+title = "Manufacturing constraints and additive overhang"
+type = "text"
+duration = "12 min"
+body = "04-manufacturing-constraints-and-additive-overhang.md"
+
+[[lessons]]
+title = "Quiz: Manufacturing constraints and additive overhang"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The additive-manufacturing overhang constraint enforces:"
+explanation = "Down-facing surfaces steeper than the critical angle print without supports."
+options = [
+  { text = "self-supporting surfaces above a critical angle (about 45 deg)", correct = true },
+  { text = "a minimum part mass" },
+  { text = "maximum compliance" },
+  { text = "a single hole only" },
+]
+
+[[lessons.quiz]]
+prompt = "A casting/moulding constraint typically requires:"
+explanation = "The part must be extractable from the mould without trapped cavities."
+options = [
+  { text = "no enclosed voids and a valid draw direction", correct = true },
+  { text = "as many enclosed voids as possible" },
+  { text = "ignoring the mould geometry" },
+  { text = "a maximum compliance objective" },
+]
+
+[[lessons.quiz]]
+prompt = "Minimum length scale on members is usually achieved via:"
+explanation = "Robust formulations guarantee a controllable minimum feature size."
+options = [
+  { text = "filtering plus robust (eroded/dilated) projection", correct = true },
+  { text = "increasing the load" },
+  { text = "removing the volume constraint" },
+  { text = "using a single finite element" },
+]
+
+[[lessons]]
+title = "Large-scale 3D and multiphysics design"
+type = "text"
+duration = "12 min"
+body = "06-large-scale-3d-and-multiphysics-design.md"
+
+[[lessons]]
+title = "Quiz: Large-scale 3D and multiphysics design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The dominant per-iteration cost in large 3D topology optimization is:"
+explanation = "With 10^7+ elements the linear solve dominates."
+options = [
+  { text = "solving the linear system K u = F", correct = true },
+  { text = "printing the part" },
+  { text = "reading the mesh file" },
+  { text = "evaluating the volume fraction" },
+]
+
+[[lessons.quiz]]
+prompt = "The field-standard solver for such problems is:"
+explanation = "Matrix-free multigrid PCG scales to distributed clusters and GPUs."
+options = [
+  { text = "matrix-free PCG with geometric multigrid preconditioning", correct = true },
+  { text = "dense Gaussian elimination" },
+  { text = "explicit time stepping" },
+  { text = "a single LU factorisation per run" },
+]
+
+[[lessons.quiz]]
+prompt = "Extending to multiphysics (thermal, fluid, EM) mainly requires:"
+explanation = "The density + adjoint + filter + MMA scaffold is reused per physics."
+options = [
+  { text = "an extra state equation and its adjoint per physics", correct = true },
+  { text = "abandoning SIMP and filtering" },
+  { text = "removing all constraints" },
+  { text = "switching to hand calculation" },
+]
+
+[[lessons]]
+title = "Machine learning and generative design"
+type = "text"
+duration = "13 min"
+body = "08-machine-learning-and-generative-design.md"
+
+[[lessons]]
+title = "Quiz: Machine learning and generative design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A CNN/U-Net surrogate for topology optimization typically:"
+explanation = "It maps loads/BCs/volume fraction to a density, then is fine-tuned."
+options = [
+  { text = "predicts a near-optimal density field in one forward pass", correct = true },
+  { text = "replaces the laws of mechanics" },
+  { text = "requires no training data" },
+  { text = "outputs the load vector" },
+]
+
+[[lessons.quiz]]
+prompt = "Generative models (GANs, VAEs, diffusion) are used mainly to:"
+explanation = "They support human-in-the-loop generative design with design variety."
+options = [
+  { text = "explore diverse optimal-quality designs for the same problem", correct = true },
+  { text = "guarantee a single unique solution" },
+  { text = "eliminate the volume constraint" },
+  { text = "compute exact stresses analytically" },
+]
+
+[[lessons.quiz]]
+prompt = "Adding a physics (compliance) term to the ML training loss ensures predictions are:"
+explanation = "A physics-informed loss keeps surrogate outputs structurally valid."
+options = [
+  { text = "mechanically plausible, not just visually similar", correct = true },
+  { text = "always solid" },
+  { text = "independent of the loads" },
+  { text = "free of any error" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Compared with SIMP, the chief advantage of level-set methods is:"
+explanation = "Clean boundaries ease stress evaluation and CAD export."
+options = [
+  { text = "a crisp, smooth boundary at every iteration", correct = true },
+  { text = "more grey elements" },
+  { text = "no need for any solve" },
+  { text = "guaranteed hole nucleation without extra terms" },
+]
+
+[[lessons.quiz]]
+prompt = "Stress-constrained problems are hard mainly because of:"
+explanation = "Relaxation plus aggregation tackle these difficulties."
+options = [
+  { text = "singularity, locality (many constraints) and nonlinear sensitivities", correct = true },
+  { text = "having too few elements" },
+  { text = "the absence of any objective" },
+  { text = "a fixed topology" },
+]
+
+[[lessons.quiz]]
+prompt = "The AM overhang constraint is usually set around:"
+explanation = "Surfaces above the critical angle print without sacrificial supports."
+options = [
+  { text = "a 45-degree self-support angle", correct = true },
+  { text = "a 5-degree angle" },
+  { text = "a 90-degree angle only" },
+  { text = "any angle is fine" },
+]
+
+[[lessons.quiz]]
+prompt = "Billion-element 3D designs are enabled mostly by:"
+explanation = "Scalable iterative solvers make extreme-scale optimization feasible."
+options = [
+  { text = "matrix-free multigrid-preconditioned conjugate gradient solvers", correct = true },
+  { text = "dense direct factorisation" },
+  { text = "hand calculation" },
+  { text = "removing the equilibrium equation" },
+]
+
+[[lessons.quiz]]
+prompt = "Across level-set, stress, manufacturing and multiphysics extensions, what stays constant?"
+explanation = "The same gradient-based loop is reused with new state equations."
+options = [
+  { text = "the density/level-set + adjoint + filter + optimiser scaffold", correct = true },
+  { text = "the absence of any constraints" },
+  { text = "a single fixed mesh of one element" },
+  { text = "the lack of a sensitivity analysis" },
+]
+
+[[lessons.quiz]]
+prompt = "ML surrogates accelerate topology optimization primarily by:"
+explanation = "A learned initial density cuts the number of expensive FE solves."
+options = [
+  { text = "predicting good initial layouts so fewer real iterations are needed", correct = true },
+  { text = "replacing equilibrium with random guesses" },
+  { text = "removing the volume constraint" },
+  { text = "guaranteeing zero error without training" },
+]

@@ -1,0 +1,314 @@
+title = "Cell Biology — Intermediate"
+description = "Quantitative cell biology: enzyme and membrane-transport kinetics, the cytoskeleton and molecular motors, signal transduction and dose-response, bioenergetics and the proton-motive force, and protein trafficking and quality control. Emphasis on the core equations and methods — Michaelis-Menten, the GHK and Nernst relations, Hill cooperativity — with interactive plots."
+level = "Intermediate"
+
+[[lessons]]
+title = "Enzyme kinetics: Michaelis-Menten"
+type = "text"
+duration = "12 min"
+body = "00-enzyme-kinetics-michaelis-menten.md"
+
+[[lessons]]
+title = "Quiz: Enzyme kinetics: Michaelis-Menten"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Km represent in the Michaelis-Menten equation?"
+explanation = "Km is the [S] at which v = Vmax/2; it reflects apparent substrate affinity."
+options = [
+  { text = "The substrate concentration at half-maximal velocity", correct = true },
+  { text = "The maximum reaction velocity" },
+  { text = "The total enzyme concentration" },
+  { text = "The product concentration at equilibrium" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a competitive inhibitor affect the kinetic parameters?"
+explanation = "Competitive inhibitors compete for the active site, raising apparent Km; Vmax is reached with excess S."
+options = [
+  { text = "It raises apparent Km while leaving Vmax unchanged", correct = true },
+  { text = "It lowers Vmax while leaving Km unchanged" },
+  { text = "It lowers both Km and Vmax" },
+  { text = "It has no effect on either parameter" },
+]
+
+[[lessons.quiz]]
+prompt = "The specificity constant kcat/Km is bounded by what physical limit?"
+explanation = "The best enzymes approach the diffusion limit (~10^8-10^9 M^-1 s^-1)."
+options = [
+  { text = "The diffusion-controlled rate of substrate encounter", correct = true },
+  { text = "The speed of light" },
+  { text = "The melting temperature of DNA" },
+  { text = "The membrane potential" },
+]
+
+[[lessons]]
+title = "Membrane transport: diffusion, Nernst and GHK"
+type = "text"
+duration = "12 min"
+body = "02-membrane-transport-diffusion-nernst-and-ghk.md"
+
+[[lessons]]
+title = "Quiz: Membrane transport: diffusion, Nernst and GHK"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does carrier-mediated facilitated diffusion saturate?"
+explanation = "Finite carriers give a hyperbolic, saturating flux just like enzyme kinetics."
+options = [
+  { text = "The number of carrier proteins is finite", correct = true },
+  { text = "The solute runs out instantly" },
+  { text = "ATP is consumed faster than made" },
+  { text = "The membrane dissolves at high concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "The Nernst equation gives what for a single ion?"
+explanation = "E_ion = (RT/zF) ln([out]/[in]) is the potential that balances the concentration gradient."
+options = [
+  { text = "The equilibrium potential at which electrical and chemical forces balance", correct = true },
+  { text = "The maximum transport velocity" },
+  { text = "The enzyme turnover number" },
+  { text = "The osmotic pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the stoichiometry of the Na/K-ATPase per ATP hydrolyzed?"
+explanation = "It exports 3 Na+ and imports 2 K+ per ATP, an electrogenic pump."
+options = [
+  { text = "3 Na+ out, 2 K+ in", correct = true },
+  { text = "2 Na+ out, 3 K+ in" },
+  { text = "1 Na+ out, 1 K+ in" },
+  { text = "3 K+ out, 2 Na+ in" },
+]
+
+[[lessons]]
+title = "The cytoskeleton and molecular motors"
+type = "text"
+duration = "12 min"
+body = "04-the-cytoskeleton-and-molecular-motors.md"
+
+[[lessons]]
+title = "Quiz: The cytoskeleton and molecular motors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which cytoskeletal filament shows dynamic instability driven by GTP hydrolysis?"
+explanation = "Microtubules switch stochastically between growth and catastrophe via GTP-tubulin hydrolysis."
+options = [
+  { text = "Microtubules", correct = true },
+  { text = "Intermediate filaments" },
+  { text = "Microfilaments (actin)" },
+  { text = "Collagen fibers" },
+]
+
+[[lessons.quiz]]
+prompt = "Toward which microtubule end does kinesin typically walk?"
+explanation = "Most kinesins are plus-end-directed; dynein moves toward the minus end."
+options = [
+  { text = "The plus end", correct = true },
+  { text = "The minus end" },
+  { text = "Both ends equally" },
+  { text = "It does not move along microtubules" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does motor stepping velocity saturate at high ATP?"
+explanation = "Once ATP is saturating, the mechanochemical cycle limits speed, giving hyperbolic kinetics."
+options = [
+  { text = "The ATPase cycle becomes rate-limiting", correct = true },
+  { text = "The microtubule disassembles" },
+  { text = "ATP becomes toxic" },
+  { text = "The motor detaches permanently" },
+]
+
+[[lessons]]
+title = "Signal transduction and dose-response"
+type = "text"
+duration = "12 min"
+body = "06-signal-transduction-and-dose-response.md"
+
+[[lessons]]
+title = "Quiz: Signal transduction and dose-response"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What second messenger do many GPCRs raise via adenylyl cyclase?"
+explanation = "Gs-coupled GPCRs activate adenylyl cyclase to make cAMP, which activates PKA."
+options = [
+  { text = "cAMP", correct = true },
+  { text = "DNA" },
+  { text = "Glucose" },
+  { text = "Oxygen" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the EC50 of a dose-response curve indicate?"
+explanation = "EC50 is the half-maximal effective concentration, a potency measure."
+options = [
+  { text = "The dose producing half-maximal response", correct = true },
+  { text = "The lethal dose" },
+  { text = "The maximum possible response" },
+  { text = "The number of receptors" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is signal amplification important in transduction cascades?"
+explanation = "Each step multiplies the signal, so a few ligands produce a large intracellular effect."
+options = [
+  { text = "One active receptor can generate many downstream messenger molecules", correct = true },
+  { text = "It slows the response to a single molecule" },
+  { text = "It prevents any response from forming" },
+  { text = "It destroys the ligand before binding" },
+]
+
+[[lessons]]
+title = "Bioenergetics and the proton-motive force"
+type = "text"
+duration = "12 min"
+body = "08-bioenergetics-and-the-proton-motive-force.md"
+
+[[lessons]]
+title = "Quiz: Bioenergetics and the proton-motive force"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A reaction is spontaneous when which quantity is negative?"
+explanation = "Negative delta G means the reaction releases free energy and proceeds spontaneously."
+options = [
+  { text = "The Gibbs free-energy change, delta G", correct = true },
+  { text = "The temperature" },
+  { text = "The enzyme concentration" },
+  { text = "The molecular weight" },
+]
+
+[[lessons.quiz]]
+prompt = "The proton-motive force combines which two components?"
+explanation = "delta-p = delta-psi minus a term in delta-pH, combining electrical and chemical gradients."
+options = [
+  { text = "The membrane potential and the pH gradient", correct = true },
+  { text = "Temperature and pressure" },
+  { text = "ATP and ADP concentrations only" },
+  { text = "Light intensity and wavelength" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is ATP hydrolysis used to drive unfavorable reactions?"
+explanation = "Coupling the highly exergonic ATP hydrolysis to an endergonic step makes the sum favorable."
+options = [
+  { text = "It is exergonic and can be coupled to endergonic reactions", correct = true },
+  { text = "It is endergonic and absorbs energy" },
+  { text = "It has zero free-energy change" },
+  { text = "It only occurs in the nucleus" },
+]
+
+[[lessons]]
+title = "Protein trafficking and quality control"
+type = "text"
+duration = "11 min"
+body = "10-protein-trafficking-and-quality-control.md"
+
+[[lessons]]
+title = "Quiz: Protein trafficking and quality control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the signal recognition particle (SRP) do?"
+explanation = "SRP binds the nascent signal sequence and docks the ribosome on Sec61 at the ER."
+options = [
+  { text = "Recognizes the signal peptide and targets the ribosome to the ER translocon", correct = true },
+  { text = "Degrades all newly made proteins" },
+  { text = "Replicates DNA" },
+  { text = "Pumps protons into the lysosome" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tag directs enzymes to the lysosome?"
+explanation = "The M6P tag is recognized by receptors that route hydrolases to lysosomes."
+options = [
+  { text = "Mannose-6-phosphate", correct = true },
+  { text = "A poly-A tail" },
+  { text = "A 5' cap" },
+  { text = "Ubiquitin alone" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the unfolded protein response (UPR) sense?"
+explanation = "ER stress from misfolded proteins triggers the UPR, and persistent stress leads to ERAD."
+options = [
+  { text = "Accumulation of misfolded proteins in the ER", correct = true },
+  { text = "High glucose in the cytosol" },
+  { text = "DNA double-strand breaks" },
+  { text = "Excess oxygen in mitochondria" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "At [S] much greater than Km, the reaction rate is approximately what?"
+explanation = "Far above Km the enzyme is saturated and v approaches Vmax independent of [S]."
+options = [
+  { text = "Constant near Vmax (zero-order in substrate)", correct = true },
+  { text = "First-order in substrate" },
+  { text = "Zero" },
+  { text = "Negative" },
+]
+
+[[lessons.quiz]]
+prompt = "Secondary active transport is powered by what?"
+explanation = "Symporters/antiporters use the energy stored in an ion gradient set up by ATP-driven pumps."
+options = [
+  { text = "An ion gradient (such as Na+) maintained by a primary pump", correct = true },
+  { text = "Direct ATP hydrolysis at the transporter" },
+  { text = "Light absorption" },
+  { text = "Simple diffusion of water" },
+]
+
+[[lessons.quiz]]
+prompt = "Which motor protein walks along actin filaments?"
+explanation = "Myosin is the actin-based motor; kinesin and dynein use microtubules."
+options = [
+  { text = "Myosin", correct = true },
+  { text = "Kinesin" },
+  { text = "Dynein" },
+  { text = "Lamin" },
+]
+
+[[lessons.quiz]]
+prompt = "A Hill coefficient greater than 1 indicates what?"
+explanation = "n > 1 makes the dose-response curve steeper, reflecting cooperative binding."
+options = [
+  { text = "Positive cooperativity (steeper, switch-like response)", correct = true },
+  { text = "No binding at all" },
+  { text = "Negative free energy" },
+  { text = "Loss of all receptors" },
+]
+
+[[lessons.quiz]]
+prompt = "The membrane potential contribution to the proton-motive force is denoted by what?"
+explanation = "delta-psi is the electrical (membrane-potential) term in the proton-motive force."
+options = [
+  { text = "delta-psi", correct = true },
+  { text = "Km" },
+  { text = "Vmax" },
+  { text = "EC50" },
+]
+
+[[lessons.quiz]]
+prompt = "Misfolded ER proteins that cannot be rescued are removed by which system?"
+explanation = "ERAD retro-translocates terminally misfolded proteins for ubiquitin-proteasome degradation."
+options = [
+  { text = "ER-associated degradation via the ubiquitin-proteasome pathway", correct = true },
+  { text = "Mitochondrial fission" },
+  { text = "DNA replication" },
+  { text = "Exocytosis to the cell surface" },
+]

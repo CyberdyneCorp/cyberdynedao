@@ -1,0 +1,467 @@
+title = "Sustainable Construction & Decarbonization"
+description = "Building for a low-carbon, resilient future: energy and water efficiency, low-carbon materials, life-cycle assessment, circularity and net-zero pathways for infrastructure - grounded in real standards (EN 15978, ISO 14040, LEED, AQUA-HQE) with worked carbon and LCA calculations and a diagram in every lesson."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The built environment is responsible for roughly what share of global energy-related CO2 emissions?"
+explanation = "Buildings and construction account for around 37 percent of energy-related CO2, split between operational and embodied carbon."
+options = [
+  { text = "About 5 percent" },
+  { text = "About 37 percent", correct = true },
+  { text = "About 75 percent" },
+  { text = "About 95 percent" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between operational and embodied carbon?"
+explanation = "Operational = in-use energy and water; embodied = extraction, manufacture, transport, construction, and end of life of materials."
+options = [
+  { text = "They are the same thing" },
+  { text = "Operational carbon comes from running the building (energy, water); embodied carbon is locked into the materials and construction process", correct = true },
+  { text = "Operational carbon only applies to bridges" },
+  { text = "Embodied carbon is emitted only after demolition" },
+]
+
+[[lessons]]
+title = "Sustainability principles in civil works"
+type = "text"
+duration = "9 min"
+body = "02-sustainability-principles-in-civil-works.md"
+
+[[lessons]]
+title = "Quiz: Sustainability principles in civil works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the three pillars of sustainable construction?"
+explanation = "The triple bottom line: environmental, social, and economic value considered together across the asset's life."
+options = [
+  { text = "Steel, concrete, and timber" },
+  { text = "Environmental, social, and economic", correct = true },
+  { text = "Design, build, and demolish" },
+  { text = "Water, energy, and waste" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is 'first cost tunnel vision' a trap in sustainable design?"
+explanation = "In the worked example the efficient pump cost more up front but was far cheaper over its 25 year life."
+options = [
+  { text = "First cost is impossible to estimate" },
+  { text = "A design cheap to build can be expensive to run; decisions should use life-cycle cost and carbon, not day-one capital cost alone", correct = true },
+  { text = "First cost is always higher for green options" },
+  { text = "Regulations forbid estimating first cost" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct order of the reduction hierarchy?"
+explanation = "Avoided demand is always cheaper and cleaner than a green version of the same demand; offsetting is the last resort."
+options = [
+  { text = "Offset, then supply cleanly, then be efficient, then avoid" },
+  { text = "Avoid demand, then improve efficiency, then supply cleanly, then offset the residual", correct = true },
+  { text = "Offset everything, then build normally" },
+  { text = "Supply cleanly first, avoiding is unnecessary" },
+]
+
+[[lessons]]
+title = "Energy and water efficiency"
+type = "text"
+duration = "10 min"
+body = "04-energy-and-water-efficiency.md"
+
+[[lessons]]
+title = "Quiz: Energy and water efficiency"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Energy Use Intensity (EUI) measure?"
+explanation = "EUI is kWh per square metre per year - an operational, not embodied, metric, and lower is better."
+options = [
+  { text = "The peak power draw of the largest motor" },
+  { text = "Annual energy consumption per unit of floor area, letting different buildings be benchmarked on one number", correct = true },
+  { text = "The number of light fittings per room" },
+  { text = "The embodied carbon of the structure" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does efficient design start with passive strategies?"
+explanation = "Orientation, envelope, daylight, and natural ventilation cut demand before any active system is added."
+options = [
+  { text = "Passive strategies are required by law everywhere" },
+  { text = "The cheapest and cleanest unit of energy is the one you never need, so reducing demand comes before sizing equipment", correct = true },
+  { text = "Active systems never save energy" },
+  { text = "Passive design has no capital cost" },
+]
+
+[[lessons.quiz]]
+prompt = "Using 450,000 kWh electricity at 0.20 kg CO2/kWh, what is the annual electricity carbon?"
+explanation = "450,000 x 0.20 = 90,000 kg CO2 per year from electricity."
+options = [
+  { text = "9,000 kg CO2" },
+  { text = "90,000 kg CO2", correct = true },
+  { text = "450,000 kg CO2" },
+  { text = "2,250 kg CO2" },
+]
+
+[[lessons]]
+title = "Low-carbon materials and embodied carbon"
+type = "text"
+duration = "11 min"
+body = "06-low-carbon-materials-and-embodied-carbon.md"
+
+[[lessons]]
+title = "Quiz: Low-carbon materials and embodied carbon"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is embodied carbon described as 'front-loaded' and urgent?"
+explanation = "Unlike operational carbon spread over decades, embodied carbon is largely spent up front - design it out early."
+options = [
+  { text = "It is only emitted after 50 years of use" },
+  { text = "Most of it is emitted before the building opens, during material production and construction, so it cannot be recovered later", correct = true },
+  { text = "It only matters for temporary structures" },
+  { text = "It can always be offset for free" },
+]
+
+[[lessons.quiz]]
+prompt = "How can the embodied carbon of concrete be reduced?"
+explanation = "Clinker is the carbon-intensive part; slag and fly ash substitution cut it substantially, as shown by the slab example."
+options = [
+  { text = "By pouring more of it" },
+  { text = "By replacing part of the Portland cement clinker with supplementary cementitious materials such as GGBS or fly ash", correct = true },
+  { text = "By curing it faster only" },
+  { text = "By painting the finished surface" },
+]
+
+[[lessons.quiz]]
+prompt = "For 200 m3 of concrete, switching from 300 to 190 kg CO2e/m3 saves roughly how much?"
+explanation = "200 x (300 - 190) = 22,000 kg = 22 t CO2e, a 37 percent reduction."
+options = [
+  { text = "About 2 t CO2e" },
+  { text = "About 22 t CO2e", correct = true },
+  { text = "About 60 t CO2e" },
+  { text = "Nothing, it is the same mix" },
+]
+
+[[lessons]]
+title = "Life-cycle assessment (LCA)"
+type = "text"
+duration = "11 min"
+body = "08-life-cycle-assessment-lca.md"
+
+[[lessons]]
+title = "Quiz: Life-cycle assessment (LCA)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the four phases of an ISO 14040 LCA?"
+explanation = "Goal and scope -> LCI -> LCIA -> interpretation, per ISO 14040/44."
+options = [
+  { text = "Design, tender, build, demolish" },
+  { text = "Goal and scope, inventory analysis, impact assessment, interpretation", correct = true },
+  { text = "Reduce, reuse, recycle, recover" },
+  { text = "Plan, do, check, act" },
+]
+
+[[lessons.quiz]]
+prompt = "In EN 15978, what do modules A1-A3 cover?"
+explanation = "A1-A3 is the product/cradle-to-gate stage; B is use, C is end of life, and D is beyond the boundary."
+options = [
+  { text = "The use stage energy and water" },
+  { text = "End-of-life demolition and disposal" },
+  { text = "The product stage: raw material supply, transport, and manufacture (cradle to gate)", correct = true },
+  { text = "Benefits beyond the system boundary" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must an LCA define a functional unit and boundary?"
+explanation = "A small A1-A3 figure can conceal a large B or C burden; an honest boundary and functional unit prevent burden shifting."
+options = [
+  { text = "To make the report longer" },
+  { text = "So results are comparable and you cannot 'win' one stage while hiding a larger burden in another", correct = true },
+  { text = "Because ISO forbids using kg CO2e" },
+  { text = "To avoid measuring the use stage" },
+]
+
+[[lessons]]
+title = "Circular economy and construction waste"
+type = "text"
+duration = "10 min"
+body = "10-circular-economy-and-construction-waste.md"
+
+[[lessons]]
+title = "Quiz: Circular economy and construction waste"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the order of the waste hierarchy from best to worst?"
+explanation = "Prevention is best; landfill disposal is the last resort."
+options = [
+  { text = "Dispose, recover, recycle, reuse, prevent" },
+  { text = "Prevent, reuse, recycle, recover, dispose", correct = true },
+  { text = "Recycle, prevent, dispose, reuse, recover" },
+  { text = "Reuse, dispose, prevent, recycle, recover" },
+]
+
+[[lessons.quiz]]
+prompt = "What does 'design for disassembly' (DfD) enable?"
+explanation = "Bolted, reversible connections let elements be reused, supporting the building-as-material-bank idea."
+options = [
+  { text = "Faster concrete curing" },
+  { text = "Recovering components intact at end of life by using reversible connections instead of permanent bonds", correct = true },
+  { text = "Higher embodied carbon" },
+  { text = "Eliminating the need for any structure" },
+]
+
+[[lessons.quiz]]
+prompt = "If 1,600 t of 2,000 t of waste is kept out of landfill, the diversion rate is:"
+explanation = "1,600 / 2,000 x 100 = 80 percent, a common certification threshold."
+options = [
+  { text = "20 percent" },
+  { text = "80 percent", correct = true },
+  { text = "160 percent" },
+  { text = "40 percent" },
+]
+
+[[lessons]]
+title = "Green building certifications (LEED, AQUA)"
+type = "text"
+duration = "10 min"
+body = "12-green-building-certifications-leed-aqua.md"
+
+[[lessons]]
+title = "Quiz: Green building certifications (LEED, AQUA)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is AQUA-HQE?"
+explanation = "AQUA-HQE, run by Fundacao Vanzolini, adapts HQE to Brazil and aligns with ABNT NBR 15575 performance requirements."
+options = [
+  { text = "A type of low-carbon cement" },
+  { text = "The Brazilian adaptation of the French HQE green-building certification, tailored to local climate and standards", correct = true },
+  { text = "A water-only rating with no energy criteria" },
+  { text = "A demolition waste landfill classification" },
+]
+
+[[lessons.quiz]]
+prompt = "A LEED project earns 67 points. What level does it achieve?"
+explanation = "67 points falls in the 60 to 79 band, which is LEED Gold."
+options = [
+  { text = "Certified" },
+  { text = "Silver" },
+  { text = "Gold", correct = true },
+  { text = "Platinum" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main risk of chasing certification points?"
+explanation = "The rating is a means to verify performance, not the end - design for the outcome and let the score follow."
+options = [
+  { text = "The building becomes too energy efficient" },
+  { text = "Optimizing for the checklist instead of real outcomes - 'greenwashing by checklist', where the score becomes the goal", correct = true },
+  { text = "Points cannot be audited" },
+  { text = "Certification is illegal in Brazil" },
+]
+
+[[lessons]]
+title = "Climate resilience and adaptation"
+type = "text"
+duration = "10 min"
+body = "14-climate-resilience-and-adaptation.md"
+
+[[lessons]]
+title = "Quiz: Climate resilience and adaptation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between mitigation and adaptation?"
+explanation = "Both are needed: cut emissions to limit warming, and adapt assets for the warming already locked in."
+options = [
+  { text = "They are the same thing" },
+  { text = "Mitigation reduces future warming by cutting emissions; adaptation prepares infrastructure for climate change that is already happening", correct = true },
+  { text = "Adaptation only means adding more concrete" },
+  { text = "Mitigation applies only to bridges" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the assumption of 'stationarity' now a problem in design?"
+explanation = "Design must use forward-looking projections and add headroom rather than assume a stationary climate."
+options = [
+  { text = "It makes calculations too simple" },
+  { text = "It assumes the future is statistically like the past, but a changing climate shifts the baseline, so historic storms recur more often", correct = true },
+  { text = "It only applies to structural steel" },
+  { text = "It over-designs every culvert" },
+]
+
+[[lessons.quiz]]
+prompt = "With a 20 percent rainfall-intensity uplift, a culvert flow of 2.92 m3/s becomes about:"
+explanation = "Q scales with intensity: 2.92 x 1.20 = 3.50 m3/s, so about 20 percent more capacity is needed."
+options = [
+  { text = "2.34 m3/s" },
+  { text = "2.92 m3/s, unchanged" },
+  { text = "3.50 m3/s", correct = true },
+  { text = "5.84 m3/s" },
+]
+
+[[lessons]]
+title = "Net-zero pathways for infrastructure"
+type = "text"
+duration = "11 min"
+body = "16-net-zero-pathways-for-infrastructure.md"
+
+[[lessons]]
+title = "Quiz: Net-zero pathways for infrastructure"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does 'net zero' mean for an infrastructure asset?"
+explanation = "Net zero spans operational and embodied carbon; residual emissions are balanced by removals."
+options = [
+  { text = "It emits no carbon during construction only" },
+  { text = "Its whole-life greenhouse gas emissions are balanced by an equal amount removed, so its net contribution is zero", correct = true },
+  { text = "It uses zero water" },
+  { text = "It has zero capital cost" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct priority in a credible net-zero pathway?"
+explanation = "Reduce first, offset last - and offset residuals with high-quality removals, not cheap avoidance credits."
+options = [
+  { text = "Offset everything first, then reduce if convenient" },
+  { text = "Reduce operational and embodied carbon as far as feasible first, then offset only the residual with quality removals", correct = true },
+  { text = "Ignore embodied carbon entirely" },
+  { text = "Buy the cheapest avoidance credits available" },
+]
+
+[[lessons.quiz]]
+prompt = "In the worked balance, how much of the 6,500 t baseline was designed out before any offset was purchased?"
+explanation = "Reduction cut 6,500 to 2,200 t; the 4,300 t difference (about 66 percent) was designed out, and only the residual was offset."
+options = [
+  { text = "None of it" },
+  { text = "About 2,200 t" },
+  { text = "About 4,300 t, roughly 66 percent", correct = true },
+  { text = "All 6,500 t" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What are the three pillars of sustainable construction?"
+explanation = "The triple bottom line, judged across the asset's whole life."
+options = [
+  { text = "Cement, steel, timber" },
+  { text = "Environmental, social, economic", correct = true },
+  { text = "Design, build, operate" },
+  { text = "Air, water, soil" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should decisions use life-cycle cost rather than first cost?"
+explanation = "The efficient-pump example: higher capital, far lower whole-life cost."
+options = [
+  { text = "First cost cannot be measured" },
+  { text = "A design cheap to build can be expensive to run; life-cycle cost and carbon capture the whole picture", correct = true },
+  { text = "Life-cycle cost is always lower on day one" },
+  { text = "Regulations ban first-cost estimates" },
+]
+
+[[lessons.quiz]]
+prompt = "A building uses 750,000 kWh/yr over 5,000 m2. What is its EUI?"
+explanation = "750,000 / 5,000 = 150 kWh per square metre per year."
+options = [
+  { text = "15 kWh/m2/yr" },
+  { text = "150 kWh/m2/yr", correct = true },
+  { text = "1,500 kWh/m2/yr" },
+  { text = "3.75 kWh/m2/yr" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is embodied carbon urgent to design out early?"
+explanation = "Front-loaded carbon in materials must be avoided at design stage."
+options = [
+  { text = "It is only emitted after demolition" },
+  { text = "It is front-loaded - largely emitted before the building opens - and cannot be recovered afterwards", correct = true },
+  { text = "It is always smaller than operational carbon" },
+  { text = "It can be offset for free" },
+]
+
+[[lessons.quiz]]
+prompt = "In EN 15978, which modules cover the use stage of a building?"
+explanation = "B modules cover use, maintenance, repair, replacement, and operational energy (B6) and water (B7)."
+options = [
+  { text = "A1-A3" },
+  { text = "A4-A5" },
+  { text = "B1-B7", correct = true },
+  { text = "C1-C4" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the order of the waste hierarchy from best to worst?"
+explanation = "Prevention is best, landfill disposal worst; reuse beats recycling."
+options = [
+  { text = "Dispose, recover, recycle, reuse, prevent" },
+  { text = "Prevent, reuse, recycle, recover, dispose", correct = true },
+  { text = "Recycle, recover, prevent, reuse, dispose" },
+  { text = "Reuse, recycle, dispose, prevent, recover" },
+]
+
+[[lessons.quiz]]
+prompt = "How can the embodied carbon of a concrete slab be reduced?"
+explanation = "Cement clinker is the carbon-heavy part; slag and fly ash substitution cut it, as in the 22 t saving example."
+options = [
+  { text = "Add more Portland cement" },
+  { text = "Replace part of the clinker with supplementary cementitious materials such as GGBS or fly ash", correct = true },
+  { text = "Cure it in sunlight" },
+  { text = "Increase its thickness" },
+]
+
+[[lessons.quiz]]
+prompt = "A LEED project earns 55 points. What certification level is that?"
+explanation = "50 to 59 points is LEED Silver; Gold starts at 60."
+options = [
+  { text = "Certified" },
+  { text = "Silver", correct = true },
+  { text = "Gold" },
+  { text = "Platinum" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is designing for 'stationarity' now considered unsafe?"
+explanation = "Adaptation requires forward-looking projections and capacity headroom, not the stationary assumption."
+options = [
+  { text = "It over-designs every asset" },
+  { text = "It assumes the future matches the past, but climate change shifts the baseline so historic storms recur more often", correct = true },
+  { text = "It ignores structural loads" },
+  { text = "It only affects timber buildings" },
+]
+
+[[lessons.quiz]]
+prompt = "In a credible net-zero pathway, what comes before offsetting?"
+explanation = "Reduce first, offset last; reduction should do the heavy lifting before any removals are purchased."
+options = [
+  { text = "Nothing - offset first" },
+  { text = "Reducing operational and embodied carbon as far as feasible, so only the true residual is offset with quality removals", correct = true },
+  { text = "Buying the cheapest avoidance credits" },
+  { text = "Ignoring embodied carbon" },
+]

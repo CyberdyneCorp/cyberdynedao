@@ -1,0 +1,273 @@
+title = "Engineering Statics — Intermediate"
+description = "The core quantitative methods of statics: equilibrium of a rigid body in 2-D and 3-D, analysis of trusses by the method of joints and the method of sections, frames and machines with multi-force members, and the internal shear-force and bending-moment diagrams that follow. Worked with linear systems in Python."
+level = "Intermediate"
+
+[[lessons]]
+title = "Rigid-body equilibrium in 2-D"
+type = "text"
+duration = "12 min"
+body = "00-rigid-body-equilibrium-in-2-d.md"
+
+[[lessons]]
+title = "Quiz: Rigid-body equilibrium in 2-D"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many independent equilibrium equations apply to a rigid body in 2-D?"
+explanation = "sum Fx = 0, sum Fy = 0, sum M = 0 - three equations."
+options = [
+  { text = "three", correct = true },
+  { text = "two" },
+  { text = "six" },
+  { text = "one" },
+]
+
+[[lessons.quiz]]
+prompt = "A smart choice of moment point is one that:"
+explanation = "Taking moments through unknowns removes them from that equation."
+options = [
+  { text = "lies on the intersection of unknown forces to eliminate them", correct = true },
+  { text = "is far from all forces" },
+  { text = "is the centroid of the body" },
+  { text = "maximizes the moment arm" },
+]
+
+[[lessons.quiz]]
+prompt = "For a simply supported beam, a central point load P gives each reaction:"
+explanation = "By symmetry each support carries half the central load."
+options = [
+  { text = "P/2", correct = true },
+  { text = "P" },
+  { text = "P/4" },
+  { text = "2P" },
+]
+
+[[lessons]]
+title = "Equilibrium in 3-D"
+type = "text"
+duration = "12 min"
+body = "02-equilibrium-in-3-d.md"
+
+[[lessons]]
+title = "Quiz: Equilibrium in 3-D"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A rigid body in 3-D has how many equilibrium equations?"
+explanation = "Three force and three moment equations: six total."
+options = [
+  { text = "six", correct = true },
+  { text = "three" },
+  { text = "four" },
+  { text = "nine" },
+]
+
+[[lessons.quiz]]
+prompt = "A force along a member is written as magnitude times:"
+explanation = "F vector = F * (d/|d|), the unit direction vector."
+options = [
+  { text = "the unit vector along the member's line of action", correct = true },
+  { text = "the member length" },
+  { text = "the position of one endpoint" },
+  { text = "the cross product of the endpoints" },
+]
+
+[[lessons.quiz]]
+prompt = "In 3-D the moment of a force is computed as:"
+explanation = "The moment vector is the cross product r x F."
+options = [
+  { text = "r cross F", correct = true },
+  { text = "r dot F" },
+  { text = "r + F" },
+  { text = "|r| |F|" },
+]
+
+[[lessons]]
+title = "Trusses: the method of joints"
+type = "text"
+duration = "12 min"
+body = "04-trusses-the-method-of-joints.md"
+
+[[lessons]]
+title = "Quiz: Trusses: the method of joints"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Each member of an ideal truss carries:"
+explanation = "Two-force members carry pure axial force along their length."
+options = [
+  { text = "axial force only (tension or compression)", correct = true },
+  { text = "bending moment only" },
+  { text = "shear force only" },
+  { text = "torsion only" },
+]
+
+[[lessons.quiz]]
+prompt = "The method of joints works best by starting at a joint with:"
+explanation = "Two scalar equations per joint solve at most two unknowns."
+options = [
+  { text = "at most two unknown member forces", correct = true },
+  { text = "the most members" },
+  { text = "the applied load" },
+  { text = "three unknown members" },
+]
+
+[[lessons.quiz]]
+prompt = "If a member force comes out negative under a tension assumption, the member is:"
+explanation = "Negative means the actual force opposes the assumed tension - compression."
+options = [
+  { text = "in compression", correct = true },
+  { text = "in tension" },
+  { text = "a zero-force member" },
+  { text = "overstressed" },
+]
+
+[[lessons]]
+title = "Trusses: the method of sections"
+type = "text"
+duration = "11 min"
+body = "06-trusses-the-method-of-sections.md"
+
+[[lessons]]
+title = "Quiz: Trusses: the method of sections"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The method of sections cuts through at most how many unknown members?"
+explanation = "Three rigid-body equations solve up to three cut-member unknowns."
+options = [
+  { text = "three", correct = true },
+  { text = "two" },
+  { text = "one" },
+  { text = "four" },
+]
+
+[[lessons.quiz]]
+prompt = "To find one cut member directly, take moments about:"
+explanation = "That point removes the other two unknowns from the moment equation."
+options = [
+  { text = "the intersection of the other two cut members", correct = true },
+  { text = "the loaded joint" },
+  { text = "the centroid of the truss" },
+  { text = "a support reaction" },
+]
+
+[[lessons.quiz]]
+prompt = "For a fixed bending moment, increasing truss depth makes the chord force:"
+explanation = "Chord force varies inversely with depth: F = M/h."
+options = [
+  { text = "smaller (F = M/h)", correct = true },
+  { text = "larger" },
+  { text = "unchanged" },
+  { text = "zero" },
+]
+
+[[lessons]]
+title = "Frames, machines & internal forces"
+type = "text"
+duration = "13 min"
+body = "08-frames-machines-internal-forces.md"
+
+[[lessons]]
+title = "Quiz: Frames, machines & internal forces"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Frames and machines differ from trusses because they contain:"
+explanation = "Multi-force members are loaded at more than two points."
+options = [
+  { text = "multi-force members carrying shear and bending", correct = true },
+  { text = "only two-force members" },
+  { text = "no internal forces" },
+  { text = "only cables" },
+]
+
+[[lessons.quiz]]
+prompt = "The relationship between shear V and bending moment M along a beam is:"
+explanation = "The slope of the bending-moment diagram equals the shear force."
+options = [
+  { text = "dM/dx = V", correct = true },
+  { text = "dV/dx = M" },
+  { text = "M = V" },
+  { text = "dM/dx = -M" },
+]
+
+[[lessons.quiz]]
+prompt = "When dismembering a frame, forces at a shared pin obey:"
+explanation = "Action-reaction links the pin forces between connected members."
+options = [
+  { text = "Newton's third law: equal and opposite on the two members", correct = true },
+  { text = "they are zero by definition" },
+  { text = "they double at the pin" },
+  { text = "they act only on the heavier member" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A properly constrained 2-D rigid body needs how many reactions for determinacy?"
+explanation = "Three reactions match the three planar equilibrium equations."
+options = [
+  { text = "three", correct = true },
+  { text = "two" },
+  { text = "four" },
+  { text = "six" },
+]
+
+[[lessons.quiz]]
+prompt = "In 3-D, the unit vector along a member from A to B is:"
+explanation = "Divide the position difference by its magnitude."
+options = [
+  { text = "(B - A) / |B - A|", correct = true },
+  { text = "B - A" },
+  { text = "A - B" },
+  { text = "|B - A|" },
+]
+
+[[lessons.quiz]]
+prompt = "A zero-force member in a truss carries:"
+explanation = "Certain geometries force a member to carry zero force."
+options = [
+  { text = "no axial force under the given loading", correct = true },
+  { text = "the largest force" },
+  { text = "only compression" },
+  { text = "half the applied load" },
+]
+
+[[lessons.quiz]]
+prompt = "The method of sections is preferred over joints when you need:"
+explanation = "Sections targets selected members without solving the whole truss."
+options = [
+  { text = "a few specific member forces quickly", correct = true },
+  { text = "the force in every member" },
+  { text = "support reactions only" },
+  { text = "displacements" },
+]
+
+[[lessons.quiz]]
+prompt = "The peak bending moment in a simply supported beam with a central point load occurs:"
+explanation = "Moment rises linearly to a maximum under the central load."
+options = [
+  { text = "at midspan under the load", correct = true },
+  { text = "at the supports" },
+  { text = "at the quarter points" },
+  { text = "nowhere - it is constant" },
+]
+
+[[lessons.quiz]]
+prompt = "Assembling all joint equilibrium equations of a truss yields:"
+explanation = "Joint equations are linear in the member forces."
+options = [
+  { text = "a linear system A f = b solvable at once", correct = true },
+  { text = "a nonlinear system" },
+  { text = "a differential equation" },
+  { text = "an underdetermined system always" },
+]

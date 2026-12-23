@@ -1,0 +1,314 @@
+title = "Protein-Ligand Binding & Free-Energy Methods — Basics"
+description = "An intuitive introduction to how small molecules bind proteins and how we quantify that binding. Covers the binding equilibrium and the dissociation constant Kd, the link between affinity and free energy, the enthalpy-entropy decomposition, the molecular forces that drive recognition, the induced-fit and conformational-selection models, and how affinity is measured experimentally. Interactive binding isotherms and process diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "The binding equilibrium and Kd"
+type = "text"
+duration = "10 min"
+body = "00-the-binding-equilibrium-and-kd.md"
+
+[[lessons]]
+title = "Quiz: The binding equilibrium and Kd"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a smaller dissociation constant Kd indicate?"
+explanation = "Kd is the free-ligand concentration for half-occupancy; lower Kd means higher affinity."
+options = [
+  { text = "Tighter binding between ligand and receptor", correct = true },
+  { text = "Weaker binding" },
+  { text = "No binding at all" },
+  { text = "A covalent bond has formed" },
+]
+
+[[lessons.quiz]]
+prompt = "Kd can be written as the ratio of which two rate constants?"
+explanation = "Kd = koff/kon, the balance of dissociation over association rates."
+options = [
+  { text = "koff / kon", correct = true },
+  { text = "kon / koff" },
+  { text = "kon * koff" },
+  { text = "kon + koff" },
+]
+
+[[lessons.quiz]]
+prompt = "At what free-ligand concentration is the receptor half-occupied?"
+explanation = "The Langmuir isotherm gives 50% occupancy exactly at [L] = Kd."
+options = [
+  { text = "When [L] equals Kd", correct = true },
+  { text = "When [L] equals zero" },
+  { text = "When [L] is twice Kd" },
+  { text = "Never; occupancy is always full" },
+]
+
+[[lessons]]
+title = "From affinity to free energy"
+type = "text"
+duration = "11 min"
+body = "02-from-affinity-to-free-energy.md"
+
+[[lessons]]
+title = "Quiz: From affinity to free energy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is binding free energy related to the dissociation constant?"
+explanation = "ΔG° = -RT ln Ka = RT ln Kd; more negative ΔG° means tighter binding."
+options = [
+  { text = "ΔG° = RT ln Kd", correct = true },
+  { text = "ΔG° = RT * Kd" },
+  { text = "ΔG° = Kd / RT" },
+  { text = "ΔG° is independent of Kd" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how much binding free energy does each 10-fold gain in affinity buy at room temperature?"
+explanation = "RT ln 10 is about 1.36 kcal/mol at 298 K, so the relationship is logarithmic."
+options = [
+  { text = "About 1.36 kcal/mol", correct = true },
+  { text = "About 10 kcal/mol" },
+  { text = "About 100 kcal/mol" },
+  { text = "Zero, affinity and energy are unrelated" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is roughly 1 kcal/mol accuracy ('chemical accuracy') the target for binding prediction?"
+explanation = "A 1000-fold affinity span is only about 4 kcal/mol, so methods must resolve ~1 kcal/mol."
+options = [
+  { text = "Affinity differences of interest are tiny on the molecular energy scale", correct = true },
+  { text = "Because proteins have exactly 1 kcal/mol of energy" },
+  { text = "Because solvents always add 1 kcal/mol" },
+  { text = "Because experiments cannot measure better than that" },
+]
+
+[[lessons]]
+title = "Enthalpy, entropy and the binding signature"
+type = "text"
+duration = "11 min"
+body = "04-enthalpy-entropy-and-the-binding-signature.md"
+
+[[lessons]]
+title = "Quiz: Enthalpy, entropy and the binding signature"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does binding free energy decompose?"
+explanation = "Gibbs free energy combines enthalpic and entropic contributions."
+options = [
+  { text = "ΔG = ΔH - TΔS", correct = true },
+  { text = "ΔG = ΔH + TΔS squared" },
+  { text = "ΔG = TΔS - ΔH always positive" },
+  { text = "ΔG depends only on temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Which experimental method directly yields the full thermodynamic signature (Kd, ΔH, stoichiometry)?"
+explanation = "ITC measures heat of binding, giving Kd, ΔH and stoichiometry in one experiment."
+options = [
+  { text = "Isothermal titration calorimetry (ITC)", correct = true },
+  { text = "X-ray crystallography" },
+  { text = "Mass spectrometry" },
+  { text = "Circular dichroism" },
+]
+
+[[lessons.quiz]]
+prompt = "What is enthalpy-entropy compensation?"
+explanation = "Tightening a contact often rigidifies the complex, paying back entropy."
+options = [
+  { text = "Gains in ΔH are partly offset by losses in entropy, so ΔG moves less", correct = true },
+  { text = "Enthalpy and entropy are always equal" },
+  { text = "Entropy always dominates over enthalpy" },
+  { text = "Compensation only occurs at zero temperature" },
+]
+
+[[lessons]]
+title = "Molecular forces in recognition"
+type = "text"
+duration = "10 min"
+body = "06-molecular-forces-in-recognition.md"
+
+[[lessons]]
+title = "Quiz: Molecular forces in recognition"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which interaction is the dominant driver of binding for many drugs?"
+explanation = "Burying nonpolar surface releases structured water, a strongly favourable contribution."
+options = [
+  { text = "The hydrophobic effect (releasing ordered water)", correct = true },
+  { text = "Covalent bond formation" },
+  { text = "Gravitational attraction" },
+  { text = "Nuclear forces" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Lennard-Jones potential describe?"
+explanation = "Its 12-6 form captures steric repulsion and dispersion attraction."
+options = [
+  { text = "The balance of van der Waals attraction and short-range repulsion", correct = true },
+  { text = "Only covalent bonding" },
+  { text = "Only electrostatic salt bridges" },
+  { text = "The entropy of solvent" },
+]
+
+[[lessons.quiz]]
+prompt = "Hydrogen bonds are especially important for which property of binding?"
+explanation = "Directional donor-acceptor geometry makes H-bonds key to selective recognition."
+options = [
+  { text = "Specificity, because they are directional", correct = true },
+  { text = "Color of the complex" },
+  { text = "Molecular weight" },
+  { text = "Boiling point" },
+]
+
+[[lessons]]
+title = "Induced fit and conformational selection"
+type = "text"
+duration = "10 min"
+body = "08-induced-fit-and-conformational-selection.md"
+
+[[lessons]]
+title = "Quiz: Induced fit and conformational selection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the induced-fit model, what happens after the ligand binds?"
+explanation = "Induced fit means binding triggers a conformational adjustment of the receptor."
+options = [
+  { text = "The protein reshapes its pocket to optimise contacts", correct = true },
+  { text = "The ligand immediately dissociates" },
+  { text = "The protein unfolds completely" },
+  { text = "Nothing changes in the protein" },
+]
+
+[[lessons.quiz]]
+prompt = "In conformational selection, the ligand binds to:"
+explanation = "The protein already samples the competent state; the ligand selects and stabilises it."
+options = [
+  { text = "A pre-existing, often rare, binding-competent conformation", correct = true },
+  { text = "A conformation that does not exist before binding" },
+  { text = "The fully unfolded state only" },
+  { text = "Any random conformation with equal probability" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a cryptic pocket?"
+explanation = "Cryptic pockets appear only in certain conformations, explaining why static structures miss them."
+options = [
+  { text = "A binding site invisible in the apo structure that opens transiently", correct = true },
+  { text = "A site that is always wide open" },
+  { text = "A covalent warhead" },
+  { text = "A type of crystallisation buffer" },
+]
+
+[[lessons]]
+title = "Measuring affinity experimentally"
+type = "text"
+duration = "10 min"
+body = "10-measuring-affinity-experimentally.md"
+
+[[lessons]]
+title = "Quiz: Measuring affinity experimentally"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which method measures kon and koff in real time to give binding kinetics?"
+explanation = "SPR tracks association and dissociation, yielding rate constants and thus Kd."
+options = [
+  { text = "Surface plasmon resonance (SPR)", correct = true },
+  { text = "Isothermal titration calorimetry" },
+  { text = "X-ray diffraction" },
+  { text = "Gel electrophoresis" },
+]
+
+[[lessons.quiz]]
+prompt = "The Cheng-Prusoff relation converts which measured quantity to Ki?"
+explanation = "Ki = IC50 / (1 + [S]/Km) corrects IC50 for substrate competition."
+options = [
+  { text = "IC50", correct = true },
+  { text = "Molecular weight" },
+  { text = "Melting temperature" },
+  { text = "logP" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can residence time matter beyond equilibrium Kd?"
+explanation = "Slow dissociation can prolong target engagement independent of equilibrium affinity."
+options = [
+  { text = "A long residence time (1/koff) can sustain efficacy even with modest Kd", correct = true },
+  { text = "Residence time changes the molecular weight" },
+  { text = "It only affects the color of the assay" },
+  { text = "It is identical to Kd in all cases" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The dissociation constant Kd equals the ligand concentration at which:"
+explanation = "Half-maximal occupancy occurs at [L] = Kd in the Langmuir isotherm."
+options = [
+  { text = "The receptor is half-occupied", correct = true },
+  { text = "The receptor is fully saturated" },
+  { text = "No ligand is bound" },
+  { text = "The ligand is fully metabolised" },
+]
+
+[[lessons.quiz]]
+prompt = "Binding free energy relates to affinity by:"
+explanation = "Tighter binding (larger Ka, smaller Kd) gives a more negative ΔG°."
+options = [
+  { text = "ΔG° = -RT ln Ka", correct = true },
+  { text = "ΔG° = Ka * RT" },
+  { text = "ΔG° = RT / Ka" },
+  { text = "ΔG° is constant for all ligands" },
+]
+
+[[lessons.quiz]]
+prompt = "Two ligands with the same ΔG can differ in:"
+explanation = "Equal ΔG can arise from enthalpy-driven or entropy-driven binding."
+options = [
+  { text = "Their balance of enthalpy and entropy (thermodynamic signature)", correct = true },
+  { text = "Nothing; ΔG fixes everything" },
+  { text = "Only their molecular formula" },
+  { text = "Only their color" },
+]
+
+[[lessons.quiz]]
+prompt = "Which force is most often the dominant driver of small-molecule binding?"
+explanation = "Releasing ordered water from a nonpolar surface is strongly favourable."
+options = [
+  { text = "The hydrophobic effect", correct = true },
+  { text = "Covalent bonding" },
+  { text = "Magnetic attraction" },
+  { text = "Radioactive decay" },
+]
+
+[[lessons.quiz]]
+prompt = "Induced fit and conformational selection both describe:"
+explanation = "Both models address the role of receptor conformational change in binding."
+options = [
+  { text = "How protein flexibility participates in complex formation", correct = true },
+  { text = "How ligands are synthesised" },
+  { text = "How crystals are grown" },
+  { text = "How DNA is replicated" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technique gives Kd, ΔH and stoichiometry in a single experiment?"
+explanation = "ITC measures heat of titration to deliver the full thermodynamic signature."
+options = [
+  { text = "Isothermal titration calorimetry (ITC)", correct = true },
+  { text = "Surface plasmon resonance" },
+  { text = "Mass spectrometry" },
+  { text = "NMR chemical shift only" },
+]

@@ -1,0 +1,467 @@
+title = "Environmental Management, Auditing & ISO 14001"
+description = "Running environmental performance as a system - ISO 14001, aspects and impacts, objectives and indicators, auditing, compliance and due diligence, and ESG reporting. Every lesson explains one idea directly, shows it in a real example (a standards table, an indicator formula, or a process snippet), and draws it as a diagram, with a checkpoint quiz after each and a comprehensive final quiz."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the central idea of this course?"
+explanation = "Environmental performance is run as a management system, not produced as a one-off document."
+options = [
+  { text = "Filing a single annual environmental report" },
+  { text = "Managing environmental performance as a system - policy, objectives, evidence, audits and continual improvement", correct = true },
+  { text = "Passing a one-time government inspection" },
+  { text = "Installing a piece of monitoring software" },
+]
+
+[[lessons.quiz]]
+prompt = "Which standard is the backbone reference for the course?"
+explanation = "ISO 14001 defines the environmental management system (EMS) this course is built around."
+options = [
+  { text = "ISO 9001 for quality management" },
+  { text = "ISO 27001 for information security" },
+  { text = "ISO 14001 for environmental management systems", correct = true },
+  { text = "ISO 45001 for occupational health and safety" },
+]
+
+[[lessons]]
+title = "Environmental management systems and ISO 14001"
+type = "text"
+duration = "10 min"
+body = "02-environmental-management-systems-and-iso-14001.md"
+
+[[lessons]]
+title = "Quiz: Environmental management systems and ISO 14001"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does ISO 14001 actually specify?"
+explanation = "ISO 14001 sets EMS requirements, not pollution limits; the limits come from law and permits."
+options = [
+  { text = "Numeric emission limits for each pollutant" },
+  { text = "The requirements for an environmental management system - the machinery to identify impacts, set objectives and improve", correct = true },
+  { text = "A list of approved treatment technologies" },
+  { text = "Fines for non-compliance" },
+]
+
+[[lessons.quiz]]
+prompt = "What cycle is at the heart of ISO 14001?"
+explanation = "PDCA is the continual-improvement engine shared across ISO management-system standards."
+options = [
+  { text = "Design-Build-Operate-Transfer" },
+  { text = "Plan-Do-Check-Act (PDCA)", correct = true },
+  { text = "Reduce-Reuse-Recycle" },
+  { text = "Observe-Orient-Decide-Act" },
+]
+
+[[lessons.quiz]]
+prompt = "What did the 2015 revision of ISO 14001 emphasize?"
+explanation = "ISO 14001:2015 aligned to the High-Level Structure and added leadership, risk-based thinking and life-cycle perspective."
+options = [
+  { text = "Removing the need for any documentation" },
+  { text = "Leadership, risk-based thinking and a life-cycle perspective, on the shared High-Level Structure", correct = true },
+  { text = "Mandatory carbon offsetting" },
+  { text = "A ban on third-party certification" },
+]
+
+[[lessons]]
+title = "Environmental policy, aspects and impacts"
+type = "text"
+duration = "11 min"
+body = "04-environmental-policy-aspects-and-impacts.md"
+
+[[lessons]]
+title = "Quiz: Environmental policy, aspects and impacts"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What three commitments must an ISO 14001 environmental policy include?"
+explanation = "Those three commitments are mandatory content of the policy under ISO 14001."
+options = [
+  { text = "Profit, growth and market share" },
+  { text = "Protection of the environment, fulfilment of compliance obligations, and continual improvement", correct = true },
+  { text = "Zero emissions, zero waste and zero water use" },
+  { text = "Certification, marketing and reporting" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between an aspect and an impact?"
+explanation = "Aspect = cause you control (e.g. a discharge); impact = consequence. A wastewater discharge is the aspect; the oxygen depletion in the receiving river is the impact."
+options = [
+  { text = "They are two words for the same thing" },
+  { text = "An aspect is the element of your activity that interacts with the environment; the impact is the resulting change", correct = true },
+  { text = "An aspect is legal, an impact is illegal" },
+  { text = "An aspect is measured, an impact is not" },
+]
+
+[[lessons.quiz]]
+prompt = "Why rate aspects for 'significance'?"
+explanation = "Significance (severity x likelihood x legal/stakeholder weight) drives prioritisation of the significant aspects."
+options = [
+  { text = "To publish a longer register" },
+  { text = "To prioritise - so control effort and objectives focus on the significant aspects first", correct = true },
+  { text = "Because ISO forbids managing minor aspects" },
+  { text = "To calculate fines automatically" },
+]
+
+[[lessons]]
+title = "Objectives, targets and indicators"
+type = "text"
+duration = "11 min"
+body = "06-objectives-targets-and-indicators.md"
+
+[[lessons]]
+title = "Quiz: Objectives, targets and indicators"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which standard provides the vocabulary of environmental performance indicators?"
+explanation = "ISO 14031 covers environmental performance evaluation and its indicator families (MPI, OPI, ECI)."
+options = [
+  { text = "ISO 9001" },
+  { text = "ISO 14031", correct = true },
+  { text = "ISO 27001" },
+  { text = "ISO 50001" },
+]
+
+[[lessons.quiz]]
+prompt = "Why express an objective as an intensity (per-unit) figure?"
+explanation = "Intensity normalizes for output so genuine efficiency gains are visible even when volume changes."
+options = [
+  { text = "Because absolute totals are illegal" },
+  { text = "So the indicator stays comparable as production volume changes - improvement is not masked by output swings", correct = true },
+  { text = "To make the number larger" },
+  { text = "Because ISO forbids absolute values" },
+]
+
+[[lessons.quiz]]
+prompt = "A plant used 1,250,000 kWh to make 500,000 units. What is its energy intensity?"
+explanation = "1,250,000 / 500,000 = 2.5 kWh per unit."
+options = [
+  { text = "0.4 kWh per unit" },
+  { text = "2.5 kWh per unit", correct = true },
+  { text = "25 kWh per unit" },
+  { text = "1.25 kWh per unit" },
+]
+
+[[lessons]]
+title = "Environmental auditing"
+type = "text"
+duration = "11 min"
+body = "08-environmental-auditing.md"
+
+[[lessons]]
+title = "Quiz: Environmental auditing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which standard gives guidelines for auditing management systems?"
+explanation = "ISO 19011 provides guidelines for auditing management systems, including environmental ones."
+options = [
+  { text = "ISO 14001" },
+  { text = "ISO 19011", correct = true },
+  { text = "ISO 14040" },
+  { text = "ISO 31000" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes an audit finding valid?"
+explanation = "Findings must be evidence-based: criterion + objective evidence, never personal opinion."
+options = [
+  { text = "The seniority of the auditor" },
+  { text = "It is traceable to objective evidence compared against a defined criterion, not opinion", correct = true },
+  { text = "It is agreed by a vote" },
+  { text = "It appears in every audit" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between a first-party and a third-party audit?"
+explanation = "First party = internal; second party = supplier/customer; third party = independent certification."
+options = [
+  { text = "First party is illegal, third party is legal" },
+  { text = "First party is an internal audit by the organization itself; third party is by an independent certification body", correct = true },
+  { text = "First party checks finances, third party checks safety" },
+  { text = "There is no difference" },
+]
+
+[[lessons]]
+title = "Legal compliance and due diligence"
+type = "text"
+duration = "11 min"
+body = "10-legal-compliance-and-due-diligence.md"
+
+[[lessons]]
+title = "Quiz: Legal compliance and due diligence"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does ISO 14001 require regarding compliance obligations?"
+explanation = "Identify, access, evaluate, and evidence - compliance must be actively evaluated, not assumed."
+options = [
+  { text = "Only that you keep a copy of the law somewhere" },
+  { text = "That you identify them, evaluate compliance periodically, and keep evidence of the evaluation", correct = true },
+  { text = "That you achieve 100 percent compliance instantly" },
+  { text = "Nothing - it is voluntary" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Brazilian model, which licence authorizes operation and sets ongoing conditions?"
+explanation = "LP approves siting, LI authorizes construction, LO authorizes operation and sets monitoring conditions."
+options = [
+  { text = "Licenca Previa (LP)" },
+  { text = "Licenca de Instalacao (LI)" },
+  { text = "Licenca de Operacao (LO)", correct = true },
+  { text = "There is only one licence for everything" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of environmental due diligence before an acquisition?"
+explanation = "Phase I/II due diligence surfaces liabilities before you buy them; polluter-pays can make liability follow the site."
+options = [
+  { text = "To increase the purchase price" },
+  { text = "To investigate environmental risk and liability so you do not inherit hidden contamination or fines", correct = true },
+  { text = "To obtain an ISO certificate" },
+  { text = "To replace the operating licence" },
+]
+
+[[lessons]]
+title = "Environmental liabilities"
+type = "text"
+duration = "11 min"
+body = "12-environmental-liabilities.md"
+
+[[lessons]]
+title = "Quiz: Environmental liabilities"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For an environmental risk to exist under the conceptual site model, what must be present?"
+explanation = "Source-pathway-receptor must all connect; break any link and the risk is broken."
+options = [
+  { text = "Only a source of contamination" },
+  { text = "A source, a pathway, and a receptor - all three linked", correct = true },
+  { text = "A permit and a fine" },
+  { text = "An ISO 14001 certificate" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a long-dated remediation liability discounted to present value?"
+explanation = "Provisions for cleanups occurring over years are discounted to present value, e.g. cost / (1 + r) ^ n."
+options = [
+  { text = "To make it look smaller for marketing" },
+  { text = "Because money spent years from now is worth less today - the provision reflects the present value of future cost", correct = true },
+  { text = "Because ISO 14001 requires a 6 percent rate" },
+  { text = "Discounting is not allowed for liabilities" },
+]
+
+[[lessons.quiz]]
+prompt = "Under the polluter-pays principle, who can carry environmental liability?"
+explanation = "Liability can attach to operator, landowner and successors, which is why due diligence matters before a deal."
+options = [
+  { text = "Only the current government" },
+  { text = "The operator, the landowner and successors - liability can follow the site", correct = true },
+  { text = "Nobody once the site is sold" },
+  { text = "Only the original construction contractor" },
+]
+
+[[lessons]]
+title = "Emergency preparedness and response"
+type = "text"
+duration = "10 min"
+body = "14-emergency-preparedness-and-response.md"
+
+[[lessons]]
+title = "Quiz: Emergency preparedness and response"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does ISO 14001 clause 8.2 require for emergencies?"
+explanation = "Clause 8.2 requires emergency preparedness and response processes that are maintained and tested."
+options = [
+  { text = "Nothing - emergencies are outside its scope" },
+  { text = "To establish, maintain and periodically test processes for responding to potential emergency situations", correct = true },
+  { text = "Only to buy insurance" },
+  { text = "To report every emergency to ISO" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must emergency plans be tested with drills?"
+explanation = "Preparedness is validated by testing; untested plans fail on the real day."
+options = [
+  { text = "To use up the training budget" },
+  { text = "A plan is only real if it works under pressure - drills validate it and produce auditable evidence", correct = true },
+  { text = "Because ISO forbids written plans" },
+  { text = "To slow down production deliberately" },
+]
+
+[[lessons.quiz]]
+prompt = "In a spill response, what is an early priority once people are safe?"
+explanation = "Protect people, stop the source, contain to protect receptors, then notify - diluting into a river is itself an offence."
+options = [
+  { text = "Publish a press release first" },
+  { text = "Stop the source if safe and contain the spill to protect receptors, then notify per obligations", correct = true },
+  { text = "Wait until the next audit" },
+  { text = "Dilute it into the nearest river" },
+]
+
+[[lessons]]
+title = "Continuous improvement and ESG reporting"
+type = "text"
+duration = "11 min"
+body = "16-continuous-improvement-and-esg-reporting.md"
+
+[[lessons]]
+title = "Quiz: Continuous improvement and ESG reporting"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does effective corrective action require beyond fixing the immediate problem?"
+explanation = "CAPA is root-cause driven: contain, find root cause, act to prevent recurrence, then verify effectiveness."
+options = [
+  { text = "Blaming the operator on shift" },
+  { text = "Finding and addressing the root cause so the nonconformity does not recur", correct = true },
+  { text = "Hiding the nonconformity from auditors" },
+  { text = "Waiting for the next management review" },
+]
+
+[[lessons.quiz]]
+prompt = "In the GHG Protocol, what are Scope 1, 2 and 3 emissions?"
+explanation = "Scope 1 = direct; Scope 2 = purchased energy; Scope 3 = upstream and downstream value chain."
+options = [
+  { text = "Small, medium and large emissions" },
+  { text = "Direct emissions, purchased-energy emissions, and value-chain emissions respectively", correct = true },
+  { text = "Past, present and future emissions" },
+  { text = "Air, water and soil emissions" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a working EMS support credible ESG reporting?"
+explanation = "The EMS is the engine room: it produces the auditable evidence that makes ESG disclosure credible rather than marketing."
+options = [
+  { text = "It replaces the need to report at all" },
+  { text = "Its aspects register, indicators, audits and CAPA provide auditable evidence that guards against greenwashing", correct = true },
+  { text = "It guarantees a perfect score automatically" },
+  { text = "It hides poor performance from investors" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What does ISO 14001 specify?"
+explanation = "ISO 14001 sets EMS requirements around PDCA; limits come from law and permits."
+options = [
+  { text = "Numeric pollution limits for every industry" },
+  { text = "The requirements for an environmental management system built on the Plan-Do-Check-Act cycle", correct = true },
+  { text = "A carbon tax schedule" },
+  { text = "Approved remediation contractors" },
+]
+
+[[lessons.quiz]]
+prompt = "Which three commitments are mandatory in an ISO 14001 environmental policy?"
+explanation = "Those three commitments are required policy content."
+options = [
+  { text = "Growth, profit and dividends" },
+  { text = "Protection of the environment, fulfilment of compliance obligations, and continual improvement", correct = true },
+  { text = "Certification, audit and reporting" },
+  { text = "Zero water, zero waste and zero energy" },
+]
+
+[[lessons.quiz]]
+prompt = "A boiler flue-gas emission is the aspect. What is the impact?"
+explanation = "Aspect = the emission you control; impact = the change it causes (reduced air quality)."
+options = [
+  { text = "The boiler itself" },
+  { text = "Reduced local air quality - the resulting change to the environment", correct = true },
+  { text = "The maintenance schedule" },
+  { text = "The fuel invoice" },
+]
+
+[[lessons.quiz]]
+prompt = "Why express environmental objectives as intensity (per-unit) indicators?"
+explanation = "Intensity normalizes for output, so efficiency gains are not masked by volume swings."
+options = [
+  { text = "To make totals disappear" },
+  { text = "So performance stays comparable as production volume changes", correct = true },
+  { text = "Because absolute values are banned" },
+  { text = "To avoid setting a baseline" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes an audit finding valid under ISO 19011?"
+explanation = "Findings are evidence-based: criterion plus objective evidence."
+options = [
+  { text = "The auditor's rank" },
+  { text = "It compares objective evidence against a defined criterion - it is traceable, not opinion", correct = true },
+  { text = "A majority vote of the audited team" },
+  { text = "It appears in the previous report" },
+]
+
+[[lessons.quiz]]
+prompt = "What must an organization do about its compliance obligations under ISO 14001?"
+explanation = "Compliance must be actively evaluated and evidenced, not assumed."
+options = [
+  { text = "Assume compliance and move on" },
+  { text = "Identify them, evaluate compliance periodically, and keep evidence of the evaluation", correct = true },
+  { text = "Report them only if fined" },
+  { text = "Delegate them entirely to auditors" },
+]
+
+[[lessons.quiz]]
+prompt = "In the source-pathway-receptor model, how do you remove a contamination risk?"
+explanation = "Risk needs all three linked; breaking one link breaks the risk."
+options = [
+  { text = "By buying insurance only" },
+  { text = "By breaking any one of the three links - remove the source, interrupt the pathway, or protect the receptor", correct = true },
+  { text = "By renaming the site" },
+  { text = "By ignoring the receptor" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a long-dated remediation liability discounted?"
+explanation = "Provisions for multi-year cleanups are discounted to present value."
+options = [
+  { text = "To hide it from regulators" },
+  { text = "Because future cost is worth less today - the provision reflects present value", correct = true },
+  { text = "Because ISO requires a fixed rate" },
+  { text = "Discounting liabilities is prohibited" },
+]
+
+[[lessons.quiz]]
+prompt = "What does ISO 14001 require for emergency preparedness?"
+explanation = "Clause 8.2 requires tested, maintained emergency response processes."
+options = [
+  { text = "Only an insurance policy" },
+  { text = "Processes to respond to potential emergencies that are maintained and periodically tested", correct = true },
+  { text = "Nothing at all" },
+  { text = "Reporting every drill to ISO" },
+]
+
+[[lessons.quiz]]
+prompt = "In the GHG Protocol, Scope 2 emissions are…"
+explanation = "Scope 1 direct, Scope 2 purchased energy, Scope 3 value chain."
+options = [
+  { text = "direct emissions from owned sources" },
+  { text = "emissions from purchased energy such as electricity", correct = true },
+  { text = "value-chain emissions from suppliers and product use" },
+  { text = "emissions to water only" },
+]

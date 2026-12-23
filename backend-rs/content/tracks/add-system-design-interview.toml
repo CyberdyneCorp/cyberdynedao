@@ -1,0 +1,24 @@
+extends = "computer-engineering"
+
+[[modules]]
+slug = "system-design-interview"
+title = "System Design Interview Prep"
+category = "Software Engineering"
+level = "Intermediate"
+duration = "3 hr"
+icon = "🧩"
+description = "Reason through the system design interview: scalability, reliability and availability, load balancing, caching and CDNs, SQL vs NoSQL with replication and sharding, the CAP theorem, and message queues - then design a system end to end, with a full crash-course video."
+topics = ["Scalability & availability", "Caching & load balancing", "Databases & CAP", "End-to-end design"]
+courseSlugs = ["system-design-interview"]
+
+[modules.translations.pt-BR]
+title = "Preparacao para Entrevista de System Design"
+description = "Raciocine na entrevista de system design: escalabilidade, confiabilidade e disponibilidade, balanceamento de carga, cache e CDNs, SQL vs NoSQL com replicacao e sharding, o teorema CAP e filas de mensagens - e projete um sistema de ponta a ponta, com um video."
+
+[modules.translations.es]
+title = "Preparacion para Entrevista de System Design"
+description = "Razona en la entrevista de system design: escalabilidad, confiabilidad y disponibilidad, balanceo de carga, cache y CDNs, SQL vs NoSQL con replicacion y sharding, el teorema CAP y colas de mensajes - y disena un sistema de extremo a extremo, con un video."
+
+[modules.translations.fr]
+title = "Preparation a l'Entretien de System Design"
+description = "Raisonnez lors de l'entretien de system design : scalabilite, fiabilite et disponibilite, repartition de charge, cache et CDN, SQL vs NoSQL avec replication et sharding, le theoreme CAP et les files de messages - puis concevez un systeme de bout en bout, avec une video."

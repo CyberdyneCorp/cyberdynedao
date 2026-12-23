@@ -1,0 +1,110 @@
+title = "Signal Integrity — Advanced"
+description = "Multi-gigabit links and sign-off: SerDes and equalization (FFE/CTLE/DFE), interconnect delay modeling, S-parameters and insertion loss, channel modeling, simultaneous switching noise, and the measurement/simulation toolchain. With runnable Elmore-delay and pre-emphasis labs."
+level = "Advanced"
+
+[[lessons]]
+title = "High-speed serial links & SerDes"
+type = "text"
+duration = "11 min"
+body = "00-high-speed-serial-links-serdes.md"
+
+[[lessons]]
+title = "Interconnect delay (Elmore)"
+type = "code"
+duration = "12 min"
+body = "01-interconnect-delay-elmore.md"
+
+[[lessons]]
+title = "S-parameters & insertion loss"
+type = "text"
+duration = "10 min"
+body = "02-s-parameters-insertion-loss.md"
+
+[[lessons]]
+title = "Equalization: FFE, CTLE & DFE"
+type = "text"
+duration = "11 min"
+body = "03-equalization-ffe-ctle-dfe.md"
+
+[[lessons]]
+title = "TX pre-emphasis (FFE)"
+type = "code"
+duration = "13 min"
+body = "04-tx-pre-emphasis-ffe.md"
+
+[[lessons]]
+title = "Power integrity & simultaneous switching noise"
+type = "text"
+duration = "10 min"
+body = "05-power-integrity-simultaneous-switching-noise.md"
+
+[[lessons]]
+title = "Measurement & simulation"
+type = "text"
+duration = "10 min"
+body = "06-measurement-simulation.md"
+
+[[lessons]]
+title = "Quiz: SerDes, S-parameters & Equalization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do high-speed serial links rely so heavily on equalization?"
+explanation = "Channels can lose 20–40 dB at Nyquist, closing the eye; TX FFE + RX CTLE/DFE reopen it so the recovered signal meets the BER target."
+options = [
+  { text = "At multi-Gbps the channel loss is so high the eye is closed at the receiver; equalization undoes the channel's filtering to recover it", correct = true },
+  { text = "Because the clock is too slow" },
+  { text = "To save board space" },
+  { text = "Equalization is optional and rarely used" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the S-parameter S21 tell you about a channel?"
+explanation = "S21 is forward transmission/insertion loss; S11 is return loss (match). The S21(f) droop at Nyquist sets how much EQ you need."
+options = [
+  { text = "Insertion loss — how much signal gets through vs frequency (you want it near 0 dB)", correct = true },
+  { text = "The DC resistance" },
+  { text = "The clock frequency" },
+  { text = "The number of vias" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the key advantage of a Decision-Feedback Equalizer (DFE)?"
+explanation = "DFE subtracts known ISI from prior decisions (no noise boost), though it risks error propagation and only handles post-cursor ISI."
+options = [
+  { text = "It cancels ISI using already-decided bits, so it doesn't amplify noise (unlike a linear equalizer)", correct = true },
+  { text = "It adds power to the signal" },
+  { text = "It fixes pre-cursor ISI perfectly" },
+  { text = "It needs no decisions" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does Elmore/RC delay of a wire grow roughly quadratically with length?"
+explanation = "Both R and downstream C scale with length, so RC delay ~ length²; long on-chip wires are buffered into segments to linearise it."
+options = [
+  { text = "A longer wire has both more series resistance and more downstream capacitance, and delay ~ R×C of the tree", correct = true },
+  { text = "Because resistance decreases with length" },
+  { text = "Because of reflections only" },
+  { text = "It actually grows linearly" },
+]
+
+[[lessons.quiz]]
+prompt = "What causes simultaneous switching noise (ground bounce)?"
+explanation = "Correlated fast currents through package/plane inductance bounce the chip's power/ground; cures reduce L (more pins/decoupling) and dI/dt (slew control, staggering)."
+options = [
+  { text = "Many drivers switching at once create a large dI/dt across power/ground path inductance: V = L·dI/dt glitches the references", correct = true },
+  { text = "Too little switching activity" },
+  { text = "A perfectly continuous ground plane" },
+  { text = "Low clock frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a TDR (Time-Domain Reflectometer) measure?"
+explanation = "TDR is a 'radar' for interconnect: reflections in time reveal where and how much the impedance deviates (connector bumps, via dips). VNA gives the frequency-domain S-parameters."
+options = [
+  { text = "Impedance discontinuities located along a trace, by sending a step and timing its reflections", correct = true },
+  { text = "The frequency-domain insertion loss" },
+  { text = "The bit error rate" },
+  { text = "The power consumption" },
+]

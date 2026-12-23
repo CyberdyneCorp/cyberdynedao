@@ -1,0 +1,467 @@
+title = "TensorFlow — Basics"
+description = "Deep learning with modern TensorFlow (2.x + Keras) from zero: tensors and variables, GradientTape, Keras models, compile/fit, tf.data pipelines, custom training loops and a complete digit classifier - explained directly, with runnable examples and a diagram in every lesson."
+level = "Beginner"
+
+[[lessons]]
+title = "Welcome — how this course works"
+type = "text"
+duration = "4 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome — how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What prior knowledge does this course assume?"
+explanation = "Python plus NumPy-style array intuition is enough; a GPU is optional - every example runs on CPU in seconds."
+options = [
+  { text = "Experience with PyTorch" },
+  { text = "Basic Python and some array thinking", correct = true },
+  { text = "A CUDA-capable GPU" },
+  { text = "Graduate-level calculus" },
+]
+
+[[lessons.quiz]]
+prompt = "Which API does modern TensorFlow use for building models?"
+explanation = "Since TensorFlow 2, Keras is the built-in high-level API - Sequential models, layers, compile and fit."
+options = [
+  { text = "Keras, integrated as tf.keras", correct = true },
+  { text = "Sessions and placeholders from TensorFlow 1" },
+  { text = "Raw C++ graph definitions" },
+  { text = "An external Lua scripting layer" },
+]
+
+[[lessons]]
+title = "What is TensorFlow?"
+type = "text"
+duration = "8 min"
+body = "02-what-is-tensorflow.md"
+
+[[lessons]]
+title = "Quiz: What is TensorFlow?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does eager execution mean in TensorFlow 2?"
+explanation = "TF2 executes eagerly by default - the TF1 world of building a graph first and running it in a Session is gone."
+options = [
+  { text = "Models train before the data arrives" },
+  { text = "Operations run immediately like NumPy, so normal Python control flow and debugging work", correct = true },
+  { text = "The GPU is always used even when absent" },
+  { text = "Code must be compiled before it can run" },
+]
+
+[[lessons.quiz]]
+prompt = "What is @tf.function for?"
+explanation = "Develop eagerly, then decorate hot paths - the same code gains graph performance without a rewrite."
+options = [
+  { text = "Compiling a Python function into a TensorFlow graph for production speed while still developing eagerly", correct = true },
+  { text = "Marking a function as GPU-only" },
+  { text = "Disabling gradients inside a function" },
+  { text = "Importing Keras layers" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of these is part of TensorFlow's deployment ecosystem?"
+explanation = "One trained model exports to servers, phones and browsers - a major reason teams pick TensorFlow."
+options = [
+  { text = "SavedModel served by TF Serving, LiteRT on mobile, TensorFlow.js in the browser", correct = true },
+  { text = "Direct compilation to Excel macros" },
+  { text = "A built-in web framework for dashboards" },
+  { text = "Automatic conversion to Java applets" },
+]
+
+[[lessons]]
+title = "Tensors and variables"
+type = "text"
+duration = "10 min"
+body = "04-tensors-and-variables.md"
+
+[[lessons]]
+title = "Quiz: Tensors and variables"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between tf.constant and tf.Variable?"
+explanation = "Data flows through immutable tensors; the weights that training must update live in Variables."
+options = [
+  { text = "constant lives on CPU, Variable on GPU" },
+  { text = "Constants are immutable values; Variables are mutable state like model weights, updated with assign", correct = true },
+  { text = "Variables cannot be used in arithmetic" },
+  { text = "They are interchangeable synonyms" },
+]
+
+[[lessons.quiz]]
+prompt = "What does tf.reshape(x, [-1]) do?"
+explanation = "-1 means 'compute this dimension for me'; with no other dims it flattens."
+options = [
+  { text = "Reverses the element order" },
+  { text = "Negates every value" },
+  { text = "Flattens the tensor - the -1 dimension is inferred from the element count", correct = true },
+  { text = "Removes the batch dimension only" },
+]
+
+[[lessons.quiz]]
+prompt = "Adding shape [3, 1] to shape [2] gives shape [3, 2]. Which mechanism is at work?"
+explanation = "Broadcasting stretches size-1 or missing dimensions so compatible shapes combine without manual copying."
+options = [
+  { text = "Padding" },
+  { text = "Concatenation" },
+  { text = "One-hot encoding" },
+  { text = "Broadcasting", correct = true },
+]
+
+[[lessons]]
+title = "GradientTape — gradients for free"
+type = "text"
+duration = "10 min"
+body = "06-gradienttape-gradients-for-free.md"
+
+[[lessons]]
+title = "Quiz: GradientTape — gradients for free"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Where must the loss computation happen for GradientTape to work?"
+explanation = "The tape records only the operations executed inside its with block; gradients are then asked for outside it."
+options = [
+  { text = "Inside the 'with tf.GradientTape() as tape:' block", correct = true },
+  { text = "Inside a @tf.function only" },
+  { text = "Anywhere - the tape sees all code in the file" },
+  { text = "In a separate thread" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tensors does the tape watch automatically?"
+explanation = "Trainable state is what training differentiates against, so Variables are watched by default."
+options = [
+  { text = "All tensors in memory" },
+  { text = "tf.Variable objects - constants need tape.watch()", correct = true },
+  { text = "Only tensors on the GPU" },
+  { text = "Only tensors named with a w_ prefix" },
+]
+
+[[lessons.quiz]]
+prompt = "You call tape.gradient() twice on the same tape and the second call fails. Why?"
+explanation = "One tape, one gradient call - pass a list of variables to get everything together."
+options = [
+  { text = "Gradients can only be computed on Tuesdays" },
+  { text = "The loss must be recomputed between calls" },
+  { text = "A tape releases its resources after one gradient call - ask for all gradients at once or use persistent=True", correct = true },
+  { text = "The second call needs a new optimizer" },
+]
+
+[[lessons]]
+title = "Building models with Keras"
+type = "text"
+duration = "10 min"
+body = "08-building-models-with-keras.md"
+
+[[lessons]]
+title = "Quiz: Building models with Keras"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does tf.keras.Sequential represent?"
+explanation = "Sequential is the simplest model form: layer after layer, top to bottom."
+options = [
+  { text = "A database of pretrained models" },
+  { text = "A model built as a stack of layers that data flows through in order", correct = true },
+  { text = "A queue of training jobs" },
+  { text = "A list of GPUs to train on" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do stacked Dense layers need an activation like ReLU?"
+explanation = "Linear-of-linear is still linear; the activation gives depth its expressive power."
+options = [
+  { text = "It converts outputs to integers for speed" },
+  { text = "It is required by the GPU driver" },
+  { text = "Without a nonlinearity, stacked linear layers collapse into a single linear layer and cannot model curves", correct = true },
+  { text = "It only matters for text data" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the final Dense(10) layer have no softmax activation?"
+explanation = "Output logits and let the loss handle normalization - the same convention as CrossEntropyLoss in PyTorch."
+options = [
+  { text = "Softmax is deprecated in TensorFlow 2" },
+  { text = "The loss function applies it internally from the raw logits, which is numerically safer", correct = true },
+  { text = "Softmax only works with exactly 2 classes" },
+  { text = "It is a bug in the example" },
+]
+
+[[lessons]]
+title = "compile and fit — the Keras workflow"
+type = "text"
+duration = "10 min"
+body = "10-compile-and-fit-the-keras-workflow.md"
+
+[[lessons]]
+title = "Quiz: compile and fit — the Keras workflow"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the three things model.compile() configures?"
+explanation = "How to update (optimizer), what to minimize (loss), and what to report (metrics)."
+options = [
+  { text = "Optimizer, loss and metrics", correct = true },
+  { text = "CPU, GPU and TPU" },
+  { text = "Train, validation and test sets" },
+  { text = "Layers, weights and biases" },
+]
+
+[[lessons.quiz]]
+prompt = "Your model outputs raw logits. What must the SparseCategoricalCrossentropy loss get?"
+explanation = "from_logits=True tells the loss to apply the softmax itself; omitting it with a logits model silently hurts training."
+options = [
+  { text = "from_logits=True", correct = true },
+  { text = "normalize=True" },
+  { text = "A softmax layer added after the loss" },
+  { text = "One-hot encoded labels only" },
+]
+
+[[lessons.quiz]]
+prompt = "Training accuracy keeps climbing while validation accuracy stalls and drops. What is this called?"
+explanation = "The gap between the two curves in history is the standard overfitting signature - the validation split exists to reveal it."
+options = [
+  { text = "Broadcasting" },
+  { text = "Underfitting" },
+  { text = "Overfitting - the model memorizes training data instead of generalizing", correct = true },
+  { text = "Gradient explosion" },
+]
+
+[[lessons]]
+title = "Input pipelines with tf.data"
+type = "text"
+duration = "9 min"
+body = "12-input-pipelines-with-tf-data.md"
+
+[[lessons]]
+title = "Quiz: Input pipelines with tf.data"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does prefetch(tf.data.AUTOTUNE) do?"
+explanation = "Overlapping input preparation with computation is the cheapest speedup available - one chained call."
+options = [
+  { text = "Downloads datasets from the internet automatically" },
+  { text = "Prepares the next batches while the current one trains, so the accelerator never waits for data", correct = true },
+  { text = "Caches the whole dataset on the GPU" },
+  { text = "Skips corrupted examples" },
+]
+
+[[lessons.quiz]]
+prompt = "Why train on mini-batches instead of the whole dataset per step?"
+explanation = "Practical memory limits plus a real training benefit made batch sizes of 32-256 the standard."
+options = [
+  { text = "TensorFlow forbids tensors larger than 1 GB" },
+  { text = "Full datasets rarely fit in memory, and the noise of small batches helps generalization", correct = true },
+  { text = "Batches make the loss exactly zero" },
+  { text = "Batches are only needed for image data" },
+]
+
+[[lessons.quiz]]
+prompt = "Where should shuffle() go relative to batch() and why?"
+explanation = "Shuffling after batching only re-orders fixed batches; before batching it re-mixes examples every epoch."
+options = [
+  { text = "Before batch(), so individual examples are shuffled rather than whole batches", correct = true },
+  { text = "After batch(), to shuffle faster" },
+  { text = "It does not matter at all" },
+  { text = "shuffle() must always be the last call" },
+]
+
+[[lessons]]
+title = "Custom training loops"
+type = "text"
+duration = "10 min"
+body = "14-custom-training-loops.md"
+
+[[lessons]]
+title = "Quiz: Custom training loops"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a custom loop, what does model.trainable_variables give you?"
+explanation = "tape.gradient(loss, model.trainable_variables) plus apply_gradients over the same list is the whole update."
+options = [
+  { text = "The learning-rate schedule" },
+  { text = "Every learnable weight across all layers - the list to differentiate against and update", correct = true },
+  { text = "The gradients from the last step" },
+  { text = "A frozen copy of the model" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is there no zero_grad step in TensorFlow custom loops?"
+explanation = "The tape lives inside the loop body - a new recording every step, unlike PyTorch's accumulating .grad fields."
+options = [
+  { text = "Gradients are cleared by the garbage collector hourly" },
+  { text = "Each GradientTape is fresh per step, so gradients never accumulate between iterations by accident", correct = true },
+  { text = "TensorFlow models have no gradients" },
+  { text = "apply_gradients throws away the model weights" },
+]
+
+[[lessons.quiz]]
+prompt = "What does decorating the training step with @tf.function achieve?"
+explanation = "Develop eagerly, then compile the hot path - the TF2 performance idiom."
+options = [
+  { text = "It prints the loss automatically" },
+  { text = "It moves the model to the GPU" },
+  { text = "It compiles the step into a graph, typically making it several times faster", correct = true },
+  { text = "It saves the model after every step" },
+]
+
+[[lessons]]
+title = "End to end — a digit classifier"
+type = "text"
+duration = "12 min"
+body = "16-end-to-end-a-digit-classifier.md"
+
+[[lessons]]
+title = "Quiz: End to end — a digit classifier"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are the MNIST pixel values divided by 255.0 before training?"
+explanation = "Normalized inputs keep gradients well-scaled - a tiny preprocessing step with a large training effect."
+options = [
+  { text = "To convert the images to grayscale" },
+  { text = "To normalize inputs to the [0, 1] range, which trains far more stably than raw 0-255 values", correct = true },
+  { text = "To reduce the dataset size on disk" },
+  { text = "Because Dense layers only accept values below 1" },
+]
+
+[[lessons.quiz]]
+prompt = "What does model.save('digits.keras') store?"
+explanation = "The native .keras format round-trips everything; SavedModel export is the sibling for serving and mobile."
+options = [
+  { text = "Only the layer names" },
+  { text = "Only the training history" },
+  { text = "Architecture, weights and optimizer state in one file - load_model restores the whole model", correct = true },
+  { text = "A screenshot of model.summary()" },
+]
+
+[[lessons.quiz]]
+prompt = "How are class predictions obtained from the model's outputs?"
+explanation = "Logits of shape [batch, 10] become digit predictions via argmax along the class axis."
+options = [
+  { text = "tf.argmax over the logits picks the highest-scoring class", correct = true },
+  { text = "The loss function returns them" },
+  { text = "model.fit returns predictions" },
+  { text = "Rounding each logit to the nearest integer" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "In one sentence, what is TensorFlow?"
+explanation = "Tensors + GradientTape + Keras - every lesson is one of those layers unfolding."
+options = [
+  { text = "A NumPy-like tensor library with automatic differentiation and accelerator support, with Keras as its model-building toolkit", correct = true },
+  { text = "A JavaScript charting library" },
+  { text = "A database for storing model weights" },
+  { text = "A GPU driver installer" },
+]
+
+[[lessons.quiz]]
+prompt = "Model weights should be stored in…"
+explanation = "Constants are immutable data; Variables are the trainable state GradientTape watches automatically."
+options = [
+  { text = "tf.constant tensors" },
+  { text = "Python lists" },
+  { text = "tf.Variable objects - mutable state the optimizer updates", correct = true },
+  { text = "JSON files reloaded every step" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of tf.GradientTape?"
+explanation = "Forward inside the tape, tape.gradient for the derivatives, optimizer.apply_gradients for the update."
+options = [
+  { text = "Recording operations during the forward pass so gradients of the loss can be computed for the watched variables", correct = true },
+  { text = "Measuring how long training takes" },
+  { text = "Storing datasets on disk" },
+  { text = "Rolling back failed weight updates" },
+]
+
+[[lessons.quiz]]
+prompt = "Which compile() configuration is correct for a logits-output classifier with integer labels?"
+explanation = "Integer labels -> Sparse variant; logits output -> from_logits=True. The forgotten flag silently degrades training."
+options = [
+  { text = "loss=SparseCategoricalCrossentropy(from_logits=True)", correct = true },
+  { text = "loss=MeanSquaredError()" },
+  { text = "loss=SparseCategoricalCrossentropy(from_logits=False)" },
+  { text = "metrics=['loss'] with no loss argument" },
+]
+
+[[lessons.quiz]]
+prompt = "What does model.fit() do with a validation_split?"
+explanation = "The training/validation curve gap in history is how you catch a model that memorizes instead of generalizing."
+options = [
+  { text = "Holds out that fraction of training data and reports loss and metrics on it each epoch, revealing overfitting", correct = true },
+  { text = "Trains a second model on the held-out part" },
+  { text = "Deletes that fraction of the dataset" },
+  { text = "Splits each batch in half" },
+]
+
+[[lessons.quiz]]
+prompt = "Order the canonical tf.data pipeline correctly."
+explanation = "Per-example transforms first, shuffle examples not batches, then batch, and prefetch last to overlap with training."
+options = [
+  { text = "map -> shuffle -> batch -> prefetch", correct = true },
+  { text = "batch -> shuffle -> map -> prefetch" },
+  { text = "prefetch -> batch -> shuffle -> map" },
+  { text = "shuffle -> prefetch -> map -> batch" },
+]
+
+[[lessons.quiz]]
+prompt = "In a custom training loop, the weight update is performed by…"
+explanation = "tape.gradient computes; apply_gradients applies - the TF spelling of backward + step."
+options = [
+  { text = "optimizer.apply_gradients over grads zipped with trainable_variables", correct = true },
+  { text = "calling loss.backward()" },
+  { text = "assigning to model.weights directly" },
+  { text = "re-running model.compile()" },
+]
+
+[[lessons.quiz]]
+prompt = "Why decorate a training step with @tf.function?"
+explanation = "Eager for development, graph for performance - the same code, one decorator apart."
+options = [
+  { text = "It compiles the eager code into a graph for speed", correct = true },
+  { text = "It is required for GradientTape to work" },
+  { text = "It saves the model after each step" },
+  { text = "It disables the GPU for reproducibility" },
+]
+
+[[lessons.quiz]]
+prompt = "Training loss explodes to NaN after a few steps. Which is the most reasonable first fix?"
+explanation = "Exploding losses are the signature of oversized steps or unnormalized inputs - the learning rate is the first dial."
+options = [
+  { text = "Lower the learning rate (and check input normalization)", correct = true },
+  { text = "Add more Dense layers" },
+  { text = "Remove the loss function" },
+  { text = "Switch shuffle() off" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about saving is correct?"
+explanation = "One file round-trips the model; SavedModel export serves deployment targets like TF Serving, LiteRT and TensorFlow.js."
+options = [
+  { text = "model.save('m.keras') stores architecture, weights and optimizer state; load_model restores the whole model", correct = true },
+  { text = "Only weights can ever be saved in TensorFlow" },
+  { text = "Saving requires re-training after loading" },
+  { text = "The .keras file only works on the machine that wrote it" },
+]

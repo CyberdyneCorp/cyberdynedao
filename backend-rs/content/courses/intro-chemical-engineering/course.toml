@@ -1,0 +1,477 @@
+title = "Introduction to Chemical Engineering"
+description = "An orientation to chemical engineering: what chemical engineers do, the process industries they serve, the unit-operations concept that organizes the discipline, process and block flow diagrams, units and dimensions, the safety and sustainability mindset, and how simulation, data and AI are transforming the modern chemical engineer - with a worked example and a diagram in every lesson."
+level = "Beginner"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What best describes what a chemical engineer does?"
+explanation = "A chemist finds a reaction; a chemical engineer scales it into a safe, economic, continuous process."
+options = [
+  { text = "Discovers new molecules at the laboratory bench only" },
+  { text = "Designs, builds and operates the processes and plants that turn raw materials into useful products at scale, safely and economically", correct = true },
+  { text = "Writes the marketing copy for chemical products" },
+  { text = "Only sells laboratory glassware" },
+]
+
+[[lessons.quiz]]
+prompt = "How does this course relate to later courses on thermodynamics, transport and reaction engineering?"
+explanation = "Learn the map first (this course), then the deep dives make sense in context."
+options = [
+  { text = "It replaces them entirely" },
+  { text = "It is the big-picture orientation that shows where each topic fits, before the deeper courses", correct = true },
+  { text = "It only covers plant accounting" },
+  { text = "It is unrelated to those subjects" },
+]
+
+[[lessons]]
+title = "History and the role of the chemical engineer"
+type = "text"
+duration = "9 min"
+body = "02-history-and-the-role-of-the-chemical-engineer.md"
+
+[[lessons]]
+title = "Quiz: History and the role of the chemical engineer"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why did chemical engineering emerge as a distinct profession?"
+explanation = "It bridged the chemist and the mechanical engineer - scaling bench reactions into full plants."
+options = [
+  { text = "To replace chemists in the laboratory" },
+  { text = "Industry needed people who understood both the chemistry and the equipment, to run reactions at industrial scale", correct = true },
+  { text = "To design bridges and buildings" },
+  { text = "Purely to write safety regulations" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the single tool a chemical engineer relies on most across design and operations?"
+explanation = "Conservation of mass and energy underlies nearly every calculation in the field."
+options = [
+  { text = "A microscope" },
+  { text = "The mass and energy balance - tracking what enters, leaves and accumulates", correct = true },
+  { text = "A spreadsheet of stock prices" },
+  { text = "A hardness tester" },
+]
+
+[[lessons.quiz]]
+prompt = "At steady state with no reaction, a mixer takes in 100 kg/h water and 25 kg/h salt. What is the product flow?"
+explanation = "Steady state means no accumulation: total out equals total in, 125 kg/h."
+options = [
+  { text = "100 kg/h" },
+  { text = "25 kg/h" },
+  { text = "125 kg/h - mass in equals mass out", correct = true },
+  { text = "75 kg/h" },
+]
+
+[[lessons]]
+title = "The chemical process industries"
+type = "text"
+duration = "10 min"
+body = "04-the-chemical-process-industries.md"
+
+[[lessons]]
+title = "Quiz: The chemical process industries"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which pairing correctly describes the petrochemical sector?"
+explanation = "Refining and petrochemicals run continuously at enormous scale with thin per-kilogram margins."
+options = [
+  { text = "Low volume, very high value, batch, GMP" },
+  { text = "Very high volume, low value per kg, continuous operation, governed by codes like ASME and API", correct = true },
+  { text = "Medium volume, gentle conditions, HACCP only" },
+  { text = "Made one gram at a time in a laboratory" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is pharmaceutical manufacturing typically done in batches under GMP?"
+explanation = "Batch operation plus GMP/ICH gives the control and traceability high-value medicines require."
+options = [
+  { text = "Because the products are cheap and plentiful" },
+  { text = "The products are high-value and low-volume, and purity and traceability must be tightly controlled", correct = true },
+  { text = "Because batch mode is always faster" },
+  { text = "Because no equipment exists for continuous pharma" },
+]
+
+[[lessons.quiz]]
+prompt = "What do all the process industries have in common?"
+explanation = "The fundamentals and building blocks are shared; scale, value and rules differ."
+options = [
+  { text = "They all make fuels" },
+  { text = "They all operate in batch mode" },
+  { text = "They transform matter using the same underlying unit operations, even though scale, value and regulation differ", correct = true },
+  { text = "They all avoid any regulation" },
+]
+
+[[lessons]]
+title = "Anatomy of a chemical process"
+type = "text"
+duration = "10 min"
+body = "06-anatomy-of-a-chemical-process.md"
+
+[[lessons]]
+title = "Quiz: Anatomy of a chemical process"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the three broad stages common to almost every chemical process?"
+explanation = "Prepare the feed, react it, then separate and finish the products."
+options = [
+  { text = "Marketing, sales, shipping" },
+  { text = "Feed preparation, reaction, and separation or purification", correct = true },
+  { text = "Heating, cooling, storage" },
+  { text = "Design, build, demolish" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a recycle loop such a common feature of process design?"
+explanation = "Recycling unreacted material turns low single-pass conversion into near-complete overall utilization."
+options = [
+  { text = "It makes the plant look more complicated" },
+  { text = "It returns unreacted feed to the reactor, so modest conversion per pass still gives high overall feed use", correct = true },
+  { text = "It is required by law in all plants" },
+  { text = "It removes the need for any reactor" },
+]
+
+[[lessons.quiz]]
+prompt = "Ammonia synthesis converts only about 15 percent per pass yet uses roughly 98 percent of the feed overall. How?"
+explanation = "Separation plus recycle decouples per-pass conversion from overall feed utilization."
+options = [
+  { text = "The reaction is actually complete each pass" },
+  { text = "The feed is thrown away and replaced" },
+  { text = "Unreacted nitrogen and hydrogen are separated and recycled back to the reactor", correct = true },
+  { text = "Conversion and utilization mean the same thing" },
+]
+
+[[lessons]]
+title = "The unit-operations concept"
+type = "text"
+duration = "10 min"
+body = "08-the-unit-operations-concept.md"
+
+[[lessons]]
+title = "Quiz: The unit-operations concept"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a unit operation?"
+explanation = "Unit operations are the reusable physical building blocks of every process."
+options = [
+  { text = "A single chemical reaction" },
+  { text = "A standard physical step (like distillation or heat exchange) governed by the same principles regardless of the chemical involved", correct = true },
+  { text = "A department in a chemical company" },
+  { text = "A unit of measurement for flow" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between a unit operation and a unit process?"
+explanation = "Distillation is a unit operation (physical); oxidation is a unit process (chemical)."
+options = [
+  { text = "They are the same thing" },
+  { text = "A unit operation is a physical change; a unit process is the chemical reaction", correct = true },
+  { text = "A unit operation only happens in pharma" },
+  { text = "A unit process involves no chemistry" },
+]
+
+[[lessons.quiz]]
+prompt = "For distillation, a relative volatility (alpha) far greater than 1 means the two components are..."
+explanation = "Large alpha means easy separation; alpha near 1 needs many stages or another method."
+options = [
+  { text = "impossible to separate" },
+  { text = "easy to separate, needing relatively few stages", correct = true },
+  { text = "identical in every way" },
+  { text = "always a solid" },
+]
+
+[[lessons]]
+title = "Process flow diagrams and block diagrams"
+type = "text"
+duration = "10 min"
+body = "10-process-flow-diagrams-and-block-diagrams.md"
+
+[[lessons]]
+title = "Quiz: Process flow diagrams and block diagrams"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which diagram shows major equipment with tag numbers and a stream table of flows, compositions, temperatures and pressures?"
+explanation = "The PFD is the working engineering view, with equipment and a stream table."
+options = [
+  { text = "Block Flow Diagram (BFD)" },
+  { text = "Process Flow Diagram (PFD)", correct = true },
+  { text = "Piping and Instrumentation Diagram (PID)" },
+  { text = "Organization chart" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a Block Flow Diagram best used for?"
+explanation = "A BFD conveys the concept simply; detail comes later in the PFD and PID."
+options = [
+  { text = "Specifying every valve and instrument" },
+  { text = "Showing the overall logic of a process at a glance, each section as a labelled box, with little equipment detail", correct = true },
+  { text = "Listing employee names" },
+  { text = "Recording maintenance schedules" },
+]
+
+[[lessons.quiz]]
+prompt = "As a design matures, in what order are these diagrams typically used?"
+explanation = "Concept (BFD) to engineering (PFD) to construction detail (PID)."
+options = [
+  { text = "PID, then PFD, then BFD" },
+  { text = "BFD, then PFD, then PID", correct = true },
+  { text = "PFD, then BFD, then PID" },
+  { text = "They are all made simultaneously and identical" },
+]
+
+[[lessons]]
+title = "Units, dimensions and engineering quantities"
+type = "text"
+duration = "10 min"
+body = "12-units-dimensions-and-engineering-quantities.md"
+
+[[lessons]]
+title = "Quiz: Units, dimensions and engineering quantities"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does 'dimensional homogeneity' require of a valid equation?"
+explanation = "Matching dimensions on every term is a free, reliable check on any formula."
+options = [
+  { text = "That every term uses the metric system" },
+  { text = "That every term has the same dimensions - if the sides do not match dimensionally, the equation is wrong", correct = true },
+  { text = "That the equation contains only whole numbers" },
+  { text = "That all quantities are dimensionless" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do chemical engineers count amounts in moles rather than only mass?"
+explanation = "Stoichiometry is a molecular count, so reactions are tracked in moles."
+options = [
+  { text = "Moles are easier to weigh" },
+  { text = "Chemical reactions balance by moles of molecules, not by mass", correct = true },
+  { text = "Mass is not an SI quantity" },
+  { text = "Moles have no dimension" },
+]
+
+[[lessons.quiz]]
+prompt = "A pipe flow gives a Reynolds number of about 100000. What does that tell you?"
+explanation = "High Reynolds number means turbulent flow; low (below ~2000) means laminar."
+options = [
+  { text = "The flow is laminar and smooth" },
+  { text = "The flow is turbulent (Re well above ~4000)", correct = true },
+  { text = "The fluid is a solid" },
+  { text = "The pipe is empty" },
+]
+
+[[lessons]]
+title = "The safety and sustainability mindset"
+type = "text"
+duration = "10 min"
+body = "14-the-safety-and-sustainability-mindset.md"
+
+[[lessons]]
+title = "Quiz: The safety and sustainability mindset"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What sits at the top of the hierarchy of controls - the most preferred way to deal with a hazard?"
+explanation = "What you do not have cannot leak; eliminate the hazard first, PPE is the last resort."
+options = [
+  { text = "Personal protective equipment" },
+  { text = "Written procedures and training" },
+  { text = "Inherently safer design - removing or reducing the hazard at the source", correct = true },
+  { text = "Relief valves and interlocks" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a HAZOP study?"
+explanation = "HAZOP systematically applies guidewords (no flow, more pressure) at each point to surface hazards."
+options = [
+  { text = "A financial audit of the plant" },
+  { text = "A structured 'what if' walkthrough of a process using guidewords to find hazards and operability problems", correct = true },
+  { text = "A marketing analysis" },
+  { text = "A type of pressure relief valve" },
+]
+
+[[lessons.quiz]]
+prompt = "A process has an E-factor of 80. What does that indicate?"
+explanation = "E-factor is waste mass per product mass; lower is greener, and pharma processes are notoriously high."
+options = [
+  { text = "It produces 80 times more product than waste" },
+  { text = "It produces 80 kg of waste per kg of product - typical of pharma and a target for improvement", correct = true },
+  { text = "It uses 80 percent renewable energy" },
+  { text = "It is the safest possible process" },
+]
+
+[[lessons]]
+title = "The modern chemical engineer"
+type = "text"
+duration = "11 min"
+body = "16-the-modern-chemical-engineer.md"
+
+[[lessons]]
+title = "Quiz: The modern chemical engineer"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a process simulator like Aspen Plus, HYSYS or DWSIM do?"
+explanation = "Simulators solve the whole flowsheet in software, letting engineers test designs before touching steel."
+options = [
+  { text = "It physically builds the plant" },
+  { text = "It builds a digital model of the flowsheet and solves the mass, energy and thermodynamic balances so you can ask 'what if' before building", correct = true },
+  { text = "It replaces the need for any engineer" },
+  { text = "It only draws logos" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a 'digital twin' of a plant?"
+explanation = "A digital twin is a live, sensor-fed model - a pillar of Industry 4.0 and predictive maintenance."
+options = [
+  { text = "A backup copy of the accounting system" },
+  { text = "A live simulation mirroring the real plant, fed by its sensors, used to test changes and predict maintenance", correct = true },
+  { text = "A second identical physical plant next door" },
+  { text = "A photograph of the control room" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of these is an example of AI accelerating chemistry and drug discovery?"
+explanation = "Cheminformatics, QSAR, docking, generative models and protein-structure prediction speed up discovery itself."
+options = [
+  { text = "Painting the storage tanks" },
+  { text = "QSAR property prediction, molecular docking, generative molecule design and AlphaFold-style protein structure prediction", correct = true },
+  { text = "Manually distilling a sample overnight" },
+  { text = "Replacing all thermodynamics with guesswork" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the right way to think about AI in chemical engineering?"
+explanation = "AI multiplies what an engineer can do but rests on - and requires - the fundamentals."
+options = [
+  { text = "It replaces the fundamentals entirely" },
+  { text = "It is a powerful tool built on top of mass balances, thermodynamics and transport - a model is only as good as the physics and data behind it", correct = true },
+  { text = "It makes safety analysis unnecessary" },
+  { text = "It only matters for marketing" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "In one sentence, what does a chemical engineer do?"
+explanation = "The engineer scales chemistry into safe, economic, real-world production."
+options = [
+  { text = "Only discovers reactions at the bench" },
+  { text = "Designs, builds and operates the processes that turn raw materials into useful products at scale, safely and economically", correct = true },
+  { text = "Only writes safety regulations" },
+  { text = "Only sells chemicals" },
+]
+
+[[lessons.quiz]]
+prompt = "What tool underlies nearly every chemical engineering calculation?"
+explanation = "Conservation of mass and energy is the constant companion of the field."
+options = [
+  { text = "A stock ticker" },
+  { text = "The mass and energy balance - what goes in must come out or accumulate", correct = true },
+  { text = "A random-number generator" },
+  { text = "A dictionary" },
+]
+
+[[lessons.quiz]]
+prompt = "Which correctly contrasts petrochemical and pharmaceutical manufacturing?"
+explanation = "Volume versus value and continuous versus batch separate the sectors, though the fundamentals are shared."
+options = [
+  { text = "Both are low-volume batch processes" },
+  { text = "Petrochemical is high-volume, low-value, continuous; pharma is low-volume, high-value, batch under GMP", correct = true },
+  { text = "Both avoid all regulation" },
+  { text = "Pharma is cheaper per kilogram than fuel" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the three broad stages of almost every chemical process?"
+explanation = "Prepare, react, separate - with recycle turning modest conversion into high overall efficiency."
+options = [
+  { text = "Buy, store, sell" },
+  { text = "Feed preparation, reaction, and separation or purification (often with a recycle)", correct = true },
+  { text = "Heat, cool, freeze" },
+  { text = "Plan, code, deploy" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the unit-operations concept?"
+explanation = "Learn the operation (distillation, heat exchange) once and reuse it across every industry."
+options = [
+  { text = "A rule that every plant needs exactly one operation" },
+  { text = "The idea that any process is built from a small library of standard physical steps, each governed by the same principles regardless of the chemical", correct = true },
+  { text = "A department that runs the plant" },
+  { text = "A single reaction repeated forever" },
+]
+
+[[lessons.quiz]]
+prompt = "Which diagram carries a stream table of flows, compositions, temperatures and pressures for the major equipment?"
+explanation = "The PFD is the working engineering view; the BFD is the concept and the PID is the build detail."
+options = [
+  { text = "Block Flow Diagram" },
+  { text = "Process Flow Diagram", correct = true },
+  { text = "Organization chart" },
+  { text = "Gantt chart" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does checking dimensional homogeneity matter?"
+explanation = "Matching dimensions catches errors cheaply - the Mars Climate Orbiter was lost to a units mix-up."
+options = [
+  { text = "It makes equations look longer" },
+  { text = "If the terms of an equation do not share the same dimensions, the equation is wrong - it is a free error check", correct = true },
+  { text = "It converts all units to imperial" },
+  { text = "It is only needed in accounting" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Reynolds number predict?"
+explanation = "It is a dimensionless ratio; above roughly 4000 flow is turbulent, below about 2000 it is laminar."
+options = [
+  { text = "The price of crude oil" },
+  { text = "Whether flow is laminar or turbulent, from density, velocity, diameter and viscosity", correct = true },
+  { text = "The colour of a solution" },
+  { text = "The age of a reactor" },
+]
+
+[[lessons.quiz]]
+prompt = "In the hierarchy of controls, what should you try first?"
+explanation = "Eliminate the hazard first; PPE is the last line of defence, not the first."
+options = [
+  { text = "Hand out personal protective equipment" },
+  { text = "Write more procedures" },
+  { text = "Inherently safer design - remove or reduce the hazard at its source", correct = true },
+  { text = "Add more alarms only" },
+]
+
+[[lessons.quiz]]
+prompt = "How should AI, simulation and data be viewed in modern chemical engineering?"
+explanation = "Digital twins, ML optimization and molecular AI multiply the engineer's reach but rest on the fundamentals."
+options = [
+  { text = "As a replacement for the fundamentals" },
+  { text = "As powerful tools built on top of mass balances, thermodynamics and transport - a model is only as good as the physics and data behind it", correct = true },
+  { text = "As useful only for the pharmaceutical sector" },
+  { text = "As a way to skip safety analysis" },
+]

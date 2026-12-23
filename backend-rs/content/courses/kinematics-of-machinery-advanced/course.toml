@@ -1,0 +1,273 @@
+title = "Kinematics & Dynamics of Machinery — Advanced"
+description = "State-of-the-art and applied machine dynamics: static and dynamic balancing of rotating and reciprocating machinery, the inverse problem of mechanism synthesis (function, path and motion generation), optimization-based and computational synthesis, flexible-multibody simulation, and AI/surrogate methods for design. Includes runnable Python for balancing, precision-point synthesis and optimization loops."
+level = "Advanced"
+
+[[lessons]]
+title = "Static and dynamic balancing of rotors"
+type = "text"
+duration = "13 min"
+body = "00-static-and-dynamic-balancing-of-rotors.md"
+
+[[lessons]]
+title = "Quiz: Static and dynamic balancing of rotors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The centrifugal force from a rotor unbalance grows with speed as:"
+explanation = "F = m r omega^2 rises with the square of rotational speed."
+options = [
+  { text = "omega squared", correct = true },
+  { text = "omega" },
+  { text = "the square root of omega" },
+  { text = "it is independent of omega" },
+]
+
+[[lessons.quiz]]
+prompt = "Dynamic balancing of a rigid rotor generally requires correction in:"
+explanation = "Two correction planes zero both the net force and the net moment couple."
+options = [
+  { text = "two planes", correct = true },
+  { text = "one plane only" },
+  { text = "zero planes" },
+  { text = "at least five planes" },
+]
+
+[[lessons.quiz]]
+prompt = "Static balance alone ensures that:"
+explanation = "Static balance zeros sum(m r) but a residual moment couple can persist without dynamic balance."
+options = [
+  { text = "the net unbalance force is zero, but a couple may remain", correct = true },
+  { text = "both force and moment couple are zero" },
+  { text = "the rotor is balanced only at zero speed" },
+  { text = "the bearings carry no load ever" },
+]
+
+[[lessons]]
+title = "Reciprocating balancing and engine dynamics"
+type = "text"
+duration = "12 min"
+body = "02-reciprocating-balancing-and-engine-dynamics.md"
+
+[[lessons]]
+title = "Quiz: Reciprocating balancing and engine dynamics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the slider-crank, the cos(2 theta) component of piston acceleration is the:"
+explanation = "The cos(2 theta)/n term is the secondary force, oscillating at 2*omega."
+options = [
+  { text = "secondary inertia force, at twice crank frequency", correct = true },
+  { text = "primary inertia force, at crank frequency" },
+  { text = "Coriolis term" },
+  { text = "static gravity load" },
+]
+
+[[lessons.quiz]]
+prompt = "Secondary reciprocating forces are cancelled with balance shafts running at:"
+explanation = "Secondary forces (2*omega) need balance shafts at 2x crank speed (Lanchester balancers)."
+options = [
+  { text = "twice crank speed", correct = true },
+  { text = "crank speed" },
+  { text = "half crank speed" },
+  { text = "any arbitrary speed" },
+]
+
+[[lessons.quiz]]
+prompt = "Which engine layout is naturally balanced in primary and secondary forces and couples?"
+explanation = "The inline-six is inherently balanced in primary/secondary forces and couples."
+options = [
+  { text = "inline-six", correct = true },
+  { text = "inline-four" },
+  { text = "single cylinder" },
+  { text = "inline-three" },
+]
+
+[[lessons]]
+title = "Mechanism synthesis: function, path and motion"
+type = "text"
+duration = "13 min"
+body = "04-mechanism-synthesis-function-path-and-motion.md"
+
+[[lessons]]
+title = "Quiz: Mechanism synthesis: function, path and motion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Making a coupler point trace a specified curve is which synthesis type?"
+explanation = "Path generation requires a coupler point to follow a prescribed trajectory."
+options = [
+  { text = "path generation", correct = true },
+  { text = "function generation" },
+  { text = "force balancing" },
+  { text = "modal analysis" },
+]
+
+[[lessons.quiz]]
+prompt = "The Freudenstein equation is useful because, in its unknowns K1, K2, K3, it is:"
+explanation = "Freudenstein's form is linear in K1, K2, K3, solved exactly at three precision points."
+options = [
+  { text = "linear, so three precision points give a linear solve", correct = true },
+  { text = "nonlinear and needs global optimization" },
+  { text = "only valid for gears" },
+  { text = "identical to the Coriolis equation" },
+]
+
+[[lessons.quiz]]
+prompt = "Burmester theory is used to synthesize a linkage that:"
+explanation = "Burmester (motion generation) locates pivots to guide a body through finitely separated positions."
+options = [
+  { text = "guides a rigid body through several prescribed positions", correct = true },
+  { text = "balances a rotor" },
+  { text = "computes gear ratios" },
+  { text = "integrates the equations of motion" },
+]
+
+[[lessons]]
+title = "Optimization-based and computational synthesis"
+type = "text"
+duration = "13 min"
+body = "06-optimization-based-and-computational-synthesis.md"
+
+[[lessons]]
+title = "Quiz: Optimization-based and computational synthesis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The optimization-synthesis objective typically minimizes the:"
+explanation = "It minimizes sum of squared deviations from the target task over many points."
+options = [
+  { text = "squared error between generated and target curves", correct = true },
+  { text = "total mass of the links" },
+  { text = "number of joints" },
+  { text = "bearing temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "The synthesis design space is challenging mainly because it is:"
+explanation = "Nonconvexity, circuit/branch defects and constraints favor global stochastic methods."
+options = [
+  { text = "nonconvex with many local minima and defect regions", correct = true },
+  { text = "perfectly convex" },
+  { text = "one-dimensional" },
+  { text = "free of constraints" },
+]
+
+[[lessons.quiz]]
+prompt = "Grashof and transmission-angle requirements enter the optimization as:"
+explanation = "Defective or poorly transmitting designs are penalized or constrained out of the search."
+options = [
+  { text = "constraints or penalty terms on the objective", correct = true },
+  { text = "the only design variables" },
+  { text = "post-processing only" },
+  { text = "irrelevant factors" },
+]
+
+[[lessons]]
+title = "Multibody simulation and AI-assisted design"
+type = "text"
+duration = "13 min"
+body = "08-multibody-simulation-and-ai-assisted-design.md"
+
+[[lessons]]
+title = "Quiz: Multibody simulation and AI-assisted design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Constrained multibody dynamics is most directly formulated as:"
+explanation = "Equations of motion plus algebraic constraints form an index-3 DAE system."
+options = [
+  { text = "differential-algebraic equations (DAEs)", correct = true },
+  { text = "a single linear ODE" },
+  { text = "a static force balance" },
+  { text = "a Fourier series" },
+]
+
+[[lessons.quiz]]
+prompt = "In the augmented system, the Lagrange multipliers lambda represent the:"
+explanation = "The multipliers are the constraint forces (joint reactions) enforcing the constraints."
+options = [
+  { text = "joint reaction (constraint) forces", correct = true },
+  { text = "link masses" },
+  { text = "gear ratios" },
+  { text = "damping coefficients" },
+]
+
+[[lessons.quiz]]
+prompt = "A neural-network surrogate model is used in mechanism design to:"
+explanation = "Surrogates approximate expensive simulations, enabling fast optimization over many designs."
+options = [
+  { text = "predict responses quickly so many candidates can be screened", correct = true },
+  { text = "replace the need for any physics" },
+  { text = "increase the number of joints" },
+  { text = "eliminate balancing" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Rotor unbalance bearing forces are reduced by balancing because they otherwise scale as:"
+explanation = "F = m r omega^2 makes unbalance the dominant high-speed excitation."
+options = [
+  { text = "omega squared", correct = true },
+  { text = "omega" },
+  { text = "1/omega" },
+  { text = "constant with speed" },
+]
+
+[[lessons.quiz]]
+prompt = "The primary reciprocating inertia force oscillates at a frequency of:"
+explanation = "The cos(theta) term is the primary force at frequency omega; cos(2 theta) is secondary."
+options = [
+  { text = "the crank speed omega", correct = true },
+  { text = "twice the crank speed" },
+  { text = "half the crank speed" },
+  { text = "zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Matching an output angle to a function of the input angle is:"
+explanation = "Function generation enforces psi = f(phi) between output and input angles."
+options = [
+  { text = "function generation", correct = true },
+  { text = "path generation" },
+  { text = "motion generation" },
+  { text = "dynamic balancing" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with precision-point methods, optimization synthesis:"
+explanation = "Optimization minimizes a continuous error metric over many sampled task points."
+options = [
+  { text = "minimizes error over the whole task, not just a few points", correct = true },
+  { text = "matches infinitely many points exactly" },
+  { text = "ignores constraints" },
+  { text = "only works for gears" },
+]
+
+[[lessons.quiz]]
+prompt = "The index-3 multibody DAE system is solved for accelerations and:"
+explanation = "The augmented matrix yields both accelerations and the constraint-force multipliers."
+options = [
+  { text = "Lagrange multipliers (joint reaction forces)", correct = true },
+  { text = "gear tooth counts" },
+  { text = "the Grashof condition" },
+  { text = "the transmission angle" },
+]
+
+[[lessons.quiz]]
+prompt = "AI surrogates accelerate mechanism design primarily by:"
+explanation = "Trained surrogates predict performance in microseconds, enabling large-scale search."
+options = [
+  { text = "replacing expensive simulations with fast approximations", correct = true },
+  { text = "removing all design constraints" },
+  { text = "eliminating the need for synthesis" },
+  { text = "increasing simulation cost" },
+]

@@ -1,0 +1,314 @@
+title = "Parametric & Simulation-Driven Design — Advanced"
+description = "State-of-the-art simulation-driven design. Closes the CAD-CAE loop with parametric studies and design of experiments, builds surrogate (response surface and Gaussian-process) models, runs gradient and global optimization, applies topology and generative design, and assembles end-to-end automation pipelines and digital twins. Worked code in Python and MATLAB."
+level = "Advanced"
+
+[[lessons]]
+title = "Closing the CAD-CAE loop"
+type = "text"
+duration = "12 min"
+body = "00-closing-the-cad-cae-loop.md"
+
+[[lessons]]
+title = "Quiz: Closing the CAD-CAE loop"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In simulation-driven design the model is treated as:"
+explanation = "Each evaluation is a full CAD-mesh-solve cycle mapping x to performance metrics y."
+options = [
+  { text = "a black-box function y = f(x) from design variables to responses", correct = true },
+  { text = "a fixed image that never changes" },
+  { text = "a single material constant" },
+  { text = "only a drawing sheet" },
+]
+
+[[lessons.quiz]]
+prompt = "The central practical challenge of the CAD-CAE loop is that:"
+explanation = "Because each f(x) call is costly, the field focuses on minimizing evaluations."
+options = [
+  { text = "each evaluation is expensive (a full mesh-solve cycle)", correct = true },
+  { text = "parameters cannot be changed" },
+  { text = "solvers return no output" },
+  { text = "geometry cannot be meshed" },
+]
+
+[[lessons.quiz]]
+prompt = "In the loop, the optimizer/sampler is responsible for:"
+explanation = "The human states the objective; the optimizer decides which x to try next."
+options = [
+  { text = "choosing the next set of design variables to evaluate", correct = true },
+  { text = "drawing the title block" },
+  { text = "painting the part" },
+  { text = "printing the assembly" },
+]
+
+[[lessons]]
+title = "Design of experiments and sensitivity"
+type = "text"
+duration = "12 min"
+body = "02-design-of-experiments-and-sensitivity.md"
+
+[[lessons]]
+title = "Quiz: Design of experiments and sensitivity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A full factorial grid with L levels and k factors needs how many points?"
+explanation = "Full factorials explode as L^k, which motivates space-filling designs."
+options = [
+  { text = "L^k", correct = true },
+  { text = "L times k" },
+  { text = "L + k" },
+  { text = "k / L" },
+]
+
+[[lessons.quiz]]
+prompt = "Latin Hypercube Sampling is used to:"
+explanation = "LHS gives uniform marginal coverage with far fewer points than a grid."
+options = [
+  { text = "cover the design space uniformly with few points", correct = true },
+  { text = "guarantee L^k points" },
+  { text = "avoid sampling entirely" },
+  { text = "remove all design variables" },
+]
+
+[[lessons.quiz]]
+prompt = "Sobol or main-effect sensitivity indices help you:"
+explanation = "Sensitivity analysis identifies influential factors so you fix the irrelevant ones."
+options = [
+  { text = "rank which parameters actually move the response", correct = true },
+  { text = "increase the number of factors" },
+  { text = "delete the solver" },
+  { text = "convert results to an image" },
+]
+
+[[lessons]]
+title = "Surrogate models and response surfaces"
+type = "text"
+duration = "13 min"
+body = "04-surrogate-models-and-response-surfaces.md"
+
+[[lessons]]
+title = "Quiz: Surrogate models and response surfaces"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A surrogate (metamodel) is used to:"
+explanation = "Surrogates fit f(x) from DOE points so further evaluation is nearly free."
+options = [
+  { text = "approximate the expensive function so exploration is cheap", correct = true },
+  { text = "replace the CAD geometry permanently" },
+  { text = "increase the solver cost" },
+  { text = "remove all design variables" },
+]
+
+[[lessons.quiz]]
+prompt = "An advantage of Kriging / Gaussian-process regression over a plain polynomial fit is that it:"
+explanation = "GPR interpolates the samples and reports uncertainty, which drives adaptive sampling."
+options = [
+  { text = "returns a predictive variance (uncertainty) at each point", correct = true },
+  { text = "never needs any training data" },
+  { text = "ignores the sample points" },
+  { text = "only works in one dimension" },
+]
+
+[[lessons.quiz]]
+prompt = "Adaptive sampling improves a surrogate by adding points where:"
+explanation = "New samples target high-uncertainty or high-improvement regions where they matter most."
+options = [
+  { text = "predictive uncertainty or expected improvement is largest", correct = true },
+  { text = "the surrogate is already most certain" },
+  { text = "the design variables are fixed" },
+  { text = "the mesh is coarsest" },
+]
+
+[[lessons]]
+title = "Optimization algorithms for design"
+type = "text"
+duration = "13 min"
+body = "06-optimization-algorithms-for-design.md"
+
+[[lessons]]
+title = "Quiz: Optimization algorithms for design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Gradient-based optimizers (SQP, interior-point) are best suited to problems that are:"
+explanation = "Gradient methods converge fast on smooth problems using the objective gradient."
+options = [
+  { text = "smooth and unimodal, scaling to many variables", correct = true },
+  { text = "noisy and highly multimodal" },
+  { text = "completely discontinuous" },
+  { text = "undefined everywhere" },
+]
+
+[[lessons.quiz]]
+prompt = "Genetic algorithms and particle swarm are examples of:"
+explanation = "These global, gradient-free methods handle noisy, multimodal black-box responses."
+options = [
+  { text = "gradient-free / global optimizers", correct = true },
+  { text = "interpolation surrogates" },
+  { text = "meshing schemes" },
+  { text = "file formats" },
+]
+
+[[lessons.quiz]]
+prompt = "A common robust strategy combines:"
+explanation = "Global search finds the basin; a gradient step then refines the true optimum."
+options = [
+  { text = "a global search over a surrogate, polished by a gradient step on the true model", correct = true },
+  { text = "only a single random guess" },
+  { text = "no optimizer at all" },
+  { text = "deleting the constraints" },
+]
+
+[[lessons]]
+title = "Topology and generative design"
+type = "text"
+duration = "13 min"
+body = "08-topology-and-generative-design.md"
+
+[[lessons]]
+title = "Quiz: Topology and generative design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Topology optimization (SIMP) primarily computes:"
+explanation = "SIMP assigns each element a density and minimizes compliance under a volume budget."
+options = [
+  { text = "the optimal material layout (element densities) for a load path", correct = true },
+  { text = "the title block layout" },
+  { text = "the mesh color" },
+  { text = "the bill of materials" },
+]
+
+[[lessons.quiz]]
+prompt = "In SIMP, raising the penalization exponent p (about 3) pushes element densities toward:"
+explanation = "Penalization makes intermediate densities inefficient, driving a clean solid/void layout."
+options = [
+  { text = "solid or void (clear 0/1 material)", correct = true },
+  { text = "a uniform gray midpoint" },
+  { text = "negative values" },
+  { text = "values above one" },
+]
+
+[[lessons.quiz]]
+prompt = "Topology-optimization output usually requires:"
+explanation = "Raw density fields must be smoothed and made buildable, respecting AM/CNC constraints."
+options = [
+  { text = "interpretation and smoothing into manufacturable geometry", correct = true },
+  { text = "no further work at all" },
+  { text = "conversion to a 2D drawing only" },
+  { text = "deletion of the loads" },
+]
+
+[[lessons]]
+title = "Design automation pipelines and digital twins"
+type = "text"
+duration = "12 min"
+body = "10-design-automation-pipelines-and-digital-twins.md"
+
+[[lessons]]
+title = "Quiz: Design automation pipelines and digital twins"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A design automation pipeline chains:"
+explanation = "Process-integration tools chain regenerate, mesh, solve and optimize end to end."
+options = [
+  { text = "CAD APIs with a mesher, solver and optimizer, orchestrated by a script", correct = true },
+  { text = "only a single drawing export" },
+  { text = "nothing - it is fully manual" },
+  { text = "just a spreadsheet" },
+]
+
+[[lessons.quiz]]
+prompt = "A digital twin keeps a model in sync with a physical asset by:"
+explanation = "Continuous calibration to measurements lets the twin predict behaviour and flag drift."
+options = [
+  { text = "calibrating parameters to sensor data over time", correct = true },
+  { text = "freezing the model at delivery" },
+  { text = "deleting all sensors" },
+  { text = "ignoring measurements" },
+]
+
+[[lessons.quiz]]
+prompt = "As calibration data accumulates, a digital twin's prediction error tends to:"
+explanation = "More calibration updates reduce model error as parameters track reality."
+options = [
+  { text = "decay toward a lower level", correct = true },
+  { text = "grow without bound" },
+  { text = "stay exactly at its initial value" },
+  { text = "become undefined" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Simulation-driven design automates the loop of:"
+explanation = "The model becomes a black-box f(x) inside an automated optimization loop."
+options = [
+  { text = "set parameters, regenerate, mesh, solve, decide next parameters", correct = true },
+  { text = "draw once and never change" },
+  { text = "export an image only" },
+  { text = "print a title block" },
+]
+
+[[lessons.quiz]]
+prompt = "Space-filling DOE (LHS, Sobol) is preferred over a full grid because it:"
+explanation = "Full factorials scale as L^k; space-filling designs fit a fixed evaluation budget."
+options = [
+  { text = "covers the space well with far fewer expensive evaluations", correct = true },
+  { text = "always needs L^k points" },
+  { text = "avoids sampling the space" },
+  { text = "removes the design variables" },
+]
+
+[[lessons.quiz]]
+prompt = "A surrogate model lets you optimize cheaply by:"
+explanation = "Optimize on the cheap surrogate, then confirm the predicted optimum with a true run."
+options = [
+  { text = "approximating the solver response, then verifying the optimum once", correct = true },
+  { text = "calling the full solver thousands of times" },
+  { text = "ignoring all DOE data" },
+  { text = "deleting the geometry" },
+]
+
+[[lessons.quiz]]
+prompt = "For a noisy, multimodal black-box response you would reach for a:"
+explanation = "Global methods tolerate noise and multiple optima; gradient methods suit smooth problems."
+options = [
+  { text = "global optimizer such as a genetic algorithm or Bayesian optimization", correct = true },
+  { text = "pure gradient-descent only" },
+  { text = "a single finite-difference step" },
+  { text = "no optimizer" },
+]
+
+[[lessons.quiz]]
+prompt = "Topology optimization differs from shape tuning because it:"
+explanation = "SIMP solves for element densities, inventing the structure rather than tuning a fixed shape."
+options = [
+  { text = "computes the material layout itself for a given load path", correct = true },
+  { text = "only adjusts a fixed set of dimensions" },
+  { text = "requires no loads or supports" },
+  { text = "produces a 2D drawing" },
+]
+
+[[lessons.quiz]]
+prompt = "A digital twin extends a simulation-driven model past delivery by:"
+explanation = "The twin is continuously validated against reality, predicting behaviour and maintenance needs."
+options = [
+  { text = "staying calibrated to a physical asset via sensor data", correct = true },
+  { text = "freezing and archiving the model" },
+  { text = "discarding the parametric definition" },
+  { text = "removing all simulation" },
+]

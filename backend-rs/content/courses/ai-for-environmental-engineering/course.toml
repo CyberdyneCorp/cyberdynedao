@@ -1,0 +1,477 @@
+title = "AI & Data Science for Environmental Engineering"
+description = "How AI and data science transform environmental engineering: machine learning for air and water forecasting, satellite change detection, IoT sensing, digital twins of treatment plants, and responsible AI - with concrete Python snippets, data pipelines and a diagram in every lesson."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the central premise of this course?"
+explanation = "AI amplifies the practice; deciding what a result means and what to do about it remains an engineering responsibility."
+options = [
+  { text = "AI replaces environmental engineering judgment entirely" },
+  { text = "Modern data science (IoT, satellite imagery, machine learning) amplifies established environmental engineering practice - the engineering judgment stays with you", correct = true },
+  { text = "Environmental data is too messy for any model" },
+  { text = "Only satellite imagery matters" },
+]
+
+[[lessons.quiz]]
+prompt = "How is each lesson structured?"
+explanation = "Explanation plus a concrete example plus a diagram, then a checkpoint quiz."
+options = [
+  { text = "Only a video, no examples" },
+  { text = "A direct explanation, a concrete example (Python, a data pipeline, or a formula), and a mermaid diagram, followed by a short quiz", correct = true },
+  { text = "Pure theory with no code" },
+  { text = "A reading list only" },
+]
+
+[[lessons]]
+title = "The environmental data science workflow"
+type = "text"
+duration = "10 min"
+body = "02-the-environmental-data-science-workflow.md"
+
+[[lessons]]
+title = "Quiz: The environmental data science workflow"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is 'frame the question' the first stage of the workflow?"
+explanation = "The decision the model serves determines the data, the metric and the acceptable error - so it comes first."
+options = [
+  { text = "Because framing is optional paperwork" },
+  { text = "A model must serve a concrete decision; a clear frame like 'predict tomorrow's PM2.5 to issue an advisory' guides every later choice, while 'do some AI' does not", correct = true },
+  { text = "Because it makes the model train faster" },
+  { text = "Because regulators require a written frame" },
+]
+
+[[lessons.quiz]]
+prompt = "In the cleaning step, why set a negative PM2.5 reading to missing?"
+explanation = "Physically impossible values are faults; distinguishing faults from real events is the core of cleaning."
+options = [
+  { text = "Negative pollution is possible but rare" },
+  { text = "A negative concentration is physically impossible, so it is a sensor fault - keeping it would poison the model", correct = true },
+  { text = "Because pandas cannot store negatives" },
+  { text = "To make the average look lower" },
+]
+
+[[lessons.quiz]]
+prompt = "Why interpolate only short gaps (e.g. limit=3) and not long ones?"
+explanation = "Bridging a few missing hours is defensible; fabricating a whole day of readings is not."
+options = [
+  { text = "Long interpolation is slower to compute" },
+  { text = "Filling a long gap invents data that was never measured, creating false confidence; short gaps can be bridged safely", correct = true },
+  { text = "Because the CSV format forbids it" },
+  { text = "Interpolation always makes data worse" },
+]
+
+[[lessons]]
+title = "Machine learning for regression and classification"
+type = "text"
+duration = "11 min"
+body = "04-machine-learning-for-regression-and-classification.md"
+
+[[lessons]]
+title = "Quiz: Machine learning for regression and classification"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Predicting tomorrow's streamflow in cubic metres per second is which task?"
+explanation = "A continuous numeric target is regression; a categorical target (flood or not) would be classification."
+options = [
+  { text = "Classification" },
+  { text = "Regression - the target is a continuous number", correct = true },
+  { text = "Clustering" },
+  { text = "Neither - it cannot be modeled" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can accuracy be misleading for rare environmental events like spills?"
+explanation = "When positives are rare, always look at precision and recall, not accuracy alone."
+options = [
+  { text = "Accuracy is always the best metric" },
+  { text = "With imbalanced classes, a model that predicts 'no spill' every time scores high accuracy while catching zero spills - precision and recall reveal the truth", correct = true },
+  { text = "Accuracy cannot be computed for spills" },
+  { text = "Spills are too common to measure" },
+]
+
+[[lessons.quiz]]
+prompt = "What is data leakage?"
+explanation = "Leakage inflates test scores dishonestly; guard against features that would not be available at prediction time."
+options = [
+  { text = "A pipe bursting in the treatment plant" },
+  { text = "Losing data to a disk failure" },
+  { text = "A feature that secretly contains the answer, making the model look excellent in testing but fail in production", correct = true },
+  { text = "Training on too little data" },
+]
+
+[[lessons]]
+title = "Time-series forecasting (air quality, streamflow)"
+type = "text"
+duration = "11 min"
+body = "06-time-series-forecasting-air-quality-streamflow.md"
+
+[[lessons]]
+title = "Quiz: Time-series forecasting (air quality, streamflow)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why must you not use a random train/test split for time-series forecasting?"
+explanation = "Forward chaining trains on the past and tests on strictly later data, matching how forecasting actually works."
+options = [
+  { text = "Random splits are too slow" },
+  { text = "Shuffling lets future values train the model that then predicts the past - leaking the future and giving unrealistic scores; use a forward-chaining split instead", correct = true },
+  { text = "Random splits use too much memory" },
+  { text = "Time series cannot be split at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Why add meteorology (temperature, wind, rain) as features to an air-quality forecast?"
+explanation = "Wind disperses, stagnation accumulates, rain scavenges - meteorology is a genuine driver."
+options = [
+  { text = "To make the table look bigger" },
+  { text = "Weather physically drives dispersion and accumulation of pollutants, so it carries real predictive signal", correct = true },
+  { text = "Because ARIMA requires it" },
+  { text = "Meteorology is irrelevant to air quality" },
+]
+
+[[lessons.quiz]]
+prompt = "What two things must accompany a forecast to make it actionable?"
+explanation = "Without 'how far ahead' and 'how confident', a single number cannot support a health advisory or flood warning."
+options = [
+  { text = "A logo and a timestamp" },
+  { text = "A horizon (how far ahead) and an uncertainty band (how sure)", correct = true },
+  { text = "The training code and the raw data" },
+  { text = "A color and a font" },
+]
+
+[[lessons]]
+title = "Anomaly and leak detection"
+type = "text"
+duration = "10 min"
+body = "08-anomaly-and-leak-detection.md"
+
+[[lessons]]
+title = "Quiz: Anomaly and leak detection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is anomaly detection usually unsupervised in environmental monitoring?"
+explanation = "You seldom have a clean labeled set of leaks, so you model normal and flag what departs from it."
+options = [
+  { text = "Because unsupervised methods are always more accurate" },
+  { text = "Leaks and faults are rare, varied and often unlabeled, so instead of training on examples you learn normal behavior and flag deviations", correct = true },
+  { text = "Because labels are illegal to use" },
+  { text = "Because sensors cannot be labeled" },
+]
+
+[[lessons.quiz]]
+prompt = "In a District Metered Area, what signal suggests a background leak?"
+explanation = "At night true demand nears zero, so persistent or rising night flow points to water escaping the network."
+options = [
+  { text = "Zero flow at all hours" },
+  { text = "A rising minimum night flow - water moving when legitimate demand should be near zero", correct = true },
+  { text = "High pressure during the day" },
+  { text = "A single spike in conductivity" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the core threshold trade-off in anomaly detection?"
+explanation = "Sensitivity must be tuned against the cost of a missed leak versus the cost of a false alarm."
+options = [
+  { text = "Faster models versus slower models" },
+  { text = "Too sensitive floods operators with false alarms until they ignore alerts; too lax misses real events - tune to the real cost of each", correct = true },
+  { text = "More sensors versus fewer sensors" },
+  { text = "Cloud storage versus local storage" },
+]
+
+[[lessons]]
+title = "Computer vision for satellite change detection (deforestation, floods)"
+type = "text"
+duration = "12 min"
+body = "10-computer-vision-for-satellite-change-detection-deforestation.md"
+
+[[lessons]]
+title = "Quiz: Computer vision for satellite change detection (deforestation, floods)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a sharp drop in NDVI between two dates over the same area suggest?"
+explanation = "NDVI = (NIR - RED)/(NIR + RED); healthy forest is high, bare ground is low, so a large drop maps clearing."
+options = [
+  { text = "The satellite malfunctioned" },
+  { text = "Loss of vegetation - very likely deforestation or clearing, since NDVI tracks vegetation health", correct = true },
+  { text = "More rainfall" },
+  { text = "Nothing can be inferred from NDVI" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must clouds be masked in optical change detection?"
+explanation = "A cloud present on one date but not the other looks like change; mask it or use cloud-penetrating SAR."
+options = [
+  { text = "Clouds make the image prettier" },
+  { text = "Clouds change between dates and masquerade as real surface change; unmasked, they produce false detections - radar can see through them for floods", correct = true },
+  { text = "Clouds speed up the computation" },
+  { text = "Clouds only affect radar, not optical" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does image registration matter in change detection?"
+explanation = "Misregistered images make stationary ground appear to move, creating spurious change."
+options = [
+  { text = "It compresses the files" },
+  { text = "The two images must align pixel-for-pixel, or apparent change is really just misalignment between dates", correct = true },
+  { text = "It converts the color palette" },
+  { text = "It is only needed for video" },
+]
+
+[[lessons]]
+title = "IoT and real-time environmental sensing"
+type = "text"
+duration = "11 min"
+body = "12-iot-and-real-time-environmental-sensing.md"
+
+[[lessons]]
+title = "Quiz: IoT and real-time environmental sensing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is 'edge computing' in an environmental IoT network?"
+explanation = "Edge computing pushes light processing to the device, reducing traffic and enabling immediate local reaction."
+options = [
+  { text = "Storing all data in one central cloud only" },
+  { text = "Doing some processing (validation, thresholding) at or near the sensor to save bandwidth and react instantly", correct = true },
+  { text = "Placing sensors only at the edge of a city" },
+  { text = "Using the fastest possible internet" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do low-cost IoT sensors need periodic co-location calibration?"
+explanation = "Low-cost sensors drift; co-locating with a reference instrument corrects them so the dense network can be trusted."
+options = [
+  { text = "To make them look more expensive" },
+  { text = "They drift and are affected by temperature and humidity, so comparing against a reference-grade instrument keeps their readings trustworthy", correct = true },
+  { text = "Calibration is only a legal formality" },
+  { text = "They never need calibration" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the core operational payoff of real-time IoT sensing?"
+explanation = "Timeliness turns monitoring from a record of the past into a tool for acting before things worsen."
+options = [
+  { text = "Cheaper sensors only" },
+  { text = "Timeliness - reporting every minute lets you warn or localize a burst while there is still time to act, not after the fact", correct = true },
+  { text = "It removes the need for any model" },
+  { text = "It guarantees perfect data" },
+]
+
+[[lessons]]
+title = "Digital twins of treatment plants"
+type = "text"
+duration = "11 min"
+body = "14-digital-twins-of-treatment-plants.md"
+
+[[lessons]]
+title = "Quiz: Digital twins of treatment plants"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes a digital twin from an ordinary simulation model?"
+explanation = "The live data link is the defining feature - the twin mirrors the plant's real current state."
+options = [
+  { text = "A twin runs faster" },
+  { text = "A twin is continuously synchronized with the real plant's live sensor data, so it reflects the actual current state, not a generic one", correct = true },
+  { text = "A twin needs no model at all" },
+  { text = "A twin is only a 3D picture" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a 'soft sensor' in this context?"
+explanation = "Soft sensors infer a costly or slow lab value from fast, cheap online signals via the model."
+options = [
+  { text = "A physical sensor made of soft plastic" },
+  { text = "An estimate of an expensive or slow measurement (like effluent BOD) inferred in real time from cheap online signals", correct = true },
+  { text = "A sensor that only works in soft water" },
+  { text = "A backup sensor kept in storage" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must a digital twin be re-calibrated over time?"
+explanation = "A twin is only as good as its data and calibration; drift makes it quietly mislead."
+options = [
+  { text = "To use a newer software version" },
+  { text = "The biology, equipment and influent change, so a stale twin stops matching reality and gives confident wrong advice", correct = true },
+  { text = "Calibration makes it look more impressive" },
+  { text = "Twins never need re-calibration once built" },
+]
+
+[[lessons]]
+title = "Responsible AI: explainability, uncertainty and limitations"
+type = "text"
+duration = "11 min"
+body = "16-responsible-ai-explainability-uncertainty-and-limitations.md"
+
+[[lessons]]
+title = "Quiz: Responsible AI: explainability, uncertainty and limitations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is explainability (e.g. SHAP, feature importance) important for environmental models?"
+explanation = "Explainability opens the black box so an engineer can verify the prediction rests on sensible drivers."
+options = [
+  { text = "It makes the model train faster" },
+  { text = "When a regulator or citizen asks why, you can show the drivers and sanity-check them against physics - catching absurd reasoning before it causes harm", correct = true },
+  { text = "It is only needed for images" },
+  { text = "It replaces the need for accuracy" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is the responsible way to report a PM2.5 forecast?"
+explanation = "Honest uncertainty and a flag for extrapolation let a decision-maker weigh the risk; a bare number feigns false precision."
+options = [
+  { text = "PM2.5 will be exactly 80 - no other detail" },
+  { text = "PM2.5 will be about 80 plus or minus 15, with the main drivers and a note if the input is outside the training range", correct = true },
+  { text = "PM2.5 is impossible to forecast" },
+  { text = "Report only the model's accuracy score" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the 'human-in-the-loop' principle for environmental AI?"
+explanation = "The AI informs; a responsible human, equipped with explanation and uncertainty, decides."
+options = [
+  { text = "A human types the data in by hand" },
+  { text = "AI is decision-support that surfaces patterns and forecasts, while an accountable qualified engineer makes the final call, especially for safety or compliance", correct = true },
+  { text = "A human must be physically at every sensor" },
+  { text = "The AI makes all decisions autonomously" },
+]
+
+[[lessons.quiz]]
+prompt = "How can a sparse sensor network create an environmental-justice problem?"
+explanation = "Models inherit their data's gaps; unequal sensor coverage yields unequal protection."
+options = [
+  { text = "It cannot - sensors are neutral" },
+  { text = "If sensors are sparse in poorer neighbourhoods, the model is blind to their air quality, inheriting and amplifying the coverage bias", correct = true },
+  { text = "Sparse networks are always more accurate" },
+  { text = "It only affects wealthy areas" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "Where does most of the effort go in a real environmental data science project?"
+explanation = "Cleaning and validation dominate; a clever model on bad data looks authoritative and misleads."
+options = [
+  { text = "Choosing the fanciest neural network" },
+  { text = "Cleaning and validating data - distinguishing sensor faults from real events - because garbage in is a public-health risk", correct = true },
+  { text = "Designing the dashboard colors" },
+  { text = "Buying the most sensors" },
+]
+
+[[lessons.quiz]]
+prompt = "Predicting whether a water sample is potable is which kind of task?"
+explanation = "A categorical target (potable or not) is classification; a continuous target would be regression."
+options = [
+  { text = "Regression" },
+  { text = "Classification - the target is a category", correct = true },
+  { text = "Forecasting" },
+  { text = "Clustering" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must time-series forecasts use a forward-chaining (not random) split?"
+explanation = "Respect time order so validation matches how forecasting really works."
+options = [
+  { text = "Random splits are slower" },
+  { text = "A random split leaks future values into training, giving fantasy scores; forward chaining trains on the past and tests on later data", correct = true },
+  { text = "Time series cannot be validated" },
+  { text = "Forward chaining uses less memory" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is anomaly detection well suited to finding leaks and faults?"
+explanation = "Unsupervised anomaly detection learns normal and flags departures - ideal when labeled failures are scarce."
+options = [
+  { text = "Because leaks are always labeled in advance" },
+  { text = "Leaks are rare and unlabeled, so instead of training on examples you model normal behavior and flag deviations", correct = true },
+  { text = "Because it needs no data" },
+  { text = "Because it eliminates false alarms entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "What does NDVI = (NIR - RED)/(NIR + RED) measure in satellite imagery?"
+explanation = "NDVI tracks vegetation; a sharp drop between dates maps clearing or deforestation."
+options = [
+  { text = "Water depth" },
+  { text = "Vegetation health - high over dense forest, low over bare ground", correct = true },
+  { text = "Air temperature" },
+  { text = "Cloud thickness" },
+]
+
+[[lessons.quiz]]
+prompt = "Why mask clouds before optical satellite change detection?"
+explanation = "Unmasked clouds create spurious change; radar (SAR) can see through them for flood mapping."
+options = [
+  { text = "Clouds improve image resolution" },
+  { text = "Clouds differ between dates and masquerade as real surface change, producing false detections", correct = true },
+  { text = "Clouds only matter for night images" },
+  { text = "Masking speeds up the download" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main data-quality challenge of low-cost IoT sensor networks?"
+explanation = "Drift is the price of low cost; calibration and quality control make the dense network trustworthy."
+options = [
+  { text = "They produce too little data" },
+  { text = "Sensors drift and are affected by temperature and humidity, so they need periodic co-location calibration against a reference instrument", correct = true },
+  { text = "They are always perfectly accurate" },
+  { text = "They cannot connect to a network" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes a digital twin different from a plain process model?"
+explanation = "The live data link lets the twin reflect the actual plant now and run realistic what-if simulations."
+options = [
+  { text = "It uses a different programming language" },
+  { text = "It is continuously synchronized with the plant's live sensor data, mirroring the real current state", correct = true },
+  { text = "It cannot simulate anything" },
+  { text = "It needs no calibration" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the responsible way to communicate a model's prediction?"
+explanation = "Uncertainty, explanation, and an extrapolation flag let an accountable human weigh the risk honestly."
+options = [
+  { text = "A single number with maximum confidence" },
+  { text = "A point estimate with its uncertainty, the main drivers, and a flag if the input is outside the training range", correct = true },
+  { text = "Only the model's accuracy percentage" },
+  { text = "Nothing - keep the model secret" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the overarching principle of responsible environmental AI?"
+explanation = "AI informs; a qualified, accountable human decides - accuracy alone is never sufficient for public-health decisions."
+options = [
+  { text = "The AI should make all decisions autonomously" },
+  { text = "Human-in-the-loop - AI is decision-support that surfaces forecasts and alerts, while an accountable engineer makes the safety- and compliance-critical call", correct = true },
+  { text = "Accuracy is the only thing that matters" },
+  { text = "Explainability can be skipped if accuracy is high" },
+]

@@ -1,0 +1,273 @@
+title = "Immunology — Advanced"
+description = "State-of-the-art and applied immunology: immune tolerance and the mechanisms of autoimmunity, checkpoint-blockade and engineered cell therapies (CAR-T), modern vaccine platforms including mRNA, the quantitative immunology toolkit (flow cytometry, single-cell and repertoire sequencing), and computational/AI methods for epitope and structure prediction. Combines mechanistic depth with the dosing, binding and decay curves practitioners model."
+level = "Advanced"
+
+[[lessons]]
+title = "Immune tolerance and autoimmunity"
+type = "text"
+duration = "13 min"
+body = "00-immune-tolerance-and-autoimmunity.md"
+
+[[lessons]]
+title = "Quiz: Immune tolerance and autoimmunity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does AIRE enable in the thymus?"
+explanation = "AIRE drives ectopic self-antigen expression so self-reactive thymocytes are deleted."
+options = [
+  { text = "Expression of peripheral self-antigens for negative selection of self-reactive T cells", correct = true },
+  { text = "Class switching of B cells" },
+  { text = "Complement activation" },
+  { text = "Antibody secretion" },
+]
+
+[[lessons.quiz]]
+prompt = "Which cell type enforces peripheral tolerance through suppression?"
+explanation = "FoxP3+ Tregs suppress autoreactive responses via IL-10 and TGF-beta."
+options = [
+  { text = "FoxP3+ regulatory T cells (Tregs)", correct = true },
+  { text = "Neutrophils" },
+  { text = "Plasma cells" },
+  { text = "NK cells" },
+]
+
+[[lessons.quiz]]
+prompt = "What is molecular mimicry in autoimmunity?"
+explanation = "Mimicry lets an anti-microbial response cross-react with similar self antigens."
+options = [
+  { text = "A microbial epitope resembling self, triggering cross-reactive attack on self", correct = true },
+  { text = "Two antibodies with identical sequences" },
+  { text = "A vaccine that copies a pathogen exactly" },
+  { text = "The deletion of all self-reactive cells" },
+]
+
+[[lessons]]
+title = "Cancer immunotherapy: checkpoints and CAR-T"
+type = "text"
+duration = "13 min"
+body = "02-cancer-immunotherapy-checkpoints-and-car-t.md"
+
+[[lessons]]
+title = "Quiz: Cancer immunotherapy: checkpoints and CAR-T"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does PD-1/PD-L1 engagement help tumors evade immunity?"
+explanation = "Tumor PD-L1 engaging PD-1 inhibits the T cell; blocking it reactivates killing."
+options = [
+  { text = "It shuts down the T-cell effector response (exhaustion)", correct = true },
+  { text = "It activates T cells more strongly" },
+  { text = "It increases MHC-I on tumor cells" },
+  { text = "It recruits more neutrophils" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the antigen-recognition component of a chimeric antigen receptor?"
+explanation = "CARs fuse an scFv for tumor antigen to CD3-zeta and costimulatory domains."
+options = [
+  { text = "An antibody-derived scFv (e.g. anti-CD19)", correct = true },
+  { text = "A complete MHC molecule" },
+  { text = "A native TCR alpha-beta pair" },
+  { text = "A complement protein" },
+]
+
+[[lessons.quiz]]
+prompt = "Which serious toxicity is associated with CAR-T therapy?"
+explanation = "Massive CAR-T activation can drive dangerous systemic cytokine release."
+options = [
+  { text = "Cytokine release syndrome", correct = true },
+  { text = "Scurvy" },
+  { text = "Iron-deficiency anemia" },
+  { text = "Lactose intolerance" },
+]
+
+[[lessons]]
+title = "Vaccines and mRNA platforms"
+type = "text"
+duration = "13 min"
+body = "04-vaccines-and-mrna-platforms.md"
+
+[[lessons]]
+title = "Quiz: Vaccines and mRNA platforms"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the lipid nanoparticle (LNP) do in an mRNA vaccine?"
+explanation = "The LNP encapsulates and delivers nucleoside-modified mRNA into cells."
+options = [
+  { text = "Delivers and protects the mRNA so host cells can translate the antigen", correct = true },
+  { text = "Encodes the antigen sequence" },
+  { text = "Acts as the antibody" },
+  { text = "Replaces the need for any antigen" },
+]
+
+[[lessons.quiz]]
+prompt = "How is vaccine efficacy (VE) defined?"
+explanation = "VE is one minus the relative risk of disease in the vaccinated group."
+options = [
+  { text = "VE = 1 - RR, where RR is the risk ratio vaccinated vs unvaccinated", correct = true },
+  { text = "VE = RR - 1" },
+  { text = "VE equals the antibody titer" },
+  { text = "VE = number of doses given" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are adjuvants included in many vaccines?"
+explanation = "Adjuvants (alum, MF59, the LNP itself) boost innate signals that prime adaptive immunity."
+options = [
+  { text = "They provide the innate danger signal needed for strong adaptive priming", correct = true },
+  { text = "They are the genetic material of the pathogen" },
+  { text = "They suppress the immune response" },
+  { text = "They replace memory cells" },
+]
+
+[[lessons]]
+title = "Quantitative immunology: flow and sequencing"
+type = "text"
+duration = "13 min"
+body = "06-quantitative-immunology-flow-and-sequencing.md"
+
+[[lessons]]
+title = "Quiz: Quantitative immunology: flow and sequencing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does flow cytometry measure?"
+explanation = "Flow cytometry immunophenotypes single cells by their labeled surface/intracellular markers."
+options = [
+  { text = "Fluorophore-tagged markers on individual cells streamed past lasers", correct = true },
+  { text = "The mass of a whole organ" },
+  { text = "DNA replication speed in bulk tissue" },
+  { text = "Blood pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "What does paired single-cell RNA-seq with TCR/BCR repertoire-seq reveal?"
+explanation = "It connects clonotype to phenotype, mapping clonal expansion and trajectories."
+options = [
+  { text = "Each cell's transcriptional state linked to its exact receptor sequence", correct = true },
+  { text = "Only the average gene expression of a tissue" },
+  { text = "The patient's blood type" },
+  { text = "Nothing about clonality" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to Shannon entropy of a repertoire as one clone dominates?"
+explanation = "Shannon entropy decreases as expansion concentrates the repertoire on few clones."
+options = [
+  { text = "Diversity falls as the response becomes clonally focused", correct = true },
+  { text = "Diversity rises without limit" },
+  { text = "It stays exactly constant" },
+  { text = "It becomes negative" },
+]
+
+[[lessons]]
+title = "Computational and AI methods in immunology"
+type = "text"
+duration = "13 min"
+body = "08-computational-and-ai-methods-in-immunology.md"
+
+[[lessons]]
+title = "Quiz: Computational and AI methods in immunology"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What do tools like NetMHCpan and MHCflurry predict?"
+explanation = "These neural networks score peptide-HLA pairs to rank candidate epitopes."
+options = [
+  { text = "Which peptides a given HLA allele will present (peptide-MHC binding)", correct = true },
+  { text = "The patient's heart rate" },
+  { text = "Antibody serum half-life only" },
+  { text = "The color of a cell culture" },
+]
+
+[[lessons.quiz]]
+prompt = "How is AlphaFold used in immunology?"
+explanation = "AlphaFold accelerates structure prediction for rational antibody/epitope design."
+options = [
+  { text = "To predict antibody/antigen structures and, with docking, their interfaces", correct = true },
+  { text = "To sequence DNA" },
+  { text = "To stain cells for flow cytometry" },
+  { text = "To measure body temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the area under the ROC curve (AUC) describe?"
+explanation = "AUC summarizes discrimination; 0.5 is random, closer to 1.0 is better."
+options = [
+  { text = "A classifier's ability to rank positives above negatives across thresholds", correct = true },
+  { text = "The number of training samples" },
+  { text = "The molecular weight of the antigen" },
+  { text = "The vaccine dose in milligrams" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which mechanism is part of central tolerance?"
+explanation = "Central tolerance deletes self-reactive cells during development in thymus/marrow."
+options = [
+  { text = "Thymic negative selection of self-reactive T cells (AIRE-dependent)", correct = true },
+  { text = "Peripheral Treg suppression" },
+  { text = "Anergy from missing costimulation" },
+  { text = "Complement-mediated lysis" },
+]
+
+[[lessons.quiz]]
+prompt = "Which checkpoint molecule outcompetes CD28 for B7 during T-cell priming?"
+explanation = "CTLA-4 dampens priming by outcompeting CD28; anti-CTLA-4 releases this brake."
+options = [
+  { text = "CTLA-4", correct = true },
+  { text = "PD-L1" },
+  { text = "CD19" },
+  { text = "FoxP3" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do mRNA vaccines engage both antibody and T-cell arms effectively?"
+explanation = "Endogenously translated antigen is presented on MHC and also drives antibody responses."
+options = [
+  { text = "Host cells translate the antigen, enabling MHC presentation and B-cell help", correct = true },
+  { text = "They inject preformed antibodies" },
+  { text = "They contain live replicating virus" },
+  { text = "They bypass antigen presentation entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "Which assay directly quantifies antigen-specific T cells?"
+explanation = "Tetramers bind T cells of a defined specificity, counting them directly."
+options = [
+  { text = "MHC tetramer staining", correct = true },
+  { text = "Gram stain" },
+  { text = "Spectrophotometry of media" },
+  { text = "Mass on a balance" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the typical workflow of computational epitope-based vaccine design?"
+explanation = "Predicted binders are ranked and structurally modeled, then confirmed in the wet lab."
+options = [
+  { text = "Fragment proteome, predict peptide-HLA binding, rank, then model structure and validate", correct = true },
+  { text = "Guess randomly then publish" },
+  { text = "Measure heart rate then design" },
+  { text = "Only sequence DNA with no prediction" },
+]
+
+[[lessons.quiz]]
+prompt = "Predicted binders from AI tools still require what before clinical use?"
+explanation = "Computational predictions accelerate but do not replace experimental confirmation."
+options = [
+  { text = "Experimental wet-lab validation (e.g. SPR and functional assays)", correct = true },
+  { text = "Nothing further; predictions are definitive" },
+  { text = "Only a higher GPU budget" },
+  { text = "Removal of all controls" },
+]

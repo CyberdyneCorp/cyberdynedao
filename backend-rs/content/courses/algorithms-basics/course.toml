@@ -1,0 +1,263 @@
+title = "Algorithms — Basics"
+description = "Think like a computer scientist: measuring cost with Big-O, searching (linear vs binary), elementary sorting, and recursion. Interactive growth races, a halving search interval and animated array scans, with MATLAB and Python code and a runnable lab."
+level = "Beginner"
+
+[[lessons]]
+title = "Complexity & Big-O"
+type = "text"
+duration = "12 min"
+body = "00-complexity-big-o.md"
+
+[[lessons]]
+title = "Quiz: Complexity & Big-O"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an algorithm's time complexity describe?"
+explanation = "Time complexity says how the work grows with the input size n, independent of the machine."
+options = [
+  { text = "How much memory the program allocates at startup" },
+  { text = "How its work grows with the input size n, independent of the machine", correct = true },
+  { text = "The exact number of seconds it runs on a given laptop" },
+  { text = "How many lines of source code the algorithm contains" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Big-O notation keep when describing growth?"
+explanation = "Big-O keeps only the dominant term and usually ignores constants."
+options = [
+  { text = "Only the dominant term, dropping constants", correct = true },
+  { text = "Every term and every constant factor exactly" },
+  { text = "The best case running time only" },
+  { text = "The amount of memory used per operation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which case does Big-O analysis usually care about as the guarantee?"
+explanation = "We care about the worst case because it is the guarantee."
+options = [
+  { text = "The best case" },
+  { text = "The average case across random inputs" },
+  { text = "The worst case", correct = true },
+  { text = "The case with the smallest input" },
+]
+
+[[lessons]]
+title = "Searching: linear vs binary"
+type = "text"
+duration = "12 min"
+body = "02-searching-linear-vs-binary.md"
+
+[[lessons]]
+title = "Quiz: Searching: linear vs binary"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the time complexity of linear search, which scans every element?"
+explanation = "Linear search scans every element, so it is O(n)."
+options = [
+  { text = "O(log n)" },
+  { text = "O(1)" },
+  { text = "O(n)", correct = true },
+  { text = "O(n^2)" },
+]
+
+[[lessons.quiz]]
+prompt = "What does binary search require of the array before it can be used?"
+explanation = "Binary search works only on a sorted array, checking the middle and discarding half each step."
+options = [
+  { text = "The array must be sorted", correct = true },
+  { text = "The array must contain only unique values" },
+  { text = "The array must be stored as a linked list" },
+  { text = "The array must have a power-of-two length" },
+]
+
+[[lessons.quiz]]
+prompt = "At most how many comparisons does binary search need for 16 elements?"
+explanation = "16 elements take at most 4 comparisons because log2 of 16 is 4."
+options = [
+  { text = "16" },
+  { text = "8" },
+  { text = "4", correct = true },
+  { text = "1" },
+]
+
+[[lessons]]
+title = "Elementary sorting"
+type = "text"
+duration = "12 min"
+body = "04-elementary-sorting.md"
+
+[[lessons]]
+title = "Quiz: Elementary sorting"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the time complexity of the simple sorts such as bubble, insertion, and selection?"
+explanation = "Bubble, insertion, and selection sort are all O(n^2)."
+options = [
+  { text = "O(n log n)" },
+  { text = "O(n^2)", correct = true },
+  { text = "O(log n)" },
+  { text = "O(n)" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the stability property of a sort mean?"
+explanation = "Stability means equal keys keep their original order after sorting."
+options = [
+  { text = "Equal keys keep their original relative order", correct = true },
+  { text = "The sort never crashes on large inputs" },
+  { text = "The sort uses no extra memory" },
+  { text = "The sort always runs in O(n log n) time" },
+]
+
+[[lessons.quiz]]
+prompt = "What does it mean for a sort to be in-place?"
+explanation = "An in-place sort uses no extra memory."
+options = [
+  { text = "It keeps equal keys in their original order" },
+  { text = "It uses no extra memory", correct = true },
+  { text = "It only works on already-sorted data" },
+  { text = "It guarantees O(n log n) comparisons" },
+]
+
+[[lessons]]
+title = "Recursion"
+type = "text"
+duration = "11 min"
+body = "06-recursion.md"
+
+[[lessons]]
+title = "Quiz: Recursion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What stops a recursive function from calling itself forever?"
+explanation = "A recursive function stops at the base case."
+options = [
+  { text = "The call stack" },
+  { text = "The base case", correct = true },
+  { text = "The recursive case" },
+  { text = "Memoization" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly what is the cost of naive fib(n) defined as fib(n-1) + fib(n-2)?"
+explanation = "Naive fib re-computes the same calls and branches exponentially, about O(2^n)."
+options = [
+  { text = "O(n)" },
+  { text = "O(log n)" },
+  { text = "O(2^n)", correct = true },
+  { text = "O(n^2)" },
+]
+
+[[lessons.quiz]]
+prompt = "What does memoizing the naive Fibonacci recursion reduce its cost to?"
+explanation = "Memoizing caches results and collapses the cost to O(n)."
+options = [
+  { text = "O(n)", correct = true },
+  { text = "O(2^n)" },
+  { text = "O(n^2)" },
+  { text = "O(1)" },
+]
+
+[[lessons]]
+title = "Lab: binary search & insertion sort"
+type = "code"
+duration = "12 min"
+body = "08-lab-binary-search-insertion-sort.md"
+
+[[lessons]]
+title = "Quiz: Lab: binary search & insertion sort"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what does the variable comparisons count during the insertion sort?"
+explanation = "comparisons is incremented inside the while loop each time a[j] > key, counting the shifts."
+options = [
+  { text = "The number of times an element is shifted while greater than the key", correct = true },
+  { text = "The number of elements in the array" },
+  { text = "The number of steps the binary search takes" },
+  { text = "The final sorted index of the target" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab, what runs first before the binary search executes?"
+explanation = "The lab runs insertion sort in place first, then binary searches the now-sorted array."
+options = [
+  { text = "The binary search runs first, then the array is sorted" },
+  { text = "The insertion sort sorts the array in place", correct = true },
+  { text = "A recursive Fibonacci is computed" },
+  { text = "The array is reversed" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab, what value does found keep if the target is absent?"
+explanation = "found is initialized to -1 and stays -1 when the target is not found."
+options = [
+  { text = "0" },
+  { text = "-1", correct = true },
+  { text = "The array length" },
+  { text = "The last index searched" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which growth rate is fastest (worst) as n becomes large?"
+explanation = "Exponential O(2^n) grows the fastest and is the worst of the listed orders."
+options = [
+  { text = "O(log n)" },
+  { text = "O(n)" },
+  { text = "O(n log n)" },
+  { text = "O(2^n)", correct = true },
+]
+
+[[lessons.quiz]]
+prompt = "Which search achieves O(log n) by discarding half the candidates each step?"
+explanation = "Binary search checks the middle and throws away half the candidates each step, giving O(log n)."
+options = [
+  { text = "Linear search" },
+  { text = "Binary search", correct = true },
+  { text = "Bubble sort" },
+  { text = "Depth-first search" },
+]
+
+[[lessons.quiz]]
+prompt = "Which sorts run in O(n^2), making them slower than the O(n log n) sorts?"
+explanation = "The elementary sorts (bubble, insertion, selection) are O(n^2)."
+options = [
+  { text = "Bubble, insertion, and selection sort", correct = true },
+  { text = "Merge and quick sort" },
+  { text = "Binary and linear search" },
+  { text = "Dijkstra and Bellman-Ford" },
+]
+
+[[lessons.quiz]]
+prompt = "What does memoization do for an exponential recursion like naive Fibonacci?"
+explanation = "Memoization caches subresults so each is computed once, collapsing O(2^n) to O(n)."
+options = [
+  { text = "It removes the base case entirely" },
+  { text = "It caches results, collapsing O(2^n) to O(n)", correct = true },
+  { text = "It makes the recursion use more memory than time" },
+  { text = "It converts the function into a quadratic O(n^2) sort" },
+]
+
+[[lessons.quiz]]
+prompt = "What property must an array have for binary search to work correctly?"
+explanation = "Binary search requires a sorted array so it can discard half the range each step."
+options = [
+  { text = "It must be sorted", correct = true },
+  { text = "It must be a power of two in length" },
+  { text = "It must contain only positive numbers" },
+  { text = "It must be stored as a stack" },
+]

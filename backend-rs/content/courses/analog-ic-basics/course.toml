@@ -1,0 +1,304 @@
+title = "Analog & Mixed-Signal IC Design -- Basics"
+description = "Device-level analog design from the transistor up: the MOSFET small-signal model (gm, ro, regions), single-stage amplifiers, current mirrors and biasing, the differential pair, and amplifier frequency response - with side-by-side SPICE and Python, interactive plots, and a runnable common-source / diff-pair lab."
+level = "Beginner"
+
+[[lessons]]
+title = "The MOSFET as an analog device"
+type = "text"
+duration = "12 min"
+body = "00-the-mosfet-as-an-analog-device.md"
+
+[[lessons]]
+title = "Quiz: The MOSFET as an analog device"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In which region of operation are analog amplifiers nearly always biased?"
+explanation = "Amplifiers bias the device in saturation, where Id depends strongly on Vgs and weakly on Vds, behaving like a current source steered by the gate."
+options = [
+  { text = "Cut-off" },
+  { text = "Triode (linear)" },
+  { text = "Saturation (active)", correct = true },
+  { text = "Breakdown" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the transconductance gm represent?"
+explanation = "gm = dId/dVgs is the slope of the Id-Vgs curve: how much the drain current wiggles per gate-voltage wiggle, the gain engine of the device."
+options = [
+  { text = "How much drain current changes per change in gate voltage", correct = true },
+  { text = "How much drain current changes per change in drain voltage" },
+  { text = "The ratio of gate width to length" },
+  { text = "The threshold voltage of the device" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a higher output resistance ro indicate about the transistor as a current source?"
+explanation = "ro = 1/(lambda Id); a higher ro means Id depends less on Vds, so the device is a more ideal current source and yields higher amplifier gain."
+options = [
+  { text = "It is a less ideal current source" },
+  { text = "It is a more ideal current source and gives higher gain", correct = true },
+  { text = "It carries more drain current" },
+  { text = "It has a larger overdrive voltage" },
+]
+
+[[lessons]]
+title = "Single-stage amplifiers"
+type = "text"
+duration = "13 min"
+body = "02-single-stage-amplifiers.md"
+
+[[lessons]]
+title = "Quiz: Single-stage amplifiers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which single-stage amplifier gives the most voltage gain and inverts the signal?"
+explanation = "The common-source stage drives the gate and taps the drain, giving the intrinsic gain -gm*ro with an inverting (minus) sign."
+options = [
+  { text = "Common-source", correct = true },
+  { text = "Common-gate" },
+  { text = "Common-drain (source follower)" },
+  { text = "Cascode buffer" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the approximate input resistance of a common-gate stage?"
+explanation = "The common-gate stage is a current buffer with low input resistance equal to 1/gm and high output resistance."
+options = [
+  { text = "Infinite" },
+  { text = "1/gm", correct = true },
+  { text = "gm*ro" },
+  { text = "ro in parallel with Rd" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the voltage gain of a common-drain (source follower) stage?"
+explanation = "The source follower has gain gm*Rs/(1 + gm*Rs), which is just below 1; it buffers voltage with high input and low output resistance."
+options = [
+  { text = "Just below 1", correct = true },
+  { text = "Equal to gm*ro" },
+  { text = "Negative and large" },
+  { text = "Exactly zero" },
+]
+
+[[lessons]]
+title = "Current mirrors and biasing"
+type = "text"
+duration = "12 min"
+body = "04-current-mirrors-and-biasing.md"
+
+[[lessons]]
+title = "Quiz: Current mirrors and biasing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do two matched transistors in a basic current mirror copy a current?"
+explanation = "Matched transistors sharing the same Vgs carry the same Id, so the output transistor mirrors the reference current."
+options = [
+  { text = "By sharing the same gate-source voltage so they carry the same Id", correct = true },
+  { text = "By sharing the same drain voltage" },
+  { text = "By using a precise on-chip resistor between them" },
+  { text = "By being biased in the triode region" },
+]
+
+[[lessons.quiz]]
+prompt = "What advantage does a cascode mirror have over a basic mirror?"
+explanation = "Stacking a second transistor boosts the output resistance to about gm*ro^2, making a far more ideal current source at the cost of headroom."
+options = [
+  { text = "It needs less voltage headroom" },
+  { text = "It boosts output resistance to roughly gm*ro^2 for a more ideal current source", correct = true },
+  { text = "It removes the need for a reference current" },
+  { text = "It works only in the triode region" },
+]
+
+[[lessons.quiz]]
+prompt = "If a mirror has a width ratio (W/L)_2 / (W/L)_1 of 2 and Iref is 50 uA, what is Iout?"
+explanation = "Iout = Iref * ratio = 50 uA * 2 = 100 uA; scaling the width ratio scales the copied current."
+options = [
+  { text = "25 uA" },
+  { text = "50 uA" },
+  { text = "100 uA", correct = true },
+  { text = "200 uA" },
+]
+
+[[lessons]]
+title = "The differential pair"
+type = "text"
+duration = "13 min"
+body = "06-the-differential-pair.md"
+
+[[lessons]]
+title = "Quiz: The differential pair"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a differential pair share between its two matched transistors?"
+explanation = "The two matched transistors share a tail current source; the differential input steers that tail current between the two branches."
+options = [
+  { text = "A tail current source", correct = true },
+  { text = "A single drain node" },
+  { text = "A common gate connection" },
+  { text = "One shared threshold voltage adjustment" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the common-mode rejection ratio (CMRR) measure?"
+explanation = "CMRR = Adm/Acm; it measures how well the pair amplifies the difference of its inputs while rejecting what they have in common."
+options = [
+  { text = "How much voltage gain the stage provides" },
+  { text = "How well the pair amplifies the difference while ignoring the common input", correct = true },
+  { text = "The bandwidth of the amplifier" },
+  { text = "The tail current magnitude" },
+]
+
+[[lessons.quiz]]
+prompt = "What does replacing the two load resistors with a current-mirror active load achieve?"
+explanation = "A current-mirror active load converts the differential signal to single-ended and doubles the effective output current, giving gain gm*(ro_n || ro_p)."
+options = [
+  { text = "It converts the differential signal to single-ended and doubles the effective output current", correct = true },
+  { text = "It lowers the gain to below one" },
+  { text = "It removes the need for a tail current source" },
+  { text = "It forces both transistors into cut-off" },
+]
+
+[[lessons]]
+title = "Frequency response of amplifiers"
+type = "text"
+duration = "13 min"
+body = "08-frequency-response-of-amplifiers.md"
+
+[[lessons]]
+title = "Quiz: Frequency response of amplifiers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How fast does gain roll off above a single RC pole?"
+explanation = "A single pole gives flat gain below it and falls at -20 dB/decade above, with -45 degrees of phase right at the pole frequency."
+options = [
+  { text = "-20 dB/decade", correct = true },
+  { text = "-40 dB/decade" },
+  { text = "It stays flat" },
+  { text = "It rises at +20 dB/decade" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the gain-bandwidth product (GBW) of a common-source stage equal?"
+explanation = "GBW = A0 * fp = gm/(2*pi*C), independent of R; pushing for more gain costs bandwidth one-for-one."
+options = [
+  { text = "gm*ro" },
+  { text = "gm/(2*pi*C)", correct = true },
+  { text = "1/(2*pi*R*C)" },
+  { text = "Cgd*(1 + Av)" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the Miller effect on an inverting gain stage?"
+explanation = "A bridging Cgd looks like Cgd*(1 + |Av|) at the input, so a small cap on a high-gain stage crushes the bandwidth; the cascode avoids it."
+options = [
+  { text = "The gate-drain cap looks far larger from the input, multiplied by the gain", correct = true },
+  { text = "It increases the output resistance" },
+  { text = "It removes the dominant pole" },
+  { text = "It eliminates channel-length modulation" },
+]
+
+[[lessons]]
+title = "Lab: common-source Bode and diff-pair transfer curve"
+type = "code"
+duration = "14 min"
+body = "10-lab-common-source-bode-and-diff-pair-transfer-curve.md"
+
+[[lessons]]
+title = "Quiz: Lab: common-source Bode and diff-pair transfer curve"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what shape is the differential-pair current-steering transfer curve?"
+explanation = "The long-tailed pair steering is linear for small signals and saturates near plus or minus the tail current Iss for large differential inputs, a tanh-like shape."
+options = [
+  { text = "A straight line at all input levels" },
+  { text = "A tanh-like curve that saturates at plus or minus Iss", correct = true },
+  { text = "A parabola opening upward" },
+  { text = "A step function" },
+]
+
+[[lessons.quiz]]
+prompt = "What single-pole transfer function does the lab use for the common-source amplifier?"
+explanation = "The lab models the stage as a single dominant pole: H = A0 / (1 + j*f/fp), with A0 = gm*R and fp = 1/(2*pi*R*Cl)."
+options = [
+  { text = "H = A0 / (1 + j*f/fp)", correct = true },
+  { text = "H = A0 * (1 + j*f/fp)" },
+  { text = "H = A0 / (1 + (f/fp)^2)" },
+  { text = "H = A0 * j*f/fp" },
+]
+
+[[lessons.quiz]]
+prompt = "Per the lab's 'try it yourself', what happens when you raise Rd from 20k to 200k?"
+explanation = "Raising Rd gives more gain and a lower pole while GBW stays roughly constant, illustrating the gain-bandwidth tradeoff."
+options = [
+  { text = "More gain and a lower pole, with GBW staying about constant", correct = true },
+  { text = "Less gain and a higher pole" },
+  { text = "The diff-pair curve stretches wider" },
+  { text = "Both gain and bandwidth increase together" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is a smaller overdrive voltage Vov a key analog design tradeoff?"
+explanation = "For a given current, gm = 2*Id/Vov, so a smaller overdrive gives more gm (good for gain) but costs headroom and matching."
+options = [
+  { text = "It gives more gm for a given current but worse headroom and matching", correct = true },
+  { text = "It puts the device into the triode region" },
+  { text = "It increases the threshold voltage" },
+  { text = "It always lowers the drain current to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Which stage is used as the input of nearly every op-amp because it rejects common-mode noise?"
+explanation = "The differential pair amplifies the difference of its inputs and rejects the common-mode signal, making it the front door of op-amps, comparators, and high-speed links."
+options = [
+  { text = "Common-source stage" },
+  { text = "The differential pair", correct = true },
+  { text = "A basic current mirror" },
+  { text = "Source follower" },
+]
+
+[[lessons.quiz]]
+prompt = "On a chip, why are current mirrors preferred over precise resistors for biasing?"
+explanation = "Precise resistors are hard on a chip, so designers make one good reference current and copy it with mirrors that share Vgs across matched devices."
+options = [
+  { text = "Resistors cannot be fabricated on silicon at all" },
+  { text = "You make one good reference current and copy it everywhere by matching Vgs", correct = true },
+  { text = "Mirrors require no reference current" },
+  { text = "Mirrors only work in cut-off" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the intrinsic gain of a single transistor, the maximum a common-source stage can reach?"
+explanation = "The intrinsic gain gm*ro is the most voltage gain one transistor can give, reached by a common-source stage as Rd goes to infinity."
+options = [
+  { text = "gm/ro" },
+  { text = "gm*ro", correct = true },
+  { text = "1/gm" },
+  { text = "gm*Cgd" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a plain common-source stage slow at high gain, and what circuit fixes it?"
+explanation = "Miller multiplication makes Cgd look like Cgd*(1+|Av|) at the input; a cascode holds the drain nearly still so there is little swing across Cgd to multiply."
+options = [
+  { text = "The Miller-multiplied Cgd crushes bandwidth; a cascode holds the drain still to fix it", correct = true },
+  { text = "The tail current is too small; a bigger mirror fixes it" },
+  { text = "The threshold voltage drifts; a bandgap fixes it" },
+  { text = "Output resistance is too low; a source follower fixes it" },
+]

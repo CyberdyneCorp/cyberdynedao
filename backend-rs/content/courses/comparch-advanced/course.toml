@@ -1,0 +1,345 @@
+title = "Computer Architecture & Organization -- Advanced: ILP, Parallelism & SoC"
+description = "Modern high-performance architecture: instruction-level parallelism with superscalar and out-of-order execution (Tomasulo, register renaming, speculation), branch prediction, multicore and MESI cache coherence, accelerators and the roofline model (SIMD, GPU, systolic arrays, ML hardware), and SoC/modern systems -- dual assembly/C and Python, interactive plots, and a runnable branch-prediction / roofline lab."
+level = "Advanced"
+
+[[lessons]]
+title = "Instruction-level parallelism and out-of-order execution"
+type = "text"
+duration = "14 min"
+body = "00-instruction-level-parallelism-and-out-of-order-execution.md"
+
+[[lessons]]
+title = "Quiz: Instruction-level parallelism and out-of-order execution"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a superscalar core add over a simple in-order pipeline?"
+explanation = "A superscalar core has multiple execution units and can issue 2-8 instructions per cycle, pushing IPC above 1."
+options = [
+  { text = "It runs the clock at a higher frequency" },
+  { text = "Multiple execution units so it can issue several instructions per cycle", correct = true },
+  { text = "A larger cache hierarchy only" },
+  { text = "Out-of-order retirement but single issue" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem does register renaming solve?"
+explanation = "Register renaming maps architectural registers to a larger physical pool, removing WAR/WAW false dependencies so independent uses run in parallel."
+options = [
+  { text = "Real (true) data dependencies between instructions" },
+  { text = "Cache coherence across cores" },
+  { text = "False dependencies (WAR/WAW) from reusing the same architectural register", correct = true },
+  { text = "Branch mispredictions" },
+]
+
+[[lessons.quiz]]
+prompt = "Why did the industry pivot from ever-wider superscalar issue to multicore?"
+explanation = "Dependency chains and branches cap available ILP, so wider issue yields diminishing returns, a key reason for the multicore pivot."
+options = [
+  { text = "Wider issue gives diminishing returns because available ILP is finite", correct = true },
+  { text = "Wider issue is impossible to build" },
+  { text = "Multicore needs no software changes" },
+  { text = "ILP is unlimited but caches are not" },
+]
+
+[[lessons]]
+title = "Branch prediction"
+type = "text"
+duration = "13 min"
+body = "02-branch-prediction.md"
+
+[[lessons]]
+title = "Quiz: Branch prediction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many times per loop does a 1-bit predictor typically mispredict?"
+explanation = "A 1-bit predictor remembers only the last outcome, so it mispredicts twice per loop, at entry and at exit."
+options = [
+  { text = "Once, only on exit" },
+  { text = "Twice, on entry and exit", correct = true },
+  { text = "Never for loops" },
+  { text = "Once per iteration" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Branch Target Buffer (BTB) cache?"
+explanation = "The BTB caches the target address so the next fetch starts before decode even knows it was a branch; the BHT/PHT predicts direction."
+options = [
+  { text = "The taken/not-taken direction" },
+  { text = "The 2-bit saturating counters" },
+  { text = "The branch target address so the next fetch can start immediately", correct = true },
+  { text = "The reorder buffer entries" },
+]
+
+[[lessons.quiz]]
+prompt = "The added CPI penalty from branches is proportional to which product?"
+explanation = "The effective CPI penalty equals branch frequency times miss rate times the misprediction penalty (pipeline depth in cycles)."
+options = [
+  { text = "Branch frequency times miss rate times misprediction penalty", correct = true },
+  { text = "Cache miss rate times memory latency" },
+  { text = "Issue width times pipeline depth" },
+  { text = "Clock frequency times voltage squared" },
+]
+
+[[lessons]]
+title = "Multicore and memory consistency"
+type = "text"
+duration = "13 min"
+body = "04-multicore-and-memory-consistency.md"
+
+[[lessons]]
+title = "Quiz: Multicore and memory consistency"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In MESI, which state means this cache holds the only, dirty copy?"
+explanation = "Modified means this cache has the only copy and it is dirty (does not match memory); Exclusive is the only copy but clean."
+options = [
+  { text = "Exclusive" },
+  { text = "Shared" },
+  { text = "Modified", correct = true },
+  { text = "Invalid" },
+]
+
+[[lessons.quiz]]
+prompt = "What is false sharing?"
+explanation = "False sharing happens when different variables land on the same cache line, so writes ping-pong the line via invalidations; padding/aligning fixes it."
+options = [
+  { text = "Two cores reading the same variable safely" },
+  { text = "Two cores writing different variables that happen to share one cache line", correct = true },
+  { text = "A cache line stuck in the Invalid state forever" },
+  { text = "A predictor sharing history across branches" },
+]
+
+[[lessons.quiz]]
+prompt = "Which primitive is the building block of lock-free synchronization?"
+explanation = "Atomic read-modify-write instructions like compare-and-swap and LL/SC, plus barriers and locks, enforce ordering on a relaxed memory model."
+options = [
+  { text = "A spin delay loop" },
+  { text = "Atomic compare-and-swap (or LL/SC)", correct = true },
+  { text = "A static branch hint" },
+  { text = "A larger reorder buffer" },
+]
+
+[[lessons]]
+title = "Accelerators, data parallelism, and the roofline model"
+type = "text"
+duration = "14 min"
+body = "06-accelerators-data-parallelism-and-the-roofline-model.md"
+
+[[lessons]]
+title = "Quiz: Accelerators, data parallelism, and the roofline model"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does SIMD mean?"
+explanation = "SIMD lanes apply one operation to a vector of elements at once, as in SSE/AVX on x86 and NEON/SVE on ARM."
+options = [
+  { text = "Single Instruction, Multiple Data", correct = true },
+  { text = "Single Issue, Multiple Dispatch" },
+  { text = "Shared Instruction Memory Decode" },
+  { text = "Synchronous Inter-core Memory Daemon" },
+]
+
+[[lessons.quiz]]
+prompt = "Which hardware structure is built for matrix multiply in neural networks?"
+explanation = "A systolic array pumps data through a grid of multiply-accumulate cells, ideal for matrix multiply; TPUs and tensor cores use this idea."
+options = [
+  { text = "Branch target buffer" },
+  { text = "Reorder buffer" },
+  { text = "Systolic array of multiply-accumulate cells", correct = true },
+  { text = "Snooping MESI controller" },
+]
+
+[[lessons.quiz]]
+prompt = "A low arithmetic-intensity kernel like SAXPY sits where on the roofline?"
+explanation = "Attainable performance is min(peak compute, intensity times bandwidth); low intensity kernels are memory-bound on the sloped roof."
+options = [
+  { text = "On the flat compute roof (compute-bound)" },
+  { text = "On the sloped roof (memory-bound)", correct = true },
+  { text = "Exactly at the ridge point always" },
+  { text = "Above the peak compute roof" },
+]
+
+[[lessons]]
+title = "SoC and modern systems"
+type = "text"
+duration = "13 min"
+body = "08-soc-and-modern-systems.md"
+
+[[lessons]]
+title = "Quiz: SoC and modern systems"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the memory controller do on an SoC?"
+explanation = "The memory controller issues precise DRAM commands (activate, read/write, precharge), schedules for bandwidth, and handles refresh."
+options = [
+  { text = "Predicts branch directions" },
+  { text = "Turns load/store requests into DRAM command sequences and schedules them for bandwidth", correct = true },
+  { text = "Renames architectural registers" },
+  { text = "Routes packets between every block" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use a network-on-chip instead of a single shared bus?"
+explanation = "With dozens of blocks on a die, a single bus saturates; a NoC routes packets over a mesh or ring for scalable, locality-aware bandwidth."
+options = [
+  { text = "It removes the need for caches" },
+  { text = "A shared bus cannot keep up with dozens of blocks; a NoC routes packets for scalable bandwidth", correct = true },
+  { text = "It eliminates the memory controller" },
+  { text = "It makes the chip run at a higher voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes a microcontroller (MCU) from an application SoC?"
+explanation = "An MCU packs a simple core, on-chip flash/SRAM and peripherals, often Harvard with no MMU; an application SoC has OoO CPUs, GPU/NPU, MMU and an OS."
+options = [
+  { text = "The MCU has a full MMU, OS, and gigabytes of DRAM" },
+  { text = "The MCU is a simple core with on-chip flash/SRAM, often no MMU, running bare-metal or an RTOS", correct = true },
+  { text = "The application SoC has no GPU or NPU" },
+  { text = "They are identical except for clock speed" },
+]
+
+[[lessons]]
+title = "Applications, use cases, and the throughline"
+type = "text"
+duration = "12 min"
+body = "10-applications-use-cases-and-the-throughline.md"
+
+[[lessons]]
+title = "Quiz: Applications, use cases, and the throughline"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which vulnerabilities exploited speculative execution?"
+explanation = "Spectre and Meltdown exploited speculative execution, putting microarchitecture squarely in the security spotlight."
+options = [
+  { text = "Heartbleed and Shellshock" },
+  { text = "Spectre and Meltdown", correct = true },
+  { text = "Rowhammer and Dirty COW" },
+  { text = "SQL injection and XSS" },
+]
+
+[[lessons.quiz]]
+prompt = "For a high-frequency trading engine, which techniques matter most?"
+explanation = "Latency-critical trading keeps data in L1/L2 (locality), uses branchless code, pins threads to avoid coherence traffic and false sharing, and bypasses the kernel."
+options = [
+  { text = "Keep the hot path in L1/L2, avoid unpredictable branches, pin threads to avoid false sharing", correct = true },
+  { text = "Maximize DRAM capacity and ignore branch behavior" },
+  { text = "Run everything on a single GPU" },
+  { text = "Rely on the OS scheduler to migrate threads freely" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two laws are named as bounding everything in the throughline?"
+explanation = "The memory wall (compute outran memory, so locality rules) and Amdahl's law (the serial part bounds parallel speedup) bound everything."
+options = [
+  { text = "Moore's law and Dennard scaling" },
+  { text = "The memory wall and Amdahl's law", correct = true },
+  { text = "Little's law and Gustafson's law" },
+  { text = "Ohm's law and Kirchhoff's law" },
+]
+
+[[lessons]]
+title = "Lab: branch-prediction accuracy and a roofline plot"
+type = "code"
+duration = "14 min"
+body = "12-lab-branch-prediction-accuracy-and-a-roofline-plot.md"
+
+[[lessons]]
+title = "Quiz: Lab: branch-prediction accuracy and a roofline plot"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "On the loop-heavy part of the stream, why does the 2-bit predictor win?"
+explanation = "The 2-bit saturating counter needs two wrong guesses to flip, so a loop mispredicts only once (on exit) versus twice for the 1-bit predictor."
+options = [
+  { text = "It mispredicts once per loop instead of twice", correct = true },
+  { text = "It ignores the loop entirely" },
+  { text = "It uses a branch target buffer" },
+  { text = "It predicts forward branches not taken" },
+]
+
+[[lessons.quiz]]
+prompt = "In the roofline experiment, how is the ridge point computed?"
+explanation = "The ridge-point intensity is peak_flops / bw; in the lab that is 1000/100 = 10 FLOP/byte where the sloped and flat roofs meet."
+options = [
+  { text = "peak_flops divided by bw", correct = true },
+  { text = "bw multiplied by peak_flops" },
+  { text = "intensity multiplied by bw" },
+  { text = "peak_flops minus bw" },
+]
+
+[[lessons.quiz]]
+prompt = "The lab suggests doubling the bandwidth to bw=200. What happens?"
+explanation = "Raising bandwidth tilts the sloped roof up, moving the ridge point left so more kernels reach the flat compute roof (become compute-bound)."
+options = [
+  { text = "The ridge point moves right and fewer kernels are compute-bound" },
+  { text = "The ridge point moves left and more kernels become compute-bound", correct = true },
+  { text = "The peak compute roof rises" },
+  { text = "Branch predictor accuracy improves" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which technique is the key enabler of out-of-order execution by removing false dependencies?"
+explanation = "Register renaming maps architectural registers to a larger physical pool, eliminating WAR/WAW false dependencies that would otherwise serialize OoO execution."
+options = [
+  { text = "Branch prediction" },
+  { text = "Register renaming", correct = true },
+  { text = "Cache blocking" },
+  { text = "Memory barriers" },
+]
+
+[[lessons.quiz]]
+prompt = "A core writes a cache line that is Shared in MESI. What must happen first?"
+explanation = "A write must invalidate other cached copies before transitioning to Modified, which costs cross-core invalidation traffic."
+options = [
+  { text = "Other copies must be invalidated, costing cross-core traffic", correct = true },
+  { text = "The line moves directly to Exclusive with no traffic" },
+  { text = "The reorder buffer flushes" },
+  { text = "The branch predictor is retrained" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the roofline model, a memory-bound kernel gets faster mainly by what?"
+explanation = "Memory-bound kernels sit on the sloped roof; a beefier ALU does not help, so raise arithmetic intensity or add bandwidth."
+options = [
+  { text = "Adding a faster ALU" },
+  { text = "Raising arithmetic intensity (tiling, fusing, reuse) or buying more bandwidth", correct = true },
+  { text = "Increasing branch prediction accuracy" },
+  { text = "Widening the superscalar issue" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can two cores at half clock beat one core at full clock on power?"
+explanation = "Dynamic power scales as C times V squared times f, and voltage tracks frequency, so power grows about cubically; lower clocks save large amounts of power."
+options = [
+  { text = "Because IPC doubles automatically" },
+  { text = "Because dynamic power rises roughly with the cube of frequency", correct = true },
+  { text = "Because caches get larger" },
+  { text = "Because branch mispredictions disappear" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pair of laws does the track name as bounding all performance?"
+explanation = "The throughline names the memory wall (locality rules because compute outran memory) and Amdahl's law (serial part bounds parallel speedup)."
+options = [
+  { text = "The memory wall and Amdahl's law", correct = true },
+  { text = "Moore's law and Little's law" },
+  { text = "Dennard scaling and Gustafson's law" },
+  { text = "Ohm's law and Amdahl's law" },
+]

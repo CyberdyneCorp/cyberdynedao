@@ -1,0 +1,467 @@
+title = "Cartography & Map Projections"
+description = "How the round Earth becomes a flat map: geographic coordinate systems, the map projections that flatten them and their unavoidable distortions, map scale and generalization, and the EPSG registry of coordinate reference systems that ties it all together - with real coordinate examples, PROJ and GDAL snippets, and a diagram in every lesson."
+level = "Beginner"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What core problem does cartography have to solve?"
+explanation = "A round Earth on a flat surface is the central problem; every projection is one answer to it."
+options = [
+  { text = "How to store images on disk" },
+  { text = "How to represent the curved surface of the Earth on a flat map or screen without misleading the reader", correct = true },
+  { text = "How to make GPS receivers cheaper" },
+  { text = "How to compress satellite imagery" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the most common practical symptom of getting projections wrong?"
+explanation = "Mismatched CRS is the classic 'my layers are in the ocean' bug; this course prevents it."
+options = [
+  { text = "The map prints in the wrong colour" },
+  { text = "Layers do not line up - data lands in the wrong place because the coordinate reference systems disagree", correct = true },
+  { text = "The file will not open at all" },
+  { text = "The computer runs out of memory" },
+]
+
+[[lessons]]
+title = "Coordinate systems and geographic coordinates"
+type = "text"
+duration = "10 min"
+body = "02-coordinate-systems-and-geographic-coordinates.md"
+
+[[lessons]]
+title = "Quiz: Coordinate systems and geographic coordinates"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What do latitude and longitude measure?"
+explanation = "They are angular coordinates: latitude 0 to plus or minus 90, longitude 0 to plus or minus 180 degrees."
+options = [
+  { text = "Distances in metres from the nearest city" },
+  { text = "Angles from the centre of the Earth - north or south of the equator (latitude) and east or west of the prime meridian (longitude)", correct = true },
+  { text = "The elevation and depth of a point" },
+  { text = "Pixel rows and columns in an image" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must a coordinate always state its datum (for example WGS84)?"
+explanation = "A datum fixes the ellipsoid to the real Earth; without it the numbers are ambiguous."
+options = [
+  { text = "Because datums change the colour of the map" },
+  { text = "The same latitude and longitude numbers on different datums can point to locations hundreds of metres apart", correct = true },
+  { text = "Because GPS only works on one datum" },
+  { text = "Datums are only needed for elevation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which EPSG code identifies plain WGS84 latitude and longitude?"
+explanation = "EPSG:4326 is WGS84 geographic (lat/lon); 3857 is Web Mercator."
+options = [
+  { text = "EPSG:3857" },
+  { text = "EPSG:4326", correct = true },
+  { text = "EPSG:32633" },
+  { text = "EPSG:27700" },
+]
+
+[[lessons]]
+title = "Map projections and the impossibility of a perfect map"
+type = "text"
+duration = "10 min"
+body = "04-map-projections-and-the-impossibility-of-a-perfect-map.md"
+
+[[lessons]]
+title = "Quiz: Map projections and the impossibility of a perfect map"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a map projection?"
+explanation = "A projection is the mathematical rule x = f(lon,lat), y = g(lon,lat) that flattens the Earth."
+options = [
+  { text = "A type of satellite sensor" },
+  { text = "A set of equations that convert curved-Earth lat/lon coordinates into flat map x/y coordinates", correct = true },
+  { text = "A file format for storing maps" },
+  { text = "The brightness setting of a display" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can no map projection be free of distortion?"
+explanation = "Gauss's Theorema Egregium: surfaces of different curvature cannot match without distortion."
+options = [
+  { text = "Because computers round the numbers" },
+  { text = "A curved surface cannot be flattened onto a plane without stretching or tearing - it is a fact of geometry", correct = true },
+  { text = "Because ink smudges on paper" },
+  { text = "Because the Earth keeps moving" },
+]
+
+[[lessons.quiz]]
+prompt = "A single projection can preserve at most which of these?"
+explanation = "You choose which property to protect; equal-area and conformal are mutually exclusive."
+options = [
+  { text = "Both area and shape at the same time everywhere" },
+  { text = "Either area (equal-area) or shape (conformal), but not both", correct = true },
+  { text = "Every property perfectly if resolution is high enough" },
+  { text = "Nothing at all - all projections are equally wrong" },
+]
+
+[[lessons]]
+title = "Projection families: cylindrical, conic, azimuthal"
+type = "text"
+duration = "10 min"
+body = "06-projection-families-cylindrical-conic-azimuthal.md"
+
+[[lessons]]
+title = "Quiz: Projection families: cylindrical, conic, azimuthal"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a 'developable surface' in projections?"
+explanation = "Cylinder, cone and plane unroll to a flat sheet, which is why the three families are built on them."
+options = [
+  { text = "A surface still under construction" },
+  { text = "A cylinder, cone or plane - a shape that can be unrolled flat without further distortion", correct = true },
+  { text = "The developer's screen resolution" },
+  { text = "Any curved surface at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Which family is best suited to a mid-latitude country that is wide east-to-west, such as the USA?"
+explanation = "Conic projections (Albers, Lambert conformal conic) fit mid-latitude, east-west regions well."
+options = [
+  { text = "Cylindrical" },
+  { text = "Conic - touching along standard parallels", correct = true },
+  { text = "Azimuthal" },
+  { text = "None can map mid-latitudes" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is an azimuthal (planar) projection the natural choice for a map of the Arctic or Antarctic?"
+explanation = "Azimuthal projections are true in direction from their centre - ideal centred on a pole."
+options = [
+  { text = "Because planes are cheaper to compute" },
+  { text = "It touches at a single point, so centring it on a pole keeps directions from that pole true and distortion symmetric", correct = true },
+  { text = "Because cylinders cannot show ice" },
+  { text = "Because the poles have no coordinates" },
+]
+
+[[lessons]]
+title = "Mercator, UTM and Web Mercator"
+type = "text"
+duration = "11 min"
+body = "08-mercator-utm-and-web-mercator.md"
+
+[[lessons]]
+title = "Quiz: Mercator, UTM and Web Mercator"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does the classic Mercator projection make Greenland look roughly the size of Africa?"
+explanation = "Mercator preserves angles and inflates area with latitude; Greenland is about 14 times smaller than Africa."
+options = [
+  { text = "Greenland really is that large" },
+  { text = "Mercator is conformal, so it hugely exaggerates area toward the poles - it is wrong for comparing sizes", correct = true },
+  { text = "The map was drawn incorrectly" },
+  { text = "Ice reflects more light" },
+]
+
+[[lessons.quiz]]
+prompt = "How does UTM keep distortion low across the whole world?"
+explanation = "Narrow 6-degree zones keep each Transverse Mercator nearly distortion-free, but coordinates are only valid in-zone."
+options = [
+  { text = "By using a single global projection" },
+  { text = "It splits the world into 60 zones of 6 degrees longitude, each with its own Transverse Mercator in metres", correct = true },
+  { text = "By projecting onto a cone" },
+  { text = "By ignoring the poles entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "What is Web Mercator (EPSG:3857) good and bad for?"
+explanation = "3857 tiles cleanly and renders fast but distorts area - do not measure areas in it."
+options = [
+  { text = "Good for area analysis, bad for web maps" },
+  { text = "Good for fast, square-tiling web maps; bad for measuring area because it is not equal-area", correct = true },
+  { text = "Good for polar navigation only" },
+  { text = "Equally correct for everything" },
+]
+
+[[lessons]]
+title = "Distortion: scale, area, angle and Tissot's indicatrix"
+type = "text"
+duration = "10 min"
+body = "10-distortion-scale-area-angle-and-tissot-s-indicatrix.md"
+
+[[lessons]]
+title = "Quiz: Distortion: scale, area, angle and Tissot's indicatrix"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Tissot's indicatrix show?"
+explanation = "It is a small circle drawn across the map; its deformation visualises the local distortion."
+options = [
+  { text = "The colour scheme of a map" },
+  { text = "How a tiny circle on the globe is deformed by the projection, revealing scale, area and angular distortion", correct = true },
+  { text = "The number of pixels in an image" },
+  { text = "The elevation of the terrain" },
+]
+
+[[lessons.quiz]]
+prompt = "On a conformal projection, what happens to Tissot's indicatrix?"
+explanation = "Conformal keeps shape: the indicatrix stays circular but its size changes with the scale factor."
+options = [
+  { text = "It becomes an ellipse of constant area" },
+  { text = "It stays a circle (shape preserved) but changes size as scale varies", correct = true },
+  { text = "It disappears completely" },
+  { text = "It turns into a square" },
+]
+
+[[lessons.quiz]]
+prompt = "In Mercator the scale factor is k = 1/cos(phi). At latitude 60 degrees, what is it?"
+explanation = "cos(60) = 0.5, so k = 1/0.5 = 2.0 - hence the extreme area inflation toward the poles."
+options = [
+  { text = "0.5" },
+  { text = "1.0 - no distortion" },
+  { text = "2.0 - distances are stretched to twice their true length", correct = true },
+  { text = "60" },
+]
+
+[[lessons]]
+title = "Coordinate reference systems and the EPSG registry"
+type = "text"
+duration = "11 min"
+body = "12-coordinate-reference-systems-and-the-epsg-registry.md"
+
+[[lessons]]
+title = "Quiz: Coordinate reference systems and the EPSG registry"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a Coordinate Reference System (CRS)?"
+explanation = "A CRS ties numbers to real locations; it is geographic (lat/lon) or projected (x/y in metres)."
+options = [
+  { text = "A brand of GPS receiver" },
+  { text = "The full recipe - datum and optional projection - that defines exactly what a coordinate pair means on Earth", correct = true },
+  { text = "A single latitude value" },
+  { text = "The resolution of a raster" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the EPSG registry provide?"
+explanation = "EPSG:4326, EPSG:3857 and so on are shared identifiers understood by GDAL, PostGIS, QGIS and web maps."
+options = [
+  { text = "Free satellite imagery" },
+  { text = "A unique integer code for each coordinate reference system so different tools name the same CRS unambiguously", correct = true },
+  { text = "A map-drawing program" },
+  { text = "Cloud storage for maps" },
+]
+
+[[lessons.quiz]]
+prompt = "You overlay a layer in EPSG:4326 with one in EPSG:3857 and they do not line up. Why?"
+explanation = "Mismatched CRS is the classic misalignment bug; reproject to a single CRS before overlaying or measuring."
+options = [
+  { text = "One file is corrupted" },
+  { text = "They are in different coordinate reference systems - the layers must be reprojected into a common CRS first", correct = true },
+  { text = "Web Mercator is always broken" },
+  { text = "Degrees and metres are the same thing" },
+]
+
+[[lessons]]
+title = "Map scale, generalization and symbolization"
+type = "text"
+duration = "10 min"
+body = "14-map-scale-generalization-and-symbolization.md"
+
+[[lessons]]
+title = "Quiz: Map scale, generalization and symbolization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which describes a large-scale map such as 1:1,000?"
+explanation = "Large scale = larger representative fraction = small area, high detail. Small scale is the opposite."
+options = [
+  { text = "A large area with little detail, like a continent" },
+  { text = "A small area shown in great detail, like a city block or site plan", correct = true },
+  { text = "A map with no coordinate system" },
+  { text = "A map printed on large paper only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is cartographic generalization?"
+explanation = "You cannot show every detail at every scale; generalization (for example Douglas-Peucker line simplification) fits data to scale."
+options = [
+  { text = "Guessing coordinates without measuring" },
+  { text = "Simplifying reality - simplifying geometry, selecting, aggregating and displacing features - to suit the map scale", correct = true },
+  { text = "Converting a raster to a vector" },
+  { text = "Encrypting the map data" },
+]
+
+[[lessons.quiz]]
+prompt = "How much ground distance is 4 cm on a 1:25,000 map?"
+explanation = "4 cm x 25,000 = 100,000 cm = 1,000 m = 1 km."
+options = [
+  { text = "25 metres" },
+  { text = "100 metres" },
+  { text = "1 kilometre", correct = true },
+  { text = "25 kilometres" },
+]
+
+[[lessons]]
+title = "Reprojecting data in practice: GDAL and PROJ"
+type = "text"
+duration = "11 min"
+body = "16-reprojecting-data-in-practice-gdal-and-proj.md"
+
+[[lessons]]
+title = "Quiz: Reprojecting data in practice: GDAL and PROJ"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the role of the PROJ library under GDAL, QGIS and PostGIS?"
+explanation = "PROJ is the shared engine that converts coordinates between CRS; GDAL/OGR call it to warp data."
+options = [
+  { text = "It stores the map images" },
+  { text = "It performs the coordinate math - the projection and datum transformations - that reprojection needs", correct = true },
+  { text = "It draws the map legend" },
+  { text = "It downloads satellite data" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between assigning a CRS and reprojecting?"
+explanation = "Assign fixes a wrong or missing label; reproject converts correctly labelled data into another CRS."
+options = [
+  { text = "They are identical operations" },
+  { text = "Assigning only labels the data with a CRS without moving coordinates; reprojecting recomputes every coordinate into a new CRS", correct = true },
+  { text = "Assigning deletes the data; reprojecting saves it" },
+  { text = "Reprojecting only changes the file name" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do libraries offer an always_xy=True option when transforming coordinates?"
+explanation = "Axis-order confusion is a classic bug; always_xy pins the order to lon, lat."
+options = [
+  { text = "To make transforms run faster" },
+  { text = "Because EPSG:4326 officially lists latitude first while most software uses longitude, latitude - always_xy forces lon/lat and prevents swapped-coordinate bugs", correct = true },
+  { text = "To convert metres into degrees automatically" },
+  { text = "To pick the map colours" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What are latitude and longitude?"
+explanation = "Geographic coordinates are angles; they need a datum (usually WGS84) to be unambiguous."
+options = [
+  { text = "Distances in metres from the equator" },
+  { text = "Angles on an ellipsoid - north/south of the equator and east/west of the prime meridian - fixed by a datum", correct = true },
+  { text = "Image pixel coordinates" },
+  { text = "Elevation and depth" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a perfectly accurate flat map impossible?"
+explanation = "Flattening a sphere always distorts something; you choose which property to protect."
+options = [
+  { text = "Because paper is too small" },
+  { text = "A curved surface cannot be flattened without distorting area, shape, distance or direction", correct = true },
+  { text = "Because coordinates are secret" },
+  { text = "Because screens are rectangular" },
+]
+
+[[lessons.quiz]]
+prompt = "A single projection can preserve at most which pair-mate?"
+explanation = "Equal-area and conformal are mutually exclusive; pick per task."
+options = [
+  { text = "Both area and shape everywhere" },
+  { text = "Area (equal-area) OR shape (conformal), never both", correct = true },
+  { text = "Every property with enough resolution" },
+  { text = "Only colour accuracy" },
+]
+
+[[lessons.quiz]]
+prompt = "Match the projection family to its best use."
+explanation = "Cylinder-equator, cone-midlatitudes, plane-poles: match the faithful zone to your data."
+options = [
+  { text = "Azimuthal for the tropics" },
+  { text = "Cylindrical for world/tropics, conic for mid-latitude regions, azimuthal for the poles", correct = true },
+  { text = "Conic for the poles" },
+  { text = "Cylindrical for a single point" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should you never use plain Mercator to compare the sizes of countries?"
+explanation = "Mercator preserves angles, not area; Greenland looks far larger than it is."
+options = [
+  { text = "It has too few colours" },
+  { text = "Mercator is conformal and massively exaggerates area toward the poles", correct = true },
+  { text = "It only shows the oceans" },
+  { text = "It cannot show large countries" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the UTM system do and what is its main limitation?"
+explanation = "UTM trades global coverage for local accuracy; each zone has its own EPSG code."
+options = [
+  { text = "One global projection with no limits" },
+  { text = "60 zones of 6 degrees each give low-distortion metre coordinates, but a coordinate is valid only within its zone", correct = true },
+  { text = "It only works at the equator" },
+  { text = "It measures in degrees, not metres" },
+]
+
+[[lessons.quiz]]
+prompt = "On an equal-area projection, what does Tissot's indicatrix do?"
+explanation = "Equal-area keeps area (h*k = 1); the indicatrix is an ellipse of constant area, distorted in shape."
+options = [
+  { text = "Stays a circle of constant size" },
+  { text = "Becomes an ellipse whose area is the same everywhere, though its shape changes", correct = true },
+  { text = "Vanishes" },
+  { text = "Turns into a straight line" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the EPSG code 4326 identify, and 3857?"
+explanation = "4326 = WGS84 degrees; 3857 = Web Mercator metres for slippy maps."
+options = [
+  { text = "4326 is Web Mercator, 3857 is WGS84 lat/lon" },
+  { text = "4326 is WGS84 geographic lat/lon; 3857 is Web Mercator used by web map tiles", correct = true },
+  { text = "Both are UTM zones" },
+  { text = "Both are the British National Grid" },
+]
+
+[[lessons.quiz]]
+prompt = "You have data in EPSG:4326 and need to measure areas in metres. What should you do?"
+explanation = "Degrees are not metres and Web Mercator distorts area; reproject to a local projected CRS (UTM) to measure."
+options = [
+  { text = "Measure directly in degrees" },
+  { text = "Reproject the data into a suitable projected CRS such as the local UTM zone before measuring", correct = true },
+  { text = "Assign it EPSG:3857 and measure area there" },
+  { text = "Nothing - degrees are metres" },
+]
+
+[[lessons.quiz]]
+prompt = "In GDAL/PROJ workflows, what is the difference between assigning a CRS and reprojecting?"
+explanation = "Assign labels; reproject (ogr2ogr -t_srs, gdalwarp, to_crs) recomputes - mind axis order with always_xy."
+options = [
+  { text = "They are the same command" },
+  { text = "Assigning only labels the data without moving coordinates; reprojecting recomputes coordinates into a new CRS", correct = true },
+  { text = "Assigning always corrupts the file" },
+  { text = "Reprojecting only renames the layer" },
+]

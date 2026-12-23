@@ -1,0 +1,467 @@
+title = "Soil Mechanics"
+description = "The mechanical behavior of soils - index properties, classification, compaction, seepage, stress, strength and consolidation - the foundation of geotechnical engineering. Every lesson is a direct explanation with a worked phase diagram or formula and a diagram, grounded in real practice (ABNT NBR, SUCS/USCS, Darcy, Terzaghi, Mohr-Coulomb)."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is soil described as a three-phase material?"
+explanation = "Solids, water and air together make up soil; the proportions and arrangement govern its mechanical behavior."
+options = [
+  { text = "Because it always has three layers" },
+  { text = "Because it is a mixture of solid grains, water and air, and its behavior depends on how those phases are arranged", correct = true },
+  { text = "Because it is tested at three temperatures" },
+  { text = "Because it has three chemical elements" },
+]
+
+[[lessons.quiz]]
+prompt = "What does this course prepare you for?"
+explanation = "Index properties, classification, compaction, seepage, stress, strength and consolidation underpin all geotechnical design."
+options = [
+  { text = "Only laboratory chemistry" },
+  { text = "The fundamentals behind foundations, slopes, embankments and dams - the core of geotechnical engineering", correct = true },
+  { text = "Structural steel design only" },
+  { text = "Electrical grounding systems" },
+]
+
+[[lessons]]
+title = "Soil origin, three-phase system and index properties"
+type = "text"
+duration = "11 min"
+body = "02-soil-origin-three-phase-system-and-index-properties.md"
+
+[[lessons]]
+title = "Quiz: Soil origin, three-phase system and index properties"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between residual and transported soils?"
+explanation = "Origin controls grain shape, mineralogy and structure, so it matters to geotechnical behavior."
+options = [
+  { text = "Residual soils are always sandy" },
+  { text = "Residual soils remain over the parent rock that weathered; transported soils were moved and deposited by water, wind, ice or gravity", correct = true },
+  { text = "Transported soils never contain clay" },
+  { text = "There is no real difference" },
+]
+
+[[lessons.quiz]]
+prompt = "Void ratio e is defined as which ratio?"
+explanation = "e = Vv / Vs. Porosity n = Vv / V is the voids-to-total ratio; the two relate by n = e / (1 + e)."
+options = [
+  { text = "Volume of voids to total volume" },
+  { text = "Volume of voids to volume of solids", correct = true },
+  { text = "Mass of water to mass of solids" },
+  { text = "Volume of water to volume of voids" },
+]
+
+[[lessons.quiz]]
+prompt = "For a saturated soil (S = 1), the identity S*e = w*Gs reduces to?"
+explanation = "With S = 1, e = w * Gs - a fast way to get void ratio from water content and specific gravity for saturated soils."
+options = [
+  { text = "e = w * Gs", correct = true },
+  { text = "e = w / Gs" },
+  { text = "w = e * Gs" },
+  { text = "Gs = w * e" },
+]
+
+[[lessons]]
+title = "Grain-size distribution and Atterberg limits"
+type = "text"
+duration = "11 min"
+body = "04-grain-size-distribution-and-atterberg-limits.md"
+
+[[lessons]]
+title = "Quiz: Grain-size distribution and Atterberg limits"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The coefficient of uniformity Cu = D60 / D10 tells you what?"
+explanation = "Cu spreads the sizes; Cc = D30^2 / (D10*D60) checks the curve's shape. Both come from the grain-size distribution."
+options = [
+  { text = "The soil's water content" },
+  { text = "How wide the range of grain sizes is - a high Cu means well graded, a value near 1 means uniform (poorly graded)", correct = true },
+  { text = "The plasticity of the fines" },
+  { text = "The soil's unit weight" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the plasticity index defined?"
+explanation = "PI = LL - PL is the range of water content over which the soil is plastic; a large PI indicates a highly plastic clay."
+options = [
+  { text = "PI = LL + PL" },
+  { text = "PI = LL - PL", correct = true },
+  { text = "PI = PL - SL" },
+  { text = "PI = w - LL" },
+]
+
+[[lessons.quiz]]
+prompt = "Which test is used for particles finer than the No. 200 sieve (0.075 mm)?"
+explanation = "Sieves handle the coarse fraction; the hydrometer (sedimentation) measures the silt and clay sizes below 0.075 mm."
+options = [
+  { text = "Coarse sieving only" },
+  { text = "Sedimentation / hydrometer analysis", correct = true },
+  { text = "The Proctor compaction test" },
+  { text = "The Casagrande liquid-limit cup" },
+]
+
+[[lessons]]
+title = "Soil classification (USCS/SUCS, ABNT)"
+type = "text"
+duration = "11 min"
+body = "06-soil-classification-uscs-sucs-abnt.md"
+
+[[lessons]]
+title = "Quiz: Soil classification (USCS/SUCS, ABNT)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What separates coarse-grained from fine-grained soils in USCS/SUCS?"
+explanation = "The No. 200 sieve is the coarse/fine boundary; coarse soils are judged by grading, fine soils by plasticity."
+options = [
+  { text = "Whether the soil is wet or dry" },
+  { text = "Whether less than 50 percent, or 50 percent or more, passes the No. 200 sieve (0.075 mm)", correct = true },
+  { text = "Its color" },
+  { text = "Its specific gravity" },
+]
+
+[[lessons.quiz]]
+prompt = "The suffix H in a group symbol such as CH or MH means what?"
+explanation = "L = low plasticity (LL < 50), H = high plasticity (LL >= 50); the prefix C or M tells clay from silt."
+options = [
+  { text = "Well graded" },
+  { text = "High plasticity, with LL greater than or equal to 50", correct = true },
+  { text = "High permeability" },
+  { text = "Homogeneous" },
+]
+
+[[lessons.quiz]]
+prompt = "A fine soil plots above the A-line on the plasticity chart. It is?"
+explanation = "Above the A-line (PI = 0.73*(LL - 20)) means clay (C); below it means silt (M)."
+options = [
+  { text = "A silt" },
+  { text = "A clay", correct = true },
+  { text = "A gravel" },
+  { text = "Organic peat" },
+]
+
+[[lessons]]
+title = "Compaction (Proctor)"
+type = "text"
+duration = "10 min"
+body = "08-compaction-proctor.md"
+
+[[lessons]]
+title = "Quiz: Compaction (Proctor)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does compaction primarily remove from the soil?"
+explanation = "Compaction expels air to densify the soil; it is distinct from consolidation, which slowly drives out water."
+options = [
+  { text = "Water" },
+  { text = "Air from the voids", correct = true },
+  { text = "Clay minerals" },
+  { text = "Dissolved salts" },
+]
+
+[[lessons.quiz]]
+prompt = "What do the two design targets from the Proctor curve represent?"
+explanation = "gamma_d,max and OMC define the field target: compact near OMC to reach the specified fraction of gamma_d,max."
+options = [
+  { text = "The minimum strength and maximum cost" },
+  { text = "The maximum dry unit weight and the optimum moisture content at the peak of the compaction curve", correct = true },
+  { text = "The liquid and plastic limits" },
+  { text = "Cu and Cc" },
+]
+
+[[lessons.quiz]]
+prompt = "If the lab maximum dry unit weight is 18.5 kN/m3 and the field value is 17.8 kN/m3, the relative compaction is about?"
+explanation = "RC = 17.8 / 18.5 * 100 = 96.2 percent - it passes a typical 95 percent specification."
+options = [
+  { text = "104 percent" },
+  { text = "96 percent", correct = true },
+  { text = "88 percent" },
+  { text = "70 percent" },
+]
+
+[[lessons]]
+title = "Permeability and seepage (Darcy)"
+type = "text"
+duration = "11 min"
+body = "10-permeability-and-seepage-darcy.md"
+
+[[lessons]]
+title = "Quiz: Permeability and seepage (Darcy)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Darcy's law states that the discharge velocity in soil is?"
+explanation = "v = k*i (and Q = k*i*A). The gradient i = head loss / flow length drives the flow."
+options = [
+  { text = "v = k / i" },
+  { text = "v = k * i, with k the permeability and i the hydraulic gradient", correct = true },
+  { text = "v = i / k" },
+  { text = "v = k * A only" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the permeability k of clay compare with that of clean sand?"
+explanation = "k drops from ~1e-3 m/s in clean sand to ~1e-9 m/s or less in clay; grain size is the dominant control."
+options = [
+  { text = "Clay is far more permeable than sand" },
+  { text = "Clay is many orders of magnitude less permeable - it is nearly impervious compared with sand", correct = true },
+  { text = "They are essentially equal" },
+  { text = "Permeability does not depend on grain size" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens when an upward hydraulic gradient reaches the critical gradient i_cr in sand?"
+explanation = "i_cr = (Gs - 1)/(1 + e) ~ 1; at that gradient grain contact is lost and the sand loses all strength."
+options = [
+  { text = "The sand becomes stronger" },
+  { text = "Effective stress falls to zero and the sand boils - quicksand or piping", correct = true },
+  { text = "Permeability drops to zero" },
+  { text = "The water table rises permanently" },
+]
+
+[[lessons]]
+title = "Stresses in soil and effective stress principle"
+type = "text"
+duration = "11 min"
+body = "12-stresses-in-soil-and-effective-stress-principle.md"
+
+[[lessons]]
+title = "Quiz: Stresses in soil and effective stress principle"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Terzaghi's effective stress principle is written as?"
+explanation = "Effective stress = total stress minus pore pressure. Only sigma' governs strength and deformation."
+options = [
+  { text = "sigma' = sigma + u" },
+  { text = "sigma' = sigma - u, where u is the pore water pressure", correct = true },
+  { text = "sigma' = u - sigma" },
+  { text = "sigma' = sigma * u" },
+]
+
+[[lessons.quiz]]
+prompt = "At 6 m depth in saturated sand (gamma_sat = 20 kN/m3) with the water table at the surface, the effective vertical stress is about?"
+explanation = "sigma = 120 kPa, u = 9.81*6 = 58.9 kPa, so sigma' = 120 - 58.9 = 61.1 kPa."
+options = [
+  { text = "120 kPa" },
+  { text = "61 kPa", correct = true },
+  { text = "59 kPa" },
+  { text = "0 kPa" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does over-pumping groundwater cause ground subsidence?"
+explanation = "Less u means more sigma' on the skeleton; the increased effective stress compresses the soil and the ground settles."
+options = [
+  { text = "It adds weight to the soil" },
+  { text = "Lowering the water table reduces pore pressure u, which raises effective stress sigma' and compresses the soil", correct = true },
+  { text = "It dissolves the soil grains" },
+  { text = "It increases permeability" },
+]
+
+[[lessons]]
+title = "Shear strength (Mohr-Coulomb)"
+type = "text"
+duration = "11 min"
+body = "14-shear-strength-mohr-coulomb.md"
+
+[[lessons]]
+title = "Quiz: Shear strength (Mohr-Coulomb)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Mohr-Coulomb failure criterion (effective stress) is?"
+explanation = "Shear strength is the cohesion intercept c' plus the frictional term sigma_n' * tan(phi')."
+options = [
+  { text = "tau_f = c' - sigma_n' * tan(phi')" },
+  { text = "tau_f = c' + sigma_n' * tan(phi')", correct = true },
+  { text = "tau_f = sigma_n' / tan(phi')" },
+  { text = "tau_f = c' * sigma_n'" },
+]
+
+[[lessons.quiz]]
+prompt = "In a clean sand, which parameter dominates the shear strength?"
+explanation = "Sands are frictional (c' ~ 0, phi' ~ 30-40 deg); clays add cohesion. Strength grows with effective normal stress."
+options = [
+  { text = "Cohesion c', which is large" },
+  { text = "The friction angle phi'; clean sand has c' close to zero and relies on grain friction", correct = true },
+  { text = "The permeability k" },
+  { text = "The liquid limit" },
+]
+
+[[lessons.quiz]]
+prompt = "With c' = 5 kPa, phi' = 32 degrees and sigma_n' = 100 kPa, the shear strength on the plane is about?"
+explanation = "tau_f = 5 + 100*tan(32) = 5 + 62.5 = 67.5 kPa."
+options = [
+  { text = "32 kPa" },
+  { text = "67.5 kPa", correct = true },
+  { text = "105 kPa" },
+  { text = "5 kPa" },
+]
+
+[[lessons]]
+title = "Consolidation and settlement"
+type = "text"
+duration = "11 min"
+body = "16-consolidation-and-settlement.md"
+
+[[lessons]]
+title = "Quiz: Consolidation and settlement"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is consolidation of saturated clay time-dependent?"
+explanation = "Load first goes into excess pore pressure; slow drainage transfers it to the skeleton, and the soil compresses over time."
+options = [
+  { text = "Because clay expands when loaded" },
+  { text = "Because clay's very low permeability makes the excess pore water drain slowly, so effective stress rises only over time", correct = true },
+  { text = "Because the load is applied gradually" },
+  { text = "Because clay chemically reacts with water" },
+]
+
+[[lessons.quiz]]
+prompt = "In the primary consolidation equation, what does Cc represent?"
+explanation = "Cc measures how much void ratio drops per log-cycle of effective stress; a larger Cc means more settlement."
+options = [
+  { text = "The coefficient of permeability" },
+  { text = "The compression index - the slope of the void ratio versus log effective stress curve", correct = true },
+  { text = "The undrained shear strength" },
+  { text = "The critical hydraulic gradient" },
+]
+
+[[lessons.quiz]]
+prompt = "How do vertical drains or a surcharge speed up consolidation?"
+explanation = "Rate depends on Tv = cv*t/Hdr^2; shorter Hdr (drains) or extra load (surcharge) drives settlement before construction."
+options = [
+  { text = "They increase the clay's permeability chemically" },
+  { text = "They shorten the drainage path (or raise the gradient) so water escapes faster and settlement completes sooner", correct = true },
+  { text = "They reduce the total settlement to zero" },
+  { text = "They lower the compression index Cc" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "Soil is best described as which kind of material?"
+explanation = "The three-phase model and its index properties are the starting point of nearly every calculation."
+options = [
+  { text = "A single-phase solid" },
+  { text = "A three-phase system of solid grains, water and air whose arrangement governs its behavior", correct = true },
+  { text = "A pure liquid" },
+  { text = "A homogeneous metal" },
+]
+
+[[lessons.quiz]]
+prompt = "For a saturated soil, the identity relating index properties is?"
+explanation = "S*e = w*Gs links saturation, void ratio, water content and specific gravity; at full saturation e = w*Gs."
+options = [
+  { text = "e = n * Gs" },
+  { text = "S * e = w * Gs, which for S = 1 gives e = w * Gs", correct = true },
+  { text = "w = e * n" },
+  { text = "Gs = e / w" },
+]
+
+[[lessons.quiz]]
+prompt = "The plasticity index of a fine soil is?"
+explanation = "PI = LL - PL is the range of water content over which the soil stays plastic."
+options = [
+  { text = "LL + PL" },
+  { text = "LL - PL", correct = true },
+  { text = "PL - SL" },
+  { text = "D60 - D10" },
+]
+
+[[lessons.quiz]]
+prompt = "In USCS/SUCS, coarse soils and fine soils are classified by, respectively?"
+explanation = "The No. 200 sieve splits coarse from fine; coarse judged by grading, fine by the plasticity chart."
+options = [
+  { text = "Color and smell" },
+  { text = "Grain-size grading (Cu, Cc) for coarse soils, and plasticity (LL, PI on the A-line chart) for fine soils", correct = true },
+  { text = "Unit weight and permeability only" },
+  { text = "Both by plasticity alone" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Proctor test, dry unit weight is computed as?"
+explanation = "gamma_d = gamma / (1 + w); the peak of the gamma_d vs w curve gives gamma_d,max at the optimum moisture content."
+options = [
+  { text = "gamma_d = gamma * (1 + w)" },
+  { text = "gamma_d = gamma / (1 + w)", correct = true },
+  { text = "gamma_d = gamma + w" },
+  { text = "gamma_d = gamma * w" },
+]
+
+[[lessons.quiz]]
+prompt = "Darcy's law for seepage through soil is?"
+explanation = "v = k*i and Q = k*i*A; the gradient i = head loss / flow length drives the flow."
+options = [
+  { text = "Q = k / (i * A)" },
+  { text = "Q = k * i * A, with i the hydraulic gradient", correct = true },
+  { text = "Q = i * A / k" },
+  { text = "Q = k * A only" },
+]
+
+[[lessons.quiz]]
+prompt = "Terzaghi's effective stress principle states that?"
+explanation = "Effective stress = total minus pore pressure; raise u and sigma' falls, weakening the soil."
+options = [
+  { text = "Total stress equals pore pressure" },
+  { text = "sigma' = sigma - u; only effective stress (carried by the grain skeleton) controls strength and settlement", correct = true },
+  { text = "Pore pressure has no effect on strength" },
+  { text = "Effective stress equals total plus pore pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "The Mohr-Coulomb shear strength of a soil is given by?"
+explanation = "Cohesion intercept plus a frictional term; sands rely on phi', clays add c', always in effective stress terms."
+options = [
+  { text = "tau_f = c' * sigma_n'" },
+  { text = "tau_f = c' + sigma_n' * tan(phi')", correct = true },
+  { text = "tau_f = c' - sigma_n'" },
+  { text = "tau_f = sigma_n' / c'" },
+]
+
+[[lessons.quiz]]
+prompt = "Consolidation settlement of a normally consolidated clay depends on which factor?"
+explanation = "Sc = (Cc/(1+e0)) * H * log10((sigma0'+d_sigma)/sigma0'); Cc sets the magnitude, cv and Tv set the rate."
+options = [
+  { text = "The compression index Cc and the log of the stress ratio", correct = true },
+  { text = "Only the friction angle phi'" },
+  { text = "The coefficient of uniformity Cu" },
+  { text = "The Atterberg liquid limit alone" },
+]
+
+[[lessons.quiz]]
+prompt = "An upward hydraulic gradient in sand reaching the critical value i_cr = (Gs - 1)/(1 + e) causes what?"
+explanation = "At i_cr the seepage force offsets the buoyant weight; grains lose contact and the sand boils."
+options = [
+  { text = "The sand to gain strength" },
+  { text = "Effective stress to drop to zero - quicksand / piping, a key check for cofferdams and dam foundations", correct = true },
+  { text = "Permeability to vanish" },
+  { text = "Consolidation to stop" },
+]

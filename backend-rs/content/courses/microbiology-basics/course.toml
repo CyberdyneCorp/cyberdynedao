@@ -1,0 +1,273 @@
+title = "Microbiology — Basics"
+description = "The microbial world from the ground up: the three-domain tree and microbial diversity, the prokaryotic cell and its envelope, the Gram stain and microscopy, how microbes are grown and counted, and the exponential growth curve. Built on real molecular and laboratory detail with interactive plots and pathway diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "The microbial world and the three domains"
+type = "text"
+duration = "10 min"
+body = "00-the-microbial-world-and-the-three-domains.md"
+
+[[lessons]]
+title = "Quiz: The microbial world and the three domains"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which molecule did Woese compare to define the three domains of life?"
+explanation = "Slowly evolving, universal rRNA serves as a molecular clock for deep phylogeny."
+options = [
+  { text = "Small-subunit ribosomal RNA (16S/18S rRNA)", correct = true },
+  { text = "Plasmid DNA" },
+  { text = "Cell-wall peptidoglycan" },
+  { text = "Flagellar protein" },
+]
+
+[[lessons.quiz]]
+prompt = "Bacteria and Archaea are both:"
+explanation = "Both lack a nucleus and organelles, but they are distinct domains."
+options = [
+  { text = "prokaryotic (no membrane-bound nucleus)", correct = true },
+  { text = "eukaryotic with a true nucleus" },
+  { text = "acellular like viruses" },
+  { text = "strictly photosynthetic" },
+]
+
+[[lessons.quiz]]
+prompt = "A distinctive feature of archaeal membranes is:"
+explanation = "Archaeal lipids are ether-linked isoprenoids, often stable in extreme conditions."
+options = [
+  { text = "ether-linked isoprenoid lipids", correct = true },
+  { text = "ester-linked fatty acids only" },
+  { text = "an outer membrane of LPS" },
+  { text = "the complete absence of any membrane" },
+]
+
+[[lessons]]
+title = "The prokaryotic cell and its envelope"
+type = "text"
+duration = "11 min"
+body = "02-the-prokaryotic-cell-and-its-envelope.md"
+
+[[lessons]]
+title = "Quiz: The prokaryotic cell and its envelope"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The bacterial cell wall is built mainly of:"
+explanation = "Peptidoglycan (NAG-NAM glycan chains cross-linked by peptides) gives the wall its strength."
+options = [
+  { text = "peptidoglycan", correct = true },
+  { text = "cellulose" },
+  { text = "chitin" },
+  { text = "cholesterol" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with Gram-positive cells, Gram-negative cells have:"
+explanation = "Gram-negative envelopes add an LPS-containing outer membrane over thin peptidoglycan."
+options = [
+  { text = "a thin peptidoglycan layer plus an outer membrane", correct = true },
+  { text = "a thick peptidoglycan layer and no outer membrane" },
+  { text = "no cell wall at all" },
+  { text = "a wall made of teichoic acid only" },
+]
+
+[[lessons.quiz]]
+prompt = "Penicillin kills growing bacteria by blocking:"
+explanation = "Beta-lactams inhibit cross-linking, weakening the wall against turgor pressure."
+options = [
+  { text = "the transpeptidase that cross-links peptidoglycan", correct = true },
+  { text = "DNA polymerase" },
+  { text = "the ribosome" },
+  { text = "ATP synthase" },
+]
+
+[[lessons]]
+title = "Microscopy and the Gram stain"
+type = "text"
+duration = "11 min"
+body = "04-microscopy-and-the-gram-stain.md"
+
+[[lessons]]
+title = "Quiz: Microscopy and the Gram stain"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Gram stain, the critical differentiating step is:"
+explanation = "Decolorization removes the dye complex from Gram-negative but not Gram-positive cells."
+options = [
+  { text = "alcohol decolorization", correct = true },
+  { text = "adding crystal violet" },
+  { text = "adding the iodine mordant" },
+  { text = "air-drying the smear" },
+]
+
+[[lessons.quiz]]
+prompt = "Gram-positive cells appear purple after staining because:"
+explanation = "The thick wall retains the dye complex through decolorization."
+options = [
+  { text = "thick peptidoglycan traps the crystal violet-iodine complex", correct = true },
+  { text = "they absorb only the pink safranin" },
+  { text = "they have an outer membrane" },
+  { text = "they lack any cell wall" },
+]
+
+[[lessons.quiz]]
+prompt = "Resolution of a light microscope improves when you:"
+explanation = "Abbe's limit d = lambda/(2 NA): higher NA or shorter lambda gives finer detail."
+options = [
+  { text = "increase numerical aperture or use shorter wavelength", correct = true },
+  { text = "increase the wavelength of light" },
+  { text = "lower the numerical aperture" },
+  { text = "reduce the magnification only" },
+]
+
+[[lessons]]
+title = "Culturing microbes: media and isolation"
+type = "text"
+duration = "11 min"
+body = "06-culturing-microbes-media-and-isolation.md"
+
+[[lessons]]
+title = "Quiz: Culturing microbes: media and isolation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A selective medium is one that:"
+explanation = "Selective media (e.g. MacConkey) suppress some organisms while allowing others."
+options = [
+  { text = "inhibits unwanted organisms so target microbes grow", correct = true },
+  { text = "changes color to reveal a metabolic trait" },
+  { text = "has a fully defined chemical composition" },
+  { text = "contains no nutrients at all" },
+]
+
+[[lessons.quiz]]
+prompt = "A single colony on an agar plate ideally represents:"
+explanation = "A colony-forming unit grows from one (or a clump of) viable cell(s)."
+options = [
+  { text = "a clone descended from one founding cell", correct = true },
+  { text = "a mixture of many different species" },
+  { text = "a single virus particle" },
+  { text = "dead cells only" },
+]
+
+[[lessons.quiz]]
+prompt = "The great plate-count anomaly refers to the fact that:"
+explanation = "Microscopic counts greatly exceed culturable counts because most taxa resist culture."
+options = [
+  { text = "most environmental microbes are not cultivable on standard media", correct = true },
+  { text = "plates always overestimate cell numbers" },
+  { text = "agar kills most bacteria" },
+  { text = "microscopy undercounts cells" },
+]
+
+[[lessons]]
+title = "Microbial growth and the growth curve"
+type = "text"
+duration = "12 min"
+body = "08-microbial-growth-and-the-growth-curve.md"
+
+[[lessons]]
+title = "Quiz: Microbial growth and the growth curve"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Starting from N0 cells, after n generations the population is:"
+explanation = "Binary fission doubles the population each generation."
+options = [
+  { text = "N0 x 2^n", correct = true },
+  { text = "N0 + 2n" },
+  { text = "N0 / 2^n" },
+  { text = "2 x N0 x n" },
+]
+
+[[lessons.quiz]]
+prompt = "During which phase is the specific growth rate maximal?"
+explanation = "Cells divide at their fastest sustained rate during exponential growth."
+options = [
+  { text = "Log (exponential) phase", correct = true },
+  { text = "Lag phase" },
+  { text = "Stationary phase" },
+  { text = "Death phase" },
+]
+
+[[lessons.quiz]]
+prompt = "Generation time g relates to specific growth rate mu by:"
+explanation = "Doubling corresponds to g = ln(2)/mu."
+options = [
+  { text = "g = ln(2) / mu", correct = true },
+  { text = "g = mu / ln(2)" },
+  { text = "g = mu x ln(2)" },
+  { text = "g = 2 x mu" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "How many domains of life did rRNA analysis reveal?"
+explanation = "Woese's three-domain system replaced the older two-empire view."
+options = [
+  { text = "Three (Bacteria, Archaea, Eukarya)", correct = true },
+  { text = "Two (prokaryotes and eukaryotes)" },
+  { text = "Five kingdoms" },
+  { text = "One" },
+]
+
+[[lessons.quiz]]
+prompt = "The defining structural difference between prokaryotes and eukaryotes is:"
+explanation = "Prokaryotes keep their DNA in a nucleoid, not a nucleus."
+options = [
+  { text = "prokaryotes lack a membrane-bound nucleus", correct = true },
+  { text = "prokaryotes have larger cells" },
+  { text = "prokaryotes never have DNA" },
+  { text = "prokaryotes always have organelles" },
+]
+
+[[lessons.quiz]]
+prompt = "Which stain separates bacteria into two broad wall types?"
+explanation = "The Gram stain distinguishes thick-walled (positive) from outer-membrane (negative) cells."
+options = [
+  { text = "The Gram stain", correct = true },
+  { text = "Hematoxylin and eosin" },
+  { text = "Coomassie blue" },
+  { text = "Silver nitrate" },
+]
+
+[[lessons.quiz]]
+prompt = "A pure culture is best obtained by:"
+explanation = "Streaking dilutes cells so isolated colonies arise from single cells."
+options = [
+  { text = "the streak-plate method to isolate single colonies", correct = true },
+  { text = "pooling many species together" },
+  { text = "growing cells only in liquid forever" },
+  { text = "heating cells to 121 C" },
+]
+
+[[lessons.quiz]]
+prompt = "Exponential bacterial growth means the population:"
+explanation = "Each cell divides into two, giving geometric (exponential) increase."
+options = [
+  { text = "doubles in a fixed generation time", correct = true },
+  { text = "increases by a fixed number each minute" },
+  { text = "stays constant" },
+  { text = "declines steadily" },
+]
+
+[[lessons.quiz]]
+prompt = "An obligate aerobe requires which terminal electron acceptor to grow?"
+explanation = "Obligate aerobes depend on O2 as the terminal electron acceptor."
+options = [
+  { text = "Oxygen", correct = true },
+  { text = "Nitrate only" },
+  { text = "Sulfate only" },
+  { text = "No acceptor at all" },
+]

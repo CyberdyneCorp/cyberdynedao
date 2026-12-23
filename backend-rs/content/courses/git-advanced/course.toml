@@ -1,0 +1,104 @@
+title = "Git & Version Control — Advanced"
+description = "Under the hood and at scale: Git's content-addressed object model, recovery with reflog and bisect, submodules and monorepos, hooks and CI, big-repo performance, and collaboration via reviews and protected branches."
+level = "Advanced"
+
+[[lessons]]
+title = "Git internals: the object model"
+type = "text"
+duration = "11 min"
+body = "00-git-internals-the-object-model.md"
+
+[[lessons]]
+title = "A content-addressed object store"
+type = "code"
+duration = "13 min"
+body = "01-a-content-addressed-object-store.md"
+
+[[lessons]]
+title = "Recovery & debugging: reflog, bisect, fsck"
+type = "text"
+duration = "10 min"
+body = "02-recovery-debugging-reflog-bisect-fsck.md"
+
+[[lessons]]
+title = "Submodules & monorepos"
+type = "text"
+duration = "9 min"
+body = "03-submodules-monorepos.md"
+
+[[lessons]]
+title = "Hooks & automation"
+type = "text"
+duration = "9 min"
+body = "04-hooks-automation.md"
+
+[[lessons]]
+title = "Performance, scale & collaboration"
+type = "text"
+duration = "10 min"
+body = "05-performance-scale-collaboration.md"
+
+[[lessons]]
+title = "Quiz: Git Internals & Scale"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is a Git object's id determined?"
+explanation = "Content-addressing means dedup is free and history is tamper-evident."
+options = [
+  { text = "It's a hash of the object's content, so identical content gets the same id", correct = true },
+  { text = "It's a random UUID assigned at commit time" },
+  { text = "It's the file's path" },
+  { text = "It's an auto-incrementing number" },
+]
+
+[[lessons.quiz]]
+prompt = "Which object type stores filenames?"
+explanation = "Blobs hold file *contents* (nameless); trees map names to blobs/trees."
+options = [
+  { text = "tree (a directory listing mapping names to blob/tree ids)", correct = true },
+  { text = "blob" },
+  { text = "commit" },
+  { text = "tag" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can't you alter a past file without it being detectable?"
+explanation = "Hashes chain upward, so any tampering ripples through all later commit ids."
+options = [
+  { text = "Changing content changes its hash, which changes every descendant commit's id", correct = true },
+  { text = "Git encrypts the whole repo" },
+  { text = "The remote server locks old commits" },
+  { text = "Past commits are read-only files" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem does `git bisect` solve, and how fast?"
+explanation = "Bisect halves the suspect range each step — ~10 tests across 1,000 commits."
+options = [
+  { text = "Finds the commit that introduced a bug via binary search (~log₂ N steps)", correct = true },
+  { text = "Merges two branches automatically" },
+  { text = "Compresses the repository" },
+  { text = "Lists all contributors" },
+]
+
+[[lessons.quiz]]
+prompt = "What is Git LFS for?"
+explanation = "LFS replaces big blobs with pointers so the repo stays small and fast."
+options = [
+  { text = "Keeping large binary files out of history, storing small pointers instead", correct = true },
+  { text = "Encrypting commits" },
+  { text = "Running tests faster" },
+  { text = "Merging submodules" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do most teams enforce quality gates in CI rather than only local hooks?"
+explanation = "Local hooks give fast feedback but can be bypassed; CI + branch protection is enforceable."
+options = [
+  { text = "CI can't be skipped/bypassed, so it's the authoritative gate before merge", correct = true },
+  { text = "Local hooks are always faster" },
+  { text = "CI doesn't need tests" },
+  { text = "Hooks run on the remote server" },
+]

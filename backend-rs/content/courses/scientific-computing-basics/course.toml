@@ -1,0 +1,314 @@
+title = "Scientific Computing & Linux — Basics"
+description = "Get productive on the command line: the Unix filesystem, navigating and manipulating files, the permissions model, text-processing pipes, and logging into remote servers over SSH. The foundation every bioinformatician and computational scientist stands on."
+level = "Beginner"
+
+[[lessons]]
+title = "Why Linux and the shell for science"
+type = "text"
+duration = "9 min"
+body = "00-why-linux-and-the-shell-for-science.md"
+
+[[lessons]]
+title = "Quiz: Why Linux and the shell for science"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is the shell preferred over a GUI for reproducible science?"
+explanation = "Text commands are recordable and repeatable, the basis of reproducibility."
+options = [
+  { text = "Every action is text that can be saved, shared and re-run", correct = true },
+  { text = "It uses less electricity" },
+  { text = "It cannot make mistakes" },
+  { text = "It runs only on supercomputers" },
+]
+
+[[lessons.quiz]]
+prompt = "In `ls -l -h /data`, what is `-h`?"
+explanation = "Flags begin with a dash and modify behaviour; here -h means human-readable."
+options = [
+  { text = "A flag (option) modifying the command", correct = true },
+  { text = "The program name" },
+  { text = "A required argument" },
+  { text = "A pipe" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Unix philosophy favour?"
+explanation = "Unix composes small focused tools via pipes."
+options = [
+  { text = "Small programs that do one thing well, composed together", correct = true },
+  { text = "One large program that does everything" },
+  { text = "Proprietary closed tools" },
+  { text = "Avoiding the command line entirely" },
+]
+
+[[lessons]]
+title = "The filesystem and navigation"
+type = "text"
+duration = "10 min"
+body = "02-the-filesystem-and-navigation.md"
+
+[[lessons]]
+title = "Quiz: The filesystem and navigation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does `..` refer to?"
+explanation = "`.` is here, `..` is the parent, `~` is home."
+options = [
+  { text = "The parent directory", correct = true },
+  { text = "The current directory" },
+  { text = "Your home directory" },
+  { text = "The root directory" },
+]
+
+[[lessons.quiz]]
+prompt = "Which path is absolute?"
+explanation = "Absolute paths start at the root `/`."
+options = [
+  { text = "/home/ana/data", correct = true },
+  { text = "../results" },
+  { text = "data/reads.fq" },
+  { text = "./script.sh" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `cd` with no argument do?"
+explanation = "Bare `cd` takes you home (~)."
+options = [
+  { text = "Returns to your home directory", correct = true },
+  { text = "Goes to the root /" },
+  { text = "Deletes the current directory" },
+  { text = "Lists files" },
+]
+
+[[lessons]]
+title = "Files: create, copy, move, remove"
+type = "text"
+duration = "9 min"
+body = "04-files-create-copy-move-remove.md"
+
+[[lessons]]
+title = "Quiz: Files: create, copy, move, remove"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is `rm` dangerous?"
+explanation = "Removed files are gone; there is no trash."
+options = [
+  { text = "It deletes permanently with no recycle bin", correct = true },
+  { text = "It always needs sudo" },
+  { text = "It renames files unexpectedly" },
+  { text = "It only works on directories" },
+]
+
+[[lessons.quiz]]
+prompt = "Which glob matches all gzipped FASTQ files?"
+explanation = "`*` matches any string, so *.fastq.gz matches them all."
+options = [
+  { text = "*.fastq.gz", correct = true },
+  { text = "?.fastq.gz" },
+  { text = "fastq" },
+  { text = "[fastq].gz" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command renames a file?"
+explanation = "mv both moves and renames."
+options = [
+  { text = "mv old.txt new.txt", correct = true },
+  { text = "cp old.txt new.txt" },
+  { text = "rm old.txt" },
+  { text = "touch new.txt" },
+]
+
+[[lessons]]
+title = "Permissions and ownership"
+type = "text"
+duration = "10 min"
+body = "06-permissions-and-ownership.md"
+
+[[lessons]]
+title = "Quiz: Permissions and ownership"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the permission digit 7 mean for a class?"
+explanation = "7 = 4+2+1 = rwx."
+options = [
+  { text = "read, write and execute (rwx)", correct = true },
+  { text = "read only" },
+  { text = "no permissions" },
+  { text = "execute only" },
+]
+
+[[lessons.quiz]]
+prompt = "For a directory, what does the execute (x) bit allow?"
+explanation = "On a directory, x grants the right to enter it."
+options = [
+  { text = "Entering (traversing) the directory", correct = true },
+  { text = "Running the directory as a program" },
+  { text = "Deleting all files in it" },
+  { text = "Nothing for directories" },
+]
+
+[[lessons.quiz]]
+prompt = "What permission should an SSH private key have?"
+explanation = "SSH refuses overly open private keys; 600 is required."
+options = [
+  { text = "600 (owner read/write only)", correct = true },
+  { text = "777 (everyone everything)" },
+  { text = "755" },
+  { text = "644 with group read" },
+]
+
+[[lessons]]
+title = "Pipes, redirection and text tools"
+type = "text"
+duration = "11 min"
+body = "08-pipes-redirection-and-text-tools.md"
+
+[[lessons]]
+title = "Quiz: Pipes, redirection and text tools"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the pipe `|` do?"
+explanation = "A pipe connects stdout to stdin."
+options = [
+  { text = "Feeds one program's stdout into the next's stdin", correct = true },
+  { text = "Writes output to a file" },
+  { text = "Runs two programs sequentially with no data flow" },
+  { text = "Comments out a line" },
+]
+
+[[lessons.quiz]]
+prompt = "Which redirection appends stdout to a file?"
+explanation = ">> appends; > overwrites."
+options = [
+  { text = ">>", correct = true },
+  { text = ">" },
+  { text = "2>" },
+  { text = "<" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool counts unique occurrences of lines?"
+explanation = "uniq -c (after sort) counts adjacent duplicates."
+options = [
+  { text = "sort | uniq -c", correct = true },
+  { text = "grep -v" },
+  { text = "cut -f1" },
+  { text = "wc -c" },
+]
+
+[[lessons]]
+title = "Remote servers with SSH and scp"
+type = "text"
+duration = "10 min"
+body = "10-remote-servers-with-ssh-and-scp.md"
+
+[[lessons]]
+title = "Quiz: Remote servers with SSH and scp"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In key-based SSH auth, which key goes on the server?"
+explanation = "The public key is installed on the server; the private key stays secret."
+options = [
+  { text = "The public key", correct = true },
+  { text = "The private key" },
+  { text = "Both keys" },
+  { text = "Your password file" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `scp results.csv ana@host:/data/` do?"
+explanation = "scp copies local -> remote here."
+options = [
+  { text = "Copies the local file to the remote /data/", correct = true },
+  { text = "Deletes the remote file" },
+  { text = "Downloads from the server" },
+  { text = "Opens an interactive shell" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool gives efficient, resumable file syncing?"
+explanation = "rsync transfers only differences and can resume."
+options = [
+  { text = "rsync", correct = true },
+  { text = "cat" },
+  { text = "chmod" },
+  { text = "grep" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What single character is the root of the Linux filesystem?"
+explanation = "Linux has one root, /, with no drive letters."
+options = [
+  { text = "/", correct = true },
+  { text = "~" },
+  { text = "." },
+  { text = "C:" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command shows your current directory?"
+explanation = "pwd prints the working directory."
+options = [
+  { text = "pwd", correct = true },
+  { text = "cd" },
+  { text = "ls -l" },
+  { text = "whoami" },
+]
+
+[[lessons.quiz]]
+prompt = "chmod 755 file gives others which permissions?"
+explanation = "The last digit 5 = r-x for others."
+options = [
+  { text = "r-x (read and execute)", correct = true },
+  { text = "rwx" },
+  { text = "rw-" },
+  { text = "---" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `set` of pipes let you build?"
+explanation = "Pipes compose small tools into pipelines."
+options = [
+  { text = "Composed pipelines where data streams between small tools", correct = true },
+  { text = "Graphical windows" },
+  { text = "New filesystems" },
+  { text = "Encrypted tunnels" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command logs you into a remote server?"
+explanation = "ssh opens an encrypted remote shell."
+options = [
+  { text = "ssh ana@host", correct = true },
+  { text = "scp host" },
+  { text = "ping host" },
+  { text = "ls host" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does 'everything is a file' help in Unix?"
+explanation = "Uniformity lets a small command set handle everything."
+options = [
+  { text = "The same commands manipulate files, directories and devices uniformly", correct = true },
+  { text = "Files are never deleted" },
+  { text = "It encrypts all data automatically" },
+  { text = "It makes the GUI faster" },
+]

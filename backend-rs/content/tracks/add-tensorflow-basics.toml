@@ -1,0 +1,24 @@
+extends = "computer-engineering"
+
+[[modules]]
+slug = "tensorflow-basics"
+title = "TensorFlow — Basics"
+category = "AI & Data"
+level = "Beginner"
+duration = "2 hr"
+icon = "🧮"
+description = "Deep learning with modern TensorFlow (2.x + Keras): tensors and variables, GradientTape, Keras models, compile/fit, tf.data pipelines, custom training loops and a complete digit classifier — one diagram and runnable examples per lesson."
+topics = ["Tensors & GradientTape", "Keras Models", "compile fit & tf.data", "Custom Training Loops"]
+courseSlugs = ["tensorflow-basics"]
+
+[modules.translations.pt-BR]
+title = "TensorFlow — Fundamentos"
+description = "Deep learning com TensorFlow moderno (2.x + Keras): tensores e variáveis, GradientTape, modelos Keras, compile/fit, pipelines tf.data, loops de treinamento personalizados e um classificador de dígitos completo — um diagrama e exemplos executáveis por lição."
+
+[modules.translations.es]
+title = "TensorFlow — Fundamentos"
+description = "Deep learning con TensorFlow moderno (2.x + Keras): tensores y variables, GradientTape, modelos Keras, compile/fit, pipelines tf.data, bucles de entrenamiento personalizados y un clasificador de dígitos completo — un diagrama y ejemplos ejecutables por lección."
+
+[modules.translations.fr]
+title = "TensorFlow — Les bases"
+description = "Deep learning avec TensorFlow moderne (2.x + Keras) : tenseurs et variables, GradientTape, modèles Keras, compile/fit, pipelines tf.data, boucles d'entraînement personnalisées et un classifieur de chiffres complet — un diagramme et des exemples exécutables par leçon."

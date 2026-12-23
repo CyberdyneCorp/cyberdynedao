@@ -1,0 +1,314 @@
+title = "Django — Advanced"
+description = "Production Django: building APIs with Django REST Framework, the middleware request/response lifecycle, signals, performance tuning (select_related/prefetch_related, caching, indexing, avoiding N+1), testing with TestCase and the test client, and secure deployment with WSGI/ASGI and gunicorn."
+level = "Advanced"
+
+[[lessons]]
+title = "Django REST Framework"
+type = "text"
+duration = "13 min"
+body = "00-django-rest-framework.md"
+
+[[lessons]]
+title = "Quiz: Django REST Framework"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the role of a DRF serializer?"
+explanation = "A serializer is the API analogue of a form: it serialises model instances to JSON and validates/deserialises request data."
+options = [
+  { text = "It routes URLs to viewsets" },
+  { text = "It converts model instances to JSON and validates incoming JSON", correct = true },
+  { text = "It applies database migrations" },
+  { text = "It renders HTML templates" },
+]
+
+[[lessons.quiz]]
+prompt = "What does registering a `ModelViewSet` with a router generate?"
+explanation = "A `DefaultRouter` turns one `register(...)` call into the full set of list, create, retrieve, update, and destroy URLs."
+options = [
+  { text = "A single read-only endpoint" },
+  { text = "Full CRUD routes (list/create/retrieve/update/destroy) automatically", correct = true },
+  { text = "A new database table" },
+  { text = "An admin registration" },
+]
+
+[[lessons.quiz]]
+prompt = "Why set `permission_classes` explicitly on a ViewSet?"
+explanation = "Permissions like `IsAuthenticatedOrReadOnly` scope access; relying on permissive defaults exposes write access in production."
+options = [
+  { text = "It speeds up serialization" },
+  { text = "To control who may read or write; the default-open API is unsafe in production", correct = true },
+  { text = "It is required for the router to work" },
+  { text = "It disables CSRF for the API" },
+]
+
+[[lessons]]
+title = "Middleware & the request/response lifecycle"
+type = "text"
+duration = "11 min"
+body = "02-middleware-the-request-response-lifecycle.md"
+
+[[lessons]]
+title = "Quiz: Middleware & the request/response lifecycle"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a request and response flow through the middleware stack?"
+explanation = "Middleware wraps the view like an onion: the request descends the list to the view, and the response ascends back up in reverse order."
+options = [
+  { text = "Top to bottom both ways" },
+  { text = "Top to bottom on the request, then bottom to top on the response", correct = true },
+  { text = "Randomly, depending on load" },
+  { text = "Only the first middleware ever runs" },
+]
+
+[[lessons.quiz]]
+prompt = "In custom middleware, which code runs on the way *out* (response phase)?"
+explanation = "`get_response(request)` calls the next layer/view; code before it runs on the way in, code after it runs on the way out."
+options = [
+  { text = "Code in `__init__`" },
+  { text = "Code after the `self.get_response(request)` call", correct = true },
+  { text = "Code before `self.get_response(request)`" },
+  { text = "Nothing; middleware only sees requests" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should middleware avoid per-request database queries?"
+explanation = "Because every request passes through the stack, expensive middleware work multiplies across all traffic, so keep it cheap."
+options = [
+  { text = "Queries are not allowed in middleware" },
+  { text = "Middleware runs on every request, so the cost is paid site-wide", correct = true },
+  { text = "It would break CSRF protection" },
+  { text = "Databases cannot be reached from middleware" },
+]
+
+[[lessons]]
+title = "Signals"
+type = "text"
+duration = "10 min"
+body = "04-signals.md"
+
+[[lessons]]
+title = "Quiz: Signals"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When does a `post_save` receiver with `if created:` actually run its body?"
+explanation = "`created` is `True` only on the initial insert, so `if created:` guards first-time-only logic."
+options = [
+  { text = "On every save" },
+  { text = "Only when the row was just inserted for the first time", correct = true },
+  { text = "Only on delete" },
+  { text = "Never; `created` is always False" },
+]
+
+[[lessons.quiz]]
+prompt = "Where do you import your signal handlers so they get connected at startup?"
+explanation = "Importing the signals module in `AppConfig.ready()` registers the `@receiver` handlers once Django finishes loading apps."
+options = [
+  { text = "In `settings.py`" },
+  { text = "In the app config's `ready()` method", correct = true },
+  { text = "In every template" },
+  { text = "In `manage.py`" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a common downside of using signals?"
+explanation = "Signals decouple sender and receiver, which obscures cause and effect; for logic that always accompanies a save, overriding `save()` is often clearer."
+options = [
+  { text = "They cannot be connected to model events" },
+  { text = "They hide control flow, making it harder to see why something happened", correct = true },
+  { text = "They run synchronously, which is always wrong" },
+  { text = "They require Redis" },
+]
+
+[[lessons]]
+title = "Performance & avoiding N+1"
+type = "text"
+duration = "12 min"
+body = "06-performance-avoiding-n-1.md"
+
+[[lessons]]
+title = "Quiz: Performance & avoiding N+1"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the N+1 query problem?"
+explanation = "N+1 is one query to fetch N rows plus one extra query per row when a related object is accessed in a loop."
+options = [
+  { text = "Running N queries in parallel" },
+  { text = "One query for a list, then an extra query per item to follow a relation", correct = true },
+  { text = "Caching too aggressively" },
+  { text = "Indexing every column" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method fixes N+1 for a `ForeignKey` by using a SQL JOIN?"
+explanation = "`select_related` follows forward FK/OneToOne links with a JOIN in a single query; `prefetch_related` handles M2M and reverse FK with a second query."
+options = [
+  { text = "`prefetch_related`" },
+  { text = "`select_related`", correct = true },
+  { text = "`annotate`" },
+  { text = "`only`" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool best reveals exactly which queries a page runs in development?"
+explanation = "django-debug-toolbar shows the per-request SQL, making N+1 patterns and slow queries obvious so you measure before optimising."
+options = [
+  { text = "`collectstatic`" },
+  { text = "django-debug-toolbar", correct = true },
+  { text = "`makemigrations`" },
+  { text = "The `safe` template filter" },
+]
+
+[[lessons]]
+title = "Testing"
+type = "text"
+duration = "11 min"
+body = "08-testing.md"
+
+[[lessons]]
+title = "Quiz: Testing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does Django's `TestCase` keep tests isolated from each other?"
+explanation = "`TestCase` runs each test inside a transaction and rolls it back, so the database is clean for the next test without recreating it."
+options = [
+  { text = "It uses a separate process per test" },
+  { text = "It wraps each test in a transaction that is rolled back afterward", correct = true },
+  { text = "It disables the database entirely" },
+  { text = "It deletes the production database between tests" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the test client let you do?"
+explanation = "`self.client.get(...)` / `.post(...)` exercise views and return responses you can assert on, with no live server needed."
+options = [
+  { text = "Deploy the app to production" },
+  { text = "Simulate HTTP requests to views without a running server", correct = true },
+  { text = "Generate migrations" },
+  { text = "Collect static files" },
+]
+
+[[lessons.quiz]]
+prompt = "Why prefer `setUpTestData` over `setUp` for shared read-only objects?"
+explanation = "`setUpTestData` builds shared data once at the class level (inside a transaction) rather than re-creating it before every test method."
+options = [
+  { text = "`setUp` does not exist" },
+  { text = "`setUpTestData` creates the objects once per class, so the suite runs faster", correct = true },
+  { text = "`setUpTestData` runs after each test" },
+  { text = "It disables rollback" },
+]
+
+[[lessons]]
+title = "Deployment & security"
+type = "text"
+duration = "12 min"
+body = "10-deployment-security.md"
+
+[[lessons]]
+title = "Quiz: Deployment & security"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why must `DEBUG = False` in production?"
+explanation = "`DEBUG=True` exposes detailed error pages with sensitive internals; production must use `DEBUG=False` (which then requires `ALLOWED_HOSTS`)."
+options = [
+  { text = "It makes the site faster only" },
+  { text = "With DEBUG=True, error pages leak settings, source, and SQL to anyone", correct = true },
+  { text = "It is required to run migrations" },
+  { text = "It enables the admin site" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between WSGI and ASGI entry points?"
+explanation = "WSGI (`wsgi.py`, run by gunicorn) is synchronous; ASGI (`asgi.py`, run by uvicorn/daphne) supports async views and WebSockets."
+options = [
+  { text = "WSGI is for templates, ASGI is for models" },
+  { text = "WSGI is the synchronous interface; ASGI is async (WebSockets, async views)", correct = true },
+  { text = "They are identical" },
+  { text = "ASGI only works in development" },
+]
+
+[[lessons.quiz]]
+prompt = "Which management command audits production security settings?"
+explanation = "`check --deploy` warns about insecure settings (DEBUG, missing HSTS, insecure cookies, etc.) so you catch them before release."
+options = [
+  { text = "`python manage.py test`" },
+  { text = "`python manage.py check --deploy`", correct = true },
+  { text = "`python manage.py migrate`" },
+  { text = "`python manage.py runserver`" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In DRF, which component automatically generates CRUD URLs from a registered ViewSet?"
+explanation = "A router maps a registered ViewSet to the full set of list/detail CRUD URLs."
+options = [
+  { text = "A serializer" },
+  { text = "A router (e.g. DefaultRouter)", correct = true },
+  { text = "A middleware" },
+  { text = "A signal" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the order of entries in `MIDDLEWARE` matter?"
+explanation = "Middleware wraps the view in order; reordering security/session/auth layers can change behaviour and even open vulnerabilities."
+options = [
+  { text = "It does not matter at all" },
+  { text = "Request flows top-to-bottom and response bottom-to-top, so order changes behaviour", correct = true },
+  { text = "Only the last middleware ever executes" },
+  { text = "It only affects template rendering" },
+]
+
+[[lessons.quiz]]
+prompt = "Which built-in signal fires after a model instance is saved?"
+explanation = "`post_save` is dispatched after `save()`, with a `created` flag indicating insert vs. update."
+options = [
+  { text = "`pre_delete`" },
+  { text = "`post_save`", correct = true },
+  { text = "`request_started`" },
+  { text = "`m2m_changed` only" },
+]
+
+[[lessons.quiz]]
+prompt = "You loop over articles and access `article.author.name`. Which fix removes the N+1?"
+explanation = "`select_related(\"author\")` JOINs the author in the same query, so the loop costs one query instead of N+1."
+options = [
+  { text = "Add a database index on name" },
+  { text = "Use `Article.objects.select_related(\"author\")`", correct = true },
+  { text = "Wrap the loop in a transaction" },
+  { text = "Set DEBUG=False" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `self.client.get(reverse(\"blog:create\"))` returning status 302 typically indicate in a test?"
+explanation = "302 is a redirect; for a login-protected create view it means the anonymous client was sent to the login page."
+options = [
+  { text = "A server error" },
+  { text = "A redirect, e.g. an unauthenticated user sent to the login page", correct = true },
+  { text = "A successful render" },
+  { text = "A 404 not found" },
+]
+
+[[lessons.quiz]]
+prompt = "Which setting blocks Host-header attacks by rejecting requests for unknown hosts?"
+explanation = "`ALLOWED_HOSTS` lists the valid hostnames; Django refuses requests whose Host header is not in it (required when DEBUG=False)."
+options = [
+  { text = "`SECRET_KEY`" },
+  { text = "`ALLOWED_HOSTS`", correct = true },
+  { text = "`STATIC_ROOT`" },
+  { text = "`INSTALLED_APPS`" },
+]

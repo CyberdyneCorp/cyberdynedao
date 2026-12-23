@@ -1,0 +1,314 @@
+title = "Robot Manipulators & Industrial Robotics — Basics"
+description = "An intuition-first tour of robot manipulators: the anatomy of links and joints, common industrial robot morphologies (articulated, SCARA, Cartesian, delta), the workspace and degrees of freedom, rigid-body poses and homogeneous transformations, rotations, and a first look at how joint angles map to a tool position. Interactive transformation plots and robot taxonomy diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "Anatomy of a robot manipulator"
+type = "text"
+duration = "10 min"
+body = "00-anatomy-of-a-robot-manipulator.md"
+
+[[lessons]]
+title = "Quiz: Anatomy of a robot manipulator"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the two most common industrial joint types?"
+explanation = "Almost every industrial joint is revolute (rotates) or prismatic (slides)."
+options = [
+  { text = "Revolute and prismatic", correct = true },
+  { text = "Spherical and planar" },
+  { text = "Magnetic and hydraulic" },
+  { text = "Fixed and floating" },
+]
+
+[[lessons.quiz]]
+prompt = "How many degrees of freedom are needed to reach an arbitrary position and orientation in 3-D space?"
+explanation = "Six DoF span all of position (3) and orientation (3) in space."
+options = [
+  { text = "Three" },
+  { text = "Four" },
+  { text = "Six", correct = true },
+  { text = "Nine" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the robot's configuration?"
+explanation = "The configuration is the vector of joint variables; the pose is the tool position/orientation."
+options = [
+  { text = "The set of joint variables q", correct = true },
+  { text = "The tool position only" },
+  { text = "The base mounting bolts" },
+  { text = "The motor voltages" },
+]
+
+[[lessons]]
+title = "Industrial robot morphologies"
+type = "text"
+duration = "11 min"
+body = "02-industrial-robot-morphologies.md"
+
+[[lessons]]
+title = "Quiz: Industrial robot morphologies"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which morphology is the classic anthropomorphic 6R arm?"
+explanation = "An articulated arm uses six revolute joints for a large, dexterous workspace."
+options = [
+  { text = "SCARA" },
+  { text = "Articulated", correct = true },
+  { text = "Cartesian gantry" },
+  { text = "Delta" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the SCARA robot especially good at?"
+explanation = "SCARA is stiff vertically and compliant horizontally, ideal for fast assembly."
+options = [
+  { text = "Six-axis welding in any orientation" },
+  { text = "Fast horizontal pick-and-place and assembly", correct = true },
+  { text = "Heavy machining over large flat areas" },
+  { text = "Tilting the tool to arbitrary angles" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are delta robots fast?"
+explanation = "A delta's parallel arms drive a light platform, enabling very high speed and acceleration."
+options = [
+  { text = "They have the longest links" },
+  { text = "Parallel closed-chain arms move a very light platform", correct = true },
+  { text = "They use hydraulic actuators" },
+  { text = "They have only one motor" },
+]
+
+[[lessons]]
+title = "Workspace and degrees of freedom"
+type = "text"
+duration = "10 min"
+body = "04-workspace-and-degrees-of-freedom.md"
+
+[[lessons]]
+title = "Quiz: Workspace and degrees of freedom"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the dexterous workspace?"
+explanation = "The dexterous workspace is the (smaller) set of positions reachable in any orientation."
+options = [
+  { text = "Positions reachable in every orientation", correct = true },
+  { text = "All positions reachable in some orientation" },
+  { text = "The space behind the robot base" },
+  { text = "The set of joint limits" },
+]
+
+[[lessons.quiz]]
+prompt = "For a planar 2-link arm with lengths l1 and l2, the reachable distance from the base ranges between:"
+explanation = "The reach is an annulus from |l1 - l2| (folded) to l1 + l2 (stretched)."
+options = [
+  { text = "0 and l1" },
+  { text = "|l1 - l2| and l1 + l2", correct = true },
+  { text = "l1 and l2" },
+  { text = "l1*l2 and l1 + l2" },
+]
+
+[[lessons.quiz]]
+prompt = "A robot with more DoF than the task requires is called:"
+explanation = "Extra DoF beyond the task make the robot redundant, with many configurations per pose."
+options = [
+  { text = "Under-actuated" },
+  { text = "Redundant", correct = true },
+  { text = "Singular" },
+  { text = "Decoupled" },
+]
+
+[[lessons]]
+title = "Rigid-body pose and homogeneous transforms"
+type = "text"
+duration = "11 min"
+body = "06-rigid-body-pose-and-homogeneous-transforms.md"
+
+[[lessons]]
+title = "Quiz: Rigid-body pose and homogeneous transforms"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What two parts make up a rigid-body pose?"
+explanation = "A pose is a rotation matrix R plus a translation vector p, packed in a 4x4 transform."
+options = [
+  { text = "A rotation R and a translation p", correct = true },
+  { text = "A mass and an inertia" },
+  { text = "A velocity and an acceleration" },
+  { text = "Two angles only" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you compose two homogeneous transforms?"
+explanation = "Transforms compose by matrix multiplication: frame 2 in base = T1 @ T2."
+options = [
+  { text = "Add them" },
+  { text = "Multiply the 4x4 matrices", correct = true },
+  { text = "Take their average" },
+  { text = "Subtract translations only" },
+]
+
+[[lessons.quiz]]
+prompt = "The inverse of a homogeneous transform with rotation R and translation p has:"
+explanation = "The inverse uses R transpose and translation -R^T p, cheap to compute."
+options = [
+  { text = "Rotation R^T and translation -R^T p", correct = true },
+  { text = "Rotation R and translation -p" },
+  { text = "Rotation -R and translation p" },
+  { text = "The same R and p" },
+]
+
+[[lessons]]
+title = "Rotations and orientation"
+type = "text"
+duration = "11 min"
+body = "08-rotations-and-orientation.md"
+
+[[lessons]]
+title = "Quiz: Rotations and orientation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which orientation representation suffers from gimbal lock?"
+explanation = "Euler angles lose a degree of freedom (gimbal lock) when two axes align."
+options = [
+  { text = "Rotation matrix" },
+  { text = "Unit quaternion" },
+  { text = "Euler / roll-pitch-yaw angles", correct = true },
+  { text = "Axis-angle" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are unit quaternions preferred for storing and interpolating orientation?"
+explanation = "Quaternions avoid gimbal lock, stay stable, and interpolate smoothly via slerp."
+options = [
+  { text = "They use only two numbers" },
+  { text = "No gimbal lock and numerically stable, with smooth slerp", correct = true },
+  { text = "They are easier for humans to read" },
+  { text = "They cannot represent rotation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which formula builds a rotation matrix from an axis and angle?"
+explanation = "Rodrigues' formula constructs R from a unit axis and rotation angle."
+options = [
+  { text = "The law of cosines" },
+  { text = "Rodrigues' formula", correct = true },
+  { text = "Bayes' rule" },
+  { text = "The chain rule" },
+]
+
+[[lessons]]
+title = "From joint angles to tool position"
+type = "text"
+duration = "11 min"
+body = "10-from-joint-angles-to-tool-position.md"
+
+[[lessons]]
+title = "Quiz: From joint angles to tool position"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Mapping joint angles to the tool pose is called:"
+explanation = "Forward kinematics maps configuration to pose; it is always unique."
+options = [
+  { text = "Forward kinematics", correct = true },
+  { text = "Inverse kinematics" },
+  { text = "Inverse dynamics" },
+  { text = "Trajectory planning" },
+]
+
+[[lessons.quiz]]
+prompt = "For a planar 2-link arm, the tool x is l1*cos(t1) + l2*cos(t1+t2). This shows forward kinematics is:"
+explanation = "Each configuration maps to exactly one pose, so forward kinematics is unique."
+options = [
+  { text = "Always ambiguous" },
+  { text = "A unique, well-defined map", correct = true },
+  { text = "Impossible to compute" },
+  { text = "Independent of the angles" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with forward kinematics, inverse kinematics is harder because it:"
+explanation = "Inverse kinematics may have several solutions, no solution, or infinitely many."
+options = [
+  { text = "Always has exactly one solution" },
+  { text = "Can have multiple solutions, none, or infinitely many", correct = true },
+  { text = "Requires no trigonometry" },
+  { text = "Does not depend on link lengths" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which joint type has an angle as its variable?"
+explanation = "A revolute joint rotates and its variable is an angle; a prismatic joint slides."
+options = [
+  { text = "Prismatic" },
+  { text = "Revolute", correct = true },
+  { text = "Spherical" },
+  { text = "Fixed" },
+]
+
+[[lessons.quiz]]
+prompt = "How many degrees of freedom give full position and orientation control in space?"
+explanation = "Six DoF cover three for position and three for orientation."
+options = [
+  { text = "Three" },
+  { text = "Five" },
+  { text = "Six", correct = true },
+  { text = "Twelve" },
+]
+
+[[lessons.quiz]]
+prompt = "Which robot morphology uses three orthogonal linear axes?"
+explanation = "A Cartesian gantry uses three orthogonal prismatic axes (PPP)."
+options = [
+  { text = "Articulated" },
+  { text = "Cartesian / gantry", correct = true },
+  { text = "Delta" },
+  { text = "SCARA" },
+]
+
+[[lessons.quiz]]
+prompt = "Homogeneous transforms are powerful because they:"
+explanation = "Chaining link transforms by multiplication builds the whole arm geometry."
+options = [
+  { text = "Compose by matrix multiplication", correct = true },
+  { text = "Require no rotation part" },
+  { text = "Only work in 2-D" },
+  { text = "Cannot be inverted" },
+]
+
+[[lessons.quiz]]
+prompt = "Which representation is best to talk to humans but worst for computation near singular orientations?"
+explanation = "Euler angles are intuitive but suffer gimbal lock; use matrices/quaternions to compute."
+options = [
+  { text = "Quaternion" },
+  { text = "Rotation matrix" },
+  { text = "Euler angles", correct = true },
+  { text = "Axis-angle" },
+]
+
+[[lessons.quiz]]
+prompt = "Forward kinematics maps configuration to pose and is:"
+explanation = "Forward kinematics is a unique map from joint angles to the tool pose."
+options = [
+  { text = "Unique", correct = true },
+  { text = "Always multi-valued" },
+  { text = "Undefined inside the workspace" },
+  { text = "The same as inverse dynamics" },
+]

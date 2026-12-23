@@ -1,0 +1,314 @@
+title = "Deep Learning for Biology — Basics"
+description = "Why deep learning matters for biology and how a neural network actually works: the artificial neuron, activation functions, forward propagation, loss functions, gradient descent and backpropagation. Built on concrete biological examples (gene expression, sequence classification) with interactive plots and architecture diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "Why deep learning for biology"
+type = "text"
+duration = "10 min"
+body = "00-why-deep-learning-for-biology.md"
+
+[[lessons]]
+title = "Quiz: Why deep learning for biology"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What key advantage do deep networks have over classical feature engineering?"
+explanation = "Deep models learn features rather than relying on hand-designed ones."
+options = [
+  { text = "They learn representations directly from raw data", correct = true },
+  { text = "They require no data at all" },
+  { text = "They never overfit" },
+  { text = "They run only on quantum computers" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a landmark deep-learning result in biology?"
+explanation = "AlphaFold is a flagship deep-learning achievement for structure prediction."
+options = [
+  { text = "AlphaFold predicting protein structure", correct = true },
+  { text = "The discovery of the DNA double helix" },
+  { text = "The invention of the microscope" },
+  { text = "Mendel's pea experiments" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main practical drawback of deep networks?"
+explanation = "Flexible models need large datasets and can memorise small ones."
+options = [
+  { text = "They are data-hungry and can overfit", correct = true },
+  { text = "They cannot represent non-linear functions" },
+  { text = "They only work on text" },
+  { text = "They require no training" },
+]
+
+[[lessons]]
+title = "The artificial neuron"
+type = "text"
+duration = "11 min"
+body = "02-the-artificial-neuron.md"
+
+[[lessons]]
+title = "Quiz: The artificial neuron"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an artificial neuron compute before the activation?"
+explanation = "It computes z = sum(w*x) + b."
+options = [
+  { text = "A weighted sum of inputs plus a bias", correct = true },
+  { text = "The median of its inputs" },
+  { text = "A random number" },
+  { text = "The maximum input only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the non-linear activation essential?"
+explanation = "Non-linearity lets the network approximate complex functions."
+options = [
+  { text = "Without it, stacked layers collapse to a single linear map", correct = true },
+  { text = "It makes training slower on purpose" },
+  { text = "It removes the bias term" },
+  { text = "It converts inputs to integers" },
+]
+
+[[lessons.quiz]]
+prompt = "What range does the sigmoid activation output?"
+explanation = "Sigmoid squashes any real input into the open interval (0,1)."
+options = [
+  { text = "Between 0 and 1", correct = true },
+  { text = "Between -1 and 0" },
+  { text = "Any integer" },
+  { text = "Exactly 0 or 1 only" },
+]
+
+[[lessons]]
+title = "Layers, depth and forward propagation"
+type = "text"
+duration = "11 min"
+body = "04-layers-depth-and-forward-propagation.md"
+
+[[lessons]]
+title = "Quiz: Layers, depth and forward propagation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is forward propagation?"
+explanation = "Each layer applies a linear map plus activation in sequence."
+options = [
+  { text = "Computing the output by passing inputs through each layer", correct = true },
+  { text = "Updating weights using gradients" },
+  { text = "Deleting unused neurons" },
+  { text = "Shuffling the dataset" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does depth help a network?"
+explanation = "Early layers detect simple patterns; later layers combine them."
+options = [
+  { text = "It lets the network build features hierarchically", correct = true },
+  { text = "It removes the need for data" },
+  { text = "It guarantees zero error" },
+  { text = "It eliminates all weights" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is ReLU often preferred over sigmoid in deep stacks?"
+explanation = "ReLU does not saturate on its positive branch."
+options = [
+  { text = "It is cheap and avoids vanishing gradients", correct = true },
+  { text = "It always outputs negative values" },
+  { text = "It is non-differentiable everywhere" },
+  { text = "It removes the need for weights" },
+]
+
+[[lessons]]
+title = "Loss functions and what we optimise"
+type = "text"
+duration = "10 min"
+body = "06-loss-functions-and-what-we-optimise.md"
+
+[[lessons]]
+title = "Quiz: Loss functions and what we optimise"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which loss is standard for regression tasks?"
+explanation = "MSE penalises squared deviation from the target."
+options = [
+  { text = "Mean squared error", correct = true },
+  { text = "Cross-entropy on one-hot labels" },
+  { text = "Accuracy" },
+  { text = "Edit distance" },
+]
+
+[[lessons.quiz]]
+prompt = "What does cross-entropy penalise most heavily?"
+explanation = "As a confident probability heads the wrong way, the loss diverges."
+options = [
+  { text = "Confident but wrong predictions", correct = true },
+  { text = "Predictions exactly equal to the label" },
+  { text = "Using too few layers" },
+  { text = "A large learning rate" },
+]
+
+[[lessons.quiz]]
+prompt = "What do we minimise during training?"
+explanation = "Training minimises mean loss by adjusting weights."
+options = [
+  { text = "The average loss over the dataset", correct = true },
+  { text = "The number of layers" },
+  { text = "The learning rate" },
+  { text = "The batch size" },
+]
+
+[[lessons]]
+title = "Gradient descent and learning rate"
+type = "text"
+duration = "11 min"
+body = "08-gradient-descent-and-learning-rate.md"
+
+[[lessons]]
+title = "Quiz: Gradient descent and learning rate"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which direction does gradient descent step?"
+explanation = "We move downhill, against the gradient."
+options = [
+  { text = "Opposite to the gradient of the loss", correct = true },
+  { text = "In the direction of the gradient" },
+  { text = "Randomly each step" },
+  { text = "Toward the largest weight" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens if the learning rate is too large?"
+explanation = "Too-large steps overshoot the minimum."
+options = [
+  { text = "Training can overshoot or diverge", correct = true },
+  { text = "Training always converges instantly" },
+  { text = "The bias is removed" },
+  { text = "The data is duplicated" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use mini-batch stochastic gradient descent?"
+explanation = "Mini-batches estimate the gradient cheaply with helpful noise."
+options = [
+  { text = "It is faster and its noise can escape poor minima", correct = true },
+  { text = "It uses the entire dataset every step" },
+  { text = "It never needs a learning rate" },
+  { text = "It avoids computing any gradients" },
+]
+
+[[lessons]]
+title = "Backpropagation and overfitting"
+type = "text"
+duration = "11 min"
+body = "10-backpropagation-and-overfitting.md"
+
+[[lessons]]
+title = "Quiz: Backpropagation and overfitting"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What rule does backpropagation rely on?"
+explanation = "It propagates error gradients using the chain rule."
+options = [
+  { text = "The chain rule of calculus", correct = true },
+  { text = "Bayes' theorem" },
+  { text = "The pigeonhole principle" },
+  { text = "Ohm's law" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the signature of overfitting?"
+explanation = "A gap opens between training and validation error."
+options = [
+  { text = "Low training loss but high validation loss", correct = true },
+  { text = "High training and validation loss equally" },
+  { text = "Zero loss on new data" },
+  { text = "A constant output regardless of input" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technique fights overfitting?"
+explanation = "Dropout, early stopping and weight decay all regularise."
+options = [
+  { text = "Dropout", correct = true },
+  { text = "Increasing the learning rate to infinity" },
+  { text = "Removing the validation set" },
+  { text = "Training forever" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What does the activation function provide to a neural network?"
+explanation = "Without non-linearity the network is just a linear map."
+options = [
+  { text = "Non-linearity, enabling complex function approximation", correct = true },
+  { text = "A guarantee of zero training error" },
+  { text = "Removal of all weights" },
+  { text = "Faster data loading" },
+]
+
+[[lessons.quiz]]
+prompt = "Which loss suits binary classification of variants?"
+explanation = "Cross-entropy is standard for classification."
+options = [
+  { text = "Binary cross-entropy", correct = true },
+  { text = "Mean squared error on raw counts" },
+  { text = "Hamming distance" },
+  { text = "Manhattan distance" },
+]
+
+[[lessons.quiz]]
+prompt = "The learning rate eta controls what?"
+explanation = "It scales the gradient step."
+options = [
+  { text = "The size of each weight-update step", correct = true },
+  { text = "The number of neurons" },
+  { text = "The dataset size" },
+  { text = "The number of classes" },
+]
+
+[[lessons.quiz]]
+prompt = "Backpropagation is efficient because it:"
+explanation = "Its cost is comparable to a single forward pass."
+options = [
+  { text = "Reuses forward-pass results via the chain rule", correct = true },
+  { text = "Perturbs each weight independently" },
+  { text = "Avoids computing any derivatives" },
+  { text = "Uses only random updates" },
+]
+
+[[lessons.quiz]]
+prompt = "Which curve indicates when to apply early stopping?"
+explanation = "Stop at the validation-error minimum."
+options = [
+  { text = "Validation error reaching its minimum then rising", correct = true },
+  { text = "Training error increasing from the start" },
+  { text = "A flat constant loss" },
+  { text = "The learning rate over time" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is deep learning well-suited to modern biology?"
+explanation = "Deep models thrive on large, complex biological data."
+options = [
+  { text = "Large, complex datasets with non-linear structure", correct = true },
+  { text = "Biology has only tiny tabular datasets" },
+  { text = "Biological problems are all perfectly linear" },
+  { text = "There is no data in biology" },
+]

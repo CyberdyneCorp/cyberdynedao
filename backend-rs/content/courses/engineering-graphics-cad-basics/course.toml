@@ -1,0 +1,314 @@
+title = "Engineering Graphics, GD&T & CAD — Basics"
+description = "The visual language of mechanical engineering. Learn orthographic and isometric projection, the alphabet of lines, multiview layout, sectional and auxiliary views, and basic dimensioning so a drawing communicates a part unambiguously. Interactive plots and diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "The graphic language: views and projection"
+type = "text"
+duration = "11 min"
+body = "00-the-graphic-language-views-and-projection.md"
+
+[[lessons]]
+title = "Quiz: The graphic language: views and projection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In orthographic projection the projection rays are:"
+explanation = "Orthographic uses parallel rays normal to the plane, giving true size with no perspective distortion."
+options = [
+  { text = "parallel and perpendicular to the projection plane", correct = true },
+  { text = "converging to a single station point" },
+  { text = "diverging from the object" },
+  { text = "at 45 degrees to the plane" },
+]
+
+[[lessons.quiz]]
+prompt = "In third-angle (ASME) projection, the top view is placed:"
+explanation = "In third-angle each view sits on the side seen from, so the top view goes above the front; first-angle puts it below."
+options = [
+  { text = "above the front view", correct = true },
+  { text = "below the front view" },
+  { text = "to the left of the front view" },
+  { text = "overlapping the front view" },
+]
+
+[[lessons.quiz]]
+prompt = "How is first-angle vs third-angle projection communicated on a drawing?"
+explanation = "A truncated-cone symbol in the title block declares the projection convention."
+options = [
+  { text = "by a standard symbol in the title block", correct = true },
+  { text = "by the color of the border" },
+  { text = "by the sheet size only" },
+  { text = "it is never indicated" },
+]
+
+[[lessons]]
+title = "The alphabet of lines"
+type = "text"
+duration = "10 min"
+body = "02-the-alphabet-of-lines.md"
+
+[[lessons]]
+title = "Quiz: The alphabet of lines"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A visible (object) edge is drawn as a:"
+explanation = "Visible edges use a thick continuous line; hidden edges are thin and dashed."
+options = [
+  { text = "thick continuous line", correct = true },
+  { text = "thin dashed line" },
+  { text = "thin long-short-long line" },
+  { text = "thin line with arrowheads" },
+]
+
+[[lessons.quiz]]
+prompt = "A thin long-short-long line typically represents a:"
+explanation = "Center lines (long-short-long) mark axes of symmetry and hole centers."
+options = [
+  { text = "center line or axis of symmetry", correct = true },
+  { text = "visible edge" },
+  { text = "cutting plane" },
+  { text = "dimension line" },
+]
+
+[[lessons.quiz]]
+prompt = "When a visible line and a hidden line coincide, which takes precedence?"
+explanation = "Line precedence: visible over hidden over center."
+options = [
+  { text = "the visible line", correct = true },
+  { text = "the hidden line" },
+  { text = "the center line" },
+  { text = "neither - both are omitted" },
+]
+
+[[lessons]]
+title = "Multiview drawings and view selection"
+type = "text"
+duration = "11 min"
+body = "04-multiview-drawings-and-view-selection.md"
+
+[[lessons]]
+title = "Quiz: Multiview drawings and view selection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The front view should generally be chosen as the one that:"
+explanation = "The front view shows the most descriptive contour with minimal hidden detail."
+options = [
+  { text = "shows the most characteristic shape with the fewest hidden lines", correct = true },
+  { text = "is the largest face of the part" },
+  { text = "contains the part number" },
+  { text = "requires the most dimensions" },
+]
+
+[[lessons.quiz]]
+prompt = "Depth is transferred from the top view to the side view using:"
+explanation = "A 45 degree miter line transfers depth between top and side views, keeping alignment."
+options = [
+  { text = "a 45 degree miter line", correct = true },
+  { text = "a center line" },
+  { text = "the cutting-plane line" },
+  { text = "a phantom line" },
+]
+
+[[lessons.quiz]]
+prompt = "How many principal views does a simple cylinder require to be fully defined?"
+explanation = "A cylinder needs only two views (a rectangle and a circle); include only enough views to remove ambiguity."
+options = [
+  { text = "two", correct = true },
+  { text = "six" },
+  { text = "four" },
+  { text = "five" },
+]
+
+[[lessons]]
+title = "Sectional and auxiliary views"
+type = "text"
+duration = "11 min"
+body = "06-sectional-and-auxiliary-views.md"
+
+[[lessons]]
+title = "Quiz: Sectional and auxiliary views"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Section lining (hatching) on a section view indicates:"
+explanation = "Hatching fills the solid faces exposed where the cutting plane passes through material."
+options = [
+  { text = "solid material cut by the cutting plane", correct = true },
+  { text = "hidden features behind the cut" },
+  { text = "the title block region" },
+  { text = "an inclined surface in true size" },
+]
+
+[[lessons.quiz]]
+prompt = "An auxiliary view is used to show:"
+explanation = "An auxiliary view projects onto a plane parallel to a slanted face so it appears in true size."
+options = [
+  { text = "the true size and shape of an inclined surface", correct = true },
+  { text = "the interior of a hollow part" },
+  { text = "the title block" },
+  { text = "an exploded assembly" },
+]
+
+[[lessons.quiz]]
+prompt = "When a cutting plane passes lengthwise along a rib or web, the rib is:"
+explanation = "Ribs and webs are conventionally left unhatched when the plane runs along them."
+options = [
+  { text = "not hatched, to avoid implying a solid disk", correct = true },
+  { text = "hatched with doubled line spacing" },
+  { text = "removed entirely from the view" },
+  { text = "shown only with hidden lines" },
+]
+
+[[lessons]]
+title = "Dimensioning fundamentals"
+type = "text"
+duration = "11 min"
+body = "08-dimensioning-fundamentals.md"
+
+[[lessons]]
+title = "Quiz: Dimensioning fundamentals"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Good practice is to dimension to:"
+explanation = "ASME Y14.5 directs dimensioning to visible features, placed between and off the views."
+options = [
+  { text = "visible outlines rather than hidden lines", correct = true },
+  { text = "hidden lines whenever convenient" },
+  { text = "center lines only" },
+  { text = "the drawing border" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with baseline dimensioning, chain (incremental) dimensioning:"
+explanation = "Each chained dimension adds its tolerance, so error accumulates; baseline references one datum and avoids stacking."
+options = [
+  { text = "causes tolerances to accumulate along the chain", correct = true },
+  { text = "eliminates all tolerance buildup" },
+  { text = "requires no tolerances" },
+  { text = "can only be used on circles" },
+]
+
+[[lessons.quiz]]
+prompt = "How many size dimensions should each feature receive?"
+explanation = "Each feature gets exactly one size dimension; duplicating dimensions creates conflicting requirements."
+options = [
+  { text = "exactly one", correct = true },
+  { text = "at least two for redundancy" },
+  { text = "none - only location dimensions" },
+  { text = "one per view it appears in" },
+]
+
+[[lessons]]
+title = "Scale, title blocks and drawing standards"
+type = "text"
+duration = "10 min"
+body = "10-scale-title-blocks-and-drawing-standards.md"
+
+[[lessons]]
+title = "Quiz: Scale, title blocks and drawing standards"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "On a drawing at 1:2 scale, dimensions written on the part state the:"
+explanation = "Always dimension the true size; scale only affects how large it is drawn."
+options = [
+  { text = "true (full) size of the feature", correct = true },
+  { text = "measured size on the printed sheet" },
+  { text = "size divided by two" },
+  { text = "size multiplied by two" },
+]
+
+[[lessons.quiz]]
+prompt = "Which information is found in the title block?"
+explanation = "The title block records part name/number, material, scale, sheet size, units, revision and approvals."
+options = [
+  { text = "part number, material, scale and units", correct = true },
+  { text = "the section hatching pattern" },
+  { text = "the auxiliary view" },
+  { text = "the miter line" },
+]
+
+[[lessons.quiz]]
+prompt = "A scale of 2:1 means the drawing shows the object:"
+explanation = "2:1 is an enlargement - drawn length is twice the true length."
+options = [
+  { text = "twice its real size (enlarged)", correct = true },
+  { text = "half its real size" },
+  { text = "at real size" },
+  { text = "rotated 90 degrees" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Orthographic projection differs from perspective because it:"
+explanation = "Parallel, perpendicular rays give undistorted true-size views."
+options = [
+  { text = "uses parallel rays and preserves true size", correct = true },
+  { text = "uses converging rays and foreshortens depth" },
+  { text = "can only show one view" },
+  { text = "requires a 45 degree miter line" },
+]
+
+[[lessons.quiz]]
+prompt = "Which line is thick and continuous?"
+explanation = "Visible edges are thick continuous lines."
+options = [
+  { text = "the visible (object) line", correct = true },
+  { text = "the hidden line" },
+  { text = "the dimension line" },
+  { text = "the center line" },
+]
+
+[[lessons.quiz]]
+prompt = "The three most common views for a prismatic part are:"
+explanation = "Front, top and right usually fully describe a part."
+options = [
+  { text = "front, top and right-side", correct = true },
+  { text = "front, rear and bottom" },
+  { text = "top, bottom and rear" },
+  { text = "left, right and rear" },
+]
+
+[[lessons.quiz]]
+prompt = "A full section view is created by:"
+explanation = "A full section cuts completely through; the exposed solid is hatched."
+options = [
+  { text = "passing a cutting plane entirely through the part and hatching the cut", correct = true },
+  { text = "projecting onto a plane parallel to an inclined face" },
+  { text = "removing one quarter of the part" },
+  { text = "drawing only hidden lines" },
+]
+
+[[lessons.quiz]]
+prompt = "Baseline dimensioning is preferred over chain dimensioning when you want to:"
+explanation = "Locating every feature from one datum stops tolerances from stacking."
+options = [
+  { text = "prevent tolerance accumulation", correct = true },
+  { text = "use the fewest extension lines" },
+  { text = "avoid using any datum" },
+  { text = "double every tolerance" },
+]
+
+[[lessons.quiz]]
+prompt = "If a part is drawn at 1:2 scale, a feature whose true length is 60 mm appears on the sheet as:"
+explanation = "At 1:2 it is drawn half size (30 mm) but always dimensioned at true size (60 mm)."
+options = [
+  { text = "30 mm, but is dimensioned 60 mm", correct = true },
+  { text = "120 mm, dimensioned 120 mm" },
+  { text = "60 mm, dimensioned 30 mm" },
+  { text = "15 mm, dimensioned 15 mm" },
+]

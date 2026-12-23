@@ -1,0 +1,273 @@
+title = "Protein Structure Prediction — Intermediate"
+description = "The quantitative core: multiple sequence alignments and profiles, fold recognition by threading, secondary-structure and contact prediction, the breakthrough of evolutionary coupling analysis, and how predicted contacts fold a protein. Interactive plots and diagrams make the statistics and pipelines concrete."
+level = "Intermediate"
+
+[[lessons]]
+title = "Multiple sequence alignments and profiles"
+type = "text"
+duration = "12 min"
+body = "00-multiple-sequence-alignments-and-profiles.md"
+
+[[lessons]]
+title = "Quiz: Multiple sequence alignments and profiles"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the most informative single input for modern prediction?"
+explanation = "MSAs reveal conservation and covariation across homologs."
+options = [
+  { text = "A deep multiple sequence alignment (MSA)", correct = true },
+  { text = "The molecular weight" },
+  { text = "The isoelectric point" },
+  { text = "The crystal color" },
+]
+
+[[lessons.quiz]]
+prompt = "A profile (PSSM) encodes what?"
+explanation = "It gives per-column residue probabilities from the MSA."
+options = [
+  { text = "Position-specific amino-acid probabilities", correct = true },
+  { text = "The melting temperature" },
+  { text = "A single best sequence" },
+  { text = "The 3D coordinates" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool builds deep MSAs by iterative database search?"
+explanation = "HHblits and jackhmmer iteratively gather homologs."
+options = [
+  { text = "HHblits", correct = true },
+  { text = "DSSP" },
+  { text = "PyMOL" },
+  { text = "Clustal once with no iteration" },
+]
+
+[[lessons]]
+title = "Fold recognition by threading"
+type = "text"
+duration = "11 min"
+body = "02-fold-recognition-by-threading.md"
+
+[[lessons]]
+title = "Quiz: Fold recognition by threading"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Threading answers which question?"
+explanation = "It fits the query onto candidate template folds."
+options = [
+  { text = "Which known fold best accommodates this sequence?", correct = true },
+  { text = "What is the exact melting temperature?" },
+  { text = "How many genes are in the genome?" },
+  { text = "What is the codon usage?" },
+]
+
+[[lessons.quiz]]
+prompt = "Knowledge-based statistical potentials are derived how?"
+explanation = "Frequent contacts become favourable pseudo-energies."
+options = [
+  { text = "From observed PDB contact frequencies via the inverse Boltzmann relation", correct = true },
+  { text = "By guessing" },
+  { text = "From the genetic code" },
+  { text = "From mass spectra" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method is a well-known threading/fold-recognition tool?"
+explanation = "I-TASSER, RaptorX and Phyre2 do fold recognition."
+options = [
+  { text = "I-TASSER", correct = true },
+  { text = "Sanger" },
+  { text = "Western blot" },
+  { text = "ImageJ" },
+]
+
+[[lessons]]
+title = "Secondary-structure and solvent prediction"
+type = "text"
+duration = "11 min"
+body = "04-secondary-structure-and-solvent-prediction.md"
+
+[[lessons]]
+title = "Quiz: Secondary-structure and solvent prediction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What did PSIPRED use to reach ~80% Q3 accuracy?"
+explanation = "Profiles capture conservation signals a single sequence hides."
+options = [
+  { text = "A PSI-BLAST profile fed into a neural network", correct = true },
+  { text = "A single sequence only" },
+  { text = "X-ray diffraction" },
+  { text = "Random guessing" },
+]
+
+[[lessons.quiz]]
+prompt = "Q3 accuracy refers to three states. Which set is correct?"
+explanation = "Q3 scores H/E/C assignment per residue."
+options = [
+  { text = "Helix, strand, coil", correct = true },
+  { text = "A, T, G" },
+  { text = "Hydrophobic, polar, charged" },
+  { text = "Alpha, beta, gamma rays" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the secondary-structure accuracy ceiling sit near ~88%?"
+explanation = "Ground-truth disagreement caps measurable accuracy."
+options = [
+  { text = "Experimental assignment methods (e.g. DSSP vs STRIDE) disagree", correct = true },
+  { text = "Computers cannot count that high" },
+  { text = "Proteins have no secondary structure" },
+  { text = "Profiles are forbidden" },
+]
+
+[[lessons]]
+title = "Coevolution and evolutionary couplings"
+type = "text"
+duration = "12 min"
+body = "06-coevolution-and-evolutionary-couplings.md"
+
+[[lessons]]
+title = "Quiz: Coevolution and evolutionary couplings"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do contacting residues tend to coevolve?"
+explanation = "Compensatory mutations correlate the two MSA columns."
+options = [
+  { text = "A mutation in one is compensated by a mutation in its partner", correct = true },
+  { text = "They share the same codon" },
+  { text = "They are always identical" },
+  { text = "Random chance only" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem does direct coupling analysis (DCA) solve?"
+explanation = "A global Potts model removes transitive correlations."
+options = [
+  { text = "Separating direct couplings from indirect (transitive) ones", correct = true },
+  { text = "Aligning DNA to protein" },
+  { text = "Measuring melting temperature" },
+  { text = "Counting chromosomes" },
+]
+
+[[lessons.quiz]]
+prompt = "Coevolution-based contact accuracy depends most on what?"
+explanation = "Deep, diverse MSAs give reliable couplings."
+options = [
+  { text = "The number of effective sequences per length (Neff/L)", correct = true },
+  { text = "The protein's color" },
+  { text = "The time of day" },
+  { text = "The font of the FASTA file" },
+]
+
+[[lessons]]
+title = "Contact and distance prediction"
+type = "text"
+duration = "11 min"
+body = "08-contact-and-distance-prediction.md"
+
+[[lessons]]
+title = "Quiz: Contact and distance prediction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is a contact map treated by deep networks like RaptorX-Contact?"
+explanation = "The residue-by-residue matrix is an image-like 2D input."
+options = [
+  { text = "Like an image processed by a residual/convolutional network", correct = true },
+  { text = "As a single number" },
+  { text = "As raw DNA" },
+  { text = "As a phylogenetic tree" },
+]
+
+[[lessons.quiz]]
+prompt = "What replaced binary contacts for more reliable folding?"
+explanation = "Distograms give richer geometric restraints."
+options = [
+  { text = "Predicted distance distributions (distograms)", correct = true },
+  { text = "Single melting temperatures" },
+  { text = "Codon tables" },
+  { text = "Random restraints" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does top-L precision matter more than recall for contacts?"
+explanation = "Most pairs are non-contacts, so the best pairs count most."
+options = [
+  { text = "True contacts are sparse; high-confidence top pairs drive folding", correct = true },
+  { text = "Recall is illegal" },
+  { text = "All pairs are contacts" },
+  { text = "Precision is unmeasurable" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A profile-HMM method gains sensitivity to remote homologs because:"
+explanation = "Profiles detect distant relatives a single sequence misses."
+options = [
+  { text = "Position-specific profiles capture conservation patterns", correct = true },
+  { text = "They ignore the sequence" },
+  { text = "They only use one sequence" },
+  { text = "They use random scores" },
+]
+
+[[lessons.quiz]]
+prompt = "Threading scores a query against folds using mainly:"
+explanation = "Statistical potentials measure environment fit."
+options = [
+  { text = "Knowledge-based statistical potentials", correct = true },
+  { text = "Gel electrophoresis" },
+  { text = "Codon optimization" },
+  { text = "Random numbers" },
+]
+
+[[lessons.quiz]]
+prompt = "PSIPRED improved secondary-structure prediction by using:"
+explanation = "Profile-based networks reached ~80% Q3."
+options = [
+  { text = "Evolutionary profiles plus a neural network", correct = true },
+  { text = "Only amino-acid propensities" },
+  { text = "X-ray data at runtime" },
+  { text = "No input at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Direct coupling analysis is built on which statistical model?"
+explanation = "The Potts model separates direct from indirect couplings."
+options = [
+  { text = "A maximum-entropy Potts model", correct = true },
+  { text = "Linear regression on mass" },
+  { text = "A decision tree of codons" },
+  { text = "A Markov chain of nucleotides only" },
+]
+
+[[lessons.quiz]]
+prompt = "The strongest predictor of coevolution-based contact accuracy is:"
+explanation = "Deeper MSAs yield more accurate couplings."
+options = [
+  { text = "Effective sequences per length (Neff/L)", correct = true },
+  { text = "Protein molecular weight" },
+  { text = "Number of cysteines" },
+  { text = "File size" },
+]
+
+[[lessons.quiz]]
+prompt = "Distograms improved over binary contact maps because they:"
+explanation = "Distance distributions constrain structure better than 0/1 contacts."
+options = [
+  { text = "Provide richer distance restraints for folding", correct = true },
+  { text = "Are smaller files" },
+  { text = "Ignore geometry" },
+  { text = "Remove the need for an MSA" },
+]

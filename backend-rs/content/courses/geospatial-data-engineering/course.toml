@@ -1,0 +1,467 @@
+title = "Geospatial Data Engineering & Platforms"
+description = "Building the platforms that serve geospatial data at scale - cloud-native formats, STAC and OGC APIs, distributed processing, and a FastAPI/PostGIS/object-storage backend architecture."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Who is this course aimed at?"
+explanation = "It is a platform-engineering course: the systems that serve data, not the analysis done on top."
+options = [
+  { text = "Analysts who only make maps in a desktop GIS" },
+  { text = "Engineers who build the platform underneath - storage, indexes, APIs and processing that serve spatial data at scale", correct = true },
+  { text = "Field surveyors collecting GNSS points" },
+  { text = "Cartographers designing print layouts" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the recurring principle the course emphasizes?"
+explanation = "Cloud-native, standards-based access plus data-local compute is the thread through every lesson."
+options = [
+  { text = "Always download the whole dataset before using it" },
+  { text = "Store everything in a single relational table" },
+  { text = "Keep data cloud-native and discoverable, and scale compute to the data rather than moving data to the compute", correct = true },
+  { text = "Avoid open standards to keep systems simple" },
+]
+
+[[lessons]]
+title = "Geospatial platform architecture"
+type = "text"
+duration = "10 min"
+body = "02-geospatial-platform-architecture.md"
+
+[[lessons]]
+title = "Quiz: Geospatial platform architecture"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a modern geospatial platform, what is usually the source of truth for bulk data?"
+explanation = "Object storage scales cheaply and serves byte ranges over HTTP, so it holds the bulk data; databases index and catalog it."
+options = [
+  { text = "A single large relational table" },
+  { text = "Durable object storage (S3, GCS, MinIO) holding COG, GeoParquet and Zarr, served in ranges over HTTP", correct = true },
+  { text = "The web browser's local cache" },
+  { text = "A desktop GIS project file" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the point of separating storage from compute?"
+explanation = "Stateless serving and processing read from a shared store, so you scale each layer on its own."
+options = [
+  { text = "It forces all data through one server" },
+  { text = "It makes the data harder to access" },
+  { text = "Data lives once in object storage while any number of stateless components read it on demand, so each layer scales independently", correct = true },
+  { text = "It removes the need for any API" },
+]
+
+[[lessons.quiz]]
+prompt = "Which layer makes the stored data discoverable without scanning every file?"
+explanation = "STAC describes what exists and PostGIS indexes it, so clients query metadata instead of reading files blindly."
+options = [
+  { text = "The client web map" },
+  { text = "The catalog and index layer - a STAC catalog plus a PostGIS spatial index", correct = true },
+  { text = "The object storage bucket alone" },
+  { text = "The Dockerfile" },
+]
+
+[[lessons]]
+title = "Cloud-optimized formats - COG, GeoParquet, Zarr"
+type = "text"
+duration = "11 min"
+body = "04-cloud-optimized-formats-cog-geoparquet-zarr.md"
+
+[[lessons]]
+title = "Quiz: Cloud-optimized formats - COG, GeoParquet, Zarr"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What makes a Cloud-Optimized GeoTIFF 'cloud-optimized'?"
+explanation = "Tiling plus overviews plus a front-loaded header means a reader fetches only the bytes it needs, no full download."
+options = [
+  { text = "It is stored only in the cloud, never locally" },
+  { text = "Internal tiling, embedded overviews and a header-first layout let a client read just the needed tiles via HTTP range requests", correct = true },
+  { text = "It uses a proprietary encryption scheme" },
+  { text = "It removes all georeferencing to shrink the file" },
+]
+
+[[lessons.quiz]]
+prompt = "Which format is the cloud-native choice for large vector datasets used in analytics?"
+explanation = "GeoParquet brings Parquet's columnar analytics strengths to vector geometries."
+options = [
+  { text = "A single Shapefile" },
+  { text = "A CSV of coordinates" },
+  { text = "GeoParquet - columnar, compressed and splittable, with a standard geometry column", correct = true },
+  { text = "A screenshot of the map" },
+]
+
+[[lessons.quiz]]
+prompt = "What kind of data is Zarr designed for?"
+explanation = "Zarr stores multidimensional arrays as independent chunks, ideal for data cubes over time."
+options = [
+  { text = "Single small photographs" },
+  { text = "Plain text documents" },
+  { text = "Chunked N-dimensional arrays - time-series and climate data cubes where each chunk is a separately readable object", correct = true },
+  { text = "Relational join tables only" },
+]
+
+[[lessons]]
+title = "STAC and OGC API standards"
+type = "text"
+duration = "11 min"
+body = "06-stac-and-ogc-api-standards.md"
+
+[[lessons]]
+title = "Quiz: STAC and OGC API standards"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a STAC Item represent?"
+explanation = "An Item is one scene: datetime, bounding box, and asset hrefs to the COG bands and metadata."
+options = [
+  { text = "An entire satellite mission" },
+  { text = "A single spatiotemporal asset (e.g. one scene) as a GeoJSON Feature with a datetime, bbox and links to its assets", correct = true },
+  { text = "A user account on the platform" },
+  { text = "A database connection string" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a client find scenes over Berlin from last week using STAC?"
+explanation = "The STAC API search endpoint queries the catalog by space, time and properties - no file scanning."
+options = [
+  { text = "It downloads every file and inspects each one" },
+  { text = "It calls the STAC API search with a bbox, a datetime range and property filters, and gets back matching items", correct = true },
+  { text = "It guesses the file names by convention" },
+  { text = "It emails the data provider" },
+]
+
+[[lessons.quiz]]
+prompt = "How do the OGC APIs relate to the older WMS/WFS/WMTS services?"
+explanation = "OGC API - Features, Tiles and Coverages are the RESTful, JSON successors to WFS, WMTS and WCS."
+options = [
+  { text = "They are unrelated binary protocols" },
+  { text = "They are the modern JSON and OpenAPI-based successors - Features replaces WFS, Tiles replaces WMTS", correct = true },
+  { text = "They replace STAC entirely" },
+  { text = "They only work with proprietary desktop clients" },
+]
+
+[[lessons]]
+title = "A FastAPI and PostGIS backend"
+type = "text"
+duration = "11 min"
+body = "08-a-fastapi-and-postgis-backend.md"
+
+[[lessons]]
+title = "Quiz: A FastAPI and PostGIS backend"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is a GiST index critical on a PostGIS geometry column?"
+explanation = "Index-aware spatial functions use the GiST index to shrink the candidate set before exact geometry math."
+options = [
+  { text = "It compresses the geometries to save disk" },
+  { text = "Without it, spatial queries scan the whole table; the GiST index lets ST_DWithin and ST_Intersects narrow candidates first", correct = true },
+  { text = "It converts geometries to images" },
+  { text = "It is required to store any geometry at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the SRID stored with a geometry tell the database?"
+explanation = "SRID identifies the coordinate reference system so transforms and distance math are correct."
+options = [
+  { text = "The file size of the geometry" },
+  { text = "The spatial reference / coordinate system it is in (e.g. 4326 for WGS84 lon/lat)", correct = true },
+  { text = "The color to draw it in" },
+  { text = "The user who created it" },
+]
+
+[[lessons.quiz]]
+prompt = "Where should the spatial computation (distance, clipping, GeoJSON conversion) happen?"
+explanation = "Let the database do the spatial work with ST_AsGeoJSON, ST_Transform and clipping; ship compact results."
+options = [
+  { text = "In the browser after downloading all rows" },
+  { text = "In PostGIS via ST_ functions - far faster than pulling raw geometries into Python", correct = true },
+  { text = "Nowhere; it is not needed" },
+  { text = "Only in a separate C++ microservice" },
+]
+
+[[lessons]]
+title = "Object storage and tiling services - MinIO, TiTiler"
+type = "text"
+duration = "11 min"
+body = "10-object-storage-and-tiling-services-minio-titiler.md"
+
+[[lessons]]
+title = "Quiz: Object storage and tiling services - MinIO, TiTiler"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is MinIO?"
+explanation = "MinIO exposes the S3 API, so S3 client code works unchanged against your own object storage."
+options = [
+  { text = "A desktop GIS application" },
+  { text = "A self-hosted, S3-compatible object store - the same API and SDKs as Amazon S3, run on your own hardware", correct = true },
+  { text = "A JavaScript mapping library" },
+  { text = "A coordinate reference system" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a dynamic tiler like TiTiler do?"
+explanation = "TiTiler renders tiles on demand straight from the COG, reading only the bytes each tile needs."
+options = [
+  { text = "Pre-renders every tile ahead of time and stores them all" },
+  { text = "Reads a COG from object storage and renders z/x/y tiles on request, applying rescaling, colormaps and band math on the fly", correct = true },
+  { text = "Converts vectors into a relational database" },
+  { text = "Signs the tiles cryptographically" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main trade-off of dynamic tiling versus pre-rendering?"
+explanation = "Dynamic = fresh and no storage of a pyramid, but you pay compute per request, so you cache in front."
+options = [
+  { text = "Dynamic tiling needs no compute at all" },
+  { text = "New data is instantly viewable with no pyramid to build, at the cost of compute per tile - mitigated by a CDN or tile cache", correct = true },
+  { text = "Pre-rendering is always instantly up to date" },
+  { text = "Dynamic tiling cannot use COG overviews" },
+]
+
+[[lessons]]
+title = "Distributed processing of imagery - Dask, Spark"
+type = "text"
+duration = "11 min"
+body = "12-distributed-processing-of-imagery-dask-spark.md"
+
+[[lessons]]
+title = "Quiz: Distributed processing of imagery - Dask, Spark"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does 'lazy' mean in a Dask geospatial workflow?"
+explanation = "Lazy evaluation records a graph of chunked operations and only runs it on compute, enabling parallel, out-of-core work."
+options = [
+  { text = "The code runs slowly on purpose" },
+  { text = "Operations build a task graph and nothing executes until you call compute; then chunks run in parallel across workers", correct = true },
+  { text = "The workers sleep between tasks" },
+  { text = "It skips reading the data entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does chunking imagery map so well onto COG?"
+explanation = "A chunk lines up with a COG tile, so a worker fetches just its bytes - compute goes to the data."
+options = [
+  { text = "COGs cannot be chunked at all" },
+  { text = "Chunks correspond to COG internal tiles, so each worker reads only the byte ranges for its chunk from object storage", correct = true },
+  { text = "Because COGs must be fully downloaded first" },
+  { text = "Because chunks are stored in the database" },
+]
+
+[[lessons.quiz]]
+prompt = "When would you reach for Spark with Sedona rather than Dask?"
+explanation = "Dask suits array/raster science in Python; Spark plus Sedona is built for huge distributed spatial joins."
+options = [
+  { text = "For a single small raster on a laptop" },
+  { text = "For massive vector and tabular spatial joins - e.g. joining billions of points against polygons on a JVM cluster", correct = true },
+  { text = "Only when there is no data at all" },
+  { text = "Never; Spark cannot do spatial work" },
+]
+
+[[lessons]]
+title = "Analytical databases for geospatial - DuckDB, ClickHouse"
+type = "text"
+duration = "10 min"
+body = "14-analytical-databases-for-geospatial-duckdb-clickhouse.md"
+
+[[lessons]]
+title = "Quiz: Analytical databases for geospatial - DuckDB, ClickHouse"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do columnar (OLAP) engines beat a row store for large aggregations?"
+explanation = "Column-oriented reads plus compression and vectorization make wide-table aggregates far faster than row-by-row scans."
+options = [
+  { text = "They store data as images" },
+  { text = "Analytical queries touch a few columns across many rows; a columnar store reads only those columns, compresses them tightly and vectorizes the scan", correct = true },
+  { text = "They keep all data in the client browser" },
+  { text = "They never use SQL" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes DuckDB convenient for geospatial analytics?"
+explanation = "DuckDB is 'SQLite for analytics': point SQL at GeoParquet in a bucket and aggregate, no import."
+options = [
+  { text = "It requires a large dedicated cluster to start" },
+  { text = "It is in-process with a spatial extension and can query GeoParquet directly from object storage - no server, no load step", correct = true },
+  { text = "It only reads Shapefiles" },
+  { text = "It cannot run SQL" },
+]
+
+[[lessons.quiz]]
+prompt = "Which engine fits trillions of rows with high ingest and real-time aggregations?"
+explanation = "ClickHouse scales across a cluster for sub-second aggregations over enormous, fast-growing tables."
+options = [
+  { text = "A single Shapefile" },
+  { text = "PostGIS as the only option" },
+  { text = "ClickHouse - a distributed columnar database with geo functions built for very large, high-ingest analytical workloads", correct = true },
+  { text = "A spreadsheet" },
+]
+
+[[lessons]]
+title = "Containerized deployment, CI/CD and monitoring"
+type = "text"
+duration = "11 min"
+body = "16-containerized-deployment-ci-cd-and-monitoring.md"
+
+[[lessons]]
+title = "Quiz: Containerized deployment, CI/CD and monitoring"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are containers especially valuable for geospatial services?"
+explanation = "The C spatial stack (GDAL/PROJ/GEOS) is hard to install consistently; a container pins it identically everywhere."
+options = [
+  { text = "They remove the need for any code" },
+  { text = "They package native dependencies like GDAL, PROJ and GEOS - painful to install by hand - so every environment runs the exact same stack", correct = true },
+  { text = "They convert rasters to vectors automatically" },
+  { text = "They eliminate the need for object storage" },
+]
+
+[[lessons.quiz]]
+prompt = "What data-aware checks belong in a geospatial CI/CD pipeline?"
+explanation = "Spatial pipelines validate STAC and COG outputs so bad data is caught before it ships."
+options = [
+  { text = "Only checking code style" },
+  { text = "Validating STAC items against the spec and confirming outputs are valid COGs, alongside the usual tests and image build", correct = true },
+  { text = "Deleting the test data" },
+  { text = "Rendering the whole tile pyramid every push" },
+]
+
+[[lessons.quiz]]
+prompt = "A sudden spike in object-storage GET count and bytes per tile most likely means what?"
+explanation = "More reads per tile points to a non-cloud-optimized raster; monitor storage reads to catch it."
+options = [
+  { text = "The CDN is working perfectly" },
+  { text = "A COG may have lost its overviews or internal tiling, so each tile now reads far more bytes", correct = true },
+  { text = "The database has too few rows" },
+  { text = "The map has stopped being used" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What is usually the source of truth for bulk data in a geospatial platform?"
+explanation = "Object storage scales cheaply and serves byte ranges; databases and catalogs index it."
+options = [
+  { text = "A desktop GIS project" },
+  { text = "Durable object storage holding cloud-optimized data (COG, GeoParquet, Zarr), served in ranges over HTTP", correct = true },
+  { text = "The web browser cache" },
+  { text = "A single spreadsheet" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes a Cloud-Optimized GeoTIFF readable in slices over HTTP?"
+explanation = "COG's layout lets a client fetch just the tiles and overview level it needs."
+options = [
+  { text = "It is encrypted" },
+  { text = "Internal tiling, embedded overviews and a header-first layout, read via HTTP range requests", correct = true },
+  { text = "It stores no metadata" },
+  { text = "It must be fully downloaded first" },
+]
+
+[[lessons.quiz]]
+prompt = "In STAC, what is an Item?"
+explanation = "An Item describes one scene and links to its COG assets; a STAC API search finds items by space, time and properties."
+options = [
+  { text = "A whole satellite constellation" },
+  { text = "A single spatiotemporal asset as a GeoJSON Feature with a datetime, bbox and asset links", correct = true },
+  { text = "A billing record" },
+  { text = "A tiling scheme" },
+]
+
+[[lessons.quiz]]
+prompt = "How do the OGC APIs relate to WMS/WFS/WMTS?"
+explanation = "OGC API - Features/Tiles/Coverages succeed WFS/WMTS/WCS with RESTful JSON."
+options = [
+  { text = "They are unrelated" },
+  { text = "They are the modern JSON and OpenAPI-based successors (Features, Tiles, Coverages)", correct = true },
+  { text = "They replace STAC" },
+  { text = "They only serve PDFs" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a GiST index essential in a PostGIS backend?"
+explanation = "Index-aware spatial predicates use the GiST index to shrink the candidate set before exact geometry math."
+options = [
+  { text = "It renders map tiles" },
+  { text = "It lets spatial functions like ST_DWithin narrow candidates instead of scanning the whole table", correct = true },
+  { text = "It compresses images" },
+  { text = "It stores the SRID" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a dynamic tiler such as TiTiler do?"
+explanation = "TiTiler renders tiles on demand from the COG, reading only the needed bytes; a CDN caches the output."
+options = [
+  { text = "Pre-builds and stores the whole tile pyramid" },
+  { text = "Reads a COG from object storage and renders z/x/y tiles on request with rescaling, colormaps and band math", correct = true },
+  { text = "Imports vectors into ClickHouse" },
+  { text = "Validates STAC items" },
+]
+
+[[lessons.quiz]]
+prompt = "What is 'lazy' evaluation in a Dask imagery workflow?"
+explanation = "A lazy graph of chunked ops runs in parallel across workers when you call compute - scaling compute to the data."
+options = [
+  { text = "The workers idle" },
+  { text = "Operations build a task graph and only execute on compute, running chunks in parallel next to the data", correct = true },
+  { text = "It skips reading data" },
+  { text = "It runs everything on one core" },
+]
+
+[[lessons.quiz]]
+prompt = "When is a columnar engine like DuckDB or ClickHouse the right choice?"
+explanation = "Columnar OLAP engines crush wide-table aggregates; PostGIS remains for transactional serving and geometry ops."
+options = [
+  { text = "For single-feature transactional serving" },
+  { text = "For large-scale aggregations over many rows, where reading only the needed columns and vectorizing wins", correct = true },
+  { text = "For storing the STAC catalog tree" },
+  { text = "For rendering PNG tiles" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool fits massive distributed vector spatial joins?"
+explanation = "Dask suits Python array/raster science; Spark plus Sedona handles huge distributed spatial joins."
+options = [
+  { text = "DuckDB in a browser" },
+  { text = "TiTiler" },
+  { text = "Apache Spark with Sedona - spatial types, joins and partitioning on a JVM cluster", correct = true },
+  { text = "A single Shapefile" },
+]
+
+[[lessons.quiz]]
+prompt = "A spike in object-storage GET count and bytes per rendered tile most likely indicates what?"
+explanation = "Monitoring storage reads per tile catches non-cloud-optimized rasters - a signal unique to geospatial platforms."
+options = [
+  { text = "The GiST index is too large" },
+  { text = "The SRID is missing" },
+  { text = "A raster lost its overviews or internal tiling, so it is no longer cloud-optimized and each tile reads far more bytes", correct = true },
+  { text = "The STAC catalog is empty" },
+]

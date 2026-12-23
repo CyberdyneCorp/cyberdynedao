@@ -1,0 +1,181 @@
+title = "SQL — Basics"
+description = "The language of relational databases: how tables model data, querying with SELECT, and inserting, updating and deleting rows. The foundation under PostgreSQL, MySQL, SQLite and more."
+level = "Beginner"
+
+[[lessons]]
+title = "Relational databases & SQL"
+type = "text"
+duration = "8 min"
+body = "00-relational-databases-sql.md"
+
+[[lessons]]
+title = "Quiz: Relational databases & SQL"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a relational database, how is data organized?"
+explanation = "A relational database stores data in tables with rows (records) and columns (fields), like a strict spreadsheet."
+options = [
+  { text = "As nested documents with flexible keys" },
+  { text = "In tables made of rows and columns, like a strict spreadsheet", correct = true },
+  { text = "As a single continuous stream of bytes" },
+  { text = "In a graph of nodes and edges" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a schema define for each table?"
+explanation = "A schema defines each table's columns and their types like INTEGER, TEXT, and DATE."
+options = [
+  { text = "The columns and their types such as INTEGER, TEXT, and DATE", correct = true },
+  { text = "The physical disk blocks where rows are stored" },
+  { text = "The network port the database listens on" },
+  { text = "The order in which rows must be inserted" },
+]
+
+[[lessons.quiz]]
+prompt = "What does it mean that SQL is declarative?"
+explanation = "SQL is declarative: you say what you want and the database's query planner figures out how to fetch it."
+options = [
+  { text = "You must specify the exact algorithm used to read rows" },
+  { text = "You say what you want, not how to fetch it, and the query planner decides how", correct = true },
+  { text = "Every statement must be written in lowercase" },
+  { text = "You can only declare tables, never query them" },
+]
+
+[[lessons]]
+title = "Querying with SELECT"
+type = "text"
+duration = "9 min"
+body = "02-querying-with-select.md"
+
+[[lessons]]
+title = "Quiz: Querying with SELECT"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which clause filters which rows a SELECT returns?"
+explanation = "WHERE filters rows; ORDER BY sorts and LIMIT caps the number of results."
+options = [
+  { text = "ORDER BY" },
+  { text = "LIMIT" },
+  { text = "WHERE", correct = true },
+  { text = "DISTINCT" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you correctly test for a missing value in SQL?"
+explanation = "You must use IS NULL rather than = NULL to test for a missing value."
+options = [
+  { text = "WHERE city = NULL" },
+  { text = "WHERE city IS NULL", correct = true },
+  { text = "WHERE city == NULL" },
+  { text = "WHERE city LIKE NULL" },
+]
+
+[[lessons.quiz]]
+prompt = "In a LIKE pattern such as 'A%', what does the % represent?"
+explanation = "In LIKE, % is the wildcard, so 'A%' matches any name starting with A."
+options = [
+  { text = "A single required character" },
+  { text = "A literal percent sign in the data" },
+  { text = "The wildcard matching any sequence of characters", correct = true },
+  { text = "A range between two values" },
+]
+
+[[lessons]]
+title = "Changing data & creating tables"
+type = "text"
+duration = "9 min"
+body = "04-changing-data-creating-tables.md"
+
+[[lessons]]
+title = "Quiz: Changing data & creating tables"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which statement adds a new row to a table?"
+explanation = "INSERT INTO ... VALUES adds a new row to a table."
+options = [
+  { text = "INSERT INTO", correct = true },
+  { text = "CREATE TABLE" },
+  { text = "UPDATE" },
+  { text = "SELECT" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should you always include a WHERE clause on UPDATE or DELETE?"
+explanation = "Without a WHERE clause, UPDATE and DELETE affect every row, the most common beginner accident."
+options = [
+  { text = "Otherwise the statement is rejected as a syntax error" },
+  { text = "Without it the statement changes or deletes every row in the table", correct = true },
+  { text = "WHERE is required to make the change permanent" },
+  { text = "It is the only way to sort the affected rows" },
+]
+
+[[lessons.quiz]]
+prompt = "Which constraint links one table to another?"
+explanation = "A FOREIGN KEY links tables together, while NOT NULL, UNIQUE, and DEFAULT just constrain a single column."
+options = [
+  { text = "NOT NULL" },
+  { text = "UNIQUE" },
+  { text = "DEFAULT" },
+  { text = "FOREIGN KEY", correct = true },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "What does SQL stand for?"
+explanation = "SQL stands for Structured Query Language, used to talk to relational databases."
+options = [
+  { text = "Sequential Query Logic" },
+  { text = "Structured Query Language", correct = true },
+  { text = "Standard Relational Query" },
+  { text = "Simple Query Layer" },
+]
+
+[[lessons.quiz]]
+prompt = "Which keyword caps the number of rows a query returns?"
+explanation = "LIMIT caps the results, after filtering with WHERE and sorting with ORDER BY."
+options = [
+  { text = "LIMIT", correct = true },
+  { text = "DISTINCT" },
+  { text = "BETWEEN" },
+  { text = "WHERE" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement removes rows from an existing table?"
+explanation = "DELETE FROM removes rows, and should include a WHERE to avoid deleting every row."
+options = [
+  { text = "DROP COLUMN" },
+  { text = "DELETE FROM", correct = true },
+  { text = "INSERT INTO" },
+  { text = "CREATE TABLE" },
+]
+
+[[lessons.quiz]]
+prompt = "In SQL, how are string literals written?"
+explanation = "Strings go in single quotes, as shown in WHERE city = 'London'."
+options = [
+  { text = "In double quotes" },
+  { text = "In single quotes", correct = true },
+  { text = "With no quotes at all" },
+  { text = "In backticks" },
+]
+
+[[lessons.quiz]]
+prompt = "What uniquely identifies each row in a well-designed table?"
+explanation = "Each row should have a unique primary key, often an id column."
+options = [
+  { text = "Its position in the file" },
+  { text = "A primary key, often an id column", correct = true },
+  { text = "The WHERE clause used to insert it" },
+  { text = "The DISTINCT keyword" },
+]

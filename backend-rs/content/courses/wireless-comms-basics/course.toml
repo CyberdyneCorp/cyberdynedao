@@ -1,0 +1,314 @@
+title = "Wireless & Mobile Communications — Basics"
+description = "How wireless works end to end: the radio channel and spectrum, how signals weaken with distance (path loss), the cellular concept that lets millions share the air, the link budget that decides whether a call connects, the 1G->5G story, and how users share the channel (FDMA/TDMA/CDMA/OFDMA). Interactive path-loss plots and cellular diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "The wireless channel & spectrum"
+type = "text"
+duration = "10 min"
+body = "00-the-wireless-channel-spectrum.md"
+
+[[lessons]]
+title = "Quiz: The wireless channel & spectrum"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does wavelength relate to carrier frequency?"
+explanation = "Wavelength = c / f, so higher frequencies have shorter wavelengths."
+options = [
+  { text = "Wavelength equals frequency divided by the speed of light" },
+  { text = "Wavelength equals the speed of light divided by the frequency", correct = true },
+  { text = "Wavelength equals frequency times the speed of light" },
+  { text = "Wavelength is independent of frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main trade-off of using high (mmWave) frequency bands?"
+explanation = "High bands give large bandwidth (fast data) but short range and poor wall penetration."
+options = [
+  { text = "They travel very far but carry little data" },
+  { text = "They offer huge bandwidth and high data rates but have short range and are blocked by walls", correct = true },
+  { text = "They penetrate walls best of all bands" },
+  { text = "They have unlimited range with low bandwidth" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the radio spectrum described as the scarce resource?"
+explanation = "Spectrum is finite, divided into bands, and shared among many users, making it the scarce resource."
+options = [
+  { text = "Because radios are expensive to build" },
+  { text = "Because frequencies are limited and must be split into licensed or unlicensed bands shared by many users", correct = true },
+  { text = "Because electromagnetic waves do not exist above 100 GHz" },
+  { text = "Because only one device can transmit on Earth at a time" },
+]
+
+[[lessons]]
+title = "Radio propagation & path loss"
+type = "text"
+duration = "11 min"
+body = "02-radio-propagation-path-loss.md"
+
+[[lessons]]
+title = "Quiz: Radio propagation & path loss"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In free space, how does received power change when distance doubles?"
+explanation = "Free-space power falls with the square of distance, so doubling distance gives a quarter of the power (-6 dB)."
+options = [
+  { text = "It halves (drops by 3 dB)" },
+  { text = "It falls to one quarter (drops by 6 dB)", correct = true },
+  { text = "It stays the same" },
+  { text = "It falls to one eighth (drops by 9 dB)" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a larger path-loss exponent n indicate?"
+explanation = "Power falls as d to the power -n, so a larger n means a steeper drop, typical of urban/indoor settings."
+options = [
+  { text = "Power falls more slowly with distance" },
+  { text = "Power falls more steeply with distance, as in dense urban areas", correct = true },
+  { text = "The carrier frequency is lower" },
+  { text = "There is no path loss at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do engineers express path loss in decibels?"
+explanation = "Decibels compress huge dynamic ranges and let gains and losses be added rather than multiplied."
+options = [
+  { text = "Because decibels make the numbers larger and more impressive" },
+  { text = "Because the values span huge ranges and dB turns multiplication of gains and losses into addition", correct = true },
+  { text = "Because decibels remove the dependence on frequency" },
+  { text = "Because power cannot be measured in watts wirelessly" },
+]
+
+[[lessons]]
+title = "The cellular concept"
+type = "text"
+duration = "11 min"
+body = "04-the-cellular-concept.md"
+
+[[lessons]]
+title = "Quiz: The cellular concept"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a frequency-reuse cluster?"
+explanation = "A cluster is a group of cells using all channels once; spectrum is reused every cluster."
+options = [
+  { text = "A single cell that uses every available frequency" },
+  { text = "A group of cells that together use all the channels once, after which the frequencies are reused", correct = true },
+  { text = "The set of all base stations in a country" },
+  { text = "A cell that never reuses any frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do dense cities use very small cells?"
+explanation = "Smaller cells let the same spectrum be reused more often, multiplying total capacity."
+options = [
+  { text = "Small cells need no base stations" },
+  { text = "Smaller cells reduce path loss to zero" },
+  { text = "More reuse of the spectrum across many small cells gives more total capacity", correct = true },
+  { text = "Small cells eliminate handover entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a handover (handoff)?"
+explanation = "Handover transfers an active call to a stronger base station as the user moves between cells."
+options = [
+  { text = "Permanently dropping a call when signal weakens" },
+  { text = "Transferring an active call to a new base station before the old link dies as the user moves", correct = true },
+  { text = "Splitting one cell into a cluster" },
+  { text = "Assigning a frequency to a new subscriber" },
+]
+
+[[lessons]]
+title = "Link budget & receiver sensitivity"
+type = "text"
+duration = "11 min"
+body = "06-link-budget-receiver-sensitivity.md"
+
+[[lessons]]
+title = "Quiz: Link budget & receiver sensitivity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a link budget compute?"
+explanation = "A link budget adds gains and subtracts losses to confirm the received power clears the sensitivity threshold."
+options = [
+  { text = "The monetary cost of a cellular subscription" },
+  { text = "The sum of all gains and losses between transmitter and receiver to check the signal arrives strong enough", correct = true },
+  { text = "The number of users a cell can hold" },
+  { text = "The wavelength of the carrier" },
+]
+
+[[lessons.quiz]]
+prompt = "What determines a receiver's sensitivity floor?"
+explanation = "Sensitivity is limited by the noise floor N = kTB + noise figure."
+options = [
+  { text = "The transmitter power alone" },
+  { text = "The carrier wavelength alone" },
+  { text = "Noise: the floor is set by kTB plus the receiver's noise figure", correct = true },
+  { text = "The number of cells in the cluster" },
+]
+
+[[lessons.quiz]]
+prompt = "According to Shannon, how does capacity grow as SNR increases?"
+explanation = "Shannon capacity is log2(1 + SNR), so it grows only logarithmically with SNR."
+options = [
+  { text = "Linearly without limit" },
+  { text = "It decreases with SNR" },
+  { text = "Only logarithmically, so each extra dB buys less", correct = true },
+  { text = "It is independent of SNR" },
+]
+
+[[lessons]]
+title = "From 1G to 5G: the cellular generations"
+type = "text"
+duration = "10 min"
+body = "08-from-1g-to-5g-the-cellular-generations.md"
+
+[[lessons]]
+title = "Quiz: From 1G to 5G: the cellular generations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What was the defining change from 1G to 2G?"
+explanation = "2G digitised voice, which brought encryption, error correction, SMS and a small data pipe."
+options = [
+  { text = "A move from digital to analog voice" },
+  { text = "A move from analog voice to digital voice, enabling encryption, error correction and SMS", correct = true },
+  { text = "The introduction of mmWave bands" },
+  { text = "The removal of all data services" },
+]
+
+[[lessons.quiz]]
+prompt = "Which generation is characterised as all-IP broadband using OFDMA and MIMO?"
+explanation = "4G/LTE is the all-IP broadband generation built on OFDMA and MIMO, with voice as data (VoLTE)."
+options = [
+  { text = "1G" },
+  { text = "2G" },
+  { text = "4G / LTE", correct = true },
+  { text = "0G" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the deeper pattern across the generations?"
+explanation = "The throughline is analog-to-digital: messages became bits protected by coding and recoverable from a noisy waveform."
+options = [
+  { text = "A move from digital bits back toward analog waveforms" },
+  { text = "A move from analog (the waveform is the message) to digital (bits protected by coding and recoverable from noise)", correct = true },
+  { text = "A reduction in data rates over time" },
+  { text = "Abandoning cells in favour of a single transmitter" },
+]
+
+[[lessons]]
+title = "Multiple access: FDMA, TDMA, CDMA, OFDMA"
+type = "text"
+duration = "11 min"
+body = "10-multiple-access-fdma-tdma-cdma-ofdma.md"
+
+[[lessons]]
+title = "Quiz: Multiple access: FDMA, TDMA, CDMA, OFDMA"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which resource does TDMA divide among users?"
+explanation = "TDMA gives users turns in time slots on a shared frequency."
+options = [
+  { text = "Frequency" },
+  { text = "Time slots", correct = true },
+  { text = "Spreading codes" },
+  { text = "Antennas" },
+]
+
+[[lessons.quiz]]
+prompt = "How does CDMA separate users?"
+explanation = "CDMA lets everyone transmit at once on the same frequency, separated by orthogonal spreading codes."
+options = [
+  { text = "By giving each a different frequency" },
+  { text = "By giving each a different time slot" },
+  { text = "By orthogonal spreading codes, while all share the same frequency and time", correct = true },
+  { text = "By assigning each a different antenna" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is OFDMA the modern multiple-access winner?"
+explanation = "OFDMA splits the band into many subcarriers and schedules them per user in frequency and time, the flexible modern choice."
+options = [
+  { text = "It divides only by frequency like FDMA" },
+  { text = "It assigns blocks of narrow subcarriers in both frequency and time, giving flexible, spectrally efficient scheduling", correct = true },
+  { text = "It requires no scheduling at all" },
+  { text = "It uses a single wide carrier per user" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A 2.4 GHz signal and a 600 MHz signal differ in wavelength because..."
+explanation = "Since wavelength = c/f, the higher 2.4 GHz frequency has the shorter wavelength."
+options = [
+  { text = "wavelength rises with frequency, so 2.4 GHz has the longer wavelength" },
+  { text = "wavelength is c/f, so the higher-frequency 2.4 GHz signal has the shorter wavelength", correct = true },
+  { text = "wavelength does not depend on frequency" },
+  { text = "both have exactly the same wavelength" },
+]
+
+[[lessons.quiz]]
+prompt = "In a dense urban area the path-loss exponent is about 3 to 4 rather than 2. This means..."
+explanation = "A higher exponent (3-4) means power falls faster than the free-space square law (n = 2)."
+options = [
+  { text = "power falls more slowly than in free space" },
+  { text = "power falls more steeply than the free-space square law", correct = true },
+  { text = "there is no path loss" },
+  { text = "the signal gains power with distance" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does splitting coverage into many small cells increase total capacity?"
+explanation = "More small cells means the spectrum is reused more times across non-interfering cells, multiplying capacity."
+options = [
+  { text = "Because each small cell needs less power and so carries more data" },
+  { text = "Because the spectrum can be reused in more cells that are far enough apart not to interfere", correct = true },
+  { text = "Because small cells remove the need for a link budget" },
+  { text = "Because handover is no longer required" },
+]
+
+[[lessons.quiz]]
+prompt = "If received power is -69 dBm and the noise floor is -94 dBm, the SNR is..."
+explanation = "SNR in dB is received power minus noise floor: -69 - (-94) = 25 dB."
+options = [
+  { text = "-163 dB" },
+  { text = "25 dB", correct = true },
+  { text = "163 dB" },
+  { text = "-25 dB" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement correctly orders the generations by their hallmark?"
+explanation = "The progression is analog voice (1G), digital voice (2G), mobile data (3G), all-IP broadband (4G), mmWave/massive MIMO (5G)."
+options = [
+  { text = "1G all-IP broadband, 4G analog voice, 5G digital voice" },
+  { text = "1G analog voice, 2G digital voice, 3G mobile data, 4G all-IP broadband, 5G mmWave/massive MIMO", correct = true },
+  { text = "2G mmWave, 3G analog voice, 5G SMS only" },
+  { text = "All generations used identical technology" },
+]
+
+[[lessons.quiz]]
+prompt = "Which multiple-access scheme assigns users blocks of subcarriers in both frequency and time?"
+explanation = "OFDMA schedules narrow-subcarrier blocks across both frequency and time, used in 4G/5G."
+options = [
+  { text = "FDMA" },
+  { text = "TDMA" },
+  { text = "CDMA" },
+  { text = "OFDMA", correct = true },
+]

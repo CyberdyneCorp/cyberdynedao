@@ -1,0 +1,110 @@
+title = "Computer Networking — Intermediate"
+description = "The transport and network layers in depth: TCP vs UDP and the three-way handshake, the Internet checksum, how routers find shortest paths, NAT and DHCP, and IPv6 — with runnable checksum and routing (Dijkstra) labs."
+level = "Intermediate"
+
+[[lessons]]
+title = "TCP vs UDP"
+type = "text"
+duration = "10 min"
+body = "00-tcp-vs-udp.md"
+
+[[lessons]]
+title = "TCP in depth: the handshake & reliability"
+type = "text"
+duration = "11 min"
+body = "01-tcp-in-depth-the-handshake-reliability.md"
+
+[[lessons]]
+title = "The Internet checksum"
+type = "code"
+duration = "12 min"
+body = "02-the-internet-checksum.md"
+
+[[lessons]]
+title = "Routing: how packets find a path"
+type = "text"
+duration = "10 min"
+body = "03-routing-how-packets-find-a-path.md"
+
+[[lessons]]
+title = "Shortest-path routing (Dijkstra)"
+type = "code"
+duration = "14 min"
+body = "04-shortest-path-routing-dijkstra.md"
+
+[[lessons]]
+title = "NAT, DHCP & getting online"
+type = "text"
+duration = "9 min"
+body = "05-nat-dhcp-getting-online.md"
+
+[[lessons]]
+title = "IPv6: why and how"
+type = "text"
+duration = "8 min"
+body = "06-ipv6-why-and-how.md"
+
+[[lessons]]
+title = "Quiz: Transport & Routing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When should you choose UDP over TCP?"
+explanation = "UDP trades reliability for speed/overhead; TCP is for correctness-critical, ordered data."
+options = [
+  { text = "When low latency matters more than guaranteed delivery (e.g. live video, gaming, DNS)", correct = true },
+  { text = "When you need guaranteed, ordered delivery" },
+  { text = "When transferring a critical file" },
+  { text = "Always — UDP is strictly better" },
+]
+
+[[lessons.quiz]]
+prompt = "What does TCP's 3-way handshake accomplish?"
+explanation = "SYN/SYN-ACK/ACK synchronises sequence numbers before any data flows."
+options = [
+  { text = "Both sides agree on initial sequence numbers and establish the connection (SYN, SYN-ACK, ACK)", correct = true },
+  { text = "It encrypts the connection" },
+  { text = "It assigns IP addresses" },
+  { text = "It compresses the data" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Internet checksum let the receiver do?"
+explanation = "The one's-complement sum detects bit errors; a flipped bit makes verification fail."
+options = [
+  { text = "Detect corruption — a clean message + checksum sums to all-ones", correct = true },
+  { text = "Decrypt the payload" },
+  { text = "Find the shortest route" },
+  { text = "Assign a port number" },
+]
+
+[[lessons.quiz]]
+prompt = "In a routing table, which route wins for a given destination?"
+explanation = "Longest-prefix match picks the most specific route (e.g. /24 over /8)."
+options = [
+  { text = "The longest (most specific) prefix match", correct = true },
+  { text = "The shortest prefix" },
+  { text = "The first one listed" },
+  { text = "A random one" },
+]
+
+[[lessons.quiz]]
+prompt = "What does NAT solve?"
+explanation = "NAT rewrites private addresses to a shared public IP+port, working around IPv4 scarcity."
+options = [
+  { text = "Letting many private-addressed devices share one public IPv4 address", correct = true },
+  { text = "Encrypting traffic" },
+  { text = "Resolving names to addresses" },
+  { text = "Finding shortest paths" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does IPv6 remove the need for NAT?"
+explanation = "With ~3.4×10^38 addresses, every device can be globally addressable — no sharing needed."
+options = [
+  { text = "Its 128-bit space gives every device a globally unique address", correct = true },
+  { text = "It encrypts every packet" },
+  { text = "It is faster than IPv4" },
+  { text = "It has no addresses at all" },
+]

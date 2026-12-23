@@ -1,0 +1,104 @@
+title = "State Estimation & Sensor Fusion — Basics"
+description = "Why we estimate hidden state from noisy, partial measurements: random variables and the Gaussian, least squares and weighted least squares, recursive estimation (the running weighted mean as a precursor to the Kalman filter), and the linear measurement model y = Hx + noise. With runnable Python labs, MATLAB equivalents, and an interactive Gaussian."
+level = "Beginner"
+
+[[lessons]]
+title = "Why estimate? Noise, uncertainty & partial observability"
+type = "text"
+duration = "10 min"
+body = "00-why-estimate-noise-uncertainty-partial-observability.md"
+
+[[lessons]]
+title = "Random variables & the Gaussian"
+type = "text"
+duration = "11 min"
+body = "01-random-variables-the-gaussian.md"
+
+[[lessons]]
+title = "Least squares & weighted least squares"
+type = "text"
+duration = "11 min"
+body = "02-least-squares-weighted-least-squares.md"
+
+[[lessons]]
+title = "Least-squares fit to noisy data"
+type = "code"
+duration = "13 min"
+body = "03-least-squares-fit-to-noisy-data.md"
+
+[[lessons]]
+title = "Recursive estimation & the measurement model"
+type = "text"
+duration = "11 min"
+body = "04-recursive-estimation-the-measurement-model.md"
+
+[[lessons]]
+title = "Recursive weighted mean (a scalar filter)"
+type = "code"
+duration = "13 min"
+body = "05-recursive-weighted-mean-a-scalar-filter.md"
+
+[[lessons]]
+title = "Quiz: Estimation Fundamentals"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why must we estimate state rather than read it directly?"
+explanation = "Noise, partial observability, and uncertainty force us to fuse measurements into a best guess plus a covariance; a reading is evidence, not the truth."
+options = [
+  { text = "Sensors are noisy, observe state only partially/indirectly, so the answer is a distribution (mean + uncertainty), not a single number", correct = true },
+  { text = "Sensors are always exact but slow" },
+  { text = "State is always directly measured" },
+  { text = "Estimation removes the need for sensors" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the Gaussian dominate estimation?"
+explanation = "Central Limit Theorem + closure under linear ops and multiplication (Bayes fusion) + only two parameters make Gaussians the workhorse of filtering."
+options = [
+  { text = "It's fully described by (mean, covariance), and is closed under linear maps, sums, and products — so beliefs stay Gaussian and fuse by precision", correct = true },
+  { text = "It is the only distribution that exists" },
+  { text = "It has infinite variance" },
+  { text = "It cannot be added to another Gaussian" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the least-squares solution x̂ = (HᵀH)⁻¹Hᵀz do?"
+explanation = "LS solves the over-determined normal equations; WLS weights each row by 1/σ² (precision), which is optimal for zero-mean Gaussian noise."
+options = [
+  { text = "Minimises the sum of squared residuals ‖z − Hx‖² — projecting z onto H's column space; with Gaussian noise it equals the maximum-likelihood estimate", correct = true },
+  { text = "Maximises the residual error" },
+  { text = "Requires exactly as many equations as unknowns" },
+  { text = "Ignores the measurements entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "In weighted least squares / fusion, how should each measurement be weighted?"
+explanation = "Precision-weighting (1/σ²) lets a clean sensor dominate a noisy one; the fused precision is the SUM of precisions, so fusion always sharpens the estimate."
+options = [
+  { text = "By its precision, the inverse of its noise variance (1/σ²) — more certain measurements count more", correct = true },
+  { text = "Equally, regardless of noise" },
+  { text = "By its variance σ² directly" },
+  { text = "By how recent it is only" },
+]
+
+[[lessons.quiz]]
+prompt = "The recursive update x̂ₙ = x̂ₙ₋₁ + Kₙ(zₙ − x̂ₙ₋₁) — what is the bracketed term and what does Kₙ do?"
+explanation = "estimate += gain × innovation is the shape of every filter; for a running mean Kₙ = 1/n shrinks as evidence accumulates — a scalar Kalman filter."
+options = [
+  { text = "The bracket is the innovation (measurement minus prediction); the gain Kₙ sets how much that surprise moves the estimate, shrinking as confidence grows", correct = true },
+  { text = "The bracket is the transmit power; Kₙ is the frequency" },
+  { text = "The bracket is always zero" },
+  { text = "Kₙ grows without bound over time" },
+]
+
+[[lessons.quiz]]
+prompt = "In the measurement model z = Hx + v, what do H and R represent?"
+explanation = "H = [1 0] sees position but not velocity (partial observability); a large R yields a small gain so the filter trusts its prediction over the sensor."
+options = [
+  { text = "H maps hidden state into the measurement (encoding partial observability); R is the measurement-noise covariance (how much to distrust the sensor)", correct = true },
+  { text = "H is the state and R is the time step" },
+  { text = "H is noise and R is the true state" },
+  { text = "Both are always the identity" },
+]

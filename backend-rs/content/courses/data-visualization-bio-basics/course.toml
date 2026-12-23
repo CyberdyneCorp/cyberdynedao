@@ -1,0 +1,273 @@
+title = "Scientific Data Visualization — Basics"
+description = "Build the foundations: why we visualise data, the grammar that turns variables into marks and channels, the perceptual ranking of visual encodings, principled use of colour, and chart-type selection. The intuition every figure in a paper or dashboard rests on, with interactive curves and pipeline diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "Why visualise data"
+type = "text"
+duration = "10 min"
+body = "00-why-visualise-data.md"
+
+[[lessons]]
+title = "Quiz: Why visualise data"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Anscombe's quartet demonstrate?"
+explanation = "Anscombe built four datasets with matching mean, variance, correlation and regression line that look completely different graphed."
+options = [
+  { text = "Datasets with identical summary statistics can look totally different when plotted", correct = true },
+  { text = "Larger samples always have smaller variance" },
+  { text = "Correlation always implies causation" },
+  { text = "Pie charts outperform bar charts" },
+]
+
+[[lessons.quiz]]
+prompt = "Exploratory versus explanatory graphics differ mainly in:"
+explanation = "Exploratory graphics are fast and for the analyst; explanatory graphics are polished for a reader."
+options = [
+  { text = "Audience and purpose: finding patterns vs communicating one message", correct = true },
+  { text = "The programming language used" },
+  { text = "Whether they use colour" },
+  { text = "The file format they are saved in" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a core rule of a good figure?"
+explanation = "Good figures show the data, reduce chartjunk and make the intended comparison effortless."
+options = [
+  { text = "Make comparison easy and minimise non-data ink", correct = true },
+  { text = "Maximise decorative 3-D effects" },
+  { text = "Use as many colours as possible" },
+  { text = "Always use a pie chart" },
+]
+
+[[lessons]]
+title = "The grammar of graphics"
+type = "text"
+duration = "11 min"
+body = "02-the-grammar-of-graphics.md"
+
+[[lessons]]
+title = "Quiz: The grammar of graphics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the grammar of graphics, a chart is built from:"
+explanation = "Wilkinson's grammar decomposes charts into orthogonal layers rather than naming types."
+options = [
+  { text = "Composable layers: data, aesthetic mapping, scale, geometry, facet", correct = true },
+  { text = "A fixed menu of named chart types" },
+  { text = "Only colours and fonts" },
+  { text = "A single immutable template" },
+]
+
+[[lessons.quiz]]
+prompt = "An aesthetic mapping specifies:"
+explanation = "Mappings bind data columns to visual channels through scales."
+options = [
+  { text = "Which data column drives x, y, colour, size or shape", correct = true },
+  { text = "The page margins" },
+  { text = "The export resolution" },
+  { text = "The random seed" },
+]
+
+[[lessons.quiz]]
+prompt = "Which library implements the grammar of graphics?"
+explanation = "ggplot2, Vega-Lite and plotnine are direct implementations of the grammar."
+options = [
+  { text = "ggplot2 / Vega-Lite / plotnine", correct = true },
+  { text = "NumPy" },
+  { text = "Pandas only" },
+  { text = "OpenSSL" },
+]
+
+[[lessons]]
+title = "Perceptual encoding & channels"
+type = "text"
+duration = "12 min"
+body = "04-perceptual-encoding-channels.md"
+
+[[lessons]]
+title = "Quiz: Perceptual encoding & channels"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "By Cleveland & McGill, the most accurately perceived channel is:"
+explanation = "Position on aligned scales tops the ranking; area and colour are far less accurate."
+options = [
+  { text = "Position on a common scale", correct = true },
+  { text = "Area" },
+  { text = "Colour saturation" },
+  { text = "Angle" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a dot plot or bar chart usually beat a pie chart?"
+explanation = "Pies force angle and area comparisons, which sit low on the perceptual ranking."
+options = [
+  { text = "It uses high-accuracy length and position instead of angle and area", correct = true },
+  { text = "It always uses fewer colours" },
+  { text = "Pie charts cannot show categories" },
+  { text = "Bars are required by journals" },
+]
+
+[[lessons.quiz]]
+prompt = "Stevens' power law with exponent below 1 for area implies:"
+explanation = "With a<1, doubling the data value produces less than a doubling in perceived area."
+options = [
+  { text = "Large areas are systematically underestimated", correct = true },
+  { text = "Areas are perceived perfectly" },
+  { text = "Small areas look larger than they are" },
+  { text = "Colour is the best channel" },
+]
+
+[[lessons]]
+title = "Colour done right"
+type = "text"
+duration = "12 min"
+body = "06-colour-done-right.md"
+
+[[lessons]]
+title = "Quiz: Colour done right"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Log fold-change centred on zero is best shown with which palette?"
+explanation = "Diverging palettes have a neutral midpoint, ideal for data with a meaningful centre."
+options = [
+  { text = "Diverging", correct = true },
+  { text = "Sequential" },
+  { text = "Qualitative" },
+  { text = "Rainbow / jet" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the rainbow (jet) colormap discouraged?"
+explanation = "Jet introduces false boundaries, has uneven perceived steps and is hard for red-green deficiency."
+options = [
+  { text = "It is not perceptually uniform and fails for colour-blind readers", correct = true },
+  { text = "It is too dark to print" },
+  { text = "It uses too few colours" },
+  { text = "It only works for categorical data" },
+]
+
+[[lessons.quiz]]
+prompt = "An unordered set of cell types should use a:"
+explanation = "Qualitative palettes use distinct hues of similar lightness for categories with no order."
+options = [
+  { text = "Qualitative palette", correct = true },
+  { text = "Sequential palette" },
+  { text = "Diverging palette" },
+  { text = "Single-hue gradient" },
+]
+
+[[lessons]]
+title = "Choosing the right chart"
+type = "text"
+duration = "11 min"
+body = "08-choosing-the-right-chart.md"
+
+[[lessons]]
+title = "Quiz: Choosing the right chart"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "To show the relationship between two numeric variables, use a:"
+explanation = "Scatter plots map two numerics to x and y; add a smoother for the trend."
+options = [
+  { text = "Scatter plot", correct = true },
+  { text = "Pie chart" },
+  { text = "Single bar" },
+  { text = "Word cloud" },
+]
+
+[[lessons.quiz]]
+prompt = "A lie factor near 1 means:"
+explanation = "Lie factor is the ratio of visual change to data change; ~1 is honest."
+options = [
+  { text = "The visual effect matches the size of the data effect", correct = true },
+  { text = "The chart is in greyscale" },
+  { text = "The axis is logarithmic" },
+  { text = "There are exactly two series" },
+]
+
+[[lessons.quiz]]
+prompt = "Which axis must start at zero?"
+explanation = "Bars encode magnitude via length, so truncating the axis distorts; line charts encode slope and need not start at zero."
+options = [
+  { text = "A bar chart axis (bars encode length)", correct = true },
+  { text = "Every line chart axis" },
+  { text = "A log axis" },
+  { text = "A time axis" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The data-ink ratio principle says to:"
+explanation = "Tufte's data-ink ratio favours stripping non-data ink."
+options = [
+  { text = "Maximise the fraction of ink that encodes data and erase chartjunk", correct = true },
+  { text = "Use as much decoration as possible" },
+  { text = "Always add a 3-D effect" },
+  { text = "Print in colour only" },
+]
+
+[[lessons.quiz]]
+prompt = "Which channel should carry the quantity you most want compared?"
+explanation = "Position on a common scale is the highest-accuracy channel."
+options = [
+  { text = "Position", correct = true },
+  { text = "Colour hue" },
+  { text = "Area" },
+  { text = "Texture" },
+]
+
+[[lessons.quiz]]
+prompt = "Gene expression from low to high is best encoded with a:"
+explanation = "Ordered magnitude with no meaningful centre calls for a perceptually-uniform sequential map."
+options = [
+  { text = "Sequential palette such as viridis", correct = true },
+  { text = "Qualitative palette" },
+  { text = "Diverging palette" },
+  { text = "Rainbow palette" },
+]
+
+[[lessons.quiz]]
+prompt = "A histogram answers questions about:"
+explanation = "Histograms (and densities) show how one variable is distributed."
+options = [
+  { text = "The distribution of a single variable", correct = true },
+  { text = "Change over time only" },
+  { text = "Part-to-whole composition" },
+  { text = "Network connectivity" },
+]
+
+[[lessons.quiz]]
+prompt = "Encoding information by hue alone is risky because:"
+explanation = "Always pair hue with shape, position or labels for accessibility."
+options = [
+  { text = "Colour-blind readers may not distinguish the categories", correct = true },
+  { text = "Hue is the most accurate channel" },
+  { text = "It saves ink" },
+  { text = "It is required by the grammar of graphics" },
+]
+
+[[lessons.quiz]]
+prompt = "Exploratory graphics are characterised by being:"
+explanation = "They are working tools for the analyst, unlike polished explanatory figures."
+options = [
+  { text = "Fast, disposable and aimed at finding patterns", correct = true },
+  { text = "Highly polished for publication" },
+  { text = "Always interactive" },
+  { text = "Never made by the analyst" },
+]

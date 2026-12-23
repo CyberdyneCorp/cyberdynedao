@@ -1,0 +1,304 @@
+title = "Semiconductor Device Physics -- Basics"
+description = "The physics under every chip: crystal structure and energy bands, intrinsic and extrinsic (doped) semiconductors and the Fermi level, carrier transport by drift and diffusion, generation/recombination and the continuity equation, and the PN junction at equilibrium -- with side-by-side MATLAB and Python, interactive plots, and a runnable carrier-concentration lab."
+level = "Beginner"
+
+[[lessons]]
+title = "Crystal structure & energy bands"
+type = "text"
+duration = "11 min"
+body = "00-crystal-structure-energy-bands.md"
+
+[[lessons]]
+title = "Quiz: Crystal structure & energy bands"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a semiconductor at absolute zero, what separates the valence band from the conduction band?"
+explanation = "The valence and conduction bands are separated by the forbidden bandgap Eg; an electron must gain at least Eg to cross it."
+options = [
+  { text = "An overlap of the two bands" },
+  { text = "The forbidden bandgap Eg", correct = true },
+  { text = "A region full of free electrons" },
+  { text = "The Fermi-Dirac distribution" },
+]
+
+[[lessons.quiz]]
+prompt = "What roughly is the bandgap of silicon at room temperature?"
+explanation = "Silicon has a bandgap of roughly 1.12 eV; GaAs is about 1.42 eV and SiO2 (an insulator) is about 9 eV."
+options = [
+  { text = "about 0 eV (bands overlap)" },
+  { text = "about 1.1 eV", correct = true },
+  { text = "about 1.42 eV" },
+  { text = "about 9 eV" },
+]
+
+[[lessons.quiz]]
+prompt = "When an electron is excited across the gap, what is left behind in the valence band?"
+explanation = "Exciting an electron leaves an empty bond, a hole, which behaves like a mobile positive charge; both electrons and holes carry current."
+options = [
+  { text = "A hole that behaves like a mobile positive charge", correct = true },
+  { text = "A second free electron" },
+  { text = "An ionised donor atom" },
+  { text = "Nothing, the bond stays full" },
+]
+
+[[lessons]]
+title = "Intrinsic & extrinsic semiconductors"
+type = "text"
+duration = "12 min"
+body = "02-intrinsic-extrinsic-semiconductors.md"
+
+[[lessons]]
+title = "Quiz: Intrinsic & extrinsic semiconductors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Doping silicon with phosphorus or arsenic (group V) produces what kind of material?"
+explanation = "Group V donors add spare electrons, making n-type material whose majority carriers are electrons (n is about equal to Nd)."
+options = [
+  { text = "p-type, with holes as majority carriers" },
+  { text = "n-type, with electrons as majority carriers", correct = true },
+  { text = "intrinsic material with ni unchanged" },
+  { text = "an insulator" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the law of mass action state for a semiconductor in thermal equilibrium?"
+explanation = "In equilibrium n*p = ni^2, fixed by the material and temperature; doping one carrier up drives the other down."
+options = [
+  { text = "n + p = ni" },
+  { text = "n * p = ni^2", correct = true },
+  { text = "n = p at all doping levels" },
+  { text = "n * p depends only on the doping" },
+]
+
+[[lessons.quiz]]
+prompt = "How does doping a sample n-type move the Fermi level EF?"
+explanation = "For n-type material EF rises toward the conduction band; for p-type it falls toward the valence band."
+options = [
+  { text = "It rises toward the conduction band", correct = true },
+  { text = "It falls toward the valence band" },
+  { text = "It stays pinned at mid-gap" },
+  { text = "It moves out of the bandgap entirely" },
+]
+
+[[lessons]]
+title = "Carrier transport: drift, diffusion & mobility"
+type = "text"
+duration = "12 min"
+body = "04-carrier-transport-drift-diffusion-mobility.md"
+
+[[lessons]]
+title = "Quiz: Carrier transport: drift, diffusion & mobility"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Drift velocity relates to the applied electric field by which expression?"
+explanation = "Under an applied field carriers reach an average drift velocity vd = mu * E, where mu is the mobility."
+options = [
+  { text = "vd = mu * E", correct = true },
+  { text = "vd = D * dn/dx" },
+  { text = "vd = q * n * mu" },
+  { text = "vd = E / mu" },
+]
+
+[[lessons.quiz]]
+prompt = "The Einstein relation ties the diffusion coefficient to the mobility as D/mu equals what?"
+explanation = "The Einstein relation gives D/mu = kT/q = VT, about 0.0259 V at 300 K."
+options = [
+  { text = "q / kT" },
+  { text = "kT / q, the thermal voltage VT (about 0.0259 V at 300 K)", correct = true },
+  { text = "the mobility squared" },
+  { text = "the conductivity sigma" },
+]
+
+[[lessons.quiz]]
+prompt = "Which carriers are nimbler in silicon according to the lesson?"
+explanation = "Electrons are nimbler than holes in silicon, with mu_n about 1350 versus mu_p about 480 cm^2/V.s."
+options = [
+  { text = "Electrons (mu_n about 1350) over holes (mu_p about 480)", correct = true },
+  { text = "Holes (mu_p about 1350) over electrons (mu_p about 480)" },
+  { text = "Both have equal mobility" },
+  { text = "Neither moves; only diffusion occurs" },
+]
+
+[[lessons]]
+title = "Generation, recombination & the continuity equation"
+type = "text"
+duration = "12 min"
+body = "06-generation-recombination-the-continuity-equation.md"
+
+[[lessons]]
+title = "Quiz: Generation, recombination & the continuity equation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "After excess carriers are injected and left alone, how do they return to equilibrium?"
+explanation = "Excess carriers decay exponentially back to equilibrium with the minority-carrier lifetime tau: Dn(t) = Dn0 exp(-t/tau)."
+options = [
+  { text = "Linearly with time" },
+  { text = "Exponentially, as exp(-t/tau) with lifetime tau", correct = true },
+  { text = "Instantly" },
+  { text = "They never decay" },
+]
+
+[[lessons.quiz]]
+prompt = "The diffusion length L is related to the diffusion coefficient D and lifetime tau by which expression?"
+explanation = "A carrier diffuses an average diffusion length L = sqrt(D*tau) before it recombines."
+options = [
+  { text = "L = D * tau" },
+  { text = "L = sqrt(D * tau)", correct = true },
+  { text = "L = D / tau" },
+  { text = "L = tau / D" },
+]
+
+[[lessons.quiz]]
+prompt = "In a fast switching diode, what lifetime tau is desired and why?"
+explanation = "Fast switching diodes want short tau so stored charge clears quickly (reverse recovery); long tau is wanted in solar cells."
+options = [
+  { text = "Short tau, so stored charge clears quickly for reverse recovery", correct = true },
+  { text = "Long tau, so carriers reach the junction before recombining" },
+  { text = "Long tau, to maximise radiative emission" },
+  { text = "tau is irrelevant to switching speed" },
+]
+
+[[lessons]]
+title = "The PN junction at equilibrium"
+type = "text"
+duration = "12 min"
+body = "08-the-pn-junction-at-equilibrium.md"
+
+[[lessons]]
+title = "Quiz: The PN junction at equilibrium"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the depletion region of a PN junction at equilibrium?"
+explanation = "The depletion (space-charge) region is swept clean of mobile carriers, leaving exposed ionised donors and acceptors that set up the built-in field."
+options = [
+  { text = "A region swept clean of mobile carriers, exposing ionised dopant charge", correct = true },
+  { text = "A region crowded with both electrons and holes" },
+  { text = "A metal contact between the two sides" },
+  { text = "The region where the Fermi level is steepest" },
+]
+
+[[lessons.quiz]]
+prompt = "At equilibrium, what condition defines the standoff across the junction?"
+explanation = "Equilibrium is the standoff where drift exactly cancels diffusion and the Fermi level is flat across the device."
+options = [
+  { text = "Drift exactly cancels diffusion, and the Fermi level is flat", correct = true },
+  { text = "Diffusion stops completely and drift drives all current" },
+  { text = "The bands are flat across the whole device" },
+  { text = "The built-in potential is zero" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to the depletion width W when the junction is reverse-biased?"
+explanation = "Reverse bias adds to the built-in voltage and widens W; forward bias shrinks it. The voltage-dependent width acts like a capacitor."
+options = [
+  { text = "It widens", correct = true },
+  { text = "It shrinks" },
+  { text = "It stays fixed" },
+  { text = "It disappears entirely" },
+]
+
+[[lessons]]
+title = "Lab: carrier concentration & Fermi-Dirac vs temperature"
+type = "code"
+duration = "13 min"
+body = "10-lab-carrier-concentration-fermi-dirac-vs-temperature.md"
+
+[[lessons]]
+title = "Quiz: Lab: carrier concentration & Fermi-Dirac vs temperature"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how is the intrinsic carrier concentration ni computed as a function of temperature?"
+explanation = "The lab computes ni = sqrt(Nc_T * Nv_T) * exp(-Eg/(2*kT)), with the effective DOS scaling as T^1.5."
+options = [
+  { text = "ni = sqrt(Nc_T * Nv_T) * exp(-Eg/(2*kT))", correct = true },
+  { text = "ni = Nc * Nv * exp(-Eg/kT)" },
+  { text = "ni = Nd + Na" },
+  { text = "ni = 1 / (1 + exp(E/kT))" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Fermi-Dirac occupation f(E) equal in the lab code?"
+explanation = "The lab uses the Fermi-Dirac distribution f(E) = 1 / (1 + exp(E/(kB*Tx))), with E measured from the Fermi level."
+options = [
+  { text = "1 / (1 + exp(E/(kB*T)))", correct = true },
+  { text = "exp(-E/(kB*T))" },
+  { text = "sqrt(Nc*Nv)" },
+  { text = "E / (kB*T)" },
+]
+
+[[lessons.quiz]]
+prompt = "One try-it-yourself suggestion raises Eg to 3.26 (SiC). What does the lab note happens to ni?"
+explanation = "Raising Eg to 3.26 eV (SiC) makes ni plummet, which is why wide-bandgap parts handle heat better."
+options = [
+  { text = "ni plummets, which is why wide-bandgap parts handle heat", correct = true },
+  { text = "ni rises sharply with the larger gap" },
+  { text = "ni is unchanged by the bandgap" },
+  { text = "ni becomes negative" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which material classification matches a bandgap of about 9 eV at room temperature?"
+explanation = "A bandgap of about 9 eV, as in SiO2, means essentially no free carriers, making it an insulator."
+options = [
+  { text = "Conductor (metal)" },
+  { text = "Semiconductor (Si)" },
+  { text = "Insulator such as SiO2", correct = true },
+  { text = "Intrinsic GaAs" },
+]
+
+[[lessons.quiz]]
+prompt = "A silicon sample is doped n-type with Nd = 1e17 (ni = 1e10). What is the minority hole concentration?"
+explanation = "By mass action p = ni^2/Nd = (1e10)^2 / 1e17 = 1e3 cm^-3, the minority hole concentration."
+options = [
+  { text = "about 1e17 cm^-3" },
+  { text = "about 1e3 cm^-3", correct = true },
+  { text = "about 1e10 cm^-3" },
+  { text = "about 1e20 cm^-3" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pair correctly names the two carrier transport mechanisms?"
+explanation = "Every device current is drift (carriers pushed by a field) and/or diffusion (carriers spreading down a concentration gradient)."
+options = [
+  { text = "Drift (driven by a field) and diffusion (down a gradient)", correct = true },
+  { text = "Generation and recombination" },
+  { text = "Accumulation and inversion" },
+  { text = "Avalanche and tunneling" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the built-in potential Vbi of a PN junction depend on?"
+explanation = "Vbi = (kT/q) ln(Na*Nd/ni^2); for typical silicon doping it is about 0.6 to 0.8 V and grows only logarithmically with doping."
+options = [
+  { text = "The doping levels Na and Nd and ni, via Vbi = (kT/q) ln(Na*Nd/ni^2)", correct = true },
+  { text = "Only the applied reverse bias" },
+  { text = "The mobility of electrons alone" },
+  { text = "The minority-carrier lifetime tau" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the minority-carrier lifetime tau important for a solar cell or photodiode?"
+explanation = "For photodiodes and solar cells you want long tau and diffusion length L so generated carriers reach the junction before recombining."
+options = [
+  { text = "A long tau and L let photogenerated carriers reach the junction before recombining", correct = true },
+  { text = "A short tau maximises the collected photocurrent" },
+  { text = "tau sets the bandgap and therefore the colour" },
+  { text = "tau determines the dopant type" },
+]

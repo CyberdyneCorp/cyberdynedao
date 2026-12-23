@@ -1,0 +1,314 @@
+title = "Smart Grid, HVDC & Power Quality — Advanced"
+description = "Bulk power-electronic transmission and grid intelligence: HVDC (LCC vs VSC) and multi-terminal DC grids, HVDC control, wide-area monitoring with PMUs and synchrophasors, renewable integration and grid inertia, demand-side management, markets and DERMS, and a full smart-grid / power-quality case study. With HVDC and WAMS diagrams and interactive plots."
+level = "Advanced"
+
+[[lessons]]
+title = "HVDC transmission: LCC vs VSC"
+type = "text"
+duration = "12 min"
+body = "00-hvdc-transmission-lcc-vs-vsc.md"
+
+[[lessons]]
+title = "Quiz: HVDC transmission: LCC vs VSC"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "HVDC transmits power as:"
+explanation = "AC-DC-AC with converters."
+options = [
+  { text = "direct current via converter stations", correct = true },
+  { text = "AC only" },
+  { text = "mechanical energy" },
+  { text = "light only" },
+]
+
+[[lessons.quiz]]
+prompt = "LCC HVDC uses:"
+explanation = "Line-commutated converters use thyristors."
+options = [
+  { text = "thyristors (line-commutated)", correct = true },
+  { text = "IGBTs only" },
+  { text = "no semiconductors" },
+  { text = "mechanical switches" },
+]
+
+[[lessons.quiz]]
+prompt = "VSC HVDC advantages include:"
+explanation = "Voltage-source converters are more flexible."
+options = [
+  { text = "independent P/Q control and black-start capability", correct = true },
+  { text = "needing a strong AC grid only" },
+  { text = "no control" },
+  { text = "higher losses always" },
+]
+
+[[lessons]]
+title = "HVDC control & multi-terminal grids"
+type = "text"
+duration = "12 min"
+body = "02-hvdc-control-multi-terminal-grids.md"
+
+[[lessons]]
+title = "Quiz: HVDC control & multi-terminal grids"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In an HVDC link, power flow is set by controlling:"
+explanation = "Converters regulate DC voltage/current."
+options = [
+  { text = "the converter firing/modulation", correct = true },
+  { text = "cable color" },
+  { text = "ambient temperature" },
+  { text = "the paint" },
+]
+
+[[lessons.quiz]]
+prompt = "A multi-terminal HVDC grid requires:"
+explanation = "DC grids need fast DC protection."
+options = [
+  { text = "coordinated control and DC breakers", correct = true },
+  { text = "no control" },
+  { text = "AC breakers only" },
+  { text = "a single terminal" },
+]
+
+[[lessons.quiz]]
+prompt = "A challenge unique to DC grids is:"
+explanation = "DC has no current zero to ease breaking."
+options = [
+  { text = "interrupting DC fault current (no natural zero crossing)", correct = true },
+  { text = "too many zero crossings" },
+  { text = "no faults" },
+  { text = "low voltage only" },
+]
+
+[[lessons]]
+title = "Wide-area monitoring: PMUs, synchrophasors & WAMS"
+type = "text"
+duration = "12 min"
+body = "04-wide-area-monitoring-pmus-synchrophasors-wams.md"
+
+[[lessons]]
+title = "Quiz: Wide-area monitoring: PMUs, synchrophasors & WAMS"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A PMU measures:"
+explanation = "Phasor Measurement Unit with GPS time."
+options = [
+  { text = "time-synchronized voltage/current phasors", correct = true },
+  { text = "only energy" },
+  { text = "temperature" },
+  { text = "paint" },
+]
+
+[[lessons.quiz]]
+prompt = "Synchrophasors are synchronized using:"
+explanation = "Common time enables wide-area comparison."
+options = [
+  { text = "GPS time reference", correct = true },
+  { text = "local clocks only" },
+  { text = "no time base" },
+  { text = "manual stopwatches" },
+]
+
+[[lessons.quiz]]
+prompt = "WAMS enables:"
+explanation = "Detects oscillations/instability across the grid."
+options = [
+  { text = "real-time wide-area situational awareness", correct = true },
+  { text = "billing only" },
+  { text = "painting" },
+  { text = "HR" },
+]
+
+[[lessons]]
+title = "Renewable integration & grid stability"
+type = "text"
+duration = "12 min"
+body = "06-renewable-integration-grid-stability.md"
+
+[[lessons]]
+title = "Quiz: Renewable integration & grid stability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "High inverter-based renewable penetration reduces:"
+explanation = "Fewer spinning machines -> less inertia."
+options = [
+  { text = "system inertia", correct = true },
+  { text = "voltage to zero" },
+  { text = "the need for any control" },
+  { text = "the grid size" },
+]
+
+[[lessons.quiz]]
+prompt = "Lower inertia makes the grid more sensitive to:"
+explanation = "Frequency changes faster (high RoCoF)."
+options = [
+  { text = "frequency deviations after disturbances", correct = true },
+  { text = "paint" },
+  { text = "ambient light" },
+  { text = "font size" },
+]
+
+[[lessons.quiz]]
+prompt = "Grid-forming inverters help by:"
+explanation = "They emulate machine behavior."
+options = [
+  { text = "providing voltage/frequency reference and synthetic inertia", correct = true },
+  { text = "only following the grid" },
+  { text = "disconnecting" },
+  { text = "adding harmonics" },
+]
+
+[[lessons]]
+title = "Demand-side management, markets & DERMS"
+type = "text"
+duration = "11 min"
+body = "08-demand-side-management-markets-derms.md"
+
+[[lessons]]
+title = "Quiz: Demand-side management, markets & DERMS"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "DERMS manages:"
+explanation = "Distributed Energy Resource Management System."
+options = [
+  { text = "distributed energy resources at scale", correct = true },
+  { text = "only central plants" },
+  { text = "paint" },
+  { text = "HR" },
+]
+
+[[lessons.quiz]]
+prompt = "Electricity markets set prices via:"
+explanation = "Wholesale market clearing."
+options = [
+  { text = "supply-demand bidding/dispatch", correct = true },
+  { text = "fixed government-only rates always" },
+  { text = "coin flips" },
+  { text = "paint cost" },
+]
+
+[[lessons.quiz]]
+prompt = "Demand-side management can provide:"
+explanation = "Flexible demand is a resource."
+options = [
+  { text = "flexibility as a grid resource", correct = true },
+  { text = "only added load" },
+  { text = "no value" },
+  { text = "fixed demand" },
+]
+
+[[lessons]]
+title = "Case study: a smart-grid / power-quality deployment"
+type = "text"
+duration = "12 min"
+body = "10-case-study-a-smart-grid-power-quality-deployment.md"
+
+[[lessons]]
+title = "Quiz: Case study: a smart-grid / power-quality deployment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A smart-grid project typically starts by:"
+explanation = "Requirements before technology."
+options = [
+  { text = "assessing needs and defining objectives", correct = true },
+  { text = "buying random hardware" },
+  { text = "painting" },
+  { text = "hiring only" },
+]
+
+[[lessons.quiz]]
+prompt = "Power-quality issues are diagnosed with:"
+explanation = "Measure before mitigating."
+options = [
+  { text = "monitoring/measurement campaigns", correct = true },
+  { text = "guesswork" },
+  { text = "paint samples" },
+  { text = "surveys only" },
+]
+
+[[lessons.quiz]]
+prompt = "Integrating DER and storage requires:"
+explanation = "Two-way flow needs new schemes."
+options = [
+  { text = "updated protection and control", correct = true },
+  { text = "no changes" },
+  { text = "fewer sensors" },
+  { text = "only more wires" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "HVDC transmits as:"
+explanation = "Converter stations."
+options = [
+  { text = "DC via converters", correct = true },
+  { text = "AC only" },
+  { text = "mechanical" },
+  { text = "light" },
+]
+
+[[lessons.quiz]]
+prompt = "VSC HVDC allows:"
+explanation = "Flexible."
+options = [
+  { text = "independent P/Q control", correct = true },
+  { text = "no control" },
+  { text = "higher losses only" },
+  { text = "strong-grid only" },
+]
+
+[[lessons.quiz]]
+prompt = "A PMU measures:"
+explanation = "GPS-timed phasors."
+options = [
+  { text = "synchronized phasors", correct = true },
+  { text = "energy only" },
+  { text = "temperature" },
+  { text = "paint" },
+]
+
+[[lessons.quiz]]
+prompt = "High renewables reduce:"
+explanation = "Less inertia."
+options = [
+  { text = "system inertia", correct = true },
+  { text = "grid size" },
+  { text = "control need" },
+  { text = "voltage to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "DERMS manages:"
+explanation = "DER coordination."
+options = [
+  { text = "distributed energy resources", correct = true },
+  { text = "central plants only" },
+  { text = "paint" },
+  { text = "HR" },
+]
+
+[[lessons.quiz]]
+prompt = "Power quality is diagnosed by:"
+explanation = "Measure first."
+options = [
+  { text = "measurement campaigns", correct = true },
+  { text = "guesswork" },
+  { text = "paint" },
+  { text = "surveys" },
+]

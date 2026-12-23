@@ -1,0 +1,314 @@
+title = "Genomics — Basics"
+description = "What a genome is and how we read it. The structure of genomes, chromosomes and gene content; the difference between genetics and genomics; the chemistry behind Sanger and next-generation sequencing; and the core ideas of coverage and read alignment. Built on real molecular detail with interactive plots and process diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "What is a genome?"
+type = "text"
+duration = "10 min"
+body = "00-what-is-a-genome.md"
+
+[[lessons]]
+title = "Quiz: What is a genome?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a genome include?"
+explanation = "A genome is the complete set of genetic material, mostly non-coding."
+options = [
+  { text = "All of an organism's DNA, coding and non-coding", correct = true },
+  { text = "Only the protein-coding genes" },
+  { text = "Only the chromosomes, not the mitochondrial DNA" },
+  { text = "Only the regulatory elements" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how many protein-coding genes does the human genome contain?"
+explanation = "~20,000 genes occupy under 2% of the 3.2 Gb human genome."
+options = [
+  { text = "About 20,000", correct = true },
+  { text = "About 3 billion" },
+  { text = "About 100" },
+  { text = "About 2 million" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the C-value paradox?"
+explanation = "Much of a large genome is repetitive, non-coding DNA."
+options = [
+  { text = "Genome size does not correlate with organism complexity", correct = true },
+  { text = "Larger genomes always make more proteins" },
+  { text = "All genomes are the same size" },
+  { text = "GC content equals organism complexity" },
+]
+
+[[lessons]]
+title = "Chromosomes and genome organization"
+type = "text"
+duration = "10 min"
+body = "02-chromosomes-and-genome-organization.md"
+
+[[lessons]]
+title = "Quiz: Chromosomes and genome organization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What protects the ends of linear eukaryotic chromosomes?"
+explanation = "Telomeres are repeat caps (TTAGGG in humans) that shorten with division."
+options = [
+  { text = "Telomeres", correct = true },
+  { text = "Centromeres" },
+  { text = "Promoters" },
+  { text = "Ribosomes" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the basic packaging unit of DNA around histones?"
+explanation = "DNA wraps around a histone octamer to form a nucleosome."
+options = [
+  { text = "The nucleosome", correct = true },
+  { text = "The centromere" },
+  { text = "The ribosome" },
+  { text = "The plasmid" },
+]
+
+[[lessons.quiz]]
+prompt = "Which chromatin state is gene-rich and actively transcribed?"
+explanation = "Euchromatin is open and gene-rich; heterochromatin is condensed and mostly silent."
+options = [
+  { text = "Euchromatin", correct = true },
+  { text = "Heterochromatin" },
+  { text = "Telomeric repeats" },
+  { text = "The centromere" },
+]
+
+[[lessons]]
+title = "Genes, non-coding DNA and repeats"
+type = "text"
+duration = "11 min"
+body = "04-genes-non-coding-dna-and-repeats.md"
+
+[[lessons]]
+title = "Quiz: Genes, non-coding DNA and repeats"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What happens to introns during mRNA maturation?"
+explanation = "Exons are retained; introns are removed by splicing."
+options = [
+  { text = "They are spliced out", correct = true },
+  { text = "They are translated into protein" },
+  { text = "They become the promoter" },
+  { text = "They are kept in the mature mRNA" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is an example of an interspersed transposable element?"
+explanation = "LINEs, SINEs (e.g. Alu) and LTR elements are interspersed repeats."
+options = [
+  { text = "Alu (a SINE)", correct = true },
+  { text = "A telomere" },
+  { text = "A centromere" },
+  { text = "A ribosome" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do repeats make assembly and alignment difficult?"
+explanation = "Multiple near-identical copies create placement ambiguity."
+options = [
+  { text = "Identical copies are ambiguous to place", correct = true },
+  { text = "They cannot be sequenced at all" },
+  { text = "They always contain genes" },
+  { text = "They have no DNA bases" },
+]
+
+[[lessons]]
+title = "Sanger sequencing"
+type = "text"
+duration = "10 min"
+body = "06-sanger-sequencing.md"
+
+[[lessons]]
+title = "Quiz: Sanger sequencing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What causes chain termination in Sanger sequencing?"
+explanation = "A dideoxynucleotide cannot bond the next base, ending the chain."
+options = [
+  { text = "Incorporation of a ddNTP lacking a 3'-OH", correct = true },
+  { text = "Loss of the phosphate backbone" },
+  { text = "Addition of an extra primer" },
+  { text = "High temperature alone" },
+]
+
+[[lessons.quiz]]
+prompt = "How are Sanger fragments separated to read the sequence?"
+explanation = "Electrophoresis sorts fragments to single-base resolution."
+options = [
+  { text = "By size using capillary electrophoresis", correct = true },
+  { text = "By colour only, with no separation" },
+  { text = "By mass spectrometry of intact DNA" },
+  { text = "By centrifugation of chromosomes" },
+]
+
+[[lessons.quiz]]
+prompt = "A Phred Q score of 30 corresponds to what error probability?"
+explanation = "Q = -10 log10(P), so Q30 means P = 10^-3."
+options = [
+  { text = "1 in 1000", correct = true },
+  { text = "1 in 10" },
+  { text = "1 in 2" },
+  { text = "1 in 100" },
+]
+
+[[lessons]]
+title = "Next-generation sequencing"
+type = "text"
+duration = "11 min"
+body = "08-next-generation-sequencing.md"
+
+[[lessons]]
+title = "Quiz: Next-generation sequencing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What chemistry does Illumina sequencing use?"
+explanation = "Illumina images one reversible-terminator base per cycle."
+options = [
+  { text = "Sequencing by synthesis with reversible terminators", correct = true },
+  { text = "Chain termination with ddNTPs in capillaries" },
+  { text = "Measuring ionic current through a pore" },
+  { text = "Mass spectrometry of nucleotides" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a key advantage of long-read platforms (Nanopore, PacBio)?"
+explanation = "Long reads resolve repeats and SVs that short reads cannot."
+options = [
+  { text = "They span repeats and structural variants", correct = true },
+  { text = "They are always cheaper per base than Illumina" },
+  { text = "They produce only single bases" },
+  { text = "They cannot sequence genomic DNA" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Illumina amplify fragments before sequencing?"
+explanation = "Bridge amplification makes clusters of identical fragments on the flow cell."
+options = [
+  { text = "Clonal cluster generation by bridge amplification", correct = true },
+  { text = "Capillary electrophoresis" },
+  { text = "Threading DNA through a protein pore" },
+  { text = "Sanger chain termination" },
+]
+
+[[lessons]]
+title = "Coverage and read alignment"
+type = "text"
+duration = "10 min"
+body = "10-coverage-and-read-alignment.md"
+
+[[lessons]]
+title = "Quiz: Coverage and read alignment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does sequencing coverage (depth) at a position mean?"
+explanation = "Lander-Waterman: C = N*L/G, the expected reads per position."
+options = [
+  { text = "How many reads overlap that position", correct = true },
+  { text = "The length of a single read" },
+  { text = "The number of chromosomes" },
+  { text = "The GC content of the genome" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do short-read aligners use a Burrows-Wheeler Transform / FM-index?"
+explanation = "BWA-MEM and Bowtie2 use the FM-index for fast exact-match seeding."
+options = [
+  { text = "To find seed matches against the reference quickly", correct = true },
+  { text = "To call variants directly" },
+  { text = "To assemble genomes without a reference" },
+  { text = "To translate DNA into protein" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a CIGAR string in a BAM file describe?"
+explanation = "CIGAR encodes how the read aligns: M, I, D operations."
+options = [
+  { text = "Matches, insertions and deletions in an alignment", correct = true },
+  { text = "The sample's name only" },
+  { text = "The Phred quality of the whole genome" },
+  { text = "The chromosome count" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which statement best distinguishes genomics from genetics?"
+explanation = "Genomics is genome-wide and computational; genetics focuses on single genes."
+options = [
+  { text = "Genomics studies the whole genome with high-throughput data", correct = true },
+  { text = "Genomics studies only one gene at a time" },
+  { text = "Genetics uses only computers, genomics only wet lab" },
+  { text = "There is no difference" },
+]
+
+[[lessons.quiz]]
+prompt = "Which feature attaches the spindle during mitosis?"
+explanation = "Centromeres are the spindle attachment site; telomeres cap the ends."
+options = [
+  { text = "The centromere", correct = true },
+  { text = "The telomere" },
+  { text = "The promoter" },
+  { text = "The 5' UTR" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with Sanger, NGS primarily offers:"
+explanation = "NGS trades read length for huge parallelism and low cost."
+options = [
+  { text = "Massively parallel reads at far lower cost per base", correct = true },
+  { text = "Longer reads than any other method" },
+  { text = "Perfect zero-error sequencing" },
+  { text = "No need for a library prep" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a higher sequencing depth improve?"
+explanation = "Overlapping reads let random errors be corrected by consensus."
+options = [
+  { text = "Confidence in base/variant calls by outvoting errors", correct = true },
+  { text = "The physical length of the genome" },
+  { text = "The number of chromosomes" },
+  { text = "The GC content" },
+]
+
+[[lessons.quiz]]
+prompt = "Most of the human genome is:"
+explanation = "Under 2% codes for protein; the rest is non-coding."
+options = [
+  { text = "Non-coding (regulatory, repeats, ncRNA, introns)", correct = true },
+  { text = "Protein-coding exons" },
+  { text = "Mitochondrial DNA" },
+  { text = "Telomeric repeats only" },
+]
+
+[[lessons.quiz]]
+prompt = "A Phred score expresses base quality as:"
+explanation = "Higher Q means exponentially lower error probability."
+options = [
+  { text = "Q = -10 log10(P_error)", correct = true },
+  { text = "Q = read length / coverage" },
+  { text = "Q = number of chromosomes" },
+  { text = "Q = GC content percentage" },
+]

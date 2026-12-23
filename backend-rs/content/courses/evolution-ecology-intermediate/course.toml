@@ -1,0 +1,273 @@
+title = "Evolution & Ecology — Intermediate"
+description = "The quantitative core: Hardy-Weinberg equilibrium and tests for evolution, phylogenetic inference, the genetics of speciation, quantitative-genetic prediction of selection response, and the mathematics of population growth and species interactions. Worked equations, plots and analytical pipelines throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Hardy-Weinberg equilibrium"
+type = "text"
+duration = "12 min"
+body = "00-hardy-weinberg-equilibrium.md"
+
+[[lessons]]
+title = "Quiz: Hardy-Weinberg equilibrium"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Under Hardy-Weinberg, the genotype frequencies for alleles at frequencies p and q are:"
+explanation = "HW expands (p+q)^2 into homozygote and heterozygote frequencies."
+options = [
+  { text = "p^2 + 2pq + q^2 = 1", correct = true },
+  { text = "p + q = 2" },
+  { text = "p^3 + q^3 = 1" },
+  { text = "2p + 2q = 1" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is Hardy-Weinberg useful as a null model?"
+explanation = "HW is the no-evolution baseline; deviations indicate selection, drift, etc."
+options = [
+  { text = "Deviations from it flag that an evolutionary force is acting", correct = true },
+  { text = "It proves a population is evolving" },
+  { text = "It measures mutation rate directly" },
+  { text = "It only applies to asexual species" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is NOT a Hardy-Weinberg assumption?"
+explanation = "HW assumes no selection, no mutation, no migration, random mating, and no drift."
+options = [
+  { text = "Strong directional selection", correct = true },
+  { text = "Random mating" },
+  { text = "No migration" },
+  { text = "Infinite population size" },
+]
+
+[[lessons]]
+title = "Phylogenetics: reading the tree of life"
+type = "text"
+duration = "13 min"
+body = "02-phylogenetics-reading-the-tree-of-life.md"
+
+[[lessons]]
+title = "Quiz: Phylogenetics: reading the tree of life"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A monophyletic group (clade) contains:"
+explanation = "A clade includes a common ancestor and every descendant lineage."
+options = [
+  { text = "An ancestor and all of its descendants", correct = true },
+  { text = "An ancestor and only some descendants" },
+  { text = "Unrelated species that look alike" },
+  { text = "Only the most recent species" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tree-inference method evaluates trees under an explicit substitution model?"
+explanation = "ML (and Bayesian) methods use models like Jukes-Cantor or GTR."
+options = [
+  { text = "Maximum likelihood", correct = true },
+  { text = "Maximum parsimony" },
+  { text = "Eyeballing the alignment" },
+  { text = "Alphabetical ordering of taxa" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must observed sequence differences be corrected for multiple hits?"
+explanation = "Repeated substitutions at a site cause observed identity to plateau below the true count."
+options = [
+  { text = "Multiple substitutions at the same site hide true changes, so observed differences saturate", correct = true },
+  { text = "Sequences never change at the same site twice" },
+  { text = "Observed differences always overestimate true distance" },
+  { text = "Correction is only cosmetic" },
+]
+
+[[lessons]]
+title = "Speciation and reproductive isolation"
+type = "text"
+duration = "12 min"
+body = "04-speciation-and-reproductive-isolation.md"
+
+[[lessons]]
+title = "Quiz: Speciation and reproductive isolation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Under the biological species concept, species are defined by:"
+explanation = "Species are reproductively isolated, interbreeding groups."
+options = [
+  { text = "Reproductive isolation from other groups", correct = true },
+  { text = "Identical appearance" },
+  { text = "Living in the same habitat" },
+  { text = "Equal body size" },
+]
+
+[[lessons.quiz]]
+prompt = "Allopatric speciation is initiated by:"
+explanation = "Allopatric speciation begins with geographic isolation, then divergence."
+options = [
+  { text = "A geographic barrier separating populations", correct = true },
+  { text = "Polyploidy within one location" },
+  { text = "Host shifts in the same area" },
+  { text = "Random mating across populations" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a prezygotic isolation barrier?"
+explanation = "Prezygotic barriers act before fertilization; sterility and inviability are postzygotic."
+options = [
+  { text = "Behavioral (mating signal) differences", correct = true },
+  { text = "Hybrid sterility" },
+  { text = "Hybrid inviability" },
+  { text = "Hybrid breakdown in the F2 generation" },
+]
+
+[[lessons]]
+title = "Quantitative genetics and the breeder's equation"
+type = "text"
+duration = "13 min"
+body = "06-quantitative-genetics-and-the-breeder-s-equation.md"
+
+[[lessons]]
+title = "Quiz: Quantitative genetics and the breeder's equation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Narrow-sense heritability h^2 is defined as:"
+explanation = "Narrow-sense heritability is the additive genetic fraction of phenotypic variance."
+options = [
+  { text = "V_A / V_P (additive variance over phenotypic variance)", correct = true },
+  { text = "V_E / V_P" },
+  { text = "V_P / V_G" },
+  { text = "V_D / V_A" },
+]
+
+[[lessons.quiz]]
+prompt = "The breeder's equation states that the response to selection R equals:"
+explanation = "R = h^2 * S predicts one generation of response to selection."
+options = [
+  { text = "h^2 times the selection differential S", correct = true },
+  { text = "S divided by h^2" },
+  { text = "V_E times S" },
+  { text = "the mutation rate times S" },
+]
+
+[[lessons.quiz]]
+prompt = "If heritability is near zero, the response to a given selection differential will be:"
+explanation = "With h^2 = 0, R = h^2 * S = 0: no heritable variation, no response."
+options = [
+  { text = "Near zero", correct = true },
+  { text = "Maximal" },
+  { text = "Negative" },
+  { text = "Independent of heritability" },
+]
+
+[[lessons]]
+title = "Population dynamics and species interactions"
+type = "text"
+duration = "13 min"
+body = "08-population-dynamics-and-species-interactions.md"
+
+[[lessons]]
+title = "Quiz: Population dynamics and species interactions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Exponential growth dN/dt = rN occurs when:"
+explanation = "Unlimited resources give pure exponential growth."
+options = [
+  { text = "Resources are unlimited", correct = true },
+  { text = "The population is at carrying capacity" },
+  { text = "Predators dominate" },
+  { text = "The growth rate is zero" },
+]
+
+[[lessons.quiz]]
+prompt = "In the logistic model dN/dt = rN(1 - N/K), the population stabilizes at:"
+explanation = "Growth slows and equilibrium is reached at the carrying capacity K."
+options = [
+  { text = "N = K", correct = true },
+  { text = "N = 0" },
+  { text = "N = r" },
+  { text = "N = 2K" },
+]
+
+[[lessons.quiz]]
+prompt = "The Lotka-Volterra predator-prey model characteristically produces:"
+explanation = "Predator and prey abundances oscillate, with the predator lagging the prey."
+options = [
+  { text = "Out-of-phase oscillations of predator and prey", correct = true },
+  { text = "Constant unchanging populations" },
+  { text = "Immediate extinction of both" },
+  { text = "Exponential growth of both forever" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A locus shows far fewer heterozygotes than 2pq predicts. This most likely indicates:"
+explanation = "A heterozygote deficit signals a violated HW assumption such as nonrandom mating."
+options = [
+  { text = "A deviation from Hardy-Weinberg, e.g. inbreeding or selection", correct = true },
+  { text = "Perfect Hardy-Weinberg equilibrium" },
+  { text = "Infinite population size" },
+  { text = "No alleles present" },
+]
+
+[[lessons.quiz]]
+prompt = "Synapomorphies used to define clades are:"
+explanation = "Clades are recognized by shared derived characters (synapomorphies)."
+options = [
+  { text = "Shared derived characters", correct = true },
+  { text = "Shared ancestral characters" },
+  { text = "Convergent (analogous) traits" },
+  { text = "Randomly chosen traits" },
+]
+
+[[lessons.quiz]]
+prompt = "Polyploidy can cause speciation that is:"
+explanation = "Polyploidy creates instant reproductive isolation in the same area, common in plants."
+options = [
+  { text = "Sympatric and effectively instantaneous, common in plants", correct = true },
+  { text = "Always allopatric and gradual" },
+  { text = "Impossible in plants" },
+  { text = "Only postzygotic" },
+]
+
+[[lessons.quiz]]
+prompt = "A trait has V_A = 30, V_D = 10, V_E = 60, so V_P = 100. Its narrow-sense heritability is:"
+explanation = "h^2 = V_A / V_P = 30/100 = 0.30."
+options = [
+  { text = "0.30", correct = true },
+  { text = "0.40" },
+  { text = "0.60" },
+  { text = "0.10" },
+]
+
+[[lessons.quiz]]
+prompt = "In logistic growth, per-capita growth rate is highest when:"
+explanation = "Per-capita rate r(1 - N/K) is maximal near N = 0 and falls to zero at K."
+options = [
+  { text = "N is very small relative to K", correct = true },
+  { text = "N equals K" },
+  { text = "N exceeds K" },
+  { text = "N equals 2K" },
+]
+
+[[lessons.quiz]]
+prompt = "Bootstrapping in phylogenetics is used to:"
+explanation = "Bootstrap resampling of alignment columns yields branch support values."
+options = [
+  { text = "Estimate support for branches by resampling sites", correct = true },
+  { text = "Choose the substitution model" },
+  { text = "Align the sequences" },
+  { text = "Date the tree from fossils" },
+]

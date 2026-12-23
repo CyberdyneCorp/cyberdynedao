@@ -1,0 +1,116 @@
+title = "Web Development — Basics"
+description = "Build for the web from first principles: how a page actually loads, the three core languages — HTML for structure, CSS for style, JavaScript for behaviour — the DOM, and forms. With runnable labs that build the logic behind query strings and templating."
+level = "Beginner"
+
+[[lessons]]
+title = "How the web works"
+type = "text"
+duration = "10 min"
+body = "00-how-the-web-works.md"
+
+[[lessons]]
+title = "HTML: structure & semantics"
+type = "text"
+duration = "10 min"
+body = "01-html-structure-semantics.md"
+
+[[lessons]]
+title = "CSS: styling & layout"
+type = "text"
+duration = "11 min"
+body = "02-css-styling-layout.md"
+
+[[lessons]]
+title = "JavaScript fundamentals"
+type = "text"
+duration = "11 min"
+body = "03-javascript-fundamentals.md"
+
+[[lessons]]
+title = "The DOM & events"
+type = "text"
+duration = "10 min"
+body = "04-the-dom-events.md"
+
+[[lessons]]
+title = "Parse a URL query string"
+type = "code"
+duration = "12 min"
+body = "05-parse-a-url-query-string.md"
+
+[[lessons]]
+title = "HTTP, forms & talking to the server"
+type = "text"
+duration = "10 min"
+body = "06-http-forms-talking-to-the-server.md"
+
+[[lessons]]
+title = "Build a tiny template engine"
+type = "code"
+duration = "12 min"
+body = "07-build-a-tiny-template-engine.md"
+
+[[lessons]]
+title = "Quiz: Web Development Basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the role of HTML, CSS, and JavaScript respectively?"
+explanation = "Keep them separate: HTML for meaning, CSS for looks, JS for interaction — the foundation of maintainable front-end work."
+options = [
+  { text = "HTML = structure/content, CSS = presentation/style, JavaScript = behaviour", correct = true },
+  { text = "HTML = style, CSS = behaviour, JavaScript = structure" },
+  { text = "They all do the same thing" },
+  { text = "HTML = behaviour, CSS = structure, JavaScript = style" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use semantic HTML (<nav>, <button>, <article>) instead of styled <div>s?"
+explanation = "Real <button>/<nav>/headings are navigable by assistive tech and understood by search engines; a styled <div> is not."
+options = [
+  { text = "Accessibility, SEO, and maintainability — semantics convey meaning to screen readers and search engines", correct = true },
+  { text = "Semantic tags render faster" },
+  { text = "It is required by the compiler" },
+  { text = "There is no difference" },
+]
+
+[[lessons.quiz]]
+prompt = "In the CSS box model, what is the order of layers from inside out?"
+explanation = "Content sits inside padding, wrapped by the border, with margin as the outer space — understanding this resolves most layout confusion."
+options = [
+  { text = "content → padding → border → margin", correct = true },
+  { text = "margin → border → padding → content" },
+  { text = "border → content → margin → padding" },
+  { text = "padding → content → margin → border" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does browser JavaScript use async/await and an event loop?"
+explanation = "JS is single-threaded; async lets network/timer work happen without blocking the UI, with callbacks run via the event loop."
+options = [
+  { text = "So the single-threaded page never freezes while waiting on the network or timers", correct = true },
+  { text = "To run code on multiple CPU cores" },
+  { text = "To make the code run slower" },
+  { text = "Because synchronous code is impossible in JS" },
+]
+
+[[lessons.quiz]]
+prompt = "What is event delegation in the DOM?"
+explanation = "Events bubble up to ancestors, so a single parent listener can handle many children — fewer listeners, and it works for new elements."
+options = [
+  { text = "Putting one listener on a parent and using event bubbling to handle many children", correct = true },
+  { text = "Adding a separate listener to every element" },
+  { text = "Disabling all events" },
+  { text = "Running events on the server" },
+]
+
+[[lessons.quiz]]
+prompt = "When rendering user data into HTML, why must you escape it?"
+explanation = "Escaping <, >, &, and quotes turns data like <script> into harmless text instead of executable HTML — the core XSS defence."
+options = [
+  { text = "To prevent it from being interpreted as live markup/script (XSS)", correct = true },
+  { text = "To make it load faster" },
+  { text = "To compress the response" },
+  { text = "Escaping is optional and only cosmetic" },
+]

@@ -1,0 +1,314 @@
+title = "Capstone: End-to-End AI Drug Design Project — Intermediate"
+description = "The quantitative core of the project. Build and honestly validate a QSAR model, run a ligand-based virtual screen, dock the top candidates, generate new molecules, and read the metrics — enrichment, ROC-AUC, scaffold splits — that decide whether each stage actually worked."
+level = "Intermediate"
+
+[[lessons]]
+title = "Building the QSAR activity model"
+type = "text"
+duration = "12 min"
+body = "00-building-the-qsar-activity-model.md"
+
+[[lessons]]
+title = "Quiz: Building the QSAR activity model"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a QSAR model predict?"
+explanation = "QSAR learns activity as a function of structure-derived features."
+options = [
+  { text = "activity (e.g. pIC50) from molecular structure", correct = true },
+  { text = "the price of a compound" },
+  { text = "the protein's amino-acid sequence" },
+  { text = "the country a drug is sold in" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a strong, fast baseline model for small-to-medium chemical datasets?"
+explanation = "Tree ensembles on fingerprints are hard to beat without far more data."
+options = [
+  { text = "a random forest or gradient boosting on ECFP", correct = true },
+  { text = "a billion-parameter language model from scratch" },
+  { text = "a hand-written if-else rule per molecule" },
+  { text = "a spreadsheet sort" },
+]
+
+[[lessons.quiz]]
+prompt = "QSAR predictive skill as data grows tends to:"
+explanation = "Skill saturates and is capped by experimental noise in the assay."
+options = [
+  { text = "rise then saturate, bounded by assay noise", correct = true },
+  { text = "rise without limit forever" },
+  { text = "fall as data is added" },
+  { text = "stay exactly constant" },
+]
+
+[[lessons]]
+title = "Validating the model honestly"
+type = "text"
+duration = "12 min"
+body = "02-validating-the-model-honestly.md"
+
+[[lessons]]
+title = "Quiz: Validating the model honestly"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why prefer a scaffold split over a random split?"
+explanation = "Real use requires predicting novel scaffolds, which random splits hide."
+options = [
+  { text = "it forces the model to generalize to novel chemical series", correct = true },
+  { text = "it always gives higher scores" },
+  { text = "it is faster to compute" },
+  { text = "it removes the need for a test set" },
+]
+
+[[lessons.quiz]]
+prompt = "What is data leakage in this context?"
+explanation = "Leakage inflates scores; near-duplicates across the split are a common cause."
+options = [
+  { text = "test information (e.g. near-duplicates or test-set scaling) influencing training", correct = true },
+  { text = "a molecule dissolving in water" },
+  { text = "a slow database query" },
+  { text = "a missing license file" },
+]
+
+[[lessons.quiz]]
+prompt = "A prediction is most trustworthy when the molecule is:"
+explanation = "Low-similarity, out-of-domain molecules should be flagged as uncertain."
+options = [
+  { text = "inside the applicability domain (near training data)", correct = true },
+  { text = "far from any training example" },
+  { text = "the heaviest in the library" },
+  { text = "randomly generated" },
+]
+
+[[lessons]]
+title = "Running the virtual screen"
+type = "text"
+duration = "11 min"
+body = "04-running-the-virtual-screen.md"
+
+[[lessons]]
+title = "Quiz: Running the virtual screen"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is enrichment, not accuracy, the right screen metric?"
+explanation = "With extreme class imbalance, a high accuracy can be achieved by predicting all inactive."
+options = [
+  { text = "actives are rare (often under 1%), so accuracy is misleading", correct = true },
+  { text = "accuracy cannot be computed for molecules" },
+  { text = "enrichment is easier to spell" },
+  { text = "regulators forbid accuracy" },
+]
+
+[[lessons.quiz]]
+prompt = "Ligand-based virtual screening scores library molecules by:"
+explanation = "Ligand-based VS uses learned activity or similarity to knowns."
+options = [
+  { text = "a QSAR model or similarity to known actives", correct = true },
+  { text = "their melting point only" },
+  { text = "alphabetical order of SMILES" },
+  { text = "the protein's pLDDT" },
+]
+
+[[lessons.quiz]]
+prompt = "BEDROC improves on plain ROC-AUC by:"
+explanation = "BEDROC rewards finding actives early, which matters when you test only the top fraction."
+options = [
+  { text = "up-weighting actives ranked near the top (early recognition)", correct = true },
+  { text = "ignoring the actives entirely" },
+  { text = "counting only the bottom of the list" },
+  { text = "requiring a 3D structure" },
+]
+
+[[lessons]]
+title = "Docking the shortlist"
+type = "text"
+duration = "12 min"
+body = "06-docking-the-shortlist.md"
+
+[[lessons]]
+title = "Quiz: Docking the shortlist"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Molecular docking consists of which two parts?"
+explanation = "Docking searches over poses and scores them."
+options = [
+  { text = "a pose search and a scoring function", correct = true },
+  { text = "a training loop and a test set" },
+  { text = "synthesis and assay" },
+  { text = "encoder and decoder" },
+]
+
+[[lessons.quiz]]
+prompt = "Binding free energy relates to the dissociation constant by:"
+explanation = "Smaller Kd (tighter binding) corresponds to more negative deltaG."
+options = [
+  { text = "deltaG = RT ln Kd, so tighter binders have more negative deltaG", correct = true },
+  { text = "deltaG = Kd squared" },
+  { text = "deltaG is independent of Kd" },
+  { text = "deltaG = molecular weight times Kd" },
+]
+
+[[lessons.quiz]]
+prompt = "Why inspect the docked pose, not just the score?"
+explanation = "Check that key interactions are present rather than trusting the number blindly."
+options = [
+  { text = "classical scores are noisy; a good score can still be an artifact", correct = true },
+  { text = "inspection changes the score automatically" },
+  { text = "the score is always wrong" },
+  { text = "poses cannot be visualized" },
+]
+
+[[lessons]]
+title = "Generating new candidate molecules"
+type = "text"
+duration = "12 min"
+body = "08-generating-new-candidate-molecules.md"
+
+[[lessons]]
+title = "Quiz: Generating new candidate molecules"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What advantage does SELFIES have over plain SMILES for generation?"
+explanation = "SELFIES guarantees validity, avoiding invalid generated structures."
+options = [
+  { text = "every SELFIES string decodes to a valid molecule", correct = true },
+  { text = "SELFIES strings are always shorter" },
+  { text = "SELFIES encodes 3D coordinates" },
+  { text = "SELFIES requires no training" },
+]
+
+[[lessons.quiz]]
+prompt = "Generation should be constrained by which guard, among others?"
+explanation = "Validity, novelty and SA score keep generated molecules makeable and meaningful."
+options = [
+  { text = "synthetic accessibility (SA score)", correct = true },
+  { text = "the alphabetical order of atoms" },
+  { text = "the protein's molecular weight" },
+  { text = "the assay vendor name" },
+]
+
+[[lessons.quiz]]
+prompt = "What is reward hacking in generative design?"
+explanation = "An over-trusted oracle gets gamed into adversarial, unsynthesizable structures."
+options = [
+  { text = "the model exploits the oracle, proposing unrealistic high-scoring molecules", correct = true },
+  { text = "the model refuses to generate anything" },
+  { text = "the assay produces too many hits" },
+  { text = "the GPU overheats" },
+]
+
+[[lessons]]
+title = "Reading the metrics that gate each stage"
+type = "text"
+duration = "11 min"
+body = "10-reading-the-metrics-that-gate-each-stage.md"
+
+[[lessons]]
+title = "Quiz: Reading the metrics that gate each stage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which metric set is appropriate for the QSAR regression model?"
+explanation = "Regression quality is read from R^2/RMSE under an honest split."
+options = [
+  { text = "R-squared and RMSE on a scaffold split", correct = true },
+  { text = "enrichment factor only" },
+  { text = "SA score and novelty" },
+  { text = "plain accuracy on a random split" },
+]
+
+[[lessons.quiz]]
+prompt = "For a rare-active classification, the F1 score balances:"
+explanation = "F1 = 2PR/(P+R) trades off precision against recall."
+options = [
+  { text = "precision and recall", correct = true },
+  { text = "speed and memory" },
+  { text = "logP and TPSA" },
+  { text = "training and test loss" },
+]
+
+[[lessons.quiz]]
+prompt = "A common mistake when evaluating a virtual screen is:"
+explanation = "Accuracy is meaningless at 1% actives; use enrichment-based metrics."
+options = [
+  { text = "reporting plain accuracy instead of enrichment / ROC-AUC", correct = true },
+  { text = "computing the enrichment factor" },
+  { text = "using a scaffold split" },
+  { text = "flagging out-of-domain molecules" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What does the QSAR model in the project predict?"
+explanation = "QSAR maps structure-derived features to activity."
+options = [
+  { text = "activity such as pIC50 from molecular structure", correct = true },
+  { text = "the protein 3D fold" },
+  { text = "the synthesis cost" },
+  { text = "the clinical trial outcome" },
+]
+
+[[lessons.quiz]]
+prompt = "Which validation choice best reflects real-world generalization?"
+explanation = "Scaffold splits force generalization across chemical series."
+options = [
+  { text = "a scaffold split", correct = true },
+  { text = "a random split" },
+  { text = "training and testing on the same set" },
+  { text = "no validation" },
+]
+
+[[lessons.quiz]]
+prompt = "The enrichment factor measures:"
+explanation = "EF compares actives found early against random chance."
+options = [
+  { text = "how many actives appear in the top fraction vs random expectation", correct = true },
+  { text = "the molecular weight of the library" },
+  { text = "the number of training epochs" },
+  { text = "the protein's pLDDT" },
+]
+
+[[lessons.quiz]]
+prompt = "Docking estimates binding by combining a pose search with:"
+explanation = "The scoring function ranks the poses found by the search."
+options = [
+  { text = "a scoring function", correct = true },
+  { text = "a random forest only" },
+  { text = "a SMILES tokenizer" },
+  { text = "an assay protocol" },
+]
+
+[[lessons.quiz]]
+prompt = "A key guard on generative design is:"
+explanation = "These guards keep generated molecules makeable and genuinely new."
+options = [
+  { text = "synthetic accessibility, validity and novelty", correct = true },
+  { text = "maximizing molecular weight" },
+  { text = "ignoring the QSAR oracle" },
+  { text = "alphabetizing the output" },
+]
+
+[[lessons.quiz]]
+prompt = "Matching metric to stage, virtual screening should be judged by:"
+explanation = "Rare actives demand enrichment-based metrics, not accuracy."
+options = [
+  { text = "enrichment factor, ROC-AUC or BEDROC", correct = true },
+  { text = "plain accuracy" },
+  { text = "RMSE of pIC50" },
+  { text = "the SA score alone" },
+]

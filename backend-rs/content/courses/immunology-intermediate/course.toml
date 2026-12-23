@@ -1,0 +1,273 @@
+title = "Immunology — Intermediate"
+description = "The core molecular and quantitative immunology: antibody structure and class switching, antigen-antibody binding kinetics and affinity, MHC and antigen presentation, T-cell activation and helper subsets, B-cell responses and the germinal center, and the laboratory methods (ELISA, flow cytometry) that quantify them. Heavy use of binding curves, dose-response plots and signalling diagrams."
+level = "Intermediate"
+
+[[lessons]]
+title = "Antibody structure and isotypes"
+type = "text"
+duration = "12 min"
+body = "00-antibody-structure-and-isotypes.md"
+
+[[lessons]]
+title = "Quiz: Antibody structure and isotypes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which part of the antibody contains the antigen-binding site?"
+explanation = "The paratope is built from the CDR loops in the V regions of the Fab arms."
+options = [
+  { text = "The variable (V) regions of the Fab arms, formed by the CDRs", correct = true },
+  { text = "The Fc stem" },
+  { text = "The disulfide bonds only" },
+  { text = "The light-chain constant region" },
+]
+
+[[lessons.quiz]]
+prompt = "Which isotype is the first antibody produced and a strong complement activator?"
+explanation = "IgM is made first, forms a pentamer and activates complement strongly."
+options = [
+  { text = "IgM", correct = true },
+  { text = "IgE" },
+  { text = "IgD" },
+  { text = "IgA" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes affinity from avidity?"
+explanation = "A multivalent antibody achieves high avidity even from modest per-site affinity."
+options = [
+  { text = "Affinity is a single site's strength; avidity is the combined multivalent binding", correct = true },
+  { text = "They are identical terms" },
+  { text = "Affinity requires two arms, avidity one" },
+  { text = "Avidity is always weaker than affinity" },
+]
+
+[[lessons]]
+title = "Antigen-antibody binding and affinity"
+type = "text"
+duration = "12 min"
+body = "02-antigen-antibody-binding-and-affinity.md"
+
+[[lessons]]
+title = "Quiz: Antigen-antibody binding and affinity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a small dissociation constant Kd indicate?"
+explanation = "Kd = koff/kon; a small Kd (nanomolar or below) means high affinity."
+options = [
+  { text = "High affinity binding", correct = true },
+  { text = "Low affinity binding" },
+  { text = "No binding at all" },
+  { text = "That the antigen is multivalent" },
+]
+
+[[lessons.quiz]]
+prompt = "At what free-antigen concentration is binding half-maximal?"
+explanation = "Theta = [Ag]/([Ag]+Kd), so half-saturation occurs at [Ag] = Kd."
+options = [
+  { text = "When free antigen equals Kd", correct = true },
+  { text = "When free antigen is zero" },
+  { text = "At infinite antigen" },
+  { text = "When kon equals zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method records real-time on- and off-rates of binding?"
+explanation = "SPR measures kon and koff in real time to derive Kd."
+options = [
+  { text = "Surface plasmon resonance (SPR / Biacore)", correct = true },
+  { text = "Gram staining" },
+  { text = "PCR" },
+  { text = "Centrifugation" },
+]
+
+[[lessons]]
+title = "MHC and antigen presentation"
+type = "text"
+duration = "12 min"
+body = "04-mhc-and-antigen-presentation.md"
+
+[[lessons]]
+title = "Quiz: MHC and antigen presentation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which T cells recognize peptides presented on MHC class I?"
+explanation = "MHC-I presents cytosolic peptides to CD8+ T cells on all nucleated cells."
+options = [
+  { text = "CD8+ cytotoxic T cells", correct = true },
+  { text = "CD4+ helper T cells" },
+  { text = "B cells" },
+  { text = "NK cells via antibody" },
+]
+
+[[lessons.quiz]]
+prompt = "Where do peptides presented on MHC class II originate?"
+explanation = "MHC-II presents endocytosed antigen to CD4+ T cells on professional APCs."
+options = [
+  { text = "From extracellular proteins degraded in the endolysosomal pathway", correct = true },
+  { text = "From cytosolic proteins cut by the proteasome" },
+  { text = "From the nucleus directly" },
+  { text = "From the mitochondrial matrix only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the MHC locus so important for population-level immunity?"
+explanation = "MHC is the most polymorphic locus, diversifying presented peptides across people."
+options = [
+  { text = "It is highly polymorphic, broadening the peptides a population can present", correct = true },
+  { text = "It is identical in everyone" },
+  { text = "It encodes antibodies" },
+  { text = "It has no allelic variation" },
+]
+
+[[lessons]]
+title = "T-cell activation and helper subsets"
+type = "text"
+duration = "12 min"
+body = "06-t-cell-activation-and-helper-subsets.md"
+
+[[lessons]]
+title = "Quiz: T-cell activation and helper subsets"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What happens to a T cell that receives signal 1 without signal 2?"
+explanation = "Costimulation (CD28-B7) is required; signal 1 alone causes anergy."
+options = [
+  { text = "It becomes anergic (functionally unresponsive)", correct = true },
+  { text = "It becomes fully activated" },
+  { text = "It immediately kills the APC" },
+  { text = "It switches isotype" },
+]
+
+[[lessons.quiz]]
+prompt = "Which CD4+ helper subset secretes IFN-gamma and activates macrophages?"
+explanation = "Th1 cells drive cell-mediated defense against intracellular pathogens."
+options = [
+  { text = "Th1", correct = true },
+  { text = "Th2" },
+  { text = "Treg" },
+  { text = "Th17" },
+]
+
+[[lessons.quiz]]
+prompt = "Which cytokine is the key autocrine growth factor for proliferating T cells?"
+explanation = "IL-2 drives clonal expansion of activated T cells."
+options = [
+  { text = "IL-2", correct = true },
+  { text = "Hemoglobin" },
+  { text = "Insulin" },
+  { text = "C3b" },
+]
+
+[[lessons]]
+title = "B-cell responses and the germinal center"
+type = "text"
+duration = "12 min"
+body = "08-b-cell-responses-and-the-germinal-center.md"
+
+[[lessons]]
+title = "Quiz: B-cell responses and the germinal center"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which enzyme drives both somatic hypermutation and class-switch recombination?"
+explanation = "AID initiates both SHM and CSR in germinal-center B cells."
+options = [
+  { text = "Activation-induced cytidine deaminase (AID)", correct = true },
+  { text = "DNA polymerase III" },
+  { text = "Lysozyme" },
+  { text = "ATP synthase" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the outcome of affinity maturation?"
+explanation = "Selection for higher-affinity mutants lowers the population mean Kd."
+options = [
+  { text = "The average affinity rises (mean Kd falls) as better binders are selected", correct = true },
+  { text = "All antibodies lose their specificity" },
+  { text = "The repertoire becomes more diverse and lower affinity" },
+  { text = "Antibodies are degraded" },
+]
+
+[[lessons.quiz]]
+prompt = "What does class-switch recombination change while preserving specificity?"
+explanation = "CSR swaps the heavy-chain constant region to change effector function."
+options = [
+  { text = "The heavy-chain constant region (e.g. IgM to IgG/IgA/IgE)", correct = true },
+  { text = "The antigen-binding variable region" },
+  { text = "The light chain only" },
+  { text = "The MHC allele" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which equation correctly defines the dissociation constant?"
+explanation = "Kd is the ratio of the off-rate to the on-rate; small Kd means tight binding."
+options = [
+  { text = "Kd = koff / kon", correct = true },
+  { text = "Kd = kon / koff" },
+  { text = "Kd = kon * koff" },
+  { text = "Kd = kon + koff" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pairing of MHC class and T cell is correct?"
+explanation = "MHC-I -> CD8 cytotoxic; MHC-II -> CD4 helper."
+options = [
+  { text = "MHC-I with CD8+ T cells; MHC-II with CD4+ T cells", correct = true },
+  { text = "MHC-I with CD4+ T cells; MHC-II with CD8+ T cells" },
+  { text = "Both classes only with B cells" },
+  { text = "Neither class presents to T cells" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the three signals required for full T-cell activation?"
+explanation = "Signal 1 (TCR-pMHC), signal 2 (CD28-B7), signal 3 (cytokine milieu)."
+options = [
+  { text = "TCR-pMHC, costimulation, and cytokines", correct = true },
+  { text = "Complement, lysozyme, and mucus" },
+  { text = "IgG, IgA, and IgM" },
+  { text = "Skin, pH, and flora" },
+]
+
+[[lessons.quiz]]
+prompt = "Which isotype dominates the serum, opsonizes, and crosses the placenta?"
+explanation = "IgG is the major serum antibody with broad effector and placental transfer."
+options = [
+  { text = "IgG", correct = true },
+  { text = "IgM" },
+  { text = "IgE" },
+  { text = "IgD" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the germinal center the engine of?"
+explanation = "GCs drive SHM, selection, affinity maturation and CSR with Tfh help."
+options = [
+  { text = "Affinity maturation and class switching of B cells", correct = true },
+  { text = "Proteasomal degradation" },
+  { text = "Negative selection of thymocytes" },
+  { text = "Complement activation" },
+]
+
+[[lessons.quiz]]
+prompt = "Fractional occupancy of binding sites follows which functional form in free antigen?"
+explanation = "Binding saturates: occupancy = [Ag]/([Ag]+Kd) approaches 1 at high antigen."
+options = [
+  { text = "A saturating hyperbola, [Ag]/([Ag]+Kd)", correct = true },
+  { text = "A straight line through the origin with no limit" },
+  { text = "An exponential that grows without bound" },
+  { text = "A constant independent of antigen" },
+]

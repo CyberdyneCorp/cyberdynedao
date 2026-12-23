@@ -1,0 +1,273 @@
+title = "Proteomics & Metabolomics — Advanced"
+description = "State-of-the-art MS omics: post-translational modifications and phosphoproteomics with localization scoring, untargeted metabolomics and the annotation/identification problem, deep learning for spectrum and retention-time prediction, single-cell proteomics, and statistical multi-omics integration. Interactive plots and pipeline diagrams."
+level = "Advanced"
+
+[[lessons]]
+title = "Post-translational modifications & phosphoproteomics"
+type = "text"
+duration = "12 min"
+body = "00-post-translational-modifications-phosphoproteomics.md"
+
+[[lessons]]
+title = "Quiz: Post-translational modifications & phosphoproteomics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Phosphorylation adds approximately what mass to a residue?"
+explanation = "Phospho adds HPO3, ~79.966 Da; acetyl adds ~42.011 Da."
+options = [
+  { text = "+79.966 Da (HPO3)", correct = true },
+  { text = "+42.011 Da" },
+  { text = "-18 Da" },
+  { text = "+6 Da" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is enrichment (e.g. IMAC or TiO2) used before phosphoproteomics?"
+explanation = "Phosphopeptides are low abundance; IMAC/TiO2 selectively enrich them."
+options = [
+  { text = "modified peptides are rare and would otherwise be swamped", correct = true },
+  { text = "to remove all peptides" },
+  { text = "to reverse the database" },
+  { text = "to lower the resolution" },
+]
+
+[[lessons.quiz]]
+prompt = "Site localization tools rely on:"
+explanation = "Ascore/PTM-Score weigh fragment ions that pinpoint which residue carries the mod."
+options = [
+  { text = "site-determining fragment ions that distinguish modification isoforms", correct = true },
+  { text = "the precursor charge alone" },
+  { text = "retention time only" },
+  { text = "the decoy database" },
+]
+
+[[lessons]]
+title = "Untargeted metabolomics & the annotation problem"
+type = "text"
+duration = "12 min"
+body = "02-untargeted-metabolomics-the-annotation-problem.md"
+
+[[lessons]]
+title = "Quiz: Untargeted metabolomics & the annotation problem"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Untargeted metabolomics aims to:"
+explanation = "Untargeted profiling captures broad coverage rather than a predefined panel."
+options = [
+  { text = "profile everything and discover unexpected metabolites", correct = true },
+  { text = "quantify only a fixed known panel" },
+  { text = "measure only proteins" },
+  { text = "sequence DNA" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is annotating an unknown metabolite harder than identifying a peptide?"
+explanation = "Without a residue alphabet, formula and structure are ambiguous among isomers."
+options = [
+  { text = "metabolites have no simple polymer alphabet, and isomers share formulas", correct = true },
+  { text = "metabolites have no mass" },
+  { text = "metabolites cannot be ionized" },
+  { text = "peptides are never identifiable" },
+]
+
+[[lessons.quiz]]
+prompt = "The Schymanski confidence levels rank annotations where level 1 means:"
+explanation = "Level 1 is the highest confidence, validated by a reference standard."
+options = [
+  { text = "confirmed structure with a reference standard", correct = true },
+  { text = "exact mass only" },
+  { text = "a guessed name" },
+  { text = "an unannotated feature" },
+]
+
+[[lessons]]
+title = "Deep learning for spectra & retention time"
+type = "text"
+duration = "12 min"
+body = "04-deep-learning-for-spectra-retention-time.md"
+
+[[lessons]]
+title = "Quiz: Deep learning for spectra & retention time"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Models like Prosit predict, from a peptide sequence and charge:"
+explanation = "Deep models predict MS2 intensity patterns and retention time accurately."
+options = [
+  { text = "fragment ion intensities and retention time", correct = true },
+  { text = "the DNA sequence" },
+  { text = "the sample pH" },
+  { text = "the chromatography column type" },
+]
+
+[[lessons.quiz]]
+prompt = "Predicted spectral libraries are especially useful for:"
+explanation = "In-silico libraries (e.g. DIA-NN) remove the need for experimental libraries."
+options = [
+  { text = "library-free DIA analysis", correct = true },
+  { text = "eliminating the mass analyzer" },
+  { text = "removing all peptides" },
+  { text = "DNA sequencing" },
+]
+
+[[lessons.quiz]]
+prompt = "Rescoring with the spectral angle between observed and predicted intensities:"
+explanation = "The spectral-angle feature separates true from false matches, boosting IDs."
+options = [
+  { text = "recovers more true PSMs above the 1% FDR threshold", correct = true },
+  { text = "lowers the resolution" },
+  { text = "randomizes identifications" },
+  { text = "removes the decoy database" },
+]
+
+[[lessons]]
+title = "Single-cell proteomics"
+type = "text"
+duration = "11 min"
+body = "06-single-cell-proteomics.md"
+
+[[lessons]]
+title = "Quiz: Single-cell proteomics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Roughly how much protein is in a single mammalian cell?"
+explanation = "A single cell holds ~250 pg of protein, a million-fold less than bulk samples."
+options = [
+  { text = "about 250 picograms", correct = true },
+  { text = "about 1 gram" },
+  { text = "about 1 milligram" },
+  { text = "about 1 kilogram" },
+]
+
+[[lessons.quiz]]
+prompt = "In SCoPE-MS, the carrier/booster channel serves to:"
+explanation = "A high-abundance carrier improves ion counts; reporters quantify each single cell."
+options = [
+  { text = "drive ion statistics while reporter ions quantify single cells", correct = true },
+  { text = "remove all single cells" },
+  { text = "act as the decoy database" },
+  { text = "replace the chromatography" },
+]
+
+[[lessons.quiz]]
+prompt = "Counting (Poisson) noise means signal-to-noise scales approximately as:"
+explanation = "S/N grows as sqrt(N), the fundamental limit of counting ions."
+options = [
+  { text = "the square root of the number of ions sampled", correct = true },
+  { text = "the square of the number of ions" },
+  { text = "the inverse of the number of ions" },
+  { text = "independently of ion count" },
+]
+
+[[lessons]]
+title = "Multi-omics integration"
+type = "text"
+duration = "12 min"
+body = "08-multi-omics-integration.md"
+
+[[lessons]]
+title = "Quiz: Multi-omics integration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the goal of multi-omics integration?"
+explanation = "Integration jointly models genome, transcriptome, proteome and metabolome."
+options = [
+  { text = "combine layers to model a system across the central dogma", correct = true },
+  { text = "measure only the genome" },
+  { text = "discard proteomics data" },
+  { text = "avoid statistics entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "MOFA and DIABLO are examples of:"
+explanation = "Both find joint latent factors explaining variance across omics layers."
+options = [
+  { text = "intermediate integration methods that learn a shared latent space", correct = true },
+  { text = "DNA sequencing chemistries" },
+  { text = "ionization sources" },
+  { text = "chromatography columns" },
+]
+
+[[lessons.quiz]]
+prompt = "A central challenge in multi-omics is:"
+explanation = "Thousands of features with scarce samples demand regularization and reduction."
+options = [
+  { text = "the curse of dimensionality: many features, few samples", correct = true },
+  { text = "having too many samples and no features" },
+  { text = "the absence of any data" },
+  { text = "identical noise in all layers" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Acetylation adds approximately what mass shift?"
+explanation = "Acetyl adds ~42.011 Da; phospho adds ~79.966 Da."
+options = [
+  { text = "+42.011 Da", correct = true },
+  { text = "+79.966 Da" },
+  { text = "-18 Da" },
+  { text = "+128 Da" },
+]
+
+[[lessons.quiz]]
+prompt = "A 'feature' in untargeted metabolomics is:"
+explanation = "Features are detected m/z-RT pairs; many remain unannotated (the dark metabolome)."
+options = [
+  { text = "a unique m/z-retention-time pair", correct = true },
+  { text = "a confirmed protein" },
+  { text = "a DNA variant" },
+  { text = "a reporter ion only" },
+]
+
+[[lessons.quiz]]
+prompt = "De novo sequencing models such as Casanovo:"
+explanation = "Transformer de novo tools are useful when no database exists."
+options = [
+  { text = "read spectra directly into sequence without a database", correct = true },
+  { text = "require a complete protein FASTA" },
+  { text = "only predict retention time" },
+  { text = "sequence genomic DNA" },
+]
+
+[[lessons.quiz]]
+prompt = "nanoPOTS-style miniaturized prep helps single-cell proteomics by:"
+explanation = "Working in nanoliter volumes minimizes adsorptive losses of scarce protein."
+options = [
+  { text = "reducing sample losses on surfaces in nanoliter volumes", correct = true },
+  { text = "increasing the sample to bulk levels" },
+  { text = "replacing the mass analyzer" },
+  { text = "removing the need for digestion" },
+]
+
+[[lessons.quiz]]
+prompt = "In a scree of latent factors, most shared signal typically sits in:"
+explanation = "Variance explained falls off fast, so a few factors capture the joint signal."
+options = [
+  { text = "a few top factors, with variance explained decaying quickly", correct = true },
+  { text = "every factor equally" },
+  { text = "the last factor only" },
+  { text = "no factors at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Pathway/network methods (KEGG, Reactome) aid integration by:"
+explanation = "Mapping onto curated pathways turns statistical factors into mechanism."
+options = [
+  { text = "mapping features onto known biology to interpret the joint signal", correct = true },
+  { text = "removing all biological context" },
+  { text = "randomizing the data" },
+  { text = "converting proteins to DNA" },
+]

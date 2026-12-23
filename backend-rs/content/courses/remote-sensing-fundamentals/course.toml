@@ -1,0 +1,467 @@
+title = "Remote Sensing Fundamentals"
+description = "The physics of seeing the Earth from above - electromagnetic radiation, spectral signatures, sensor types (optical, multispectral, hyperspectral, thermal), and resolution trade-offs. Every lesson pairs a direct explanation with a real formula or rasterio/NumPy example and a diagram, grounded in Landsat, Sentinel and Copernicus practice."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does 'remote sensing' fundamentally mean?"
+explanation = "Remote sensing infers surface properties from the radiation a sensor detects at a distance."
+options = [
+  { text = "Physically sampling soil and water in the field" },
+  { text = "Measuring the Earth without contact by reading the electromagnetic radiation surfaces reflect and emit", correct = true },
+  { text = "Controlling a satellite remotely" },
+  { text = "Streaming video from a drone" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does this course start with physics before applications?"
+explanation = "Get the fundamentals solid and every downstream technique makes sense."
+options = [
+  { text = "Physics is required by the software licence" },
+  { text = "Indices, classification and change detection all rest on how radiation, the atmosphere and surfaces behave", correct = true },
+  { text = "Applications are never covered" },
+  { text = "It is only for exam purposes" },
+]
+
+[[lessons]]
+title = "Electromagnetic radiation and the spectrum"
+type = "text"
+duration = "10 min"
+body = "02-electromagnetic-radiation-and-the-spectrum.md"
+
+[[lessons]]
+title = "Quiz: Electromagnetic radiation and the spectrum"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How are wavelength and frequency related for EM radiation?"
+explanation = "c = lambda * nu, so a shorter wavelength means a higher frequency."
+options = [
+  { text = "They are equal" },
+  { text = "They are unrelated" },
+  { text = "Their product is the speed of light: c = lambda * nu, so they are inversely proportional", correct = true },
+  { text = "Frequency is always twice the wavelength" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about photon energy is correct?"
+explanation = "Energy is inversely proportional to wavelength."
+options = [
+  { text = "Longer wavelength carries more energy per photon" },
+  { text = "Shorter wavelength carries more energy per photon, since E = h * c / lambda", correct = true },
+  { text = "Energy does not depend on wavelength" },
+  { text = "Energy depends only on distance from the source" },
+]
+
+[[lessons.quiz]]
+prompt = "In which region does the Earth itself mainly emit radiation?"
+explanation = "The Sun dominates the visible and near infrared; the Earth at around 300 K emits in the thermal infrared."
+options = [
+  { text = "Visible light" },
+  { text = "The thermal infrared, around 8 to 14 micrometers", correct = true },
+  { text = "Ultraviolet" },
+  { text = "Gamma rays" },
+]
+
+[[lessons]]
+title = "Radiation and the atmosphere"
+type = "text"
+duration = "10 min"
+body = "04-radiation-and-the-atmosphere.md"
+
+[[lessons]]
+title = "Quiz: Radiation and the atmosphere"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Rayleigh scattering is proportional to 1 / lambda^4. What does that imply?"
+explanation = "The strong inverse-fourth-power dependence hits the blue end hardest."
+options = [
+  { text = "Long wavelengths scatter most" },
+  { text = "Short wavelengths (blue) scatter far more than long ones (red), which is why the sky is blue and haze is bluish", correct = true },
+  { text = "All wavelengths scatter equally" },
+  { text = "Scattering does not depend on wavelength" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an 'atmospheric window'?"
+explanation = "Sensor bands are placed inside windows (for example 8 to 14 micrometers for land surface temperature) and away from absorption features."
+options = [
+  { text = "A gap in the clouds" },
+  { text = "A range of wavelengths that transmits through the atmosphere with little absorption, so sensors are designed to use it", correct = true },
+  { text = "The field of view of the sensor" },
+  { text = "A software setting for contrast" },
+]
+
+[[lessons.quiz]]
+prompt = "Which effect adds an unwanted additive signal (path radiance) to imagery?"
+explanation = "Scattering adds path radiance on top of the surface signal; correction estimates and removes it."
+options = [
+  { text = "Absorption by water vapor" },
+  { text = "Scattering of radiation into the sensor's view, worst in the blue", correct = true },
+  { text = "The Earth's rotation" },
+  { text = "Sensor dark current only" },
+]
+
+[[lessons]]
+title = "Spectral signatures of surfaces"
+type = "text"
+duration = "10 min"
+body = "06-spectral-signatures-of-surfaces.md"
+
+[[lessons]]
+title = "Quiz: Spectral signatures of surfaces"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the 'red edge' in a vegetation spectral signature?"
+explanation = "Chlorophyll absorbs red while leaf structure reflects NIR, producing the steep red edge."
+options = [
+  { text = "A calibration error at the edge of the sensor" },
+  { text = "The sharp rise in reflectance from low in the red to high in the near infrared - the key feature of healthy vegetation", correct = true },
+  { text = "The red border drawn around a map" },
+  { text = "A type of atmospheric absorption" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is clear water very dark in near-infrared bands?"
+explanation = "Strong NIR absorption makes water appear dark, which helps map water bodies."
+options = [
+  { text = "Water reflects NIR strongly" },
+  { text = "Water absorbs almost all near-infrared radiation, so little is reflected back to the sensor", correct = true },
+  { text = "NIR cannot reach the ground" },
+  { text = "Sensors ignore water pixels" },
+]
+
+[[lessons.quiz]]
+prompt = "For the values red = 0.04 and nir = 0.45, what is NDVI = (nir - red) / (nir + red)?"
+explanation = "(0.45 - 0.04) / (0.45 + 0.04) = 0.41 / 0.49 = about 0.84."
+options = [
+  { text = "About -0.84" },
+  { text = "About 0.0" },
+  { text = "About 0.84, indicating dense vegetation", correct = true },
+  { text = "Exactly 1.0" },
+]
+
+[[lessons]]
+title = "Sensors: optical, multispectral and hyperspectral"
+type = "text"
+duration = "10 min"
+body = "08-sensors-optical-multispectral-and-hyperspectral.md"
+
+[[lessons]]
+title = "Quiz: Sensors: optical, multispectral and hyperspectral"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes a hyperspectral sensor from a multispectral one?"
+explanation = "Multispectral uses a handful of wide bands; hyperspectral uses hundreds of narrow ones for fine spectral detail."
+options = [
+  { text = "It has higher spatial resolution by definition" },
+  { text = "It records hundreds of very narrow, contiguous bands, reconstructing a near-continuous spectrum per pixel", correct = true },
+  { text = "It only records a single broad band" },
+  { text = "It works only at night" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a panchromatic band usually offer the finest spatial detail?"
+explanation = "Trading color for light-gathering lets panchromatic pixels be smaller (for example 15 m on Landsat 8)."
+options = [
+  { text = "It uses a longer wavelength" },
+  { text = "One broad band collects more light, so smaller pixels still receive enough signal for a sharp image", correct = true },
+  { text = "It has more bands" },
+  { text = "It ignores the atmosphere" },
+]
+
+[[lessons.quiz]]
+prompt = "In the rasterio snippet, what does src.read(8) return for the Sentinel-2 scene?"
+explanation = "read(n) returns the array of pixel values for band n; band 8 is Sentinel-2's 10 m NIR band."
+options = [
+  { text = "The coordinate reference system" },
+  { text = "The number of bands" },
+  { text = "The pixel values of band 8 (the NIR band)", correct = true },
+  { text = "The file size" },
+]
+
+[[lessons]]
+title = "Thermal and microwave remote sensing"
+type = "text"
+duration = "10 min"
+body = "10-thermal-and-microwave-remote-sensing.md"
+
+[[lessons]]
+title = "Quiz: Thermal and microwave remote sensing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why can thermal infrared sensors operate at night?"
+explanation = "Emitted thermal radiation is present day and night, unlike reflected sunlight."
+options = [
+  { text = "They use a powerful lamp" },
+  { text = "They measure radiation the surface emits because it is warm, not reflected sunlight", correct = true },
+  { text = "They only work with moonlight" },
+  { text = "They are actually radar" },
+]
+
+[[lessons.quiz]]
+prompt = "By Wien's law, a warmer object's emission peak moves which way?"
+explanation = "lambda_max is inversely proportional to temperature, so hotter means a shorter peak wavelength."
+options = [
+  { text = "To longer wavelengths" },
+  { text = "To shorter wavelengths, since lambda_max = b / T", correct = true },
+  { text = "It does not move" },
+  { text = "It disappears" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the key advantage of active radar (SAR) over optical sensors?"
+explanation = "SAR is the all-weather, day-or-night workhorse, ideal for cloudy regions and flood mapping."
+options = [
+  { text = "It produces natural color images" },
+  { text = "It has the finest spectral resolution" },
+  { text = "It supplies its own illumination and penetrates clouds, so it works day or night in any weather", correct = true },
+  { text = "It requires bright sunlight" },
+]
+
+[[lessons]]
+title = "Spatial, spectral, radiometric and temporal resolution"
+type = "text"
+duration = "10 min"
+body = "12-spatial-spectral-radiometric-and-temporal-resolution.md"
+
+[[lessons]]
+title = "Quiz: Spatial, spectral, radiometric and temporal resolution"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does radiometric resolution describe?"
+explanation = "More bits means more brightness levels and finer contrast between dark and bright targets."
+options = [
+  { text = "The ground size of a pixel" },
+  { text = "The revisit time of the satellite" },
+  { text = "How finely brightness is quantized, expressed in bits (for example 12-bit stores 4096 levels)", correct = true },
+  { text = "The number of spectral bands" },
+]
+
+[[lessons.quiz]]
+prompt = "Using GSD = (pixel_pitch * H) / f with pitch = 6.5 um, H = 700 km, f = 0.5 m, the GSD is about:"
+explanation = "(6.5e-6 * 700000) / 0.5 = 4.55 / 0.5 = 9.1 m per pixel."
+options = [
+  { text = "About 0.9 m" },
+  { text = "About 9.1 m", correct = true },
+  { text = "About 91 m" },
+  { text = "About 700 m" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can a sensor not maximize all four resolutions at once?"
+explanation = "Light is finite; gains in one resolution usually cost another, so you match the sensor to the application."
+options = [
+  { text = "Software limits the file size" },
+  { text = "They trade off physically - finer pixels collect less light, so you give up spectral bands, swath, or revisit frequency", correct = true },
+  { text = "Governments forbid it" },
+  { text = "They do not actually trade off" },
+]
+
+[[lessons]]
+title = "Radiometric and atmospheric correction"
+type = "text"
+duration = "10 min"
+body = "14-radiometric-and-atmospheric-correction.md"
+
+[[lessons]]
+title = "Quiz: Radiometric and atmospheric correction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does radiometric correction primarily fix?"
+explanation = "Radiometric correction addresses the sensor; atmospheric correction addresses the air."
+options = [
+  { text = "The map projection" },
+  { text = "Sensor effects - converting digital numbers to physical radiance and repairing striping, dropped lines and bias", correct = true },
+  { text = "The scattering of the atmosphere" },
+  { text = "The file format" },
+]
+
+[[lessons.quiz]]
+prompt = "What assumption underlies Dark Object Subtraction?"
+explanation = "DOS treats the residual brightness of dark objects as path radiance and removes it."
+options = [
+  { text = "The brightest pixels are pure vegetation" },
+  { text = "The darkest pixels (deep shadow, clear water) should be near zero, so their brightness estimates the haze to subtract", correct = true },
+  { text = "Every pixel has the same reflectance" },
+  { text = "The atmosphere adds no signal" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct order of the correction chain?"
+explanation = "Fix the sensor first, then remove the atmosphere, to reach comparable surface reflectance."
+options = [
+  { text = "Atmospheric correction, then radiometric correction" },
+  { text = "Digital number to radiance (radiometric), then radiance to surface reflectance (atmospheric)", correct = true },
+  { text = "Only atmospheric correction is ever needed" },
+  { text = "The order does not matter" },
+]
+
+[[lessons]]
+title = "From digital number to reflectance"
+type = "text"
+duration = "10 min"
+body = "16-from-digital-number-to-reflectance.md"
+
+[[lessons]]
+title = "Quiz: From digital number to reflectance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a digital number (DN) before calibration?"
+explanation = "You must apply the provider's gain and offset (from the MTL or product XML) to give a DN physical meaning."
+options = [
+  { text = "A physically meaningful reflectance" },
+  { text = "A raw integer count from the detector with no physical meaning until metadata coefficients are applied", correct = true },
+  { text = "The surface temperature in kelvin" },
+  { text = "A coordinate in the projection" },
+]
+
+[[lessons.quiz]]
+prompt = "Why divide the rescaled value by the sine of the sun elevation angle?"
+explanation = "The solar-angle term normalizes for illumination geometry across seasons and latitudes."
+options = [
+  { text = "To convert to kelvin" },
+  { text = "A low Sun delivers less illumination per unit area, so dividing by sin(elevation) recovers true reflectance and lets scenes be compared", correct = true },
+  { text = "To remove clouds" },
+  { text = "To change the map projection" },
+]
+
+[[lessons.quiz]]
+prompt = "At what stage should you compute indices like NDVI or run a classifier?"
+explanation = "Only at surface reflectance do the numbers mean the same thing across bands, dates and places."
+options = [
+  { text = "On the raw digital numbers" },
+  { text = "On uncorrected reflectance before the solar term" },
+  { text = "On surface reflectance, after both radiometric and atmospheric correction, so values are comparable", correct = true },
+  { text = "It never matters which stage" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "How are wavelength and frequency related for electromagnetic radiation?"
+explanation = "The product of wavelength and frequency is the constant speed of light."
+options = [
+  { text = "They are independent" },
+  { text = "c = lambda * nu, so they are inversely proportional - shorter wavelength means higher frequency", correct = true },
+  { text = "Frequency equals wavelength" },
+  { text = "Both increase together without limit" },
+]
+
+[[lessons.quiz]]
+prompt = "Rayleigh scattering is proportional to 1 / lambda^4. What follows?"
+explanation = "The steep inverse dependence hits short wavelengths hardest."
+options = [
+  { text = "Red light scatters most" },
+  { text = "Blue (short wavelength) scatters far more than red, adding a bluish haze that correction must remove", correct = true },
+  { text = "Scattering is wavelength independent" },
+  { text = "Only the thermal band scatters" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an atmospheric window?"
+explanation = "Bands are designed to sit in windows and avoid absorption features."
+options = [
+  { text = "A gap in the satellite's orbit" },
+  { text = "A wavelength range that transmits through the atmosphere with little absorption, where sensor bands are placed", correct = true },
+  { text = "A user-interface panel" },
+  { text = "The sensor's dark current" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the vegetation 'red edge'?"
+explanation = "The red edge is the most useful feature in optical vegetation analysis and drives NDVI."
+options = [
+  { text = "A defect at the image border" },
+  { text = "The sharp rise from low red reflectance to high near-infrared reflectance - the signature of healthy vegetation", correct = true },
+  { text = "An atmospheric absorption band" },
+  { text = "A radar echo" },
+]
+
+[[lessons.quiz]]
+prompt = "NDVI is defined as which expression?"
+explanation = "The normalized difference of NIR and red ranges from -1 to +1 and is high over vegetation."
+options = [
+  { text = "(red - nir) / (red * nir)" },
+  { text = "(nir - red) / (nir + red)", correct = true },
+  { text = "nir + red" },
+  { text = "red / nir only" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes hyperspectral from multispectral sensors?"
+explanation = "Hundreds of narrow bands let hyperspectral identify specific materials, at the cost of data volume."
+options = [
+  { text = "Hyperspectral always has finer spatial resolution" },
+  { text = "Hyperspectral records hundreds of narrow contiguous bands versus a handful of wide multispectral bands", correct = true },
+  { text = "Multispectral works only at night" },
+  { text = "They are identical" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can radar (SAR) image through clouds day or night?"
+explanation = "Active microwave supplies its own illumination and penetrates weather, unlike optical sensors."
+options = [
+  { text = "It uses reflected sunlight efficiently" },
+  { text = "It is active - it transmits its own microwave pulse, which penetrates clouds and needs no sunlight", correct = true },
+  { text = "It measures visible color" },
+  { text = "It only works in clear skies" },
+]
+
+[[lessons.quiz]]
+prompt = "Which four resolutions describe a remote sensing system?"
+explanation = "The four resolutions trade against one another, so you match the sensor to the application."
+options = [
+  { text = "Speed, cost, weight, power" },
+  { text = "Spatial (pixel size), spectral (bands), radiometric (bit depth), and temporal (revisit time)", correct = true },
+  { text = "Red, green, blue, infrared" },
+  { text = "Gain, offset, bias, noise" },
+]
+
+[[lessons.quiz]]
+prompt = "Using GSD = (pixel_pitch * H) / f, larger pixel_pitch or altitude does what to GSD?"
+explanation = "GSD grows with pixel pitch and altitude and shrinks with focal length."
+options = [
+  { text = "Decreases GSD, giving finer detail" },
+  { text = "Increases GSD, giving coarser detail, while a longer focal length decreases it", correct = true },
+  { text = "Has no effect on GSD" },
+  { text = "Changes only the number of bands" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct order to turn a raw pixel into analysis-ready data?"
+explanation = "Calibrate the sensor, apply the solar term, then remove the atmosphere - only then compute indices."
+options = [
+  { text = "Compute NDVI first, then correct" },
+  { text = "DN to radiance/TOA reflectance (radiometric, with solar angle), then atmospheric correction to surface reflectance", correct = true },
+  { text = "Atmospheric correction before any sensor calibration" },
+  { text = "No correction is ever needed" },
+]

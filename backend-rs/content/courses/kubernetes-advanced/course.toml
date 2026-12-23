@@ -1,0 +1,181 @@
+title = "Kubernetes — Advanced"
+description = "Operate Kubernetes in production: packaging with Helm and extending the API with operators/CRDs, locking it down with RBAC, and running reliably with probes, limits and rollouts."
+level = "Advanced"
+
+[[lessons]]
+title = "Helm & extending the API"
+type = "text"
+duration = "10 min"
+body = "00-helm-extending-the-api.md"
+
+[[lessons]]
+title = "Quiz: Helm & extending the API"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is Helm described as in this lesson?"
+explanation = "Helm is the package manager that packages many manifests into a templated, versioned chart you install with one command."
+options = [
+  { text = "A controller that reconciles custom resources" },
+  { text = "The package manager that bundles many manifests into a templated chart", correct = true },
+  { text = "A network policy engine that restricts Pod traffic" },
+  { text = "A built-in Kubernetes object type for databases" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lesson say a single Helm chart is parameterised across environments?"
+explanation = "Values supplied through values.yaml or --set parameterise the same chart across environments."
+options = [
+  { text = "By editing the chart source for each environment" },
+  { text = "Through values supplied via values.yaml or --set", correct = true },
+  { text = "By installing a separate operator per environment" },
+  { text = "By defining a new CRD for every environment" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lesson, what is an operator?"
+explanation = "An operator is a controller that reconciles CRDs, encoding operational know-how using the same desired-state pattern."
+options = [
+  { text = "A controller that reconciles custom resources, encoding operational know-how", correct = true },
+  { text = "A command that rolls back a Helm release to a prior revision" },
+  { text = "A ServiceAccount that grants Pods least privilege" },
+  { text = "A chart repository hosted by a vendor" },
+]
+
+[[lessons]]
+title = "RBAC & security"
+type = "text"
+duration = "9 min"
+body = "02-rbac-security.md"
+
+[[lessons]]
+title = "Quiz: RBAC & security"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Role-Based Access Control govern in the lesson?"
+explanation = "RBAC governs who (and which Pods) can do what."
+options = [
+  { text = "How charts are versioned and rolled back" },
+  { text = "Who and which Pods can do what", correct = true },
+  { text = "How the scheduler reserves CPU and memory" },
+  { text = "Which container image registries are trusted" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a ServiceAccount according to the lesson?"
+explanation = "A ServiceAccount is a Pod's identity, and you grant it the least privilege it needs."
+options = [
+  { text = "A Pod's identity, which should be granted least privilege", correct = true },
+  { text = "A rule that lists allowed verbs on a resource" },
+  { text = "A default-deny rule for Pod-to-Pod traffic" },
+  { text = "A templated chart installed with one command" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lesson say NetworkPolicies should be applied?"
+explanation = "NetworkPolicies should be default-deny, then allow only what is required."
+options = [
+  { text = "Allow all traffic, then block known-bad sources" },
+  { text = "Default-deny, then allow only what is required", correct = true },
+  { text = "Only between Pods that share a ServiceAccount" },
+  { text = "Only on Pods that run as non-root" },
+]
+
+[[lessons]]
+title = "Production: probes, limits & rollouts"
+type = "text"
+duration = "10 min"
+body = "04-production-probes-limits-rollouts.md"
+
+[[lessons]]
+title = "Quiz: Production: probes, limits & rollouts"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a livenessProbe do when it fails?"
+explanation = "A livenessProbe restarts the container if it fails."
+options = [
+  { text = "Stops sending traffic to the container" },
+  { text = "Restarts the container", correct = true },
+  { text = "Rolls back the Deployment to the previous version" },
+  { text = "Caps the container's CPU and memory" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lesson, what role do resource requests play?"
+explanation = "Requests drive scheduling and the HPA; the scheduler reserves the requested capacity."
+options = [
+  { text = "They cap the maximum CPU and memory a container can use" },
+  { text = "They drive scheduling and the HPA by reserving capacity", correct = true },
+  { text = "They restart the container when health checks fail" },
+  { text = "They define which Pods may talk to which" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command instantly reverts a Deployment to its previous version?"
+explanation = "kubectl rollout undo deployment/web rolls back a Deployment to its previous version instantly."
+options = [
+  { text = "kubectl rollout status deployment/web" },
+  { text = "kubectl rollout undo deployment/web", correct = true },
+  { text = "helm rollback web 1" },
+  { text = "kubectl rollout restart deployment/web" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "Which tool packages many manifests into a templated, versioned chart?"
+explanation = "Helm is the package manager that bundles manifests into a templated, versioned chart."
+options = [
+  { text = "An operator" },
+  { text = "Helm", correct = true },
+  { text = "A NetworkPolicy" },
+  { text = "Argo CD" },
+]
+
+[[lessons.quiz]]
+prompt = "What lets you teach Kubernetes new object types?"
+explanation = "CRDs let you add new object types, and an operator reconciles them."
+options = [
+  { text = "Custom Resource Definitions (CRDs)", correct = true },
+  { text = "Resource requests and limits" },
+  { text = "Readiness probes" },
+  { text = "RoleBindings" },
+]
+
+[[lessons.quiz]]
+prompt = "Under RBAC, what should you grant a ServiceAccount?"
+explanation = "A ServiceAccount is a Pod's identity and should be granted the least privilege it needs."
+options = [
+  { text = "Cluster-admin so Pods never hit permission errors" },
+  { text = "The least privilege it needs", correct = true },
+  { text = "Access only during business hours" },
+  { text = "The same role as every other Pod" },
+]
+
+[[lessons.quiz]]
+prompt = "Which probe controls whether a Pod receives traffic?"
+explanation = "The readinessProbe only sends traffic to the Pod when it passes."
+options = [
+  { text = "livenessProbe" },
+  { text = "readinessProbe", correct = true },
+  { text = "startupProbe" },
+  { text = "healthProbe" },
+]
+
+[[lessons.quiz]]
+prompt = "What does pairing rollouts with GitOps tools like Argo CD or Flux achieve?"
+explanation = "GitOps keeps the cluster's state matching a git repo, making operations auditable and reproducible."
+options = [
+  { text = "It keeps the cluster's state matching a git repo for auditable, reproducible operations", correct = true },
+  { text = "It removes the need for resource requests and limits" },
+  { text = "It replaces RBAC with network policies" },
+  { text = "It packages manifests into Helm charts automatically" },
+]

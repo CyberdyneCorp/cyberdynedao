@@ -1,0 +1,110 @@
+title = "Web Development — Advanced"
+description = "Production web engineering: performance and Core Web Vitals, HTTP caching and CDNs, the web security model (XSS, CSRF, CORS, CSP), GraphQL vs REST, real-time (WebSockets/SSE), and scaling/deployment — with a runnable XSS-defence lab."
+level = "Advanced"
+
+[[lessons]]
+title = "Web performance & Core Web Vitals"
+type = "text"
+duration = "11 min"
+body = "00-web-performance-core-web-vitals.md"
+
+[[lessons]]
+title = "HTTP caching & CDNs"
+type = "text"
+duration = "10 min"
+body = "01-http-caching-cdns.md"
+
+[[lessons]]
+title = "The web security model"
+type = "text"
+duration = "11 min"
+body = "02-the-web-security-model.md"
+
+[[lessons]]
+title = "Stop XSS: escape on output"
+type = "code"
+duration = "12 min"
+body = "03-stop-xss-escape-on-output.md"
+
+[[lessons]]
+title = "GraphQL & API design at scale"
+type = "text"
+duration = "9 min"
+body = "04-graphql-api-design-at-scale.md"
+
+[[lessons]]
+title = "Real-time: WebSockets, SSE & polling"
+type = "text"
+duration = "9 min"
+body = "05-real-time-websockets-sse-polling.md"
+
+[[lessons]]
+title = "Deploying & scaling web apps"
+type = "text"
+duration = "10 min"
+body = "06-deploying-scaling-web-apps.md"
+
+[[lessons]]
+title = "Quiz: Production Web Engineering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which usually has the biggest impact on web performance?"
+explanation = "JS is the most expensive resource (download + parse + main-thread execution); cutting it most improves LCP/INP."
+options = [
+  { text = "Shipping less JavaScript (code-splitting, lazy-loading, tree-shaking)", correct = true },
+  { text = "Adding more CSS files" },
+  { text = "Using more semantic tags" },
+  { text = "Renaming variables" },
+]
+
+[[lessons.quiz]]
+prompt = "How do content-hashed asset names (app.9f3a2.js) help caching?"
+explanation = "Immutable, long-cached URLs that change only when content changes give perfect caching without staleness."
+options = [
+  { text = "Files can be cached forever (immutable); a new deploy changes the hash/URL so caches never serve stale code", correct = true },
+  { text = "They make files smaller" },
+  { text = "They encrypt the files" },
+  { text = "They disable the CDN" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the defence against XSS?"
+explanation = "Context-aware escaping (plus CSP and framework auto-escaping) stops injected markup from executing."
+options = [
+  { text = "Escape/encode user data on output and apply a Content-Security-Policy", correct = true },
+  { text = "Allow all inline scripts" },
+  { text = "Disable HTTPS" },
+  { text = "Store passwords in cookies" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem does CORS address?"
+explanation = "The browser blocks cross-origin reads by default (SOP); CORS headers from the server selectively allow them."
+options = [
+  { text = "It's the controlled exception to the Same-Origin Policy, letting a server opt in to cross-origin browser requests", correct = true },
+  { text = "It encrypts traffic" },
+  { text = "It is a server-side firewall" },
+  { text = "It speeds up the database" },
+]
+
+[[lessons.quiz]]
+prompt = "When is GraphQL a better fit than REST?"
+explanation = "GraphQL lets clients fetch exactly the fields they need in one request; REST is simpler and more cacheable for plain resources."
+options = [
+  { text = "Complex, nested data with many client shapes that suffer over/under-fetching from REST", correct = true },
+  { text = "When HTTP URL caching is the top priority" },
+  { text = "For the simplest possible CRUD resource" },
+  { text = "When you want no schema at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Which real-time mechanism fits a two-way, high-frequency app like chat or multiplayer games?"
+explanation = "WebSockets give low-overhead bidirectional messaging; SSE is server→client only, and polling is laggy/wasteful."
+options = [
+  { text = "WebSockets — a full-duplex, persistent connection", correct = true },
+  { text = "Short polling" },
+  { text = "Server-Sent Events (one-way only)" },
+  { text = "A plain GET request" },
+]

@@ -1,0 +1,314 @@
+title = "Phylogenetics & Molecular Evolution — Basics"
+description = "How biologists reconstruct the tree of life from molecular data. Start with reading and rooting phylogenetic trees, the meaning of homology, orthology and paralogy, how sequences are aligned, and the first quantitative tools — genetic distances and distance-based tree building. Built on real biological detail with interactive plots and diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "What a phylogenetic tree means"
+type = "text"
+duration = "10 min"
+body = "00-what-a-phylogenetic-tree-means.md"
+
+[[lessons]]
+title = "Quiz: What a phylogenetic tree means"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an internal node of a phylogenetic tree represent?"
+explanation = "Tips are observed taxa; internal nodes are inferred ancestors."
+options = [
+  { text = "An inferred common ancestor", correct = true },
+  { text = "A currently living species" },
+  { text = "A measurement error" },
+  { text = "A geographic location" },
+]
+
+[[lessons.quiz]]
+prompt = "A clade (monophyletic group) consists of:"
+explanation = "Only a complete ancestor-plus-all-descendants group reflects real history."
+options = [
+  { text = "An ancestor plus all of its descendants", correct = true },
+  { text = "An ancestor plus some of its descendants" },
+  { text = "Several unrelated lineages grouped by similarity" },
+  { text = "Only the tip taxa drawn next to each other" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does rotating the two children of a node not change the tree?"
+explanation = "Topology is defined by branching pattern; tip order is arbitrary."
+options = [
+  { text = "Trees encode shared ancestry, not the left-right order of tips", correct = true },
+  { text = "Rotation deletes a branch" },
+  { text = "Rotation changes the root" },
+  { text = "Tip order is the only thing that matters" },
+]
+
+[[lessons]]
+title = "Rooting, polarity and the outgroup"
+type = "text"
+duration = "10 min"
+body = "02-rooting-polarity-and-the-outgroup.md"
+
+[[lessons]]
+title = "Quiz: Rooting, polarity and the outgroup"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does rooting a tree provide that an unrooted tree lacks?"
+explanation = "Only a rooted tree distinguishes ancestor from descendant."
+options = [
+  { text = "Polarity: the direction of time and ancestral vs derived states", correct = true },
+  { text = "The number of taxa" },
+  { text = "The alignment columns" },
+  { text = "The substitution rate" },
+]
+
+[[lessons.quiz]]
+prompt = "The standard way to root a tree is to use:"
+explanation = "The root is placed on the branch joining outgroup to ingroup."
+options = [
+  { text = "An outgroup known to lie outside the ingroup", correct = true },
+  { text = "The taxon with the longest name" },
+  { text = "The first taxon in the file" },
+  { text = "A randomly chosen tip" },
+]
+
+[[lessons.quiz]]
+prompt = "Midpoint rooting can mislead when:"
+explanation = "Midpoint rooting assumes a roughly clock-like (constant-rate) tree."
+options = [
+  { text = "Substitution rates vary strongly across lineages", correct = true },
+  { text = "All lineages evolve at the same rate" },
+  { text = "The alignment is gap-free" },
+  { text = "There are exactly three taxa" },
+]
+
+[[lessons]]
+title = "Homology, orthology and paralogy"
+type = "text"
+duration = "11 min"
+body = "04-homology-orthology-and-paralogy.md"
+
+[[lessons]]
+title = "Quiz: Homology, orthology and paralogy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Orthologs and paralogs differ in that:"
+explanation = "Speciation produces orthologs; duplication produces paralogs."
+options = [
+  { text = "Orthologs arise by speciation, paralogs by gene duplication", correct = true },
+  { text = "Orthologs arise by duplication, paralogs by speciation" },
+  { text = "Both arise only by horizontal transfer" },
+  { text = "They are synonyms" },
+]
+
+[[lessons.quiz]]
+prompt = "Similarity produced by convergence rather than common ancestry is called:"
+explanation = "Homoplasy is similarity not inherited from a common ancestor."
+options = [
+  { text = "Homoplasy", correct = true },
+  { text = "Orthology" },
+  { text = "Synteny" },
+  { text = "Recombination" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is mixing paralogs into a species-tree dataset a problem?"
+explanation = "Sampling different paralogs across taxa traces duplication, not speciation."
+options = [
+  { text = "It recovers the gene history rather than the species history", correct = true },
+  { text = "Paralogs cannot be aligned at all" },
+  { text = "Paralogs have no mutations" },
+  { text = "It always improves accuracy" },
+]
+
+[[lessons]]
+title = "Multiple sequence alignment"
+type = "text"
+duration = "11 min"
+body = "06-multiple-sequence-alignment.md"
+
+[[lessons]]
+title = "Quiz: Multiple sequence alignment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a multiple sequence alignment, a column ideally contains:"
+explanation = "Each column is a hypothesis of positional homology."
+options = [
+  { text = "Residues that are positionally homologous (descend from one ancestral site)", correct = true },
+  { text = "Residues chosen at random" },
+  { text = "Only the most common base" },
+  { text = "Gaps only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do practical tools use progressive alignment along a guide tree?"
+explanation = "Optimal MSA is NP-hard, so heuristics like progressive alignment are used."
+options = [
+  { text = "Exact multiple alignment is computationally intractable", correct = true },
+  { text = "Progressive alignment is always optimal" },
+  { text = "Guide trees remove the need for sequences" },
+  { text = "It avoids using any scoring scheme" },
+]
+
+[[lessons.quiz]]
+prompt = "Trimming tools such as trimAl or Gblocks are used to:"
+explanation = "Masking unreliable columns avoids spurious homology signal."
+options = [
+  { text = "Remove ambiguously aligned, gap-rich regions before tree building", correct = true },
+  { text = "Add new sequences" },
+  { text = "Root the final tree" },
+  { text = "Increase the number of taxa" },
+]
+
+[[lessons]]
+title = "Genetic distances and saturation"
+type = "text"
+duration = "11 min"
+body = "08-genetic-distances-and-saturation.md"
+
+[[lessons]]
+title = "Quiz: Genetic distances and saturation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The p-distance between two aligned sequences is:"
+explanation = "p-distance is the fraction of differing aligned positions."
+options = [
+  { text = "The proportion of sites that differ", correct = true },
+  { text = "The number of taxa" },
+  { text = "The transition/transversion ratio" },
+  { text = "The branch length in time" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does p-distance underestimate true divergence over long times?"
+explanation = "Hidden multiple hits make observed differences plateau."
+options = [
+  { text = "Multiple substitutions hit the same site (saturation)", correct = true },
+  { text = "Sequences get shorter" },
+  { text = "Mutations stop occurring" },
+  { text = "Gaps are counted twice" },
+]
+
+[[lessons.quiz]]
+prompt = "The Jukes-Cantor correction blows up as the p-distance approaches:"
+explanation = "At p = 3/4 the JC69 logarithm diverges: the signal is saturated."
+options = [
+  { text = "0.75", correct = true },
+  { text = "0.10" },
+  { text = "0.50" },
+  { text = "1.00" },
+]
+
+[[lessons]]
+title = "Distance-based tree building: UPGMA and Neighbor-Joining"
+type = "text"
+duration = "11 min"
+body = "10-distance-based-tree-building-upgma-and-neighbor-joining.md"
+
+[[lessons]]
+title = "Quiz: Distance-based tree building: UPGMA and Neighbor-Joining"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "UPGMA assumes which of the following?"
+explanation = "UPGMA is correct only under a constant-rate clock."
+options = [
+  { text = "A strict molecular clock (equal rates in all lineages)", correct = true },
+  { text = "Unequal rates among lineages" },
+  { text = "No mutations occur" },
+  { text = "All branches have zero length" },
+]
+
+[[lessons.quiz]]
+prompt = "What advantage does Neighbor-Joining have over UPGMA?"
+explanation = "NJ minimizes total branch length and tolerates rate variation."
+options = [
+  { text = "It does not assume a molecular clock and handles unequal rates", correct = true },
+  { text = "It always produces a rooted ultrametric tree" },
+  { text = "It uses no distance matrix" },
+  { text = "It examines every possible topology exhaustively" },
+]
+
+[[lessons.quiz]]
+prompt = "A general limitation of distance methods compared with likelihood is that they:"
+explanation = "Distances lose the site-by-site signal that character-based methods use."
+options = [
+  { text = "Summarize sequences into distances, discarding per-site information", correct = true },
+  { text = "Cannot run on more than four taxa" },
+  { text = "Require a Bayesian prior" },
+  { text = "Always take longer to compute" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which group reflects true evolutionary history?"
+explanation = "Only a clade (ancestor plus all descendants) is a natural group."
+options = [
+  { text = "A monophyletic clade", correct = true },
+  { text = "A paraphyletic group" },
+  { text = "A polyphyletic group" },
+  { text = "Any group of similar-looking taxa" },
+]
+
+[[lessons.quiz]]
+prompt = "An outgroup is used primarily to:"
+explanation = "Outgroup rooting gives the direction of evolutionary change."
+options = [
+  { text = "Root the tree and establish character polarity", correct = true },
+  { text = "Increase the alignment length" },
+  { text = "Remove homoplasy" },
+  { text = "Speed up the computation" },
+]
+
+[[lessons.quiz]]
+prompt = "Genes that arose by duplication within a genome are:"
+explanation = "Duplication yields paralogs; speciation yields orthologs."
+options = [
+  { text = "Paralogs", correct = true },
+  { text = "Orthologs" },
+  { text = "Outgroups" },
+  { text = "Synonymous sites" },
+]
+
+[[lessons.quiz]]
+prompt = "Each column of a good MSA represents:"
+explanation = "Columns align residues inferred to share one ancestral position."
+options = [
+  { text = "A hypothesis of positional homology", correct = true },
+  { text = "A single species" },
+  { text = "A guide tree node" },
+  { text = "A bootstrap replicate" },
+]
+
+[[lessons.quiz]]
+prompt = "Distance corrections such as Jukes-Cantor are needed because:"
+explanation = "Corrections recover true substitutions per site from observed differences."
+options = [
+  { text = "Observed differences saturate due to multiple hits", correct = true },
+  { text = "Sequences cannot be aligned" },
+  { text = "Mutations are always beneficial" },
+  { text = "Trees must be ultrametric" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with UPGMA, Neighbor-Joining is preferred because it:"
+explanation = "NJ is consistent for additive distances under varying rates."
+options = [
+  { text = "Does not assume a molecular clock", correct = true },
+  { text = "Is the only method that needs an alignment" },
+  { text = "Produces no branch lengths" },
+  { text = "Requires fewer than three taxa" },
+]

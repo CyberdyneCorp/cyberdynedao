@@ -1,0 +1,222 @@
+title = "Statistical Inference — Intermediate"
+description = "Testing claims with data: hypothesis tests and p-values, Type I/II errors and power, t-tests for comparing groups, and a full A/B-testing workflow. The decision-making core of experiments and data science, with interactive plots."
+level = "Intermediate"
+
+[[lessons]]
+title = "Hypothesis testing & p-values"
+type = "text"
+duration = "13 min"
+body = "00-hypothesis-testing-p-values.md"
+
+[[lessons]]
+title = "Quiz: Hypothesis testing & p-values"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the null hypothesis H0 represent in a hypothesis test?"
+explanation = "H0 is the default 'nothing is going on' assumption of no effect or no difference."
+options = [
+  { text = "The effect you are hoping to prove is real" },
+  { text = "The default assumption that nothing is going on, such as no effect or no difference", correct = true },
+  { text = "The probability that the data is correct" },
+  { text = "The largest acceptable sample size for the test" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the p-value defined in this lesson?"
+explanation = "The p-value is the probability of a result at least as extreme as observed assuming H0 is true."
+options = [
+  { text = "The probability that the null hypothesis is true" },
+  { text = "The probability of a result at least this extreme if H0 were true", correct = true },
+  { text = "The probability that the alternative hypothesis is false" },
+  { text = "The fixed cutoff alpha used to reject H0" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about p-values does the lesson warn is a misconception?"
+explanation = "The lesson stresses a p-value is NOT the probability the null is true."
+options = [
+  { text = "A small p-value means the data is unlikely under H0" },
+  { text = "A p-value is the probability that the null is true", correct = true },
+  { text = "p-hacking and multiple comparisons inflate false positives" },
+  { text = "We typically reject H0 at alpha = 0.05" },
+]
+
+[[lessons]]
+title = "Errors, power & sample size"
+type = "text"
+duration = "12 min"
+body = "02-errors-power-sample-size.md"
+
+[[lessons]]
+title = "Quiz: Errors, power & sample size"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a Type I error?"
+explanation = "A Type I error is a false positive: rejecting H0 when it is true, with rate alpha."
+options = [
+  { text = "Rejecting H0 when it is actually true, a false positive at rate alpha", correct = true },
+  { text = "Failing to reject H0 when H1 is true, a false negative" },
+  { text = "Choosing too large a sample size" },
+  { text = "Computing the test statistic incorrectly" },
+]
+
+[[lessons.quiz]]
+prompt = "How is statistical power defined?"
+explanation = "Power equals 1 minus beta, the chance of detecting a real effect."
+options = [
+  { text = "alpha, the Type I error rate" },
+  { text = "beta, the Type II error rate" },
+  { text = "1 minus beta, the chance of detecting a real effect", correct = true },
+  { text = "The probability that H0 is true" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lesson, which factors increase a test's power?"
+explanation = "Power grows with the effect size, the sample size, and a larger alpha."
+options = [
+  { text = "A smaller effect size and a smaller sample size" },
+  { text = "A larger effect size, a larger sample size, and a larger alpha", correct = true },
+  { text = "A smaller alpha and more overlap between the curves" },
+  { text = "Reducing the sample size to limit Type I errors" },
+]
+
+[[lessons]]
+title = "t-tests: comparing groups"
+type = "text"
+duration = "12 min"
+body = "04-t-tests-comparing-groups.md"
+
+[[lessons]]
+title = "Quiz: t-tests: comparing groups"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the t-statistic measure?"
+explanation = "The t-statistic is the difference in means measured in standard errors of the difference."
+options = [
+  { text = "The difference between group means measured in standard errors", correct = true },
+  { text = "The total variance of both groups combined" },
+  { text = "The probability that the null hypothesis is true" },
+  { text = "The sample size needed for adequate power" },
+]
+
+[[lessons.quiz]]
+prompt = "When should you use Student's t-distribution instead of the Normal?"
+explanation = "The t-distribution, with heavier tails, is the right reference when the sample is small and sigma is estimated from the data."
+options = [
+  { text = "When the sample is large and sigma is known exactly" },
+  { text = "When the sample is small and sigma is estimated from the data", correct = true },
+  { text = "Only when comparing more than two groups at once" },
+  { text = "Whenever the p-value is below 0.05" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the core idea behind every variant of the t-test?"
+explanation = "Regardless of the variant, the t-test is signal (the difference) over noise (the standard error)."
+options = [
+  { text = "Maximising the sample size regardless of the effect" },
+  { text = "Signal, the difference, over noise, the standard error", correct = true },
+  { text = "Always assuming equal variances between the groups" },
+  { text = "Replacing the Normal with a uniform distribution" },
+]
+
+[[lessons]]
+title = "A/B testing end to end"
+type = "text"
+duration = "12 min"
+body = "06-a-b-testing-end-to-end.md"
+
+[[lessons]]
+title = "Quiz: A/B testing end to end"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is an A/B test as described in the lesson?"
+explanation = "An A/B test is a randomised experiment comparing two variants such as a button colour, model, or price."
+options = [
+  { text = "A randomised experiment comparing two variants", correct = true },
+  { text = "A method for estimating a single conversion rate without a control" },
+  { text = "A way to compute power before collecting any data" },
+  { text = "A technique that only applies to continuous measurements" },
+]
+
+[[lessons.quiz]]
+prompt = "What typically happens to the two 95% confidence intervals as the sample size n grows?"
+explanation = "As n grows the intervals shrink and separate, indicating a real winner; with little data they overlap."
+options = [
+  { text = "They widen and increasingly overlap" },
+  { text = "They shrink and separate, revealing a real winner", correct = true },
+  { text = "They stay exactly the same regardless of n" },
+  { text = "They merge into a single combined interval" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is peeking, stopping early when results look significant, a pitfall?"
+explanation = "Peeking and stopping early when it looks significant inflates false positives."
+options = [
+  { text = "It makes the confidence intervals too narrow to read" },
+  { text = "It inflates false positives", correct = true },
+  { text = "It guarantees a Type II error every time" },
+  { text = "It removes the need for randomisation" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which definition of the p-value is correct?"
+explanation = "The p-value is the probability of a result at least as extreme as observed if H0 is true."
+options = [
+  { text = "The probability the null hypothesis is true" },
+  { text = "The probability of a result at least this extreme if H0 were true", correct = true },
+  { text = "One minus the statistical power of the test" },
+  { text = "The effect size divided by the standard error" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pair correctly matches the error types?"
+explanation = "Type I is a false positive (rate alpha) and Type II is a false negative (rate beta)."
+options = [
+  { text = "Type I is a false negative; Type II is a false positive" },
+  { text = "Type I is a false positive at rate alpha; Type II is a false negative at rate beta", correct = true },
+  { text = "Type I has rate beta; Type II has rate alpha" },
+  { text = "Both errors share the same rate alpha" },
+]
+
+[[lessons.quiz]]
+prompt = "A t-test compares means by computing which quantity?"
+explanation = "The t-statistic is the difference in means over the standard error of the difference: signal over noise."
+options = [
+  { text = "The difference in means divided by the standard error of the difference", correct = true },
+  { text = "The product of the two sample means" },
+  { text = "The total variance minus the sample size" },
+  { text = "The prior belief times the likelihood" },
+]
+
+[[lessons.quiz]]
+prompt = "In an A/B test comparing conversion rates, what indicates a real winner rather than noise?"
+explanation = "As data grows the 95% intervals shrink and separate, signalling a real winner instead of noise."
+options = [
+  { text = "The two 95% confidence intervals shrink and separate as n grows", correct = true },
+  { text = "The two confidence intervals overlap heavily" },
+  { text = "Stopping the test as soon as it looks significant" },
+  { text = "Using the smallest possible sample size" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do studies run a power analysis before collecting data?"
+explanation = "A power analysis up front chooses a sample size large enough to detect an effect worth catching."
+options = [
+  { text = "To guarantee the p-value will be below 0.05" },
+  { text = "To pick a sample size big enough to catch an effect worth catching", correct = true },
+  { text = "To eliminate the possibility of any Type I error" },
+  { text = "To avoid having to randomise the participants" },
+]

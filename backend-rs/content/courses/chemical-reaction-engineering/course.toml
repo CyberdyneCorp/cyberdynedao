@@ -1,0 +1,467 @@
+title = "Chemical Reaction Engineering"
+description = "Designing the heart of a chemical plant - rate laws, the ideal reactors (batch, CSTR, PFR), multiple reactions and selectivity, non-isothermal operation and catalysis. Every lesson pairs a direct explanation with a worked design equation or Python calculation and a diagram, grounded in real practice (Arrhenius, Aspen/HYSYS/DWSIM, Thiele modulus)."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is the reactor considered the heart of a chemical plant?"
+explanation = "The reactor sets the feed to the rest of the plant; its performance dictates separations, recycles and utilities."
+options = [
+  { text = "Because it is always the most expensive single vessel" },
+  { text = "It is where raw materials become products, so its conversion and selectivity define what every downstream separation and recycle must handle", correct = true },
+  { text = "Because it never needs a catalyst" },
+  { text = "Because it operates at ambient temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of a flowsheet simulator like Aspen Plus in this course?"
+explanation = "Simulators execute the design equations fast; the engineer still owns the kinetics and the judgement."
+options = [
+  { text = "It replaces the need to understand the design equations" },
+  { text = "It does the arithmetic quickly, but only echoes the same mole and energy balances you must understand to trust the result", correct = true },
+  { text = "It invents new reactions automatically" },
+  { text = "It is used only for billing" },
+]
+
+[[lessons]]
+title = "Reaction rate and rate laws"
+type = "text"
+duration = "11 min"
+body = "02-reaction-rate-and-rate-laws.md"
+
+[[lessons]]
+title = "Quiz: Reaction rate and rate laws"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How are the reaction orders a and b in a power-law rate law determined?"
+explanation = "Orders are empirical. Only for a true elementary step do they happen to equal the stoichiometry."
+options = [
+  { text = "Read directly from the balanced stoichiometric equation" },
+  { text = "Measured experimentally - they are empirical and need not match the stoichiometric coefficients", correct = true },
+  { text = "Always equal to 1 for every reaction" },
+  { text = "Calculated from the molecular weight" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Arrhenius equation k = A exp(-E_a / R T), what does a higher activation energy E_a mean?"
+explanation = "E_a governs temperature sensitivity; a plot of ln k vs 1/T has slope -E_a/R."
+options = [
+  { text = "The rate is independent of temperature" },
+  { text = "The rate constant is more sensitive to temperature - k rises more steeply as T increases", correct = true },
+  { text = "The reaction is always faster" },
+  { text = "The pre-exponential factor becomes zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the reaction rate -r_A called an intensive property?"
+explanation = "Rate is per unit volume per unit time; the reactor design equation then integrates it over the reactor."
+options = [
+  { text = "Because it depends on the total reactor volume" },
+  { text = "Because it describes the chemistry per unit volume at a point, independent of reactor size or type", correct = true },
+  { text = "Because it is measured only in batch reactors" },
+  { text = "Because it has units of moles only" },
+]
+
+[[lessons]]
+title = "Batch reactor design"
+type = "text"
+duration = "11 min"
+body = "04-batch-reactor-design.md"
+
+[[lessons]]
+title = "Quiz: Batch reactor design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a batch reactor, composition changes with what?"
+explanation = "Batch is unsteady in time and uniform in space; the design variable is reaction time."
+options = [
+  { text = "Position along a tube" },
+  { text = "Time - there is no flow in or out during reaction", correct = true },
+  { text = "The feed flow rate" },
+  { text = "Nothing; it is at steady state" },
+]
+
+[[lessons.quiz]]
+prompt = "For a constant-volume first-order batch reaction, the time to reach conversion X is t = (1/k) ln(1/(1-X)). What does this imply as X approaches 1?"
+explanation = "The logarithm diverges as X -> 1; chasing full conversion is expensive in reactor time."
+options = [
+  { text = "Time approaches zero" },
+  { text = "Time grows without bound - the last few percent of conversion take disproportionately long", correct = true },
+  { text = "Time is exactly proportional to X" },
+  { text = "Time becomes negative" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does real batch capacity use total cycle time rather than reaction time alone?"
+explanation = "Throughput depends on the whole cycle, not just the reacting portion."
+options = [
+  { text = "Because the rate law changes between batches" },
+  { text = "Each cycle also includes charging, heating, cooling, discharging and cleaning - turnaround that reduces productive fraction", correct = true },
+  { text = "Because conversion is always 100 percent" },
+  { text = "Because batch reactors run continuously" },
+]
+
+[[lessons]]
+title = "CSTR design"
+type = "text"
+duration = "11 min"
+body = "06-cstr-design.md"
+
+[[lessons]]
+title = "Quiz: CSTR design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In an ideal CSTR, the reaction rate inside the tank corresponds to which concentration?"
+explanation = "Perfect mixing = uniform composition = exit composition, so the reactor runs at the low exit rate."
+options = [
+  { text = "The feed (inlet) concentration" },
+  { text = "The exit concentration - because perfect mixing makes the whole tank equal to the outlet composition", correct = true },
+  { text = "The average of inlet and outlet" },
+  { text = "A value that changes with position in the tank" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does CSTR sizing require no integration, unlike a batch or PFR?"
+explanation = "Steady state removes accumulation and uniform composition removes the spatial gradient, leaving V = F_A0 X / (-r_A)."
+options = [
+  { text = "Because CSTRs have no reaction" },
+  { text = "At steady state the mole balance is algebraic - the rate is evaluated once at the constant exit condition", correct = true },
+  { text = "Because conversion is always zero" },
+  { text = "Because the volume is always fixed at 1000 L" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main disadvantage of a single CSTR compared with the other ideal reactors?"
+explanation = "Running at the lowest rate is the cost of perfect mixing; CSTRs in series recover much of the volume penalty."
+options = [
+  { text = "It cannot handle liquids" },
+  { text = "It cannot reach steady state" },
+  { text = "Operating everywhere at the low exit concentration makes it the largest reactor for a given conversion", correct = true },
+  { text = "It has no temperature control" },
+]
+
+[[lessons]]
+title = "Plug-flow reactor (PFR) design"
+type = "text"
+duration = "11 min"
+body = "08-plug-flow-reactor-pfr-design.md"
+
+[[lessons]]
+title = "Quiz: Plug-flow reactor (PFR) design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a PFR, how does concentration behave?"
+explanation = "Plug flow means no axial mixing; each plug reacts as it travels, so composition varies with position."
+options = [
+  { text = "It is uniform everywhere, equal to the exit" },
+  { text = "It changes continuously along the length - high at the inlet, low at the outlet", correct = true },
+  { text = "It only changes with time, not position" },
+  { text = "It stays equal to the inlet everywhere" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the PFR design equation take the same integral form as the batch reactor equation?"
+explanation = "Distance-in-flow maps onto time-in-batch, so V = F_A0 integral dX/(-r_A) mirrors the batch integral."
+options = [
+  { text = "They are both algebraic" },
+  { text = "A plug of fluid in a PFR behaves like a batch carried along in the flow - residence time replaces batch time", correct = true },
+  { text = "Because both operate at the exit concentration" },
+  { text = "Because neither one reacts" },
+]
+
+[[lessons.quiz]]
+prompt = "For the same first-order reaction and conversion, how does the PFR volume compare with a single CSTR?"
+explanation = "The PFR spends most of its length at higher concentration, so it needs less volume for the same duty."
+options = [
+  { text = "They are always identical" },
+  { text = "The CSTR is always smaller" },
+  { text = "The PFR is smaller, because it operates at a higher average rate rather than only at the low exit concentration", correct = true },
+  { text = "The PFR cannot reach that conversion" },
+]
+
+[[lessons]]
+title = "Comparing and combining reactors"
+type = "text"
+duration = "11 min"
+body = "10-comparing-and-combining-reactors.md"
+
+[[lessons]]
+title = "Quiz: Comparing and combining reactors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "On a Levenspiel plot of 1/(-r_A) versus X, what does the CSTR volume correspond to?"
+explanation = "CSTR = F_A0 times the exit value of 1/(-r_A) times X, a rectangle; the PFR is the area under the curve."
+options = [
+  { text = "The area under the curve" },
+  { text = "A rectangle of height 1/(-r_A) at the exit conversion times the conversion X", correct = true },
+  { text = "The slope of the curve" },
+  { text = "Zero, since a CSTR has no volume" },
+]
+
+[[lessons.quiz]]
+prompt = "For normal kinetics (rate decreasing with conversion), which single reactor is smaller for the same conversion?"
+explanation = "Because 1/(-r_A) rises with X, the rectangle exceeds the area, so the PFR wins for normal kinetics."
+options = [
+  { text = "The CSTR" },
+  { text = "The PFR - the area under the curve is less than the rectangle", correct = true },
+  { text = "They are always equal" },
+  { text = "Neither can reach the conversion" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens as you add more equal-sized CSTRs in series?"
+explanation = "Infinite CSTRs in series behave as a PFR, recovering the single-CSTR volume penalty."
+options = [
+  { text = "The total volume grows without limit" },
+  { text = "The staircase approaches the smooth PFR curve; in the limit of infinite stages the series equals one PFR", correct = true },
+  { text = "Conversion becomes impossible" },
+  { text = "Each stage must be larger than the last" },
+]
+
+[[lessons]]
+title = "Multiple reactions, selectivity and yield"
+type = "text"
+duration = "12 min"
+body = "12-multiple-reactions-selectivity-and-yield.md"
+
+[[lessons]]
+title = "Quiz: Multiple reactions, selectivity and yield"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is conversion alone an inadequate objective when multiple reactions occur?"
+explanation = "Selectivity (desired vs undesired) and yield capture whether you made the right product, not just how much A reacted."
+options = [
+  { text = "Because conversion cannot be measured" },
+  { text = "You can fully convert the reactant and still make mostly the undesired product - selectivity and yield matter", correct = true },
+  { text = "Because conversion is always 100 percent" },
+  { text = "Because multiple reactions have no rate law" },
+]
+
+[[lessons.quiz]]
+prompt = "For parallel reactions where the desired reaction has the higher order in A, what favours selectivity to the desired product?"
+explanation = "S scales with C_A^(a1-a2); when a1 > a2, high C_A boosts the desired rate more, so a PFR/batch wins."
+options = [
+  { text = "Keeping the concentration of A low, e.g. a CSTR" },
+  { text = "Keeping the concentration of A high, e.g. a PFR or batch reactor", correct = true },
+  { text = "Removing the reactant entirely" },
+  { text = "Using an infinitely large CSTR" },
+]
+
+[[lessons.quiz]]
+prompt = "In a series reaction A -> D -> U, why is there an optimum residence time for the intermediate D?"
+explanation = "D is an intermediate; its concentration peaks at t = ln(k1/k2) / (k1 - k2) for first-order steps."
+options = [
+  { text = "Because D never forms" },
+  { text = "Too short and little D has formed; too long and D degrades to U - so C_D passes through a maximum", correct = true },
+  { text = "Because U forms before D" },
+  { text = "Because the rate constants are equal" },
+]
+
+[[lessons]]
+title = "Non-isothermal reactors and the energy balance"
+type = "text"
+duration = "12 min"
+body = "14-non-isothermal-reactors-and-the-energy-balance.md"
+
+[[lessons]]
+title = "Quiz: Non-isothermal reactors and the energy balance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why must a non-isothermal reactor be solved with the mole and energy balances together?"
+explanation = "T sets the rate and the reaction sets T; the two balances are solved simultaneously."
+options = [
+  { text = "Because the mole balance has no solution" },
+  { text = "Rate depends exponentially on temperature (Arrhenius) while reaction changes temperature - conversion and T are coupled", correct = true },
+  { text = "Because temperature is always constant" },
+  { text = "Because the energy balance replaces the rate law" },
+]
+
+[[lessons.quiz]]
+prompt = "What drives a thermal runaway in an exothermic reactor?"
+explanation = "Arrhenius feedback plus insufficient heat removal is the runaway mechanism; relief sizing and DIERS address it."
+options = [
+  { text = "Cooling that is too aggressive" },
+  { text = "A positive feedback loop: higher T raises the rate, which releases more heat, which raises T further, if heat removal cannot keep up", correct = true },
+  { text = "The reaction becoming endothermic" },
+  { text = "The reactant running out" },
+]
+
+[[lessons.quiz]]
+prompt = "The intersection of the heat-generation curve G(T) and the heat-removal line R(T) for a CSTR can produce what?"
+explanation = "Multiple steady states arise from the S-shaped generation curve crossing the removal line; ignition/extinction depends on start-up."
+options = [
+  { text = "Exactly one steady state always" },
+  { text = "Up to three steady states - the outer two stable and the middle one unstable", correct = true },
+  { text = "No steady state ever" },
+  { text = "Only endothermic operation" },
+]
+
+[[lessons]]
+title = "Catalysis and heterogeneous reactions"
+type = "text"
+duration = "12 min"
+body = "16-catalysis-and-heterogeneous-reactions.md"
+
+[[lessons]]
+title = "Quiz: Catalysis and heterogeneous reactions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a catalyst speed up a reaction, and what does it NOT change?"
+explanation = "A catalyst speeds forward and reverse equally, so K_eq is unchanged; it just gets you there faster."
+options = [
+  { text = "It raises the activation energy and shifts equilibrium" },
+  { text = "It lowers the activation energy (a faster pathway) but does not change the equilibrium constant", correct = true },
+  { text = "It is consumed to provide energy" },
+  { text = "It changes the heat of reaction only" },
+]
+
+[[lessons.quiz]]
+prompt = "In a heterogeneous catalytic reaction, what determines the overall observed rate?"
+explanation = "The rate-limiting (slowest) step controls; whether it is chemistry or diffusion decides how temperature affects the rate."
+options = [
+  { text = "Always the adsorption step" },
+  { text = "The fastest of the steps" },
+  { text = "The slowest step among external/internal diffusion, adsorption, surface reaction and desorption", correct = true },
+  { text = "The colour of the catalyst" },
+]
+
+[[lessons.quiz]]
+prompt = "A large Thiele modulus with an effectiveness factor well below 1 indicates what?"
+explanation = "eta << 1 means the reactant cannot penetrate the pellet; reduce pellet size or improve diffusion rather than just raising T."
+options = [
+  { text = "The reaction is at equilibrium" },
+  { text = "Internal diffusion controls - only the outer shell of the pellet reacts, so smaller pellets help more than higher temperature", correct = true },
+  { text = "The catalyst has infinite activity" },
+  { text = "Kinetics fully control and the whole pellet is used" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "In the rate law -r_A = k C_A^a C_B^b, where do the orders a and b come from?"
+explanation = "Orders are measured; only true elementary steps match the stoichiometry."
+options = [
+  { text = "The stoichiometric coefficients of the balanced equation" },
+  { text = "Experiment - they are empirical and need not match the stoichiometry", correct = true },
+  { text = "The molecular weights" },
+  { text = "They are always 1" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Arrhenius equation describe?"
+explanation = "Arrhenius gives the temperature dependence of k; ln k vs 1/T is a line of slope -E_a/R."
+options = [
+  { text = "The pressure drop across a packed bed" },
+  { text = "How the rate constant k depends on temperature, k = A exp(-E_a / R T)", correct = true },
+  { text = "The equilibrium composition" },
+  { text = "The heat capacity of the fluid" },
+]
+
+[[lessons.quiz]]
+prompt = "In a batch reactor, what is the design variable?"
+explanation = "Batch is unsteady in time; the integral of the mole balance gives the reaction time."
+options = [
+  { text = "Position along a tube" },
+  { text = "Reaction time - integrate the mole balance to a target conversion", correct = true },
+  { text = "The feed flow rate" },
+  { text = "The exit concentration only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the CSTR mole balance algebraic rather than an integral?"
+explanation = "V = F_A0 X / (-r_A) evaluated at exit; no spatial or time integral needed."
+options = [
+  { text = "Because a CSTR does not react" },
+  { text = "At steady state with perfect mixing the rate is evaluated once at the constant exit condition", correct = true },
+  { text = "Because conversion is always zero" },
+  { text = "Because it is a batch reactor" },
+]
+
+[[lessons.quiz]]
+prompt = "For the same first-order reaction and conversion, which single reactor needs the least volume?"
+explanation = "The PFR spends most of its length at higher concentration; on a Levenspiel plot the area beats the CSTR rectangle."
+options = [
+  { text = "The single CSTR" },
+  { text = "The PFR, because it runs at a higher average rate", correct = true },
+  { text = "They are always equal" },
+  { text = "The batch reactor is always largest" },
+]
+
+[[lessons.quiz]]
+prompt = "On a Levenspiel plot, the PFR volume is represented by what?"
+explanation = "PFR = area under the curve; CSTR = rectangle of exit height times X."
+options = [
+  { text = "A rectangle at the exit conversion" },
+  { text = "The area under the 1/(-r_A) versus X curve", correct = true },
+  { text = "The slope of the curve" },
+  { text = "A single point" },
+]
+
+[[lessons.quiz]]
+prompt = "With multiple reactions, what should you optimize beyond conversion?"
+explanation = "You can convert all of A and still make junk; selectivity and yield measure whether you made the right product."
+options = [
+  { text = "Only the reactor colour" },
+  { text = "Selectivity and yield toward the desired product", correct = true },
+  { text = "The pump horsepower" },
+  { text = "Nothing else matters" },
+]
+
+[[lessons.quiz]]
+prompt = "For parallel reactions where the desired reaction is higher order in A, which reactor helps selectivity?"
+explanation = "S scales with C_A^(a1-a2); when a1 > a2 keep C_A high, so a PFR/batch is preferred."
+options = [
+  { text = "A CSTR, which keeps C_A low" },
+  { text = "A PFR or batch, which keeps C_A high", correct = true },
+  { text = "Any reactor works identically" },
+  { text = "Only an empty reactor" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the danger unique to exothermic non-isothermal reactors?"
+explanation = "The Arrhenius positive-feedback loop plus insufficient heat removal causes runaway; relief sizing manages it."
+options = [
+  { text = "They cool down uncontrollably" },
+  { text = "Thermal runaway - higher T raises the rate, releasing more heat, raising T further if cooling cannot keep up", correct = true },
+  { text = "They cannot reach conversion" },
+  { text = "They have no rate law" },
+]
+
+[[lessons.quiz]]
+prompt = "In heterogeneous catalysis, a catalyst changes the rate but not the equilibrium because it…"
+explanation = "Equal speed-up both ways means faster approach to the same equilibrium; the slowest surface/diffusion step still limits rate."
+options = [
+  { text = "is consumed during the reaction" },
+  { text = "only works on the products" },
+  { text = "lowers the activation energy of the forward and reverse reactions equally, leaving K_eq unchanged", correct = true },
+  { text = "raises the heat of reaction" },
+]

@@ -1,0 +1,273 @@
+title = "Molecular Docking & Virtual Screening — Advanced"
+description = "State-of-the-art and applied virtual screening. We cover rigorous enrichment metrics, ultra-large library and structure-based screening, consensus scoring and rescoring with physics-based free-energy methods, machine-learning and deep-learning scoring, and how to avoid bias and validate honestly. Includes ROC/enrichment plots and screening pipelines."
+level = "Advanced"
+
+[[lessons]]
+title = "Enrichment, ROC and screening metrics"
+type = "text"
+duration = "12 min"
+body = "00-enrichment-roc-and-screening-metrics.md"
+
+[[lessons]]
+title = "Quiz: Enrichment, ROC and screening metrics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an ROC AUC of 0.5 indicate?"
+explanation = "AUC 0.5 is random; 1.0 is perfect ranking."
+options = [
+  { text = "Random performance", correct = true },
+  { text = "Perfect performance" },
+  { text = "Impossible result" },
+  { text = "Half the actives are toxic" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are early-recognition metrics (BEDROC, RIE) often preferred over global AUC?"
+explanation = "Screens test only top compounds, so early ranks matter most."
+options = [
+  { text = "Hits are wanted from the very top of the ranking", correct = true },
+  { text = "They are easier to misuse" },
+  { text = "AUC cannot be computed" },
+  { text = "They ignore the actives" },
+]
+
+[[lessons.quiz]]
+prompt = "Property-matched but topologically distinct decoys (DUD-E) help avoid:"
+explanation = "Matched decoys stop methods from cheating on size/charge differences."
+options = [
+  { text = "Trivial separation by simple properties", correct = true },
+  { text = "Computing the ROC curve" },
+  { text = "Adding hydrogens" },
+  { text = "Parallel computing" },
+]
+
+[[lessons]]
+title = "Ultra-large library screening"
+type = "text"
+duration = "12 min"
+body = "02-ultra-large-library-screening.md"
+
+[[lessons]]
+title = "Quiz: Ultra-large library screening"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is docking every molecule of a 10^10 library impractical?"
+explanation = "Cost scales with size, so tens of billions overwhelm brute force."
+options = [
+  { text = "Brute-force cost grows linearly with library size", correct = true },
+  { text = "The molecules cannot be drawn" },
+  { text = "Scoring functions do not exist" },
+  { text = "RMSD cannot be computed" },
+]
+
+[[lessons.quiz]]
+prompt = "Active-learning screening (e.g. MolPAL) reduces cost by:"
+explanation = "A surrogate predicts scores so only top candidates are actually docked."
+options = [
+  { text = "Training a surrogate model to triage which compounds to dock", correct = true },
+  { text = "Docking everything twice" },
+  { text = "Ignoring the target" },
+  { text = "Using only random selection" },
+]
+
+[[lessons.quiz]]
+prompt = "At billion-compound scale, even a tiny false-positive rate means:"
+explanation = "Scale amplifies error, demanding careful rescoring of the shortlist."
+options = [
+  { text = "Many garbage top hits, so rescoring is essential", correct = true },
+  { text = "No false positives at all" },
+  { text = "The library shrinks automatically" },
+  { text = "Scores become exact" },
+]
+
+[[lessons]]
+title = "Consensus scoring and rescoring"
+type = "text"
+duration = "12 min"
+body = "04-consensus-scoring-and-rescoring.md"
+
+[[lessons]]
+title = "Quiz: Consensus scoring and rescoring"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The rationale for consensus scoring is that:"
+explanation = "Combining functions exploits partly independent errors."
+options = [
+  { text = "Independent scoring errors partly cancel", correct = true },
+  { text = "One function is always perfect" },
+  { text = "Scores are irrelevant" },
+  { text = "It removes the need for poses" },
+]
+
+[[lessons.quiz]]
+prompt = "MM/GBSA and FEP are used during which step?"
+explanation = "These expensive free-energy methods rescore the funnel's top tier."
+options = [
+  { text = "Rescoring a small set of top poses more accurately", correct = true },
+  { text = "Initial fast docking of the whole library" },
+  { text = "Filtering by molecular weight" },
+  { text = "Drawing 2D structures" },
+]
+
+[[lessons.quiz]]
+prompt = "FEP computes relative binding free energies by:"
+explanation = "FEP/TI transform one ligand into another along lambda to get dG."
+options = [
+  { text = "Alchemical transformation along a coupling parameter lambda", correct = true },
+  { text = "Counting hydrogen atoms" },
+  { text = "Measuring the crystal color" },
+  { text = "Sequencing the protein" },
+]
+
+[[lessons]]
+title = "Machine-learning scoring functions"
+type = "text"
+duration = "12 min"
+body = "06-machine-learning-scoring-functions.md"
+
+[[lessons]]
+title = "Quiz: Machine-learning scoring functions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An early ML scoring function on PDBbind using random forests was:"
+explanation = "RF-Score used random forests on interaction counts."
+options = [
+  { text = "RF-Score", correct = true },
+  { text = "BLAST" },
+  { text = "Clustal" },
+  { text = "GROMACS" },
+]
+
+[[lessons.quiz]]
+prompt = "The main risk of ML scoring functions is:"
+explanation = "Many MLSFs exploit ligand or target memorisation and generalise poorly."
+options = [
+  { text = "Dataset bias / memorisation rather than learning physics", correct = true },
+  { text = "They are too slow to ever run" },
+  { text = "They cannot read SMILES" },
+  { text = "They require no data" },
+]
+
+[[lessons.quiz]]
+prompt = "Honest evaluation of an MLSF requires:"
+explanation = "Dissimilar splits expose whether the model truly generalises."
+options = [
+  { text = "Scaffold or target splits dissimilar to training", correct = true },
+  { text = "Testing on the training data" },
+  { text = "Removing the test set" },
+  { text = "Using only one molecule" },
+]
+
+[[lessons]]
+title = "Bias, validation and applied pipelines"
+type = "text"
+duration = "13 min"
+body = "08-bias-validation-and-applied-pipelines.md"
+
+[[lessons]]
+title = "Quiz: Bias, validation and applied pipelines"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The most decisive test of a screening pipeline is:"
+explanation = "Prospective predictions confirmed by experiment are the gold standard."
+options = [
+  { text = "Prospective validation by experimental assay of predicted top hits", correct = true },
+  { text = "Re-running the same benchmark" },
+  { text = "Increasing the library size" },
+  { text = "Choosing a nicer color scheme" },
+]
+
+[[lessons.quiz]]
+prompt = "Data leakage in ML virtual screening is best avoided with:"
+explanation = "Clustered/time splits prevent train-test overlap inflating metrics."
+options = [
+  { text = "Time-split or target-clustered train/test splits", correct = true },
+  { text = "Random splits with overlapping targets" },
+  { text = "No test set" },
+  { text = "Larger fonts" },
+]
+
+[[lessons.quiz]]
+prompt = "A realistic structure-based screen can lift experimental hit rate to roughly:"
+explanation = "Even modest accuracy yields a large practical enrichment over ~1% random."
+options = [
+  { text = "5-20% from a ~1% baseline", correct = true },
+  { text = "Exactly 100%" },
+  { text = "0% always" },
+  { text = "Below the random baseline" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A threshold-free measure of ranking quality across all cutoffs is:"
+explanation = "AUC summarises the full ROC curve independent of any single threshold."
+options = [
+  { text = "ROC AUC", correct = true },
+  { text = "Molecular weight" },
+  { text = "RMSD at 2 A" },
+  { text = "The number of atoms" },
+]
+
+[[lessons.quiz]]
+prompt = "The typical accuracy-vs-cost funnel for screening is:"
+explanation = "Spend more expensive methods on fewer, more promising candidates."
+options = [
+  { text = "Docking -> MM/GBSA -> FEP on progressively fewer compounds", correct = true },
+  { text = "FEP on everything first" },
+  { text = "No scoring at any stage" },
+  { text = "Random ranking only" },
+]
+
+[[lessons.quiz]]
+prompt = "Surrogate active-learning screening helps mainly by:"
+explanation = "It triages billions so only top candidates are docked."
+options = [
+  { text = "Avoiding docking the entire ultra-large library", correct = true },
+  { text = "Removing the need for a target" },
+  { text = "Eliminating all false positives" },
+  { text = "Making molecules smaller" },
+]
+
+[[lessons.quiz]]
+prompt = "Property-matched decoy sets such as DUD-E exist to:"
+explanation = "Matched decoys force methods to use genuine binding signal."
+options = [
+  { text = "Prevent trivial active/decoy separation and inflated metrics", correct = true },
+  { text = "Increase memorisation" },
+  { text = "Speed up FEP" },
+  { text = "Replace the receptor" },
+]
+
+[[lessons.quiz]]
+prompt = "Graph neural networks for scoring treat a complex as:"
+explanation = "GNNs operate on the atom-bond graph of the protein-ligand complex."
+options = [
+  { text = "A graph of atoms and bonds", correct = true },
+  { text = "A flat string of text only" },
+  { text = "A single number" },
+  { text = "An unrelated image" },
+]
+
+[[lessons.quiz]]
+prompt = "Consensus scoring improves reliability because:"
+explanation = "Merging multiple scores reduces the impact of any one's errors."
+options = [
+  { text = "Combining several functions cancels part of their independent error", correct = true },
+  { text = "One function is always exactly right" },
+  { text = "It ignores poses entirely" },
+  { text = "It removes the need for experiments" },
+]

@@ -1,0 +1,104 @@
+title = "Cybersecurity — Advanced"
+description = "Building and defending secure systems: STRIDE threat modeling, memory safety and side channels, TLS 1.3 and forward secrecy, the secure SDLC (SAST/DAST/SCA), and detection & response — SIEM, zero trust, cloud and container security."
+level = "Advanced"
+
+[[lessons]]
+title = "Threat modeling with STRIDE"
+type = "text"
+duration = "10 min"
+body = "00-threat-modeling-with-stride.md"
+
+[[lessons]]
+title = "Memory safety & exploitation"
+type = "text"
+duration = "10 min"
+body = "01-memory-safety-exploitation.md"
+
+[[lessons]]
+title = "Constant-time comparison (avoid timing leaks)"
+type = "code"
+duration = "11 min"
+body = "02-constant-time-comparison-avoid-timing-leaks.md"
+
+[[lessons]]
+title = "TLS 1.3 & forward secrecy"
+type = "text"
+duration = "9 min"
+body = "03-tls-1-3-forward-secrecy.md"
+
+[[lessons]]
+title = "The secure software development lifecycle"
+type = "text"
+duration = "11 min"
+body = "04-the-secure-software-development-lifecycle.md"
+
+[[lessons]]
+title = "Detection, response & defensive operations"
+type = "text"
+duration = "10 min"
+body = "05-detection-response-defensive-operations.md"
+
+[[lessons]]
+title = "Quiz: Securing & Defending Systems"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the 'E' in STRIDE stand for?"
+explanation = "STRIDE = Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege."
+options = [
+  { text = "Elevation of privilege", correct = true },
+  { text = "Encryption" },
+  { text = "Exfiltration" },
+  { text = "Endpoint" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a constant-time comparison used for secrets/tokens?"
+explanation = "Early-return comparisons leak how many leading bytes matched; constant-time always scans fully."
+options = [
+  { text = "It takes the same time regardless of where a mismatch is, leaking no timing info", correct = true },
+  { text = "It is faster than a normal comparison" },
+  { text = "It encrypts the values before comparing" },
+  { text = "It hashes both inputs first" },
+]
+
+[[lessons.quiz]]
+prompt = "What does forward secrecy guarantee?"
+explanation = "Ephemeral per-session keys (ECDHE) are discarded, so a later key theft can't decrypt old traffic."
+options = [
+  { text = "Past recorded sessions stay safe even if the long-term private key is later stolen", correct = true },
+  { text = "Future sessions can't be decrypted" },
+  { text = "Certificates never expire" },
+  { text = "Passwords are stored hashed" },
+]
+
+[[lessons.quiz]]
+prompt = "What does SCA (software composition analysis) protect against?"
+explanation = "SCA inventories and flags known-vulnerable components — a leading real-world risk."
+options = [
+  { text = "Vulnerable or outdated third-party dependencies", correct = true },
+  { text = "SQL injection in your own code" },
+  { text = "Expired TLS certificates" },
+  { text = "Weak passwords" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the core principle of zero trust?"
+explanation = "Zero trust drops the trusted-internal-network assumption and verifies every access."
+options = [
+  { text = "Never trust, always verify — authenticate/authorize every request regardless of network location", correct = true },
+  { text = "Trust everything inside the corporate network" },
+  { text = "Encrypt only external traffic" },
+  { text = "Give admins unrestricted access" },
+]
+
+[[lessons.quiz]]
+prompt = "What does 'shift left' mean in the secure SDLC?"
+explanation = "Catching issues early (threat modeling, SAST/SCA in CI) is far cheaper than fixing post-breach."
+options = [
+  { text = "Address security as early as possible (design/code), where fixes are cheapest", correct = true },
+  { text = "Move servers to a different data center" },
+  { text = "Delay security testing until production" },
+  { text = "Use left-handed encryption keys" },
+]

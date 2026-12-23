@@ -1,0 +1,314 @@
+title = "Multibody Dynamics & Simulation — Advanced"
+description = "State-of-the-art and applied multibody simulation: recursive O(n) robot dynamics, flexible bodies, contact and friction, vehicle dynamics, and the modern frontier — differentiable simulation, trajectory optimization and machine learning for fast, learnable multibody models."
+level = "Advanced"
+
+[[lessons]]
+title = "Recursive O(n) algorithms for robot dynamics"
+type = "text"
+duration = "14 min"
+body = "00-recursive-o-n-algorithms-for-robot-dynamics.md"
+
+[[lessons]]
+title = "Quiz: Recursive O(n) algorithms for robot dynamics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Recursive Newton-Euler Algorithm (RNEA) compute?"
+explanation = "RNEA finds the torques needed to produce a prescribed motion."
+options = [
+  { text = "Inverse dynamics: joint torques from q, qdot, qddot", correct = true },
+  { text = "Forward dynamics only" },
+  { text = "The contact forces between two robots" },
+  { text = "The thermal load of the motors" },
+]
+
+[[lessons.quiz]]
+prompt = "The Articulated-Body Algorithm (ABA) solves forward dynamics in"
+explanation = "ABA exploits the tree structure for linear-time forward dynamics."
+options = [
+  { text = "O(n) time", correct = true },
+  { text = "O(n^3) time" },
+  { text = "O(2^n) time" },
+  { text = "constant time regardless of accuracy" },
+]
+
+[[lessons.quiz]]
+prompt = "In M(q) qddot + C(q,qdot) qdot + g(q) = tau, the term C represents"
+explanation = "C captures velocity-dependent Coriolis/centrifugal terms."
+options = [
+  { text = "Coriolis and centrifugal effects", correct = true },
+  { text = "gravity" },
+  { text = "the applied motor torque" },
+  { text = "the constraint Jacobian" },
+]
+
+[[lessons]]
+title = "Flexible multibody dynamics"
+type = "text"
+duration = "13 min"
+body = "02-flexible-multibody-dynamics.md"
+
+[[lessons]]
+title = "Quiz: Flexible multibody dynamics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The floating frame of reference (FFR) formulation splits motion into"
+explanation = "A moving frame carries large motion; modal coordinates carry deformation."
+options = [
+  { text = "large rigid-body motion plus small elastic deformation", correct = true },
+  { text = "only rigid-body motion" },
+  { text = "only thermal expansion" },
+  { text = "two unrelated rigid bodies" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method is best suited to large deformation of slender bodies like cables?"
+explanation = "ANCF handles geometric nonlinearity with a constant mass matrix."
+options = [
+  { text = "Absolute Nodal Coordinate Formulation (ANCF)", correct = true },
+  { text = "Small-strain FFR with few modes" },
+  { text = "Rigid-body-only modelling" },
+  { text = "A single particle model" },
+]
+
+[[lessons.quiz]]
+prompt = "Flexible bodies add many lightly damped modes, which favors"
+explanation = "Generalized-alpha / HHT damp spurious high-frequency content."
+options = [
+  { text = "implicit, numerically damped integrators", correct = true },
+  { text = "explicit Euler with a large step" },
+  { text = "a static solver" },
+  { text = "ignoring the dynamics entirely" },
+]
+
+[[lessons]]
+title = "Contact, impact and friction"
+type = "text"
+duration = "13 min"
+body = "04-contact-impact-and-friction.md"
+
+[[lessons]]
+title = "Quiz: Contact, impact and friction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Penalty (compliant) contact models the contact force as"
+explanation = "Penalty methods let bodies slightly interpenetrate and react elastically."
+options = [
+  { text = "a stiff spring-damper on the interpenetration", correct = true },
+  { text = "an exact rigid non-penetration constraint" },
+  { text = "zero in all cases" },
+  { text = "a constant independent of penetration" },
+]
+
+[[lessons.quiz]]
+prompt = "The Signorini condition states that"
+explanation = "It is a complementarity condition: 0 <= Fn perpendicular to gap >= 0."
+options = [
+  { text = "either the gap or the normal force is zero, never both nonzero", correct = true },
+  { text = "the normal force is always negative" },
+  { text = "friction is unlimited" },
+  { text = "bodies always interpenetrate" },
+]
+
+[[lessons.quiz]]
+prompt = "Coulomb friction limits the tangential force to"
+explanation = "The tangential force magnitude cannot exceed mu * Fn."
+options = [
+  { text = "mu times the normal force (the friction cone)", correct = true },
+  { text = "zero always" },
+  { text = "the body weight regardless of contact" },
+  { text = "the spring stiffness" },
+]
+
+[[lessons]]
+title = "Application: vehicle dynamics simulation"
+type = "text"
+duration = "13 min"
+body = "06-application-vehicle-dynamics-simulation.md"
+
+[[lessons]]
+title = "Quiz: Application: vehicle dynamics simulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The bicycle (single-track) model simplifies a car by"
+explanation = "It collapses left/right wheels into one per axle for handling studies."
+options = [
+  { text = "lumping each axle into one wheel", correct = true },
+  { text = "removing the chassis" },
+  { text = "ignoring all tire forces" },
+  { text = "treating it as a single particle with no yaw" },
+]
+
+[[lessons.quiz]]
+prompt = "In a linear tire model, lateral force is proportional to"
+explanation = "Fy = -C_alpha * alpha for small slip angles."
+options = [
+  { text = "the slip angle, via cornering stiffness", correct = true },
+  { text = "the vehicle mass only" },
+  { text = "the engine torque" },
+  { text = "the ambient temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a widely used nonlinear empirical tire model in full vehicle simulation?"
+explanation = "Pacejka's Magic Formula fits measured tire force/slip curves."
+options = [
+  { text = "The Pacejka Magic Formula", correct = true },
+  { text = "The ideal gas law" },
+  { text = "Ohm's law" },
+  { text = "The Bernoulli equation" },
+]
+
+[[lessons]]
+title = "Differentiable simulation and trajectory optimization"
+type = "text"
+duration = "14 min"
+body = "08-differentiable-simulation-and-trajectory-optimization.md"
+
+[[lessons]]
+title = "Quiz: Differentiable simulation and trajectory optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A differentiable simulator additionally provides"
+explanation = "Gradients enable gradient-based design and control optimization."
+options = [
+  { text = "gradients of the dynamics with respect to states and inputs", correct = true },
+  { text = "only a final image of the motion" },
+  { text = "nothing beyond a standard simulator" },
+  { text = "the material cost of the bodies" },
+]
+
+[[lessons.quiz]]
+prompt = "Direct collocation enforces the equations of motion as"
+explanation = "States/controls are discretized and the dynamics become equality constraints."
+options = [
+  { text = "defect constraints between knot points", correct = true },
+  { text = "an unconstrained cost only" },
+  { text = "a single algebraic equation" },
+  { text = "a random sampling step" },
+]
+
+[[lessons.quiz]]
+prompt = "Trajectory optimization with contact is hard mainly because"
+explanation = "Contact-implicit optimization must handle mode switches and complementarity."
+options = [
+  { text = "contact makes the problem hybrid / non-smooth", correct = true },
+  { text = "there is never a cost function" },
+  { text = "gradients are always exactly zero" },
+  { text = "the dynamics become linear" },
+]
+
+[[lessons]]
+title = "Machine learning for multibody dynamics"
+type = "text"
+duration = "13 min"
+body = "10-machine-learning-for-multibody-dynamics.md"
+
+[[lessons]]
+title = "Quiz: Machine learning for multibody dynamics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A surrogate model is used to"
+explanation = "Surrogates let you optimize cheaply, validating only the best designs."
+options = [
+  { text = "cheaply approximate expensive simulations for optimization", correct = true },
+  { text = "replace the laws of physics permanently" },
+  { text = "increase simulation cost" },
+  { text = "eliminate the need for any data" },
+]
+
+[[lessons.quiz]]
+prompt = "Lagrangian / Hamiltonian neural networks are attractive because they"
+explanation = "Embedding structure improves generalization over black-box nets."
+options = [
+  { text = "respect physical structure such as energy conservation", correct = true },
+  { text = "ignore all physics for speed" },
+  { text = "require no training" },
+  { text = "only work for static problems" },
+]
+
+[[lessons.quiz]]
+prompt = "Graph Network Simulators represent a multibody system as"
+explanation = "The graph encodes bodies and their connections for learned rollouts."
+options = [
+  { text = "nodes for bodies and edges for joints/interactions", correct = true },
+  { text = "a single scalar value" },
+  { text = "a flat image with no structure" },
+  { text = "a list of unrelated numbers" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the time complexity advantage of recursive (Featherstone) algorithms?"
+explanation = "RNEA and ABA scale linearly with the number of bodies."
+options = [
+  { text = "O(n) instead of O(n^3) for chain dynamics", correct = true },
+  { text = "O(n^3) instead of O(n)" },
+  { text = "Exponential in n" },
+  { text = "Constant regardless of accuracy" },
+]
+
+[[lessons.quiz]]
+prompt = "For small-strain flexible bodies, which formulation is typically used?"
+explanation = "FFR plus reduced modes is efficient for small elastic deformation."
+options = [
+  { text = "Floating frame of reference with modal coordinates", correct = true },
+  { text = "Single-particle model" },
+  { text = "Rigid-body-only model" },
+  { text = "Pure thermal model" },
+]
+
+[[lessons.quiz]]
+prompt = "Rigid contact solvers commonly cast a step as a"
+explanation = "Signorini plus Coulomb friction yields an LCP per step."
+options = [
+  { text = "Linear Complementarity Problem (LCP) or its convex relaxation", correct = true },
+  { text = "simple linear regression" },
+  { text = "Fourier transform" },
+  { text = "sorting algorithm" },
+]
+
+[[lessons.quiz]]
+prompt = "Understeer and oversteer can first be predicted with which model?"
+explanation = "The bicycle model captures yaw/lateral handling behavior."
+options = [
+  { text = "The linear bicycle (single-track) model", correct = true },
+  { text = "A single particle in free fall" },
+  { text = "A static truss" },
+  { text = "A thermal conduction model" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a differentiable simulator valuable for design and control?"
+explanation = "Gradients through the dynamics enable efficient optimization and learning."
+options = [
+  { text = "It supplies gradients for gradient-based optimization", correct = true },
+  { text = "It removes the need for any model" },
+  { text = "It only produces screenshots" },
+  { text = "It makes the dynamics linear" },
+]
+
+[[lessons.quiz]]
+prompt = "A key benefit of physics-structured neural dynamics models is"
+explanation = "Encoding structure (energy, mass matrix) improves extrapolation."
+options = [
+  { text = "better generalization by respecting conservation laws", correct = true },
+  { text = "they need no data and no physics" },
+  { text = "they are always slower than full simulation" },
+  { text = "they only apply to statics" },
+]

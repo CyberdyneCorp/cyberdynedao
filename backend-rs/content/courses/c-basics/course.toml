@@ -1,0 +1,181 @@
+title = "C — Basics"
+description = "The language behind operating systems, embedded devices and every other language's runtime: compiling a program, types and operators, and control flow with functions. Small, close to the machine, everywhere."
+level = "Beginner"
+
+[[lessons]]
+title = "Getting started with C"
+type = "text"
+duration = "8 min"
+body = "00-getting-started-with-c.md"
+
+[[lessons]]
+title = "Quiz: Getting started with C"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to the lesson, why are Unix, Linux, and most language runtimes written in C?"
+explanation = "The lesson describes C as a small, compiled, statically-typed language that maps closely to how the machine works."
+options = [
+  { text = "Because C is an interpreted language that needs no compiler" },
+  { text = "Because C maps closely to how the machine actually works", correct = true },
+  { text = "Because C is dynamically typed and very flexible" },
+  { text = "Because C runs only inside a virtual machine" },
+]
+
+[[lessons.quiz]]
+prompt = "In the hello program, what does the main function return and what does the value mean?"
+explanation = "main is the entry point that returns an int, and returning 0 means success."
+options = [
+  { text = "It returns a double, and the value is the runtime in seconds" },
+  { text = "It returns void, so no value is produced" },
+  { text = "It returns an int, and 0 means success", correct = true },
+  { text = "It returns a char, and A means success" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the -Wall flag do when compiling with gcc, per the lesson?"
+explanation = "The lesson says -Wall turns on warnings and advises always keeping it on."
+options = [
+  { text = "It turns on warnings, which you should always keep on", correct = true },
+  { text = "It links all available system libraries" },
+  { text = "It walls off memory to prevent leaks" },
+  { text = "It writes all output to a log file" },
+]
+
+[[lessons]]
+title = "Types, variables & operators"
+type = "text"
+duration = "9 min"
+body = "02-types-variables-operators.md"
+
+[[lessons]]
+title = "Quiz: Types, variables & operators"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the result of the integer division 7 / 2 in C according to the lesson?"
+explanation = "The lesson warns that integer division truncates, so 7 / 2 is 3, not 3.5."
+options = [
+  { text = "3.5" },
+  { text = "4" },
+  { text = "3, because integer division truncates", correct = true },
+  { text = "It is a compile error" },
+]
+
+[[lessons.quiz]]
+prompt = "Which printf format specifier is used for a double value?"
+explanation = "The lesson maps %f to double, %d to int, %c to char, and %s to strings."
+options = [
+  { text = "%d" },
+  { text = "%c" },
+  { text = "%f", correct = true },
+  { text = "%s" },
+]
+
+[[lessons.quiz]]
+prompt = "What does declaring a variable with const, as in const int MAX = 100, mean?"
+explanation = "The lesson notes that a const variable cannot be reassigned."
+options = [
+  { text = "It can be reassigned freely at any time" },
+  { text = "It cannot be reassigned", correct = true },
+  { text = "It must always be a floating point value" },
+  { text = "It is automatically a single character" },
+]
+
+[[lessons]]
+title = "Control flow & functions"
+type = "text"
+duration = "9 min"
+body = "04-control-flow-functions.md"
+
+[[lessons]]
+title = "Quiz: Control flow & functions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a C switch statement, what is the purpose of break as shown in the lesson?"
+explanation = "The lesson comments that break stops fall-through in a switch."
+options = [
+  { text = "It exits the entire program immediately" },
+  { text = "It stops fall-through to the next case", correct = true },
+  { text = "It restarts the switch from the top" },
+  { text = "It declares a default case" },
+]
+
+[[lessons.quiz]]
+prompt = "How does C pass arguments to functions, according to the lesson?"
+explanation = "C passes arguments by value, so the function gets a copy and changes do not affect the caller's variable."
+options = [
+  { text = "By reference, so changes affect the caller" },
+  { text = "By value, so the function gets a copy", correct = true },
+  { text = "By name, resolving each use lazily" },
+  { text = "By pointer always, even for plain ints" },
+]
+
+[[lessons.quiz]]
+prompt = "Which loop is described as having a body that runs at least once?"
+explanation = "The lesson labels the do { ... } while (...) construct as a body that runs at least once."
+options = [
+  { text = "The for loop" },
+  { text = "The while loop" },
+  { text = "The do-while loop", correct = true },
+  { text = "The switch statement" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "Which statement best describes C as introduced in this course?"
+explanation = "The course presents C as a small, compiled, statically-typed language that maps closely to the machine."
+options = [
+  { text = "A large, interpreted, dynamically-typed language" },
+  { text = "A small, compiled, statically-typed language close to the machine", correct = true },
+  { text = "A garbage-collected scripting language for the web" },
+  { text = "A language that runs only inside a virtual machine" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct printf specifier for printing an int, a double, and a char in that order?"
+explanation = "The lesson maps %d to int, %f to double, and %c to char."
+options = [
+  { text = "%c, %d, %f" },
+  { text = "%d, %f, %c", correct = true },
+  { text = "%f, %c, %d" },
+  { text = "%s, %p, %d" },
+]
+
+[[lessons.quiz]]
+prompt = "Because C passes arguments by value, how do you change a caller's variable inside a function?"
+explanation = "The course notes that to change the caller's data you pass a pointer."
+options = [
+  { text = "You return the value and the caller is updated automatically" },
+  { text = "You pass a pointer to it", correct = true },
+  { text = "You declare the parameter const" },
+  { text = "You cannot ever change a caller's variable" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the value 0 returned from main signify?"
+explanation = "Returning 0 from main means success, as the hello program's comment states."
+options = [
+  { text = "An error occurred" },
+  { text = "Success", correct = true },
+  { text = "The number of arguments received" },
+  { text = "That warnings were enabled" },
+]
+
+[[lessons.quiz]]
+prompt = "Which evaluation of 7 / 2 and its fix are correct per the course?"
+explanation = "Integer division truncates so 7 / 2 is 3, and using a double yields 3.5."
+options = [
+  { text = "7 / 2 is 3.5; no fix is needed" },
+  { text = "7 / 2 is 3 because of truncation; use a double to get 3.5", correct = true },
+  { text = "7 / 2 is 4 due to rounding; cast to int to fix" },
+  { text = "7 / 2 is a compile error; add a semicolon" },
+]

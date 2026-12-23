@@ -1,0 +1,467 @@
+title = "Ecological Engineering & Restoration"
+description = "Repairing damaged ecosystems: degraded land assessment, revegetation and erosion control, constructed wetlands, river restoration and nature-based solutions. Each lesson grounds the practice in real standards (SER, CONAMA, ABNT NBR, EPA, IUCN) with a worked design equation or calculation and a diagram, then a checkpoint quiz."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is ecological restoration, in the SER sense?"
+explanation = "Restoration assists recovery of ecosystem structure and function, measured against a reference - not just adding green cover."
+options = [
+  { text = "Planting any fast-growing trees to make land green" },
+  { text = "Building concrete structures to replace an ecosystem" },
+  { text = "Assisting the recovery of an ecosystem that has been degraded, damaged or destroyed, toward a reference state", correct = true },
+  { text = "Fencing land off and never touching it" },
+]
+
+[[lessons.quiz]]
+prompt = "How is each lesson in this course structured?"
+explanation = "Every lesson pairs a clear explanation with a mermaid diagram and one concrete worked example, then a short quiz."
+options = [
+  { text = "Pure theory with no numbers" },
+  { text = "A direct explanation, a diagram, and a worked design equation or calculation, followed by a checkpoint quiz", correct = true },
+  { text = "Only a video with no text" },
+  { text = "A list of species names to memorize" },
+]
+
+[[lessons]]
+title = "Principles of ecological engineering"
+type = "text"
+duration = "10 min"
+body = "02-principles-of-ecological-engineering.md"
+
+[[lessons]]
+title = "Quiz: Principles of ecological engineering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does 'self-design' mean in ecological engineering?"
+explanation = "Self-design (Odum, Mitsch): create conditions and a seed source, and let succession and selection do the organizing."
+options = [
+  { text = "The engineer specifies every species and its position" },
+  { text = "You set the right conditions and let nature select and organize the species that fit", correct = true },
+  { text = "The ecosystem is left entirely alone with no intervention" },
+  { text = "Software designs the ecosystem automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a reference ecosystem important?"
+explanation = "A comparable healthy site or historical data provides the target and the yardstick for success."
+options = [
+  { text = "It is a legal requirement with no technical use" },
+  { text = "It defines the target composition, structure and function - without it you cannot say what 'restored' means", correct = true },
+  { text = "It tells you which pesticides to apply" },
+  { text = "It sets the market price of the land" },
+]
+
+[[lessons.quiz]]
+prompt = "On the SER restorative continuum, how does rehabilitation differ from full restoration?"
+explanation = "The continuum runs from reducing impacts through reclamation and rehabilitation up to full restoration against a reference."
+options = [
+  { text = "They are identical terms" },
+  { text = "Rehabilitation recovers key functions and services; full restoration returns both structure and function toward a reference ecosystem", correct = true },
+  { text = "Rehabilitation always uses non-native species only" },
+  { text = "Full restoration ignores the reference ecosystem" },
+]
+
+[[lessons]]
+title = "Degraded land assessment"
+type = "text"
+duration = "11 min"
+body = "04-degraded-land-assessment.md"
+
+[[lessons]]
+title = "Quiz: Degraded land assessment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a baseline assessment before restoration?"
+explanation = "The baseline plus a reference defines the restoration gap and shows which limiting factors to target."
+options = [
+  { text = "To decide the final selling price of the timber" },
+  { text = "To establish current soil, hydrology and vegetation condition and compare it to a reference, defining the gap and limiting factors", correct = true },
+  { text = "To skip the reference ecosystem entirely" },
+  { text = "To plant trees as fast as possible" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a site's existing seed bank worth assessing?"
+explanation = "Passive regeneration from a seed bank and nearby seed sources can restore a site at far lower cost than full planting."
+options = [
+  { text = "It has no effect on restoration cost" },
+  { text = "A viable native seed bank can drive natural regeneration, which is often cheaper than planting when it works", correct = true },
+  { text = "Seed banks only matter for aquatic systems" },
+  { text = "It tells you the soil pH directly" },
+]
+
+[[lessons.quiz]]
+prompt = "In the condition index, why cap each indicator ratio at 1.0?"
+explanation = "Capping prevents one over-performing indicator from inflating the average and hiding the real limiting factors."
+options = [
+  { text = "To make the code run faster" },
+  { text = "So a site that exceeds the reference on one indicator cannot mask deficits on others", correct = true },
+  { text = "Because ratios above 1 are physically impossible" },
+  { text = "To convert the result to a percentage" },
+]
+
+[[lessons]]
+title = "Revegetation and reforestation"
+type = "text"
+duration = "11 min"
+body = "06-revegetation-and-reforestation.md"
+
+[[lessons]]
+title = "Quiz: Revegetation and reforestation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why mix pioneer species with secondary and climax species in a reforestation planting?"
+explanation = "Successional mixing gives quick canopy closure now and a diverse, structured forest later."
+options = [
+  { text = "Pioneers are decorative only" },
+  { text = "Fast pioneers give early cover that shades out weeds while the slower secondary and climax species build long-term canopy and structure", correct = true },
+  { text = "Climax species grow fastest and need no companions" },
+  { text = "Mixing groups is banned in restoration" },
+]
+
+[[lessons.quiz]]
+prompt = "At a target density of 1600 stems per hectare, roughly what square spacing does s = sqrt(10000/D) give?"
+explanation = "sqrt(10000/1600) = sqrt(6.25) = 2.5 m, so about a 2.5 m grid."
+options = [
+  { text = "About 0.5 m" },
+  { text = "About 2.5 m", correct = true },
+  { text = "About 10 m" },
+  { text = "About 25 m" },
+]
+
+[[lessons.quiz]]
+prompt = "What is nucleation in restoration planting?"
+explanation = "Nuclei (Anderson islands) seed the landscape and let natural dispersal do much of the work - cheaper and self-organizing."
+options = [
+  { text = "Planting a single species across the whole site uniformly" },
+  { text = "Creating dense planted islands that attract seed dispersers and spread outward, instead of blanket planting", correct = true },
+  { text = "Using nuclear energy to speed up growth" },
+  { text = "Removing all vegetation before planting" },
+]
+
+[[lessons]]
+title = "Erosion control and soil bioengineering"
+type = "text"
+duration = "12 min"
+body = "08-erosion-control-and-soil-bioengineering.md"
+
+[[lessons]]
+title = "Quiz: Erosion control and soil bioengineering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the RUSLE equation A = R*K*LS*C*P, which factor does establishing vegetation cover most directly reduce?"
+explanation = "Vegetation lowers C - the dominant, controllable lever, cutting soil loss dramatically as the worked example showed."
+options = [
+  { text = "R, rainfall erosivity" },
+  { text = "K, soil erodibility" },
+  { text = "C, the cover and management factor", correct = true },
+  { text = "R and K equally" },
+]
+
+[[lessons.quiz]]
+prompt = "What defines soil bioengineering specifically?"
+explanation = "Soil bioengineering combines engineering function with ecological recovery by using live plant material as structure."
+options = [
+  { text = "Using only concrete and steel structures" },
+  { text = "Using living plant material such as live stakes, fascines and brush layers as structural, soil-reinforcing elements", correct = true },
+  { text = "Applying pesticides to bare soil" },
+  { text = "Genetically modifying soil bacteria" },
+]
+
+[[lessons.quiz]]
+prompt = "A bare slope has RUSLE loss of 225 t/ha/yr; adding grass drops C from 1.0 to 0.02. Roughly what is the new loss?"
+explanation = "Loss scales linearly with C: 225 * (0.02/1.0) = 4.5 t/ha/yr, roughly a 50-fold reduction."
+options = [
+  { text = "About 225 t/ha/yr, unchanged" },
+  { text = "About 45 t/ha/yr" },
+  { text = "About 4.5 t/ha/yr", correct = true },
+  { text = "Exactly zero" },
+]
+
+[[lessons]]
+title = "Constructed wetlands"
+type = "text"
+duration = "12 min"
+body = "10-constructed-wetlands.md"
+
+[[lessons]]
+title = "Quiz: Constructed wetlands"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a constructed wetland, which process does most of the pollutant treatment?"
+explanation = "Constructed wetlands rely on root-zone microbes plus settling and plant uptake - low-energy, ecosystem-based treatment."
+options = [
+  { text = "Chlorination in a mixing tank" },
+  { text = "Microbial transformation in the plant root zone, alongside sedimentation and plant uptake", correct = true },
+  { text = "High-pressure membrane filtration" },
+  { text = "Ultraviolet lamps in the basin" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a subsurface-flow wetland differ from a surface-flow one?"
+explanation = "Subsurface flow keeps water below the surface in gravel - efficient and lower nuisance; surface flow mimics an open marsh."
+options = [
+  { text = "It has no plants" },
+  { text = "Water flows through a planted gravel bed rather than over open soil, giving more efficient treatment per area and less odor and mosquito exposure", correct = true },
+  { text = "It only works with drinking water" },
+  { text = "It requires no sizing calculation" },
+]
+
+[[lessons.quiz]]
+prompt = "In the k-C* sizing model A = (Q/k)*ln((Ci-C*)/(Ce-C*)), what happens to required area as you demand a lower outlet concentration Ce?"
+explanation = "Cleaner effluent needs more area; near the background concentration the log term rises steeply, so land often limits achievable quality."
+options = [
+  { text = "Area decreases" },
+  { text = "Area stays the same" },
+  { text = "Area increases, because the logarithm term grows as Ce approaches the background C*", correct = true },
+  { text = "Area becomes negative" },
+]
+
+[[lessons]]
+title = "River and stream restoration"
+type = "text"
+duration = "12 min"
+body = "12-river-and-stream-restoration.md"
+
+[[lessons]]
+title = "Quiz: River and stream restoration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is 'process-based' river restoration?"
+explanation = "Fix the processes and the form follows and self-maintains - far more durable than imposing a fixed geometry."
+options = [
+  { text = "Pouring concrete to fix the channel in one shape forever" },
+  { text = "Restoring the underlying processes - flow, sediment and connectivity - so the river builds and maintains its own form", correct = true },
+  { text = "Removing all water from the river" },
+  { text = "Planting only non-native trees on the banks" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are riparian buffers valuable in stream restoration?"
+explanation = "The riparian corridor is a core restoration element: shade, bank stability and pollutant filtering."
+options = [
+  { text = "They block all water from reaching the stream" },
+  { text = "They shade and cool the water, stabilize banks and filter runoff before it reaches the channel", correct = true },
+  { text = "They only provide visual landscaping" },
+  { text = "They increase erosion of the banks" },
+]
+
+[[lessons.quiz]]
+prompt = "A dam releases 8 m3/s in a month whose natural mean flow was 40 m3/s, against a 30 percent environmental-flow target. Is it enough?"
+explanation = "30 percent of 40 is 12 m3/s; releasing only 8 fails the check and the release schedule must be reshaped toward the natural regime."
+options = [
+  { text = "Yes, 8 exceeds the requirement" },
+  { text = "No - the target is 0.30 * 40 = 12 m3/s, and 8 falls short, starving downstream habitat", correct = true },
+  { text = "The natural flow is irrelevant to the check" },
+  { text = "Environmental flow cannot be calculated" },
+]
+
+[[lessons]]
+title = "Ecological corridors and offsets"
+type = "text"
+duration = "11 min"
+body = "14-ecological-corridors-and-offsets.md"
+
+[[lessons]]
+title = "Quiz: Ecological corridors and offsets"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do ecological corridors matter at the landscape scale?"
+explanation = "Connectivity counters the species loss that isolation causes - bigger and better-connected habitat holds more species."
+options = [
+  { text = "They look attractive from the air" },
+  { text = "They connect otherwise isolated habitat fragments, letting species move, breed and recolonize, so populations persist", correct = true },
+  { text = "They replace the need for any core habitat" },
+  { text = "They increase edge effects on purpose" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct order of the mitigation hierarchy?"
+explanation = "Avoid > minimize > restore > offset. Offsetting is the last resort because rebuilding mature habitat is risky and slow."
+options = [
+  { text = "Offset, restore, minimize, avoid" },
+  { text = "Avoid, then minimize, then restore on site, and only offset the residual impact as a last resort", correct = true },
+  { text = "Restore first, then avoid" },
+  { text = "Offset everything immediately" },
+]
+
+[[lessons.quiz]]
+prompt = "A project clears 5 ha of mature forest and the offset multiplier is 3 for time lag and risk. How much must be restored for no net loss?"
+explanation = "offset_area = impact_area * multiplier = 5 * 3 = 15 ha; the multiplier prices in years of lost function and restoration risk."
+options = [
+  { text = "5 ha" },
+  { text = "8 ha" },
+  { text = "15 ha", correct = true },
+  { text = "1.7 ha" },
+]
+
+[[lessons]]
+title = "Monitoring restoration success"
+type = "text"
+duration = "11 min"
+body = "16-monitoring-restoration-success.md"
+
+[[lessons]]
+title = "Quiz: Monitoring restoration success"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What makes a restoration monitoring target credible?"
+explanation = "SMART targets derived from the reference let you judge whether the trajectory is on track."
+options = [
+  { text = "It is vague, like 'the site should look better'" },
+  { text = "It is quantitative and tied to the reference ecosystem, such as 'canopy cover >= 70 percent by year 5'", correct = true },
+  { text = "It is set only after the project ends" },
+  { text = "It ignores the reference ecosystem" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use a reference site and, ideally, an untreated control (a BACI design) when monitoring?"
+explanation = "Before-after, control-impact comparison separates the restoration effect from what would have happened anyway."
+options = [
+  { text = "To make the report longer" },
+  { text = "So observed change can be attributed to the intervention rather than to background trends or weather", correct = true },
+  { text = "Because controls are legally forbidden" },
+  { text = "To avoid measuring anything" },
+]
+
+[[lessons.quiz]]
+prompt = "First-year survival is 4200 of 6000 seedlings against an 80 percent target. What does adaptive management call for?"
+explanation = "4200/6000 = 0.70 < 0.80, so the data triggers replanting the gap (about 1800) - monitoring feeding action closes the loop."
+options = [
+  { text = "Nothing - 70 percent exceeds the target" },
+  { text = "Survival is 70 percent, below the 80 percent target, so replant about 1800 seedlings and keep monitoring", correct = true },
+  { text = "Abandon the whole site immediately" },
+  { text = "Remove the survivors and start over" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What is the core idea of 'self-design' in ecological engineering?"
+explanation = "You design conditions and trajectory; succession and selection do the organizing toward a reference."
+options = [
+  { text = "Specifying every plant and its exact position" },
+  { text = "Setting the right conditions and a seed source, then letting nature select and organize the species that fit", correct = true },
+  { text = "Leaving the site completely untouched" },
+  { text = "Replacing the ecosystem with engineered structures" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a reference ecosystem central to restoration?"
+explanation = "Without a reference you cannot define 'restored' or measure the gap."
+options = [
+  { text = "It sets the land's resale value" },
+  { text = "It defines the target composition, structure and function and provides the yardstick for measuring success", correct = true },
+  { text = "It determines which pesticides to use" },
+  { text = "It has no technical role" },
+]
+
+[[lessons.quiz]]
+prompt = "In the RUSLE equation A = R*K*LS*C*P, which factor does vegetation cover most reduce?"
+explanation = "Cover drops C, the dominant controllable lever - fast vegetation can cut soil loss dramatically."
+options = [
+  { text = "R" },
+  { text = "K" },
+  { text = "C, the cover and management factor", correct = true },
+  { text = "P only" },
+]
+
+[[lessons.quiz]]
+prompt = "What defines soil bioengineering?"
+explanation = "Live stakes, fascines and brush layers give engineering function plus ecological recovery."
+options = [
+  { text = "Using only concrete and steel" },
+  { text = "Using living plant material as structural, soil-reinforcing elements", correct = true },
+  { text = "Spraying herbicide on slopes" },
+  { text = "Removing all vegetation permanently" },
+]
+
+[[lessons.quiz]]
+prompt = "In a constructed wetland, most treatment comes from…"
+explanation = "It is a designed ecosystem - root-zone microbes do most of the work at low energy cost."
+options = [
+  { text = "chlorine dosing" },
+  { text = "microbial transformation in the root zone, with sedimentation and plant uptake", correct = true },
+  { text = "reverse osmosis membranes" },
+  { text = "ultraviolet lamps" },
+]
+
+[[lessons.quiz]]
+prompt = "The k-C* wetland sizing model shows that demanding a lower outlet concentration…"
+explanation = "Cleaner effluent needs more land; near background C* the area rises steeply."
+options = [
+  { text = "reduces the required area" },
+  { text = "increases the required area, as the log term grows near the background concentration", correct = true },
+  { text = "has no effect on area" },
+  { text = "makes the area negative" },
+]
+
+[[lessons.quiz]]
+prompt = "What is process-based river restoration?"
+explanation = "Restore the processes and the durable, self-maintaining form follows."
+options = [
+  { text = "Fixing the channel in one shape with concrete" },
+  { text = "Restoring flow, sediment and connectivity so the river builds and maintains its own form", correct = true },
+  { text = "Draining the river completely" },
+  { text = "Planting only exotic bank species" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct order of the mitigation hierarchy?"
+explanation = "Avoiding an impact is ecologically cheaper than rebuilding mature habitat, so offsets come last."
+options = [
+  { text = "Offset, restore, minimize, avoid" },
+  { text = "Avoid, minimize, restore on site, then offset the residual as a last resort", correct = true },
+  { text = "Restore, then avoid" },
+  { text = "Offset first, always" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do biodiversity offsets use a multiplier greater than 1?"
+explanation = "5 ha lost at a 3x multiplier means restoring 15 ha - pricing in years of lost function and the chance restoration underperforms."
+options = [
+  { text = "To make paperwork harder" },
+  { text = "To account for the time lag to maturity, restoration risk and the quality gap between lost and restored habitat, aiming for no net loss", correct = true },
+  { text = "Because restored habitat is always better than intact" },
+  { text = "It is an arbitrary number with no basis" },
+]
+
+[[lessons.quiz]]
+prompt = "What closes the loop in restoration monitoring?"
+explanation = "Monitoring only matters when it changes what you do - measure against targets and controls, then act."
+options = [
+  { text = "Filing the report and doing nothing" },
+  { text = "Adaptive management - when an indicator is off target, diagnose and intervene, then keep measuring", correct = true },
+  { text = "Stopping all measurement after year one" },
+  { text = "Ignoring the reference site" },
+]

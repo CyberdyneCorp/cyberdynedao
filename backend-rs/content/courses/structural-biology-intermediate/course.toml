@@ -1,0 +1,273 @@
+title = "Structural Biology — Intermediate"
+description = "The quantitative methods that turn molecules into atomic models. We cover folding thermodynamics and two-state denaturation curves, the energy landscape and folding kinetics, X-ray crystallography from Bragg's law to electron-density maps, cryo-electron microscopy and resolution, and how models are refined and validated. Interactive plots of denaturation, diffraction and resolution throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Folding thermodynamics and stability"
+type = "text"
+duration = "12 min"
+body = "00-folding-thermodynamics-and-stability.md"
+
+[[lessons]]
+title = "Quiz: Folding thermodynamics and stability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a two-state folding model, which states are appreciably populated?"
+explanation = "Two-state means only N and U are significantly populated at equilibrium."
+options = [
+  { text = "Only folded (N) and unfolded (U)", correct = true },
+  { text = "Folded, unfolded and many intermediates equally" },
+  { text = "Only the unfolded state" },
+  { text = "Crystalline and amorphous states" },
+]
+
+[[lessons.quiz]]
+prompt = "The free energy of unfolding relates to the equilibrium constant by:"
+explanation = "The standard relation is delta-G = -RT ln K."
+options = [
+  { text = "delta-G = -RT ln K", correct = true },
+  { text = "delta-G = RT / K" },
+  { text = "delta-G = K / RT" },
+  { text = "delta-G = R + T + K" },
+]
+
+[[lessons.quiz]]
+prompt = "The denaturant midpoint Cm is the concentration where:"
+explanation = "Cm is where the fraction unfolded equals 0.5."
+options = [
+  { text = "half the protein is unfolded (f_U = 0.5)", correct = true },
+  { text = "the protein is fully folded" },
+  { text = "no denaturant remains" },
+  { text = "resolution reaches 2 angstroms" },
+]
+
+[[lessons]]
+title = "The folding landscape and kinetics"
+type = "text"
+duration = "11 min"
+body = "02-the-folding-landscape-and-kinetics.md"
+
+[[lessons]]
+title = "Quiz: The folding landscape and kinetics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Levinthal's paradox is resolved by:"
+explanation = "A funneled landscape lets folding proceed downhill along many routes, not random search."
+options = [
+  { text = "a funnel-shaped energy landscape biasing the chain toward native contacts", correct = true },
+  { text = "proteins folding by exhaustive random search" },
+  { text = "the absence of any energy barrier" },
+  { text = "a single rigid folding pathway with no alternatives" },
+]
+
+[[lessons.quiz]]
+prompt = "The folding rate is governed mainly by:"
+explanation = "Rate depends on the highest barrier, the transition state."
+options = [
+  { text = "the height of the transition-state barrier", correct = true },
+  { text = "the molecular weight only" },
+  { text = "the crystal symmetry" },
+  { text = "the detector resolution" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of chaperones such as GroEL/GroES?"
+explanation = "Chaperones help proteins fold and avoid aggregation, not change the native structure."
+options = [
+  { text = "provide protected environments that prevent off-pathway aggregation", correct = true },
+  { text = "covalently cross-link the native fold" },
+  { text = "supply the X-ray phases" },
+  { text = "increase the simulation time step" },
+]
+
+[[lessons]]
+title = "X-ray crystallography: Bragg's law"
+type = "text"
+duration = "12 min"
+body = "04-x-ray-crystallography-bragg-s-law.md"
+
+[[lessons]]
+title = "Quiz: X-ray crystallography: Bragg's law"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is a crystal required for X-ray crystallography?"
+explanation = "A single molecule scatters too weakly; the lattice amplifies it into discrete spots."
+options = [
+  { text = "the periodic lattice amplifies weak scattering into measurable reflections", correct = true },
+  { text = "crystals emit their own X-rays" },
+  { text = "only crystals are biologically active" },
+  { text = "crystals remove the need for phases" },
+]
+
+[[lessons.quiz]]
+prompt = "Bragg's law is written as:"
+explanation = "Bragg's law: n*lambda = 2 d sin(theta)."
+options = [
+  { text = "n*lambda = 2 d sin(theta)", correct = true },
+  { text = "E = m c^2" },
+  { text = "lambda = 2 d / theta" },
+  { text = "n = lambda d sin(theta)" },
+]
+
+[[lessons.quiz]]
+prompt = "The 'phase problem' in crystallography is that:"
+explanation = "Detectors record intensity (amplitude); phases must be recovered separately."
+options = [
+  { text = "intensities give amplitudes but the phase of each reflection is lost", correct = true },
+  { text = "the crystal melts during data collection" },
+  { text = "the wavelength is unknown" },
+  { text = "electrons cannot be detected" },
+]
+
+[[lessons]]
+title = "Cryo-electron microscopy"
+type = "text"
+duration = "12 min"
+body = "06-cryo-electron-microscopy.md"
+
+[[lessons]]
+title = "Quiz: Cryo-electron microscopy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In cryo-EM, samples are frozen into:"
+explanation = "Rapid freezing forms vitreous ice, avoiding damaging crystalline ice."
+options = [
+  { text = "vitreous (glassy) ice", correct = true },
+  { text = "crystalline ice" },
+  { text = "a protein crystal" },
+  { text = "liquid water at room temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Single-particle reconstruction builds a 3D map by:"
+explanation = "Software assigns orientations to many noisy images and back-projects them into 3D."
+options = [
+  { text = "aligning and averaging many 2D projections in different orientations", correct = true },
+  { text = "growing a large single crystal" },
+  { text = "measuring one molecule directly at atomic resolution" },
+  { text = "solving Bragg's law for each spot" },
+]
+
+[[lessons.quiz]]
+prompt = "Which advance drove the cryo-EM 'resolution revolution'?"
+explanation = "Fast, low-noise direct detectors plus improved software transformed achievable resolution."
+options = [
+  { text = "direct electron detectors enabling motion correction", correct = true },
+  { text = "higher denaturant concentrations" },
+  { text = "smaller crystals" },
+  { text = "longer X-ray wavelengths" },
+]
+
+[[lessons]]
+title = "Resolution, refinement and validation"
+type = "text"
+duration = "11 min"
+body = "08-resolution-refinement-and-validation.md"
+
+[[lessons]]
+title = "Quiz: Resolution, refinement and validation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Lower resolution numbers (in angstroms) mean:"
+explanation = "Resolution is a distance; smaller values mean finer detail."
+options = [
+  { text = "finer detail and a better map", correct = true },
+  { text = "coarser, lower-quality maps" },
+  { text = "no atoms can be seen" },
+  { text = "the crystal is larger" },
+]
+
+[[lessons.quiz]]
+prompt = "R-free is used to:"
+explanation = "R-free is computed on reflections excluded from refinement, flagging overfitting."
+options = [
+  { text = "cross-validate the model against held-out reflections and detect overfitting", correct = true },
+  { text = "measure the X-ray wavelength" },
+  { text = "count the number of subunits" },
+  { text = "set the simulation time step" },
+]
+
+[[lessons.quiz]]
+prompt = "Cryo-EM resolution is commonly reported from:"
+explanation = "FSC between two independent half-maps at 0.143 gives the reported resolution."
+options = [
+  { text = "the Fourier Shell Correlation between half-maps at the 0.143 threshold", correct = true },
+  { text = "Bragg's law applied to spots" },
+  { text = "the denaturation midpoint" },
+  { text = "the Hill coefficient" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "For a two-state protein, delta-G of unfolding equals:"
+explanation = "delta-G = -RT ln K for the N to U equilibrium."
+options = [
+  { text = "-RT ln K", correct = true },
+  { text = "RT ln K" },
+  { text = "K/RT" },
+  { text = "RT/K" },
+]
+
+[[lessons.quiz]]
+prompt = "The funnel model of folding explains why:"
+explanation = "The funneled landscape resolves Levinthal's paradox."
+options = [
+  { text = "proteins fold quickly despite astronomically many conformations", correct = true },
+  { text = "proteins can never fold" },
+  { text = "folding requires a crystal" },
+  { text = "phases are always known" },
+]
+
+[[lessons.quiz]]
+prompt = "Bragg's law relates diffraction angle to:"
+explanation = "n*lambda = 2 d sin(theta) links angle to plane spacing d."
+options = [
+  { text = "the spacing between lattice planes", correct = true },
+  { text = "the protein's melting temperature" },
+  { text = "the Hill coefficient" },
+  { text = "the number of subunits" },
+]
+
+[[lessons.quiz]]
+prompt = "A major advantage of cryo-EM over crystallography is that it:"
+explanation = "Cryo-EM images particles directly and excels at large flexible complexes."
+options = [
+  { text = "needs no crystal and suits large, flexible assemblies", correct = true },
+  { text = "requires a perfect crystal" },
+  { text = "gives no 3D information" },
+  { text = "cannot resolve ribosomes" },
+]
+
+[[lessons.quiz]]
+prompt = "A well-refined structure keeps R-free:"
+explanation = "A large gap between R-free and R-work signals overfitting."
+options = [
+  { text = "low and close to R-work", correct = true },
+  { text = "far above R-work" },
+  { text = "exactly 1.0" },
+  { text = "undefined" },
+]
+
+[[lessons.quiz]]
+prompt = "At about 2 angstrom resolution you can typically see:"
+explanation = "Around 2 A you resolve individual atoms and waters; hydrogens need sub-1.2 A."
+options = [
+  { text = "individual atoms and ordered water molecules", correct = true },
+  { text = "only the overall molecular envelope" },
+  { text = "hydrogen atoms clearly" },
+  { text = "nothing usable" },
+]

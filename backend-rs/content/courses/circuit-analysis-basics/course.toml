@@ -1,0 +1,314 @@
+title = "Circuit Analysis — Basics"
+description = "The foundations of analysing DC resistive circuits: Ohm's law and the power/sign conventions, Kirchhoff's voltage and current laws, series/parallel combinations and dividers, and the two systematic methods — nodal and mesh analysis — plus Thevenin and Norton equivalents. Interactive plots and circuit diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "Ohm's law, power & sign conventions"
+type = "text"
+duration = "11 min"
+body = "00-ohm-s-law-power-sign-conventions.md"
+
+[[lessons]]
+title = "Quiz: Ohm's law, power & sign conventions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Ohm's law for a resistor relates voltage, current and resistance as:"
+explanation = "Ohm's law is $v = R\\,i$, equivalently $i = v/R$ and $R = v/i$."
+options = [
+  { text = "$v = R/i$" },
+  { text = "$v = R\\,i$", correct = true },
+  { text = "$i = R\\,v$" },
+  { text = "$R = v\\,i$" },
+]
+
+[[lessons.quiz]]
+prompt = "Which expression is NOT a valid form for the power dissipated in a resistor?"
+explanation = "Resistor power is $p = vi = i^2R = v^2/R$; $i/v$ is not a power expression."
+options = [
+  { text = "$p = v\\,i$" },
+  { text = "$p = i^2 R$" },
+  { text = "$p = v^2 / R$" },
+  { text = "$p = i / v$", correct = true },
+]
+
+[[lessons.quiz]]
+prompt = "Using the passive sign convention (current into the + terminal), $p = vi > 0$ means:"
+explanation = "With current entering the + terminal, positive power means the element absorbs power."
+options = [
+  { text = "the element absorbs power", correct = true },
+  { text = "the element delivers power to the circuit" },
+  { text = "the element stores energy losslessly" },
+  { text = "the reference arrows were drawn incorrectly" },
+]
+
+[[lessons]]
+title = "Kirchhoff's laws (KVL & KCL)"
+type = "text"
+duration = "11 min"
+body = "02-kirchhoff-s-laws-kvl-kcl.md"
+
+[[lessons]]
+title = "Quiz: Kirchhoff's laws (KVL & KCL)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Kirchhoff's Current Law (KCL) states that:"
+explanation = "KCL: the algebraic sum of currents into any node is zero (charge does not accumulate)."
+options = [
+  { text = "the sum of voltages around any loop is zero" },
+  { text = "the algebraic sum of currents entering a node is zero", correct = true },
+  { text = "current is the same in every branch of a circuit" },
+  { text = "the product of voltage and current is conserved" },
+]
+
+[[lessons.quiz]]
+prompt = "Kirchhoff's Voltage Law (KVL) is a statement of:"
+explanation = "KVL — the sum of voltages around any closed loop is zero — follows from energy conservation."
+options = [
+  { text = "conservation of charge" },
+  { text = "conservation of energy around a closed loop", correct = true },
+  { text = "Ohm's law applied to a single element" },
+  { text = "the maximum power transfer theorem" },
+]
+
+[[lessons.quiz]]
+prompt = "For a source $V_s$ driving $R_1$ and $R_2$ in a single series loop, KVL gives the loop current:"
+explanation = "KVL: $V_s = i(R_1+R_2)$, so $i = V_s/(R_1+R_2)$."
+options = [
+  { text = "$i = V_s (R_1 + R_2)$" },
+  { text = "$i = V_s / (R_1 + R_2)$", correct = true },
+  { text = "$i = V_s / (R_1 R_2)$" },
+  { text = "$i = V_s (R_1 - R_2)$" },
+]
+
+[[lessons]]
+title = "Series, parallel & dividers"
+type = "text"
+duration = "10 min"
+body = "04-series-parallel-dividers.md"
+
+[[lessons]]
+title = "Quiz: Series, parallel & dividers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Two resistors in parallel combine as:"
+explanation = "Parallel resistance is $R_1 R_2/(R_1+R_2)$, always smaller than the smallest branch."
+options = [
+  { text = "$R_1 + R_2$" },
+  { text = "$R_1 R_2 / (R_1 + R_2)$", correct = true },
+  { text = "$(R_1 + R_2)/2$" },
+  { text = "$\\sqrt{R_1 R_2}$" },
+]
+
+[[lessons.quiz]]
+prompt = "In a series voltage divider, the voltage across $R_2$ is:"
+explanation = "The divider output across $R_2$ is $v_2 = V_s\\,R_2/(R_1+R_2)$."
+options = [
+  { text = "$V_s\\,R_1/(R_1+R_2)$" },
+  { text = "$V_s\\,R_2/(R_1+R_2)$", correct = true },
+  { text = "$V_s\\,(R_1+R_2)/R_2$" },
+  { text = "$V_s\\,R_2/R_1$" },
+]
+
+[[lessons.quiz]]
+prompt = "In a current divider, current splits between parallel branches:"
+explanation = "Current divides inversely to resistance — the easier (smaller-R) branch carries more current."
+options = [
+  { text = "in proportion to each branch resistance" },
+  { text = "inversely to each branch resistance, so more current takes the smaller-R branch", correct = true },
+  { text = "equally regardless of resistance" },
+  { text = "entirely through the larger resistor" },
+]
+
+[[lessons]]
+title = "Nodal analysis"
+type = "text"
+duration = "12 min"
+body = "06-nodal-analysis.md"
+
+[[lessons]]
+title = "Quiz: Nodal analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Nodal analysis solves a circuit by finding:"
+explanation = "Nodal analysis writes KCL at each node and solves for the node voltages."
+options = [
+  { text = "the node voltages, by applying KCL at each node", correct = true },
+  { text = "the mesh currents, by applying KVL around each loop" },
+  { text = "the Thevenin resistance of every branch" },
+  { text = "the power dissipated in each element" },
+]
+
+[[lessons.quiz]]
+prompt = "The first step of nodal analysis is to:"
+explanation = "You pick a reference node (0 V) and label the other node voltages relative to it."
+options = [
+  { text = "short all the sources" },
+  { text = "choose a reference (ground) node and set its voltage to zero", correct = true },
+  { text = "combine every resistor in series" },
+  { text = "assign a clockwise current to each loop" },
+]
+
+[[lessons.quiz]]
+prompt = "In the conductance-matrix form $\\mathbf{G}\\mathbf{v}=\\mathbf{i}$, a diagonal entry of $\\mathbf{G}$ is:"
+explanation = "Diagonal = sum of conductances at the node; off-diagonal = minus the shared conductance."
+options = [
+  { text = "minus the conductance shared with another node" },
+  { text = "the sum of all conductances connected to that node", correct = true },
+  { text = "the source current at that node" },
+  { text = "always equal to one" },
+]
+
+[[lessons]]
+title = "Mesh analysis"
+type = "text"
+duration = "11 min"
+body = "08-mesh-analysis.md"
+
+[[lessons]]
+title = "Quiz: Mesh analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Mesh analysis solves for:"
+explanation = "Mesh analysis assigns a circulating current to each mesh and writes KVL around it."
+options = [
+  { text = "node voltages via KCL" },
+  { text = "mesh (loop) currents via KVL", correct = true },
+  { text = "the open-circuit voltage at the terminals" },
+  { text = "branch conductances" },
+]
+
+[[lessons.quiz]]
+prompt = "A resistor shared between two adjacent meshes carries a current equal to:"
+explanation = "A shared resistor carries the difference of the two (same-direction) mesh currents."
+options = [
+  { text = "the sum of the two mesh currents" },
+  { text = "the difference of the two mesh currents", correct = true },
+  { text = "either mesh current alone" },
+  { text = "zero, since the meshes cancel" },
+]
+
+[[lessons.quiz]]
+prompt = "When choosing between nodal and mesh analysis, you generally pick the one that:"
+explanation = "Both are exact; pick whichever produces fewer simultaneous equations."
+options = [
+  { text = "uses the larger resistors" },
+  { text = "yields fewer equations for that circuit", correct = true },
+  { text = "avoids using Ohm's law" },
+  { text = "ignores the sources" },
+]
+
+[[lessons]]
+title = "Thevenin & Norton equivalents"
+type = "text"
+duration = "12 min"
+body = "10-thevenin-norton-equivalents.md"
+
+[[lessons]]
+title = "Quiz: Thevenin & Norton equivalents"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A Thevenin equivalent of a linear two-terminal network is:"
+explanation = "Thevenin: a voltage source $V_{th}$ in series with $R_{th}$ (Norton is its parallel dual)."
+options = [
+  { text = "a current source in parallel with a resistance" },
+  { text = "a voltage source $V_{th}$ in series with a resistance $R_{th}$", correct = true },
+  { text = "a single resistor only" },
+  { text = "two voltage sources in series" },
+]
+
+[[lessons.quiz]]
+prompt = "To find $R_{th}$ you look into the terminals after:"
+explanation = "$R_{th}$ is the resistance seen with independent sources zeroed: V-sources shorted, I-sources opened."
+options = [
+  { text = "shorting the load" },
+  { text = "zeroing the independent sources (short voltage sources, open current sources)", correct = true },
+  { text = "removing all resistors" },
+  { text = "doubling every source value" },
+]
+
+[[lessons.quiz]]
+prompt = "Maximum power is delivered to a load $R_L$ connected to a Thevenin source when:"
+explanation = "Maximum power transfer occurs at the matched load $R_L = R_{th}$."
+options = [
+  { text = "$R_L = 0$" },
+  { text = "$R_L \\to \\infty$" },
+  { text = "$R_L = R_{th}$", correct = true },
+  { text = "$R_L = 2R_{th}$" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which set of three relationships are all valid forms of Ohm's law and resistor power?"
+explanation = "Ohm: $v=Ri$. Resistor power: $p=vi=i^2R=v^2/R$."
+options = [
+  { text = "$v=Ri$, $p=vi$, $p=i^2R$", correct = true },
+  { text = "$v=R/i$, $p=v/i$, $p=iR^2$" },
+  { text = "$i=Rv$, $p=R/v$, $p=v^2 R$" },
+  { text = "$R=vi$, $p=i/v$, $p=v/R^2$" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pairing of Kirchhoff's laws with the conserved quantity is correct?"
+explanation = "KCL (charge) sums currents at a node to zero; KVL (energy) sums voltages around a loop to zero."
+options = [
+  { text = "KCL conserves energy; KVL conserves charge" },
+  { text = "KCL conserves charge (currents at a node); KVL conserves energy (voltages in a loop)", correct = true },
+  { text = "Both KCL and KVL conserve power" },
+  { text = "KCL and KVL are restatements of Ohm's law only" },
+]
+
+[[lessons.quiz]]
+prompt = "Three equal resistors $R$ are placed in parallel. The total resistance is:"
+explanation = "$n$ equal resistors in parallel give $R/n$, so three give $R/3$."
+options = [
+  { text = "$3R$" },
+  { text = "$R/3$", correct = true },
+  { text = "$R$" },
+  { text = "$R/9$" },
+]
+
+[[lessons.quiz]]
+prompt = "Nodal and mesh analysis are best described as:"
+explanation = "Nodal is organised KCL (node voltages); mesh is organised KVL (loop currents)."
+options = [
+  { text = "two different physical laws that sometimes disagree" },
+  { text = "systematic applications of KCL (nodal) and KVL (mesh) respectively", correct = true },
+  { text = "methods that work only for AC circuits" },
+  { text = "approximations that ignore the sources" },
+]
+
+[[lessons.quiz]]
+prompt = "A Norton equivalent consists of:"
+explanation = "Norton = current source $I_N=V_{th}/R_{th}$ in parallel with the same $R_{th}$ as Thevenin."
+options = [
+  { text = "a current source $I_N$ in parallel with $R_{th}$, where $I_N = V_{th}/R_{th}$", correct = true },
+  { text = "a voltage source in series with $R_{th}$" },
+  { text = "two resistors in series" },
+  { text = "an ideal current source with no resistance" },
+]
+
+[[lessons.quiz]]
+prompt = "For a series voltage divider with $R_1 = R_2$, the output across $R_2$ is:"
+explanation = "With $R_1=R_2$, $v_2 = V_s R_2/(R_1+R_2) = V_s/2$."
+options = [
+  { text = "the full source voltage" },
+  { text = "half the source voltage", correct = true },
+  { text = "zero" },
+  { text = "twice the source voltage" },
+]

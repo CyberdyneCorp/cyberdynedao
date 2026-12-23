@@ -1,0 +1,467 @@
+title = "BIM for Civil Engineering"
+description = "Building Information Modeling for civil and infrastructure projects: parametric models, IFC and openBIM interoperability, the common data environment, multidisciplinary coordination and clash detection, and 4D/5D delivery - with real IFC snippets, schedules and diagrams in every lesson."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is BIM, fundamentally?"
+explanation = "BIM is a process and a model that carries information from design to operation - not merely 3D geometry."
+options = [
+  { text = "A single 3D drawing program" },
+  { text = "A file format for images" },
+  { text = "A way of delivering a project as a coordinated, data-rich digital model carrying geometry and information across the whole lifecycle", correct = true },
+  { text = "A type of concrete admixture" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two open standards underpin the modern, vendor-neutral BIM workflow taught here?"
+explanation = "ISO 19650 governs how information is managed; IFC is the open buildingSMART exchange schema."
+options = [
+  { text = "PDF and DWG" },
+  { text = "ISO 19650 for information management and IFC for open exchange", correct = true },
+  { text = "JPEG and MP4" },
+  { text = "HTML and CSS" },
+]
+
+[[lessons]]
+title = "BIM concepts and maturity levels"
+type = "text"
+duration = "9 min"
+body = "02-bim-concepts-and-maturity-levels.md"
+
+[[lessons]]
+title = "Quiz: BIM concepts and maturity levels"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In BIM, what is the relationship between the model and the drawings?"
+explanation = "Model-first: views (drawings, schedules) are derived from the model, which keeps them coordinated."
+options = [
+  { text = "Drawings are authored first, then traced into a model" },
+  { text = "Drawings, schedules and reports are views generated from a single data-rich model, so they stay consistent", correct = true },
+  { text = "They are unrelated files kept in separate folders" },
+  { text = "The model is only a render with no data" },
+]
+
+[[lessons.quiz]]
+prompt = "What best describes BIM maturity Level 2?"
+explanation = "Level 2 = separate managed discipline models, exchanged and federated - the common tender baseline. Level 3 is the single shared model."
+options = [
+  { text = "Unmanaged paper-based 2D CAD" },
+  { text = "A single shared cloud model edited in real time by all" },
+  { text = "Each discipline authors its own 3D model, exchanged in a common format (IFC) and federated for coordination", correct = true },
+  { text = "No models at all, only spreadsheets" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the '4D' dimension of BIM add?"
+explanation = "3D geometry, 4D time, 5D cost, 6D operation."
+options = [
+  { text = "Cost" },
+  { text = "Time - linking the model to the construction schedule", correct = true },
+  { text = "A fourth spatial axis" },
+  { text = "Facility management" },
+]
+
+[[lessons]]
+title = "Parametric modeling, families and levels of development (LOD)"
+type = "text"
+duration = "10 min"
+body = "04-parametric-modeling-families-and-levels-of-development-lod.md"
+
+[[lessons]]
+title = "Quiz: Parametric modeling, families and levels of development (LOD)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What makes a BIM object 'parametric'?"
+explanation = "Parameters and rules drive the geometry - editable and consistent, unlike static drawn lines."
+options = [
+  { text = "It is drawn with fixed, unchangeable lines" },
+  { text = "Its geometry and properties are driven by parameters and rules, so changing a value updates the object", correct = true },
+  { text = "It has a photorealistic material" },
+  { text = "It is stored as a raster image" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Level of Development (LOD) describe?"
+explanation = "LOD is a maturity scale for an element from conceptual (100) to as-built (500)."
+options = [
+  { text = "The file size of the model" },
+  { text = "The number of disciplines involved" },
+  { text = "How much geometric and information detail an element carries at a given stage, e.g. LOD 300 precise, LOD 400 fabrication", correct = true },
+  { text = "The software version used" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does 'Level of Information Need' (ISO 19650) matter?"
+explanation = "Model fit-for-purpose: too much detail too early wastes effort."
+options = [
+  { text = "It requires maximum detail everywhere" },
+  { text = "It reminds you to model only to the detail the purpose requires, avoiding wasteful over-modeling", correct = true },
+  { text = "It sets the render resolution" },
+  { text = "It defines the file naming only" },
+]
+
+[[lessons]]
+title = "Discipline models and quantity extraction"
+type = "text"
+duration = "10 min"
+body = "06-discipline-models-and-quantity-extraction.md"
+
+[[lessons]]
+title = "Quiz: Discipline models and quantity extraction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How are discipline models typically organized on a BIM project?"
+explanation = "Separate ownership, federated view - each team controls its own data while models are combined for coordination."
+options = [
+  { text = "One giant file everyone edits at once" },
+  { text = "Each discipline authors its own model to a shared coordinate system; they are federated for coordination but stay separately owned", correct = true },
+  { text = "Only the architect models; others use paper" },
+  { text = "Every discipline keeps its model in a private format nobody shares" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is quantity takeoff from a BIM model more reliable than manual takeoff?"
+explanation = "Takeoff becomes a query over object data - the basis of 5D costing."
+options = [
+  { text = "Because the model is prettier" },
+  { text = "Quantities are computed from the objects themselves rather than counted by hand from drawings, reducing error", correct = true },
+  { text = "Because it ignores the geometry" },
+  { text = "Because it needs no classification" },
+]
+
+[[lessons.quiz]]
+prompt = "What must you attach to objects so quantities aggregate into the right bill items?"
+explanation = "Classification lets quantities roll up correctly against the method of measurement."
+options = [
+  { text = "A render material" },
+  { text = "A photograph" },
+  { text = "A classification code such as Uniclass, OmniClass or a project cost code", correct = true },
+  { text = "A file path" },
+]
+
+[[lessons]]
+title = "Interoperability and IFC / openBIM"
+type = "text"
+duration = "11 min"
+body = "08-interoperability-and-ifc-openbim.md"
+
+[[lessons]]
+title = "Quiz: Interoperability and IFC / openBIM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is IFC?"
+explanation = "IFC is the open exchange standard at the heart of openBIM - it keeps model data portable and durable."
+options = [
+  { text = "A proprietary format owned by one software vendor" },
+  { text = "An open, vendor-neutral schema from buildingSMART (ISO 16739) for exchanging BIM models between tools", correct = true },
+  { text = "A rendering engine" },
+  { text = "A type of steel connection" },
+]
+
+[[lessons.quiz]]
+prompt = "What is BCF used for?"
+explanation = "BCF = BIM Collaboration Format: it moves the conversation (clashes, queries) without moving the whole model."
+options = [
+  { text = "Storing the full heavy geometry" },
+  { text = "Carrying coordination issues - a viewpoint plus comments - between tools, separately from the model", correct = true },
+  { text = "Rendering photorealistic images" },
+  { text = "Compressing the IFC file" },
+]
+
+[[lessons.quiz]]
+prompt = "What does an IDS (Information Delivery Specification) let you do?"
+explanation = "IDS makes the information requirement machine-checkable, so you can validate an IFC delivery."
+options = [
+  { text = "Draw the geometry automatically" },
+  { text = "Replace the IFC file" },
+  { text = "State and automatically check what information must be present in a delivered model, e.g. required properties", correct = true },
+  { text = "Schedule the construction" },
+]
+
+[[lessons]]
+title = "The Common Data Environment (CDE)"
+type = "text"
+duration = "10 min"
+body = "10-the-common-data-environment-cde.md"
+
+[[lessons]]
+title = "Quiz: The Common Data Environment (CDE)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the Common Data Environment (CDE)?"
+explanation = "The CDE is where all project information lives and is managed - defined by ISO 19650."
+options = [
+  { text = "A rendering plugin" },
+  { text = "The single agreed source of information for a project (per ISO 19650) with managed access, versioning and audit", correct = true },
+  { text = "A private folder on one engineer's laptop" },
+  { text = "A type of concrete mix" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the four information states in an ISO 19650 CDE workflow?"
+explanation = "WIP (private) -> Shared (for coordination) -> Published (authorized) -> Archived (record)."
+options = [
+  { text = "Draft, final, deleted, printed" },
+  { text = "Work in Progress, Shared, Published, Archived", correct = true },
+  { text = "Design, build, operate, demolish" },
+  { text = "Red, amber, green, blue" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens at the gate between Shared and Published?"
+explanation = "Transitions are check/approve gates authorized by a person, not silent copies."
+options = [
+  { text = "Files are automatically deleted" },
+  { text = "The model is rendered" },
+  { text = "A person reviews and authorizes the information before it becomes a published deliverable", correct = true },
+  { text = "The project is archived and closed" },
+]
+
+[[lessons]]
+title = "Multidisciplinary coordination and clash detection"
+type = "text"
+duration = "10 min"
+body = "12-multidisciplinary-coordination-and-clash-detection.md"
+
+[[lessons]]
+title = "Quiz: Multidisciplinary coordination and clash detection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a 'hard clash'?"
+explanation = "Hard = geometric overlap. Soft = clearance violation. Workflow/4D = a time-space conflict."
+options = [
+  { text = "Two elements that are too close but not touching" },
+  { text = "Two elements occupying the same physical space, e.g. a pipe running through a pile cap", correct = true },
+  { text = "A disagreement between two engineers" },
+  { text = "A scheduling conflict in time" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main value of clash detection?"
+explanation = "Finding clashes digitally avoids expensive on-site rework - BIM's biggest early payoff."
+options = [
+  { text = "Making the model render faster" },
+  { text = "Catching conflicts in the model before construction, when fixing them is far cheaper than reworking on site", correct = true },
+  { text = "Reducing the number of disciplines" },
+  { text = "Replacing the need for a schedule" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a resolved clash typically travel back to the responsible discipline?"
+explanation = "Coordination is a cycle: run, triage, assign via BCF, fix, re-federate, re-check."
+options = [
+  { text = "As a printed drawing mailed to them" },
+  { text = "It cannot be tracked" },
+  { text = "As a BCF issue with a viewpoint, assigned to the discipline, then fixed and re-checked on the next coordination round", correct = true },
+  { text = "By deleting the clashing element automatically" },
+]
+
+[[lessons]]
+title = "4D scheduling and 5D cost"
+type = "text"
+duration = "10 min"
+body = "14-4d-scheduling-and-5d-cost.md"
+
+[[lessons]]
+title = "Quiz: 4D scheduling and 5D cost"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does 4D BIM add to the 3D model?"
+explanation = "4D = model linked to the construction schedule; 5D = model linked to cost."
+options = [
+  { text = "Cost rates" },
+  { text = "A link between model elements and schedule tasks, so the build sequence can be visualized in time", correct = true },
+  { text = "Photorealistic materials" },
+  { text = "A second spatial coordinate system" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do 5D cost estimates stay consistent as the design changes?"
+explanation = "Because the link is by object quantity, changing geometry moves the cost line automatically."
+options = [
+  { text = "They are locked and never change" },
+  { text = "Cost is attached to classified model quantities, so when quantities change the estimate updates with them", correct = true },
+  { text = "An estimator re-types every price nightly" },
+  { text = "They ignore the model entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "Playing a 4D sequence reveals two trades needing the same zone in the same week. What kind of clash is that?"
+explanation = "Time-space conflicts are workflow (4D) clashes, distinct from geometric hard/soft clashes."
+options = [
+  { text = "A hard clash" },
+  { text = "A soft clash / clearance clash" },
+  { text = "A workflow / 4D clash - a conflict in time and space", correct = true },
+  { text = "A rendering error" },
+]
+
+[[lessons]]
+title = "BIM for infrastructure (CIM) and digital handover"
+type = "text"
+duration = "10 min"
+body = "16-bim-for-infrastructure-cim-and-digital-handover.md"
+
+[[lessons]]
+title = "Quiz: BIM for infrastructure (CIM) and digital handover"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How are linear infrastructure assets (roads, rail) modeled in CIM?"
+explanation = "Infrastructure is linear: modeled along a georeferenced alignment, not around floors."
+options = [
+  { text = "Around building floors and storeys" },
+  { text = "Along an alignment (a route with chainage) on real terrain, with a corridor swept along it", correct = true },
+  { text = "Only as 2D plans" },
+  { text = "As a single point with no geometry" },
+]
+
+[[lessons.quiz]]
+prompt = "What did IFC 4.3 add?"
+explanation = "IFC 4.3 brought infrastructure into the open schema, so CIM assets exchange as openBIM."
+options = [
+  { text = "Nothing new" },
+  { text = "Only better rendering" },
+  { text = "Infrastructure entities such as IfcAlignment, IfcRoad, IfcBridge and IfcRail, extending openBIM to civil assets", correct = true },
+  { text = "A proprietary lock-in format" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a 'digital handover' at the end of a BIM project?"
+explanation = "Handover delivers the as-built model and structured asset information - the operational, 6D deliverable."
+options = [
+  { text = "A box of printed drawings" },
+  { text = "The as-built model plus structured asset data (e.g. COBie) for the operator, feeding operation and a digital twin", correct = true },
+  { text = "Deleting the model to save space" },
+  { text = "A single photograph of the finished asset" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "In one sentence, what is BIM?"
+explanation = "BIM is model-first delivery: geometry plus information from design to operation."
+options = [
+  { text = "A 3D rendering plugin" },
+  { text = "A way of delivering a project as a coordinated, data-rich digital model that carries information across the whole lifecycle", correct = true },
+  { text = "A file format for photographs" },
+  { text = "A brand of surveying equipment" },
+]
+
+[[lessons.quiz]]
+prompt = "What characterizes BIM maturity Level 2?"
+explanation = "Level 2 = federated discipline models (the tender baseline); Level 3 = one shared open model."
+options = [
+  { text = "Unmanaged paper 2D CAD" },
+  { text = "Separate discipline 3D models exchanged in a common format and federated for coordination", correct = true },
+  { text = "A single shared cloud model edited by all in real time" },
+  { text = "No modeling at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Level of Development (LOD) 300 mean for an element?"
+explanation = "LOD 300 is precise design geometry; 400 is fabrication, 500 is as-built."
+options = [
+  { text = "A conceptual symbol with no dimensions" },
+  { text = "Precise geometry with specific dimensions, orientation and location", correct = true },
+  { text = "Fabrication-ready shop detail" },
+  { text = "A verified as-built record" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is quantity takeoff generated from the model reliable?"
+explanation = "Takeoff is a query over object data plus classification - the basis of 5D costing."
+options = [
+  { text = "It ignores the geometry" },
+  { text = "Quantities are computed from classified objects rather than counted by hand, and update as the design changes", correct = true },
+  { text = "It is typed manually each night" },
+  { text = "It uses no classification codes" },
+]
+
+[[lessons.quiz]]
+prompt = "What is IFC and who maintains it?"
+explanation = "IFC is the open buildingSMART schema at the core of openBIM."
+options = [
+  { text = "A proprietary format from one vendor" },
+  { text = "An open, vendor-neutral exchange schema from buildingSMART (ISO 16739)", correct = true },
+  { text = "A rendering engine from a game studio" },
+  { text = "A national building code" },
+]
+
+[[lessons.quiz]]
+prompt = "Which openBIM format carries coordination issues between tools?"
+explanation = "BCF moves a viewpoint plus comments (clashes, queries) separately from the heavy model."
+options = [
+  { text = "COBie" },
+  { text = "BCF - the BIM Collaboration Format", correct = true },
+  { text = "DWG" },
+  { text = "JPEG" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the four information states of an ISO 19650 CDE?"
+explanation = "WIP -> Shared -> Published -> Archived, with check/approve gates between them."
+options = [
+  { text = "Draft, final, deleted, printed" },
+  { text = "Work in Progress, Shared, Published, Archived", correct = true },
+  { text = "Plan, build, operate, demolish" },
+  { text = "Alpha, beta, release, hotfix" },
+]
+
+[[lessons.quiz]]
+prompt = "A drainage pipe passes through a structural pile cap. What is this?"
+explanation = "Hard clash = geometric overlap; soft = clearance; workflow/4D = time-space conflict."
+options = [
+  { text = "A soft clash" },
+  { text = "A hard clash - two elements in the same physical space", correct = true },
+  { text = "A workflow clash" },
+  { text = "A georeferencing error" },
+]
+
+[[lessons.quiz]]
+prompt = "How do 4D and 5D BIM keep time and cost consistent with the design?"
+explanation = "Linking by object means changing geometry moves the schedule link and the cost line automatically."
+options = [
+  { text = "They are frozen at the start and never updated" },
+  { text = "They link schedule tasks and cost to model objects, so both update when the objects change", correct = true },
+  { text = "They are maintained on paper by hand" },
+  { text = "They ignore the model" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a BIM digital handover deliver to the operator?"
+explanation = "Handover is the operational deliverable: as-built model and asset information for operation and maintenance."
+options = [
+  { text = "Only a set of printed drawings" },
+  { text = "The as-built model plus structured asset data (e.g. COBie), which can feed a digital twin", correct = true },
+  { text = "Nothing - the model is deleted" },
+  { text = "A single rendered image" },
+]

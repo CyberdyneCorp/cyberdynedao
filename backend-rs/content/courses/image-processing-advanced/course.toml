@@ -1,0 +1,314 @@
+title = "Image & Video Processing — Advanced"
+description = "Compression and video: the DCT and the full JPEG pipeline, wavelets and JPEG2000, video fundamentals and temporal redundancy, motion estimation and compensation, modern video coding (MPEG/H.264/HEVC with I/P/B frames) and an intro to learning-based vision. Includes DCT-basis and rate-distortion plots plus JPEG and motion-estimation block diagrams."
+level = "Advanced"
+
+[[lessons]]
+title = "Image compression & the DCT (JPEG)"
+type = "text"
+duration = "12 min"
+body = "00-image-compression-the-dct-jpeg.md"
+
+[[lessons]]
+title = "Quiz: Image compression & the DCT (JPEG)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does the DCT help compress natural images?"
+explanation = "Natural-image energy concentrates in low-frequency DCT coefficients, so most high-frequency ones are near zero and can be discarded."
+options = [
+  { text = "It increases the number of non-zero coefficients" },
+  { text = "It concentrates energy in a few low-frequency coefficients, leaving most high-frequency ones near zero", correct = true },
+  { text = "It converts the image to binary" },
+  { text = "It removes all colour" },
+]
+
+[[lessons.quiz]]
+prompt = "In the JPEG pipeline, where does the (lossy) information loss occur?"
+explanation = "Quantisation divides coefficients by a table and rounds, zeroing many of them; that is the lossy, compressing step."
+options = [
+  { text = "During the zig-zag scan" },
+  { text = "During quantisation of the DCT coefficients", correct = true },
+  { text = "During Huffman coding" },
+  { text = "During RGB to YCbCr conversion" },
+]
+
+[[lessons.quiz]]
+prompt = "What artifact appears at low JPEG quality settings?"
+explanation = "Coarse quantisation per 8x8 block makes block edges visible, the classic JPEG blocking artifact."
+options = [
+  { text = "Salt-and-pepper noise" },
+  { text = "Blocking at the 8x8 block boundaries", correct = true },
+  { text = "Chromatic aberration in the lens" },
+  { text = "Motion blur" },
+]
+
+[[lessons]]
+title = "Wavelets & JPEG2000"
+type = "text"
+duration = "11 min"
+body = "02-wavelets-jpeg2000.md"
+
+[[lessons]]
+title = "Quiz: Wavelets & JPEG2000"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What key property do wavelets have that the block DCT lacks?"
+explanation = "Wavelets are localised in space and frequency, giving multi-resolution detail and avoiding block boundaries."
+options = [
+  { text = "They are localised in both space and frequency", correct = true },
+  { text = "They ignore high frequencies" },
+  { text = "They only work on binary images" },
+  { text = "They require no transform" },
+]
+
+[[lessons.quiz]]
+prompt = "How does JPEG2000 avoid the blocking artifacts seen in JPEG?"
+explanation = "JPEG2000 applies a whole-image wavelet transform, so it has no 8x8 blocks and degrades as gentle blur/ringing."
+options = [
+  { text = "By using a larger 16x16 DCT block" },
+  { text = "By transforming the whole image with wavelets instead of 8x8 blocks", correct = true },
+  { text = "By skipping quantisation" },
+  { text = "By converting to RGB first" },
+]
+
+[[lessons.quiz]]
+prompt = "What does JPEG2000's embedded coding enable?"
+explanation = "Embedded, most-significant-first coding lets you truncate the bitstream anywhere for scalable quality and resolution."
+options = [
+  { text = "Lossless audio storage" },
+  { text = "Scalable quality/resolution by truncating the stream at any point", correct = true },
+  { text = "Faster motion estimation" },
+  { text = "Removal of the DC term" },
+]
+
+[[lessons]]
+title = "Video basics & temporal redundancy"
+type = "text"
+duration = "10 min"
+body = "04-video-basics-temporal-redundancy.md"
+
+[[lessons]]
+title = "Quiz: Video basics & temporal redundancy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is temporal redundancy in video?"
+explanation = "Consecutive frames are nearly identical, so most content repeats over time; codecs predict frames to exploit this."
+options = [
+  { text = "Repeated colours within a single frame" },
+  { text = "The near-identical content of consecutive frames", correct = true },
+  { text = "The duplication of audio tracks" },
+  { text = "The overhead of the file header" },
+]
+
+[[lessons.quiz]]
+prompt = "Which frame type is coded on its own and serves as a random-access point?"
+explanation = "An I-frame is coded independently like a JPEG and is an entry point for random access."
+options = [
+  { text = "I-frame (intra)", correct = true },
+  { text = "P-frame (predicted)" },
+  { text = "B-frame (bidirectional)" },
+  { text = "Residual frame" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does video compress far better than a folder of independent JPEGs?"
+explanation = "P/B frames transmit only motion vectors and small residuals, giving 10-100x better compression than independent frames."
+options = [
+  { text = "Because frames are stored at lower resolution" },
+  { text = "Because most frames send only motion plus a small residual, not the whole image", correct = true },
+  { text = "Because audio is removed" },
+  { text = "Because colour is discarded" },
+]
+
+[[lessons]]
+title = "Motion estimation & compensation"
+type = "text"
+duration = "12 min"
+body = "06-motion-estimation-compensation.md"
+
+[[lessons]]
+title = "Quiz: Motion estimation & compensation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does block matching produce for each block?"
+explanation = "Block matching searches the reference frame for the best-matching block; the offset is the motion vector."
+options = [
+  { text = "A histogram" },
+  { text = "A motion vector pointing to the best match in the reference frame", correct = true },
+  { text = "A quantisation table" },
+  { text = "A colour-space conversion" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the residual in motion compensation?"
+explanation = "The residual is current minus prediction; it is transform-coded like a small image and added back at decode time."
+options = [
+  { text = "The motion vector itself" },
+  { text = "The difference between the current block and the motion-compensated prediction", correct = true },
+  { text = "The Huffman code length" },
+  { text = "The frame rate" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do codecs interpolate the reference frame to sub-pixel positions?"
+explanation = "Real motion is usually fractional; sub-pixel interpolation of the reference yields much better matches and smaller residuals."
+options = [
+  { text = "To reduce the frame rate" },
+  { text = "Because objects rarely move a whole number of pixels, so half/quarter-pixel matches are better", correct = true },
+  { text = "To convert RGB to YCbCr" },
+  { text = "To remove the DC coefficient" },
+]
+
+[[lessons]]
+title = "Video coding: MPEG, H.264 & HEVC"
+type = "text"
+duration = "11 min"
+body = "08-video-coding-mpeg-h-264-hevc.md"
+
+[[lessons]]
+title = "Quiz: Video coding: MPEG, H.264 & HEVC"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a GOP (Group of Pictures)?"
+explanation = "A GOP groups frames (e.g. I B B P B B P) with an I-frame anchoring random access and P/B frames using prediction."
+options = [
+  { text = "A group of pixels in one block" },
+  { text = "A sequence of frames such as I B B P ... that structures prediction and random access", correct = true },
+  { text = "A quantisation table" },
+  { text = "A colour palette" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how does H.264 compare to MPEG-2 in efficiency?"
+explanation = "H.264 roughly doubles MPEG-2 efficiency via variable block sizes, quarter-pixel motion, multiple references and CABAC."
+options = [
+  { text = "About half as efficient" },
+  { text = "About the same" },
+  { text = "About twice as efficient (same quality at half the bitrate)", correct = true },
+  { text = "Ten times as efficient" },
+]
+
+[[lessons.quiz]]
+prompt = "What does rate-distortion optimisation minimise when choosing coding modes?"
+explanation = "Encoders minimise J = D + lambda*R, balancing distortion D against bit cost R when selecting modes."
+options = [
+  { text = "Only the bitrate, ignoring quality" },
+  { text = "J = D + lambda·R, trading distortion against bits", correct = true },
+  { text = "The frame rate" },
+  { text = "The number of colour channels" },
+]
+
+[[lessons]]
+title = "Learning-based vision & applications"
+type = "text"
+duration = "11 min"
+body = "10-learning-based-vision-applications.md"
+
+[[lessons]]
+title = "Quiz: Learning-based vision & applications"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do CNNs differ from classical vision pipelines that use SIFT or HOG?"
+explanation = "CNNs learn their convolution kernels directly from data, replacing hand-designed features like SIFT/HOG."
+options = [
+  { text = "They use no convolution at all" },
+  { text = "They learn the filters from data rather than using hand-crafted ones", correct = true },
+  { text = "They only work on binary images" },
+  { text = "They require no training data" },
+]
+
+[[lessons.quiz]]
+prompt = "What do early convolution layers of a trained CNN tend to learn?"
+explanation = "Early layers learn simple edge/colour/blob detectors; deeper layers compose them into textures, parts and objects."
+options = [
+  { text = "Whole-object templates only" },
+  { text = "Edge, colour and blob detectors resembling Gabor/SIFT-like filters", correct = true },
+  { text = "Huffman codes" },
+  { text = "Motion vectors" },
+]
+
+[[lessons.quiz]]
+prompt = "Which task pairing with a typical architecture is correct?"
+explanation = "U-Net is a standard architecture for semantic segmentation; detection uses YOLO/Faster R-CNN, classification uses ResNet."
+options = [
+  { text = "Semantic segmentation with U-Net", correct = true },
+  { text = "Object detection with the DCT" },
+  { text = "Classification with the watershed transform" },
+  { text = "Denoising with Huffman coding" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the core transform at the heart of JPEG?"
+explanation = "JPEG applies a 2-D DCT to each 8x8 block, then quantises and entropy-codes the coefficients."
+options = [
+  { text = "The Discrete Cosine Transform (DCT)", correct = true },
+  { text = "The Hough transform" },
+  { text = "The watershed transform" },
+  { text = "The Sobel operator" },
+]
+
+[[lessons.quiz]]
+prompt = "What advantage do wavelets give JPEG2000 over block-DCT JPEG?"
+explanation = "A whole-image wavelet transform removes blocking and supports embedded, scalable quality/resolution coding."
+options = [
+  { text = "Smaller headers only" },
+  { text = "Whole-image, multi-resolution coding with no 8x8 blocking and scalable quality", correct = true },
+  { text = "No need for entropy coding" },
+  { text = "Lossy-only operation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which frame type is typically the smallest because it predicts from both past and future?"
+explanation = "B-frames are bidirectionally predicted from past and future references, so they carry the least data."
+options = [
+  { text = "I-frame" },
+  { text = "P-frame" },
+  { text = "B-frame", correct = true },
+  { text = "Key frame" },
+]
+
+[[lessons.quiz]]
+prompt = "In motion estimation, what is transmitted alongside the motion vector?"
+explanation = "The encoder sends the motion vector plus the small residual; the decoder shifts the reference and adds the residual."
+options = [
+  { text = "The full reference frame" },
+  { text = "The residual (transform-coded difference from the prediction)", correct = true },
+  { text = "The histogram of the block" },
+  { text = "The colour palette" },
+]
+
+[[lessons.quiz]]
+prompt = "How does HEVC (H.265) generally compare to H.264?"
+explanation = "HEVC roughly doubles H.264 efficiency using large quad-tree coding units and better prediction, helping 4K/HDR."
+options = [
+  { text = "About half the efficiency" },
+  { text = "About 2x more efficient, especially at 4K/HDR", correct = true },
+  { text = "Identical efficiency" },
+  { text = "Only useful for still images" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the unifying idea connecting classical filters and CNN features?"
+explanation = "CNN convolution layers are the same operation as classical filtering, but the kernels are learned from data."
+options = [
+  { text = "Both rely on the watershed transform" },
+  { text = "Both use convolution; CNNs learn the kernels instead of hand-designing them", correct = true },
+  { text = "Both avoid any spatial filtering" },
+  { text = "Both require bimodal histograms" },
+]

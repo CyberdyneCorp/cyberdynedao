@@ -1,0 +1,263 @@
+title = "Digital Logic — Basics"
+description = "From bits and logic gates to your first hardware description: Boolean algebra, combinational logic, and the two industry HDLs (SystemVerilog and VHDL) shown side by side, plus your first CocoTB testbench - with animated waveforms, gate diagrams, and a quiz after every lesson."
+level = "Beginner"
+
+[[lessons]]
+title = "Digital logic & a bit of history"
+type = "text"
+duration = "10 min"
+body = "00-digital-logic-a-bit-of-history.md"
+
+[[lessons]]
+title = "Quiz: Digital logic & a bit of history"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do digital circuits agree to read only two voltage levels?"
+explanation = "Reading only 0 and 1 gives noise immunity: a small glitch cannot cross the gap between the low and high thresholds."
+options = [
+  { text = "Because transistors can only ever be fully on or fully off" },
+  { text = "It buys enormous noise immunity, so a small glitch cannot flip a 0 into a 1", correct = true },
+  { text = "Because the world is fundamentally analog and continuous" },
+  { text = "To make the clock run billions of times per second" },
+]
+
+[[lessons.quiz]]
+prompt = "Whose 1937 work showed that Boolean algebra describes switching circuits?"
+explanation = "Claude Shannon's 1937 master's thesis connected Boolean algebra to switching relay circuits, the founding insight of digital design."
+options = [
+  { text = "George Boole" },
+  { text = "Claude Shannon", correct = true },
+  { text = "Bardeen, Brattain, and Shockley" },
+  { text = "The US Department of Defense" },
+]
+
+[[lessons.quiz]]
+prompt = "Why did engineers move from drawing schematics to writing HDLs like VHDL and Verilog in the 1980s?"
+explanation = "As chips reached millions of gates, drawing schematics became impractical, so engineers began describing hardware in text with HDLs."
+options = [
+  { text = "Because schematics could not represent the transistor" },
+  { text = "Because chips grew to millions of gates, too many to draw", correct = true },
+  { text = "Because Boolean algebra had not been invented yet" },
+  { text = "Because simulators could not read schematics at all" },
+]
+
+[[lessons]]
+title = "Logic gates & Boolean algebra"
+type = "text"
+duration = "12 min"
+body = "02-logic-gates-boolean-algebra.md"
+
+[[lessons]]
+title = "Quiz: Logic gates & Boolean algebra"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When is the output of an XOR gate equal to 1?"
+explanation = "XOR outputs 1 exactly when its inputs differ; XNOR outputs 1 when they match."
+options = [
+  { text = "When both inputs are 1" },
+  { text = "When the two inputs differ", correct = true },
+  { text = "When at least one input is 1" },
+  { text = "When the two inputs match" },
+]
+
+[[lessons.quiz]]
+prompt = "What does De Morgan's theorem state about the complement of an AND?"
+explanation = "De Morgan's theorem turns the complement of an AND into an OR of complements, and the complement of an OR into an AND of complements."
+options = [
+  { text = "NOT(A AND B) equals NOT(A) AND NOT(B)" },
+  { text = "NOT(A AND B) equals NOT(A) OR NOT(B)", correct = true },
+  { text = "NOT(A AND B) equals A OR B" },
+  { text = "NOT(A AND B) equals A XOR B" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is silicon full of NAND gates?"
+explanation = "NAND (and NOR) are universal: every other gate is an arrangement of them, which is why they dominate real silicon."
+options = [
+  { text = "NAND is the fastest possible gate to fabricate" },
+  { text = "NAND is universal, so every other gate can be built from NANDs", correct = true },
+  { text = "NAND uses fewer inputs than any other gate" },
+  { text = "NAND is the only gate Boolean algebra can describe" },
+]
+
+[[lessons]]
+title = "Combinational logic"
+type = "text"
+duration = "12 min"
+body = "04-combinational-logic.md"
+
+[[lessons]]
+title = "Quiz: Combinational logic"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What defines combinational logic?"
+explanation = "Combinational logic has no memory: outputs depend only on the current inputs, with no clock involved."
+options = [
+  { text = "Outputs depend only on the current inputs, with no memory", correct = true },
+  { text = "Outputs depend on inputs and on stored state" },
+  { text = "Outputs change only on a rising clock edge" },
+  { text = "Outputs are always driven by a flip-flop" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you build a sum of products (SOP) expression from a truth table?"
+explanation = "SOP ORs together one AND (product) term for each row where the output is 1; Karnaugh maps then minimise it."
+options = [
+  { text = "AND together one OR term per row where the output is 0" },
+  { text = "OR together one AND term per row where the output is 1", correct = true },
+  { text = "XOR together every input column" },
+  { text = "Take the complement of every input and AND them" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the classic beginner bug when describing combinational logic in always_comb?"
+explanation = "A missing assignment in some branch infers an unwanted latch; assign every output in every branch to avoid it."
+options = [
+  { text = "Using a multiplexer instead of a decoder" },
+  { text = "Leaving an output unassigned in some branch, inferring an unwanted latch", correct = true },
+  { text = "Using the conditional operator instead of a case statement" },
+  { text = "Adding a clock to the sensitivity list" },
+]
+
+[[lessons]]
+title = "HDL fundamentals: SystemVerilog & VHDL"
+type = "text"
+duration = "13 min"
+body = "06-hdl-fundamentals-systemverilog-vhdl.md"
+
+[[lessons]]
+title = "Quiz: HDL fundamentals: SystemVerilog & VHDL"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which pair correctly matches SystemVerilog and VHDL design units?"
+explanation = "SystemVerilog uses module ... endmodule, while VHDL splits a design into an entity plus an architecture."
+options = [
+  { text = "SystemVerilog module/endmodule and VHDL entity plus architecture", correct = true },
+  { text = "SystemVerilog entity and VHDL module" },
+  { text = "SystemVerilog architecture and VHDL endmodule" },
+  { text = "Both use module/endmodule" },
+]
+
+[[lessons.quiz]]
+prompt = "Which wire type belongs to which language?"
+explanation = "SystemVerilog's logic is a 4-state type (0, 1, X, Z); VHDL uses std_logic, which has nine values."
+options = [
+  { text = "logic is VHDL, std_logic is SystemVerilog" },
+  { text = "logic is SystemVerilog (4-state), std_logic is VHDL", correct = true },
+  { text = "Both languages use std_logic" },
+  { text = "Both languages use logic" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a SystemVerilog parameter correspond to in VHDL?"
+explanation = "A SystemVerilog parameter is a compile-time constant equivalent to a VHDL generic."
+options = [
+  { text = "A signal" },
+  { text = "A generic", correct = true },
+  { text = "A process" },
+  { text = "A std_logic_vector" },
+]
+
+[[lessons]]
+title = "Verification with CocoTB"
+type = "text"
+duration = "12 min"
+body = "08-verification-with-cocotb.md"
+
+[[lessons]]
+title = "Quiz: Verification with CocoTB"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In CocoTB terminology, what is the DUT?"
+explanation = "The DUT (device under test) is your HDL module; the CocoTB test drives its inputs and checks its outputs."
+options = [
+  { text = "The Python coroutine that runs the test" },
+  { text = "The device under test, the HDL module being driven and checked", correct = true },
+  { text = "The simulator such as Verilator or Icarus" },
+  { text = "The clock generator background task" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the decorator @cocotb.test() do?"
+explanation = "@cocotb.test() marks an async coroutine as a CocoTB test; full Python is then available inside it."
+options = [
+  { text = "It starts a free-running clock on the DUT" },
+  { text = "It marks an async coroutine as a test", correct = true },
+  { text = "It advances simulated time by one nanosecond" },
+  { text = "It compiles the HDL into a netlist" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do you call await Timer(1, units=\"ns\") in the mux test?"
+explanation = "await Timer advances simulated time so combinational outputs settle before the assert reads dut.y.value."
+options = [
+  { text = "To start the simulator" },
+  { text = "To advance simulated time so combinational outputs settle", correct = true },
+  { text = "To reset the DUT to a known state" },
+  { text = "To mark the end of the test" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What single decision gives digital circuits their noise immunity?"
+explanation = "Agreeing to read just two levels with a threshold gap means small glitches cannot flip a bit, giving noise immunity."
+options = [
+  { text = "Running the clock as fast as possible" },
+  { text = "Reading only two levels, 0 and 1, with a gap between thresholds", correct = true },
+  { text = "Using only NAND gates throughout" },
+  { text = "Describing hardware in an HDL" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about gate universality is correct?"
+explanation = "NAND and NOR are each universal; every other gate can be constructed from them, which is why they fill silicon."
+options = [
+  { text = "Only AND and OR together are universal" },
+  { text = "NAND (and NOR) are universal: any gate can be built from them", correct = true },
+  { text = "XOR is the only universal gate" },
+  { text = "No single gate type is ever universal" },
+]
+
+[[lessons.quiz]]
+prompt = "A truth table output that is 1 in three rows is best turned into gates by which method?"
+explanation = "Sum of products ORs one AND term per row where the output is 1; tools and Karnaugh maps then minimise the gate count."
+options = [
+  { text = "A two-flop synchronizer" },
+  { text = "A sum of products: OR of one AND term per 1 row, then minimise", correct = true },
+  { text = "A ripple-carry chain" },
+  { text = "De Morgan applied to the clock" },
+]
+
+[[lessons.quiz]]
+prompt = "Which row correctly pairs a SystemVerilog construct with its VHDL counterpart?"
+explanation = "SystemVerilog logic [W-1:0] matches VHDL std_logic_vector(W-1 downto 0); learn one and the other reads easily."
+options = [
+  { text = "assign in SystemVerilog corresponds to entity in VHDL" },
+  { text = "logic [W-1:0] in SystemVerilog corresponds to std_logic_vector(W-1 downto 0) in VHDL", correct = true },
+  { text = "module in SystemVerilog corresponds to signal in VHDL" },
+  { text = "parameter in SystemVerilog corresponds to architecture in VHDL" },
+]
+
+[[lessons.quiz]]
+prompt = "In a CocoTB test, how do you drive a port and read an output of the DUT?"
+explanation = "You drive an input with dut.port.value = ... and read an output with dut.port.value, then assert it against the expected value."
+options = [
+  { text = "dut.port = value to drive and return dut.port to read" },
+  { text = "dut.port.value = value to drive and dut.port.value to read", correct = true },
+  { text = "Timer(dut.port) to drive and assert dut.port to read" },
+  { text = "cocotb.test(dut.port) to drive and dut.read() to read" },
+]

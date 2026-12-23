@@ -1,0 +1,24 @@
+extends = "computer-engineering"
+
+[[modules]]
+slug = "pytorch-basics"
+title = "PyTorch — Basics"
+category = "AI & Data"
+level = "Beginner"
+duration = "2 hr"
+icon = "🔦"
+description = "Deep learning with PyTorch: tensors, autograd, nn.Module, losses and optimizers, the training loop, Dataset/DataLoader and a complete digit classifier — one diagram and runnable examples per lesson."
+topics = ["Tensors & Autograd", "Models & nn.Module", "Losses & Optimizers", "Training Loop & Data"]
+courseSlugs = ["pytorch-basics"]
+
+[modules.translations.pt-BR]
+title = "PyTorch — Fundamentos"
+description = "Deep learning com PyTorch: tensores, autograd, nn.Module, funções de perda e otimizadores, o loop de treinamento, Dataset/DataLoader e um classificador de dígitos completo — um diagrama e exemplos executáveis por lição."
+
+[modules.translations.es]
+title = "PyTorch — Fundamentos"
+description = "Deep learning con PyTorch: tensores, autograd, nn.Module, funciones de pérdida y optimizadores, el bucle de entrenamiento, Dataset/DataLoader y un clasificador de dígitos completo — un diagrama y ejemplos ejecutables por lección."
+
+[modules.translations.fr]
+title = "PyTorch — Les bases"
+description = "Deep learning avec PyTorch : tenseurs, autograd, nn.Module, fonctions de perte et optimiseurs, la boucle d'entraînement, Dataset/DataLoader et un classifieur de chiffres complet — un diagramme et des exemples exécutables par leçon."

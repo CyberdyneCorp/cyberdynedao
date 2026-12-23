@@ -1,0 +1,314 @@
+title = "General & Inorganic Chemistry — Advanced"
+description = "State-of-the-art inorganic chemistry: coordination compounds and crystal field theory, organometallics and catalysis, solid-state and materials chemistry, bioinorganic chemistry and metals in biology, spectroscopic and computational methods including DFT and machine learning for materials discovery. Applied, research-grade material."
+level = "Advanced"
+
+[[lessons]]
+title = "Coordination chemistry"
+type = "text"
+duration = "14 min"
+body = "00-coordination-chemistry.md"
+
+[[lessons]]
+title = "Quiz: Coordination chemistry"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a coordination compound, a ligand acts as which species?"
+explanation = "Ligands are Lewis bases donating lone pairs to the metal centre."
+options = [
+  { text = "A Lewis base donating an electron pair", correct = true },
+  { text = "A Lewis acid accepting electrons" },
+  { text = "A proton donor" },
+  { text = "A neutral spectator only" },
+]
+
+[[lessons.quiz]]
+prompt = "The chelate effect, which stabilises polydentate complexes, is driven mainly by what?"
+explanation = "Chelation releases several small ligands, raising entropy."
+options = [
+  { text = "A large favourable entropy change", correct = true },
+  { text = "A large unfavourable enthalpy" },
+  { text = "Decreasing temperature" },
+  { text = "Loss of all ligand bonds" },
+]
+
+[[lessons.quiz]]
+prompt = "An octahedral complex has which coordination number?"
+explanation = "Octahedral geometry corresponds to coordination number six."
+options = [
+  { text = "Two" },
+  { text = "Four" },
+  { text = "Six", correct = true },
+  { text = "Eight" },
+]
+
+[[lessons]]
+title = "Crystal field and ligand field theory"
+type = "text"
+duration = "14 min"
+body = "02-crystal-field-and-ligand-field-theory.md"
+
+[[lessons]]
+title = "Quiz: Crystal field and ligand field theory"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In an octahedral field, which set of d-orbitals is raised in energy?"
+explanation = "The e_g orbitals point at ligands and rise; t_2g fall."
+options = [
+  { text = "The e_g set", correct = true },
+  { text = "The t_2g set" },
+  { text = "The s-orbitals" },
+  { text = "None of them" },
+]
+
+[[lessons.quiz]]
+prompt = "A strong-field ligand with large splitting tends to produce which configuration?"
+explanation = "Large delta_o exceeds pairing energy, giving a low-spin complex."
+options = [
+  { text = "Low-spin", correct = true },
+  { text = "High-spin" },
+  { text = "Always paramagnetic with maximum unpaired electrons" },
+  { text = "No electron occupancy" },
+]
+
+[[lessons.quiz]]
+prompt = "The colour of a transition-metal complex is set primarily by what?"
+explanation = "Light of energy equal to delta_o is absorbed, setting the colour."
+options = [
+  { text = "The crystal-field splitting delta_o", correct = true },
+  { text = "The molar mass of the metal" },
+  { text = "The number of neutrons" },
+  { text = "The temperature only" },
+]
+
+[[lessons]]
+title = "Organometallics and catalysis"
+type = "text"
+duration = "13 min"
+body = "04-organometallics-and-catalysis.md"
+
+[[lessons]]
+title = "Quiz: Organometallics and catalysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The 18-electron rule predicts special stability when the valence shell has what?"
+explanation = "Many organometallics are most stable at an 18-electron count."
+options = [
+  { text = "18 electrons (a filled valence shell)", correct = true },
+  { text = "8 electrons" },
+  { text = "2 electrons" },
+  { text = "32 electrons" },
+]
+
+[[lessons.quiz]]
+prompt = "Which step forms a new metal-substrate bond by adding across the metal centre?"
+explanation = "Oxidative addition adds a substrate and raises the metal oxidation state."
+options = [
+  { text = "Oxidative addition", correct = true },
+  { text = "Reductive elimination" },
+  { text = "Beta-hydride loss only" },
+  { text = "Ligand dissociation only" },
+]
+
+[[lessons.quiz]]
+prompt = "Pd-catalysed Suzuki and Heck reactions are prized for forming which bonds?"
+explanation = "These cross-couplings build C-C bonds, key in pharma synthesis."
+options = [
+  { text = "Carbon-carbon bonds", correct = true },
+  { text = "Nitrogen-nitrogen bonds" },
+  { text = "Metal-metal bonds" },
+  { text = "Ionic bonds only" },
+]
+
+[[lessons]]
+title = "Solid-state and materials chemistry"
+type = "text"
+duration = "13 min"
+body = "06-solid-state-and-materials-chemistry.md"
+
+[[lessons]]
+title = "Quiz: Solid-state and materials chemistry"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Crystalline solids are distinguished by what feature?"
+explanation = "Crystals have long-range periodic order; amorphous solids do not."
+options = [
+  { text = "A periodic, long-range ordered lattice", correct = true },
+  { text = "No order at any scale" },
+  { text = "Being always electrically conductive" },
+  { text = "Being liquids at room temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "In band theory, a semiconductor is characterised by which band gap?"
+explanation = "Semiconductors have a small gap; metals have none, insulators a large one."
+options = [
+  { text = "A small band gap", correct = true },
+  { text = "No band gap at all" },
+  { text = "An extremely large band gap" },
+  { text = "A negative band gap" },
+]
+
+[[lessons.quiz]]
+prompt = "Bragg's law (n lambda = 2 d sin theta) is the basis of which technique?"
+explanation = "Bragg's law underlies X-ray diffraction structure determination."
+options = [
+  { text = "X-ray diffraction", correct = true },
+  { text = "Nuclear magnetic resonance" },
+  { text = "Mass spectrometry" },
+  { text = "Calorimetry" },
+]
+
+[[lessons]]
+title = "Bioinorganic chemistry: metals in biology"
+type = "text"
+duration = "14 min"
+body = "08-bioinorganic-chemistry-metals-in-biology.md"
+
+[[lessons]]
+title = "Quiz: Bioinorganic chemistry: metals in biology"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which metal at the heme centre of hemoglobin reversibly binds oxygen?"
+explanation = "Heme iron binds O2 reversibly for transport."
+options = [
+  { text = "Iron", correct = true },
+  { text = "Zinc" },
+  { text = "Magnesium" },
+  { text = "Sodium" },
+]
+
+[[lessons.quiz]]
+prompt = "Hemoglobin's sigmoidal oxygen-binding curve reflects what behaviour?"
+explanation = "Cooperativity across subunits produces the sigmoidal Hill curve."
+options = [
+  { text = "Cooperative binding (Hill n > 1)", correct = true },
+  { text = "No binding at all" },
+  { text = "Simple linear binding" },
+  { text = "Irreversible binding" },
+]
+
+[[lessons.quiz]]
+prompt = "Nitrogenase, which fixes N2 to ammonia, relies on which metals?"
+explanation = "The nitrogenase active site uses a Mo-Fe cofactor."
+options = [
+  { text = "Molybdenum and iron", correct = true },
+  { text = "Sodium and potassium" },
+  { text = "Silver and gold" },
+  { text = "Aluminium only" },
+]
+
+[[lessons]]
+title = "Spectroscopy and computational chemistry"
+type = "text"
+duration = "14 min"
+body = "10-spectroscopy-and-computational-chemistry.md"
+
+[[lessons]]
+title = "Quiz: Spectroscopy and computational chemistry"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Beer-Lambert law makes UV-Vis quantitative by relating absorbance to what?"
+explanation = "Absorbance is proportional to concentration and path length."
+options = [
+  { text = "Concentration (A = epsilon c l)", correct = true },
+  { text = "Temperature only" },
+  { text = "Magnetic field" },
+  { text = "Nuclear spin" },
+]
+
+[[lessons.quiz]]
+prompt = "Which computational method is now standard for predicting electronic structure?"
+explanation = "DFT approximately solves the electronic structure and is widely used."
+options = [
+  { text = "Density functional theory (DFT)", correct = true },
+  { text = "Newtonian mechanics by hand" },
+  { text = "Linear regression on bond lengths" },
+  { text = "Bragg's law" },
+]
+
+[[lessons.quiz]]
+prompt = "Machine-learning interatomic potentials are valued in materials discovery because they do what?"
+explanation = "ML potentials enable high-throughput screening near DFT accuracy, much faster."
+options = [
+  { text = "Approach DFT accuracy at far lower computational cost", correct = true },
+  { text = "Replace the need for any chemistry knowledge" },
+  { text = "Are always exact and never approximate" },
+  { text = "Only work for noble gases" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "EDTA is an example of what kind of ligand?"
+explanation = "EDTA wraps a metal with several donor atoms, a polydentate chelator."
+options = [
+  { text = "A polydentate chelator", correct = true },
+  { text = "A monodentate ligand" },
+  { text = "A pure Lewis acid" },
+  { text = "A noble gas" },
+]
+
+[[lessons.quiz]]
+prompt = "Whether a complex is high-spin or low-spin depends on comparing delta_o to what?"
+explanation = "If delta_o exceeds the pairing energy, the complex is low-spin."
+options = [
+  { text = "The electron pairing energy P", correct = true },
+  { text = "The atomic mass" },
+  { text = "The pH" },
+  { text = "Avogadro's number" },
+]
+
+[[lessons.quiz]]
+prompt = "Reductive elimination in a catalytic cycle accomplishes what?"
+explanation = "Reductive elimination expels the product and lowers the metal oxidation state."
+options = [
+  { text = "Releases product and regenerates the metal catalyst", correct = true },
+  { text = "Adds a substrate to the metal" },
+  { text = "Permanently destroys the catalyst" },
+  { text = "Raises the metal oxidation state" },
+]
+
+[[lessons.quiz]]
+prompt = "A material with no band gap is best classified as what?"
+explanation = "No band gap means overlapping bands and metallic conduction."
+options = [
+  { text = "A metal (conductor)", correct = true },
+  { text = "An insulator" },
+  { text = "A wide-gap semiconductor" },
+  { text = "A molecular gas" },
+]
+
+[[lessons.quiz]]
+prompt = "Zinc in carbonic anhydrase functions primarily as what?"
+explanation = "Zinc acts as a Lewis acid to catalyse CO2 hydration."
+options = [
+  { text = "A Lewis-acid catalytic centre", correct = true },
+  { text = "An oxygen carrier" },
+  { text = "A magnetic probe" },
+  { text = "A structural defect" },
+]
+
+[[lessons.quiz]]
+prompt = "Autonomous, robot-run laboratories combined with ML models aim to do what?"
+explanation = "Generative models and self-driving labs accelerate materials discovery end to end."
+options = [
+  { text = "Close the design-make-test loop for new materials", correct = true },
+  { text = "Eliminate the periodic table" },
+  { text = "Replace all spectroscopy with guesswork" },
+  { text = "Make DFT unnecessary for any purpose" },
+]

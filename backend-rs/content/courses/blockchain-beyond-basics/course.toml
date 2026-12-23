@@ -1,0 +1,304 @@
+title = "Blockchain: Beyond the Basics"
+description = "Go deeper into how chains actually work: Bitcoin Script (with a stack machine you run yourself), the main consensus families, self-custody with cold wallets, and Ethereum + Solidity for programmable money."
+level = "Intermediate"
+
+[[lessons]]
+title = "Bitcoin Script"
+type = "text"
+duration = "9 min"
+body = "00-bitcoin-script.md"
+
+[[lessons]]
+title = "Quiz: Bitcoin Script"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does Bitcoin represent the coins you can spend?"
+explanation = "Bitcoin has no balances; it has coins (UTXOs) each locked by a tiny program you must satisfy to spend."
+options = [
+  { text = "As account balances stored per address" },
+  { text = "As coins (UTXOs) locked by a tiny program", correct = true },
+  { text = "As entries in a central bank ledger" },
+  { text = "As smart contracts holding ETH" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is Bitcoin Script deliberately not Turing-complete?"
+explanation = "Without loops or recursion, script validation always terminates and cannot hang the network."
+options = [
+  { text = "So validation always terminates and cannot hang the network", correct = true },
+  { text = "So it can run infinite loops for richer logic" },
+  { text = "So only miners can read the scripts" },
+  { text = "So contracts can call other contracts" },
+]
+
+[[lessons.quiz]]
+prompt = "In P2PKH, what does the unlocking script (scriptSig) provide?"
+explanation = "The scriptSig supplies the signature and the public key, while the scriptPubKey holds the puzzle opcodes."
+options = [
+  { text = "OP_DUP OP_HASH160 and the public-key hash" },
+  { text = "The signature and the public key", correct = true },
+  { text = "Only the miner's address" },
+  { text = "The full private key in plaintext" },
+]
+
+[[lessons]]
+title = "Run a Bitcoin Script (toy)"
+type = "code"
+duration = "10 min"
+body = "02-run-a-bitcoin-script-toy.md"
+
+[[lessons]]
+title = "Quiz: Run a Bitcoin Script (toy)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When does the toy evaluator consider a script to have succeeded?"
+explanation = "The script succeeds only if it ends with exactly one truthy (non-zero) value on the stack."
+options = [
+  { text = "When the stack is empty at the end" },
+  { text = "When it ends with a single truthy value on the stack", correct = true },
+  { text = "When OP_ADD is the last token" },
+  { text = "When two values remain on the stack" },
+]
+
+[[lessons.quiz]]
+prompt = "What does OP_EQUALVERIFY do in the toy evaluator?"
+explanation = "OP_EQUALVERIFY pops two values and raises a ValueError when they differ, marking the script invalid."
+options = [
+  { text = "Duplicates the top stack item" },
+  { text = "Adds the top two stack items together" },
+  { text = "Pops two values and raises an error if they are not equal", correct = true },
+  { text = "Pushes a number literal onto the stack" },
+]
+
+[[lessons.quiz]]
+prompt = "In the evaluator, what happens to a token that is not a known opcode?"
+explanation = "Any token that is not an opcode is treated as a number literal and pushed onto the stack via int(token)."
+options = [
+  { text = "It is pushed onto the stack as an integer literal", correct = true },
+  { text = "It is ignored and skipped" },
+  { text = "It immediately ends the script as invalid" },
+  { text = "It duplicates the top of the stack" },
+]
+
+[[lessons]]
+title = "Consensus & its types"
+type = "text"
+duration = "10 min"
+body = "04-consensus-its-types.md"
+
+[[lessons]]
+title = "Quiz: Consensus & its types"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does consensus let blockchain nodes do?"
+explanation = "Consensus is the rule that lets thousands of nodes agree on the next block without a central authority."
+options = [
+  { text = "Agree on the next block without a central authority", correct = true },
+  { text = "Encrypt every transaction with a private key" },
+  { text = "Store coins as UTXOs instead of balances" },
+  { text = "Compile Solidity contracts to bytecode" },
+]
+
+[[lessons.quiz]]
+prompt = "In Proof of Stake, who may add a block?"
+explanation = "In PoS a validator is chosen by stake, in contrast to PoW where the first to solve a hash puzzle wins."
+options = [
+  { text = "The first node to solve a hash puzzle" },
+  { text = "A validator chosen by stake", correct = true },
+  { text = "A known, approved set of validators only" },
+  { text = "A delegate that token-holders vote in" },
+]
+
+[[lessons.quiz]]
+prompt = "What extra deterrent does Proof of Stake add against attacks?"
+explanation = "PoS adds slashing so misbehaving validators lose part of their stake, making attacks costly without burning energy."
+options = [
+  { text = "It burns more energy than Proof of Work" },
+  { text = "Slashing, where misbehaving validators lose part of their stake", correct = true },
+  { text = "It requires 51 percent of hash power" },
+  { text = "It removes the need for finality" },
+]
+
+[[lessons]]
+title = "Cold wallets & self-custody"
+type = "text"
+duration = "8 min"
+body = "06-cold-wallets-self-custody.md"
+
+[[lessons]]
+title = "Quiz: Cold wallets & self-custody"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What do you actually hold when you own cryptocurrency?"
+explanation = "Coins live on-chain; what you hold is the private key that authorizes spending them."
+options = [
+  { text = "The coins themselves stored in your wallet app" },
+  { text = "The private key that authorizes spending the on-chain coins", correct = true },
+  { text = "A copy of the entire blockchain" },
+  { text = "A signed certificate from an exchange" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a hardware wallet keep the private key safe when signing?"
+explanation = "The transaction goes to the device, you confirm on its screen, and only the signature comes back; the key never leaves."
+options = [
+  { text = "It uploads the key to the exchange for signing" },
+  { text = "It signs on the device so only the signature returns and the key never leaves it", correct = true },
+  { text = "It emails the signed transaction to the network" },
+  { text = "It stores the key on the laptop for speed" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct way to back up a BIP-39 seed phrase?"
+explanation = "The seed phrase should be written on paper or steel with copies in separate secure places, never a photo or cloud note."
+options = [
+  { text = "Save a photo of it in cloud storage" },
+  { text = "Keep it in a password manager" },
+  { text = "Write it on paper or steel and store copies in separate secure places", correct = true },
+  { text = "Share it with your exchange support team" },
+]
+
+[[lessons]]
+title = "Ethereum"
+type = "text"
+duration = "9 min"
+body = "08-ethereum.md"
+
+[[lessons]]
+title = "Quiz: Ethereum"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does Ethereum track funds compared with Bitcoin?"
+explanation = "Ethereum keeps running balances in accounts, closer to a bank ledger, rather than tracking unspent outputs."
+options = [
+  { text = "It uses UTXOs like Bitcoin" },
+  { text = "It keeps running balances in accounts", correct = true },
+  { text = "It does not track funds at all" },
+  { text = "It stores balances only on hardware wallets" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of gas on Ethereum?"
+explanation = "Gas compensates validators and stops infinite loops; running out of gas reverts the transaction."
+options = [
+  { text = "To encrypt smart contract source code" },
+  { text = "To compensate validators and stop infinite loops", correct = true },
+  { text = "To set a hard cap on the ETH supply" },
+  { text = "To convert EOAs into contract accounts" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the two kinds of Ethereum accounts?"
+explanation = "Ethereum has EOAs controlled by a private key (people) and contract accounts controlled by their code."
+options = [
+  { text = "EOAs controlled by a private key and contract accounts controlled by code", correct = true },
+  { text = "Hot accounts and cold accounts" },
+  { text = "UTXO accounts and balance accounts" },
+  { text = "Mining accounts and staking accounts" },
+]
+
+[[lessons]]
+title = "Solidity"
+type = "text"
+duration = "10 min"
+body = "10-solidity.md"
+
+[[lessons]]
+title = "Quiz: Solidity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a Solidity contract resemble in structure?"
+explanation = "A Solidity contract is much like a class: it has persistent on-chain state and functions that read or change it."
+options = [
+  { text = "A class with persistent state and functions that read or change it", correct = true },
+  { text = "A flat list of UTXOs" },
+  { text = "A stack machine with no state" },
+  { text = "A seed phrase of 12 or 24 words" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a view function cost no gas when called externally?"
+explanation = "A view function only reads state, so it costs no gas when called externally, unlike functions that change state."
+options = [
+  { text = "Because it receives ETH directly" },
+  { text = "Because it only reads state and does not change it", correct = true },
+  { text = "Because it is marked payable" },
+  { text = "Because it runs off-chain on the laptop" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the recommended defense against the reentrancy bug?"
+explanation = "Checks-effects-interactions means validate inputs, update your own state, and only then make external calls."
+options = [
+  { text = "Make every function payable" },
+  { text = "Skip auditing to deploy faster" },
+  { text = "Follow checks-effects-interactions: validate, update state, then make external calls", correct = true },
+  { text = "Call out to other contracts before updating state" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which statement correctly contrasts the Bitcoin and Ethereum models?"
+explanation = "Bitcoin tracks unspent outputs (UTXOs) while Ethereum keeps running balances in accounts."
+options = [
+  { text = "Both use the UTXO model" },
+  { text = "Bitcoin uses UTXOs while Ethereum uses account balances", correct = true },
+  { text = "Bitcoin uses account balances while Ethereum uses UTXOs" },
+  { text = "Neither tracks funds on-chain" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Proof of Work finality differ from BFT-style finality?"
+explanation = "PoW finality is probabilistic and strengthens as blocks pile on, while BFT finality is deterministic once validators vote."
+options = [
+  { text = "PoW is probabilistic and gets safer with more blocks, while BFT is deterministic once validators vote", correct = true },
+  { text = "PoW is deterministic while BFT is probabilistic" },
+  { text = "Both provide instant deterministic finality" },
+  { text = "Neither type of consensus offers any finality" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must Bitcoin Script avoid loops and recursion?"
+explanation = "Bitcoin Script is intentionally not Turing-complete so validation always terminates and cannot hang the network."
+options = [
+  { text = "To let contracts call other contracts like money-legos" },
+  { text = "So validation always terminates and cannot hang the network", correct = true },
+  { text = "So scripts can run forever for security" },
+  { text = "To make every coin a smart contract" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the core idea of self-custody with a cold wallet?"
+explanation = "Self-custody means you hold the private key (kept offline on a cold wallet): total control and total responsibility."
+options = [
+  { text = "The exchange holds your keys for convenience" },
+  { text = "You control the private key offline, gaining total control and total responsibility", correct = true },
+  { text = "Your coins are stored inside the hardware device" },
+  { text = "The seed phrase should be saved as a cloud photo" },
+]
+
+[[lessons.quiz]]
+prompt = "What does gas accomplish on the Ethereum Virtual Machine?"
+explanation = "Gas paid in ETH compensates validators and stops infinite loops; running out of gas reverts the transaction."
+options = [
+  { text = "It compensates validators and stops infinite loops by reverting when exhausted", correct = true },
+  { text = "It caps the total ETH supply" },
+  { text = "It encrypts the seed phrase" },
+  { text = "It converts probabilistic finality to deterministic finality" },
+]

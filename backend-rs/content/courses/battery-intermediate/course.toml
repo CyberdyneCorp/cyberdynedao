@@ -1,0 +1,304 @@
+title = "Battery Management & Energy Storage -- Intermediate: BMS & State Estimation"
+description = "The battery management system and how it keeps a pack safe and accurate: BMS functions and architecture (analog front-end, protection), state-of-charge estimation (coulomb counting, OCV lookup, the Kalman approach), state of health and aging, passive vs active cell balancing, and pack design (series/parallel scaling, thermal management) - with dual MATLAB/Python, interactive plots, and a runnable coulomb-counting / balancing lab."
+level = "Intermediate"
+
+[[lessons]]
+title = "The battery management system"
+type = "text"
+duration = "12 min"
+body = "00-the-battery-management-system.md"
+
+[[lessons]]
+title = "Quiz: The battery management system"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the primary role of the analog front-end (AFE) in a BMS?"
+explanation = "The AFE is the measurement chip set that reads series cell voltages to millivolt accuracy, pack current, and temperatures."
+options = [
+  { text = "Compute SoC and SoH from the cell model" },
+  { text = "Measure each series cell voltage, pack current, and temperatures", correct = true },
+  { text = "Transfer charge between cells during balancing" },
+  { text = "Report pack status to the charger over CAN" },
+]
+
+[[lessons.quiz]]
+prompt = "The safe operating area (SOA) that the BMS enforces is a box defined in which dimensions?"
+explanation = "The SOA bounds each cell in voltage, current, and temperature; crossing a limit makes the BMS warn, derate, or open the contactors."
+options = [
+  { text = "Voltage, current, and temperature", correct = true },
+  { text = "State of charge, state of health, and age" },
+  { text = "Voltage, capacity, and resistance" },
+  { text = "Current, energy, and cell count" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lesson, the BMS is best described as which kind of system first?"
+explanation = "The practical insight states the BMS is a safety system first and a fuel gauge second; when in doubt it disconnects."
+options = [
+  { text = "A communication gateway" },
+  { text = "A fuel gauge" },
+  { text = "A safety system that disconnects when in doubt", correct = true },
+  { text = "A balancing controller" },
+]
+
+[[lessons]]
+title = "State-of-charge estimation"
+type = "text"
+duration = "13 min"
+body = "02-state-of-charge-estimation.md"
+
+[[lessons]]
+title = "Quiz: State-of-charge estimation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does coulomb counting drift over time?"
+explanation = "Coulomb counting integrates current, so any sensor bias accumulates forever and it also needs a correct starting point and capacity."
+options = [
+  { text = "Any current-sensor bias accumulates forever as it integrates", correct = true },
+  { text = "The open-circuit voltage curve is too flat" },
+  { text = "It requires the cell to rest for several minutes" },
+  { text = "It cannot be combined with a Kalman filter" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main limitation of OCV lookup for SoC estimation?"
+explanation = "OCV lookup is drift-free and absolute but only valid at rest, and a millivolt of error is a big chunk of SoC on the flat LFP plateau."
+options = [
+  { text = "It accumulates current-sensor bias over time" },
+  { text = "It is only valid at rest and useless on the flat part of an LFP curve", correct = true },
+  { text = "It cannot give an absolute SoC reading" },
+  { text = "It requires a full equivalent-circuit model" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a Kalman filter improve SoC estimation?"
+explanation = "The Kalman filter runs the cell model, predicts voltage from coulomb-counted SoC, and corrects whenever the measured terminal voltage disagrees."
+options = [
+  { text = "It replaces coulomb counting with pure OCV lookup" },
+  { text = "It measures SoC directly from the cell terminals" },
+  { text = "It blends coulomb counting with OCV anchoring, correcting when measured voltage disagrees with the model", correct = true },
+  { text = "It eliminates the need for a current sensor" },
+]
+
+[[lessons]]
+title = "State of health & aging"
+type = "text"
+duration = "12 min"
+body = "04-state-of-health-aging.md"
+
+[[lessons]]
+title = "Quiz: State of health & aging"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is capacity-based state of health (SoH) defined?"
+explanation = "Capacity SoH is Q_now / Q_new x 100 percent, tracking how the usable Ah shrinks relative to a new cell."
+options = [
+  { text = "R_new divided by R_now, as a percentage" },
+  { text = "Q_now divided by Q_new, as a percentage", correct = true },
+  { text = "Q_new divided by Q_now, as a percentage" },
+  { text = "R_now divided by R_new, as a percentage" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes calendar aging from cycle aging?"
+explanation = "Calendar aging is wear from time alone, even idle, worsened by high temperature and high SoC; cycle aging is wear per charge-discharge cycle."
+options = [
+  { text = "Calendar aging is wear just from time, even when idle", correct = true },
+  { text = "Calendar aging is wear per charge-discharge cycle" },
+  { text = "Calendar aging only happens at low temperature" },
+  { text = "Calendar aging is caused by lithium plating during cycling" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the rough rule about temperature and cell life given in the lesson?"
+explanation = "Both aging modes accelerate sharply with temperature, with a rough rule that life roughly halves for every 10 C rise."
+options = [
+  { text = "Life roughly doubles for every 10 C rise" },
+  { text = "Life roughly halves for every 10 C rise", correct = true },
+  { text = "Life is independent of temperature" },
+  { text = "Life roughly halves for every 1 C rise" },
+]
+
+[[lessons]]
+title = "Cell balancing: passive vs active"
+type = "text"
+duration = "12 min"
+body = "06-cell-balancing-passive-vs-active.md"
+
+[[lessons]]
+title = "Quiz: Cell balancing: passive vs active"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does an unbalanced series pack waste capacity?"
+explanation = "Series cells share the same current, so the weakest cell decides when charging and discharging stop, wasting the rest of the pack capacity."
+options = [
+  { text = "The weakest cell hits its limit first, ending charge or discharge early", correct = true },
+  { text = "Parallel cells fail to self-balance" },
+  { text = "The AFE cannot measure mismatched cells" },
+  { text = "The strongest cell forces the others to over-charge" },
+]
+
+[[lessons.quiz]]
+prompt = "How does passive balancing work?"
+explanation = "Passive balancing turns on a resistor across the fullest cells, burning off their excess as heat until the laggards catch up."
+options = [
+  { text = "It transfers charge from full cells to empty ones" },
+  { text = "It burns off excess from the fullest cells as heat through a resistor", correct = true },
+  { text = "It cools the hottest cells to slow their aging" },
+  { text = "It increases the capacity of the weakest cell" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a key advantage of active balancing over passive balancing?"
+explanation = "Active balancing moves charge between cells with capacitors, inductors, or DC-DC converters, making it more efficient and usable while discharging."
+options = [
+  { text = "It is simpler and cheaper to build" },
+  { text = "It can increase a worn cell's capacity" },
+  { text = "It transfers charge instead of burning it, so it is far more efficient and works while discharging", correct = true },
+  { text = "It only equalises during charge" },
+]
+
+[[lessons]]
+title = "Pack design: series, parallel & thermal"
+type = "text"
+duration = "12 min"
+body = "08-pack-design-series-parallel-thermal.md"
+
+[[lessons]]
+title = "Quiz: Pack design: series, parallel & thermal"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In xSyP notation, what does adding cells in series do?"
+explanation = "Series adds voltage (V_pack = N_s x V_cell) with capacity unchanged; parallel adds capacity (Q_pack = N_p x Q_cell) with voltage unchanged."
+options = [
+  { text = "Voltages add while capacity stays the same", correct = true },
+  { text = "Capacities add while voltage stays the same" },
+  { text = "Both voltage and capacity stay the same" },
+  { text = "Voltage stays the same while capacity falls" },
+]
+
+[[lessons.quiz]]
+prompt = "What temperature band do lithium cells prefer, per the lesson?"
+explanation = "Cells like 15 to 35 C: too cold and resistance soars and charging plates lithium; too hot and they age fast and risk runaway."
+options = [
+  { text = "0 to 10 C" },
+  { text = "15 to 35 C", correct = true },
+  { text = "40 to 60 C" },
+  { text = "-20 to 0 C" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the heat generated per cell scale with current?"
+explanation = "Heat generated is P = I^2 R_0 per cell, so high C-rate and high resistance both push the cooling requirement up."
+options = [
+  { text = "Linearly, as P = I times R_0" },
+  { text = "As the square of current, P = I squared times R_0", correct = true },
+  { text = "Inversely with current" },
+  { text = "It does not depend on current" },
+]
+
+[[lessons]]
+title = "Lab: coulomb-counting SoC & cell balancing"
+type = "code"
+duration = "14 min"
+body = "10-lab-coulomb-counting-soc-cell-balancing.md"
+
+[[lessons]]
+title = "Quiz: Lab: coulomb-counting SoC & cell balancing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In simulation (A), what causes the estimated SoC to drift from the true SoC?"
+explanation = "Part (A) adds a 50 mA bias to the measured current used only by the estimator, so the coulomb-counted estimate drifts from the true SoC."
+options = [
+  { text = "A 50 mA current-sensor bias added to the estimator only", correct = true },
+  { text = "An incorrect cell capacity Q_Ah" },
+  { text = "A wrong initial SoC of 0.90" },
+  { text = "The 1 second time step being too large" },
+]
+
+[[lessons.quiz]]
+prompt = "In simulation (B), which cells does the passive-balancing loop bleed?"
+explanation = "Part (B) computes over = max(vcells - vavg, 0) and bleeds only cells above the average, never adding charge."
+options = [
+  { text = "All four cells equally" },
+  { text = "Only cells above the running average voltage", correct = true },
+  { text = "Only the single lowest cell" },
+  { text = "Cells below the average voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the Try it yourself notes, what happens if you set bias = 0.0 in (A)?"
+explanation = "The notes say setting bias = 0.0 makes the estimate track truth exactly, since there is no sensor bias to accumulate."
+options = [
+  { text = "The estimate tracks the truth exactly with no drift", correct = true },
+  { text = "The cells converge faster" },
+  { text = "The simulation runs for twice as long" },
+  { text = "The estimate drifts even more" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which BMS responsibility is concerned with never letting a cell exceed safe voltage, current, or temperature?"
+explanation = "Protect is the job of keeping every cell inside its safe operating area; estimate, balance, and communicate are separate BMS functions."
+options = [
+  { text = "Estimate" },
+  { text = "Protect", correct = true },
+  { text = "Communicate" },
+  { text = "Balance" },
+]
+
+[[lessons.quiz]]
+prompt = "Which combination of methods do production fuel gauges use for robust SoC estimation?"
+explanation = "Production gauges run coulomb counting continuously, re-anchor to OCV when the pack rests long enough, and wrap it all in a Kalman filter."
+options = [
+  { text = "OCV lookup alone, sampled continuously" },
+  { text = "Coulomb counting alone with a perfect sensor" },
+  { text = "Continuous coulomb counting re-anchored to OCV at rest, wrapped in a Kalman filter", correct = true },
+  { text = "Direct SoC measurement at the terminals" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does SoH feed back into the SoC calculation?"
+explanation = "As a cell ages its usable capacity shrinks, so the fuel gauge must divide by the present capacity rather than the nameplate value."
+options = [
+  { text = "Because the gauge must divide by the present capacity, not the nameplate", correct = true },
+  { text = "Because SoH replaces the current sensor" },
+  { text = "Because OCV lookup needs the resistance SoH" },
+  { text = "Because balancing can restore lost capacity" },
+]
+
+[[lessons.quiz]]
+prompt = "A pack is wired 96S with cells around 3.6 V. Roughly what pack voltage does this give?"
+explanation = "V_pack = N_s x V_cell = 96 x 3.6, which is about 346 V, roughly the 350 V of a typical EV pack."
+options = [
+  { text = "About 12 V" },
+  { text = "About 48 V" },
+  { text = "About 350 V", correct = true },
+  { text = "About 1000 V" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is balancing unable to make an unbalanced pack hold more total capacity?"
+explanation = "Balancing equalises charge but cannot make a worn cell hold more, so usable pack capacity is still set by the weakest cell."
+options = [
+  { text = "Because it only runs during discharge" },
+  { text = "Because it fixes charge mismatch, not capacity mismatch, so the weakest cell still limits the pack", correct = true },
+  { text = "Because passive balancing burns energy as heat" },
+  { text = "Because the AFE cannot measure parallel groups" },
+]

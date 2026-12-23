@@ -1,0 +1,573 @@
+[[paths]]
+slug = "life-sciences-foundations"
+title = "Biology Foundations"
+description = "The Bacharelado base: the quantitative, chemical and biological fundamentals — plus programming and data skills — that everything else builds on. No prior chemistry or programming assumed."
+moduleSlugs = ["ls-math-life-sciences", "ls-biostatistics", "ls-physics-life-sciences", "ls-scientific-computing", "ls-general-chemistry", "ls-organic-chemistry", "ls-physical-chemistry", "ls-analytical-chemistry", "ls-cell-biology", "ls-biochemistry", "ls-molecular-biology", "ls-genetics", "ls-microbiology", "ls-physiology", "ls-immunology", "ls-evolution-ecology", "ls-programming-biology-python", "ls-r-data-analysis", "ls-bio-databases", "ls-data-visualization-bio"]
+estimatedTime = "20-30 weeks"
+icon = "🧫"
+
+[[paths]]
+slug = "bioinformatics-omics"
+title = "Bioinformatics & Omics"
+description = "Where biology meets computation: molecular and structural sciences, sequence and phylogenetic analysis, NGS, and the omics (transcriptomics, proteomics, metabolomics, single-cell)."
+moduleSlugs = ["ls-structural-biology", "ls-protein-science", "ls-genomics", "ls-pharmacology", "ls-medicinal-chemistry", "ls-bioinformatics", "ls-sequence-analysis", "ls-phylogenetics", "ls-ngs-analysis", "ls-transcriptomics", "ls-proteomics-metabolomics", "ls-systems-biology", "ls-single-cell-omics"]
+estimatedTime = "12-18 weeks"
+icon = "🧪"
+
+[[paths]]
+slug = "drug-design-ai"
+title = "Drug Design & AI"
+description = "The Mestrado core: molecular modeling and simulation, cheminformatics and CADD, then machine learning, generative design and an end-to-end AI drug-design capstone."
+moduleSlugs = ["ls-molecular-modeling", "ls-molecular-dynamics", "ls-protein-structure-prediction", "ls-cheminformatics", "ls-computer-aided-drug-design", "ls-docking-virtual-screening", "ls-qsar-modeling", "ls-ml-life-sciences", "ls-deep-learning-biology", "ls-ai-drug-discovery", "ls-generative-molecular-design", "ls-target-identification", "ls-admet-prediction", "ls-protein-ligand-binding", "ls-drug-development-regulatory", "ls-reproducible-research", "ls-capstone-ai-drug-design"]
+estimatedTime = "16-24 weeks"
+icon = "💊"
+
+[[modules]]
+slug = "ls-math-life-sciences"
+title = "Mathematics for Life Sciences"
+category = "Quantitative"
+level = "Beginner"
+duration = "4-6 hr"
+icon = "📐"
+description = "Calculus, linear algebra and differential equations for biological models."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["math-life-sciences-basics", "math-life-sciences-intermediate", "math-life-sciences-advanced"]
+
+[[modules]]
+slug = "ls-biostatistics"
+title = "Statistics & Biostatistics"
+category = "Quantitative"
+level = "Beginner"
+duration = "4-6 hr"
+icon = "📊"
+description = "Distributions, hypothesis testing, regression and experimental design."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["biostatistics-basics", "biostatistics-intermediate", "biostatistics-advanced"]
+
+[[modules]]
+slug = "ls-physics-life-sciences"
+title = "Physics for Life Sciences"
+category = "Quantitative"
+level = "Beginner"
+duration = "4-6 hr"
+icon = "⚛️"
+description = "Mechanics, thermodynamics, diffusion and the biophysics of macromolecules."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["physics-life-sciences-basics", "physics-life-sciences-intermediate", "physics-life-sciences-advanced"]
+
+[[modules]]
+slug = "ls-scientific-computing"
+title = "Scientific Computing & Linux"
+category = "Quantitative"
+level = "Beginner"
+duration = "4-6 hr"
+icon = "💻"
+description = "The shell, environments and reproducible pipelines for bioinformatics."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["scientific-computing-basics", "scientific-computing-intermediate", "scientific-computing-advanced"]
+
+[[modules]]
+slug = "ls-general-chemistry"
+title = "General & Inorganic Chemistry"
+category = "Chemistry"
+level = "Beginner"
+duration = "4-6 hr"
+icon = "🧪"
+description = "Atoms, bonding, equilibria and kinetics; metals in biology."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["general-chemistry-basics", "general-chemistry-intermediate", "general-chemistry-advanced"]
+
+[[modules]]
+slug = "ls-organic-chemistry"
+title = "Organic Chemistry"
+category = "Chemistry"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "⚗️"
+description = "Functional groups, mechanisms, stereochemistry and biomolecule chemistry."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["organic-chemistry-basics", "organic-chemistry-intermediate", "organic-chemistry-advanced"]
+
+[[modules]]
+slug = "ls-physical-chemistry"
+title = "Physical Chemistry & Thermodynamics"
+category = "Chemistry"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🌡️"
+description = "Energetics, kinetics, quantum chemistry and spectroscopy."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["physical-chemistry-basics", "physical-chemistry-intermediate", "physical-chemistry-advanced"]
+
+[[modules]]
+slug = "ls-analytical-chemistry"
+title = "Analytical & Instrumental Chemistry"
+category = "Chemistry"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🔭"
+description = "Separations, chromatography, mass spectrometry and NMR."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["analytical-chemistry-basics", "analytical-chemistry-intermediate", "analytical-chemistry-advanced"]
+
+[[modules]]
+slug = "ls-cell-biology"
+title = "Cell Biology"
+category = "Core Biology"
+level = "Beginner"
+duration = "4-6 hr"
+icon = "🧫"
+description = "Membranes, organelles, the cytoskeleton, signalling and the cell cycle."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["cell-biology-basics", "cell-biology-intermediate", "cell-biology-advanced"]
+
+[[modules]]
+slug = "ls-biochemistry"
+title = "Biochemistry"
+category = "Core Biology"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🧬"
+description = "Biomolecules, enzymes, metabolism and bioenergetics."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["biochemistry-basics", "biochemistry-intermediate", "biochemistry-advanced"]
+
+[[modules]]
+slug = "ls-molecular-biology"
+title = "Molecular Biology"
+category = "Core Biology"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🧬"
+description = "The central dogma, gene regulation, epigenetics and CRISPR."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["molecular-biology-basics", "molecular-biology-intermediate", "molecular-biology-advanced"]
+
+[[modules]]
+slug = "ls-genetics"
+title = "Genetics"
+category = "Core Biology"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🧬"
+description = "Inheritance, mutation, population and medical genetics."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["genetics-basics", "genetics-intermediate", "genetics-advanced"]
+
+[[modules]]
+slug = "ls-microbiology"
+title = "Microbiology"
+category = "Core Biology"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🦠"
+description = "Microbial diversity, growth, pathogenesis and the microbiome."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["microbiology-basics", "microbiology-intermediate", "microbiology-advanced"]
+
+[[modules]]
+slug = "ls-physiology"
+title = "Human Physiology"
+category = "Core Biology"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🫀"
+description = "Homeostasis and the organ systems behind drug targets."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["physiology-basics", "physiology-intermediate", "physiology-advanced"]
+
+[[modules]]
+slug = "ls-immunology"
+title = "Immunology"
+category = "Core Biology"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🛡️"
+description = "Innate and adaptive immunity, antibodies and immunotherapeutics."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["immunology-basics", "immunology-intermediate", "immunology-advanced"]
+
+[[modules]]
+slug = "ls-evolution-ecology"
+title = "Evolution & Ecology"
+category = "Core Biology"
+level = "Beginner"
+duration = "4-6 hr"
+icon = "🌳"
+description = "Selection, phylogeny, molecular evolution and ecological context."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["evolution-ecology-basics", "evolution-ecology-intermediate", "evolution-ecology-advanced"]
+
+[[modules]]
+slug = "ls-programming-biology-python"
+title = "Python Programming for Biologists"
+category = "Programming & Data"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🐍"
+description = "Python through Biopython, NumPy and pandas for biological data."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["programming-biology-python-basics", "programming-biology-python-intermediate", "programming-biology-python-advanced"]
+
+[[modules]]
+slug = "ls-r-data-analysis"
+title = "R & Data Analysis"
+category = "Programming & Data"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "📈"
+description = "R, the tidyverse and Bioconductor for omics data analysis."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["r-data-analysis-basics", "r-data-analysis-intermediate", "r-data-analysis-advanced"]
+
+[[modules]]
+slug = "ls-bio-databases"
+title = "Biological Databases & Data Management"
+category = "Programming & Data"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🗄️"
+description = "NCBI, UniProt, PDB, Ensembl; formats, SQL and FAIR data."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["bio-databases-basics", "bio-databases-intermediate", "bio-databases-advanced"]
+
+[[modules]]
+slug = "ls-data-visualization-bio"
+title = "Scientific Data Visualization"
+category = "Programming & Data"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "📊"
+description = "Charts, networks, genomic tracks and molecular figures."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["data-visualization-bio-basics", "data-visualization-bio-intermediate", "data-visualization-bio-advanced"]
+
+[[modules]]
+slug = "ls-structural-biology"
+title = "Structural Biology"
+category = "Molecular & Structural"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🧊"
+description = "Protein/nucleic-acid structure, X-ray, cryo-EM and structure-based design."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["structural-biology-basics", "structural-biology-intermediate", "structural-biology-advanced"]
+
+[[modules]]
+slug = "ls-protein-science"
+title = "Protein Science & Enzymology"
+category = "Molecular & Structural"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🧬"
+description = "Folding, stability, enzyme kinetics, mechanism and inhibitor design."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["protein-science-basics", "protein-science-intermediate", "protein-science-advanced"]
+
+[[modules]]
+slug = "ls-genomics"
+title = "Genomics"
+category = "Molecular & Structural"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🧬"
+description = "Genome assembly, annotation, variation and comparative genomics."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["genomics-basics", "genomics-intermediate", "genomics-advanced"]
+
+[[modules]]
+slug = "ls-pharmacology"
+title = "Pharmacology"
+category = "Molecular & Structural"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "💊"
+description = "Receptors, dose-response, pharmacodynamics, pharmacokinetics and ADME."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["pharmacology-basics", "pharmacology-intermediate", "pharmacology-advanced"]
+
+[[modules]]
+slug = "ls-medicinal-chemistry"
+title = "Medicinal Chemistry"
+category = "Molecular & Structural"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "⚗️"
+description = "Drug-likeness, SAR, lead optimization and modern modalities."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["medicinal-chemistry-basics", "medicinal-chemistry-intermediate", "medicinal-chemistry-advanced"]
+
+[[modules]]
+slug = "ls-bioinformatics"
+title = "Introduction to Bioinformatics"
+category = "Bioinformatics Core"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🧬"
+description = "Algorithms, databases, tools and reproducible pipelines."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["bioinformatics-basics", "bioinformatics-intermediate", "bioinformatics-advanced"]
+
+[[modules]]
+slug = "ls-sequence-analysis"
+title = "Sequence Analysis & Alignment"
+category = "Bioinformatics Core"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🔡"
+description = "Pairwise/multiple alignment, BLAST, profile HMMs and motifs."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["sequence-analysis-basics", "sequence-analysis-intermediate", "sequence-analysis-advanced"]
+
+[[modules]]
+slug = "ls-phylogenetics"
+title = "Phylogenetics & Molecular Evolution"
+category = "Bioinformatics Core"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🌳"
+description = "Tree building, substitution models, Bayesian inference and phylogenomics."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["phylogenetics-basics", "phylogenetics-intermediate", "phylogenetics-advanced"]
+
+[[modules]]
+slug = "ls-ngs-analysis"
+title = "Next-Generation Sequencing Analysis"
+category = "Bioinformatics Core"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🧬"
+description = "Read QC, alignment, variant calling and NGS pipelines."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["ngs-analysis-basics", "ngs-analysis-intermediate", "ngs-analysis-advanced"]
+
+[[modules]]
+slug = "ls-transcriptomics"
+title = "Transcriptomics (RNA-Seq)"
+category = "Bioinformatics Core"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🧬"
+description = "Quantification, differential expression, pathways and isoforms."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["transcriptomics-basics", "transcriptomics-intermediate", "transcriptomics-advanced"]
+
+[[modules]]
+slug = "ls-proteomics-metabolomics"
+title = "Proteomics & Metabolomics"
+category = "Bioinformatics Core"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🧪"
+description = "Mass-spec identification/quantification, PTMs and multi-omics."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["proteomics-metabolomics-basics", "proteomics-metabolomics-intermediate", "proteomics-metabolomics-advanced"]
+
+[[modules]]
+slug = "ls-systems-biology"
+title = "Systems & Network Biology"
+category = "Bioinformatics Core"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🕸️"
+description = "Pathways, networks, dynamical and constraint-based models."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["systems-biology-basics", "systems-biology-intermediate", "systems-biology-advanced"]
+
+[[modules]]
+slug = "ls-single-cell-omics"
+title = "Single-Cell & Spatial Omics"
+category = "Bioinformatics Core"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🔬"
+description = "scRNA-seq, clustering, trajectories and spatial transcriptomics."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["single-cell-omics-basics", "single-cell-omics-intermediate", "single-cell-omics-advanced"]
+
+[[modules]]
+slug = "ls-molecular-modeling"
+title = "Molecular Modeling & Visualization"
+category = "Computational"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🧬"
+description = "Force fields, minimization, conformers and system preparation."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["molecular-modeling-basics", "molecular-modeling-intermediate", "molecular-modeling-advanced"]
+
+[[modules]]
+slug = "ls-molecular-dynamics"
+title = "Molecular Dynamics Simulations"
+category = "Computational"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🌀"
+description = "Integrators, ensembles, solvation, free energy and trajectory analysis."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["molecular-dynamics-basics", "molecular-dynamics-intermediate", "molecular-dynamics-advanced"]
+
+[[modules]]
+slug = "ls-protein-structure-prediction"
+title = "Protein Structure Prediction"
+category = "Computational"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🧬"
+description = "Homology modeling, coevolution and AlphaFold/RoseTTAFold."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["protein-structure-prediction-basics", "protein-structure-prediction-intermediate", "protein-structure-prediction-advanced"]
+
+[[modules]]
+slug = "ls-cheminformatics"
+title = "Cheminformatics"
+category = "Computational"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "⚗️"
+description = "SMILES, descriptors, fingerprints, similarity and RDKit."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["cheminformatics-basics", "cheminformatics-intermediate", "cheminformatics-advanced"]
+
+[[modules]]
+slug = "ls-computer-aided-drug-design"
+title = "Computer-Aided Drug Design (CADD)"
+category = "Computational"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "💊"
+description = "Structure- and ligand-based design, fragment-based and de novo."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["computer-aided-drug-design-basics", "computer-aided-drug-design-intermediate", "computer-aided-drug-design-advanced"]
+
+[[modules]]
+slug = "ls-docking-virtual-screening"
+title = "Molecular Docking & Virtual Screening"
+category = "Computational"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🎯"
+description = "Poses, scoring functions and high-throughput screening."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["docking-virtual-screening-basics", "docking-virtual-screening-intermediate", "docking-virtual-screening-advanced"]
+
+[[modules]]
+slug = "ls-qsar-modeling"
+title = "QSAR & Pharmacophore Modeling"
+category = "Computational"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "📐"
+description = "Linear/nonlinear QSAR, 3D-QSAR, pharmacophores and validation."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["qsar-modeling-basics", "qsar-modeling-intermediate", "qsar-modeling-advanced"]
+
+[[modules]]
+slug = "ls-ml-life-sciences"
+title = "Machine Learning for Life Sciences"
+category = "AI / ML"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "🤖"
+description = "Features, models, cross-validation, metrics and pitfalls in biology."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["ml-life-sciences-basics", "ml-life-sciences-intermediate", "ml-life-sciences-advanced"]
+
+[[modules]]
+slug = "ls-deep-learning-biology"
+title = "Deep Learning for Biology"
+category = "AI / ML"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🧠"
+description = "CNNs, RNNs, transformers, GNNs and protein/sequence language models."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["deep-learning-biology-basics", "deep-learning-biology-intermediate", "deep-learning-biology-advanced"]
+
+[[modules]]
+slug = "ls-ai-drug-discovery"
+title = "AI-Driven Drug Discovery"
+category = "AI / ML"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "💊"
+description = "Property/activity prediction, foundation models and active learning."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["ai-drug-discovery-basics", "ai-drug-discovery-intermediate", "ai-drug-discovery-advanced"]
+
+[[modules]]
+slug = "ls-generative-molecular-design"
+title = "Generative Models for Molecular Design"
+category = "AI / ML"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "✨"
+description = "VAEs, GANs, RL and diffusion for de novo molecule design."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["generative-molecular-design-basics", "generative-molecular-design-intermediate", "generative-molecular-design-advanced"]
+
+[[modules]]
+slug = "ls-target-identification"
+title = "Computational Target Identification"
+category = "AI / ML"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🎯"
+description = "Omics, network and genetics evidence; druggability and validation."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["target-identification-basics", "target-identification-intermediate", "target-identification-advanced"]
+
+[[modules]]
+slug = "ls-admet-prediction"
+title = "ADMET & Toxicity Prediction"
+category = "AI / ML"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🧪"
+description = "Solubility, permeability, metabolism and toxicity models."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["admet-prediction-basics", "admet-prediction-intermediate", "admet-prediction-advanced"]
+
+[[modules]]
+slug = "ls-protein-ligand-binding"
+title = "Protein-Ligand Binding & Free-Energy Methods"
+category = "AI / ML"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🔗"
+description = "Binding thermodynamics, MM/PBSA, FEP and affinity prediction."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["protein-ligand-binding-basics", "protein-ligand-binding-intermediate", "protein-ligand-binding-advanced"]
+
+[[modules]]
+slug = "ls-drug-development-regulatory"
+title = "Drug Development, Clinical Trials & Regulatory"
+category = "Translational"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "📋"
+description = "Preclinical, trial phases, GxP, regulatory pathways and IP."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["drug-development-regulatory-basics", "drug-development-regulatory-intermediate", "drug-development-regulatory-advanced"]
+
+[[modules]]
+slug = "ls-reproducible-research"
+title = "Reproducible Research & Scientific Software"
+category = "Translational"
+level = "Intermediate"
+duration = "4-6 hr"
+icon = "♻️"
+description = "Version control, workflows (Nextflow/Snakemake), containers and FAIR."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["reproducible-research-basics", "reproducible-research-intermediate", "reproducible-research-advanced"]
+
+[[modules]]
+slug = "ls-capstone-ai-drug-design"
+title = "Capstone: End-to-End AI Drug Design Project"
+category = "Translational"
+level = "Advanced"
+duration = "4-6 hr"
+icon = "🏆"
+description = "Target → screen → model → generate → validate, end to end."
+topics = ["Basics", "Intermediate", "Advanced"]
+courseSlugs = ["capstone-ai-drug-design-basics", "capstone-ai-drug-design-intermediate", "capstone-ai-drug-design-advanced"]

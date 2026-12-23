@@ -1,0 +1,345 @@
+title = "Semiconductor Device Physics -- Advanced: Scaling, Fabrication & Reliability"
+description = "The frontier: short-channel effects and Moore-law scaling (leakage, DIBL, velocity saturation), power and wide-bandgap devices (SiC/GaN, the IGBT), IC fabrication (litho, implant, oxidation, etch, deposition, the CMOS flow), device modeling and SPICE (BSIM, extraction), reliability physics (hot carriers, electromigration, TDDB, ESD), and real applications -- with dual MATLAB/Python, interactive plots, and a runnable scaling lab."
+level = "Advanced"
+
+[[lessons]]
+title = "Short-channel effects & scaling"
+type = "text"
+duration = "13 min"
+body = "00-short-channel-effects-scaling.md"
+
+[[lessons]]
+title = "Quiz: Short-channel effects & scaling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the room-temperature thermodynamic floor on subthreshold swing for a classical MOSFET?"
+explanation = "The 60 mV/decade floor at room temperature is a thermodynamic limit for a classical MOSFET, a key reason supply voltage stopped scaling."
+options = [
+  { text = "6 mV/decade" },
+  { text = "60 mV/decade", correct = true },
+  { text = "600 mV/decade" },
+  { text = "0 mV/decade" },
+]
+
+[[lessons.quiz]]
+prompt = "What does DIBL (drain-induced barrier lowering) do in a short channel?"
+explanation = "In a short channel the drain field reaches across and lowers the source barrier, so Vth drops as Vds rises and the gate loses some control."
+options = [
+  { text = "Raises Vth as Vds rises, increasing gate control" },
+  { text = "Lowers Vth as Vds rises because the drain field lowers the source barrier", correct = true },
+  { text = "Eliminates subthreshold leakage entirely" },
+  { text = "Forces Id to grow quadratically with overdrive" },
+]
+
+[[lessons.quiz]]
+prompt = "Under velocity saturation, how does drain current Id grow with overdrive once carriers hit their velocity ceiling?"
+explanation = "When carriers hit their roughly 10^7 cm/s ceiling, Id grows only linearly with overdrive rather than quadratically."
+options = [
+  { text = "Quadratically" },
+  { text = "Exponentially" },
+  { text = "Linearly", correct = true },
+  { text = "It stops growing entirely" },
+]
+
+[[lessons]]
+title = "Power & wide-bandgap devices"
+type = "text"
+duration = "12 min"
+body = "02-power-wide-bandgap-devices.md"
+
+[[lessons]]
+title = "Quiz: Power & wide-bandgap devices"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What architecture is the IGBT (insulated-gate bipolar transistor)?"
+explanation = "The IGBT combines a MOSFET gate (easy voltage drive) with a bipolar output (low conduction drop at high current), making it the workhorse from about 600 V to several kV."
+options = [
+  { text = "A MOSFET gate driving a BJT output", correct = true },
+  { text = "Two MOSFETs in series" },
+  { text = "A BJT gate driving a MOSFET output" },
+  { text = "A pure unipolar silicon power MOSFET" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do wide-bandgap materials like SiC and GaN collapse the on-resistance for a given rated voltage?"
+explanation = "A bigger bandgap means a higher critical field Ecrit (about 10x silicon), letting the drift region be thinner and more heavily doped for the same voltage."
+options = [
+  { text = "Their bigger bandgap gives a higher critical breakdown field, so the drift region can be thinner and more heavily doped", correct = true },
+  { text = "They have a lower critical breakdown field, requiring a thicker drift region" },
+  { text = "They eliminate the drift region completely" },
+  { text = "They have a much higher intrinsic carrier concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "Which wide-bandgap material is highlighted for tiny, cool phone fast chargers and 5G RF power amplifiers?"
+explanation = "GaN is very fast and high-frequency, used in compact fast chargers, data-center power, and RF power amplifiers in 5G base stations and radar."
+options = [
+  { text = "Silicon" },
+  { text = "GaN (gallium nitride)", correct = true },
+  { text = "SiC (silicon carbide)" },
+  { text = "Germanium" },
+]
+
+[[lessons]]
+title = "IC fabrication & the CMOS process flow"
+type = "text"
+duration = "13 min"
+body = "04-ic-fabrication-the-cmos-process-flow.md"
+
+[[lessons]]
+title = "Quiz: IC fabrication & the CMOS process flow"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which unit step is the pattern-defining step that sets the process node?"
+explanation = "Lithography is the pattern-defining step; the smallest feature is limited by the exposure wavelength and optics, which is why the industry moved to EUV at 13.5 nm."
+options = [
+  { text = "Oxidation" },
+  { text = "Photolithography", correct = true },
+  { text = "Chemical-mechanical polish (CMP)" },
+  { text = "Ion implantation" },
+]
+
+[[lessons.quiz]]
+prompt = "In ion implantation, what does the implant energy set, and what does the dose set?"
+explanation = "Dopants are accelerated into the wafer where energy sets the depth (projected range Rp) and dose sets the concentration, followed by an anneal to repair damage and activate."
+options = [
+  { text = "Energy sets depth; dose sets concentration", correct = true },
+  { text = "Energy sets concentration; dose sets depth" },
+  { text = "Both set only the oxide thickness" },
+  { text = "Energy sets the anneal time; dose sets the mask pattern" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the Deal-Grove description, how does thermal oxide thickness grow with time for a thick film?"
+explanation = "Oxide grows fast at first (reaction-limited) then slows because oxygen must diffuse across the existing oxide, following a square-root-like law in time."
+options = [
+  { text = "Linearly forever" },
+  { text = "Roughly as the square root of time as it becomes diffusion-limited", correct = true },
+  { text = "Exponentially with time" },
+  { text = "It stops growing after the first second" },
+]
+
+[[lessons]]
+title = "Device modeling & SPICE models"
+type = "text"
+duration = "12 min"
+body = "06-device-modeling-spice-models.md"
+
+[[lessons]]
+title = "Quiz: Device modeling & SPICE models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does BSIM stand for and what is its role?"
+explanation = "BSIM (Berkeley Short-channel IGFET Model) is the industry standard; a foundry ships a PDK with hundreds of BSIM parameters per device fit to measured silicon."
+options = [
+  { text = "Berkeley Short-channel IGFET Model, the industry-standard compact model", correct = true },
+  { text = "Basic Silicon Implant Model, used only for teaching" },
+  { text = "Bipolar Surface Inversion Model, for BJTs only" },
+  { text = "Berkeley Standard Interconnect Model, for wiring delay" },
+]
+
+[[lessons.quiz]]
+prompt = "How is Vth commonly extracted in the simple example given?"
+explanation = "Vth is the gate-voltage intercept of the linear-region Id vs Vgs extrapolation; extraction fits model parameters to measured I-V and C-V curves."
+options = [
+  { text = "As the gate-voltage intercept of the linear-region Id vs Vgs extrapolation", correct = true },
+  { text = "As the peak of the subthreshold current" },
+  { text = "By measuring the oxide thickness directly" },
+  { text = "As the drain voltage where breakdown occurs" },
+]
+
+[[lessons.quiz]]
+prompt = "What do process corners such as FF, SS, FS, SF, and TT represent?"
+explanation = "The foundry characterises fast/slow N and P transistors (FF, SS, FS, SF, TT) so designers can verify the circuit across the full manufacturing spread, not just the typical case."
+options = [
+  { text = "Different photoresist colors" },
+  { text = "Fast/slow combinations of N and P transistors across the manufacturing spread", correct = true },
+  { text = "Five fixed temperatures for burn-in" },
+  { text = "The number of metal layers in the back end" },
+]
+
+[[lessons]]
+title = "Reliability physics: hot carriers, electromigration, TDDB & ESD"
+type = "text"
+duration = "12 min"
+body = "08-reliability-physics-hot-carriers-electromigration-tddb-esd.md"
+
+[[lessons]]
+title = "Quiz: Reliability physics: hot carriers, electromigration, TDDB & ESD"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does electromigration (EM) do to a metal wire, and which equation describes it?"
+explanation = "Electromigration is high current density literally pushing metal atoms along, opening voids and growing hillocks until the wire fails, governed by Black's equation."
+options = [
+  { text = "High current density pushes metal atoms along, opening voids, set by Black's equation", correct = true },
+  { text = "Heat grows the oxide thicker, set by Deal-Grove" },
+  { text = "Gate bias shifts Vth, set by the Arrhenius law alone" },
+  { text = "A sudden surge melts junctions, set by ESD clamps" },
+]
+
+[[lessons.quiz]]
+prompt = "How does lifetime (MTTF) generally depend on temperature for these wear-out mechanisms?"
+explanation = "Most mechanisms accelerate with temperature via an Arrhenius law, so lifetime falls exponentially as temperature rises; a few tens of degrees can halve it."
+options = [
+  { text = "It rises exponentially with temperature" },
+  { text = "It falls exponentially as temperature rises, via an Arrhenius law", correct = true },
+  { text = "It is independent of temperature" },
+  { text = "It grows linearly with temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Which mechanism is the sudden killer that dumps amps into a pin in nanoseconds from a few kilovolts?"
+explanation = "ESD is the sudden failure: a few kilovolts from a human touch dump amps into a pin in nanoseconds, blowing oxides and melting junctions, so chips include on-die clamps and diodes."
+options = [
+  { text = "Electrostatic discharge (ESD)", correct = true },
+  { text = "Negative-bias temperature instability (NBTI)" },
+  { text = "Hot-carrier injection (HCI)" },
+  { text = "Electromigration (EM)" },
+]
+
+[[lessons]]
+title = "Lab: MOSFET scaling & subthreshold leakage"
+type = "code"
+duration = "14 min"
+body = "10-lab-mosfet-scaling-subthreshold-leakage.md"
+
+[[lessons]]
+title = "Quiz: Lab: MOSFET scaling & subthreshold leakage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what central tension of scaling does lowering Vth illustrate?"
+explanation = "The lab simulates that lowering Vth speeds a gate up but raises off-state leakage exponentially, the central tension of scaling."
+options = [
+  { text = "It speeds a gate up but raises off-state leakage exponentially", correct = true },
+  { text = "It slows a gate down and lowers leakage" },
+  { text = "It has no effect on either speed or leakage" },
+  { text = "It only changes the oxide thickness" },
+]
+
+[[lessons.quiz]]
+prompt = "In the subthreshold model used, what sets the slope of log10(Id) versus Vgs below threshold?"
+explanation = "The lab computes log_id = log10(Ion) + (Vgs - Vth)/(S/1000), so the swing S in mV/decade sets the slope of the exponential subthreshold current."
+options = [
+  { text = "The supply voltage Vdd" },
+  { text = "The subthreshold swing S in mV/decade", correct = true },
+  { text = "The drift-region thickness" },
+  { text = "The number of metal layers" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the relative gate delay estimated across nodes in the lab?"
+explanation = "The lab uses rel_delay = 1.0/kappa because gate delay tau ~ C*Vdd/Ion improves roughly as 1/kappa as capacitance falls with scaling."
+options = [
+  { text = "As kappa squared" },
+  { text = "As 1/kappa, since delay improves roughly as 1/kappa", correct = true },
+  { text = "As constant regardless of kappa" },
+  { text = "As exp(kappa)" },
+]
+
+[[lessons]]
+title = "Applications & the throughline"
+type = "text"
+duration = "11 min"
+body = "12-applications-the-throughline.md"
+
+[[lessons]]
+title = "Quiz: Applications & the throughline"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to the lesson, almost every device in the track is built from which core structures?"
+explanation = "Almost everything in the track is the PN junction and the MOS structure used in different ways, from diodes and BJTs to MOSFETs and optoelectronics."
+options = [
+  { text = "The PN junction and the MOS structure", correct = true },
+  { text = "Only the BJT base region" },
+  { text = "Only the gate oxide" },
+  { text = "Only the drift region" },
+]
+
+[[lessons.quiz]]
+prompt = "Which device in the table is built from a reverse junction plus light?"
+explanation = "Photodiodes, solar cells, and image sensors are built from a reverse junction plus light, powering cameras, comms, and photovoltaics."
+options = [
+  { text = "Diode / rectifier" },
+  { text = "Photodiode / solar cell / image sensor", correct = true },
+  { text = "MOSFET / CMOS" },
+  { text = "Memory cell (DRAM/Flash)" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the throughline the lesson emphasizes stays constant as materials and dimensions change?"
+explanation = "The materials and dimensions change every few years, but the physics (bands, carriers, junctions, and fields) does not; master it once and every new device is a variation on the theme."
+options = [
+  { text = "The physics of bands, carriers, junctions, and fields", correct = true },
+  { text = "The exact transistor count of every chip" },
+  { text = "The specific lithography wavelength" },
+  { text = "The brand of the foundry" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which thermodynamic limit explains why MOSFET supply voltage stopped scaling and power density plateaued?"
+explanation = "The 60 mV/decade floor at room temperature is a thermodynamic limit for a classical MOSFET and the reason for the power wall."
+options = [
+  { text = "The 60 mV/decade subthreshold swing floor at room temperature", correct = true },
+  { text = "The Deal-Grove oxide growth limit" },
+  { text = "Black's equation current-density limit" },
+  { text = "The 193 nm lithography wavelength" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do SiC and GaN power devices outperform silicon for high-voltage switching?"
+explanation = "A wider bandgap raises the critical breakdown field about 10x, collapsing on-resistance and letting devices run hotter with less leakage."
+options = [
+  { text = "Their wider bandgap gives a higher critical field, allowing a thinner, more heavily doped drift region and lower Ron", correct = true },
+  { text = "They have a smaller bandgap and higher intrinsic carrier concentration" },
+  { text = "They remove the need for any gate" },
+  { text = "They operate only at very low temperatures" },
+]
+
+[[lessons.quiz]]
+prompt = "Match the fabrication step to its purpose: which step dopes the wafer selectively?"
+explanation = "Ion implantation fires dopant ions where energy sets depth and dose sets concentration, then an anneal activates them and repairs lattice damage."
+options = [
+  { text = "Oxidation" },
+  { text = "Ion implantation followed by anneal", correct = true },
+  { text = "Chemical-mechanical polish" },
+  { text = "Photoresist develop" },
+]
+
+[[lessons.quiz]]
+prompt = "In device modeling, what is the role of a SPICE compact model like BSIM?"
+explanation = "A compact model packages the physics into equations plus extracted parameters; BSIM is the industry standard shipped in a foundry PDK fit to measured silicon."
+options = [
+  { text = "It packages device physics into equations plus extracted parameters that SPICE evaluates millions of times", correct = true },
+  { text = "It physically grows the gate oxide on the wafer" },
+  { text = "It only measures ESD failures" },
+  { text = "It replaces the need for any foundry PDK" },
+]
+
+[[lessons.quiz]]
+prompt = "Which reliability mechanism is the instantaneous failure rather than a slow wear-out over years?"
+explanation = "ESD is the sudden killer, dumping amps into a pin in nanoseconds, while HCI, NBTI, and EM are slow wear-out mechanisms accelerated by field, temperature, and current."
+options = [
+  { text = "Electrostatic discharge (ESD)", correct = true },
+  { text = "Hot-carrier injection (HCI)" },
+  { text = "Bias-temperature instability (NBTI/PBTI)" },
+  { text = "Electromigration (EM)" },
+]

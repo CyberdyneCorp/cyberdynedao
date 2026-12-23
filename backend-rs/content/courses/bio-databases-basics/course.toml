@@ -1,0 +1,314 @@
+title = "Biological Databases & Data Management — Basics"
+description = "A first map of the public biological data landscape: why we keep sequences and structures in centralised repositories, the three pillars NCBI, UniProt and the PDB, the accessions and cross-references that tie records together, and the FASTA/GenBank file formats you will read every day. Interactive growth plots and schema diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "Why biological databases exist"
+type = "text"
+duration = "10 min"
+body = "00-why-biological-databases-exist.md"
+
+[[lessons]]
+title = "Quiz: Why biological databases exist"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the INSDC ensure about GenBank, ENA and DDBJ?"
+explanation = "The INSDC partners synchronise so a record submitted to one appears in all three."
+options = [
+  { text = "They mirror the same nucleotide records daily", correct = true },
+  { text = "They each hold a completely different set of organisms" },
+  { text = "Only one of them may store any given sequence" },
+  { text = "They store only protein structures, not sequences" },
+]
+
+[[lessons.quiz]]
+prompt = "Which best distinguishes a primary from a secondary database?"
+explanation = "Primary/archival databases keep author-submitted data; secondary databases add expert annotation."
+options = [
+  { text = "Primary stores submitted data as-is; secondary adds curation and cross-links", correct = true },
+  { text = "Primary is older; secondary is simply a backup copy" },
+  { text = "Primary holds proteins; secondary holds only DNA" },
+  { text = "Primary is private; secondary is public" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how has the volume of public sequence records grown?"
+explanation = "Sequence accumulation has been roughly exponential in the high-throughput era."
+options = [
+  { text = "Exponentially, doubling on a timescale of order a year or two", correct = true },
+  { text = "Linearly, by a fixed number of records per year" },
+  { text = "It has stayed essentially constant since the 1980s" },
+  { text = "It has steadily shrunk as duplicates are removed" },
+]
+
+[[lessons]]
+title = "The three pillars: NCBI, UniProt, PDB"
+type = "text"
+duration = "12 min"
+body = "02-the-three-pillars-ncbi-uniprot-pdb.md"
+
+[[lessons]]
+title = "Quiz: The three pillars: NCBI, UniProt, PDB"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which resource is the global archive of experimentally determined 3D structures?"
+explanation = "The PDB (run by the wwPDB) archives X-ray, cryo-EM and NMR macromolecular structures."
+options = [
+  { text = "The Protein Data Bank (PDB)", correct = true },
+  { text = "GenBank" },
+  { text = "PubMed" },
+  { text = "Swiss-Prot" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the two main sections of UniProtKB?"
+explanation = "UniProtKB splits into manually reviewed Swiss-Prot and automatically annotated TrEMBL."
+options = [
+  { text = "Swiss-Prot (reviewed) and TrEMBL (automatic)", correct = true },
+  { text = "GenBank and RefSeq" },
+  { text = "Entrez and BLAST" },
+  { text = "X-ray and cryo-EM" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is there a large gap between known sequences and known structures?"
+explanation = "Far more sequences are deposited than structures, motivating structure prediction."
+options = [
+  { text = "Determining a 3D structure experimentally is far harder than sequencing", correct = true },
+  { text = "Structures are deliberately kept secret" },
+  { text = "Most proteins simply have no structure" },
+  { text = "Sequences are stored only on paper" },
+]
+
+[[lessons]]
+title = "Accessions, versions and identifiers"
+type = "text"
+duration = "11 min"
+body = "04-accessions-versions-and-identifiers.md"
+
+[[lessons]]
+title = "Quiz: Accessions, versions and identifiers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why should you cite a versioned accession like NM_000518.5?"
+explanation = "Versioning makes an analysis reproducible because records change over time."
+options = [
+  { text = "Records are revised, and the version pins exactly what you used", correct = true },
+  { text = "The version number is the organism's taxonomy ID" },
+  { text = "Bare accessions are invalid and rejected by databases" },
+  { text = "The version encodes the sequence length" },
+]
+
+[[lessons.quiz]]
+prompt = "A prefix like NP_ on an accession tells you it is a:"
+explanation = "NP_ denotes a RefSeq protein; NM_ a RefSeq transcript, for example."
+options = [
+  { text = "RefSeq protein record", correct = true },
+  { text = "PDB structure" },
+  { text = "Raw FASTQ read" },
+  { text = "Gene Ontology term" },
+]
+
+[[lessons.quiz]]
+prompt = "The 'identifier mapping' problem refers to:"
+explanation = "The same entity has distinct accessions per database, which must be reconciled to integrate data."
+options = [
+  { text = "one molecule appearing under different IDs across databases", correct = true },
+  { text = "two molecules accidentally sharing one accession" },
+  { text = "converting DNA letters to RNA letters" },
+  { text = "renaming a file from FASTA to GenBank" },
+]
+
+[[lessons]]
+title = "FASTA and GenBank file formats"
+type = "text"
+duration = "12 min"
+body = "06-fasta-and-genbank-file-formats.md"
+
+[[lessons]]
+title = "Quiz: FASTA and GenBank file formats"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a FASTA record contain?"
+explanation = "FASTA is just a header and the residues; it carries no annotation."
+options = [
+  { text = "A '>' header line plus the sequence in one-letter codes", correct = true },
+  { text = "A full features table with gene coordinates" },
+  { text = "Per-base quality scores for each residue" },
+  { text = "Atomic 3D coordinates" },
+]
+
+[[lessons.quiz]]
+prompt = "Which part of a GenBank flat file lets a browser draw a gene model?"
+explanation = "The FEATURES table annotates genes, CDS and exons with coordinates."
+options = [
+  { text = "The FEATURES table with feature coordinates and qualifiers", correct = true },
+  { text = "The LOCUS line only" },
+  { text = "The ORIGIN sequence block alone" },
+  { text = "The DEFINITION free text" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with FASTA, what does FASTQ add?"
+explanation = "FASTQ extends FASTA with a quality string for each base, used for raw reads."
+options = [
+  { text = "Per-base Phred quality scores", correct = true },
+  { text = "3D atomic coordinates" },
+  { text = "Gene Ontology annotations" },
+  { text = "Foreign-key references" },
+]
+
+[[lessons]]
+title = "Searching and retrieving records"
+type = "text"
+duration = "11 min"
+body = "08-searching-and-retrieving-records.md"
+
+[[lessons]]
+title = "Quiz: Searching and retrieving records"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a BLAST result, a smaller E-value means:"
+explanation = "The E-value is the number of equally good hits expected by chance; smaller is more significant."
+options = [
+  { text = "the match is more statistically significant", correct = true },
+  { text = "the match is less significant" },
+  { text = "the sequences are unrelated" },
+  { text = "the alignment is longer but weaker" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool finds records by sequence content rather than metadata?"
+explanation = "BLAST ranks database hits by local alignment to a query sequence."
+options = [
+  { text = "BLAST", correct = true },
+  { text = "Entrez field search" },
+  { text = "A GenBank text query" },
+  { text = "ORDER BY in SQL" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of field tags like [Organism] in an Entrez query?"
+explanation = "Field tags scope each term so Boolean queries return precise hit lists."
+options = [
+  { text = "To restrict a term to a specific record field, narrowing hits", correct = true },
+  { text = "To compress the downloaded file" },
+  { text = "To convert the sequence to protein" },
+  { text = "To assign a new accession" },
+]
+
+[[lessons]]
+title = "From clicks to reproducible workflows"
+type = "text"
+duration = "10 min"
+body = "10-from-clicks-to-reproducible-workflows.md"
+
+[[lessons]]
+title = "Quiz: From clicks to reproducible workflows"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are NCBI E-utilities preferred over manual web downloads for analysis?"
+explanation = "Scripted endpoints (esearch/efetch/elink) let a pipeline rerun exactly."
+options = [
+  { text = "They make retrieval scripted, recorded and reproducible", correct = true },
+  { text = "They return data no web page can show" },
+  { text = "They avoid the need to cite accessions" },
+  { text = "They delete old database releases" },
+]
+
+[[lessons.quiz]]
+prompt = "Which habit most improves reproducibility of a retrieval step?"
+explanation = "Pinning versions, releases and queries lets others reproduce the fetch."
+options = [
+  { text = "Recording the database release and exact query string used", correct = true },
+  { text = "Renaming files to remove version numbers" },
+  { text = "Querying only through the mouse" },
+  { text = "Deleting the raw downloads after analysis" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does scanning flat files become a problem as datasets grow?"
+explanation = "Naive scans scale linearly, motivating indexed databases."
+options = [
+  { text = "A linear scan costs O(n), growing with the number of records", correct = true },
+  { text = "Flat files cannot exceed one megabyte" },
+  { text = "FASTA cannot store more than one sequence" },
+  { text = "Text files are encrypted by default" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which three databases form the INSDC?"
+explanation = "The INSDC partners are GenBank (NCBI), the ENA (EMBL-EBI) and the DDBJ."
+options = [
+  { text = "GenBank, ENA and DDBJ", correct = true },
+  { text = "NCBI, UniProt and the PDB" },
+  { text = "RefSeq, Pfam and GO" },
+  { text = "BLAST, Entrez and BioMart" },
+]
+
+[[lessons.quiz]]
+prompt = "Which resource is the reference for protein sequence and function?"
+explanation = "UniProt is the central protein knowledgebase (Swiss-Prot + TrEMBL)."
+options = [
+  { text = "UniProt", correct = true },
+  { text = "GenBank" },
+  { text = "The PDB" },
+  { text = "PubMed" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the '>' line in a FASTA file hold?"
+explanation = "The header line names the sequence and describes it; residues follow."
+options = [
+  { text = "The identifier and a free-text description", correct = true },
+  { text = "Per-base quality scores" },
+  { text = "Atomic coordinates" },
+  { text = "A foreign key to another table" },
+]
+
+[[lessons.quiz]]
+prompt = "Citing NM_000518.5 rather than NM_000518 mainly improves:"
+explanation = "The version suffix records exactly which revision an analysis used."
+options = [
+  { text = "reproducibility, by pinning the exact revision", correct = true },
+  { text = "download speed" },
+  { text = "the organism classification" },
+  { text = "the file format" },
+]
+
+[[lessons.quiz]]
+prompt = "A very small BLAST E-value indicates a hit that is:"
+explanation = "The E-value is the expected number of such hits by chance; smaller is better."
+options = [
+  { text = "highly significant (unlikely by chance)", correct = true },
+  { text = "likely a chance match" },
+  { text = "from an unrelated organism" },
+  { text = "too short to score" },
+]
+
+[[lessons.quiz]]
+prompt = "The main reason to script retrieval with E-utilities or Biopython is to make it:"
+explanation = "Scripted, recorded retrieval replaces unrepeatable manual downloads."
+options = [
+  { text = "reproducible and scalable", correct = true },
+  { text = "impossible to cite" },
+  { text = "slower but prettier" },
+  { text = "invisible to other databases" },
+]

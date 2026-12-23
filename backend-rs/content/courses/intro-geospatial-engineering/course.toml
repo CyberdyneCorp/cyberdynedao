@@ -1,0 +1,487 @@
+title = "Introduction to Geospatial Engineering"
+description = "An orientation to geospatial engineering: what it is, the platforms it builds (Google Earth, ArcGIS, QGIS, Cesium, Planet), the data sources (satellites, drones, GNSS), coordinate systems and open standards (OGC, STAC, GeoTIFF), and the modern GeoAI-driven, cloud-native industry - with real examples and a diagram in every lesson."
+level = "Beginner"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is geospatial engineering, fundamentally?"
+explanation = "It is about location data end to end - capture, model, analyze, decide - not any single product."
+options = [
+  { text = "A single mapping app you install on a phone" },
+  { text = "A job title for someone who only draws paper maps" },
+  { text = "The practice of capturing, modeling and reasoning about where things are on Earth, and turning that into maps, analysis and decisions", correct = true },
+  { text = "A programming language for automation" },
+]
+
+[[lessons.quiz]]
+prompt = "How is each content lesson in this course structured?"
+explanation = "Explain, show an example, draw the diagram, then check knowledge."
+options = [
+  { text = "A long video with no text" },
+  { text = "A direct explanation, a concrete example, and a mermaid diagram, followed by a short quiz", correct = true },
+  { text = "Only multiple-choice questions" },
+  { text = "A single unrelated code file" },
+]
+
+[[lessons]]
+title = "What is geospatial engineering"
+type = "text"
+duration = "9 min"
+body = "02-what-is-geospatial-engineering.md"
+
+[[lessons]]
+title = "Quiz: What is geospatial engineering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which best describes geospatial engineering?"
+explanation = "Its strength is the combination of several location-focused fields."
+options = [
+  { text = "A single discipline about drawing maps by hand" },
+  { text = "A blend of geodesy, surveying, remote sensing, cartography, GIS and software engineering, all focused on location", correct = true },
+  { text = "Only the study of satellites" },
+  { text = "A branch of accounting" },
+]
+
+[[lessons.quiz]]
+prompt = "What does geodesy study?"
+explanation = "Geodesy underpins every coordinate: it defines what we measure position relative to."
+options = [
+  { text = "The design of map symbols and colors" },
+  { text = "The programming of GIS software" },
+  { text = "The Earth's exact size and shape and the reference frames we measure position against", correct = true },
+  { text = "The marketing of mapping products" },
+]
+
+[[lessons.quiz]]
+prompt = "In the GeoJSON example, what makes a 'feature' more than just a point?"
+explanation = "A place is a location plus what is true at that location."
+options = [
+  { text = "It has a color" },
+  { text = "It pairs a geometry (the location) with properties (attributes like name and population)", correct = true },
+  { text = "It must be a satellite image" },
+  { text = "It has to be three-dimensional" },
+]
+
+[[lessons]]
+title = "The geospatial data ecosystem"
+type = "text"
+duration = "10 min"
+body = "04-the-geospatial-data-ecosystem.md"
+
+[[lessons]]
+title = "Quiz: The geospatial data ecosystem"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What do GNSS receivers (GPS, Galileo, GLONASS, BeiDou) provide?"
+explanation = "GNSS is about positioning - telling a receiver where it is."
+options = [
+  { text = "High-resolution color imagery" },
+  { text = "A 3D laser scan of a building" },
+  { text = "A device's own position on the Earth", correct = true },
+  { text = "Weather forecasts" },
+]
+
+[[lessons.quiz]]
+prompt = "You need centimeter-level detail over a single construction site, on demand. Which source fits best?"
+explanation = "Drones fly low for very high resolution over small areas on demand."
+options = [
+  { text = "A 30 m Landsat scene" },
+  { text = "A drone (UAV) survey", correct = true },
+  { text = "A global weather satellite" },
+  { text = "A GNSS receiver alone" },
+]
+
+[[lessons.quiz]]
+prompt = "What key trade-off shapes the choice of geospatial data source?"
+explanation = "Resolution, coverage and revisit trade off against each other."
+options = [
+  { text = "Color versus black and white only" },
+  { text = "You rarely get high resolution, wide coverage and frequent updates all at once - you match sources to the question", correct = true },
+  { text = "All sources are identical, so it never matters" },
+  { text = "Only price matters, never resolution" },
+]
+
+[[lessons]]
+title = "Platforms and the market"
+type = "text"
+duration = "10 min"
+body = "06-platforms-and-the-market.md"
+
+[[lessons]]
+title = "Quiz: Platforms and the market"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which is the leading free and open-source desktop GIS?"
+explanation = "QGIS is the open-source desktop GIS; ArcGIS is the dominant commercial one."
+options = [
+  { text = "ArcGIS" },
+  { text = "QGIS", correct = true },
+  { text = "Google Earth" },
+  { text = "Maxar" },
+]
+
+[[lessons.quiz]]
+prompt = "What is Cesium best known for?"
+explanation = "Cesium plus 3D Tiles is a common foundation for web 3D and digital twins."
+options = [
+  { text = "Selling sub-meter satellite imagery" },
+  { text = "An open-source 3D globe engine that streams massive terrain and city models via the 3D Tiles standard", correct = true },
+  { text = "A GNSS receiver brand" },
+  { text = "A weather forecasting service" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Google Earth Engine let you do?"
+explanation = "Earth Engine brings planetary-scale compute to the imagery archive."
+options = [
+  { text = "Only view Street View panoramas" },
+  { text = "Analyze petabytes of satellite imagery with cloud compute, without downloading the data", correct = true },
+  { text = "Fly drones remotely" },
+  { text = "Replace all GIS desktop software for cartography" },
+]
+
+[[lessons]]
+title = "Coordinates, maps and the shape of the Earth"
+type = "text"
+duration = "11 min"
+body = "08-coordinates-maps-and-the-shape-of-the-earth.md"
+
+[[lessons]]
+title = "Quiz: Coordinates, maps and the shape of the Earth"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an EPSG code such as EPSG:4326 identify?"
+explanation = "EPSG codes name a CRS exactly; 4326 is lat/lon on WGS84."
+options = [
+  { text = "A satellite model" },
+  { text = "A specific coordinate reference system (here, WGS84 latitude and longitude)", correct = true },
+  { text = "A file format for imagery" },
+  { text = "A drone flight plan" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does every flat map projection distort something?"
+explanation = "Flattening a curved surface forces a trade-off; no projection preserves everything."
+options = [
+  { text = "Because screens are low resolution" },
+  { text = "You cannot flatten a curved Earth onto a plane without distorting area, shape, distance or direction", correct = true },
+  { text = "Because coordinates are always wrong" },
+  { text = "Because GPS is inaccurate" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a good reason to use UTM instead of Web Mercator?"
+explanation = "Web Mercator is convenient for web tiles but badly distorts area; UTM is meter-accurate per zone."
+options = [
+  { text = "UTM works only in the browser" },
+  { text = "UTM gives meter-based coordinates with low distortion, which is better for measurement and engineering", correct = true },
+  { text = "Web Mercator cannot show any map" },
+  { text = "UTM has no zones and covers the globe in one piece" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the geoid represent?"
+explanation = "Ellipsoid = smooth model; geoid = real gravity surface for heights."
+options = [
+  { text = "A smooth mathematical ellipsoid" },
+  { text = "The true, lumpy equal-gravity surface (mean sea level) that elevations are measured against", correct = true },
+  { text = "The path of a GPS satellite" },
+  { text = "A projection for web maps" },
+]
+
+[[lessons]]
+title = "The geospatial data lifecycle"
+type = "text"
+duration = "10 min"
+body = "10-the-geospatial-data-lifecycle.md"
+
+[[lessons]]
+title = "Quiz: The geospatial data lifecycle"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is 'georeferencing' in the pre-processing stage?"
+explanation = "Georeferencing anchors data to a coordinate system so layers align."
+options = [
+  { text = "Compressing the file to save space" },
+  { text = "Giving pixels or features real-world coordinates so they line up with the Earth", correct = true },
+  { text = "Deleting cloudy images" },
+  { text = "Printing the map" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is 'fitness for purpose' important in the lifecycle?"
+explanation = "The right resolution and accuracy depend on the decision you are supporting."
+options = [
+  { text = "All data is equally good for every task" },
+  { text = "Data must match the question - 3 m imagery suits regional land cover but not precise property boundaries", correct = true },
+  { text = "Higher resolution is always required" },
+  { text = "It only matters for visualization" },
+]
+
+[[lessons.quiz]]
+prompt = "In the PostGIS example, what does ST_DWithin(s.geom, f.geom, 500) do?"
+explanation = "ST_DWithin is a spatial proximity test - here, schools near flood zones."
+options = [
+  { text = "Deletes rows within 500 meters" },
+  { text = "Selects features whose geometries are within 500 meters of each other", correct = true },
+  { text = "Reprojects the data to EPSG:500" },
+  { text = "Counts the total number of schools only" },
+]
+
+[[lessons]]
+title = "Vector and raster data models"
+type = "text"
+duration = "10 min"
+body = "12-vector-and-raster-data-models.md"
+
+[[lessons]]
+title = "Quiz: Vector and raster data models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which data is best represented as vector?"
+explanation = "Vector = discrete geometries with attributes; raster = continuous grids."
+options = [
+  { text = "Continuous surface temperature across a region" },
+  { text = "Discrete features with sharp boundaries, like roads, buildings and administrative areas", correct = true },
+  { text = "A satellite image's pixel grid" },
+  { text = "Elevation sampled everywhere" },
+]
+
+[[lessons.quiz]]
+prompt = "What is raster data?"
+explanation = "Rasters suit continuous phenomena; imagery and terrain are rasters."
+options = [
+  { text = "A table of points, lines and polygons" },
+  { text = "A grid of cells (pixels), each holding a value such as elevation, temperature or a color band", correct = true },
+  { text = "A list of EPSG codes" },
+  { text = "A 3D city model only" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the NDVI index measure, using (NIR - RED) / (NIR + RED)?"
+explanation = "NDVI is a classic per-pixel raster index combining the near-infrared and red bands."
+options = [
+  { text = "The altitude of a satellite" },
+  { text = "Vegetation health - values near +1 mean dense healthy vegetation, near 0 bare soil, below 0 water", correct = true },
+  { text = "The map projection in use" },
+  { text = "The number of vector features" },
+]
+
+[[lessons]]
+title = "Open standards and interoperability"
+type = "text"
+duration = "10 min"
+body = "14-open-standards-and-interoperability.md"
+
+[[lessons]]
+title = "Quiz: Open standards and interoperability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between OGC WMS and WFS?"
+explanation = "WMS gives you a picture of the map; WFS gives you the data behind it."
+options = [
+  { text = "They are identical" },
+  { text = "WMS serves rendered map images (pictures); WFS serves the actual vector features with geometry and attributes", correct = true },
+  { text = "WMS is for vectors and WFS is for images" },
+  { text = "Both only serve 3D models" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Cloud-Optimized GeoTIFF (COG) enable?"
+explanation = "COG is the cloud-native form of GeoTIFF built for partial HTTP reads."
+options = [
+  { text = "Storing only vector points" },
+  { text = "Reading just the needed portion of a huge raster over HTTP, without downloading the whole file", correct = true },
+  { text = "Removing all georeferencing" },
+  { text = "Encrypting the imagery" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem does STAC solve?"
+explanation = "STAC is a catalog standard: it makes petabytes of imagery discoverable."
+options = [
+  { text = "Rendering 3D city models" },
+  { text = "Describing and finding imagery - a simple JSON model that makes satellite archives searchable by location and time", correct = true },
+  { text = "Compressing GeoJSON files" },
+  { text = "Flying drones autonomously" },
+]
+
+[[lessons]]
+title = "The modern geospatial engineer"
+type = "text"
+duration = "11 min"
+body = "16-the-modern-geospatial-engineer.md"
+
+[[lessons]]
+title = "Quiz: The modern geospatial engineer"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is 'semantic segmentation' in GeoAI?"
+explanation = "Segmentation classifies imagery pixel by pixel, typically with CNNs or vision transformers."
+options = [
+  { text = "Compressing a GeoTIFF" },
+  { text = "Labeling every pixel of imagery (building, road, water, crop) with a neural network", correct = true },
+  { text = "Choosing a map projection" },
+  { text = "Serving map tiles over WMTS" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are geospatial foundation models (such as Prithvi or Clay) useful?"
+explanation = "Foundation models transfer general learning, reducing the labeled data a specific task needs."
+options = [
+  { text = "They remove the need for any coordinates" },
+  { text = "Pre-trained on huge satellite archives, they can be fine-tuned for a task with far less labeled data", correct = true },
+  { text = "They only work on vector data" },
+  { text = "They replace the need for cloud compute" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a digital twin in the geospatial context?"
+explanation = "Digital twins, streamed via 3D Tiles and Cesium, combine models with live data."
+options = [
+  { text = "A backup copy of a shapefile" },
+  { text = "A living 3D model of a city or asset that fuses geospatial models with live sensor data for simulation and planning", correct = true },
+  { text = "A second GPS satellite" },
+  { text = "A duplicate map projection" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do modern platforms bring compute to the data (Earth Engine, Planetary Computer)?"
+explanation = "Petabyte-scale imagery makes downloading impractical; the compute goes to the data."
+options = [
+  { text = "To make maps prettier" },
+  { text = "Satellite archives are too big to download, so analysis runs in the cloud next to the data", correct = true },
+  { text = "Because desktop GIS is illegal" },
+  { text = "To avoid using any standards" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "In one sentence, what is geospatial engineering?"
+explanation = "It blends geodesy, surveying, remote sensing, GIS and software around location."
+options = [
+  { text = "A single mapping app" },
+  { text = "The disciplined combination of measuring, observing, modeling and analyzing location to turn where-questions into maps, analysis and decisions", correct = true },
+  { text = "Only the study of GPS satellites" },
+  { text = "A cloud billing service" },
+]
+
+[[lessons.quiz]]
+prompt = "Which source gives a device its own position on Earth?"
+explanation = "GNSS is about positioning the receiver itself."
+options = [
+  { text = "A GeoTIFF file" },
+  { text = "GNSS (GPS, Galileo, GLONASS, BeiDou)", correct = true },
+  { text = "A WMS server" },
+  { text = "A digital twin" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is the leading free and open-source desktop GIS?"
+explanation = "QGIS is open-source; ArcGIS is the dominant commercial GIS."
+options = [
+  { text = "ArcGIS" },
+  { text = "QGIS", correct = true },
+  { text = "Cesium" },
+  { text = "Planet" },
+]
+
+[[lessons.quiz]]
+prompt = "Coordinates are meaningless without which piece of information?"
+explanation = "Always know whether numbers are degrees or meters and which CRS they use before combining them."
+options = [
+  { text = "The file size" },
+  { text = "Their coordinate reference system (CRS) - the datum, units and projection, named by an EPSG code", correct = true },
+  { text = "The color of the map" },
+  { text = "The name of the drone pilot" },
+]
+
+[[lessons.quiz]]
+prompt = "What does EPSG:4326 refer to?"
+explanation = "EPSG:4326 is geographic lat/lon on the WGS84 datum."
+options = [
+  { text = "Web Mercator tiles" },
+  { text = "WGS84 latitude and longitude", correct = true },
+  { text = "A UTM zone in meters" },
+  { text = "A satellite mission" },
+]
+
+[[lessons.quiz]]
+prompt = "When should you choose the vector data model over raster?"
+explanation = "Discrete objects -> vector; continuous fields sampled everywhere -> raster."
+options = [
+  { text = "For continuous fields like temperature" },
+  { text = "For discrete features with sharp boundaries, such as roads, buildings and parcels", correct = true },
+  { text = "For every satellite image" },
+  { text = "Never - raster always wins" },
+]
+
+[[lessons.quiz]]
+prompt = "What does STAC (SpatioTemporal Asset Catalog) standardize?"
+explanation = "STAC is a JSON catalog standard for discovering imagery."
+options = [
+  { text = "The design of map legends" },
+  { text = "Describing and finding imagery, making satellite archives searchable by location and time", correct = true },
+  { text = "The wiring of GNSS receivers" },
+  { text = "The pixels inside a GeoTIFF" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between OGC WMS and WFS?"
+explanation = "WMS = a picture of the map; WFS = the underlying vector data."
+options = [
+  { text = "Nothing" },
+  { text = "WMS serves rendered map images; WFS serves the actual vector features with geometry and attributes", correct = true },
+  { text = "WMS is a file format, WFS is a satellite" },
+  { text = "Both serve only 3D tiles" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the NDVI index used for?"
+explanation = "NDVI = (NIR - RED) / (NIR + RED); high values indicate dense healthy vegetation."
+options = [
+  { text = "Measuring vegetation health per pixel from the NIR and red bands", correct = true },
+  { text = "Naming coordinate systems" },
+  { text = "Compressing vector files" },
+  { text = "Scheduling drone flights" },
+]
+
+[[lessons.quiz]]
+prompt = "What defines the modern, GeoAI-era geospatial engineer?"
+explanation = "Fundamentals still matter, but they are now applied with GeoAI, cloud compute and digital twins at planetary scale."
+options = [
+  { text = "Only drawing paper maps by hand" },
+  { text = "Applying the fundamentals with machine learning, cloud-scale compute and 3D digital twins - segmentation, change detection, foundation models, and STAC-driven pipelines", correct = true },
+  { text = "Avoiding all standards and cloud tools" },
+  { text = "Working only offline on a single laptop" },
+]

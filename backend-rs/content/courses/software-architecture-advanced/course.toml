@@ -1,0 +1,314 @@
+title = "Software Architecture — Advanced"
+description = "Architect for change at scale: Hexagonal (Ports & Adapters) and Clean/Onion architecture and the dependency rule, monolith vs microservices vs modular monolith and service boundaries, event-driven architecture with messaging, CQRS and event sourcing, documenting architecture with the C4 model, ADRs and the 4+1 view model, and recognising and refactoring away from architectural anti-patterns."
+level = "Advanced"
+
+[[lessons]]
+title = "Hexagonal architecture (Ports & Adapters)"
+type = "text"
+duration = "12 min"
+body = "00-hexagonal-architecture-ports-adapters.md"
+
+[[lessons]]
+title = "Quiz: Hexagonal architecture (Ports & Adapters)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a `port` in hexagonal architecture?"
+explanation = "A port is an interface owned by the core. An adapter is the concrete, technology-specific implementation that plugs into a port."
+options = [
+  { text = "A network socket the application listens on" },
+  { text = "A technology-agnostic interface defined by the core describing what it needs or offers", correct = true },
+  { text = "A concrete database driver" },
+  { text = "A UI component" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a driving (primary) adapter?"
+explanation = "Driving/primary adapters call into the core via inbound ports (REST controller, CLI, tests). Driven/secondary adapters (SQL, SMTP) are called by the core via outbound ports."
+options = [
+  { text = "A SQL repository the core calls out to" },
+  { text = "An SMTP email sender" },
+  { text = "A REST controller that calls into the core", correct = true },
+  { text = "A message-queue publisher used by the core" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the hexagonal dependency rule require?"
+explanation = "Dependencies point inward toward the core. Adapters depend on the core's ports; the core depends on nothing external - so you can test it with fakes and swap technologies freely."
+options = [
+  { text = "The core depends on the database and web framework" },
+  { text = "All dependencies point inward; the core depends on no external technology", correct = true },
+  { text = "Adapters must not depend on ports" },
+  { text = "Every layer depends on every other" },
+]
+
+[[lessons]]
+title = "Clean & Onion architecture"
+type = "text"
+duration = "11 min"
+body = "02-clean-onion-architecture.md"
+
+[[lessons]]
+title = "Quiz: Clean & Onion architecture"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In Clean/Onion architecture, which code is the most stable, at the centre?"
+explanation = "The innermost ring holds entities/domain - enterprise business rules, the most stable code. Frameworks, DBs, and UI are outer `details`."
+options = [
+  { text = "The web framework" },
+  { text = "The database driver" },
+  { text = "The entities / domain", correct = true },
+  { text = "The UI templates" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the dependency rule say about source-code dependencies?"
+explanation = "Source dependencies point only inward. Crossing a boundary outward-to-inward uses an interface the inner ring owns (Dependency Inversion)."
+options = [
+  { text = "They may point in any direction if documented" },
+  { text = "They point only inward; an inner ring never names an outer ring", correct = true },
+  { text = "They must point outward toward frameworks" },
+  { text = "Inner rings depend on the database directly" },
+]
+
+[[lessons.quiz]]
+prompt = "How do Hexagonal, Onion, and Clean architecture relate?"
+explanation = "All three enforce the same inward dependency rule to protect the domain; they differ in terminology (ports/adapters vs rings) and emphasis, not essence."
+options = [
+  { text = "They are unrelated and contradictory styles" },
+  { text = "They share the same dependency rule (point inward, protect the domain) and differ mainly in vocabulary and emphasis", correct = true },
+  { text = "Only Clean uses interfaces; the others forbid them" },
+  { text = "Onion requires microservices; the others forbid them" },
+]
+
+[[lessons]]
+title = "Monolith, microservices & modular monolith"
+type = "text"
+duration = "11 min"
+body = "04-monolith-microservices-modular-monolith.md"
+
+[[lessons]]
+title = "Quiz: Monolith, microservices & modular monolith"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What defines a modular monolith?"
+explanation = "A modular monolith ships as one deployable but enforces clear module boundaries (separate schemas, no reaching into internals) - much of the clarity of microservices without distributed-systems cost."
+options = [
+  { text = "Many independently deployable services, each with its own database" },
+  { text = "A single deployable with strongly enforced internal module boundaries", correct = true },
+  { text = "A monolith with no structure at all" },
+  { text = "A UI-only application" },
+]
+
+[[lessons.quiz]]
+prompt = "Service boundaries are best aligned with what?"
+explanation = "Good boundaries follow bounded contexts so each service owns a coherent slice of the business and its data. Splitting by technical layer creates chatty, coupled services."
+options = [
+  { text = "Technical layers (UI, logic, data)" },
+  { text = "Bounded contexts / business capabilities", correct = true },
+  { text = "Team seating arrangements" },
+  { text = "The number of database tables" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a `distributed monolith`?"
+explanation = "A distributed monolith has services that cannot be released independently, so you pay network and operational costs while losing the independence microservices are meant to provide."
+options = [
+  { text = "A monolith deployed to many regions for resilience" },
+  { text = "Microservices so tightly coupled they must be deployed together - the cost of distribution without the autonomy", correct = true },
+  { text = "A modular monolith with two databases" },
+  { text = "A correctly designed microservice system" },
+]
+
+[[lessons]]
+title = "Event-driven architecture, CQRS & event sourcing"
+type = "text"
+duration = "12 min"
+body = "06-event-driven-architecture-cqrs-event-sourcing.md"
+
+[[lessons]]
+title = "Quiz: Event-driven architecture, CQRS & event sourcing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between a command and an event?"
+explanation = "A command (`PlaceOrder`) is an intent that may fail; an event (`OrderPlaced`) is an immutable fact about the past, broadcast to any interested consumers."
+options = [
+  { text = "Commands are facts; events are intents" },
+  { text = "A command is an intent directed at one handler and may be rejected; an event is a past-tense fact broadcast to many", correct = true },
+  { text = "They are the same thing" },
+  { text = "Events can be rejected; commands cannot" },
+]
+
+[[lessons.quiz]]
+prompt = "What does CQRS separate?"
+explanation = "CQRS splits the command/write side (enforcing invariants) from the query/read side (denormalised views optimised for display), so each can evolve and scale independently."
+options = [
+  { text = "The UI from the database" },
+  { text = "The write model (commands) from the read model (queries)", correct = true },
+  { text = "Authentication from authorisation" },
+  { text = "Logging from monitoring" },
+]
+
+[[lessons.quiz]]
+prompt = "In event sourcing, what is the source of truth?"
+explanation = "Event sourcing stores the append-only sequence of events; current state is derived by folding (replaying) them - giving a full audit trail at the cost of eventual consistency and event versioning."
+options = [
+  { text = "A single row holding the current state" },
+  { text = "The ordered sequence of events, replayed to derive current state", correct = true },
+  { text = "A cache of the latest read model" },
+  { text = "The UI session" },
+]
+
+[[lessons]]
+title = "Documenting architecture — C4, ADRs & 4+1"
+type = "text"
+duration = "10 min"
+body = "08-documenting-architecture-c4-adrs-4-1.md"
+
+[[lessons]]
+title = "Quiz: Documenting architecture — C4, ADRs & 4+1"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the four levels of the C4 model, from highest zoom to lowest?"
+explanation = "C4 zooms from System Context (highest) to Container, then Component, then Code (often skipped in favour of UML). You draw only the levels you need."
+options = [
+  { text = "Code, Component, Container, Context" },
+  { text = "Context, Container, Component, Code", correct = true },
+  { text = "Class, Cluster, Cloud, Code" },
+  { text = "Customer, Contract, Container, Code" },
+]
+
+[[lessons.quiz]]
+prompt = "What does an Architecture Decision Record (ADR) capture?"
+explanation = "An ADR is a short, immutable, numbered record of one decision - context, decision, consequences - committed with the code so the `why` is preserved."
+options = [
+  { text = "The full source code of a module" },
+  { text = "A single significant decision: its context, the decision, and its consequences", correct = true },
+  { text = "The deployment script for the system" },
+  { text = "A list of open bugs" },
+]
+
+[[lessons.quiz]]
+prompt = "In the 4+1 view model, what is the `+1`?"
+explanation = "The `+1` is scenarios/use cases, which illustrate and validate the logical, process, development, and physical views together."
+options = [
+  { text = "The deployment view" },
+  { text = "Scenarios (use cases) that tie the four views together", correct = true },
+  { text = "An extra database view" },
+  { text = "The security view" },
+]
+
+[[lessons]]
+title = "Evolution & anti-patterns"
+type = "text"
+duration = "11 min"
+body = "10-evolution-anti-patterns.md"
+
+[[lessons]]
+title = "Quiz: Evolution & anti-patterns"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What characterises a `Big Ball of Mud`?"
+explanation = "A Big Ball of Mud is the lack of deliberate structure: tangled, pervasive coupling where any change can break anything - usually the product of time pressure and no architectural care."
+options = [
+  { text = "Excessive use of design patterns" },
+  { text = "No discernible structure and pervasive coupling, so every change is risky", correct = true },
+  { text = "Too many small, well-separated modules" },
+  { text = "A strict layered architecture" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a `fitness function` in architecture?"
+explanation = "A fitness function automates an architectural rule (e.g. `domain must not import infrastructure`) so a violation fails CI instead of decaying silently."
+options = [
+  { text = "A function that benchmarks CPU speed once at startup" },
+  { text = "An automated test that verifies an architectural characteristic holds, failing the build if violated", correct = true },
+  { text = "A UI animation helper" },
+  { text = "A database stored procedure" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Strangler Fig pattern describe?"
+explanation = "Strangler Fig migrates incrementally: route traffic to new components piece by piece behind a facade, shrinking the legacy system until it can be deleted safely."
+options = [
+  { text = "Rewriting the whole system at once" },
+  { text = "Growing a new structure around the old and redirecting capability by capability until the old is removed", correct = true },
+  { text = "Deleting all tests to move faster" },
+  { text = "Merging all microservices into one" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In hexagonal architecture, which direction do all dependencies point?"
+explanation = "All dependencies point inward toward the core; adapters depend on the core's ports, never the reverse, keeping the core technology-agnostic and testable."
+options = [
+  { text = "Outward, toward the database and frameworks" },
+  { text = "Inward, toward the application core", correct = true },
+  { text = "In both directions equally" },
+  { text = "Toward whichever adapter is fastest" },
+]
+
+[[lessons.quiz]]
+prompt = "What do Hexagonal, Clean, and Onion architecture have in common?"
+explanation = "They are the same discipline in different vocabulary: dependencies point inward and the domain is isolated from frameworks and infrastructure."
+options = [
+  { text = "They all require microservices" },
+  { text = "They enforce the same inward dependency rule to protect the domain", correct = true },
+  { text = "They forbid the use of interfaces" },
+  { text = "They put the database at the centre" },
+]
+
+[[lessons.quiz]]
+prompt = "Why start a new system as a modular monolith rather than microservices?"
+explanation = "A modular monolith avoids distributed-systems complexity up front while keeping boundaries strong enough to extract a service later when independent scaling or deployment is genuinely needed."
+options = [
+  { text = "Because microservices cannot use a database" },
+  { text = "It keeps operational simplicity while preserving clean boundaries you can later extract into services when a real need appears", correct = true },
+  { text = "Because monoliths cannot have modules" },
+  { text = "Because microservices are always slower" },
+]
+
+[[lessons.quiz]]
+prompt = "In CQRS, what is the role of a projector?"
+explanation = "After the write model emits events, a projector updates one or more denormalised read models shaped for their queries - decoupling reads from writes."
+options = [
+  { text = "It validates incoming commands" },
+  { text = "It updates read models from events emitted by the write side", correct = true },
+  { text = "It encrypts the database" },
+  { text = "It routes HTTP requests" },
+]
+
+[[lessons.quiz]]
+prompt = "Which C4 diagram is the highest-level view, suitable for any stakeholder?"
+explanation = "The System Context diagram shows the system, its users, and external systems at the highest zoom - the right starting point for non-technical readers."
+options = [
+  { text = "Code diagram" },
+  { text = "Component diagram" },
+  { text = "System Context diagram", correct = true },
+  { text = "Container diagram" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you best recover from a Big Ball of Mud?"
+explanation = "You evolve out of a mud ball with small, enforced steps: create a seam, add a fitness function so it cannot be re-crossed, and migrate incrementally (e.g. Strangler Fig)."
+options = [
+  { text = "Rewrite everything from scratch in one release" },
+  { text = "Establish a boundary, guard it with a fitness function, and strangle the worst parts incrementally", correct = true },
+  { text = "Add more global variables to simplify access" },
+  { text = "Delete the tests so changes are faster" },
+]

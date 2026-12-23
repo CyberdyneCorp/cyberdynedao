@@ -1,0 +1,345 @@
+title = "C# — Basics"
+description = "Start writing C#: what C# and .NET are, variables and types, control flow and pattern matching, the everyday collections, methods, classes and objects, and handling errors — the language fundamentals every .NET developer builds on."
+level = "Beginner"
+
+[[lessons]]
+title = "What is C# and .NET?"
+type = "text"
+duration = "8 min"
+body = "00-what-is-c-and-net.md"
+
+[[lessons]]
+title = "Quiz: What is C# and .NET?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Common Language Runtime (CLR) do with the intermediate language (IL) that C# compiles to?"
+explanation = "The CLR just-in-time compiles the IL and runs it, while a garbage collector manages memory for you."
+options = [
+  { text = "It stores the IL permanently and never executes it" },
+  { text = "It just-in-time compiles the IL and runs it, with a garbage collector managing memory", correct = true },
+  { text = "It translates the IL into Python so .NET can run it" },
+  { text = "It uploads the IL to Microsoft servers for remote execution" },
+]
+
+[[lessons.quiz]]
+prompt = "Which dotnet CLI command scaffolds a new console application named MyApp?"
+explanation = "dotnet new console -n MyApp scaffolds a new console app, while dotnet run builds and runs it."
+options = [
+  { text = "dotnet build MyApp" },
+  { text = "dotnet run MyApp" },
+  { text = "dotnet new console -n MyApp", correct = true },
+  { text = "dotnet publish -c MyApp" },
+]
+
+[[lessons.quiz]]
+prompt = "In modern C# with top-level statements, what is true about a single Console.WriteLine line in a file?"
+explanation = "Top-level statements let a file be the program; that single line is a complete program because the compiler generates the boilerplate."
+options = [
+  { text = "It is a complete program because the compiler generates the boilerplate", correct = true },
+  { text = "It must still be wrapped in a namespace and a Main method" },
+  { text = "It will not compile without an explicit class Program" },
+  { text = "It only works inside a static void Main method" },
+]
+
+[[lessons]]
+title = "Variables & types"
+type = "text"
+duration = "11 min"
+body = "02-variables-types.md"
+
+[[lessons]]
+title = "Quiz: Variables & types"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which type does the lesson recommend for currency because it is exact and avoids rounding error?"
+explanation = "decimal is described as exact with no rounding error, making it the choice for money."
+options = [
+  { text = "double" },
+  { text = "float" },
+  { text = "decimal", correct = true },
+  { text = "int" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between value types and reference types as described?"
+explanation = "A value type variable holds the data, while a reference type variable holds a reference to data on the heap."
+options = [
+  { text = "Value types hold the data directly while reference types hold a reference to data on the heap", correct = true },
+  { text = "Value types live on the heap and reference types live on the stack only" },
+  { text = "Reference types copy their full data on assignment while value types copy a pointer" },
+  { text = "There is no difference; both behave identically when assigned" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the null-coalescing operator ?? do in the expression maybe ?? 0?"
+explanation = "The ?? operator supplies a default value when the left operand is null."
+options = [
+  { text = "It throws an exception when maybe is null" },
+  { text = "It supplies a default value of 0 when maybe is null", correct = true },
+  { text = "It forces maybe to always be null" },
+  { text = "It converts maybe into a reference type" },
+]
+
+[[lessons]]
+title = "Control flow & pattern matching"
+type = "text"
+duration = "11 min"
+body = "04-control-flow-pattern-matching.md"
+
+[[lessons]]
+title = "Quiz: Control flow & pattern matching"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is described as the default case in a switch expression?"
+explanation = "In a switch expression the underscore _ is the default that makes it exhaustive."
+options = [
+  { text = "The default keyword" },
+  { text = "The else branch" },
+  { text = "The underscore _", correct = true },
+  { text = "The null pattern" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the is keyword let you do in pattern matching?"
+explanation = "is tests a value and can bind it to a new variable in one step, such as obj is string s."
+options = [
+  { text = "Test a value and bind it to a new variable in one step", correct = true },
+  { text = "Convert any type into a string automatically" },
+  { text = "Loop over a collection until a condition is met" },
+  { text = "Catch an exception thrown by the value" },
+]
+
+[[lessons.quiz]]
+prompt = "In a loop, what is the difference between break and continue?"
+explanation = "break leaves a loop immediately, while continue skips to the next iteration."
+options = [
+  { text = "break skips to the next iteration while continue exits the loop" },
+  { text = "break leaves the loop immediately while continue skips to the next iteration", correct = true },
+  { text = "Both immediately exit the loop" },
+  { text = "Both skip only the current statement but keep iterating normally" },
+]
+
+[[lessons]]
+title = "Collections: arrays, lists & dictionaries"
+type = "text"
+duration = "11 min"
+body = "06-collections-arrays-lists-dictionaries.md"
+
+[[lessons]]
+title = "Quiz: Collections: arrays, lists & dictionaries"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to the lesson, which collection should you pick for a fixed-size structure with fast index access?"
+explanation = "An array such as int[] is the choice for fixed-size, fast index access."
+options = [
+  { text = "List<T>" },
+  { text = "Dictionary<K,V>" },
+  { text = "int[]", correct = true },
+  { text = "HashSet<T>" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use Dictionary.TryGetValue instead of indexing for a key that may be missing?"
+explanation = "TryGetValue is described as a safe lookup that does not throw when the key is missing."
+options = [
+  { text = "It is a safe lookup that does not throw when the key is absent", correct = true },
+  { text = "It automatically adds the missing key with a default value" },
+  { text = "It sorts the dictionary before returning" },
+  { text = "It is the only way to read any value from a dictionary" },
+]
+
+[[lessons.quiz]]
+prompt = "Which collection does the lesson recommend for an ordered, resizable sequence?"
+explanation = "List<T> is the everyday ordered, resizable list."
+options = [
+  { text = "int[]" },
+  { text = "List<T>", correct = true },
+  { text = "Queue<T>" },
+  { text = "Dictionary<K,V>" },
+]
+
+[[lessons]]
+title = "Methods"
+type = "text"
+duration = "10 min"
+body = "08-methods.md"
+
+[[lessons]]
+title = "Quiz: Methods"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What return type does a method use when it returns nothing?"
+explanation = "A method that returns nothing uses the void return type."
+options = [
+  { text = "null" },
+  { text = "void", correct = true },
+  { text = "empty" },
+  { text = "object" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the params keyword allow a method to accept?"
+explanation = "params lets a method accept a variable number of arguments collected into an array."
+options = [
+  { text = "A variable number of arguments", correct = true },
+  { text = "Only named arguments" },
+  { text = "A reference to the caller's variable" },
+  { text = "A default value for every parameter" },
+]
+
+[[lessons.quiz]]
+prompt = "How do ref and out differ as described in the lesson?"
+explanation = "ref lets a method modify the caller's variable, while out is used to return extra values such as in the Try pattern."
+options = [
+  { text = "ref passes arguments by value while out copies them" },
+  { text = "ref lets a method modify the caller's variable while out returns extra values", correct = true },
+  { text = "Both prevent the method from changing any argument" },
+  { text = "out modifies the caller's variable while ref only reads it" },
+]
+
+[[lessons]]
+title = "Classes & objects"
+type = "text"
+duration = "12 min"
+body = "10-classes-objects.md"
+
+[[lessons]]
+title = "Quiz: Classes & objects"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does marking a base-class method virtual allow a subclass to do?"
+explanation = "A virtual method can be overridden by a subclass, which is polymorphism."
+options = [
+  { text = "Hide the method from all callers" },
+  { text = "override it, enabling polymorphism", correct = true },
+  { text = "Prevent the method from being inherited" },
+  { text = "Call the method without an instance" },
+]
+
+[[lessons.quiz]]
+prompt = "What is true about an abstract class according to the lesson?"
+explanation = "An abstract class cannot be instantiated and may leave members for subclasses to implement."
+options = [
+  { text = "It can be instantiated directly with new" },
+  { text = "It cannot be instantiated and may leave members for subclasses to implement", correct = true },
+  { text = "It can only contain fully implemented methods" },
+  { text = "It is the same thing as an interface in every way" },
+]
+
+[[lessons.quiz]]
+prompt = "Which OOP pillar is described as properties guarding fields?"
+explanation = "Encapsulation is when properties guard the underlying fields."
+options = [
+  { text = "Inheritance" },
+  { text = "Polymorphism" },
+  { text = "Encapsulation", correct = true },
+  { text = "Abstraction" },
+]
+
+[[lessons]]
+title = "Exception handling"
+type = "text"
+duration = "9 min"
+body = "12-exception-handling.md"
+
+[[lessons]]
+title = "Quiz: Exception handling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the finally block do in a try/catch/finally statement?"
+explanation = "The finally block always runs, so cleanup goes there."
+options = [
+  { text = "It runs only when no exception is thrown" },
+  { text = "It always runs, making it the place for cleanup", correct = true },
+  { text = "It catches the most specific exception type" },
+  { text = "It re-throws the exception automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the lesson prefer throw; over throw ex; when re-throwing?"
+explanation = "throw; with no argument rethrows while keeping the original stack trace, whereas throw ex; would reset it."
+options = [
+  { text = "throw; preserves the original stack trace while throw ex; resets it", correct = true },
+  { text = "throw ex; preserves the stack trace while throw; discards it" },
+  { text = "throw; suppresses the exception entirely" },
+  { text = "There is no difference between the two" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a using declaration guarantee for a type that implements IDisposable?"
+explanation = "A using declaration disposes the resource automatically when the scope ends, even if an exception is thrown."
+options = [
+  { text = "It disposes the object automatically when the scope ends, even if an exception is thrown", correct = true },
+  { text = "It prevents the object from ever throwing an exception" },
+  { text = "It keeps the object alive for the lifetime of the application" },
+  { text = "It converts the object into a value type" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "What runs the intermediate language that C# compiles to, and manages memory for you?"
+explanation = "The CLR just-in-time compiles and runs the IL, and a garbage collector manages memory."
+options = [
+  { text = "The dotnet CLI" },
+  { text = "The Common Language Runtime with its garbage collector", correct = true },
+  { text = "The Newtonsoft serializer" },
+  { text = "The static Main method" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about types in C# is correct based on the course?"
+explanation = "decimal is exact with no rounding error, making it the right choice for currency."
+options = [
+  { text = "var means the variable has no type at all" },
+  { text = "decimal is the recommended type for money because it avoids rounding error", correct = true },
+  { text = "string is a value type that copies its data on assignment" },
+  { text = "int is a reference type stored on the heap" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pairing of a C# feature to its purpose is correct?"
+explanation = "The underscore _ is the default branch in a switch expression, making it exhaustive."
+options = [
+  { text = "params is used to define a compile-time constant" },
+  { text = "The switch expression underscore _ is the default branch", correct = true },
+  { text = "virtual prevents a method from being overridden" },
+  { text = "TryGetValue throws when the key is missing" },
+]
+
+[[lessons.quiz]]
+prompt = "Which choice correctly describes a collection from the course?"
+explanation = "A Dictionary maps keys to values for fast look-ups by key."
+options = [
+  { text = "Dictionary<K,V> is for key to value lookups", correct = true },
+  { text = "int[] grows automatically as you add items" },
+  { text = "List<T> requires a fixed size at creation" },
+  { text = "HashSet<T> stores items by integer index only" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about exception handling and OOP is correct?"
+explanation = "throw; with no argument rethrows while preserving the original stack trace."
+options = [
+  { text = "A bare catch (Exception) should be placed before more specific catches" },
+  { text = "throw; preserves the original stack trace when re-throwing", correct = true },
+  { text = "An abstract class can be instantiated directly with new" },
+  { text = "override is what allows a method to be overridden by subclasses" },
+]

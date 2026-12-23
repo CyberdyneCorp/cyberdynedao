@@ -1,0 +1,304 @@
+title = "PCB & Hardware Design -- Intermediate: Power, Ground & Signal Integrity"
+description = "Make the board behave: power distribution and decoupling, the PDN and its impedance; grounding, return paths and the perils of split planes; signal integrity - traces as transmission lines, controlled impedance, termination and reflections; high-speed routing (length matching, differential pairs, crosstalk); and thermal design - with dual MATLAB/Python, interactive plots, and a runnable microstrip/reflection lab."
+level = "Intermediate"
+
+[[lessons]]
+title = "Power distribution & decoupling"
+type = "text"
+duration = "12 min"
+body = "00-power-distribution-decoupling.md"
+
+[[lessons]]
+title = "Quiz: Power distribution & decoupling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the primary job of the power distribution network (PDN)?"
+explanation = "The PDN must supply the bursty switching current while keeping the rail voltage steady."
+options = [
+  { text = "To filter analog audio noise out of the ground plane" },
+  { text = "To deliver the chip's current bursts with the supply voltage barely moving", correct = true },
+  { text = "To convert AC mains into a regulated DC rail" },
+  { text = "To match trace impedance to 50 ohm" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can a decoupling capacitor right at the chip pin help when the regulator cannot?"
+explanation = "A local cap dumps charge in nanoseconds to cover the burst before the slow regulator refills it."
+options = [
+  { text = "The regulator is too slow and too far to respond on a nanosecond timescale", correct = true },
+  { text = "The capacitor increases the loop inductance to the regulator" },
+  { text = "The capacitor steps the voltage up to a higher rail" },
+  { text = "The regulator only works above gigahertz frequencies" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do boards use many capacitor values in parallel (e.g. 100 nF, 1 uF, 10 uF)?"
+explanation = "Each cap is a series RLC that only helps in a band, so a mix keeps the impedance low from kHz to hundreds of MHz."
+options = [
+  { text = "To increase the total ESR of the PDN" },
+  { text = "Because identical caps would short the rail to ground" },
+  { text = "Each value has a self-resonant band, so together they hold Z below target across frequency", correct = true },
+  { text = "To raise the target impedance Z_target" },
+]
+
+[[lessons]]
+title = "Grounding & return paths"
+type = "text"
+duration = "12 min"
+body = "02-grounding-return-paths.md"
+
+[[lessons]]
+title = "Quiz: Grounding & return paths"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "At high frequency, which path does the return current take?"
+explanation = "High-frequency return current minimises loop area by flowing in the plane right under the trace."
+options = [
+  { text = "The lowest-resistance path, spreading widely across the plane" },
+  { text = "The lowest-inductance path, directly beneath the signal trace", correct = true },
+  { text = "The path through the nearest decoupling capacitor" },
+  { text = "A random path determined by the dielectric" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens when a gap or split breaks the plane under a high-speed signal?"
+explanation = "Forced to detour, the return current enlarges the loop, adding inductance and EMI plus a voltage across the gap."
+options = [
+  { text = "The return current detours around the gap, enlarging loop area and inductance", correct = true },
+  { text = "The signal speeds up because it has less copper to cross" },
+  { text = "Nothing, because return current ignores plane gaps" },
+  { text = "The characteristic impedance automatically drops to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Which grounding approach does the lesson recommend for high-frequency circuits?"
+explanation = "A solid plane is preferred for high frequency; single-point star ground suits low-frequency/analog."
+options = [
+  { text = "A single-point star ground" },
+  { text = "Two separate ground connections at different potentials" },
+  { text = "A solid reference plane", correct = true },
+  { text = "Routing signals across a plane split" },
+]
+
+[[lessons]]
+title = "Signal integrity intro: transmission lines & reflections"
+type = "text"
+duration = "13 min"
+body = "04-signal-integrity-intro-transmission-lines-reflections.md"
+
+[[lessons]]
+title = "Quiz: Signal integrity intro: transmission lines & reflections"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "By the rule of thumb, when should a trace be treated as a transmission line?"
+explanation = "The rule is roughly one tenth of the edge rise distance; on FR4 a 1 ns edge means traces over ~15 mm matter."
+options = [
+  { text = "When its length exceeds about one tenth of the edge's rise distance", correct = true },
+  { text = "Only when the clock frequency exceeds 1 GHz" },
+  { text = "When it is shorter than 1 mm" },
+  { text = "Whenever it crosses a ground plane gap" },
+]
+
+[[lessons.quiz]]
+prompt = "For a load Z_L equal to Z_0 (matched), what is the reflection coefficient?"
+explanation = "Gamma = (Z_L - Z_0)/(Z_L + Z_0), so a matched load gives Gamma = 0 and a clean signal."
+options = [
+  { text = "+1, a full reflection" },
+  { text = "-1, an inverted reflection" },
+  { text = "0, no reflection", correct = true },
+  { text = "Infinite" },
+]
+
+[[lessons.quiz]]
+prompt = "Which termination places a resistor at the driver so R_s plus Z_driver equals Z_0?"
+explanation = "Series termination puts a resistor at the driver for point-to-point links; parallel termination sits at the receiver."
+options = [
+  { text = "Parallel termination" },
+  { text = "Series termination", correct = true },
+  { text = "Thevenin termination to two rails" },
+  { text = "AC termination with a capacitor" },
+]
+
+[[lessons]]
+title = "High-speed routing: length matching, differential pairs & crosstalk"
+type = "text"
+duration = "12 min"
+body = "06-high-speed-routing-length-matching-differential-pairs-crosst.md"
+
+[[lessons]]
+title = "Quiz: High-speed routing: length matching, differential pairs & crosstalk"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is a length mismatch on a parallel bus converted into a timing problem?"
+explanation = "t_skew = delta length / v, and at ~6 ps/mm a 10 mm mismatch is about 67 ps of skew."
+options = [
+  { text = "It becomes skew, since signals travel at about 6 ps/mm", correct = true },
+  { text = "It raises the differential impedance above 100 ohm" },
+  { text = "It shorts the two traces together" },
+  { text = "It has no timing effect on a parallel bus" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a key benefit of routing a signal as a differential pair?"
+explanation = "Differential signaling rejects common noise, has low emission, and uses a defined differential impedance."
+options = [
+  { text = "It eliminates the need for any reference plane" },
+  { text = "Noise hits both traces equally and cancels in the difference", correct = true },
+  { text = "It doubles the supply voltage to the receiver" },
+  { text = "It removes the need to length-match the bus" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the common 3W rule for crosstalk specify?"
+explanation = "Crosstalk shrinks with spacing, so the 3W rule keeps centre-to-centre spacing at least three trace widths apart."
+options = [
+  { text = "Use three times the supply voltage on fast nets" },
+  { text = "Add three vias per high-speed trace" },
+  { text = "Keep centre-to-centre spacing at least three times the trace width", correct = true },
+  { text = "Limit traces to three watts of dissipation" },
+]
+
+[[lessons]]
+title = "Thermal design of boards"
+type = "text"
+duration = "11 min"
+body = "08-thermal-design-of-boards.md"
+
+[[lessons]]
+title = "Quiz: Thermal design of boards"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the thermal Ohm's law analogy, what plays the role of resistance?"
+explanation = "Delta T = P times theta_ja, so theta (C/W) is the thermal analog of electrical resistance."
+options = [
+  { text = "Thermal resistance theta in C/W", correct = true },
+  { text = "Dissipated power P in watts" },
+  { text = "Ambient temperature T_ambient" },
+  { text = "The characteristic impedance Z_0" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does increasing copper pour area give diminishing returns on thermal resistance?"
+explanation = "More pour lowers theta, but the curve flattens because convection to air becomes the limiting factor."
+options = [
+  { text = "Copper loses conductivity above a certain area" },
+  { text = "Air convection eventually limits how much more heat can escape", correct = true },
+  { text = "Larger pours raise the junction temperature limit" },
+  { text = "Extra copper adds series inductance to the heat path" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a thermal via array under a power part's pad?"
+explanation = "A grid of thermal vias gives parallel heat paths into a plane that spreads and convects the heat."
+options = [
+  { text = "To match the trace impedance to 50 ohm" },
+  { text = "To decouple the power supply at high frequency" },
+  { text = "To pull heat through to an internal or bottom plane that then convects to air", correct = true },
+  { text = "To increase the loop area for better radiation" },
+]
+
+[[lessons]]
+title = "Lab: microstrip impedance & trace reflection"
+type = "code"
+duration = "14 min"
+body = "10-lab-microstrip-impedance-trace-reflection.md"
+
+[[lessons]]
+title = "Quiz: Lab: microstrip impedance & trace reflection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In Part 1 of the lab, how is the trace width for ~50 ohm found?"
+explanation = "The lab uses np.argmin(np.abs(Z0 - 50)) to locate the swept width nearest 50 ohm."
+options = [
+  { text = "By picking the width with the largest Z0 in the sweep" },
+  { text = "By selecting the width where Z0 is closest to 50 ohm via argmin of abs(Z0 - 50)", correct = true },
+  { text = "By solving a system of linear equations" },
+  { text = "By reading it directly from the FR4 permittivity" },
+]
+
+[[lessons.quiz]]
+prompt = "In Part 2, what condition makes the launched step under-damped and ring?"
+explanation = "The lab sets Zs = 25 ohm, below the 50 ohm line, giving an under-damped, ringing response into the open load."
+options = [
+  { text = "Source impedance Zs less than the line impedance Z0", correct = true },
+  { text = "Load impedance ZL equal to Z0" },
+  { text = "A dielectric height h of zero" },
+  { text = "Copper thickness t larger than the trace width" },
+]
+
+[[lessons.quiz]]
+prompt = "Per the lab's 'Try it yourself', what does setting Zs = 50 accomplish?"
+explanation = "Matching the source impedance to the 50 ohm line removes the reflections, acting as series termination."
+options = [
+  { text = "It opens the receiver end of the line" },
+  { text = "It matches the source so the ringing vanishes (series termination)", correct = true },
+  { text = "It doubles the overshoot peak voltage" },
+  { text = "It changes the FR4 relative permittivity" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which single layout discipline most directly reduces both EMI and PDN/return-path noise?"
+explanation = "Minimising loop area via a continuous plane lowers inductance, radiation, and noise susceptibility."
+options = [
+  { text = "Using the largest possible decoupling capacitor only" },
+  { text = "Keeping return current loop areas small with a solid reference plane", correct = true },
+  { text = "Routing every signal across plane splits" },
+  { text = "Maximising via count on fast nets" },
+]
+
+[[lessons.quiz]]
+prompt = "A 50 ohm line is driven into a 75 ohm load. What is the reflection coefficient?"
+explanation = "Gamma = (75 - 50)/(75 + 50) = 25/125 = +0.2, so about 20 percent reflects."
+options = [
+  { text = "0, the line is matched" },
+  { text = "+0.2, a partial reflection", correct = true },
+  { text = "-0.2, an inverted reflection" },
+  { text = "+1, a full reflection" },
+]
+
+[[lessons.quiz]]
+prompt = "On FR4 signals travel at about 6 ps/mm. Roughly how much skew does a 10 mm length mismatch create?"
+explanation = "t_skew = 10 mm / (1.5e8 m/s) is about 67 ps, enough to break a fast DDR bus."
+options = [
+  { text = "About 6 ps" },
+  { text = "About 67 ps", correct = true },
+  { text = "About 600 ps" },
+  { text = "Zero, length does not affect timing" },
+]
+
+[[lessons.quiz]]
+prompt = "A part dissipates 2 W with theta_ja of 35 C/W in a 25 C ambient. What is the junction temperature?"
+explanation = "T_junction = T_ambient + P times theta_ja = 25 + 2 times 35 = 95 C."
+options = [
+  { text = "70 C" },
+  { text = "95 C", correct = true },
+  { text = "125 C" },
+  { text = "35 C" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a fast edge matter for signal integrity even on a slow clock?"
+explanation = "A 1 MHz clock with a 1 ns edge still rings; the fast edge is what turns a trace into a transmission line."
+options = [
+  { text = "The edge rate, not the clock frequency, decides if reflections and ringing occur", correct = true },
+  { text = "Slow clocks cannot drive transmission lines at all" },
+  { text = "A slow clock automatically terminates the line" },
+  { text = "Edge rate only affects thermal design" },
+]

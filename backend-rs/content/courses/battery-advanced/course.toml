@@ -1,0 +1,345 @@
+title = "Battery Management & Energy Storage -- Advanced: Systems, Grid & Fast Charging"
+description = "Advanced battery systems: model-based state estimation (EKF and observers, parameter identification), electro-thermal modeling and management, fast-charging strategies (CC-CV, multi-stage, degradation tradeoffs), grid and stationary storage (peak shaving, frequency regulation), second life, recycling and alternatives (supercapacitors, solid-state, flow), and a cross-domain applications throughline - with dual MATLAB/Python, interactive plots, and a runnable EKF / thermal lab."
+level = "Advanced"
+
+[[lessons]]
+title = "Advanced state estimation: EKF & observers"
+type = "text"
+duration = "13 min"
+body = "00-advanced-state-estimation-ekf-observers.md"
+
+[[lessons]]
+title = "Quiz: Advanced state estimation: EKF & observers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is the extended Kalman filter (rather than a plain linear Kalman filter) the tool for model-based SoC estimation?"
+explanation = "OCV(SoC) is nonlinear, so the EKF linearizes it at the current estimate; its slope enters the measurement Jacobian."
+options = [
+  { text = "Because terminal voltage is never measured directly" },
+  { text = "Because OCV(SoC) is nonlinear and must be linearized at the current estimate", correct = true },
+  { text = "Because the RC model has no hidden states" },
+  { text = "Because coulomb counting is exact and needs no correction" },
+]
+
+[[lessons.quiz]]
+prompt = "In the predict-correct loop, what is the innovation that drives the correction step?"
+explanation = "The innovation is measured minus predicted voltage; the state is nudged by the Kalman gain times this innovation."
+options = [
+  { text = "The difference between measured and predicted terminal voltage", correct = true },
+  { text = "The product of the Kalman gain and the process noise" },
+  { text = "The integral of current over the timestep" },
+  { text = "The slope of OCV with respect to temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do LFP fuel gauges lean harder on coulomb counting and rest-OCV re-anchoring than the EKF?"
+explanation = "On a flat LFP plateau the OCV slope is near zero, so the EKF gets little SoC information from voltage."
+options = [
+  { text = "LFP cells have no equivalent-circuit model" },
+  { text = "The OCV slope is nearly zero on the flat LFP plateau, so voltage tells the filter almost nothing about SoC", correct = true },
+  { text = "LFP cells cannot be measured for terminal voltage" },
+  { text = "The Kalman gain is always zero for LFP chemistry" },
+]
+
+[[lessons]]
+title = "Thermal modeling & management"
+type = "text"
+duration = "12 min"
+body = "02-thermal-modeling-management.md"
+
+[[lessons]]
+title = "Quiz: Thermal modeling & management"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A serious BMS runs a thermal model alongside the electrical one because the two are coupled. How?"
+explanation = "They form an electro-thermal model: heat raises resistance and resistance generates heat, so each feeds the other."
+options = [
+  { text = "Heat raises resistance and resistance generates heat", correct = true },
+  { text = "Cooling increases the cell capacity directly" },
+  { text = "Voltage measurement requires a temperature sensor" },
+  { text = "The entropic term always cancels the Joule term" },
+]
+
+[[lessons.quiz]]
+prompt = "Of the two heat-generation sources, which dominates at high current?"
+explanation = "The irreversible I^2*R0 term dominates at high current; the entropic term can heat or cool depending on direction."
+options = [
+  { text = "The reversible entropic term I*T*dU/dT" },
+  { text = "The irreversible Joule term I^2*R0", correct = true },
+  { text = "The Newton cooling term h*A*(T - Tcoolant)" },
+  { text = "The thermal mass term m*cp" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the primary control target for thermal management across a pack, beyond average temperature?"
+explanation = "The control target is uniformity, keeping cell-to-cell spread within a few degrees so the pack ages evenly."
+options = [
+  { text = "Maximizing the steady-state temperature" },
+  { text = "Cell-to-cell temperature uniformity within a few degrees", correct = true },
+  { text = "Eliminating all coolant flow" },
+  { text = "Keeping the pack below freezing at all times" },
+]
+
+[[lessons]]
+title = "Fast charging & charging strategies"
+type = "text"
+duration = "13 min"
+body = "04-fast-charging-charging-strategies.md"
+
+[[lessons]]
+title = "Quiz: Fast charging & charging strategies"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the standard CC-CV profile, what happens during the CV phase?"
+explanation = "In CV the voltage is held at the limit and the current tapers exponentially as the cell fills."
+options = [
+  { text = "Voltage climbs while current is held fixed" },
+  { text = "Voltage is held at the limit while current tapers exponentially", correct = true },
+  { text = "Both voltage and current are held constant" },
+  { text = "Current is increased to speed up the last 20 percent" },
+]
+
+[[lessons.quiz]]
+prompt = "What physically happens above the lithium-plating threshold, and why does it matter?"
+explanation = "Above the plating threshold metallic lithium plates on the anode, which is irreversible capacity loss and a safety hazard."
+options = [
+  { text = "Lithium intercalates safely with no consequence" },
+  { text = "Metallic lithium plates on the anode, causing irreversible capacity loss and a safety hazard", correct = true },
+  { text = "The cell voltage rises above 4.2 V harmlessly" },
+  { text = "Round-trip efficiency improves" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the last 20 percent of an EV charge deliberately slow compared with the 10-80 percent region?"
+explanation = "The 10-80 percent is the fast CC region; the last 20 percent is the slow CV taper deliberately shaped to protect the cell."
+options = [
+  { text = "The chemistry hits an absolute C-rate ceiling at 80 percent" },
+  { text = "The CV tail tapers current to protect the cell as it fills", correct = true },
+  { text = "The charger runs out of power above 80 percent" },
+  { text = "The BMS shuts off cooling near full charge" },
+]
+
+[[lessons]]
+title = "Grid & stationary storage"
+type = "text"
+duration = "12 min"
+body = "06-grid-stationary-storage.md"
+
+[[lessons]]
+title = "Quiz: Grid & stationary storage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which grid service operates on a seconds time scale to hold frequency at 50/60 Hz?"
+explanation = "Frequency regulation acts on a seconds time scale, injecting or absorbing power to hold grid frequency at nominal."
+options = [
+  { text = "Peak shaving" },
+  { text = "Frequency regulation", correct = true },
+  { text = "Renewable firming" },
+  { text = "Black start" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a BESS perform peak shaving?"
+explanation = "Peak shaving charges during cheap off-peak hours and discharges to cover the costly daily peak."
+options = [
+  { text = "It charges during the daily peak and discharges off-peak" },
+  { text = "It charges during cheap off-peak hours and discharges to cover the daily peak", correct = true },
+  { text = "It only injects power during outages" },
+  { text = "It runs at constant power all day to flatten frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does LFP dominate grid and stationary storage rather than high-energy-density chemistries?"
+explanation = "Nobody carries grid storage, so density barely matters; cost per kWh, cycle life, RTE, and safety dominate, which favors LFP."
+options = [
+  { text = "Because energy density matters most when the battery sits in a field" },
+  { text = "Because cost per kWh, cycle life, round-trip efficiency, and safety matter more than density", correct = true },
+  { text = "Because LFP has the highest specific energy of all chemistries" },
+  { text = "Because grid storage must be carried by hand" },
+]
+
+[[lessons]]
+title = "Second life, recycling & alternatives"
+type = "text"
+duration = "12 min"
+body = "08-second-life-recycling-alternatives.md"
+
+[[lessons]]
+title = "Quiz: Second life, recycling & alternatives"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why can an 80 percent-SoH EV pack still serve a useful second life?"
+explanation = "An 80 percent-SoH pack still holds most of its energy and fits less demanding jobs like stationary storage and backup."
+options = [
+  { text = "It is suited to less demanding jobs like stationary storage where weight and peak power matter less", correct = true },
+  { text = "It regains capacity once removed from the vehicle" },
+  { text = "It can only be used for high-power racing applications" },
+  { text = "It is immediately recycled with no further use" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the key advantage of a flow battery for multi-hour grid storage?"
+explanation = "Flow batteries pump electrolyte from tanks through a cell stack, so power and energy are sized independently by stack and tank volume."
+options = [
+  { text = "It has the highest energy density of any technology" },
+  { text = "Power (stack) and energy (tank volume) can be sized independently", correct = true },
+  { text = "It charges and discharges in seconds like a supercapacitor" },
+  { text = "It requires no electrolyte" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes a supercapacitor from a battery in the power-energy tradeoff?"
+explanation = "A supercapacitor stores charge physically, so it has huge power and roughly a million cycles but holds little energy."
+options = [
+  { text = "It stores far more energy per kilogram than a battery" },
+  { text = "It stores charge physically, giving huge power and about a million cycles but little energy", correct = true },
+  { text = "It relies on slow chemistry to deliver bulk energy" },
+  { text = "It cannot be paired with a battery" },
+]
+
+[[lessons]]
+title = "Lab: EKF SoC estimator with a thermal check"
+type = "code"
+duration = "15 min"
+body = "10-lab-ekf-soc-estimator-with-a-thermal-check.md"
+
+[[lessons]]
+title = "Quiz: Lab: EKF SoC estimator with a thermal check"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what is special about the EKF's initial state x = [0.60, 0.0]?"
+explanation = "The EKF starts from a wrong SoC of 0.60 while the true SoC is 0.80, demonstrating convergence to the truth."
+options = [
+  { text = "It is the exact true SoC of 0.80" },
+  { text = "It is a deliberately wrong initial SoC guess that the filter must converge from", correct = true },
+  { text = "It disables the thermal trace" },
+  { text = "It sets the measurement noise to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lab compute the OCV slope (dOCV) used in the measurement Jacobian H?"
+explanation = "The lab takes a numeric central difference of the interpolated OCV around x[0] over 2e-3 to get dOCV."
+options = [
+  { text = "Analytically from a closed-form OCV equation" },
+  { text = "Numerically, by interpolating OCV at x[0] plus and minus 1e-3 and dividing by 2e-3", correct = true },
+  { text = "By assuming a constant slope of 1.0" },
+  { text = "From the thermal trace temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "What does raising Rn (the measurement noise) do in the suggested experiment?"
+explanation = "Raising Rn trusts the model more relative to the sensor, so convergence slows and the estimate rides through measurement noise."
+options = [
+  { text = "It makes the EKF distrust the model and converge instantly" },
+  { text = "It makes the filter trust the model more, so convergence slows and rides through noise", correct = true },
+  { text = "It increases the cell capacity Q_Ah" },
+  { text = "It removes the thermal trace from the plot" },
+]
+
+[[lessons]]
+title = "Applications & the throughline"
+type = "text"
+duration = "11 min"
+body = "12-applications-the-throughline.md"
+
+[[lessons]]
+title = "Quiz: Applications & the throughline"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For an EV pack, which set of priorities does the application balance?"
+explanation = "An EV pack balances energy (range), power, safety, and life within a weight- and volume-constrained box."
+options = [
+  { text = "Energy, power, safety, and life in a weight- and volume-constrained box", correct = true },
+  { text = "Cost and cycle life only, with weight being free" },
+  { text = "Energy density per gram alone, ignoring safety" },
+  { text = "Round-trip efficiency only, ignoring power" },
+]
+
+[[lessons.quiz]]
+prompt = "What single number is described as the cost-per-cycle throughline tying the field together?"
+explanation = "The throughline is the effective cost of stored energy over the pack's life: capital cost spread across all energy delivered."
+options = [
+  { text = "The peak terminal voltage of a single cell" },
+  { text = "The effective cost of stored energy over the life of the pack", correct = true },
+  { text = "The maximum charge C-rate" },
+  { text = "The cell-to-cell temperature spread" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lesson, what drives the lifetime cost per delivered kWh down?"
+explanation = "Longer cycle life and higher round-trip efficiency both lower the cost per delivered kWh, which is why EV and grid makers obsess over them."
+options = [
+  { text = "Shorter cycle life and lower round-trip efficiency" },
+  { text = "Longer cycle life and higher round-trip efficiency", correct = true },
+  { text = "Higher pack price and more frequent charging" },
+  { text = "Lower energy density and more weight" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Across the track, what is the EKF's core mechanism for correcting an SoC estimate?"
+explanation = "The EKF linearizes OCV(SoC), forms an innovation from measured minus predicted voltage, and corrects by the Kalman gain."
+options = [
+  { text = "It linearizes nonlinear OCV(SoC) and corrects via Kalman gain times the voltage innovation", correct = true },
+  { text = "It integrates current only, ignoring terminal voltage" },
+  { text = "It averages OCV and coulomb counting with fixed weights" },
+  { text = "It uses the thermal model to set the SoC directly" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is fast charging described as fundamentally a thermal problem?"
+explanation = "Fast charging draws huge current, so I^2*R0 heat is large; the sustainable rate is usually limited by heat removal, not chemistry."
+options = [
+  { text = "Because the entropic term is the only heat source" },
+  { text = "Because the I^2*R0 heat is large at high current and the sustainable charge rate is set by how fast heat can be removed", correct = true },
+  { text = "Because cooling raises the plating threshold to infinity" },
+  { text = "Because the CV phase generates the most heat" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technology lets you size power and energy independently, making it ideal for long-duration grid storage?"
+explanation = "Flow batteries decouple power (stack) and energy (tank volume), so scaling energy is just bigger tanks."
+options = [
+  { text = "Supercapacitor" },
+  { text = "Flow battery", correct = true },
+  { text = "Solid-state lithium" },
+  { text = "High-energy NMC cell" },
+]
+
+[[lessons.quiz]]
+prompt = "What set of priorities dominates grid and stationary storage decisions?"
+explanation = "Grid storage flips consumer priorities: weight is free, so cost per kWh, cycle life, RTE, and safety dominate, favoring LFP."
+options = [
+  { text = "Energy density per gram and pocket safety" },
+  { text = "Cost per kWh, cycle life, round-trip efficiency, and safety", correct = true },
+  { text = "Acceleration power and fast-charge speed" },
+  { text = "Minimizing pack volume above all else" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the stated throughline of the whole track?"
+explanation = "The chemistry and scale change, but the engineering -- model it, estimate it, protect it, cool it, and account for its life -- does not."
+options = [
+  { text = "Only chemistry choice matters; the engineering changes completely with scale" },
+  { text = "Model it, estimate it, protect it, cool it, and account for its life; the engineering does not change with chemistry or scale", correct = true },
+  { text = "Coulomb counting alone suffices for every application" },
+  { text = "Energy density is the single metric that governs all batteries" },
+]

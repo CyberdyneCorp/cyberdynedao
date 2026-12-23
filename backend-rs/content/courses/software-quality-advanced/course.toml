@@ -1,0 +1,314 @@
+title = "Software Quality — Advanced"
+description = "Process maturity and management: the five CMMI levels, the MPS.BR maturity model (levels 2 and 5 in depth), Sommerville's three levels of quality concern (organizational / project / product), building a quality plan with Goal-Question-Metric (GQM), continuous improvement via PDCA and root-cause analysis, and a maturity-assessment lab."
+level = "Advanced"
+
+[[lessons]]
+title = "Process maturity: CMMI (5 levels)"
+type = "text"
+duration = "10 min"
+body = "00-process-maturity-cmmi-5-levels.md"
+
+[[lessons]]
+title = "Quiz: Process maturity: CMMI (5 levels)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many maturity levels does CMMI define?"
+explanation = "CMMI has 5 maturity levels."
+options = [
+  { text = "5", correct = true },
+  { text = "3" },
+  { text = "7" },
+  { text = "10" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the central idea of CMMI level 5?"
+explanation = "Level 5 (Optimizing) is about continuous improvement."
+options = [
+  { text = "Optimizing: continuous process improvement", correct = true },
+  { text = "Initial: unpredictable processes" },
+  { text = "Managed: projects planned and tracked" },
+  { text = "Defined: standardised processes" },
+]
+
+[[lessons.quiz]]
+prompt = "Which benefit is commonly attributed to adopting CMMI?"
+explanation = "CMMI improves processes, quality, predictability, and reduces rework."
+options = [
+  { text = "Improved process predictability and reduced rework", correct = true },
+  { text = "Guaranteed zero defects forever" },
+  { text = "Faster typing speed for developers" },
+  { text = "Smaller binary sizes" },
+]
+
+[[lessons]]
+title = "The MPS.BR maturity model"
+type = "text"
+duration = "9 min"
+body = "02-the-mps-br-maturity-model.md"
+
+[[lessons]]
+title = "Quiz: The MPS.BR maturity model"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "MPS.BR is best described as:"
+explanation = "MPS.BR is a graduated process maturity model."
+options = [
+  { text = "A process maturity model (Brazilian), aligned with CMMI", correct = true },
+  { text = "A programming language" },
+  { text = "A testing framework" },
+  { text = "A cloud hosting provider" },
+]
+
+[[lessons.quiz]]
+prompt = "MPS.BR level 2 (Managed) is associated with:"
+explanation = "Level 2 brings individual projects under control."
+options = [
+  { text = "Project planning, requirements management, monitoring, and suppliers", correct = true },
+  { text = "Innovation rolled out across the organisation" },
+  { text = "Causal analysis and resolution" },
+  { text = "Writing unit tests only" },
+]
+
+[[lessons.quiz]]
+prompt = "MPS.BR level 5 (Optimizing) is associated with:"
+explanation = "Level 5 is continuous improvement and root-cause elimination."
+options = [
+  { text = "Innovation, organisational rollout, and analysis/resolution of causes", correct = true },
+  { text = "Basic project planning" },
+  { text = "Supplier agreements only" },
+  { text = "Unpredictable, ad-hoc processes" },
+]
+
+[[lessons]]
+title = "Quality management at three levels (Sommerville)"
+type = "text"
+duration = "9 min"
+body = "04-quality-management-at-three-levels-sommerville.md"
+
+[[lessons]]
+title = "Quiz: Quality management at three levels (Sommerville)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which level defines the company's quality policies, standards, and culture?"
+explanation = "The organizational level sets company-wide policies and culture."
+options = [
+  { text = "Organizational level", correct = true },
+  { text = "Project level" },
+  { text = "Product/process level" },
+  { text = "Hardware level" },
+]
+
+[[lessons.quiz]]
+prompt = "A quality plan with goals, processes, and standards for a specific delivery belongs to which level?"
+explanation = "A project's quality plan is the project level."
+options = [
+  { text = "Project level", correct = true },
+  { text = "Organizational level" },
+  { text = "Product/process level" },
+  { text = "Network level" },
+]
+
+[[lessons.quiz]]
+prompt = "How do decisions and evidence flow across Sommerville's levels?"
+explanation = "Standards constrain plans downward; findings flow back up."
+options = [
+  { text = "Decisions flow down (org → project → product); findings flow back up", correct = true },
+  { text = "Everything flows only upward" },
+  { text = "The levels are completely independent" },
+  { text = "Only the product level makes decisions" },
+]
+
+[[lessons]]
+title = "Building a quality plan & strategy (GQM)"
+type = "text"
+duration = "10 min"
+body = "06-building-a-quality-plan-strategy-gqm.md"
+
+[[lessons]]
+title = "Quiz: Building a quality plan & strategy (GQM)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the GQM approach stand for?"
+explanation = "GQM derives metrics top-down from goals via questions."
+options = [
+  { text = "Goal, Question, Metric", correct = true },
+  { text = "Gather, Quantify, Measure" },
+  { text = "Govern, Qualify, Manage" },
+  { text = "Generate, Query, Mutate" },
+]
+
+[[lessons.quiz]]
+prompt = "In GQM, what should be true of every metric you collect?"
+explanation = "If a metric doesn't trace to a goal, drop it (avoid vanity metrics)."
+options = [
+  { text = "It traces back up to a question and a goal", correct = true },
+  { text = "It is the easiest number to gather" },
+  { text = "It is unrelated to any objective" },
+  { text = "It maximises the metric count" },
+]
+
+[[lessons.quiz]]
+prompt = "At which of Sommerville's levels does a quality plan live?"
+explanation = "A quality plan is a project-level artifact."
+options = [
+  { text = "The project level", correct = true },
+  { text = "The organizational level" },
+  { text = "The hardware level" },
+  { text = "The marketing level" },
+]
+
+[[lessons]]
+title = "Continuous improvement: PDCA & root-cause analysis"
+type = "text"
+duration = "10 min"
+body = "08-continuous-improvement-pdca-root-cause-analysis.md"
+
+[[lessons]]
+title = "Quiz: Continuous improvement: PDCA & root-cause analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the four stages of the PDCA cycle?"
+explanation = "PDCA = Plan-Do-Check-Act, the Deming improvement cycle."
+options = [
+  { text = "Plan, Do, Check, Act", correct = true },
+  { text = "Plan, Deploy, Commit, Audit" },
+  { text = "Prepare, Design, Code, Assess" },
+  { text = "Predict, Develop, Compare, Approve" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of root-cause analysis (e.g. 5 Whys)?"
+explanation = "RCA fixes the process that let the bug in, not just the symptom."
+options = [
+  { text = "Trace a defect to its underlying cause so the class of defects stops recurring", correct = true },
+  { text = "Quickly patch the symptom and move on" },
+  { text = "Count the total lines of code" },
+  { text = "Generate random test inputs" },
+]
+
+[[lessons.quiz]]
+prompt = "Which maturity-model practice does root-cause analysis embody?"
+explanation = "Causal analysis and resolution is the level-5 continuous-improvement practice."
+options = [
+  { text = "MPS.BR level 5 / CMMI level 5 causal analysis and continuous improvement", correct = true },
+  { text = "CMMI level 1 ad-hoc processes" },
+  { text = "Basic project planning at level 2 only" },
+  { text = "Writing more code without review" },
+]
+
+[[lessons]]
+title = "Lab: a maturity-assessment scorer"
+type = "code"
+duration = "13 min"
+body = "10-lab-a-maturity-assessment-scorer.md"
+
+[[lessons]]
+title = "Quiz: Lab: a maturity-assessment scorer"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, why is the assessed level capped even though level-4 practices are present?"
+explanation = "A missing lower/upper level caps maturity; you can't skip levels."
+options = [
+  { text = "Maturity is cumulative, so a gap at level 5 caps the score below it", correct = true },
+  { text = "Because level 4 is invalid" },
+  { text = "Because the loop runs backwards" },
+  { text = "Because availability was too low" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the lab recommend as the 'next focus'?"
+explanation = "The scorer points you at the lowest unmet level."
+options = [
+  { text = "The first unmet level", correct = true },
+  { text = "The highest level already achieved" },
+  { text = "Level 1 (Initial)" },
+  { text = "A random level" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the readiness percentage in the lab based on?"
+explanation = "Readiness = practice areas in place / 4."
+options = [
+  { text = "How many of the four practice areas (levels 2-5) are in place", correct = true },
+  { text = "The number of lines of code" },
+  { text = "The MTTR value" },
+  { text = "The defect density" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many levels does CMMI have, and what is the top one?"
+explanation = "CMMI has 5 levels, topped by Optimizing (continuous improvement)."
+options = [
+  { text = "5 levels; the top is Optimizing", correct = true },
+  { text = "3 levels; the top is Defined" },
+  { text = "7 levels; the top is Managed" },
+  { text = "5 levels; the top is Initial" },
+]
+
+[[lessons.quiz]]
+prompt = "MPS.BR level 2 (Managed) centres on:"
+explanation = "Level 2 gets projects under control."
+options = [
+  { text = "Project planning, requirements management, monitoring, suppliers", correct = true },
+  { text = "Innovation and causal analysis" },
+  { text = "Ad-hoc, unpredictable work" },
+  { text = "Only writing documentation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which Sommerville level owns a project's quality plan with its goals and standards?"
+explanation = "The project level defines the project's quality plan."
+options = [
+  { text = "Project level", correct = true },
+  { text = "Organizational level" },
+  { text = "Product/process level" },
+  { text = "Vendor level" },
+]
+
+[[lessons.quiz]]
+prompt = "In GQM, metrics are derived from:"
+explanation = "GQM is a top-down Goal → Question → Metric derivation."
+options = [
+  { text = "Goals, via questions", correct = true },
+  { text = "Whatever is easiest to measure" },
+  { text = "The number of developers" },
+  { text = "The programming language used" },
+]
+
+[[lessons.quiz]]
+prompt = "The PDCA cycle's stages are:"
+explanation = "PDCA is the Plan-Do-Check-Act improvement loop."
+options = [
+  { text = "Plan, Do, Check, Act", correct = true },
+  { text = "Plan, Deploy, Commit, Act" },
+  { text = "Predict, Do, Compare, Audit" },
+  { text = "Prepare, Design, Check, Approve" },
+]
+
+[[lessons.quiz]]
+prompt = "What links MPS.BR/CMMI level 5 with root-cause analysis?"
+explanation = "Level 5 causal analysis and resolution is continuous improvement via RCA."
+options = [
+  { text = "Both target continuous improvement by eliminating the causes of defects", correct = true },
+  { text = "Both forbid measuring anything" },
+  { text = "Both are about initial, ad-hoc processes" },
+  { text = "Neither relates to process improvement" },
+]

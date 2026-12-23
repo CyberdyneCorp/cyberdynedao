@@ -1,0 +1,273 @@
+title = "Protein Science & Enzymology — Intermediate"
+description = "The quantitative core of protein science: folding thermodynamics and kinetics, conformational dynamics, and the steady-state enzyme kinetics that underlie Michaelis-Menten behaviour, catalytic efficiency, inhibition and cooperativity. We pair each idea with the equations and experiments used to measure it. Interactive kinetics, stability and Eadie-Hofstee plots throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Folding thermodynamics and stability"
+type = "text"
+duration = "12 min"
+body = "00-folding-thermodynamics-and-stability.md"
+
+[[lessons]]
+title = "Quiz: Folding thermodynamics and stability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The net stability of a typical small protein is:"
+explanation = "Folding stability is a small difference between large favourable and unfavourable terms."
+options = [
+  { text = "a small margin (about 20-60 kJ/mol) from large opposing terms", correct = true },
+  { text = "hundreds of kJ/mol, very large" },
+  { text = "exactly zero" },
+  { text = "negative, so the unfolded state is favoured" },
+]
+
+[[lessons.quiz]]
+prompt = "Which term opposes folding?"
+explanation = "Folding restricts the chain, costing conformational entropy."
+options = [
+  { text = "loss of chain conformational entropy", correct = true },
+  { text = "the hydrophobic effect" },
+  { text = "backbone hydrogen bonding" },
+  { text = "van der Waals packing" },
+]
+
+[[lessons.quiz]]
+prompt = "The melting temperature Tm of a protein is where:"
+explanation = "Tm is the midpoint of the thermal unfolding transition."
+options = [
+  { text = "half the molecules are unfolded", correct = true },
+  { text = "all molecules are folded" },
+  { text = "the enzyme has maximal activity" },
+  { text = "Km equals Vmax" },
+]
+
+[[lessons]]
+title = "Folding kinetics and the energy landscape"
+type = "text"
+duration = "11 min"
+body = "02-folding-kinetics-and-the-energy-landscape.md"
+
+[[lessons]]
+title = "Quiz: Folding kinetics and the energy landscape"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Levinthal's paradox is resolved by:"
+explanation = "The energy landscape funnels the chain downhill toward the native state."
+options = [
+  { text = "a biased folding funnel landscape", correct = true },
+  { text = "random conformational search" },
+  { text = "covalent locking of every intermediate" },
+  { text = "the absence of any transition state" },
+]
+
+[[lessons.quiz]]
+prompt = "Phi-value analysis probes:"
+explanation = "Phi values report contact formation at the transition state via mutation effects."
+options = [
+  { text = "which contacts are formed at the folding transition state", correct = true },
+  { text = "the substrate specificity of an enzyme" },
+  { text = "the melting temperature" },
+  { text = "quaternary subunit count" },
+]
+
+[[lessons.quiz]]
+prompt = "Molecular chaperones such as GroEL/GroES function to:"
+explanation = "Chaperones assist folding and suppress aggregation in the cell."
+options = [
+  { text = "prevent misfolding and aggregation", correct = true },
+  { text = "cleave peptide bonds" },
+  { text = "speed only the chemical catalytic step" },
+  { text = "synthesise amino acids" },
+]
+
+[[lessons]]
+title = "Protein dynamics and allostery"
+type = "text"
+duration = "11 min"
+body = "04-protein-dynamics-and-allostery.md"
+
+[[lessons]]
+title = "Quiz: Protein dynamics and allostery"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Allostery is best defined as:"
+explanation = "An allosteric effector acts at a site distinct from the functional site."
+options = [
+  { text = "regulation where binding at one site changes activity at a distinct site", correct = true },
+  { text = "competition at the same active site" },
+  { text = "irreversible denaturation" },
+  { text = "formation of a disulfide bond" },
+]
+
+[[lessons.quiz]]
+prompt = "The MWC model of allostery assumes:"
+explanation = "MWC is the concerted model; KNF is the sequential model."
+options = [
+  { text = "a concerted switch of the whole oligomer between T and R states", correct = true },
+  { text = "subunits change strictly one at a time" },
+  { text = "no conformational change at all" },
+  { text = "covalent modification of every subunit" },
+]
+
+[[lessons.quiz]]
+prompt = "Cooperative ligand binding produces a saturation curve that is:"
+explanation = "Positive cooperativity gives a sigmoidal (S-shaped) binding curve."
+options = [
+  { text = "sigmoidal", correct = true },
+  { text = "a straight line" },
+  { text = "a simple hyperbola" },
+  { text = "exponentially decaying" },
+]
+
+[[lessons]]
+title = "Enzyme kinetics: Michaelis-Menten"
+type = "text"
+duration = "12 min"
+body = "06-enzyme-kinetics-michaelis-menten.md"
+
+[[lessons]]
+title = "Quiz: Enzyme kinetics: Michaelis-Menten"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Michaelis-Menten equation, Km is:"
+explanation = "v = Vmax[S]/(Km+[S]); v = Vmax/2 when [S] = Km."
+options = [
+  { text = "the substrate concentration giving half-maximal velocity", correct = true },
+  { text = "the maximum velocity" },
+  { text = "the turnover number" },
+  { text = "the total enzyme concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "The specificity constant kcat/Km measures:"
+explanation = "kcat/Km is efficiency, capped near 10^8 to 10^9 per M per s."
+options = [
+  { text = "catalytic efficiency, bounded by the diffusion limit", correct = true },
+  { text = "the melting temperature" },
+  { text = "the dissociation constant of an inhibitor" },
+  { text = "the number of subunits" },
+]
+
+[[lessons.quiz]]
+prompt = "The steady-state assumption sets:"
+explanation = "Steady state assumes d[ES]/dt is about zero during initial velocity."
+options = [
+  { text = "the rate of change of [ES] to approximately zero", correct = true },
+  { text = "[S] to zero" },
+  { text = "Vmax to zero" },
+  { text = "the enzyme concentration to infinity" },
+]
+
+[[lessons]]
+title = "Linearisations and enzyme inhibition"
+type = "text"
+duration = "11 min"
+body = "08-linearisations-and-enzyme-inhibition.md"
+
+[[lessons]]
+title = "Quiz: Linearisations and enzyme inhibition"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A competitive inhibitor:"
+explanation = "Competing for the active site raises apparent Km; Vmax is reached at high [S]."
+options = [
+  { text = "raises apparent Km while leaving Vmax unchanged", correct = true },
+  { text = "lowers Vmax while leaving Km unchanged" },
+  { text = "lowers both Km and Vmax" },
+  { text = "has no effect on kinetics" },
+]
+
+[[lessons.quiz]]
+prompt = "Which linearisation plots 1/v against 1/[S]?"
+explanation = "The double-reciprocal Lineweaver-Burk plot uses 1/v vs 1/[S]."
+options = [
+  { text = "Lineweaver-Burk", correct = true },
+  { text = "Eadie-Hofstee" },
+  { text = "Hanes-Woolf" },
+  { text = "Ramachandran" },
+]
+
+[[lessons.quiz]]
+prompt = "An uncompetitive inhibitor binds:"
+explanation = "Uncompetitive inhibitors bind ES and reduce both Km and Vmax."
+options = [
+  { text = "only the ES complex, lowering both Km and Vmax", correct = true },
+  { text = "only free enzyme at the active site" },
+  { text = "nowhere on the enzyme" },
+  { text = "the substrate covalently" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Folding stability is the free-energy difference between which states?"
+explanation = "dG_fold = G_native - G_unfolded."
+options = [
+  { text = "native and unfolded", correct = true },
+  { text = "substrate and product" },
+  { text = "enzyme and inhibitor" },
+  { text = "T and R quaternary states" },
+]
+
+[[lessons.quiz]]
+prompt = "Many small single-domain proteins unfold in a transition that is:"
+explanation = "Two-state, cooperative unfolding shows no populated intermediates."
+options = [
+  { text = "two-state and cooperative", correct = true },
+  { text = "multi-state with many intermediates" },
+  { text = "never reversible" },
+  { text = "instantaneous and barrierless" },
+]
+
+[[lessons.quiz]]
+prompt = "A two-state folding reaction approaches equilibrium with an observed rate equal to:"
+explanation = "For two-state kinetics, kobs = kf + ku."
+options = [
+  { text = "kf + ku", correct = true },
+  { text = "kf - ku" },
+  { text = "kf times ku" },
+  { text = "kcat/Km" },
+]
+
+[[lessons.quiz]]
+prompt = "The turnover number of an enzyme is:"
+explanation = "kcat is the turnover number, with Vmax = kcat times total enzyme."
+options = [
+  { text = "kcat, reactions per active site per second", correct = true },
+  { text = "Km" },
+  { text = "the dissociation constant" },
+  { text = "the melting temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Haemoglobin's sigmoidal oxygen binding is an example of:"
+explanation = "Cooperative binding among subunits gives the sigmoidal curve."
+options = [
+  { text = "positive cooperativity / allostery", correct = true },
+  { text = "competitive inhibition" },
+  { text = "two-state folding" },
+  { text = "covalent catalysis" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technique reports protein conformational dynamics?"
+explanation = "NMR relaxation dispersion, HDX-MS and smFRET probe dynamics."
+options = [
+  { text = "NMR relaxation dispersion", correct = true },
+  { text = "Lineweaver-Burk plotting" },
+  { text = "the Henderson-Hasselbalch equation" },
+  { text = "gel staining only" },
+]

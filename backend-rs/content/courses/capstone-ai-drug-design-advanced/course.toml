@@ -1,0 +1,314 @@
+title = "Capstone: End-to-End AI Drug Design Project — Advanced"
+description = "Validate, simulate and decide. Run molecular dynamics and free-energy calculations on top candidates, predict ADMET and off-target risk, close the loop with active learning, quantify uncertainty, and assemble a defensible decision dossier with the AI/computational evidence behind it."
+level = "Advanced"
+
+[[lessons]]
+title = "Molecular dynamics: validating the binding pose"
+type = "text"
+duration = "13 min"
+body = "00-molecular-dynamics-validating-the-binding-pose.md"
+
+[[lessons]]
+title = "Quiz: Molecular dynamics: validating the binding pose"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does molecular dynamics add over a static docking pose?"
+explanation = "MD integrates Newton's equations under a force field to test pose stability."
+options = [
+  { text = "it simulates motion over time to test whether the pose is stable", correct = true },
+  { text = "it predicts the compound price" },
+  { text = "it generates new SMILES" },
+  { text = "it replaces the need for any assay" },
+]
+
+[[lessons.quiz]]
+prompt = "Which readout indicates a stable binding pose during MD?"
+explanation = "A pose that drifts away (rising RMSD) was likely a docking artifact."
+options = [
+  { text = "ligand RMSD that settles to a low plateau", correct = true },
+  { text = "RMSD that grows without bound" },
+  { text = "a higher molecular weight" },
+  { text = "a shorter SMILES string" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is MD reserved for only the top candidates?"
+explanation = "MD is costly, so it filters the handful of best poses, not the whole library."
+options = [
+  { text = "it is computationally expensive", correct = true },
+  { text = "it is forbidden for large libraries" },
+  { text = "it requires no force field" },
+  { text = "it is less accurate than docking" },
+]
+
+[[lessons]]
+title = "Free-energy calculations and binding affinity"
+type = "text"
+duration = "13 min"
+body = "02-free-energy-calculations-and-binding-affinity.md"
+
+[[lessons]]
+title = "Quiz: Free-energy calculations and binding affinity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does free-energy perturbation (FEP) compute?"
+explanation = "FEP alchemically transforms one ligand into another to get deltadeltaG."
+options = [
+  { text = "the relative binding free energy between similar ligands", correct = true },
+  { text = "the absolute price of synthesis" },
+  { text = "the protein sequence" },
+  { text = "the assay vendor" },
+]
+
+[[lessons.quiz]]
+prompt = "MM-GBSA / MM-PBSA is best described as:"
+explanation = "It is a faster middle ground between docking scores and rigorous FEP."
+options = [
+  { text = "a cheaper end-point estimate of binding energy from MD snapshots", correct = true },
+  { text = "a generative model" },
+  { text = "a fingerprint type" },
+  { text = "a database of structures" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is FEP applied only to closely related (congeneric) candidates?"
+explanation = "FEP gives ~1 kcal/mol accuracy on congeneric series but is expensive."
+options = [
+  { text = "it is accurate but costly, best for relative ranking of similar ligands", correct = true },
+  { text = "it cannot handle any small molecule" },
+  { text = "it is faster than docking on huge libraries" },
+  { text = "it ignores the protein entirely" },
+]
+
+[[lessons]]
+title = "ADMET and off-target risk prediction"
+type = "text"
+duration = "13 min"
+body = "04-admet-and-off-target-risk-prediction.md"
+
+[[lessons]]
+title = "Quiz: ADMET and off-target risk prediction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does ADMET stand for?"
+explanation = "ADMET captures what the body does to a drug and how it harms."
+options = [
+  { text = "Absorption, Distribution, Metabolism, Excretion, Toxicity", correct = true },
+  { text = "Activity, Docking, Modeling, Energy, Training" },
+  { text = "Affinity, Dose, Mass, Excretion, Time" },
+  { text = "Assay, Data, Model, Evaluate, Test" },
+]
+
+[[lessons.quiz]]
+prompt = "Which toxicity endpoint is a major cardiac liability to predict?"
+explanation = "hERG block can cause dangerous cardiac arrhythmia."
+options = [
+  { text = "hERG channel block", correct = true },
+  { text = "high logP only" },
+  { text = "low molecular weight" },
+  { text = "a long SMILES string" },
+]
+
+[[lessons.quiz]]
+prompt = "Why predict ADMET early in the project?"
+explanation = "Catching ADMET problems early avoids expensive late failures."
+options = [
+  { text = "poor ADMET drives most late-stage failures, so early triage protects the project", correct = true },
+  { text = "ADMET is irrelevant to drugs" },
+  { text = "it sets the marketing name" },
+  { text = "it replaces docking" },
+]
+
+[[lessons]]
+title = "Closing the loop with active learning"
+type = "text"
+duration = "13 min"
+body = "06-closing-the-loop-with-active-learning.md"
+
+[[lessons]]
+title = "Quiz: Closing the loop with active learning"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Active learning proposes the next experiments by balancing:"
+explanation = "The acquisition function trades off mean and uncertainty."
+options = [
+  { text = "exploitation (predicted-best) and exploration (uncertain)", correct = true },
+  { text = "file size and memory" },
+  { text = "color and shape" },
+  { text = "training and inference speed" },
+]
+
+[[lessons.quiz]]
+prompt = "The UCB acquisition function alpha = mu(x) + kappa*sigma(x) rewards:"
+explanation = "UCB favors candidates that are promising or informative (uncertain)."
+options = [
+  { text = "high predicted value and high uncertainty", correct = true },
+  { text = "low value and low uncertainty" },
+  { text = "only molecular weight" },
+  { text = "only the training-set mean" },
+]
+
+[[lessons.quiz]]
+prompt = "In active learning, what becomes the binding constraint?"
+explanation = "Each cycle improves the best candidate with diminishing returns, so cost dominates."
+options = [
+  { text = "cost per experimental cycle", correct = true },
+  { text = "the number of SMILES characters" },
+  { text = "the screen color" },
+  { text = "the file format" },
+]
+
+[[lessons]]
+title = "Uncertainty quantification and decision risk"
+type = "text"
+duration = "12 min"
+body = "08-uncertainty-quantification-and-decision-risk.md"
+
+[[lessons]]
+title = "Quiz: Uncertainty quantification and decision risk"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Aleatoric uncertainty refers to:"
+explanation = "Aleatoric is data noise; epistemic is model ignorance."
+options = [
+  { text = "irreducible noise in the measurements/assay", correct = true },
+  { text = "the model not having seen similar chemistry" },
+  { text = "a bug in the code" },
+  { text = "the GPU temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method gives calibrated prediction intervals with guaranteed coverage?"
+explanation = "Conformal prediction provides intervals with a guaranteed coverage rate."
+options = [
+  { text = "conformal prediction", correct = true },
+  { text = "a single random forest point estimate" },
+  { text = "alphabetical sorting" },
+  { text = "docking score alone" },
+]
+
+[[lessons.quiz]]
+prompt = "Epistemic uncertainty typically behaves how relative to the training data?"
+explanation = "Well-calibrated epistemic uncertainty rises away from seen chemistry."
+options = [
+  { text = "it grows for molecules far from training data", correct = true },
+  { text = "it is constant everywhere" },
+  { text = "it shrinks far from training data" },
+  { text = "it depends only on molecular weight" },
+]
+
+[[lessons]]
+title = "Assembling the decision dossier"
+type = "text"
+duration = "13 min"
+body = "10-assembling-the-decision-dossier.md"
+
+[[lessons]]
+title = "Quiz: Assembling the decision dossier"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the final deliverable of the project?"
+explanation = "The project ends with a defensible decision, documented in a dossier."
+options = [
+  { text = "a decision dossier justifying ranked recommendations", correct = true },
+  { text = "a single trained model file" },
+  { text = "a raw SMILES dump" },
+  { text = "the GPU logs" },
+]
+
+[[lessons.quiz]]
+prompt = "A desirability function D = (product of d_i)^(1/n) enforces balance because:"
+explanation = "The geometric mean is zero if any property is unacceptable, enforcing trade-offs."
+options = [
+  { text = "any single zero desirability kills the candidate", correct = true },
+  { text = "it ignores all but one property" },
+  { text = "it always equals 1" },
+  { text = "it maximizes molecular weight" },
+]
+
+[[lessons.quiz]]
+prompt = "Why reason over a Pareto front of candidates?"
+explanation = "Conflicting objectives yield a set of non-dominated, Pareto-optimal candidates."
+options = [
+  { text = "no candidate wins on every objective; you want non-dominated trade-offs", correct = true },
+  { text = "there is always one perfect molecule" },
+  { text = "objectives never conflict" },
+  { text = "the front removes the need for data" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Why run molecular dynamics on top docked candidates?"
+explanation = "MD checks pose stability that static docking cannot reveal."
+options = [
+  { text = "to test whether the binding pose stays stable under motion", correct = true },
+  { text = "to generate new molecules" },
+  { text = "to compute the compound price" },
+  { text = "to replace the assay entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "FEP is best suited to:"
+explanation = "FEP is accurate but costly, ideal for congeneric relative ranking."
+options = [
+  { text = "ranking the relative affinity of closely related ligands", correct = true },
+  { text = "screening a billion-compound library quickly" },
+  { text = "predicting protein sequence" },
+  { text = "generating SMILES" },
+]
+
+[[lessons.quiz]]
+prompt = "Which ADMET endpoint is the classic cardiac toxicity flag?"
+explanation = "hERG block is a major cardiac liability to predict early."
+options = [
+  { text = "hERG channel block", correct = true },
+  { text = "blood-brain barrier penetration" },
+  { text = "aqueous solubility" },
+  { text = "metabolic clearance" },
+]
+
+[[lessons.quiz]]
+prompt = "Active learning improves the project by:"
+explanation = "It closes the DMTA loop by balancing exploitation and exploration."
+options = [
+  { text = "choosing the most informative or promising next experiments", correct = true },
+  { text = "testing every compound at random" },
+  { text = "removing the need to retrain" },
+  { text = "ignoring uncertainty" },
+]
+
+[[lessons.quiz]]
+prompt = "Which uncertainty grows for molecules far from the training data?"
+explanation = "Epistemic (model) uncertainty rises out of the applicability domain."
+options = [
+  { text = "epistemic uncertainty", correct = true },
+  { text = "aleatoric uncertainty" },
+  { text = "molecular weight" },
+  { text = "the docking score" },
+]
+
+[[lessons.quiz]]
+prompt = "A good decision dossier is honest by stating:"
+explanation = "It hands a defensible, caveated decision to the next team."
+options = [
+  { text = "the applicability domain, uncertainty and assumptions behind each recommendation", correct = true },
+  { text = "only the single best benchmark score" },
+  { text = "nothing about uncertainty" },
+  { text = "just the model architecture" },
+]

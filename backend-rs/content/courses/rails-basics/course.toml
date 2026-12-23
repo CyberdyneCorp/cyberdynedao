@@ -1,0 +1,314 @@
+title = "Ruby on Rails — Basics"
+description = "Start building web apps with Rails 7: the MVC pattern and convention over configuration, scaffolding a new app and its directory layout, Active Record models and migrations, routes and RESTful controllers, rendering with ERB views and layouts, and driving everything from the Rails console and generators - with diagrams and a quiz after each lesson."
+level = "Beginner"
+
+[[lessons]]
+title = "What is Rails: MVC & convention over configuration"
+type = "text"
+duration = "10 min"
+body = "00-what-is-rails-mvc-convention-over-configuration.md"
+
+[[lessons]]
+title = "Quiz: What is Rails: MVC & convention over configuration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Convention over Configuration mean in Rails?"
+explanation = "By following conventions (a `Product` model maps to the `products` table), Rails wires things up automatically, so you write app code, not plumbing."
+options = [
+  { text = "Every project must define its layout in an XML config file" },
+  { text = "Following naming conventions lets Rails wire things up with no configuration", correct = true },
+  { text = "You must configure each model before it can map to a table" },
+  { text = "Conventions only apply to controllers, not models or views" },
+]
+
+[[lessons.quiz]]
+prompt = "In MVC, what is the controller's job?"
+explanation = "The controller is the traffic cop: it handles the request, talks to models, and chooses which view to render."
+options = [
+  { text = "Define the database schema and validations" },
+  { text = "Render the final HTML the user sees" },
+  { text = "Receive the request, call models, and pick a view to render", correct = true },
+  { text = "Store the application's business data" },
+]
+
+[[lessons.quiz]]
+prompt = "Which Rails layer is implemented by Active Record?"
+explanation = "Active Record is the Model layer: one class per database table, e.g. `class Product < ApplicationRecord`."
+options = [
+  { text = "The View" },
+  { text = "The Model", correct = true },
+  { text = "The Router" },
+  { text = "The Controller" },
+]
+
+[[lessons]]
+title = "Creating an app: rails new & the directory layout"
+type = "text"
+duration = "10 min"
+body = "02-creating-an-app-rails-new-the-directory-layout.md"
+
+[[lessons]]
+title = "Quiz: Creating an app: rails new & the directory layout"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which command scaffolds a brand-new Rails application named `blog`?"
+explanation = "`rails new blog` scaffolds a complete working application; `bin/rails server` then boots it."
+options = [
+  { text = "`bin/rails generate blog`" },
+  { text = "`rails new blog`", correct = true },
+  { text = "`bundle create blog`" },
+  { text = "`rails server blog`" },
+]
+
+[[lessons.quiz]]
+prompt = "Where do Active Record models live in a Rails app?"
+explanation = "Models live in `app/models/`, one file per table; controllers and views sit alongside in `app/`."
+options = [
+  { text = "`config/models/`" },
+  { text = "`db/migrate/`" },
+  { text = "`app/models/`", correct = true },
+  { text = "`lib/models/`" },
+]
+
+[[lessons.quiz]]
+prompt = "What file lists your application's gem dependencies?"
+explanation = "The `Gemfile` declares dependencies; `bundle install` installs them."
+options = [
+  { text = "`config/routes.rb`" },
+  { text = "`Gemfile`", correct = true },
+  { text = "`db/schema.rb`" },
+  { text = "`config/database.yml`" },
+]
+
+[[lessons]]
+title = "Active Record models & migrations"
+type = "text"
+duration = "12 min"
+body = "04-active-record-models-migrations.md"
+
+[[lessons]]
+title = "Quiz: Active Record models & migrations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a migration in Rails?"
+explanation = "Migrations are versioned, reversible steps for changing the schema, applied with `bin/rails db:migrate`."
+options = [
+  { text = "A versioned, reversible instruction for changing the schema", correct = true },
+  { text = "A copy of the production database" },
+  { text = "A controller action that updates records" },
+  { text = "A view that renders database tables" },
+]
+
+[[lessons.quiz]]
+prompt = "Given the model class `Product`, what table does Active Record expect?"
+explanation = "The class name is singular CamelCase (`Product`); the table is plural snake_case (`products`)."
+options = [
+  { text = "`Product`" },
+  { text = "`product`" },
+  { text = "`products`", correct = true },
+  { text = "`tbl_products`" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should you never edit `db/schema.rb` by hand?"
+explanation = "`schema.rb` is regenerated from migrations; changing the database through migrations keeps every environment in sync."
+options = [
+  { text = "It is encrypted and cannot be edited" },
+  { text = "It is regenerated from migrations; change the DB only through migrations", correct = true },
+  { text = "Editing it deletes all your data" },
+  { text = "It only exists in production" },
+]
+
+[[lessons]]
+title = "Routes & controllers"
+type = "text"
+duration = "12 min"
+body = "06-routes-controllers.md"
+
+[[lessons]]
+title = "Quiz: Routes & controllers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does `resources :products` generate in `config/routes.rb`?"
+explanation = "`resources :products` creates the seven RESTful routes (index, new, create, show, edit, update, destroy)."
+options = [
+  { text = "Only a single GET route for the index" },
+  { text = "The seven conventional RESTful routes for the resource", correct = true },
+  { text = "A migration to create the products table" },
+  { text = "A model class named Product" },
+]
+
+[[lessons.quiz]]
+prompt = "Inside a controller action, where does request data live?"
+explanation = "`params` holds request data: route segments, query string, and form body."
+options = [
+  { text = "In the `session` object" },
+  { text = "In the `params` hash", correct = true },
+  { text = "In `db/schema.rb`" },
+  { text = "In the `Gemfile`" },
+]
+
+[[lessons.quiz]]
+prompt = "Which controller action does `GET /products/:id` map to by convention?"
+explanation = "`GET /products/:id` routes to the `show` action, which renders one record."
+options = [
+  { text = "`index`" },
+  { text = "`create`" },
+  { text = "`show`", correct = true },
+  { text = "`edit`" },
+]
+
+[[lessons]]
+title = "Views & ERB: layouts and partials"
+type = "text"
+duration = "10 min"
+body = "08-views-erb-layouts-and-partials.md"
+
+[[lessons]]
+title = "Quiz: Views & ERB: layouts and partials"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between `<%= %>` and `<% %>` in ERB?"
+explanation = "`<%= %>` evaluates Ruby and prints the result; `<% %>` runs Ruby (loops, conditionals) without printing."
+options = [
+  { text = "`<%= %>` evaluates and prints; `<% %>` evaluates without printing", correct = true },
+  { text = "`<%= %>` is a comment; `<% %>` runs Ruby" },
+  { text = "They are identical" },
+  { text = "`<% %>` prints the result; `<%= %>` does not" },
+]
+
+[[lessons.quiz]]
+prompt = "In a layout, what does `<%= yield %>` do?"
+explanation = "`yield` is the placeholder in the layout where the rendered view is injected."
+options = [
+  { text = "Pauses rendering until the database responds" },
+  { text = "Injects the action's view HTML into the layout", correct = true },
+  { text = "Renders every partial in the app" },
+  { text = "Returns control to the router" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Rails recognise a view file as a partial?"
+explanation = "Partial filenames start with an underscore (`_product.html.erb`) and are rendered with `render`."
+options = [
+  { text = "Its name ends in `.partial`" },
+  { text = "Its name starts with an underscore, e.g. `_product.html.erb`", correct = true },
+  { text = "It is stored in `app/partials/`" },
+  { text = "It is declared in `config/routes.rb`" },
+]
+
+[[lessons]]
+title = "The Rails console & generators"
+type = "text"
+duration = "10 min"
+body = "10-the-rails-console-generators.md"
+
+[[lessons]]
+title = "Quiz: The Rails console & generators"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does `bin/rails console` give you?"
+explanation = "The console opens an IRB session with the full app loaded - models, the database, helpers - ideal for trying Active Record queries."
+options = [
+  { text = "A read-only view of the production logs" },
+  { text = "An interactive session with your whole app and models loaded", correct = true },
+  { text = "A web server on port 3000" },
+  { text = "A new migration file" },
+]
+
+[[lessons.quiz]]
+prompt = "Which generator creates a full CRUD slice (model, migration, controller, views, routes)?"
+explanation = "`scaffold` generates the whole CRUD slice end to end; `destroy scaffold` undoes it."
+options = [
+  { text = "`bin/rails g model`" },
+  { text = "`bin/rails g controller`" },
+  { text = "`bin/rails g scaffold`", correct = true },
+  { text = "`bin/rails g migration`" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you undo files created by a generator?"
+explanation = "`bin/rails destroy` symmetrically removes whatever the matching `generate` command created."
+options = [
+  { text = "Delete them manually one by one only" },
+  { text = "`bin/rails destroy <generator> <name>`", correct = true },
+  { text = "`bin/rails db:rollback`" },
+  { text = "`bundle remove`" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the three layers of Rails' MVC architecture?"
+explanation = "Rails is Model-View-Controller: models hold data/logic, views render output, controllers coordinate."
+options = [
+  { text = "Module, Variable, Class" },
+  { text = "Model, View, Controller", correct = true },
+  { text = "Migration, View, Cache" },
+  { text = "Method, Validation, Callback" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command applies pending migrations to the database?"
+explanation = "`bin/rails db:migrate` applies pending migrations; `db:rollback` undoes the last one."
+options = [
+  { text = "`bin/rails db:migrate`", correct = true },
+  { text = "`bin/rails server`" },
+  { text = "`bundle install`" },
+  { text = "`bin/rails console`" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the router do in Rails?"
+explanation = "The router (`config/routes.rb`) maps each request's verb + path to a controller action."
+options = [
+  { text = "Stores user passwords securely" },
+  { text = "Maps an HTTP verb and path to a controller action", correct = true },
+  { text = "Renders ERB templates into HTML" },
+  { text = "Defines validations on a model" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you pass a controller's data into its view?"
+explanation = "Instance variables set in the action (`@products`) are visible in the rendered view."
+options = [
+  { text = "By returning it from the action" },
+  { text = "By setting instance variables like `@products`", correct = true },
+  { text = "By writing it to `db/schema.rb`" },
+  { text = "By storing it in the Gemfile" },
+]
+
+[[lessons.quiz]]
+prompt = "Given `class Comment < ApplicationRecord`, which table does Rails map it to?"
+explanation = "Convention maps the singular CamelCase class `Comment` to the plural snake_case table `comments`."
+options = [
+  { text = "`Comment`" },
+  { text = "`comment`" },
+  { text = "`comments`", correct = true },
+  { text = "`tbl_comment`" },
+]
+
+[[lessons.quiz]]
+prompt = "Which ERB tag prints its evaluated result into the page?"
+explanation = "`<%= %>` evaluates Ruby and prints the result; `<% %>` runs code without printing."
+options = [
+  { text = "`<% %>`" },
+  { text = "`<%= %>`", correct = true },
+  { text = "`<%# %>`" },
+  { text = "`{{ }}`" },
+]

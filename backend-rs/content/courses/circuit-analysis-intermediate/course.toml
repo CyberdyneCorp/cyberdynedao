@@ -1,0 +1,314 @@
+title = "Circuit Analysis — Intermediate"
+description = "Circuits that store energy and change in time: the i–v laws and energy of capacitors and inductors, first-order RC/RL transients and the time constant, second-order RLC damping, and AC steady-state via phasors, impedance/admittance and AC power (real, reactive, apparent and power factor). Interactive transient and sinusoid plots throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Capacitors & inductors"
+type = "text"
+duration = "11 min"
+body = "00-capacitors-inductors.md"
+
+[[lessons]]
+title = "Quiz: Capacitors & inductors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The i–v law for a capacitor is:"
+explanation = "A capacitor obeys $i_C = C\\,dv/dt$; an inductor obeys $v_L = L\\,di/dt$."
+options = [
+  { text = "$i_C = C\\,dv/dt$", correct = true },
+  { text = "$v_C = C\\,di/dt$" },
+  { text = "$i_C = v/C$" },
+  { text = "$i_C = C\\,v$" },
+]
+
+[[lessons.quiz]]
+prompt = "At DC steady state (nothing changing), a capacitor and an inductor look like:"
+explanation = "At DC, $i_C=0$ (open) and $v_L=0$ (short)."
+options = [
+  { text = "capacitor → short, inductor → open" },
+  { text = "capacitor → open, inductor → short", correct = true },
+  { text = "both → open circuits" },
+  { text = "both → short circuits" },
+]
+
+[[lessons.quiz]]
+prompt = "The energy stored in a capacitor is:"
+explanation = "Capacitor energy is $\\tfrac12 C v^2$; inductor energy is $\\tfrac12 L i^2$."
+options = [
+  { text = "$\\tfrac12 C v^2$", correct = true },
+  { text = "$C v$" },
+  { text = "$\\tfrac12 C v$" },
+  { text = "$C v^2$" },
+]
+
+[[lessons]]
+title = "First-order RC/RL transients"
+type = "text"
+duration = "12 min"
+body = "02-first-order-rc-rl-transients.md"
+
+[[lessons]]
+title = "Quiz: First-order RC/RL transients"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The time constant of an RC circuit is:"
+explanation = "An RC circuit has $\\tau = RC$; an RL circuit has $\\tau = L/R$."
+options = [
+  { text = "$R/C$" },
+  { text = "$RC$", correct = true },
+  { text = "$L/R$" },
+  { text = "$1/(RC)$" },
+]
+
+[[lessons.quiz]]
+prompt = "After one time constant, a charging RC step response reaches about:"
+explanation = "$v_C(\\tau)=V_s(1-e^{-1})\\approx 0.63\\,V_s$, i.e. about 63%."
+options = [
+  { text = "37% of its final value" },
+  { text = "50% of its final value" },
+  { text = "63% of its final value", correct = true },
+  { text = "99% of its final value" },
+]
+
+[[lessons.quiz]]
+prompt = "The general first-order response can be written as:"
+explanation = "Final value plus the decaying difference from the initial value: a single exponential."
+options = [
+  { text = "$x(t) = x(\\infty) + (x(0) - x(\\infty))e^{-t/\\tau}$", correct = true },
+  { text = "$x(t) = x(0)e^{t/\\tau}$" },
+  { text = "$x(t) = x(\\infty)\\,t/\\tau$" },
+  { text = "$x(t) = x(0) + x(\\infty)t$" },
+]
+
+[[lessons]]
+title = "Second-order RLC transients"
+type = "text"
+duration = "12 min"
+body = "04-second-order-rlc-transients.md"
+
+[[lessons]]
+title = "Quiz: Second-order RLC transients"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An RLC circuit with damping ratio $\\zeta < 1$ is:"
+explanation = "$\\zeta<1$ is underdamped: complex roots produce a decaying ringing response."
+options = [
+  { text = "overdamped, with no oscillation" },
+  { text = "underdamped, oscillating (ringing) while it decays", correct = true },
+  { text = "critically damped" },
+  { text = "unstable and growing" },
+]
+
+[[lessons.quiz]]
+prompt = "Critical damping ($\\zeta = 1$) gives:"
+explanation = "Critically damped is the fastest approach to the final value without overshoot."
+options = [
+  { text = "the fastest response with no overshoot", correct = true },
+  { text = "the slowest possible response" },
+  { text = "sustained oscillation forever" },
+  { text = "maximum overshoot" },
+]
+
+[[lessons.quiz]]
+prompt = "The undamped natural frequency of an RLC circuit is:"
+explanation = "The natural frequency is $\\omega_0 = 1/\\sqrt{LC}$."
+options = [
+  { text = "$\\omega_0 = 1/\\sqrt{LC}$", correct = true },
+  { text = "$\\omega_0 = \\sqrt{LC}$" },
+  { text = "$\\omega_0 = R/L$" },
+  { text = "$\\omega_0 = 1/(RC)$" },
+]
+
+[[lessons]]
+title = "AC steady-state & phasors"
+type = "text"
+duration = "11 min"
+body = "06-ac-steady-state-phasors.md"
+
+[[lessons]]
+title = "Quiz: AC steady-state & phasors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In AC steady state, a linear circuit's response to a sinusoid is a sinusoid:"
+explanation = "Linear circuits preserve frequency; only amplitude and phase change."
+options = [
+  { text = "at a different frequency, same amplitude" },
+  { text = "at the same frequency, with changed amplitude and phase", correct = true },
+  { text = "that is no longer sinusoidal" },
+  { text = "only if the circuit is purely resistive" },
+]
+
+[[lessons.quiz]]
+prompt = "A phasor represents a sinusoid $V_m\\cos(\\omega t+\\phi)$ by:"
+explanation = "The phasor $V_m e^{j\\phi}=V_m\\angle\\phi$ keeps amplitude and phase, dropping $\\cos\\omega t$."
+options = [
+  { text = "its instantaneous value at $t=0$" },
+  { text = "the complex number $V_m\\,e^{j\\phi}$ (amplitude and phase)", correct = true },
+  { text = "its average value over one period" },
+  { text = "its frequency alone" },
+]
+
+[[lessons.quiz]]
+prompt = "Using phasors, the time-derivative operator $d/dt$ becomes:"
+explanation = "In the phasor domain $d/dt \\to j\\omega$, turning calculus into algebra."
+options = [
+  { text = "division by $\\omega$" },
+  { text = "multiplication by $j\\omega$", correct = true },
+  { text = "multiplication by $\\omega^2$" },
+  { text = "a constant offset" },
+]
+
+[[lessons]]
+title = "Impedance & admittance"
+type = "text"
+duration = "11 min"
+body = "08-impedance-admittance.md"
+
+[[lessons]]
+title = "Quiz: Impedance & admittance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The impedance of an inductor is:"
+explanation = "$Z_L = j\\omega L$; the capacitor is $Z_C = 1/(j\\omega C)$."
+options = [
+  { text = "$1/(j\\omega L)$" },
+  { text = "$j\\omega L$", correct = true },
+  { text = "$\\omega L$ (real)" },
+  { text = "$L/(j\\omega)$" },
+]
+
+[[lessons.quiz]]
+prompt = "Writing $Z = R + jX$, a positive reactance $X$ corresponds to:"
+explanation = "Inductive reactance is positive (voltage leads); capacitive is negative (voltage lags)."
+options = [
+  { text = "a capacitor, with voltage lagging current" },
+  { text = "an inductor, with voltage leading current", correct = true },
+  { text = "a pure resistor" },
+  { text = "a short circuit" },
+]
+
+[[lessons.quiz]]
+prompt = "Admittance $Y$ is defined as:"
+explanation = "Admittance is the reciprocal of impedance, $Y = 1/Z$."
+options = [
+  { text = "$1/Z$", correct = true },
+  { text = "$Z^2$" },
+  { text = "$jZ$" },
+  { text = "the real part of $Z$" },
+]
+
+[[lessons]]
+title = "AC power & power factor"
+type = "text"
+duration = "12 min"
+body = "10-ac-power-power-factor.md"
+
+[[lessons]]
+title = "Quiz: AC power & power factor"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Real (average) power delivered to an AC load is:"
+explanation = "Real power is $P = V_{rms}I_{rms}\\cos\\theta$ (watts)."
+options = [
+  { text = "$V_{rms} I_{rms}\\sin\\theta$" },
+  { text = "$V_{rms} I_{rms}\\cos\\theta$", correct = true },
+  { text = "$V_{rms} I_{rms}$" },
+  { text = "$V_{rms} I_{rms}\\tan\\theta$" },
+]
+
+[[lessons.quiz]]
+prompt = "The power factor of a load is:"
+explanation = "Power factor is $\\cos\\theta = P/S$; it is 1 for a purely resistive load."
+options = [
+  { text = "$\\sin\\theta = Q/S$" },
+  { text = "$\\cos\\theta = P/S$", correct = true },
+  { text = "$\\tan\\theta = Q/P$" },
+  { text = "$S/P$" },
+]
+
+[[lessons.quiz]]
+prompt = "Apparent ($S$), real ($P$) and reactive ($Q$) power are related by:"
+explanation = "They form a right triangle: $S^2 = P^2 + Q^2$."
+options = [
+  { text = "$S = P + Q$" },
+  { text = "$S^2 = P^2 + Q^2$", correct = true },
+  { text = "$S = P - Q$" },
+  { text = "$P^2 = S^2 + Q^2$" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which two element laws are correct?"
+explanation = "Capacitor: $i_C = C\\,dv/dt$. Inductor: $v_L = L\\,di/dt$."
+options = [
+  { text = "$i_C = C\\,dv/dt$ and $v_L = L\\,di/dt$", correct = true },
+  { text = "$v_C = C\\,di/dt$ and $i_L = L\\,dv/dt$" },
+  { text = "$i_C = v/C$ and $v_L = i/L$" },
+  { text = "$i_C = C\\,v$ and $v_L = L\\,i$" },
+]
+
+[[lessons.quiz]]
+prompt = "A first-order circuit settles to within about 1% of its final value after roughly:"
+explanation = "After about $5\\tau$ the exponential has decayed to under 1% remaining."
+options = [
+  { text = "$1\\tau$" },
+  { text = "$2\\tau$" },
+  { text = "$5\\tau$", correct = true },
+  { text = "$0.5\\tau$" },
+]
+
+[[lessons.quiz]]
+prompt = "Matching damping regime to behaviour, which is correct?"
+explanation = "Underdamped rings; critically damped is fastest with no overshoot; overdamped crawls in slowly."
+options = [
+  { text = "Underdamped → no oscillation; overdamped → rings" },
+  { text = "Underdamped → rings; critically damped → fastest without overshoot", correct = true },
+  { text = "Critically damped → maximum overshoot" },
+  { text = "Overdamped → unstable" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about phasor-domain impedances is correct?"
+explanation = "$Z_L=j\\omega L$, $Z_C=1/(j\\omega C)$, and series/parallel rules carry over from resistors."
+options = [
+  { text = "$Z_L = j\\omega L$ and $Z_C = 1/(j\\omega C)$, and they combine like resistors", correct = true },
+  { text = "$Z_L = 1/(j\\omega L)$ and $Z_C = j\\omega C$" },
+  { text = "impedances cannot be combined in series or parallel" },
+  { text = "all impedances are purely real" },
+]
+
+[[lessons.quiz]]
+prompt = "An inductor's reactance magnitude as frequency increases:"
+explanation = "$|Z_L| = \\omega L$ grows with frequency, so an inductor blocks high frequencies."
+options = [
+  { text = "increases, since $|Z_L| = \\omega L$", correct = true },
+  { text = "decreases, since $|Z_L| = 1/(\\omega L)$" },
+  { text = "stays constant" },
+  { text = "becomes negative" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do plants install power-factor-correction capacitors?"
+explanation = "Capacitors supply leading reactive power that cancels inductive $Q$, pushing pf toward 1."
+options = [
+  { text = "to increase reactive power $Q$" },
+  { text = "to cancel inductive reactive power and raise the power factor toward 1", correct = true },
+  { text = "to lower the source voltage" },
+  { text = "to convert real power into reactive power" },
+]

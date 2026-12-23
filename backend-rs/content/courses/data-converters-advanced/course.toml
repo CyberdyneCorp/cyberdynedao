@@ -1,0 +1,314 @@
+title = "Data Converters & PLLs — Advanced"
+description = "Clocks and timing as a discipline: the phase-locked loop and its parts (phase detector, charge pump, VCO, loop filter), PLL dynamics and lock time, jitter and phase noise, integer-N and fractional-N frequency synthesis, clock & data recovery, and the mixed-signal layout that keeps noise from wrecking it all. The timing backbone of every radio and high-speed link, with interactive plots."
+level = "Advanced"
+
+[[lessons]]
+title = "Phase-locked loops: the building blocks"
+type = "text"
+duration = "12 min"
+body = "00-phase-locked-loops-the-building-blocks.md"
+
+[[lessons]]
+title = "Quiz: Phase-locked loops: the building blocks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the phase/frequency detector (PFD) in a PLL output?"
+explanation = "The PFD compares reference and feedback phase, emitting UP/DOWN pulses proportional to the error."
+options = [
+  { text = "A smooth control voltage for the VCO" },
+  { text = "UP/DOWN pulses proportional to the phase error", correct = true },
+  { text = "The divided output frequency" },
+  { text = "A shaped noise spectrum" },
+]
+
+[[lessons.quiz]]
+prompt = "With a divide-by-N in the feedback path, what is the locked output frequency?"
+explanation = "The loop drives the divided output to match the reference, so f_out = N*f_ref, a frequency multiplier."
+options = [
+  { text = "f_ref divided by N" },
+  { text = "N times f_ref", correct = true },
+  { text = "f_ref minus N" },
+  { text = "The VCO free-running frequency f_0" },
+]
+
+[[lessons.quiz]]
+prompt = "What role does the loop filter play in a PLL?"
+explanation = "The loop filter smooths the charge-pump current into the VCO control voltage and acts as the loop's compensator."
+options = [
+  { text = "It generates the reference clock" },
+  { text = "It low-pass filters the charge into a smooth control voltage and sets the loop dynamics", correct = true },
+  { text = "It divides the output frequency" },
+  { text = "It compares phases" },
+]
+
+[[lessons]]
+title = "PLL dynamics: bandwidth, stability & lock time"
+type = "text"
+duration = "13 min"
+body = "02-pll-dynamics-bandwidth-stability-lock-time.md"
+
+[[lessons]]
+title = "Quiz: PLL dynamics: bandwidth, stability & lock time"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which damping factor is the usual sweet spot for a fast, low-overshoot PLL lock?"
+explanation = "A damping of about 0.707 gives fast settling with minimal overshoot, the standard choice."
+options = [
+  { text = "zeta about 0.1" },
+  { text = "zeta about 0.707", correct = true },
+  { text = "zeta about 3" },
+  { text = "zeta = 0" },
+]
+
+[[lessons.quiz]]
+prompt = "A wider PLL loop bandwidth does what?"
+explanation = "Wide bandwidth speeds locking and cleans VCO noise but lets through more reference noise; narrow does the reverse."
+options = [
+  { text = "Locks slower and rejects reference noise better" },
+  { text = "Locks faster and tracks the reference, but passes more reference noise and spurs", correct = true },
+  { text = "Has no effect on lock time" },
+  { text = "Eliminates VCO phase noise entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a PLL treat VCO noise versus reference noise?"
+explanation = "The loop suppresses low-frequency VCO noise (high-pass) and high-frequency reference noise (low-pass)."
+options = [
+  { text = "It low-passes both" },
+  { text = "It high-passes both" },
+  { text = "It high-pass filters VCO noise and low-pass filters reference noise", correct = true },
+  { text = "It amplifies both equally" },
+]
+
+[[lessons]]
+title = "Jitter & phase noise"
+type = "text"
+duration = "12 min"
+body = "04-jitter-phase-noise.md"
+
+[[lessons]]
+title = "Quiz: Jitter & phase noise"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Jitter and phase noise are best described as what?"
+explanation = "Jitter (time domain) and phase noise (frequency domain) are two views of the same timing uncertainty."
+options = [
+  { text = "Two unrelated impairments" },
+  { text = "Time-domain and frequency-domain views of the same phenomenon", correct = true },
+  { text = "Static linearity errors" },
+  { text = "Quantization effects only" },
+]
+
+[[lessons.quiz]]
+prompt = "Phase noise is typically specified in what units?"
+explanation = "Phase noise L(f) is the sideband power relative to the carrier per hertz, in dBc/Hz at a given offset."
+options = [
+  { text = "Volts RMS" },
+  { text = "dBc/Hz at an offset from the carrier", correct = true },
+  { text = "LSB" },
+  { text = "Picoseconds per bit" },
+]
+
+[[lessons.quiz]]
+prompt = "How does ADC aperture jitter limit SNR for a high-frequency input?"
+explanation = "SNR = -20*log10(2*pi*f_in*sigma_t); faster inputs make the same jitter cause larger sampling errors."
+options = [
+  { text = "It has no effect at high frequencies" },
+  { text = "SNR falls as the input frequency rises, since timing error becomes a larger voltage error", correct = true },
+  { text = "It only affects DC accuracy" },
+  { text = "It improves SNR at GHz inputs" },
+]
+
+[[lessons]]
+title = "Frequency synthesis: integer-N & fractional-N"
+type = "text"
+duration = "12 min"
+body = "06-frequency-synthesis-integer-n-fractional-n.md"
+
+[[lessons]]
+title = "Quiz: Frequency synthesis: integer-N & fractional-N"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In an integer-N synthesizer, what sets the channel spacing (frequency resolution)?"
+explanation = "Integer-N output steps by f_ref, so the reference frequency is the channel spacing."
+options = [
+  { text = "The VCO gain K_VCO" },
+  { text = "The reference frequency f_ref", correct = true },
+  { text = "The loop filter order" },
+  { text = "The charge-pump current" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a fractional-N synthesizer achieve fine resolution with a large f_ref?"
+explanation = "Switching the divider between N and N+1 gives a fractional average ratio while keeping f_ref large."
+options = [
+  { text = "By using two reference oscillators" },
+  { text = "By dithering the integer divider so the average ratio is fractional", correct = true },
+  { text = "By removing the loop filter" },
+  { text = "By lowering the VCO gain" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a sigma-delta modulator used in fractional-N synthesizers?"
+explanation = "A sigma-delta modulator randomises and high-pass shapes the divider sequence, pushing fractional spurs out of band."
+options = [
+  { text = "To divide the output frequency" },
+  { text = "To shape the divider-dither noise to high offsets the loop filter removes", correct = true },
+  { text = "To detect phase errors" },
+  { text = "To generate the reference clock" },
+]
+
+[[lessons]]
+title = "Clock & data recovery"
+type = "text"
+duration = "11 min"
+body = "08-clock-data-recovery.md"
+
+[[lessons]]
+title = "Quiz: Clock & data recovery"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What problem is clock and data recovery (CDR) solving?"
+explanation = "Serial links send data with no clock, so the CDR recovers timing from the data transitions themselves."
+options = [
+  { text = "Removing quantization noise from an ADC" },
+  { text = "Extracting a sampling clock from data sent with no separate clock line", correct = true },
+  { text = "Compensating sinc droop in a DAC" },
+  { text = "Reducing INL in a converter" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do serial links use line coding like 8b/10b or scrambling?"
+explanation = "Long runs of identical bits starve the CDR of edges, so coding ensures sufficient transition density."
+options = [
+  { text = "To increase the bit rate" },
+  { text = "To guarantee enough transitions so the CDR loop stays locked", correct = true },
+  { text = "To remove the loop filter" },
+  { text = "To raise the VCO gain" },
+]
+
+[[lessons.quiz]]
+prompt = "A bang-bang (Alexander) phase detector reports what?"
+explanation = "A bang-bang PD is a 1-bit quantizer in the loop, reporting only early/late, giving a robust low-power CDR."
+options = [
+  { text = "The exact phase error in degrees" },
+  { text = "Only whether the clock is early or late (1-bit)", correct = true },
+  { text = "The amplitude of the data signal" },
+  { text = "The frequency offset in hertz" },
+]
+
+[[lessons]]
+title = "Mixed-signal layout & noise coupling"
+type = "text"
+duration = "11 min"
+body = "10-mixed-signal-layout-noise-coupling.md"
+
+[[lessons]]
+title = "Quiz: Mixed-signal layout & noise coupling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does fast digital switching corrupt sensitive analog circuits?"
+explanation = "Digital current spikes couple via shared supplies, substrate and parasitic caps, raising the noise floor and spurs."
+options = [
+  { text = "Only through radiated electromagnetic fields" },
+  { text = "Through shared supplies, the substrate and parasitic capacitance", correct = true },
+  { text = "By changing the quantization step size" },
+  { text = "It cannot couple into analog circuits" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are analog and digital supplies and grounds often separated and joined at a star point?"
+explanation = "Splitting AVDD/DVDD and AGND/DGND with a single star tie keeps noisy digital return current away from analog nodes."
+options = [
+  { text = "To reduce the chip area" },
+  { text = "So digital return current does not flow under sensitive analog circuits", correct = true },
+  { text = "To increase the clock frequency" },
+  { text = "To eliminate the need for decoupling caps" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of local decoupling capacitors at each supply pin?"
+explanation = "Local bypass caps supply transient switching current nearby, shrinking the noisy current loop and supply bounce."
+options = [
+  { text = "To filter the input signal before sampling" },
+  { text = "To give switching current a short local loop instead of a long noisy one", correct = true },
+  { text = "To divide the output frequency" },
+  { text = "To increase the VCO gain" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which block sets a PLL's loop dynamics (bandwidth and damping)?"
+explanation = "The loop filter is the loop's compensator, setting bandwidth, damping and thus stability and lock time."
+options = [
+  { text = "The phase detector" },
+  { text = "The VCO" },
+  { text = "The loop filter", correct = true },
+  { text = "The feedback divider" },
+]
+
+[[lessons.quiz]]
+prompt = "Integrating a phase-noise curve over a frequency band yields what?"
+explanation = "Integrating phase noise over an offset band gives the RMS jitter, the bridge between the two domains."
+options = [
+  { text = "The carrier frequency" },
+  { text = "The RMS jitter in that band", correct = true },
+  { text = "The INL of the converter" },
+  { text = "The oversampling ratio" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the key advantage of fractional-N over integer-N synthesis?"
+explanation = "Fractional-N keeps f_ref large (fast lock, low N) while a dithered divider gives fine frequency resolution."
+options = [
+  { text = "It needs no VCO" },
+  { text = "Fine resolution with a large reference, giving faster lock and less noise multiplication", correct = true },
+  { text = "It removes all phase noise" },
+  { text = "It eliminates the loop filter" },
+]
+
+[[lessons.quiz]]
+prompt = "A CDR is essentially what kind of circuit?"
+explanation = "A CDR is a PLL that derives its phase reference from the incoming data edges rather than a clean clock."
+options = [
+  { text = "A sigma-delta ADC" },
+  { text = "A flash DAC" },
+  { text = "A PLL whose phase detector locks to data transitions", correct = true },
+  { text = "A resistor-string divider" },
+]
+
+[[lessons.quiz]]
+prompt = "Which layout practice most directly protects a converter's last bit and a PLL's phase noise?"
+explanation = "Grounding, guarding and decoupling decide the noise floor and phase noise as much as the circuit itself."
+options = [
+  { text = "Using the smallest possible transistors" },
+  { text = "Supply/ground separation, guard rings, and local decoupling", correct = true },
+  { text = "Increasing the clock frequency" },
+  { text = "Removing the anti-alias filter" },
+]
+
+[[lessons.quiz]]
+prompt = "For a high-frequency input, why does even femtosecond aperture jitter dominate ADC SNR?"
+explanation = "Sampling-instant error becomes a larger voltage error as the signal slews faster, so jitter caps SNR at high f_in."
+options = [
+  { text = "Because jitter only affects DC levels" },
+  { text = "Because SNR = -20 log10(2*pi*f_in*sigma_t), so error grows with input frequency", correct = true },
+  { text = "Because jitter increases the LSB size" },
+  { text = "Because jitter improves at high frequencies" },
+]

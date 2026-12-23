@@ -1,0 +1,181 @@
+title = "Modern C++ — Basics"
+description = "Start modern C++ (C++17/20): compiling a program, types and references, control flow, functions and lambdas — the foundation for systems, games, and high-performance code."
+level = "Beginner"
+
+[[lessons]]
+title = "Getting started with modern C++"
+type = "text"
+duration = "8 min"
+body = "00-getting-started-with-modern-c.md"
+
+[[lessons]]
+title = "Quiz: Getting started with modern C++"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the main function return on success?"
+explanation = "The lesson states main returns an int where 0 means success."
+options = [
+  { text = "A std::string" },
+  { text = "An int with the value 0", correct = true },
+  { text = "A bool set to true" },
+  { text = "Nothing, it is void" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the auto keyword do in a declaration like auto x = 42;?"
+explanation = "The lesson says auto lets the compiler infer a type, so auto x = 42; is an int."
+options = [
+  { text = "Lets the compiler infer the type, here int", correct = true },
+  { text = "Forces the variable to be a double" },
+  { text = "Makes the variable a constant" },
+  { text = "Allocates the variable on the heap" },
+]
+
+[[lessons.quiz]]
+prompt = "What is std:: in the example program?"
+explanation = "The lesson explains that std:: is the standard-library namespace."
+options = [
+  { text = "The name of the main function" },
+  { text = "A compiler flag for C++20" },
+  { text = "The standard-library namespace", correct = true },
+  { text = "A header file that must be created" },
+]
+
+[[lessons]]
+title = "Types, variables & references"
+type = "text"
+duration = "9 min"
+body = "02-types-variables-references.md"
+
+[[lessons]]
+title = "Quiz: Types, variables & references"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When is the type of a variable in C++ checked?"
+explanation = "The lesson states C++ is statically typed and every variable has a fixed type checked at compile time."
+options = [
+  { text = "At compile time, since C++ is statically typed", correct = true },
+  { text = "At run time only" },
+  { text = "Never, types are dynamic" },
+  { text = "Only when using auto" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a reference in C++ according to the lesson?"
+explanation = "The lesson defines a reference as an alias for an existing variable."
+options = [
+  { text = "A value that can be null or reseated" },
+  { text = "An alias for an existing variable", correct = true },
+  { text = "A header from the standard library" },
+  { text = "A copy of a variable stored on the heap" },
+]
+
+[[lessons.quiz]]
+prompt = "Why might you reach for a pointer instead of a reference?"
+explanation = "The lesson advises using pointers only when you need nullability or reseating."
+options = [
+  { text = "Because pointers are always faster than references" },
+  { text = "Because references cannot hold integers" },
+  { text = "When you need nullability or reseating", correct = true },
+  { text = "Because pointers do not need an address" },
+]
+
+[[lessons]]
+title = "Control flow, functions & lambdas"
+type = "text"
+duration = "9 min"
+body = "04-control-flow-functions-lambdas.md"
+
+[[lessons]]
+title = "Quiz: Control flow, functions & lambdas"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What kind of loop is for (int n : v) shown in the lesson?"
+explanation = "The lesson labels for (int n : v) as a range-based for loop."
+options = [
+  { text = "A range-based for loop", correct = true },
+  { text = "A while loop" },
+  { text = "A do-while loop" },
+  { text = "An infinite loop" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the capture list [] of a lambda specify?"
+explanation = "The lesson says [] is the capture list and shows capturing factor by value."
+options = [
+  { text = "The return type of the lambda" },
+  { text = "The parameters passed to the lambda" },
+  { text = "What outside variables the lambda captures", correct = true },
+  { text = "The name of the lambda function" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the capture form [&] do?"
+explanation = "The lesson states [=] copies and [&] captures by reference."
+options = [
+  { text = "Captures by reference", correct = true },
+  { text = "Copies all captured variables" },
+  { text = "Captures nothing" },
+  { text = "Captures only the first argument" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "Which command compiles hello.cpp with the C++20 standard?"
+explanation = "The lesson shows g++ -std=c++20 hello.cpp -o hello as the compile command."
+options = [
+  { text = "python hello.cpp -o hello" },
+  { text = "g++ -std=c++20 hello.cpp -o hello", correct = true },
+  { text = "gcc hello.cpp --run" },
+  { text = "c++20 build hello.cpp" },
+]
+
+[[lessons.quiz]]
+prompt = "Which keyword marks a value that cannot change, as in const int MAX = 100;?"
+explanation = "The lesson uses const to declare a value that cannot change."
+options = [
+  { text = "auto" },
+  { text = "static" },
+  { text = "const", correct = true },
+  { text = "final" },
+]
+
+[[lessons.quiz]]
+prompt = "After int& ref = x; the statement ref = 20; does what?"
+explanation = "The lesson shows ref is x, so assigning to ref changes x to 20."
+options = [
+  { text = "Creates a new variable named ref" },
+  { text = "Sets x to 20 because ref is an alias for x", correct = true },
+  { text = "Leaves x unchanged" },
+  { text = "Causes a compile error" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the lambda auto square = [](int x) { return x * x; }; return for square(5)?"
+explanation = "The lesson shows square(5) evaluates to 25."
+options = [
+  { text = "10" },
+  { text = "25", correct = true },
+  { text = "5" },
+  { text = "55" },
+]
+
+[[lessons.quiz]]
+prompt = "What type does auto total = count * 2; get when count is an int?"
+explanation = "The lesson shows auto total = count * 2; is inferred as int."
+options = [
+  { text = "double" },
+  { text = "bool" },
+  { text = "int", correct = true },
+  { text = "std::string" },
+]

@@ -1,0 +1,110 @@
+title = "Computer Networking — Advanced"
+description = "Performance and the modern Internet: TCP congestion control and the bandwidth-delay product, queuing and QoS, BGP and how the Internet routes between networks, CDNs and load balancing, and HTTP/2, HTTP/3 (QUIC) — with a runnable congestion-window simulation."
+level = "Advanced"
+
+[[lessons]]
+title = "TCP congestion control"
+type = "text"
+duration = "11 min"
+body = "00-tcp-congestion-control.md"
+
+[[lessons]]
+title = "Simulate the AIMD congestion window"
+type = "code"
+duration = "13 min"
+body = "01-simulate-the-aimd-congestion-window.md"
+
+[[lessons]]
+title = "Bandwidth, latency & the BDP"
+type = "text"
+duration = "10 min"
+body = "02-bandwidth-latency-the-bdp.md"
+
+[[lessons]]
+title = "Queuing, QoS & buffer bloat"
+type = "text"
+duration = "9 min"
+body = "03-queuing-qos-buffer-bloat.md"
+
+[[lessons]]
+title = "BGP & how the Internet routes"
+type = "text"
+duration = "10 min"
+body = "04-bgp-how-the-internet-routes.md"
+
+[[lessons]]
+title = "CDNs, load balancing & anycast"
+type = "text"
+duration = "9 min"
+body = "05-cdns-load-balancing-anycast.md"
+
+[[lessons]]
+title = "The modern web: HTTP/2, HTTP/3 & QUIC"
+type = "text"
+duration = "10 min"
+body = "06-the-modern-web-http-2-http-3-quic.md"
+
+[[lessons]]
+title = "Quiz: Performance & the Modern Internet"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What pattern does TCP's AIMD congestion control produce?"
+explanation = "Additive increase + multiplicative decrease climbs gently and halves on loss — the classic sawtooth."
+options = [
+  { text = "A sawtooth — gradual linear increase, then a sharp multiplicative cut on loss", correct = true },
+  { text = "A flat line" },
+  { text = "Constant exponential growth" },
+  { text = "Random jumps" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the bandwidth-delay product (BDP)?"
+explanation = "BDP is the 'bits in the pipe'; a window smaller than the BDP leaves capacity idle."
+options = [
+  { text = "bandwidth × RTT — how much data must be in flight to keep a link full", correct = true },
+  { text = "bandwidth ÷ RTT" },
+  { text = "The number of hops to the destination" },
+  { text = "The size of a packet" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does buffer bloat hurt performance?"
+explanation = "Huge buffers trade drops for delay; AQM (CoDel) keeps queues short to control latency."
+options = [
+  { text = "Oversized queues add latency and delay TCP's loss signal, so pages crawl under load", correct = true },
+  { text = "It drops too many packets immediately" },
+  { text = "It encrypts the queue" },
+  { text = "It reduces bandwidth to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "What does BGP route between?"
+explanation = "BGP is the path-vector protocol connecting ASes; routes are chosen by policy, not just hop count."
+options = [
+  { text = "Autonomous Systems (independent networks) across the Internet, by policy", correct = true },
+  { text = "Hosts within a single subnet" },
+  { text = "Threads within a process" },
+  { text = "Files on a disk" },
+]
+
+[[lessons.quiz]]
+prompt = "How does anycast reduce latency?"
+explanation = "One address served from many locations sends users to a topologically close instance (also aids DDoS defence)."
+options = [
+  { text = "The same IP is announced from many sites; BGP routes each user to the nearest one", correct = true },
+  { text = "It encrypts traffic end-to-end" },
+  { text = "It increases the bandwidth of each link" },
+  { text = "It assigns every user a unique IP" },
+]
+
+[[lessons.quiz]]
+prompt = "What key problem does HTTP/3 (QUIC over UDP) solve versus HTTP/2?"
+explanation = "On TCP, one lost packet stalls all HTTP/2 streams; QUIC isolates loss per stream and speeds up setup."
+options = [
+  { text = "TCP-level head-of-line blocking — QUIC gives each stream independent delivery", correct = true },
+  { text = "It removes the need for encryption" },
+  { text = "It eliminates DNS" },
+  { text = "It makes HTTP stateful" },
+]

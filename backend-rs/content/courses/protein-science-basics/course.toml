@@ -1,0 +1,273 @@
+title = "Protein Science & Enzymology — Basics"
+description = "The molecular vocabulary of proteins: the twenty amino acids and their side-chain chemistry, the rigid peptide bond, and the four levels of structure from sequence to quaternary assembly. We meet the forces that hold folds together and the idea that a protein's three-dimensional shape is what does the work. Interactive structure and energy plots and pathway diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "Amino acids: the building blocks"
+type = "text"
+duration = "11 min"
+body = "00-amino-acids-the-building-blocks.md"
+
+[[lessons]]
+title = "Quiz: Amino acids: the building blocks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes one standard amino acid from another?"
+explanation = "All twenty share the same backbone; only the variable side chain differs."
+options = [
+  { text = "The side chain (R group)", correct = true },
+  { text = "The alpha-carbon" },
+  { text = "The amino group" },
+  { text = "The carboxyl group" },
+]
+
+[[lessons.quiz]]
+prompt = "Which amino acid can form a disulfide bond?"
+explanation = "Two cysteine thiol groups oxidise to form a covalent disulfide bond."
+options = [
+  { text = "Cysteine", correct = true },
+  { text = "Glycine" },
+  { text = "Alanine" },
+  { text = "Leucine" },
+]
+
+[[lessons.quiz]]
+prompt = "Aspartate and glutamate are classified as:"
+explanation = "Asp and Glu carry carboxylate side chains, making them acidic."
+options = [
+  { text = "acidic side chains", correct = true },
+  { text = "basic side chains" },
+  { text = "nonpolar side chains" },
+  { text = "polar uncharged side chains" },
+]
+
+[[lessons]]
+title = "The peptide bond and primary structure"
+type = "text"
+duration = "10 min"
+body = "02-the-peptide-bond-and-primary-structure.md"
+
+[[lessons]]
+title = "Quiz: The peptide bond and primary structure"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is a peptide bond formed?"
+explanation = "The carboxyl of one residue and amino of the next condense, releasing water."
+options = [
+  { text = "By condensation, releasing a water molecule", correct = true },
+  { text = "By hydrolysis, consuming water" },
+  { text = "By forming a disulfide between cysteines" },
+  { text = "By a hydrogen bond between backbones" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the peptide bond planar?"
+explanation = "Resonance gives the C-N amide bond partial double-bond character, restricting rotation."
+options = [
+  { text = "It has partial double-bond character from resonance", correct = true },
+  { text = "It is a full triple bond" },
+  { text = "It is ionic" },
+  { text = "Steric bulk forces it flat" },
+]
+
+[[lessons.quiz]]
+prompt = "Primary structure refers to:"
+explanation = "Primary structure is the residue sequence read N- to C-terminus."
+options = [
+  { text = "the ordered sequence of amino acid residues", correct = true },
+  { text = "the three-dimensional fold" },
+  { text = "the arrangement of subunits" },
+  { text = "local helices and sheets" },
+]
+
+[[lessons]]
+title = "Secondary structure: helices and sheets"
+type = "text"
+duration = "11 min"
+body = "04-secondary-structure-helices-and-sheets.md"
+
+[[lessons]]
+title = "Quiz: Secondary structure: helices and sheets"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In an alpha-helix, each carbonyl oxygen hydrogen-bonds to the amide N-H:"
+explanation = "The alpha-helix is defined by i to i+4 backbone hydrogen bonds."
+options = [
+  { text = "four residues ahead (i to i+4)", correct = true },
+  { text = "on the adjacent strand" },
+  { text = "one residue ahead (i to i+1)" },
+  { text = "of a different chain only" },
+]
+
+[[lessons.quiz]]
+prompt = "Beta-sheets are stabilised by:"
+explanation = "Extended strands hydrogen-bond to neighbours, parallel or antiparallel."
+options = [
+  { text = "hydrogen bonds between adjacent strands", correct = true },
+  { text = "disulfide bonds only" },
+  { text = "ionic bonds between side chains" },
+  { text = "covalent peptide bonds across strands" },
+]
+
+[[lessons.quiz]]
+prompt = "Which residue most strongly disrupts an alpha-helix?"
+explanation = "Proline's ring kinks the backbone and lacks an amide H, breaking helices."
+options = [
+  { text = "Proline", correct = true },
+  { text = "Alanine" },
+  { text = "Leucine" },
+  { text = "Glutamate" },
+]
+
+[[lessons]]
+title = "Tertiary and quaternary structure"
+type = "text"
+duration = "11 min"
+body = "06-tertiary-and-quaternary-structure.md"
+
+[[lessons]]
+title = "Quiz: Tertiary and quaternary structure"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The dominant driving force for tertiary folding is:"
+explanation = "Nonpolar side chains bury into a water-excluded core, driving the fold."
+options = [
+  { text = "the hydrophobic effect burying nonpolar residues", correct = true },
+  { text = "covalent peptide bonds" },
+  { text = "the planarity of the peptide bond" },
+  { text = "repulsion between charged residues" },
+]
+
+[[lessons.quiz]]
+prompt = "Quaternary structure describes:"
+explanation = "Quaternary structure is how separate subunits associate, as in haemoglobin."
+options = [
+  { text = "the assembly of multiple polypeptide subunits", correct = true },
+  { text = "the sequence of one chain" },
+  { text = "a single alpha-helix" },
+  { text = "the fold of one chain" },
+]
+
+[[lessons.quiz]]
+prompt = "A recurring tertiary arrangement like a TIM barrel is called a:"
+explanation = "Common 3D arrangements such as TIM barrels and Rossmann folds are named folds."
+options = [
+  { text = "fold", correct = true },
+  { text = "primary motif" },
+  { text = "subunit" },
+  { text = "disulfide" },
+]
+
+[[lessons]]
+title = "From structure to function"
+type = "text"
+duration = "10 min"
+body = "08-from-structure-to-function.md"
+
+[[lessons]]
+title = "Quiz: From structure to function"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A smaller dissociation constant (Kd) means:"
+explanation = "Kd = [E][L]/[EL]; a smaller value means the complex is favoured (tighter binding)."
+options = [
+  { text = "tighter binding", correct = true },
+  { text = "weaker binding" },
+  { text = "no binding" },
+  { text = "covalent bonding" },
+]
+
+[[lessons.quiz]]
+prompt = "At what free ligand concentration is a protein half-saturated?"
+explanation = "Fractional saturation reaches 0.5 when free ligand equals Kd."
+options = [
+  { text = "[L] equal to Kd", correct = true },
+  { text = "[L] equal to zero" },
+  { text = "[L] much greater than Kd" },
+  { text = "[L] equal to twice Kd" },
+]
+
+[[lessons.quiz]]
+prompt = "The structure-function principle states that:"
+explanation = "The precise fold positions atoms to bind partners and do work."
+options = [
+  { text = "a protein's three-dimensional shape determines its function", correct = true },
+  { text = "function is independent of shape" },
+  { text = "only primary sequence matters for function" },
+  { text = "all proteins share one function" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "How many standard amino acids are encoded in proteins?"
+explanation = "There are twenty standard amino acids differing in their side chains."
+options = [
+  { text = "20", correct = true },
+  { text = "4" },
+  { text = "64" },
+  { text = "8" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two backbone dihedral angles define a residue's conformation?"
+explanation = "Rotation is confined to phi and psi; the Ramachandran plot maps allowed pairs."
+options = [
+  { text = "phi and psi", correct = true },
+  { text = "alpha and beta" },
+  { text = "Km and Vmax" },
+  { text = "pH and pKa" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a secondary structure element?"
+explanation = "Alpha-helices and beta-sheets are the main secondary structures."
+options = [
+  { text = "Alpha-helix", correct = true },
+  { text = "Disulfide bond" },
+  { text = "Subunit interface" },
+  { text = "Active site" },
+]
+
+[[lessons.quiz]]
+prompt = "The hydrophobic core of a folded protein is enriched in:"
+explanation = "Nonpolar residues bury inward, away from water."
+options = [
+  { text = "nonpolar side chains", correct = true },
+  { text = "charged side chains" },
+  { text = "phosphate groups" },
+  { text = "water molecules" },
+]
+
+[[lessons.quiz]]
+prompt = "Haemoglobin's tetramer is an example of:"
+explanation = "Four subunits assembling is quaternary structure."
+options = [
+  { text = "quaternary structure", correct = true },
+  { text = "primary structure" },
+  { text = "secondary structure" },
+  { text = "a single domain" },
+]
+
+[[lessons.quiz]]
+prompt = "Ligand binding to a specific site is described by which equilibrium constant?"
+explanation = "Binding affinity is characterised by the dissociation constant Kd."
+options = [
+  { text = "Dissociation constant Kd", correct = true },
+  { text = "Boltzmann constant" },
+  { text = "Avogadro's number" },
+  { text = "Gas constant R" },
+]

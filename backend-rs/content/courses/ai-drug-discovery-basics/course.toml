@@ -1,0 +1,314 @@
+title = "AI-Driven Drug Discovery — Basics"
+description = "Where artificial intelligence fits across the drug discovery pipeline. You'll meet the funnel from target to clinic, learn how molecules become machine-readable (SMILES, fingerprints, descriptors), and build intuition for the predictions AI makes: activity, ADMET and drug-likeness."
+level = "Beginner"
+
+[[lessons]]
+title = "The drug discovery pipeline and where AI fits"
+type = "text"
+duration = "10 min"
+body = "00-the-drug-discovery-pipeline-and-where-ai-fits.md"
+
+[[lessons]]
+title = "Quiz: The drug discovery pipeline and where AI fits"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Roughly how long does it take to bring a drug to market?"
+explanation = "The full pipeline from target to approval typically spans 10 to 15 years."
+options = [
+  { text = "about 10 to 15 years", correct = true },
+  { text = "a few weeks" },
+  { text = "about 6 months" },
+  { text = "about 2 years" },
+]
+
+[[lessons.quiz]]
+prompt = "Which stage comes first in the discovery funnel?"
+explanation = "The funnel begins with identifying the biological target."
+options = [
+  { text = "target identification", correct = true },
+  { text = "clinical phase III" },
+  { text = "regulatory approval" },
+  { text = "lead optimization" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is AI's economic value concentrated in the early stages?"
+explanation = "Most clinical entrants fail, so cheap early triage compounds into big savings."
+options = [
+  { text = "Catching a doomed compound early avoids the large cost of late failures", correct = true },
+  { text = "Early experiments are the most expensive" },
+  { text = "Regulators only accept AI in early phases" },
+  { text = "Late stages have no data" },
+]
+
+[[lessons]]
+title = "How molecules become data: SMILES, fingerprints, descriptors"
+type = "text"
+duration = "11 min"
+body = "02-how-molecules-become-data-smiles-fingerprints-descriptors.md"
+
+[[lessons]]
+title = "Quiz: How molecules become data: SMILES, fingerprints, descriptors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a SMILES string?"
+explanation = "SMILES encodes a molecule as a compact text string, e.g. CCO for ethanol."
+options = [
+  { text = "A text encoding of a molecule's structure", correct = true },
+  { text = "A 3D protein structure file" },
+  { text = "A clinical trial identifier" },
+  { text = "A measure of toxicity" },
+]
+
+[[lessons.quiz]]
+prompt = "What does an ECFP / Morgan fingerprint encode?"
+explanation = "Morgan fingerprints hash circular substructures into a fixed-length bit vector."
+options = [
+  { text = "Circular atom neighborhoods hashed into bits", correct = true },
+  { text = "The exact 3D coordinates of every atom" },
+  { text = "The melting point only" },
+  { text = "The patent number of the compound" },
+]
+
+[[lessons.quiz]]
+prompt = "Tanimoto similarity between two fingerprints measures what?"
+explanation = "Tanimoto is the intersection over union of the two bit sets."
+options = [
+  { text = "Overlap of set bits relative to their union", correct = true },
+  { text = "Difference in molecular weight" },
+  { text = "Number of clinical trials" },
+  { text = "Boiling point ratio" },
+]
+
+[[lessons]]
+title = "Activity, potency and dose-response"
+type = "text"
+duration = "11 min"
+body = "04-activity-potency-and-dose-response.md"
+
+[[lessons]]
+title = "Quiz: Activity, potency and dose-response"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A dose-response curve plotted against log concentration is typically what shape?"
+explanation = "Response versus log concentration produces a characteristic sigmoid."
+options = [
+  { text = "sigmoidal", correct = true },
+  { text = "a straight line" },
+  { text = "a parabola" },
+  { text = "a step that never changes" },
+]
+
+[[lessons.quiz]]
+prompt = "What does IC50 represent?"
+explanation = "IC50 is the half-maximal inhibitory concentration."
+options = [
+  { text = "The concentration that inhibits a process by 50%", correct = true },
+  { text = "The molecular weight at half mass" },
+  { text = "The time to reach the liver" },
+  { text = "The number of hydrogen bonds" },
+]
+
+[[lessons.quiz]]
+prompt = "If pIC50 = -log10(IC50), what does a larger pIC50 mean?"
+explanation = "A smaller IC50 (more potent) gives a larger pIC50."
+options = [
+  { text = "more potent compound", correct = true },
+  { text = "less potent compound" },
+  { text = "higher molecular weight" },
+  { text = "lower solubility" },
+]
+
+[[lessons]]
+title = "Drug-likeness and the Rule of Five"
+type = "text"
+duration = "10 min"
+body = "06-drug-likeness-and-the-rule-of-five.md"
+
+[[lessons]]
+title = "Quiz: Drug-likeness and the Rule of Five"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Lipinski's Rule of Five flags poor oral absorption when how many limits are broken?"
+explanation = "Two or more violations flag likely poor oral absorption."
+options = [
+  { text = "two or more", correct = true },
+  { text = "any single one" },
+  { text = "all five" },
+  { text = "exactly three" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is one of the Rule of Five limits?"
+explanation = "MW <= 500, logP <= 5, HBD <= 5, HBA <= 10."
+options = [
+  { text = "molecular weight at most 500 Da", correct = true },
+  { text = "at least 20 rotatable bonds" },
+  { text = "logP at least 12" },
+  { text = "more than 50 hydrogen-bond donors" },
+]
+
+[[lessons.quiz]]
+prompt = "Are the rules absolute laws?"
+explanation = "They are coarse heuristics; natural products and antibiotics often break them."
+options = [
+  { text = "No, many approved drugs break them", correct = true },
+  { text = "Yes, no approved drug violates them" },
+  { text = "Yes, they are enforced by regulators" },
+  { text = "They apply only to injectable drugs" },
+]
+
+[[lessons]]
+title = "ADMET: what happens to a drug in the body"
+type = "text"
+duration = "11 min"
+body = "08-admet-what-happens-to-a-drug-in-the-body.md"
+
+[[lessons]]
+title = "Quiz: ADMET: what happens to a drug in the body"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does ADMET stand for?"
+explanation = "ADMET captures what the body does to a drug plus toxicity."
+options = [
+  { text = "Absorption, Distribution, Metabolism, Excretion, Toxicity", correct = true },
+  { text = "Activity, Dose, Mass, Energy, Time" },
+  { text = "Affinity, Diffusion, Mixing, Entropy, Temperature" },
+  { text = "Assay, Database, Model, Endpoint, Test" },
+]
+
+[[lessons.quiz]]
+prompt = "hERG channel block is a concern for which ADMET property?"
+explanation = "hERG inhibition is associated with dangerous cardiac arrhythmia."
+options = [
+  { text = "toxicity (cardiac risk)", correct = true },
+  { text = "absorption" },
+  { text = "excretion" },
+  { text = "distribution" },
+]
+
+[[lessons.quiz]]
+prompt = "Which enzymes are central to drug metabolism?"
+explanation = "Liver CYP enzymes like CYP3A4 and CYP2D6 clear many drugs."
+options = [
+  { text = "cytochrome P450 enzymes such as CYP3A4", correct = true },
+  { text = "DNA polymerases" },
+  { text = "ribosomes" },
+  { text = "ATP synthase" },
+]
+
+[[lessons]]
+title = "Families of AI models in discovery"
+type = "text"
+duration = "10 min"
+body = "10-families-of-ai-models-in-discovery.md"
+
+[[lessons]]
+title = "Quiz: Families of AI models in discovery"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A graph neural network operates directly on what?"
+explanation = "GNNs treat atoms as nodes and bonds as edges and learn end-to-end."
+options = [
+  { text = "the molecular graph of atoms and bonds", correct = true },
+  { text = "a single scalar molecular weight" },
+  { text = "the patent text" },
+  { text = "the clinical outcome only" },
+]
+
+[[lessons.quiz]]
+prompt = "With only a few hundred measured compounds, what usually performs best?"
+explanation = "Classical ML on fingerprints is a strong baseline in low-data regimes."
+options = [
+  { text = "a random forest on ECFP fingerprints", correct = true },
+  { text = "a giant deep transformer" },
+  { text = "a diffusion model" },
+  { text = "no model can work at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Which model family reads SMILES sequences?"
+explanation = "Sequence models read SMILES for prediction and generation."
+options = [
+  { text = "RNNs and transformers", correct = true },
+  { text = "random forests on descriptors" },
+  { text = "support vector machines on fingerprints" },
+  { text = "docking scoring functions" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Where does AI add the most value in the discovery funnel?"
+explanation = "AI accelerates early triage where the search space is huge and tests are cheap."
+options = [
+  { text = "the early, data-rich stages where decisions are cheap", correct = true },
+  { text = "only after regulatory approval" },
+  { text = "during manufacturing scale-up only" },
+  { text = "nowhere; it is not used" },
+]
+
+[[lessons.quiz]]
+prompt = "Which representation is a text encoding of a molecule?"
+explanation = "SMILES is the line-notation string representation."
+options = [
+  { text = "SMILES", correct = true },
+  { text = "ECFP fingerprint" },
+  { text = "pLDDT" },
+  { text = "IC50" },
+]
+
+[[lessons.quiz]]
+prompt = "A more potent compound has which of these?"
+explanation = "pIC50 = -log10(IC50), so potency rises with pIC50."
+options = [
+  { text = "a higher pIC50", correct = true },
+  { text = "a higher IC50" },
+  { text = "a higher molecular weight" },
+  { text = "more rotatable bonds" },
+]
+
+[[lessons.quiz]]
+prompt = "Two violations of Lipinski's rules suggest what?"
+explanation = "Two or more violations flag poor oral bioavailability."
+options = [
+  { text = "likely poor oral absorption", correct = true },
+  { text = "guaranteed approval" },
+  { text = "high binding affinity" },
+  { text = "low toxicity" },
+]
+
+[[lessons.quiz]]
+prompt = "The 'T' in ADMET refers to what?"
+explanation = "ADMET ends with Toxicity."
+options = [
+  { text = "toxicity", correct = true },
+  { text = "temperature" },
+  { text = "time" },
+  { text = "titration" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is the safest first model choice for a small QSAR dataset?"
+explanation = "Classical ML on fingerprints is the robust default for small data."
+options = [
+  { text = "random forest or gradient boosting on fingerprints", correct = true },
+  { text = "a large generative diffusion model" },
+  { text = "a billion-parameter language model" },
+  { text = "no features at all" },
+]

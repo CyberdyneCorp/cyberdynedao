@@ -1,0 +1,222 @@
+title = "Mathematics — Advanced"
+description = "Differential equations and beyond: first/second-order ODEs, the big three PDEs (heat, wave, Laplace), graph theory for networks and algorithms, and a runnable numerical lab — the continuous-math core of simulation, control and scientific computing."
+level = "Advanced"
+
+[[lessons]]
+title = "Ordinary differential equations (ODEs)"
+type = "text"
+duration = "13 min"
+body = "00-ordinary-differential-equations-odes.md"
+
+[[lessons]]
+title = "Quiz: Ordinary differential equations (ODEs)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an ODE relate?"
+explanation = "An ODE relates a function to its own derivatives, describing how a quantity evolves given the rule for its rate."
+options = [
+  { text = "A function to partial derivatives in several variables" },
+  { text = "A function to its own derivatives", correct = true },
+  { text = "Two unrelated functions of time" },
+  { text = "A matrix to its eigenvalues" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the solution of the first-order ODE dy/dt = k*y?"
+explanation = "When the rate of change is proportional to the amount, the solution is the exponential y = y0 * e^(k t)."
+options = [
+  { text = "An exponential y = y0 * e^(k t)", correct = true },
+  { text = "A straight line y = k t" },
+  { text = "A logistic S-curve" },
+  { text = "A damped cosine" },
+]
+
+[[lessons.quiz]]
+prompt = "In the second-order ODE m*x'' + c*x' + k*x = 0, what does the damping c decide?"
+explanation = "The damping c decides whether the second-order system rings (oscillates) or settles smoothly."
+options = [
+  { text = "The total mass of the system" },
+  { text = "The spring stiffness" },
+  { text = "Whether the system rings or settles smoothly", correct = true },
+  { text = "The amplitude of the driving force" },
+]
+
+[[lessons]]
+title = "Partial differential equations (PDEs)"
+type = "text"
+duration = "14 min"
+body = "02-partial-differential-equations-pdes.md"
+
+[[lessons]]
+title = "Quiz: Partial differential equations (PDEs)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a PDE differ from an ODE?"
+explanation = "A PDE involves partial derivatives in several variables, usually space and time, unlike an ODE."
+options = [
+  { text = "It involves partial derivatives in several variables", correct = true },
+  { text = "It only ever has exponential solutions" },
+  { text = "It cannot depend on time" },
+  { text = "It relates a function to a single derivative only" },
+]
+
+[[lessons.quiz]]
+prompt = "In the wave equation, what happens to disturbances?"
+explanation = "In the wave equation, disturbances travel at speed c without changing shape, like sound or light."
+options = [
+  { text = "They smooth out and flatten over time" },
+  { text = "They travel at speed c without changing shape", correct = true },
+  { text = "They grow exponentially without bound" },
+  { text = "They stay fixed in place forever" },
+]
+
+[[lessons.quiz]]
+prompt = "What characterises the behaviour of the heat (diffusion) equation?"
+explanation = "In the heat equation, sharp features smooth out over time, the same math as a Gaussian blur."
+options = [
+  { text = "Sharp features smooth out over time", correct = true },
+  { text = "A disturbance travels at constant speed" },
+  { text = "The solution oscillates forever" },
+  { text = "Energy is added at every point" },
+]
+
+[[lessons]]
+title = "Graphs & graph theory"
+type = "text"
+duration = "12 min"
+body = "04-graphs-graph-theory.md"
+
+[[lessons]]
+title = "Quiz: Graphs & graph theory"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a graph composed of?"
+explanation = "A graph is a set of nodes (vertices) joined by edges, modelling networks of all kinds."
+options = [
+  { text = "Rows and columns of numbers only" },
+  { text = "Nodes (vertices) joined by edges", correct = true },
+  { text = "A single continuous curve" },
+  { text = "A set of partial derivatives" },
+]
+
+[[lessons.quiz]]
+prompt = "How is a graph stored as an adjacency matrix?"
+explanation = "The adjacency matrix sets A_ij = 1 when nodes i and j are connected, linking graphs back to linear algebra."
+options = [
+  { text = "A_ij = 1 if nodes i and j are connected", correct = true },
+  { text = "A_ij equals the distance squared between nodes" },
+  { text = "Each row lists the degree of every node" },
+  { text = "It stores only the shortest path lengths" },
+]
+
+[[lessons.quiz]]
+prompt = "Which algorithm is named for computing a shortest path?"
+explanation = "Dijkstra (and A*) computes shortest paths, used in GPS routing and network packets."
+options = [
+  { text = "Euler's method" },
+  { text = "Dijkstra", correct = true },
+  { text = "The simplex method" },
+  { text = "Gradient descent" },
+]
+
+[[lessons]]
+title = "Numerical lab: solve it in code"
+type = "code"
+duration = "12 min"
+body = "06-numerical-lab-solve-it-in-code.md"
+
+[[lessons]]
+title = "Quiz: Numerical lab: solve it in code"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does Euler's method step an ODE forward?"
+explanation = "Euler's method steps forward in tiny increments: y_next = y + (dy/dt)*dt."
+options = [
+  { text = "y_next = y + (dy/dt)*dt", correct = true },
+  { text = "y_next = y * dt" },
+  { text = "y_next = y - lr * grad" },
+  { text = "y_next = (y + dt) / 2" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the gradient-descent update used to minimise f(x) = (x-3)^2?"
+explanation = "Gradient descent steps downhill: x_next = x - lr * f'(x), converging to the true minimum at 3."
+options = [
+  { text = "x_next = x + lr * f'(x)" },
+  { text = "x_next = x - lr * f'(x)", correct = true },
+  { text = "x_next = x * f'(x)" },
+  { text = "x_next = f'(x) / lr" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lab compute the numerical integral of sin(x) on [0, pi]?"
+explanation = "The lab sums many thin slices via a Riemann sum with the midpoint rule, giving the exact answer of 2."
+options = [
+  { text = "By a Riemann sum using the midpoint rule", correct = true },
+  { text = "By Euler's method on a second-order ODE" },
+  { text = "By projecting onto a constraint line" },
+  { text = "By taking a single tangent slope" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which equation is the canonical first-order ODE whose solution is exponential?"
+explanation = "dy/dt = k*y is the first-order ODE, with exponential solution y = y0 * e^(k t)."
+options = [
+  { text = "dy/dt = k*y", correct = true },
+  { text = "d2u/dt2 = c^2 * d2u/dx2" },
+  { text = "du/dt = alpha * d2u/dx2" },
+  { text = "nabla^2 u = 0" },
+]
+
+[[lessons.quiz]]
+prompt = "Which PDE describes a hot spot spreading and flattening over time?"
+explanation = "The heat (diffusion) equation makes sharp features smooth out, spreading a hot spot over time."
+options = [
+  { text = "The wave equation" },
+  { text = "The heat (diffusion) equation", correct = true },
+  { text = "Laplace's equation" },
+  { text = "The logistic equation" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the logistic equation y' = r*y*(1 - y/K) produce?"
+explanation = "The logistic equation gives a saturating S-curve, modelling epidemics and product adoption."
+options = [
+  { text = "A travelling wave" },
+  { text = "A bounded S-curve that saturates", correct = true },
+  { text = "Unbounded exponential growth" },
+  { text = "A straight line" },
+]
+
+[[lessons.quiz]]
+prompt = "In graph theory, what do powers of the adjacency matrix A^n count?"
+explanation = "Powers of the adjacency matrix, A^n, count paths of length n between nodes."
+options = [
+  { text = "The number of nodes" },
+  { text = "Paths of length n", correct = true },
+  { text = "The total edge weight" },
+  { text = "The eigenvalues of the graph" },
+]
+
+[[lessons.quiz]]
+prompt = "Which three numerical workhorses does the Advanced code lab implement from scratch?"
+explanation = "The lab implements Euler's method for an ODE, gradient descent, and a Riemann-sum integral of sin."
+options = [
+  { text = "Euler's method, gradient descent, and a Riemann-sum integral", correct = true },
+  { text = "Backpropagation, the simplex method, and Bayes' rule" },
+  { text = "Matrix inversion, eigen-decomposition, and FFT" },
+  { text = "Dijkstra, BFS, and DFS" },
+]

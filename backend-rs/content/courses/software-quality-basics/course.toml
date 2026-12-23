@@ -1,0 +1,314 @@
+title = "Software Quality — Basics"
+description = "What software quality really means and why it pays off: the business benefits, quality assurance (QA) vs quality control, the crucial difference between attributes and metrics, the dependability dimensions, the four kinds of software maintenance, and a hands-on lab measuring defect density and MTBF."
+level = "Beginner"
+
+[[lessons]]
+title = "What is software quality?"
+type = "text"
+duration = "9 min"
+body = "00-what-is-software-quality.md"
+
+[[lessons]]
+title = "Quiz: What is software quality?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which set of benefits is the classic signal that the answer is 'software quality'?"
+explanation = "Those four business benefits together point to software quality."
+options = [
+  { text = "Saves money, prevents catastrophic emergencies, earns customer trust, keeps the user experience high", correct = true },
+  { text = "Faster compilation and smaller binaries" },
+  { text = "More lines of code per developer per day" },
+  { text = "Lower cloud storage costs only" },
+]
+
+[[lessons.quiz]]
+prompt = "Software quality is best defined as the degree to which a system:"
+explanation = "Quality is conformance to needs, requirements, and standards."
+options = [
+  { text = "Meets users' needs, defined requirements, and expected technical standards", correct = true },
+  { text = "Uses the newest programming language" },
+  { text = "Has the most automated tests" },
+  { text = "Was written the fastest" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is quality not something you 'bolt on at the end'?"
+explanation = "Quality accumulates across every phase, not just a final step."
+options = [
+  { text = "It is the cumulative result of good requirements, design, construction, and verification", correct = true },
+  { text = "Because tools forbid late changes" },
+  { text = "Because customers never inspect the product" },
+  { text = "Because it only depends on the programming language" },
+]
+
+[[lessons]]
+title = "Quality assurance (QA) vs quality control"
+type = "text"
+duration = "10 min"
+body = "02-quality-assurance-qa-vs-quality-control.md"
+
+[[lessons]]
+title = "Quiz: Quality assurance (QA) vs quality control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the primary aim of quality assurance (QA)?"
+explanation = "QA assures quality delivery and an organised verification process."
+options = [
+  { text = "Ensure the software is delivered with quality and that verification is run in an organised way", correct = true },
+  { text = "Write as much production code as possible" },
+  { text = "Replace developers with auditors" },
+  { text = "Find every bug only after release" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement correctly distinguishes QA from QC?"
+explanation = "QA builds the process; QC checks the built product."
+options = [
+  { text = "QA is preventive and process-focused; QC is detective and product-focused", correct = true },
+  { text = "QA tests the product; QC writes the requirements" },
+  { text = "QA and QC are the same activity" },
+  { text = "QC defines the process; QA inspects each build" },
+]
+
+[[lessons.quiz]]
+prompt = "Recording errors and non-conformities is a QA activity mainly so the team can:"
+explanation = "Logging defects feeds correction and continuous learning."
+options = [
+  { text = "Fix them and learn to prevent recurrence", correct = true },
+  { text = "Bill the customer for each bug" },
+  { text = "Increase the line count" },
+  { text = "Avoid writing any tests" },
+]
+
+[[lessons]]
+title = "Quality attributes vs metrics"
+type = "text"
+duration = "9 min"
+body = "04-quality-attributes-vs-metrics.md"
+
+[[lessons]]
+title = "Quiz: Quality attributes vs metrics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between a quality attribute and a metric?"
+explanation = "Attributes are what you want; metrics quantify how much you have."
+options = [
+  { text = "An attribute is a desired characteristic; a metric is a way to measure it", correct = true },
+  { text = "An attribute is a number; a metric is a feeling" },
+  { text = "They are interchangeable terms" },
+  { text = "An attribute is hardware; a metric is software" },
+]
+
+[[lessons.quiz]]
+prompt = "Which group lists quality ATTRIBUTES (not metrics)?"
+explanation = "Completeness, understandability, and ambiguity are characteristics."
+options = [
+  { text = "Completeness, understandability, ambiguity", correct = true },
+  { text = "MTBF, readability index, requirement count" },
+  { text = "Time to fix, number of ambiguous terms" },
+  { text = "Lines of code, build duration" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is an example of a METRIC rather than an attribute?"
+explanation = "MTBF is a measurement; reliability/maintainability are attributes."
+options = [
+  { text = "Mean time between failures (MTBF) for reliability", correct = true },
+  { text = "Reliability" },
+  { text = "Maintainability" },
+  { text = "Completeness" },
+]
+
+[[lessons]]
+title = "The dependability dimensions"
+type = "text"
+duration = "9 min"
+body = "06-the-dependability-dimensions.md"
+
+[[lessons]]
+title = "Quiz: The dependability dimensions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which properties are core to the dependability (trust) dimension?"
+explanation = "Dependability covers availability, reliability, safety, security."
+options = [
+  { text = "Availability, reliability, safety, security", correct = true },
+  { text = "Color, font, layout, spacing" },
+  { text = "Compilation speed and binary size" },
+  { text = "Lines of code and commit count" },
+]
+
+[[lessons.quiz]]
+prompt = "Which additional property is commonly cited under dependability and lets you fix/adapt software without harming trust?"
+explanation = "Maintainability lets you correct and adapt while keeping reliability."
+options = [
+  { text = "Maintainability", correct = true },
+  { text = "Verbosity" },
+  { text = "Obfuscation" },
+  { text = "Cyclomatic bloat" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does maintainability matter even more in the era of fast/AI code generation?"
+explanation = "Fast code that can't be changed safely is a liability."
+options = [
+  { text = "Code must stay organised, understandable, and safe to change, not just be produced quickly", correct = true },
+  { text = "Because AI code never has defects" },
+  { text = "Because speed makes maintainability irrelevant" },
+  { text = "Because it removes the need for any tests" },
+]
+
+[[lessons]]
+title = "Software maintenance types"
+type = "text"
+duration = "10 min"
+body = "08-software-maintenance-types.md"
+
+[[lessons]]
+title = "Quiz: Software maintenance types"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Maintenance done to correct defects, faults, or non-conformities found after delivery is:"
+explanation = "Fixing defects after delivery is corrective maintenance."
+options = [
+  { text = "Corrective", correct = true },
+  { text = "Adaptive" },
+  { text = "Perfective" },
+  { text = "Preventive" },
+]
+
+[[lessons.quiz]]
+prompt = "Adapting software to a new operating system, law, or third-party API is which type of maintenance?"
+explanation = "Adapting to environment changes is adaptive maintenance."
+options = [
+  { text = "Adaptive", correct = true },
+  { text = "Corrective" },
+  { text = "Perfective" },
+  { text = "Preventive" },
+]
+
+[[lessons.quiz]]
+prompt = "Improving the internal structure to avoid future problems (before they become failures) is:"
+explanation = "Preventive maintenance hardens internal structure proactively; perfective is outward improvement."
+options = [
+  { text = "Preventive", correct = true },
+  { text = "Perfective" },
+  { text = "Corrective" },
+  { text = "Adaptive" },
+]
+
+[[lessons]]
+title = "Lab: measuring quality (defect density & MTBF)"
+type = "code"
+duration = "12 min"
+body = "10-lab-measuring-quality-defect-density-mtbf.md"
+
+[[lessons]]
+title = "Quiz: Lab: measuring quality (defect density & MTBF)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how is defect density computed?"
+explanation = "Defect density = defects / KLOC; lower is better."
+options = [
+  { text = "Defects divided by size in KLOC", correct = true },
+  { text = "Defects multiplied by lines of code" },
+  { text = "Failures divided by operating hours" },
+  { text = "Downtime divided by incidents" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab, how is MTBF calculated?"
+explanation = "MTBF = total operating time / failures; higher means more reliable."
+options = [
+  { text = "Total operating time divided by the number of failures", correct = true },
+  { text = "Defects divided by KLOC" },
+  { text = "Downtime divided by uptime" },
+  { text = "Failures multiplied by 24" },
+]
+
+[[lessons.quiz]]
+prompt = "For the two releases in the lab, which indicates improving quality?"
+explanation = "A lower defect density in the later release shows improvement."
+options = [
+  { text = "Release B has a lower defect density than A", correct = true },
+  { text = "Release B has a higher defect density than A" },
+  { text = "Both releases have identical MTBF" },
+  { text = "Defect density rose between releases" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which best captures the definition of software quality?"
+explanation = "Quality is conformance to needs, requirements, and standards."
+options = [
+  { text = "The degree to which a system meets user needs, requirements, and technical standards", correct = true },
+  { text = "The number of features shipped per quarter" },
+  { text = "The newest framework in use" },
+  { text = "The size of the codebase" },
+]
+
+[[lessons.quiz]]
+prompt = "QA is best described as:"
+explanation = "QA builds the process so defects are prevented; QC checks the product."
+options = [
+  { text = "A preventive, process-focused discipline that organises verification", correct = true },
+  { text = "A purely detective check of the finished product" },
+  { text = "Writing more production code" },
+  { text = "A synonym for compilation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pairing is correct?"
+explanation = "Reliability is a desired characteristic; MTBF measures it."
+options = [
+  { text = "Reliability is an attribute; MTBF is its metric", correct = true },
+  { text = "MTBF is an attribute; reliability is its metric" },
+  { text = "Both reliability and MTBF are metrics" },
+  { text = "Both reliability and MTBF are attributes" },
+]
+
+[[lessons.quiz]]
+prompt = "Which set are core dependability properties?"
+explanation = "These four (plus maintainability) make up dependability."
+options = [
+  { text = "Availability, reliability, safety, security", correct = true },
+  { text = "Indentation, naming, comments, spacing" },
+  { text = "Compile time, binary size, RAM, disk" },
+  { text = "Commits, branches, tags, forks" },
+]
+
+[[lessons.quiz]]
+prompt = "Improving performance or adding a desired feature to working software is which maintenance type?"
+explanation = "Perfective maintenance improves or extends already-working software."
+options = [
+  { text = "Perfective", correct = true },
+  { text = "Corrective" },
+  { text = "Adaptive" },
+  { text = "Preventive" },
+]
+
+[[lessons.quiz]]
+prompt = "A higher MTBF and a lower defect density together indicate:"
+explanation = "Higher MTBF = more reliable; lower defect density = fewer bugs per size."
+options = [
+  { text = "More reliable, higher-quality software", correct = true },
+  { text = "Less reliable software" },
+  { text = "More escaped defects" },
+  { text = "A slower build" },
+]

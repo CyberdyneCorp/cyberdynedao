@@ -1,0 +1,273 @@
+title = "Mechatronics — Advanced"
+description = "State-of-the-art and applied mechatronics: sensor fusion with the Kalman filter, state-space and pole-placement control, real-time systems and the digital twin, learning- and optimization-based control, and a full mechatronic design project tying every layer together — with NumPy/SciPy and MATLAB code throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "Sensor fusion and the Kalman filter"
+type = "text"
+duration = "15 min"
+body = "00-sensor-fusion-and-the-kalman-filter.md"
+
+[[lessons]]
+title = "Quiz: Sensor fusion and the Kalman filter"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Kalman filter track in addition to the state estimate?"
+explanation = "It propagates both x_hat and its covariance P each cycle."
+options = [
+  { text = "The estimate's error covariance P", correct = true },
+  { text = "The raw analog voltage only" },
+  { text = "The CPU clock frequency" },
+  { text = "Nothing else" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Kalman update, the matrices Q and R represent?"
+explanation = "Q is model uncertainty, R is sensor uncertainty; the gain K blends them optimally."
+options = [
+  { text = "Process (model) noise and measurement (sensor) noise", correct = true },
+  { text = "Resistance and reactance" },
+  { text = "Reference and output" },
+  { text = "Two unrelated constants" },
+]
+
+[[lessons.quiz]]
+prompt = "For a nonlinear system, which variants of the Kalman filter are used?"
+explanation = "EKF linearises and UKF samples around the estimate for nonlinear models."
+options = [
+  { text = "The Extended (EKF) or Unscented (UKF) Kalman filter", correct = true },
+  { text = "Only the linear KF, unchanged" },
+  { text = "A PID controller" },
+  { text = "A low-pass filter alone" },
+]
+
+[[lessons]]
+title = "State-space control and pole placement"
+type = "text"
+duration = "15 min"
+body = "02-state-space-control-and-pole-placement.md"
+
+[[lessons]]
+title = "Quiz: State-space control and pole placement"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Full-state feedback u = -K x can place the closed-loop poles arbitrarily when?"
+explanation = "Controllability of (A,B) is the condition for arbitrary pole placement."
+options = [
+  { text = "The system is controllable (controllability matrix has full rank)", correct = true },
+  { text = "The system is unstable" },
+  { text = "There are no actuators" },
+  { text = "The state is unmeasured and unestimated" },
+]
+
+[[lessons.quiz]]
+prompt = "The LQR designs the gain K by?"
+explanation = "LQR minimises integral of x'Qx + u'Ru, balancing performance and effort."
+options = [
+  { text = "Minimising a quadratic cost on state and input", correct = true },
+  { text = "Random search over gains" },
+  { text = "Setting all poles to zero" },
+  { text = "Ignoring the input cost entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "When the full state is not measured, the separation principle lets you?"
+explanation = "An observer estimates the state; controller and observer can be designed separately."
+options = [
+  { text = "Design the observer and the controller independently", correct = true },
+  { text = "Ignore the unmeasured states" },
+  { text = "Avoid feedback altogether" },
+  { text = "Only use open-loop control" },
+]
+
+[[lessons]]
+title = "Real-time systems and the digital twin"
+type = "text"
+duration = "14 min"
+body = "04-real-time-systems-and-the-digital-twin.md"
+
+[[lessons]]
+title = "Quiz: Real-time systems and the digital twin"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a hard real-time control loop, a missed deadline is?"
+explanation = "Hard real-time means deadlines must be guaranteed; a late update is a fault."
+options = [
+  { text = "A failure, not merely slower performance", correct = true },
+  { text = "Always acceptable" },
+  { text = "Only a cosmetic issue" },
+  { text = "Impossible by definition" },
+]
+
+[[lessons.quiz]]
+prompt = "Sampling jitter is harmful to control because it?"
+explanation = "Varying sample instants corrupt derivative estimates and degrade stability."
+options = [
+  { text = "Injects effective noise, especially into the derivative term", correct = true },
+  { text = "Always improves accuracy" },
+  { text = "Has no effect on any controller" },
+  { text = "Only matters for communication" },
+]
+
+[[lessons.quiz]]
+prompt = "A digital twin is?"
+explanation = "It mirrors the machine in simulation for HIL testing, maintenance and safe tuning."
+options = [
+  { text = "A live physics-based model fed by the real machine's data", correct = true },
+  { text = "A backup copy of the firmware" },
+  { text = "A second identical physical robot" },
+  { text = "A static CAD drawing" },
+]
+
+[[lessons]]
+title = "Learning and optimization in mechatronics"
+type = "text"
+duration = "15 min"
+body = "06-learning-and-optimization-in-mechatronics.md"
+
+[[lessons]]
+title = "Quiz: Learning and optimization in mechatronics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The distinctive strength of Model Predictive Control (MPC) is?"
+explanation = "MPC solves a constrained optimization every sample, respecting limits explicitly."
+options = [
+  { text = "It handles hard constraints by optimising over a finite horizon each step", correct = true },
+  { text = "It needs no model at all" },
+  { text = "It cannot respect actuator limits" },
+  { text = "It only works at steady state" },
+]
+
+[[lessons.quiz]]
+prompt = "Reinforcement learning is most attractive when?"
+explanation = "RL learns a policy by reward, useful for hard-to-model behaviour, often trained in sim."
+options = [
+  { text = "The dynamics are hard to model, e.g. contact and friction", correct = true },
+  { text = "A perfect linear model is already known" },
+  { text = "No reward signal can be defined" },
+  { text = "The system must never be simulated" },
+]
+
+[[lessons.quiz]]
+prompt = "Auto-tuning controller gains is fundamentally?"
+explanation = "It minimises a cost (e.g. settling time, overshoot) via gradient or evolutionary search."
+options = [
+  { text = "An optimization that minimises a cost on performance metrics", correct = true },
+  { text = "A purely manual trial with no objective" },
+  { text = "Unrelated to settling time or overshoot" },
+  { text = "Only possible without any model" },
+]
+
+[[lessons]]
+title = "A full mechatronic design project"
+type = "text"
+duration = "15 min"
+body = "08-a-full-mechatronic-design-project.md"
+
+[[lessons]]
+title = "Quiz: A full mechatronic design project"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The self-balancing robot is modelled as which classic system?"
+explanation = "It is an inverted-pendulum-on-cart problem and is open-loop unstable."
+options = [
+  { text = "An inverted pendulum on wheels", correct = true },
+  { text = "A simple resistor network" },
+  { text = "A static truss" },
+  { text = "A heat exchanger" },
+]
+
+[[lessons.quiz]]
+prompt = "In the project, which block fuses the IMU and encoder signals?"
+explanation = "Fusion produces a clean tilt estimate from noisy IMU plus drifting integration."
+options = [
+  { text = "The Kalman (or complementary) filter", correct = true },
+  { text = "The H-bridge" },
+  { text = "The PWM timer" },
+  { text = "The gearbox" },
+]
+
+[[lessons.quiz]]
+prompt = "The overarching lesson of the integrated project is that a mechatronic system succeeds?"
+explanation = "Cross-domain interface design is what makes integration work."
+options = [
+  { text = "At the interfaces, when each discipline respects the others", correct = true },
+  { text = "Only by maximising mechanical mass" },
+  { text = "By avoiding feedback control" },
+  { text = "By ignoring real-time constraints" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "In the Kalman filter, a large measurement-noise R relative to Q makes the filter?"
+explanation = "Large R means noisy sensors, so the optimal gain weights the prediction more."
+options = [
+  { text = "Trust the model more and the measurement less", correct = true },
+  { text = "Ignore the model entirely" },
+  { text = "Trust the measurement more" },
+  { text = "Diverge immediately" },
+]
+
+[[lessons.quiz]]
+prompt = "Pole placement via u = -K x requires the system to be?"
+explanation = "Controllability of (A,B) is the prerequisite for arbitrary pole placement."
+options = [
+  { text = "Controllable", correct = true },
+  { text = "Unobservable" },
+  { text = "Open-loop unstable" },
+  { text = "Free of any actuators" },
+]
+
+[[lessons.quiz]]
+prompt = "Which best describes a hard real-time control task?"
+explanation = "Hard real-time guarantees deadlines; the loop must fit inside its period Ts."
+options = [
+  { text = "It must finish within its deadline every cycle or the system fails", correct = true },
+  { text = "It can miss deadlines freely" },
+  { text = "It runs only once at startup" },
+  { text = "It has no timing requirements" },
+]
+
+[[lessons.quiz]]
+prompt = "MPC differs from classical PID mainly because it?"
+explanation = "MPC solves a constrained optimization each step, naturally respecting limits."
+options = [
+  { text = "Explicitly optimises over a horizon subject to constraints", correct = true },
+  { text = "Uses no model whatsoever" },
+  { text = "Cannot handle multivariable systems" },
+  { text = "Requires no computation" },
+]
+
+[[lessons.quiz]]
+prompt = "A digital twin enables which capability?"
+explanation = "A live model supports HIL, predictive maintenance and offline tuning."
+options = [
+  { text = "Hardware-in-the-loop testing and safe controller tuning in simulation", correct = true },
+  { text = "Replacing the need for any real sensors" },
+  { text = "Permanently disabling the controller" },
+  { text = "Removing all timing constraints" },
+]
+
+[[lessons.quiz]]
+prompt = "In the balancing-robot project, the LQR / state-feedback law computes?"
+explanation = "State feedback maps the fused state to actuator (wheel torque) commands."
+options = [
+  { text = "Wheel torque commands from the estimated state", correct = true },
+  { text = "The I2C bus address" },
+  { text = "The ADC resolution" },
+  { text = "The mechanical gear ratio" },
+]

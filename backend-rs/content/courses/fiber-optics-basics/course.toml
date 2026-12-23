@@ -1,0 +1,314 @@
+title = "Optical Fiber Communications — Basics"
+description = "How light carries the internet: why optical fiber, the optical link block diagram, total internal reflection and waveguiding, single-mode vs multi-mode fiber, attenuation and the transmission windows, and the transmitter (LED vs laser) and receiver (PIN/APD) ends of the link. A systems-first companion to the photonics devices course, with interactive plots and link diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "Why optical fiber & the optical link"
+type = "text"
+duration = "10 min"
+body = "00-why-optical-fiber-the-optical-link.md"
+
+[[lessons]]
+title = "Quiz: Why optical fiber & the optical link"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which property of optical fiber gives it an enormous information capacity?"
+explanation = "The optical carrier sits near 200 THz, so a tiny fractional bandwidth already gives terabit-per-second capacity."
+options = [
+  { text = "Its high electrical conductivity" },
+  { text = "The very high optical carrier frequency (~200 THz), so even a small fractional bandwidth is terabits per second", correct = true },
+  { text = "Its sensitivity to electromagnetic interference" },
+  { text = "The thickness of the cable" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the three blocks every fiber link is built from?"
+explanation = "Every link is a transmitter (bits to light), the fiber (carries light), and a receiver (light back to bits)."
+options = [
+  { text = "Modulator, filter, and demodulator only" },
+  { text = "Transmitter, fiber, and receiver", correct = true },
+  { text = "Antenna, waveguide, and mixer" },
+  { text = "Splitter, amplifier, and switch" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two impairments dominate the rest of the course?"
+explanation = "Fiber both attenuates the signal and disperses it; managing those two gives a working link."
+options = [
+  { text = "Reflection and refraction" },
+  { text = "Polarization and diffraction" },
+  { text = "Attenuation (signal weakens) and dispersion (pulses spread)", correct = true },
+  { text = "Voltage drop and resistance" },
+]
+
+[[lessons]]
+title = "Light guidance & total internal reflection"
+type = "text"
+duration = "11 min"
+body = "02-light-guidance-total-internal-reflection.md"
+
+[[lessons]]
+title = "Quiz: Light guidance & total internal reflection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What index relationship between core and cladding lets a fiber guide light?"
+explanation = "Total internal reflection requires the core index n1 to be slightly higher than the cladding index n2."
+options = [
+  { text = "The core index must be lower than the cladding index" },
+  { text = "The core index must equal the cladding index" },
+  { text = "The core index must be slightly higher than the cladding index", correct = true },
+  { text = "Neither region needs a defined index" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the numerical aperture (NA) describe?"
+explanation = "NA = sqrt(n1^2 - n2^2) sets the acceptance cone, i.e. how much light the fiber can capture."
+options = [
+  { text = "The total length of the fiber" },
+  { text = "The light-gathering acceptance cone of the fiber", correct = true },
+  { text = "The attenuation per kilometre" },
+  { text = "The bit rate the fiber supports" },
+]
+
+[[lessons.quiz]]
+prompt = "Total internal reflection occurs when light hits the boundary at angles beyond which value?"
+explanation = "Beyond the critical angle theta_c (sin theta_c = n2/n1) light is totally internally reflected and trapped in the core."
+options = [
+  { text = "Brewster's angle" },
+  { text = "The critical angle, where sin(theta_c) = n2/n1", correct = true },
+  { text = "Ninety degrees from the surface" },
+  { text = "The acceptance angle of the receiver" },
+]
+
+[[lessons]]
+title = "Single-mode vs multi-mode fiber"
+type = "text"
+duration = "11 min"
+body = "04-single-mode-vs-multi-mode-fiber.md"
+
+[[lessons]]
+title = "Quiz: Single-mode vs multi-mode fiber"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Below which V-number does a fiber support only a single mode?"
+explanation = "When the V-number is below 2.405, only one mode propagates (single-mode fiber)."
+options = [
+  { text = "0.5" },
+  { text = "1.0" },
+  { text = "2.405", correct = true },
+  { text = "10.0" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does multi-mode fiber have shorter reach than single-mode fiber?"
+explanation = "Multi-mode fiber's modes arrive at different times, causing modal dispersion that smears pulses and limits reach."
+options = [
+  { text = "It absorbs far more light per kilometre" },
+  { text = "Its many modes travel at slightly different speeds, smearing the pulse (modal dispersion)", correct = true },
+  { text = "It cannot be used with any laser source" },
+  { text = "Its core is too small to launch power into" },
+]
+
+[[lessons.quiz]]
+prompt = "Which fiber type is used for long-haul, metro and access links?"
+explanation = "Single-mode fiber carries one mode (no modal dispersion), so it is the choice for long-haul, metro and access."
+options = [
+  { text = "Multi-mode fiber, because of its large core" },
+  { text = "Single-mode fiber, because it has no modal dispersion", correct = true },
+  { text = "Either, since reach does not depend on fiber type" },
+  { text = "Plastic optical fiber only" },
+]
+
+[[lessons]]
+title = "Attenuation & the transmission windows"
+type = "text"
+duration = "11 min"
+body = "06-attenuation-the-transmission-windows.md"
+
+[[lessons]]
+title = "Quiz: Attenuation & the transmission windows"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In what units is fiber attenuation usually expressed, and how does power fall with distance?"
+explanation = "Attenuation is in dB/km; in linear terms power falls exponentially, P(L) = P0 * 10^(-alpha*L/10)."
+options = [
+  { text = "In volts, falling linearly with distance" },
+  { text = "In dB/km, with power falling exponentially with distance", correct = true },
+  { text = "In watts, staying constant with distance" },
+  { text = "In hertz, rising with distance" },
+]
+
+[[lessons.quiz]]
+prompt = "Which wavelength window has the minimum loss and is the backbone of long-haul systems?"
+explanation = "The 1550 nm third window has minimum loss (~0.2 dB/km) and is where EDFAs work, making it the long-haul backbone."
+options = [
+  { text = "850 nm" },
+  { text = "1310 nm" },
+  { text = "1550 nm (the C-band)", correct = true },
+  { text = "650 nm" },
+]
+
+[[lessons.quiz]]
+prompt = "What is special about the 1310 nm window for standard fiber?"
+explanation = "Standard fiber has near-zero chromatic dispersion at 1310 nm, the second transmission window."
+options = [
+  { text = "It has the highest attenuation" },
+  { text = "It is where chromatic dispersion is near zero", correct = true },
+  { text = "It cannot be used with single-mode fiber" },
+  { text = "It coincides with the water-absorption peak" },
+]
+
+[[lessons]]
+title = "The optical transmitter: LED vs laser diode"
+type = "text"
+duration = "10 min"
+body = "08-the-optical-transmitter-led-vs-laser-diode.md"
+
+[[lessons]]
+title = "Quiz: The optical transmitter: LED vs laser diode"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a laser diode's spectrum compare to an LED's?"
+explanation = "Lasers emit a narrow, coherent spectrum (good for SMF and WDM); LEDs are broad and incoherent."
+options = [
+  { text = "The laser is much broader and incoherent" },
+  { text = "They are identical" },
+  { text = "The laser is narrow and coherent; the LED is broad and incoherent", correct = true },
+  { text = "The LED emits a single wavelength" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the threshold current on a laser's L-I curve mark?"
+explanation = "Below the threshold current the laser stays dark; above it, output power rises steeply and nearly linearly."
+options = [
+  { text = "The current at which the laser burns out" },
+  { text = "The current below which the laser emits essentially no coherent light", correct = true },
+  { text = "The maximum safe operating current" },
+  { text = "The current at which dispersion is zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are laser diodes preferred over LEDs for high-speed and WDM links?"
+explanation = "Lasers' narrow coherent beam couples well into SMF, allows fast modulation and single-wavelength operation for WDM."
+options = [
+  { text = "They are cheaper and need no alignment" },
+  { text = "Their narrow, directional, coherent output couples efficiently into single-mode fiber and supports fast modulation", correct = true },
+  { text = "They emit in all directions, filling the fiber" },
+  { text = "They have a broader spectrum, reducing dispersion" },
+]
+
+[[lessons]]
+title = "The optical receiver: PIN & APD photodiodes"
+type = "text"
+duration = "10 min"
+body = "10-the-optical-receiver-pin-apd-photodiodes.md"
+
+[[lessons]]
+title = "Quiz: The optical receiver: PIN & APD photodiodes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the responsivity of a photodiode measure?"
+explanation = "Responsivity R = I_ph / P_opt, in amps per watt, sets how much current a given optical power produces."
+options = [
+  { text = "The optical power it can emit" },
+  { text = "The photocurrent produced per watt of incident optical power (A/W)", correct = true },
+  { text = "The reverse breakdown voltage" },
+  { text = "The bit error ratio" },
+]
+
+[[lessons.quiz]]
+prompt = "What advantage does an APD have over a PIN photodiode?"
+explanation = "An APD multiplies carriers (gain M), improving sensitivity at the cost of excess noise and temperature sensitivity."
+options = [
+  { text = "It has no internal gain, keeping it simple" },
+  { text = "Internal avalanche gain that improves sensitivity when following electronics are noisy", correct = true },
+  { text = "It is completely insensitive to temperature" },
+  { text = "It emits light as well as detecting it" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the transimpedance amplifier (TIA) after the photodiode do?"
+explanation = "The TIA turns the tiny photocurrent into a voltage that the decision/clock-recovery circuit can use."
+options = [
+  { text = "It converts the small photocurrent into a usable voltage", correct = true },
+  { text = "It generates the optical local oscillator" },
+  { text = "It splits the signal into multiple wavelengths" },
+  { text = "It compensates chromatic dispersion optically" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which combination of advantages explains why optical fiber displaced copper for long distances?"
+explanation = "Fiber offers huge bandwidth, ~0.2 dB/km loss, and EMI immunity in a hair-thin medium."
+options = [
+  { text = "High conductivity, low cost, and small bandwidth" },
+  { text = "Enormous bandwidth, very low loss (~0.2 dB/km), and immunity to electromagnetic interference", correct = true },
+  { text = "High loss but very cheap connectors" },
+  { text = "Strong susceptibility to crosstalk and large size" },
+]
+
+[[lessons.quiz]]
+prompt = "What physical principle traps light inside the fiber core?"
+explanation = "Light beyond the critical angle is totally internally reflected at the core-cladding boundary and guided along the core."
+options = [
+  { text = "Diffraction at the end face" },
+  { text = "Total internal reflection at the core-cladding boundary", correct = true },
+  { text = "Electrical conduction along the core" },
+  { text = "Magnetic confinement" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with multi-mode fiber, single-mode fiber offers what?"
+explanation = "Single-mode fiber carries one mode, eliminating modal dispersion and enabling long reach."
+options = [
+  { text = "A larger core and shorter reach" },
+  { text = "No modal dispersion and much longer reach", correct = true },
+  { text = "Higher attenuation per kilometre" },
+  { text = "Easier coupling but no laser requirement" },
+]
+
+[[lessons.quiz]]
+prompt = "At 1550 nm, what is notable about standard fiber attenuation?"
+explanation = "The 1550 nm window is the minimum-loss window at roughly 0.2 dB/km, the long-haul backbone."
+options = [
+  { text = "It is at its maximum due to water absorption" },
+  { text = "It is at its minimum, around 0.2 dB/km", correct = true },
+  { text = "It is dominated by Rayleigh scattering at its worst" },
+  { text = "It is undefined" },
+]
+
+[[lessons.quiz]]
+prompt = "Which source is best matched to a high-speed single-mode WDM link?"
+explanation = "A narrow-linewidth DFB laser emits essentially one wavelength and couples efficiently into SMF, ideal for WDM."
+options = [
+  { text = "A broad-spectrum LED" },
+  { text = "A narrow-linewidth DFB laser diode", correct = true },
+  { text = "An incandescent lamp" },
+  { text = "A multi-mode LED array" },
+]
+
+[[lessons.quiz]]
+prompt = "Which receiver component provides internal gain to improve sensitivity?"
+explanation = "The APD multiplies carriers internally (gain M), improving sensitivity when the following electronics are noisy."
+options = [
+  { text = "The PIN photodiode" },
+  { text = "The avalanche photodiode (APD)", correct = true },
+  { text = "The WDM multiplexer" },
+  { text = "The optical splitter" },
+]

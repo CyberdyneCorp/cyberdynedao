@@ -1,0 +1,273 @@
+title = "Proteomics & Metabolomics — Basics"
+description = "The foundations of mass-spectrometry-based omics: what proteomes and metabolomes are, how a mass spectrometer measures m/z, the bottom-up peptide workflow with trypsin digestion, soft ionization (ESI and MALDI), and the LC-MS coupling that separates complex mixtures before detection. Interactive spectra and process diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "Proteomes, metabolomes & the central dogma"
+type = "text"
+duration = "10 min"
+body = "00-proteomes-metabolomes-the-central-dogma.md"
+
+[[lessons]]
+title = "Quiz: Proteomes, metabolomes & the central dogma"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the proteome?"
+explanation = "The proteome is the complete set of expressed proteins; it is dynamic."
+options = [
+  { text = "the full set of proteins expressed by a cell or organism", correct = true },
+  { text = "the complete DNA sequence of an organism" },
+  { text = "the set of all mRNA molecules" },
+  { text = "the set of all lipids only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why measure proteins directly rather than infer them from mRNA?"
+explanation = "Translation rate, protein half-life and modification weaken the mRNA-protein correlation."
+options = [
+  { text = "mRNA abundance correlates only weakly with protein abundance", correct = true },
+  { text = "mRNA cannot be measured at all" },
+  { text = "proteins are always identical to their mRNA levels" },
+  { text = "mRNA and protein levels are always equal" },
+]
+
+[[lessons.quiz]]
+prompt = "Which layer sits closest to the phenotype?"
+explanation = "Metabolites are the downstream readout of enzyme activity, nearest to phenotype."
+options = [
+  { text = "the metabolome", correct = true },
+  { text = "the genome" },
+  { text = "the transcriptome" },
+  { text = "the exome" },
+]
+
+[[lessons]]
+title = "What a mass spectrometer measures: m/z"
+type = "text"
+duration = "11 min"
+body = "02-what-a-mass-spectrometer-measures-m-z.md"
+
+[[lessons]]
+title = "Quiz: What a mass spectrometer measures: m/z"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What quantity does a mass spectrometer actually measure?"
+explanation = "MS measures m/z of ions, not the mass of neutral molecules directly."
+options = [
+  { text = "the mass-to-charge ratio (m/z) of gas-phase ions", correct = true },
+  { text = "the weight of neutral molecules" },
+  { text = "the optical absorbance of the sample" },
+  { text = "the pH of the solution" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the three stages of every mass spectrometer?"
+explanation = "Ionize, separate by m/z, then detect."
+options = [
+  { text = "ion source, mass analyzer, detector", correct = true },
+  { text = "pump, column, lamp" },
+  { text = "anode, cathode, membrane" },
+  { text = "laser, prism, screen" },
+]
+
+[[lessons.quiz]]
+prompt = "Resolution R = m/dm describes:"
+explanation = "Higher resolving power separates closer peaks and resolves isotopes."
+options = [
+  { text = "how well two close m/z peaks are separated", correct = true },
+  { text = "how fast the chromatography runs" },
+  { text = "the sample concentration" },
+  { text = "the laser wavelength" },
+]
+
+[[lessons]]
+title = "Bottom-up proteomics & tryptic digestion"
+type = "text"
+duration = "11 min"
+body = "04-bottom-up-proteomics-tryptic-digestion.md"
+
+[[lessons]]
+title = "Quiz: Bottom-up proteomics & tryptic digestion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In bottom-up proteomics, proteins are first:"
+explanation = "Bottom-up digests proteins into peptides, identifies peptides, then infers proteins."
+options = [
+  { text = "digested into peptides", correct = true },
+  { text = "kept fully intact" },
+  { text = "converted to DNA" },
+  { text = "crystallized" },
+]
+
+[[lessons.quiz]]
+prompt = "Where does trypsin cleave?"
+explanation = "Trypsin cuts after K and R (except when followed by P), giving well-behaved peptides."
+options = [
+  { text = "C-terminal to lysine (K) and arginine (R), not before proline", correct = true },
+  { text = "N-terminal to glycine only" },
+  { text = "at every peptide bond" },
+  { text = "only at cysteine residues" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are cysteines reduced and alkylated before digestion?"
+explanation = "Reduction (DTT) breaks disulfides; alkylation (iodoacetamide) blocks re-bridging."
+options = [
+  { text = "to break disulfide bonds and prevent them re-forming", correct = true },
+  { text = "to add a positive charge for ionization" },
+  { text = "to cleave the backbone" },
+  { text = "to remove all peptides" },
+]
+
+[[lessons]]
+title = "Soft ionization: ESI and MALDI"
+type = "text"
+duration = "10 min"
+body = "06-soft-ionization-esi-and-maldi.md"
+
+[[lessons]]
+title = "Quiz: Soft ionization: ESI and MALDI"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which ionization method produces multiply-charged ions and pairs with LC?"
+explanation = "ESI yields multiply-charged ions from a liquid stream, ideal for LC coupling."
+options = [
+  { text = "electrospray ionization (ESI)", correct = true },
+  { text = "MALDI" },
+  { text = "electron impact (EI)" },
+  { text = "flame ionization" },
+]
+
+[[lessons.quiz]]
+prompt = "MALDI typically produces:"
+explanation = "A UV laser desorbs analyte from a matrix, giving predominantly singly-charged ions."
+options = [
+  { text = "mostly singly-charged ions from a matrix crystal", correct = true },
+  { text = "only neutral molecules" },
+  { text = "highly multiply-charged ions" },
+  { text = "no ions at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is ESI/MALDI called 'soft' ionization?"
+explanation = "Soft ionization preserves the intact molecule rather than shattering it."
+options = [
+  { text = "it transfers large molecules into the gas phase intact", correct = true },
+  { text = "it uses very low temperatures only" },
+  { text = "it always fragments molecules completely" },
+  { text = "it requires no energy" },
+]
+
+[[lessons]]
+title = "Separation first: LC-MS and the chromatogram"
+type = "text"
+duration = "11 min"
+body = "08-separation-first-lc-ms-and-the-chromatogram.md"
+
+[[lessons]]
+title = "Quiz: Separation first: LC-MS and the chromatogram"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why separate peptides by LC before the mass spectrometer?"
+explanation = "Spreading peptides in time lets the MS see a manageable subset at each moment."
+options = [
+  { text = "to reduce ion suppression and spectral overlap", correct = true },
+  { text = "to increase the sample volume" },
+  { text = "to remove all peptides" },
+  { text = "to change their charge to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "In reversed-phase C18 LC, peptides elute as the mobile phase becomes:"
+explanation = "Hydrophobic peptides release from C18 as organic solvent rises along the gradient."
+options = [
+  { text = "more organic (e.g. increasing acetonitrile)", correct = true },
+  { text = "more aqueous" },
+  { text = "more acidic only" },
+  { text = "colder" },
+]
+
+[[lessons.quiz]]
+prompt = "LC-MS data are three-dimensional in:"
+explanation = "Each point has a retention time, an m/z and an intensity."
+options = [
+  { text = "retention time, m/z, and intensity", correct = true },
+  { text = "pH, temperature, and time" },
+  { text = "voltage, current, and resistance" },
+  { text = "mass, charge, and pH" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The metabolome consists of:"
+explanation = "The metabolome is the full set of small molecules in a system."
+options = [
+  { text = "small-molecule metabolites such as sugars, lipids and amino acids", correct = true },
+  { text = "only proteins" },
+  { text = "only DNA" },
+  { text = "only mRNA" },
+]
+
+[[lessons.quiz]]
+prompt = "A +10 charged 10,000 Da protein appears near which m/z?"
+explanation = "m/z = (M + z*mH)/z = (10000 + 10)/10 ~ 1001."
+options = [
+  { text = "about 1001", correct = true },
+  { text = "about 100" },
+  { text = "about 10,000" },
+  { text = "about 100,000" },
+]
+
+[[lessons.quiz]]
+prompt = "Which protease is standard in bottom-up proteomics?"
+explanation = "Trypsin cleaves after K/R, giving peptides that ionize and fragment well."
+options = [
+  { text = "trypsin", correct = true },
+  { text = "DNA polymerase" },
+  { text = "lysozyme" },
+  { text = "reverse transcriptase" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technique is best suited to coupling with online liquid chromatography?"
+explanation = "ESI ionizes directly from the LC liquid stream."
+options = [
+  { text = "ESI", correct = true },
+  { text = "MALDI" },
+  { text = "electron impact" },
+  { text = "X-ray diffraction" },
+]
+
+[[lessons.quiz]]
+prompt = "What does increasing chromatographic resolution achieve for the MS?"
+explanation = "Better separation reduces co-elution and ion suppression, improving coverage."
+options = [
+  { text = "fewer peptides compete for ionization at any instant", correct = true },
+  { text = "higher sample salt content" },
+  { text = "complete loss of signal" },
+  { text = "conversion of peptides to DNA" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how many orders of magnitude span human protein abundances?"
+explanation = "The dynamic range of the proteome spans about seven orders of magnitude."
+options = [
+  { text = "about seven", correct = true },
+  { text = "about one" },
+  { text = "about two" },
+  { text = "about twenty" },
+]

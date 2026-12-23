@@ -1,0 +1,314 @@
+title = "Molecular Biology — Advanced"
+description = "State-of-the-art and applied molecular biology: transcriptional gene regulation and operons, epigenetics and chromatin, RNA interference and non-coding RNA, CRISPR-Cas genome editing, next-generation sequencing, and AI/deep-learning models of the genome. Connects mechanism to modern computational methods with interactive plots."
+level = "Advanced"
+
+[[lessons]]
+title = "Gene regulation: operons and transcription factors"
+type = "text"
+duration = "13 min"
+body = "00-gene-regulation-operons-and-transcription-factors.md"
+
+[[lessons]]
+title = "Quiz: Gene regulation: operons and transcription factors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lac operon, what happens to the repressor when lactose is present?"
+explanation = "Lactose's isomer allolactose is the inducer that frees the operator."
+options = [
+  { text = "Allolactose inactivates the repressor, releasing it from the operator", correct = true },
+  { text = "The repressor binds more tightly" },
+  { text = "The repressor is permanently destroyed" },
+  { text = "Lactose has no effect on the repressor" },
+]
+
+[[lessons.quiz]]
+prompt = "When glucose is scarce, high cAMP and CAP do what to the lac operon?"
+explanation = "CAP-cAMP boosts transcription when glucose (the preferred sugar) is low."
+options = [
+  { text = "Activate transcription (positive control)", correct = true },
+  { text = "Repress transcription" },
+  { text = "Delete the operon" },
+  { text = "Convert it into RNA directly" },
+]
+
+[[lessons.quiz]]
+prompt = "Cooperative transcription-factor binding makes gene activation:"
+explanation = "Cooperativity sharpens the dose-response into an on/off switch."
+options = [
+  { text = "Switch-like (a steep sigmoid with high Hill coefficient)", correct = true },
+  { text = "Perfectly linear with activator" },
+  { text = "Completely random" },
+  { text = "Independent of activator concentration" },
+]
+
+[[lessons]]
+title = "Epigenetics and chromatin regulation"
+type = "text"
+duration = "13 min"
+body = "02-epigenetics-and-chromatin-regulation.md"
+
+[[lessons]]
+title = "Quiz: Epigenetics and chromatin regulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "DNA methylation at CpG islands generally has what effect?"
+explanation = "Methylated promoter CpG islands typically repress transcription."
+options = [
+  { text = "Gene silencing", correct = true },
+  { text = "Gene activation" },
+  { text = "DNA replication" },
+  { text = "Codon reading" },
+]
+
+[[lessons.quiz]]
+prompt = "Which histone mark is associated with active (open) chromatin?"
+explanation = "H3K4me3 and H3K27ac mark active promoters and enhancers."
+options = [
+  { text = "H3K4me3 / H3K27ac", correct = true },
+  { text = "H3K9me3" },
+  { text = "H3K27me3" },
+  { text = "CpG methylation" },
+]
+
+[[lessons.quiz]]
+prompt = "In the writer/eraser/reader model, what does a 'reader' do?"
+explanation = "Readers (e.g. bromodomains) bind marks and recruit downstream machinery."
+options = [
+  { text = "Recognizes and interprets a histone mark via a binding domain", correct = true },
+  { text = "Adds the mark" },
+  { text = "Removes the mark" },
+  { text = "Cuts the DNA" },
+]
+
+[[lessons]]
+title = "RNA interference and non-coding RNA"
+type = "text"
+duration = "12 min"
+body = "04-rna-interference-and-non-coding-rna.md"
+
+[[lessons]]
+title = "Quiz: RNA interference and non-coding RNA"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which enzyme processes pre-miRNA into the mature miRNA duplex in the cytoplasm?"
+explanation = "Drosha acts in the nucleus; Dicer cuts pre-miRNA in the cytoplasm."
+options = [
+  { text = "Dicer", correct = true },
+  { text = "Drosha" },
+  { text = "Taq polymerase" },
+  { text = "Cas9" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of the RISC complex (with Argonaute)?"
+explanation = "RISC carries the guide strand to target and repress or cleave mRNA."
+options = [
+  { text = "It uses the small RNA as a guide to silence complementary mRNAs", correct = true },
+  { text = "It replicates DNA" },
+  { text = "It transcribes promoters" },
+  { text = "It splices introns" },
+]
+
+[[lessons.quiz]]
+prompt = "Which long non-coding RNA is central to X-chromosome inactivation?"
+explanation = "XIST coats the inactive X and recruits silencing machinery."
+options = [
+  { text = "XIST", correct = true },
+  { text = "tRNA-Met" },
+  { text = "18S rRNA" },
+  { text = "U6 snRNA" },
+]
+
+[[lessons]]
+title = "CRISPR-Cas genome editing"
+type = "text"
+duration = "13 min"
+body = "06-crispr-cas-genome-editing.md"
+
+[[lessons]]
+title = "Quiz: CRISPR-Cas genome editing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What directs Cas9 to its target sequence?"
+explanation = "The gRNA programs Cas9 for a 20-nt target next to a PAM."
+options = [
+  { text = "A guide RNA that base-pairs with the target", correct = true },
+  { text = "A signal peptide" },
+  { text = "A poly-A tail" },
+  { text = "The ribosome" },
+]
+
+[[lessons.quiz]]
+prompt = "Repairing a Cas9-induced break by NHEJ typically produces:"
+explanation = "Error-prone NHEJ creates indels; HDR with a donor gives precise edits."
+options = [
+  { text = "Small insertions/deletions that knock out the gene", correct = true },
+  { text = "A precise programmed substitution" },
+  { text = "A perfect restoration every time" },
+  { text = "A new chromosome" },
+]
+
+[[lessons.quiz]]
+prompt = "Base editors differ from standard Cas9 because they:"
+explanation = "Base editors chemically convert a base, avoiding double-strand breaks."
+options = [
+  { text = "Convert one base to another without making a double-strand break", correct = true },
+  { text = "Always cut both strands" },
+  { text = "Require no guide RNA" },
+  { text = "Edit only RNA" },
+]
+
+[[lessons]]
+title = "Next-generation sequencing"
+type = "text"
+duration = "13 min"
+body = "08-next-generation-sequencing.md"
+
+[[lessons]]
+title = "Quiz: Next-generation sequencing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Illumina sequencing reads DNA by which principle?"
+explanation = "Each cycle incorporates and images a labeled reversible terminator."
+options = [
+  { text = "Sequencing by synthesis with reversible fluorescent terminators", correct = true },
+  { text = "Edman degradation" },
+  { text = "Mass spectrometry of peptides" },
+  { text = "Restriction mapping only" },
+]
+
+[[lessons.quiz]]
+prompt = "A Phred quality score of Q30 corresponds to an error probability of:"
+explanation = "Q = -10 log10(P_error), so Q30 means P = 10^-3."
+options = [
+  { text = "1 in 1000", correct = true },
+  { text = "1 in 10" },
+  { text = "1 in 100" },
+  { text = "1 in 100000" },
+]
+
+[[lessons.quiz]]
+prompt = "Which platforms are best suited to long single-molecule reads?"
+explanation = "PacBio and Nanopore read tens of kilobases per molecule."
+options = [
+  { text = "PacBio SMRT and Oxford Nanopore", correct = true },
+  { text = "Sanger capillary only" },
+  { text = "Illumina short-read only" },
+  { text = "qPCR machines" },
+]
+
+[[lessons]]
+title = "AI and deep learning in genomics"
+type = "text"
+duration = "13 min"
+body = "10-ai-and-deep-learning-in-genomics.md"
+
+[[lessons]]
+title = "Quiz: AI and deep learning in genomics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a model like Enformer predict from DNA sequence?"
+explanation = "Enformer uses transformer attention over ~100 kb to predict expression."
+options = [
+  { text = "Gene expression using long-range attention", correct = true },
+  { text = "The 3D structure of proteins only" },
+  { text = "PCR cycle thresholds" },
+  { text = "Restriction sites" },
+]
+
+[[lessons.quiz]]
+prompt = "AlphaFold is best known for predicting:"
+explanation = "AlphaFold predicts protein structure from sequence with high accuracy."
+options = [
+  { text = "Protein 3D structure from amino-acid sequence", correct = true },
+  { text = "mRNA decay rates" },
+  { text = "CRISPR PAM sites" },
+  { text = "DNA melting temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a held-out evaluation set important for genomic deep-learning models?"
+explanation = "Proper held-out evaluation guards against overfitting and batch/domain effects."
+options = [
+  { text = "To detect overfitting and distribution shift rather than overstate accuracy", correct = true },
+  { text = "To increase training data size" },
+  { text = "To make models run faster" },
+  { text = "To remove the need for any labels" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Eukaryotic enhancers can regulate promoters over long distances by:"
+explanation = "Looping and Mediator bridge distal enhancers to the promoter."
+options = [
+  { text = "DNA looping that brings transcription factors to the promoter", correct = true },
+  { text = "Being translated into protein" },
+  { text = "Reverse transcription" },
+  { text = "Cutting the chromosome" },
+]
+
+[[lessons.quiz]]
+prompt = "Which epigenetic mark is generally repressive?"
+explanation = "H3K27me3 and promoter CpG methylation are silencing marks."
+options = [
+  { text = "H3K27me3 and CpG methylation", correct = true },
+  { text = "H3K4me3" },
+  { text = "H3K27ac" },
+  { text = "None are repressive" },
+]
+
+[[lessons.quiz]]
+prompt = "RNA interference silences genes using:"
+explanation = "miRNA/siRNA loaded into RISC target mRNAs for repression or cleavage."
+options = [
+  { text = "Small RNAs that guide RISC to complementary mRNA", correct = true },
+  { text = "Large proteins that cut DNA" },
+  { text = "Reverse transcriptase" },
+  { text = "The poly-A polymerase" },
+]
+
+[[lessons.quiz]]
+prompt = "CRISPR-Cas9 makes precise knock-ins when repair uses:"
+explanation = "HDR with a supplied donor templates an exact edit."
+options = [
+  { text = "Homology-directed repair with a donor template", correct = true },
+  { text = "Non-homologous end joining" },
+  { text = "Random mutagenesis" },
+  { text = "Translation" },
+]
+
+[[lessons.quiz]]
+prompt = "Increasing guide-target mismatches affects Cas9 how?"
+explanation = "Mismatches sharply reduce off-target cutting, the basis of specificity."
+options = [
+  { text = "Cleavage efficiency falls steeply, improving specificity", correct = true },
+  { text = "Cleavage rises with more mismatches" },
+  { text = "It has no effect" },
+  { text = "It changes the PAM sequence" },
+]
+
+[[lessons.quiz]]
+prompt = "Deep-learning genomic models typically show what as labeled data grows?"
+explanation = "A saturating learning curve motivates self-supervised pretraining."
+options = [
+  { text = "Improving accuracy with diminishing returns", correct = true },
+  { text = "Accuracy decreasing with more data" },
+  { text = "No relationship to data at all" },
+  { text = "Perfect accuracy from a single example" },
+]

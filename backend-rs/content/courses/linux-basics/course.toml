@@ -1,0 +1,345 @@
+title = "Linux — Basics"
+description = "Get comfortable on the Linux command line: what Linux is, navigating the filesystem, working with files, users and permissions, processes, pipes and text tools, and managing packages, networking and SSH — the day-to-day skills every developer and sysadmin needs."
+level = "Beginner"
+
+[[lessons]]
+title = "What is Linux?"
+type = "text"
+duration = "8 min"
+body = "00-what-is-linux.md"
+
+[[lessons]]
+title = "Quiz: What is Linux?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In Linux terminology, what is a distribution such as Ubuntu or Fedora?"
+explanation = "A distribution bundles the Linux kernel with the GNU tools, a package manager, and a desktop or server stack on top."
+options = [
+  { text = "Just the Linux kernel by itself" },
+  { text = "The Linux kernel plus GNU tools, a package manager, and a desktop or server stack", correct = true },
+  { text = "A proprietary fork of Unix sold by a vendor" },
+  { text = "The shell program that reads your commands" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the Unix philosophy described, why is everything treated as a file?"
+explanation = "The 'everything is a file' rule means regular files, directories, devices, and kernel state are all read and written like files."
+options = [
+  { text = "So that regular files, directories, devices, and even kernel state are read and written like files", correct = true },
+  { text = "Because Linux can only store data in plain text files" },
+  { text = "To force every program to use a graphical interface" },
+  { text = "Because files are the only thing the kernel can encrypt" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of the kernel in a Linux system?"
+explanation = "The kernel is the single program that talks to the hardware and shares it fairly among every other process."
+options = [
+  { text = "It is the desktop environment users interact with" },
+  { text = "It is the package manager that installs software" },
+  { text = "It is the one program that talks to the hardware and shares it fairly between processes", correct = true },
+  { text = "It is a collection of small text-processing tools" },
+]
+
+[[lessons]]
+title = "The shell & the filesystem"
+type = "text"
+duration = "10 min"
+body = "02-the-shell-the-filesystem.md"
+
+[[lessons]]
+title = "Quiz: The shell & the filesystem"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is the Linux filesystem organized compared to Windows?"
+explanation = "Linux has no drive letters; there is a single tree rooted at / and every disk or device is mounted somewhere inside it."
+options = [
+  { text = "It uses separate C: and D: drive letters" },
+  { text = "It is a single tree rooted at / with every device mounted inside it", correct = true },
+  { text = "Each user gets a completely independent filesystem" },
+  { text = "There is no hierarchy; all files live in one flat directory" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command changes to your home directory?"
+explanation = "The ~ expands to /home/you, so cd ~ moves to your home directory."
+options = [
+  { text = "cd .." },
+  { text = "cd -" },
+  { text = "cd ~", correct = true },
+  { text = "pwd" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a path that starts with / indicate?"
+explanation = "Paths are absolute when they start at /, and relative otherwise."
+options = [
+  { text = "It is an absolute path", correct = true },
+  { text = "It is a relative path" },
+  { text = "It refers to the parent directory" },
+  { text = "It is a hidden file" },
+]
+
+[[lessons]]
+title = "Working with files & directories"
+type = "text"
+duration = "11 min"
+body = "04-working-with-files-directories.md"
+
+[[lessons]]
+title = "Quiz: Working with files & directories"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which command follows a log file, streaming new lines as they are written?"
+explanation = "tail -f follows the file and streams new lines live."
+options = [
+  { text = "cat app.log" },
+  { text = "head -n 20 app.log" },
+  { text = "tail -f app.log", correct = true },
+  { text = "less app.log" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the -p flag do in mkdir -p project/src?"
+explanation = "The -p flag makes any missing parent directories as needed."
+options = [
+  { text = "It makes parent directories as needed", correct = true },
+  { text = "It prints the directory after creating it" },
+  { text = "It protects the directory from deletion" },
+  { text = "It creates the directory only if it is empty" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a symbolic link created with ln -s?"
+explanation = "A symbolic link is a pointer to another path, so running the link follows it to the real target."
+options = [
+  { text = "A compressed copy of a file" },
+  { text = "A pointer to another path, like a shortcut", correct = true },
+  { text = "A backup that updates automatically" },
+  { text = "A renamed version of the original file" },
+]
+
+[[lessons]]
+title = "Users, ownership & permissions"
+type = "text"
+duration = "11 min"
+body = "06-users-ownership-permissions.md"
+
+[[lessons]]
+title = "Quiz: Users, ownership & permissions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the permission bits, what numeric value does r (read) have?"
+explanation = "Read is 4, write is 2, and execute is 1."
+options = [
+  { text = "1" },
+  { text = "2" },
+  { text = "4", correct = true },
+  { text = "7" },
+]
+
+[[lessons.quiz]]
+prompt = "What does chmod 755 deploy.sh produce?"
+explanation = "755 means owner rwx (7) and group and others r-x (5), giving rwxr-xr-x."
+options = [
+  { text = "rw-r--r-- (owner rw, others r)" },
+  { text = "rwxr-xr-x (runnable by all, writable by owner)", correct = true },
+  { text = "rwxrwxrwx (full access for everyone)" },
+  { text = "r-xr-xr-x (read and execute for all, no write)" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the recommended way to run a single command with elevated rights?"
+explanation = "The principle of least privilege says to run as a normal user and use sudo only for the specific commands that need it."
+options = [
+  { text = "Log in directly as root" },
+  { text = "Use sudo to run that one command", correct = true },
+  { text = "Change every file to chmod 777" },
+  { text = "Use chgrp to join the root group" },
+]
+
+[[lessons]]
+title = "Processes & system monitoring"
+type = "text"
+duration = "10 min"
+body = "08-processes-system-monitoring.md"
+
+[[lessons]]
+title = "Quiz: Processes & system monitoring"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the PID of the init/systemd process that every other process descends from?"
+explanation = "Every process descends from init/systemd, which has PID 1."
+options = [
+  { text = "0" },
+  { text = "1", correct = true },
+  { text = "9" },
+  { text = "1234" },
+]
+
+[[lessons.quiz]]
+prompt = "What does appending & to a command do, as in ./long-task &?"
+explanation = "The & runs the command in the background instead of tying up the shell."
+options = [
+  { text = "It runs the command in the background", correct = true },
+  { text = "It force-kills the command" },
+  { text = "It redirects output to a file" },
+  { text = "It runs the command as root" },
+]
+
+[[lessons.quiz]]
+prompt = "Which signal does kill -9 send, and why is it a last resort?"
+explanation = "kill -9 sends SIGKILL, a force-kill used as a last resort after a polite SIGTERM."
+options = [
+  { text = "SIGTERM, because it politely asks the process to stop" },
+  { text = "SIGKILL, because it force-kills the process and cannot be caught", correct = true },
+  { text = "SIGINT, because it behaves like pressing Ctrl-C" },
+  { text = "SIGCHLD, because it notifies the parent process" },
+]
+
+[[lessons]]
+title = "Pipes, redirection & text tools"
+type = "text"
+duration = "11 min"
+body = "10-pipes-redirection-text-tools.md"
+
+[[lessons]]
+title = "Quiz: Pipes, redirection & text tools"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which three standard streams does every program have?"
+explanation = "Every program has input (0), normal output (1), and errors (2)."
+options = [
+  { text = "stdin (0), stdout (1), and stderr (2)", correct = true },
+  { text = "input, cache, and output" },
+  { text = "read, write, and append" },
+  { text = "pipe, socket, and file" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between > and >> when redirecting stdout?"
+explanation = "A single > overwrites the target file, while >> appends to it."
+options = [
+  { text = "> appends while >> overwrites" },
+  { text = "> overwrites the file while >> appends to it", correct = true },
+  { text = "Both overwrite the file identically" },
+  { text = "> writes to stderr while >> writes to stdout" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the pipe | do in cat access.log | grep \" 404 \" | wc -l?"
+explanation = "A pipe sends one command's stdout into the next command's stdin, chaining small tools into a pipeline."
+options = [
+  { text = "It runs each command in a separate terminal" },
+  { text = "It sends one command's stdout into the next command's stdin", correct = true },
+  { text = "It saves the output of each command to a file" },
+  { text = "It runs the commands in the background" },
+]
+
+[[lessons]]
+title = "Packages, networking & SSH"
+type = "text"
+duration = "10 min"
+body = "12-packages-networking-ssh.md"
+
+[[lessons]]
+title = "Quiz: Packages, networking & SSH"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which package manager belongs to the Debian/Ubuntu family?"
+explanation = "Debian/Ubuntu use apt, while Fedora/RHEL use dnf and Arch uses pacman."
+options = [
+  { text = "dnf" },
+  { text = "pacman" },
+  { text = "apt", correct = true },
+  { text = "brew" },
+]
+
+[[lessons.quiz]]
+prompt = "What does SSH provide for working on remote machines?"
+explanation = "SSH gives you an encrypted shell on another machine, the bedrock of server work."
+options = [
+  { text = "An encrypted shell on another machine", correct = true },
+  { text = "A graphical desktop streamed over the network" },
+  { text = "A package repository mirror" },
+  { text = "A way to mount a remote disk as a local drive" },
+]
+
+[[lessons.quiz]]
+prompt = "After setting up key-based login, which file must be kept secret and never leave your machine?"
+explanation = "Keep the private key (~/.ssh/id_ed25519) secret; only the .pub file ever leaves your machine."
+options = [
+  { text = "The public key ending in .pub" },
+  { text = "The private key, such as ~/.ssh/id_ed25519", correct = true },
+  { text = "The known_hosts file" },
+  { text = "The authorized_keys file on the server" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which statement best captures the relationship between the Linux kernel and a distribution?"
+explanation = "Linux is the kernel, while a distribution bundles that kernel with GNU tools, a package manager, and a desktop or server stack."
+options = [
+  { text = "The kernel and the distribution are the same thing" },
+  { text = "The distribution is the kernel plus GNU tools, a package manager, and a desktop or server stack", correct = true },
+  { text = "The distribution is the hardware the kernel runs on" },
+  { text = "The kernel is built on top of the distribution" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command lists files in a long view including hidden ones with human-readable sizes?"
+explanation = "ls -lah gives a long view, includes hidden files, and shows human-readable sizes."
+options = [
+  { text = "ls -lah", correct = true },
+  { text = "pwd" },
+  { text = "cd ~" },
+  { text = "man ls" },
+]
+
+[[lessons.quiz]]
+prompt = "Using the octal permission trick, what does chmod 644 report.txt set?"
+explanation = "6 is rw- for the owner and 4 is r-- for group and others, giving rw-r--r--."
+options = [
+  { text = "rwxr-xr-x" },
+  { text = "rw-r--r-- (owner rw, others r)", correct = true },
+  { text = "rwxrwxrwx" },
+  { text = "r--r--r--" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the one-liner awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -5 produce?"
+explanation = "It extracts the first column (IPs), counts duplicates, sorts by count descending, and shows the top 5."
+options = [
+  { text = "The five largest files in the directory" },
+  { text = "The top 5 IP addresses hitting the server", correct = true },
+  { text = "The last five lines of the log" },
+  { text = "The five most recently modified files" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pairing of tool and purpose is correct?"
+explanation = "ps aux shows every process with its user, PID, %CPU, %MEM, and command."
+options = [
+  { text = "ps aux lists every running process with user, PID, %CPU and %MEM", correct = true },
+  { text = "df -h follows a service's logs live" },
+  { text = "grep creates parent directories as needed" },
+  { text = "scp generates an SSH key pair" },
+]

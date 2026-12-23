@@ -1,0 +1,477 @@
+title = "Structural Analysis"
+description = "How structures carry load - from statically determinate beams and trusses to the force, displacement and matrix stiffness methods for indeterminate structures. Every lesson pairs a direct explanation with a mermaid diagram and a worked equilibrium or deflection calculation, grounded in real codes (ABNT NBR, ACI, Eurocode, AASHTO)."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the central question structural analysis answers?"
+explanation = "Analysis turns loads, geometry and supports into internal forces (axial, shear, moment) and deflections."
+options = [
+  { text = "Which architect designed the building" },
+  { text = "What color to paint the steel" },
+  { text = "How a structure carries its loads down to the ground - the internal forces and deflections that result", correct = true },
+  { text = "How much the project will cost" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the course ordered?"
+explanation = "Determinate beams, trusses, frames and arches come first; then energy, force and stiffness methods unlock indeterminate systems."
+options = [
+  { text = "Alphabetically by topic" },
+  { text = "Statically determinate structures first (solvable by equilibrium), then methods for indeterminate structures", correct = true },
+  { text = "Only computational methods, no hand calculation" },
+  { text = "Random - the order does not matter" },
+]
+
+[[lessons]]
+title = "Loads, supports and free-body diagrams"
+type = "text"
+duration = "10 min"
+body = "02-loads-supports-and-free-body-diagrams.md"
+
+[[lessons]]
+title = "Quiz: Loads, supports and free-body diagrams"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many independent equilibrium equations does a planar (2D) structure provide?"
+explanation = "In 2D: Sum Fx = 0, Sum Fy = 0, Sum M = 0."
+options = [
+  { text = "One" },
+  { text = "Two" },
+  { text = "Three - sum of horizontal forces, sum of vertical forces, and sum of moments each equal zero", correct = true },
+  { text = "Six" },
+]
+
+[[lessons.quiz]]
+prompt = "How many reaction components does a fixed support provide in 2D?"
+explanation = "Roller = 1, pin = 2, fixed = 3. A fixed support also resists rotation, adding the moment reaction."
+options = [
+  { text = "One (a single vertical force)" },
+  { text = "Two (two forces, no moment)" },
+  { text = "Three - two force components and a resisting moment", correct = true },
+  { text = "Zero - a fixed support carries no reaction" },
+]
+
+[[lessons.quiz]]
+prompt = "For the worked beam (12 kN load 2 m from the pin A on a 6 m span), what is the roller reaction at B?"
+explanation = "Sum of moments about A: By*6 = 12*2, so By = 4 kN; then Ay = 8 kN."
+options = [
+  { text = "8 kN" },
+  { text = "4 kN", correct = true },
+  { text = "12 kN" },
+  { text = "24 kN" },
+]
+
+[[lessons]]
+title = "Statically determinate beams"
+type = "text"
+duration = "11 min"
+body = "04-statically-determinate-beams.md"
+
+[[lessons]]
+title = "Quiz: Statically determinate beams"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Along a beam, the bending moment reaches a local maximum or minimum where..."
+explanation = "Because dM/dx = V, the moment is stationary exactly where V = 0."
+options = [
+  { text = "the distributed load is largest" },
+  { text = "the shear force crosses zero", correct = true },
+  { text = "the beam is deepest" },
+  { text = "a support is located, always" },
+]
+
+[[lessons.quiz]]
+prompt = "For a simply supported span L with a central point load P, what is the maximum bending moment?"
+explanation = "Reaction P/2 times half-span L/2 gives M_max = P*L/4 at midspan. (P*L^3/48EI is the deflection, not the moment.)"
+options = [
+  { text = "P*L/8" },
+  { text = "P*L/4", correct = true },
+  { text = "w*L^2/8" },
+  { text = "P*L^3 / (48*EI)" },
+]
+
+[[lessons.quiz]]
+prompt = "For a simply supported span L under a uniform load w, the maximum midspan moment is:"
+explanation = "M_max = w*L^2/8 is the classic UDL result; 5wL^4/384EI is its midspan deflection."
+options = [
+  { text = "w*L^2/8", correct = true },
+  { text = "w*L^2/2" },
+  { text = "w*L/4" },
+  { text = "5*w*L^4/384" },
+]
+
+[[lessons]]
+title = "Trusses - method of joints and sections"
+type = "text"
+duration = "11 min"
+body = "06-trusses-method-of-joints-and-sections.md"
+
+[[lessons]]
+title = "Quiz: Trusses - method of joints and sections"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In an idealized pin-jointed truss loaded only at joints, each member carries..."
+explanation = "Frictionless pins and joint-only loads mean members are two-force members: axial force only."
+options = [
+  { text = "bending moment and shear" },
+  { text = "only axial force - pure tension or compression", correct = true },
+  { text = "torsion" },
+  { text = "no force at all" },
+]
+
+[[lessons.quiz]]
+prompt = "For a plane truss, which condition indicates static determinacy?"
+explanation = "m + r = 2j (and stable) = determinate; greater = indeterminate; less = an unstable mechanism."
+options = [
+  { text = "m + r < 2j" },
+  { text = "m + r = 2j", correct = true },
+  { text = "m + r > 2j" },
+  { text = "m = j" },
+]
+
+[[lessons.quiz]]
+prompt = "When is the method of sections the better choice over the method of joints?"
+explanation = "A single cut plus Sum M about a chosen point isolates a target member directly - faster than joint-by-joint."
+options = [
+  { text = "When you need the force in every single member" },
+  { text = "When you need the force in one or a few specific members without marching through every joint", correct = true },
+  { text = "When the truss is unstable" },
+  { text = "Only for three-dimensional trusses" },
+]
+
+[[lessons]]
+title = "Frames and arches"
+type = "text"
+duration = "11 min"
+body = "08-frames-and-arches.md"
+
+[[lessons]]
+title = "Quiz: Frames and arches"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do rigid-frame members differ from truss members?"
+explanation = "Rigid (moment) connections transmit bending, so frame members are not two-force members."
+options = [
+  { text = "Frame members carry no force" },
+  { text = "Frame members carry axial force, shear and bending moment together, because the joints are rigid", correct = true },
+  { text = "Frame members carry only tension" },
+  { text = "They are identical" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a three-hinged arch statically determinate?"
+explanation = "Two support hinges give four unknowns; three equilibrium equations plus the crown-hinge condition make four equations."
+options = [
+  { text = "It has no reactions" },
+  { text = "The crown hinge adds a condition (moment = 0 there) that, with the three global equilibrium equations, solves the four support unknowns", correct = true },
+  { text = "Arches are always indeterminate" },
+  { text = "It carries no horizontal thrust" },
+]
+
+[[lessons.quiz]]
+prompt = "For a parabolic three-hinged arch under a uniform load, the horizontal thrust is H = w*L^2/(8*h). What happens as the rise h decreases (a flatter arch)?"
+explanation = "H is inversely proportional to h, so a flatter arch develops larger horizontal thrust and needs stronger abutments or a tie."
+options = [
+  { text = "The thrust H decreases" },
+  { text = "The thrust H increases, pushing harder on the abutments", correct = true },
+  { text = "The thrust becomes zero" },
+  { text = "The vertical reactions increase" },
+]
+
+[[lessons]]
+title = "Influence lines and moving loads"
+type = "text"
+duration = "11 min"
+body = "10-influence-lines-and-moving-loads.md"
+
+[[lessons]]
+title = "Quiz: Influence lines and moving loads"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an influence line show?"
+explanation = "Influence line = fix the response location, move the unit load. A moment diagram does the opposite."
+options = [
+  { text = "The bending moment at every section for a fixed load" },
+  { text = "The value of one specific response as a unit load moves across the structure", correct = true },
+  { text = "The deflected shape under dead load" },
+  { text = "The stress-strain curve of the material" },
+]
+
+[[lessons.quiz]]
+prompt = "The Muller-Breslau principle says the influence line for a force or reaction has the same shape as..."
+explanation = "Release the restraint, impose a unit movement, and the deflected form is the influence line - pure kinematics."
+options = [
+  { text = "the bending moment diagram" },
+  { text = "the deflected shape produced by releasing that restraint and imposing a unit displacement", correct = true },
+  { text = "the cross-section of the beam" },
+  { text = "the load pattern itself" },
+]
+
+[[lessons.quiz]]
+prompt = "To maximize a response from a moving UNIFORM load using its influence line, you compute the response as w times..."
+explanation = "Point load uses the peak ordinate; distributed load uses the area, loaded where the ordinate has the sign you want."
+options = [
+  { text = "the peak ordinate only" },
+  { text = "the area under the influence line over the loaded length, loading only the regions of the desired sign", correct = true },
+  { text = "the span length" },
+  { text = "the number of supports" },
+]
+
+[[lessons]]
+title = "Energy methods and virtual work"
+type = "text"
+duration = "12 min"
+body = "12-energy-methods-and-virtual-work.md"
+
+[[lessons]]
+title = "Quiz: Energy methods and virtual work"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the unit-load (virtual work) method for a beam deflection, what are m and M?"
+explanation = "You combine the real force system (M, N) with the virtual unit-load system (m, n): delta = integral of m*M/EI."
+options = [
+  { text = "Both are from the real loads" },
+  { text = "M is the moment from the real loads; m is the moment from a virtual unit load applied at the point of interest", correct = true },
+  { text = "Both are from the virtual unit load" },
+  { text = "m is the mass and M is the moment" },
+]
+
+[[lessons.quiz]]
+prompt = "Castigliano's second theorem states that the deflection at a load equals..."
+explanation = "delta = dU/dP - a compact energy statement equivalent to virtual work for computing deflections."
+options = [
+  { text = "the load times the span" },
+  { text = "the partial derivative of total strain energy with respect to that load, delta = dU/dP", correct = true },
+  { text = "the area of the moment diagram" },
+  { text = "the reaction at the nearest support" },
+]
+
+[[lessons.quiz]]
+prompt = "The virtual-work tip deflection of a cantilever with end load P is P*L^3/(3*EI). Why do we trust energy methods for such results?"
+explanation = "Generality is the point: the same integral of m*M/EI (or sum of n*N*L/AE) covers a huge range of structures and loads."
+options = [
+  { text = "They only work for cantilevers" },
+  { text = "The method is general - one recipe (combine real and virtual internal forces) handles beams, frames and trusses under many load types", correct = true },
+  { text = "They avoid needing the material stiffness EI" },
+  { text = "They never require solving the real structure first" },
+]
+
+[[lessons]]
+title = "Statically indeterminate structures - the force method"
+type = "text"
+duration = "12 min"
+body = "14-statically-indeterminate-structures-the-force-method.md"
+
+[[lessons]]
+title = "Quiz: Statically indeterminate structures - the force method"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What makes a structure statically indeterminate?"
+explanation = "Degree of indeterminacy = unknowns minus equilibrium equations; those extra unknowns are the redundants."
+options = [
+  { text = "It has fewer members than joints" },
+  { text = "It has more unknown reactions or member forces than the available equilibrium equations - the extras are redundants", correct = true },
+  { text = "It carries no load" },
+  { text = "It is made of steel rather than concrete" },
+]
+
+[[lessons.quiz]]
+prompt = "In the force method, what condition supplies the extra equations beyond equilibrium?"
+explanation = "delta_0 + X*delta_11 = 0 enforces compatibility; the flexibility coefficients come from virtual work."
+options = [
+  { text = "Conservation of mass" },
+  { text = "Compatibility - displacements at the released redundants must match the real structure (e.g. zero at a support)", correct = true },
+  { text = "The speed of the moving load" },
+  { text = "Random choice" },
+]
+
+[[lessons.quiz]]
+prompt = "For the propped cantilever under a uniform load w (span L), the force method gives the prop reaction as:"
+explanation = "R = delta_0/delta_11 = (wL^4/8)/(L^3/3) = 3wL/8; the fixed end then takes 5wL/8. (wL^2/8 is the fixed-end moment, not a reaction.)"
+options = [
+  { text = "w*L/2" },
+  { text = "3*w*L/8", correct = true },
+  { text = "5*w*L/8" },
+  { text = "w*L^2/8" },
+]
+
+[[lessons]]
+title = "Displacement and matrix stiffness method"
+type = "text"
+duration = "12 min"
+body = "16-displacement-and-matrix-stiffness-method.md"
+
+[[lessons]]
+title = "Quiz: Displacement and matrix stiffness method"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the displacement (stiffness) method, what are the primary unknowns?"
+explanation = "The stiffness method solves F = K*D for the joint displacements D first, then recovers member forces - the opposite of the force method."
+options = [
+  { text = "The redundant forces" },
+  { text = "The joint displacements and rotations", correct = true },
+  { text = "The support reactions only" },
+  { text = "The material densities" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the global stiffness matrix [K] represent, and how is it built?"
+explanation = "Each member's local [k] is transformed to global axes and summed (overlap-and-add) at shared DOFs to form [K]."
+options = [
+  { text = "The applied loads; it is measured on site" },
+  { text = "The structure's resistance relating loads to displacements; it is assembled by adding each member's stiffness at the shared degrees of freedom", correct = true },
+  { text = "The deflection limits from the code" },
+  { text = "A random matrix chosen by the engineer" },
+]
+
+[[lessons.quiz]]
+prompt = "For a single axial bar, the stiffness term is k = E*A/L. With E = 200e6 kPa, A = 0.002 m^2, L = 4 m, what force resists a 1 mm (0.001 m) stretch?"
+explanation = "k = 200e6*0.002/4 = 100000 kN/m; F = k*d = 100000*0.001 = 100 kN."
+options = [
+  { text = "10 kN" },
+  { text = "100 kN", correct = true },
+  { text = "1000 kN" },
+  { text = "1 kN" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is understanding the stiffness method valuable even though software does it for you?"
+explanation = "The method is the engine inside the software; knowing it turns you from a button-pusher into someone who can trust and verify results."
+options = [
+  { text = "It lets you avoid ever using software" },
+  { text = "It lets you read and sanity-check what programs like SAP2000 or STAAD do - catching bad meshes, missing restraints or wrong releases", correct = true },
+  { text = "It makes the matrices smaller" },
+  { text = "It removes the need for boundary conditions" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "How many independent equilibrium equations are available for a planar structure?"
+explanation = "2D equilibrium gives exactly three equations; that count drives the determinacy tests throughout the course."
+options = [
+  { text = "One" },
+  { text = "Three - Sum Fx, Sum Fy and Sum M each equal zero", correct = true },
+  { text = "Six" },
+  { text = "As many as there are members" },
+]
+
+[[lessons.quiz]]
+prompt = "Along a beam, the bending moment is a local maximum where the shear force..."
+explanation = "Because dM/dx = V, the moment is stationary where V = 0 - the fast way to locate peak moment."
+options = [
+  { text = "is largest" },
+  { text = "crosses zero", correct = true },
+  { text = "equals the reaction" },
+  { text = "is negative" },
+]
+
+[[lessons.quiz]]
+prompt = "In an ideal pin-jointed truss loaded only at joints, each member carries:"
+explanation = "Two-force members: axial only. A negative result means compression, which must then be checked for buckling."
+options = [
+  { text = "bending and shear" },
+  { text = "only axial force (tension or compression)", correct = true },
+  { text = "torsion" },
+  { text = "no internal force" },
+]
+
+[[lessons.quiz]]
+prompt = "The plane-truss determinacy condition m + r = 2j means the truss is:"
+explanation = "Equality = determinate; m + r > 2j = indeterminate; m + r < 2j = a mechanism."
+options = [
+  { text = "unstable" },
+  { text = "statically determinate (if stable)", correct = true },
+  { text = "statically indeterminate" },
+  { text = "over-loaded" },
+]
+
+[[lessons.quiz]]
+prompt = "For a parabolic three-hinged arch under a uniform load, the horizontal thrust is H = w*L^2/(8*h). A flatter arch (smaller rise h) therefore has:"
+explanation = "H varies inversely with rise, so shallow arches demand robust abutments or a tie."
+options = [
+  { text = "smaller thrust" },
+  { text = "larger thrust, pushing harder on the abutments", correct = true },
+  { text = "zero thrust" },
+  { text = "no vertical reaction" },
+]
+
+[[lessons.quiz]]
+prompt = "An influence line is used to:"
+explanation = "Fix the response location, move the unit load; then place real moving loads at the peaks (point loads) or over the areas (UDL)."
+options = [
+  { text = "find stresses for a fixed load" },
+  { text = "find how one response varies as a load moves, and where to place moving loads for the worst effect", correct = true },
+  { text = "size the foundations" },
+  { text = "measure material strength" },
+]
+
+[[lessons.quiz]]
+prompt = "The unit-load (virtual work) method finds a deflection by combining:"
+explanation = "delta = integral of m*M/EI (bending) or sum of n*N*L/AE (trusses)."
+options = [
+  { text = "two real load cases" },
+  { text = "the real internal forces (M, N) with the internal forces (m, n) from a virtual unit load at the point of interest", correct = true },
+  { text = "the mass and acceleration" },
+  { text = "only the support reactions" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a 'redundant' in the analysis of an indeterminate structure?"
+explanation = "The force method removes redundants to get a determinate primary structure, then restores them via compatibility."
+options = [
+  { text = "A member that carries no load" },
+  { text = "An unknown force beyond what equilibrium alone can determine, released to form a determinate primary structure", correct = true },
+  { text = "A duplicate support that is deleted" },
+  { text = "A rounding error" },
+]
+
+[[lessons.quiz]]
+prompt = "In the force method, the compatibility equation delta_0 + X*delta_11 = 0 enforces that:"
+explanation = "delta_0 is the primary-structure gap, delta_11 the flexibility per unit redundant; compatibility solves X = -delta_0/delta_11."
+options = [
+  { text = "the total load is zero" },
+  { text = "the displacement at the released redundant matches the real structure (e.g. zero at a support)", correct = true },
+  { text = "the moment diagram is symmetric" },
+  { text = "the beam has constant EI" },
+]
+
+[[lessons.quiz]]
+prompt = "In the matrix stiffness method, the equation F = K*D is solved for D, where D is the vector of:"
+explanation = "Displacements are the unknowns; [K] is assembled from member stiffnesses, boundary conditions are applied, then member forces are recovered - the algorithm inside analysis software."
+options = [
+  { text = "member cross-section areas" },
+  { text = "joint displacements and rotations", correct = true },
+  { text = "applied loads" },
+  { text = "material moduli" },
+]

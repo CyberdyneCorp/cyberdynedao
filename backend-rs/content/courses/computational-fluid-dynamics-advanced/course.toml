@@ -1,0 +1,314 @@
+title = "Computational Fluid Dynamics — Advanced"
+description = "State-of-the-art and applied CFD: scale-resolving simulation (LES, DES, DNS), rigorous verification and validation with grid-convergence index and uncertainty, the practical end-to-end CFD workflow, high-performance parallel computing and solver scaling, adjoint-based shape optimisation, and machine-learning-accelerated CFD. Plots, workflows and runnable code throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "Scale-resolving simulation: LES, DES and DNS"
+type = "text"
+duration = "15 min"
+body = "00-scale-resolving-simulation-les-des-and-dns.md"
+
+[[lessons]]
+title = "Quiz: Scale-resolving simulation: LES, DES and DNS"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "DNS resolves:"
+explanation = "DNS resolves all scales; its grid count scales as roughly Re^(9/4)."
+options = [
+  { text = "every turbulent scale down to the Kolmogorov microscale", correct = true },
+  { text = "only the mean flow" },
+  { text = "nothing below the mesh" },
+  { text = "only the large eddies" },
+]
+
+[[lessons.quiz]]
+prompt = "LES works by:"
+explanation = "LES filters the field; an SGS model represents scales below the filter width."
+options = [
+  { text = "resolving large eddies and modelling subgrid scales", correct = true },
+  { text = "modelling all turbulence like RANS" },
+  { text = "ignoring turbulence" },
+  { text = "solving only the energy equation" },
+]
+
+[[lessons.quiz]]
+prompt = "DES / hybrid RANS-LES is attractive for high-Re external flows because it:"
+explanation = "Hybrid methods get LES fidelity in the wake at a fraction of wall-resolved cost."
+options = [
+  { text = "uses RANS in attached boundary layers and LES in separated regions", correct = true },
+  { text = "uses DNS everywhere" },
+  { text = "removes the need for a mesh" },
+  { text = "ignores the boundary layer" },
+]
+
+[[lessons]]
+title = "Verification, validation and the grid-convergence index"
+type = "text"
+duration = "14 min"
+body = "02-verification-validation-and-the-grid-convergence-index.md"
+
+[[lessons]]
+title = "Quiz: Verification, validation and the grid-convergence index"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Verification answers the question:"
+explanation = "Verification = numerical correctness; validation = comparison to physical reality."
+options = [
+  { text = "are we solving the equations right?", correct = true },
+  { text = "are we solving the right equations?" },
+  { text = "is the experiment correct?" },
+  { text = "is the mesh pretty?" },
+]
+
+[[lessons.quiz]]
+prompt = "Validation requires comparison against:"
+explanation = "Validation judges the model physics against measured data."
+options = [
+  { text = "trusted experimental data with its own uncertainty", correct = true },
+  { text = "a finer CFD mesh only" },
+  { text = "the initial guess" },
+  { text = "the CAD file" },
+]
+
+[[lessons.quiz]]
+prompt = "The Grid Convergence Index (GCI) estimates:"
+explanation = "GCI uses three grids, the observed order and a safety factor to bound mesh error."
+options = [
+  { text = "discretisation uncertainty from systematically refined meshes", correct = true },
+  { text = "the turbulence intensity" },
+  { text = "the wall temperature" },
+  { text = "the parallel speedup" },
+]
+
+[[lessons]]
+title = "The practical CFD workflow end to end"
+type = "text"
+duration = "13 min"
+body = "04-the-practical-cfd-workflow-end-to-end.md"
+
+[[lessons]]
+title = "Quiz: The practical CFD workflow end to end"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A common practical failure in CFD is:"
+explanation = "Without a mesh-independence study the result's accuracy is unknown."
+options = [
+  { text = "skipping mesh independence and trusting the first run", correct = true },
+  { text = "checking quantities of interest" },
+  { text = "cleaning up the CAD geometry" },
+  { text = "validating against data" },
+]
+
+[[lessons.quiz]]
+prompt = "The first stage of a disciplined CFD workflow is to:"
+explanation = "Knowing the target QoI and accuracy drives every later choice."
+options = [
+  { text = "define the question and the quantity of interest", correct = true },
+  { text = "run the solver immediately" },
+  { text = "buy a bigger cluster" },
+  { text = "post-process contours" },
+]
+
+[[lessons.quiz]]
+prompt = "During the solve it is best practice to monitor:"
+explanation = "A steady drag/heat-load value is a stronger convergence signal than residuals alone."
+options = [
+  { text = "a quantity of interest live, not just residuals", correct = true },
+  { text = "only the wall-clock time" },
+  { text = "the CAD file size" },
+  { text = "the number of colours in the plot" },
+]
+
+[[lessons]]
+title = "High-performance computing and parallel scaling"
+type = "text"
+duration = "13 min"
+body = "06-high-performance-computing-and-parallel-scaling.md"
+
+[[lessons]]
+title = "Quiz: High-performance computing and parallel scaling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "CFD is parallelised mainly through:"
+explanation = "The mesh is partitioned; ranks exchange ghost-cell data via MPI each iteration."
+options = [
+  { text = "domain decomposition with halo exchange between ranks", correct = true },
+  { text = "running the same mesh on every core" },
+  { text = "removing the boundary conditions" },
+  { text = "using a single thread" },
+]
+
+[[lessons.quiz]]
+prompt = "Amdahl's law implies that for a fixed problem, speedup is:"
+explanation = "S(N) = 1/((1-P)+P/N); even 95% parallel caps speedup near 20x."
+options = [
+  { text = "capped by the serial fraction of the work", correct = true },
+  { text = "unlimited with more cores" },
+  { text = "always equal to the core count" },
+  { text = "independent of parallel fraction" },
+]
+
+[[lessons.quiz]]
+prompt = "Weak scaling (Gustafson) for CFD aims to:"
+explanation = "Holding ~50k-200k cells/core keeps communication overhead bounded."
+options = [
+  { text = "keep cells-per-core roughly constant as the problem grows", correct = true },
+  { text = "shrink the problem as cores increase" },
+  { text = "use one core only" },
+  { text = "eliminate communication" },
+]
+
+[[lessons]]
+title = "Adjoint-based shape optimisation"
+type = "text"
+duration = "14 min"
+body = "08-adjoint-based-shape-optimisation.md"
+
+[[lessons]]
+title = "Quiz: Adjoint-based shape optimisation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A finite-difference gradient over design variables costs:"
+explanation = "That scaling is why FD is hopeless for thousands of parameters."
+options = [
+  { text = "about one CFD solve per design variable", correct = true },
+  { text = "one solve regardless of variables" },
+  { text = "zero solves" },
+  { text = "one adjoint solve total" },
+]
+
+[[lessons.quiz]]
+prompt = "The key advantage of the adjoint method is that its gradient cost is:"
+explanation = "One extra adjoint solve per objective yields the full gradient."
+options = [
+  { text = "nearly independent of the number of design variables", correct = true },
+  { text = "proportional to the number of variables" },
+  { text = "proportional to the mesh size squared" },
+  { text = "always larger than finite differences" },
+]
+
+[[lessons.quiz]]
+prompt = "Discrete vs continuous adjoints trade off:"
+explanation = "Discrete adjoints match the discrete primal exactly; continuous ones are easier to derive."
+options = [
+  { text = "gradient consistency against derivation effort", correct = true },
+  { text = "mesh size against time step" },
+  { text = "density against viscosity" },
+  { text = "inlet against outlet" },
+]
+
+[[lessons]]
+title = "Machine-learning-accelerated CFD"
+type = "text"
+duration = "14 min"
+body = "10-machine-learning-accelerated-cfd.md"
+
+[[lessons]]
+title = "Quiz: Machine-learning-accelerated CFD"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A surrogate (reduced-order) model is used to:"
+explanation = "Surrogates enable fast Bayesian optimisation and design sweeps."
+options = [
+  { text = "predict outputs quickly from a few CFD runs for many-query design", correct = true },
+  { text = "replace the mesh" },
+  { text = "eliminate boundary conditions" },
+  { text = "increase the Reynolds number" },
+]
+
+[[lessons.quiz]]
+prompt = "A Physics-Informed Neural Network (PINN) embeds in its loss:"
+explanation = "PINNs penalise the PDE residual so the network respects the governing equations."
+options = [
+  { text = "the Navier-Stokes residual", correct = true },
+  { text = "the mesh skewness" },
+  { text = "the CFL number" },
+  { text = "the CAD geometry" },
+]
+
+[[lessons.quiz]]
+prompt = "The central risk of ML-accelerated CFD is:"
+explanation = "ML models can fail outside their training data, so V&V remains essential."
+options = [
+  { text = "poor generalisation outside the training envelope", correct = true },
+  { text = "being conservative by construction" },
+  { text = "guaranteeing exact results" },
+  { text = "never needing validation" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Ranked by cost from cheapest to most expensive, the methods are:"
+explanation = "RANS models all scales (cheapest); DNS resolves everything (most costly)."
+options = [
+  { text = "RANS, LES, DNS", correct = true },
+  { text = "DNS, LES, RANS" },
+  { text = "LES, DNS, RANS" },
+  { text = "DNS, RANS, LES" },
+]
+
+[[lessons.quiz]]
+prompt = "The GCI is computed from:"
+explanation = "Roache's GCI estimates discretisation uncertainty from a refinement study."
+options = [
+  { text = "three systematically refined meshes and the observed order", correct = true },
+  { text = "a single mesh" },
+  { text = "the inlet velocity" },
+  { text = "the number of cores" },
+]
+
+[[lessons.quiz]]
+prompt = "A trustworthy CFD result must include:"
+explanation = "V&V (e.g. ASME V&V 20) underpins credible CFD."
+options = [
+  { text = "quantified uncertainty via verification and validation", correct = true },
+  { text = "only a colourful contour plot" },
+  { text = "the fastest possible run time" },
+  { text = "a single un-refined mesh" },
+]
+
+[[lessons.quiz]]
+prompt = "Amdahl's law limits strong-scaling speedup because of:"
+explanation = "S(N) = 1/((1-P)+P/N) saturates as N grows."
+options = [
+  { text = "the non-parallel (serial) fraction of the work", correct = true },
+  { text = "too many cells per core" },
+  { text = "the turbulence model" },
+  { text = "the outlet pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "The adjoint method makes large-scale shape optimisation tractable by:"
+explanation = "One adjoint solve per objective gives dJ/dalpha for all parameters."
+options = [
+  { text = "delivering the full gradient at near-constant cost in design variables", correct = true },
+  { text = "requiring one solve per variable" },
+  { text = "avoiding any flow solve" },
+  { text = "refining the mesh automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "Machine learning is reshaping CFD mainly as:"
+explanation = "ML accelerates the pipeline but still demands V&V rigour."
+options = [
+  { text = "surrogates, learned closures and PINNs that augment the solver", correct = true },
+  { text = "a complete replacement that needs no validation" },
+  { text = "a meshing-only tool" },
+  { text = "a way to remove conservation laws" },
+]

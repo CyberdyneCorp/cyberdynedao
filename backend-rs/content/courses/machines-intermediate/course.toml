@@ -1,0 +1,304 @@
+title = "Electric Machines & Drives — Intermediate: AC Machines"
+description = "The AC machines that run industry: induction motors (slip, torque-speed, equivalent circuit, starting), synchronous machines and PMSMs, the rotating field via Clarke/Park space vectors, BLDC and stepper motors, and losses/efficiency/thermal limits - dual MATLAB/Python, interactive plots, and a runnable induction-motor lab."
+level = "Intermediate"
+
+[[lessons]]
+title = "Induction motors: slip, torque-speed & starting"
+type = "text"
+duration = "13 min"
+body = "00-induction-motors-slip-torque-speed-starting.md"
+
+[[lessons]]
+title = "Quiz: Induction motors: slip, torque-speed & starting"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the slip s of an induction motor at standstill?"
+explanation = "At standstill the rotor does not turn, so n = 0 and s = (ns - n)/ns = 1."
+options = [
+  { text = "s = 0" },
+  { text = "s = 1", correct = true },
+  { text = "s = 0.5" },
+  { text = "s is negative" },
+]
+
+[[lessons.quiz]]
+prompt = "How does increasing rotor resistance R2 affect the torque-speed curve?"
+explanation = "Peak torque magnitude is fixed but its location is s approx R2/X2, so more R2 shifts the peak toward starting."
+options = [
+  { text = "It raises the magnitude of the breakdown torque" },
+  { text = "It moves the breakdown point toward standstill (higher starting torque)", correct = true },
+  { text = "It moves the breakdown point toward synchronous speed" },
+  { text = "It eliminates slip entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how much current does an induction motor draw at start (s = 1) on direct line voltage?"
+explanation = "At s = 1 a motor on direct line voltage pulls 5-7x its rated current, which starting methods aim to limit."
+options = [
+  { text = "About the same as rated current" },
+  { text = "About half rated current" },
+  { text = "About 5-7x its rated current", correct = true },
+  { text = "Zero until it reaches synchronous speed" },
+]
+
+[[lessons]]
+title = "Synchronous machines & PMSM: excitation, generators & V-curves"
+type = "text"
+duration = "12 min"
+body = "02-synchronous-machines-pmsm-excitation-generators-v-curves.md"
+
+[[lessons]]
+title = "Quiz: Synchronous machines & PMSM: excitation, generators & V-curves"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "At what load angle delta does a synchronous machine develop maximum power?"
+explanation = "P = (V*E/Xs) sin(delta) peaks at delta = 90 degrees; pushing past it causes loss of synchronism (pole slip)."
+options = [
+  { text = "0 degrees" },
+  { text = "45 degrees" },
+  { text = "90 degrees", correct = true },
+  { text = "180 degrees" },
+]
+
+[[lessons.quiz]]
+prompt = "What does adjusting field excitation let a synchronous machine control independently of its mechanical load?"
+explanation = "By adjusting field excitation you control power factor: under-excited draws lagging current, over-excited supplies leading current."
+options = [
+  { text = "Its synchronous speed" },
+  { text = "Its power factor", correct = true },
+  { text = "Its number of poles" },
+  { text = "The grid frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the grid frequency held tightly at 50/60 Hz?"
+explanation = "Nearly all electricity comes from synchronous generators whose frequency is locked to shaft speed, holding the grid at 50/60 Hz."
+options = [
+  { text = "Because induction motor slip forces it there" },
+  { text = "Because synchronous generator frequency is locked to shaft speed", correct = true },
+  { text = "Because transformers only work at those frequencies" },
+  { text = "Because rotor resistance fixes it" },
+]
+
+[[lessons]]
+title = "The rotating field & space vectors: Clarke & Park transforms"
+type = "text"
+duration = "13 min"
+body = "04-the-rotating-field-space-vectors-clarke-park-transforms.md"
+
+[[lessons]]
+title = "Quiz: The rotating field & space vectors: Clarke & Park transforms"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Clarke transform produce from the three phase quantities?"
+explanation = "The Clarke transform collapses the three 120-degree phase quantities into a two-axis stationary (alpha, beta) frame."
+options = [
+  { text = "A rotating d-q frame" },
+  { text = "A two-axis stationary alpha-beta frame", correct = true },
+  { text = "A single DC value" },
+  { text = "The rotor slip" },
+]
+
+[[lessons.quiz]]
+prompt = "In the d-q frame, which current is the torque-producing component?"
+explanation = "iq is 90 degrees ahead of the flux and is the torque-producing current; id is the magnetizing flux-producing current."
+options = [
+  { text = "id, aligned with rotor flux" },
+  { text = "iq, the quadrature-axis current", correct = true },
+  { text = "ialpha" },
+  { text = "ibeta" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to the AC space vector when viewed in the rotating d-q (Park) frame in steady state?"
+explanation = "Rotating the axes at the rotor angle makes the space vector stop moving, so the AC quantities become DC and are easier to regulate."
+options = [
+  { text = "It traces a larger circle" },
+  { text = "It becomes DC (stops moving)", correct = true },
+  { text = "It doubles in frequency" },
+  { text = "It disappears entirely" },
+]
+
+[[lessons]]
+title = "BLDC & stepper motors: commutation & drive schemes"
+type = "text"
+duration = "12 min"
+body = "06-bldc-stepper-motors-commutation-drive-schemes.md"
+
+[[lessons]]
+title = "Quiz: BLDC & stepper motors: commutation & drive schemes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a BLDC motor commutate instead of using brushes?"
+explanation = "A BLDC has magnets on the rotor and the inverter does commutation, energizing two of three phases in a six-step sequence every 60 electrical degrees."
+options = [
+  { text = "With slip rings fed DC" },
+  { text = "The inverter energizes phases in a six-step sequence", correct = true },
+  { text = "With a mechanical commutator on the rotor" },
+  { text = "By varying rotor resistance" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a defining feature of a stepper motor used for positioning?"
+explanation = "A stepper moves a fixed angle per electrical step (commonly 1.8 deg = 200 steps/rev) and holds position open-loop with no feedback."
+options = [
+  { text = "It always needs encoder feedback" },
+  { text = "It moves a fixed angle per step and holds position open-loop", correct = true },
+  { text = "It cannot hold a position when stopped" },
+  { text = "It runs only at synchronous speed" },
+]
+
+[[lessons.quiz]]
+prompt = "What does microstepping drive into the two phases to settle the rotor between full-step positions?"
+explanation = "Microstepping drives the two phases with sine and cosine currents, a slow open-loop version of the space-vector idea."
+options = [
+  { text = "Constant DC current in one phase" },
+  { text = "Sine and cosine currents", correct = true },
+  { text = "Trapezoidal back-EMF" },
+  { text = "Random PWM pulses" },
+]
+
+[[lessons]]
+title = "Machine losses, efficiency & thermal limits"
+type = "text"
+duration = "11 min"
+body = "08-machine-losses-efficiency-thermal-limits.md"
+
+[[lessons]]
+title = "Quiz: Machine losses, efficiency & thermal limits"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do copper (I^2R) losses scale with load?"
+explanation = "Copper losses scale with current squared, hence load squared, so they dominate at heavy load."
+options = [
+  { text = "Linearly with load" },
+  { text = "With the square of the load (current squared)", correct = true },
+  { text = "They stay fixed regardless of load" },
+  { text = "Inversely with load" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does motor efficiency rise, peak, then fall as load increases?"
+explanation = "Efficiency peaks where fixed losses equal copper loss; below that fixed losses dominate, above it copper loss grows as load squared."
+options = [
+  { text = "Because iron loss grows with load squared" },
+  { text = "Because copper loss grows as load squared while fixed losses stay put", correct = true },
+  { text = "Because slip increases with load" },
+  { text = "Because the synchronous speed changes" },
+]
+
+[[lessons.quiz]]
+prompt = "What ultimately sets a machine's continuous power rating?"
+explanation = "Heat, not magnetics, sets continuous power: the insulation class sets the maximum winding temperature, and life halves for every ~10 C over rating."
+options = [
+  { text = "The magnetic flux density" },
+  { text = "Heat, set by the insulation class winding-temperature limit", correct = true },
+  { text = "The number of poles" },
+  { text = "The supply frequency" },
+]
+
+[[lessons]]
+title = "Lab: induction motor torque-speed & slip"
+type = "code"
+duration = "13 min"
+body = "10-lab-induction-motor-torque-speed-slip.md"
+
+[[lessons]]
+title = "Quiz: Lab: induction motor torque-speed & slip"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how is torque computed from the per-phase equivalent circuit?"
+explanation = "The lab uses the Thevenin-free per-phase form T = (3/ws) * V1^2 * (R2/s) / ((R1 + R2/s)^2 + (X1 + X2)^2)."
+options = [
+  { text = "T = (3/ws) * V1^2 * (R2/s) / ((R1 + R2/s)^2 + (X1 + X2)^2)", correct = true },
+  { text = "T = V1 * R2 * s" },
+  { text = "T = (R1 + R2)/X2" },
+  { text = "T = ws / (V1 * s)" },
+]
+
+[[lessons.quiz]]
+prompt = "With f = 50 Hz and poles = 4, what synchronous speed does the lab compute (ns = 120*f/poles)?"
+explanation = "ns = 120*f/poles = 120*50/4 = 1500 rpm."
+options = [
+  { text = "3000 rpm" },
+  { text = "1500 rpm", correct = true },
+  { text = "1000 rpm" },
+  { text = "750 rpm" },
+]
+
+[[lessons.quiz]]
+prompt = "The lab suggests raising R2 to 0.8. What does that do to the breakdown torque location?"
+explanation = "Raising R2 moves the breakdown point toward standstill (s = 1), increasing starting torque."
+options = [
+  { text = "Moves it toward synchronous speed" },
+  { text = "Moves it toward standstill, giving more starting torque", correct = true },
+  { text = "Removes the breakdown torque" },
+  { text = "Has no effect on the curve" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which statement correctly distinguishes an induction motor from a synchronous machine?"
+explanation = "A synchronous machine has a magnet rotor that locks to the field at synchronous speed; an induction rotor must lag (slip) for the field to induce current."
+options = [
+  { text = "The induction rotor locks to the field with no slip" },
+  { text = "The synchronous rotor is a magnet and turns at exactly synchronous speed, while the induction rotor must slip", correct = true },
+  { text = "Both run at exactly synchronous speed" },
+  { text = "The synchronous machine needs slip to produce torque" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the combined role of the Clarke and Park transforms in motor control?"
+explanation = "Clarke + Park turn three AC phase currents into DC d-q components (id for flux, iq for torque), letting an inverter regulate them like a DC motor's two knobs."
+options = [
+  { text = "They increase the supply frequency" },
+  { text = "They repackage three AC phases into id/iq DC components to regulate flux and torque cleanly", correct = true },
+  { text = "They eliminate copper losses" },
+  { text = "They convert DC to AC in the inverter" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can an EV motor deliver huge peak torque but a much lower continuous rating?"
+explanation = "Peak torque is allowed for short bursts, but continuous power is set by thermal limits: how fast cooling removes heat from the windings."
+options = [
+  { text = "Because slip increases at high torque" },
+  { text = "Because the continuous rating is limited by how fast cooling pulls heat out of the copper", correct = true },
+  { text = "Because the magnets demagnetize at low torque" },
+  { text = "Because the grid frequency drops under load" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pair correctly matches a motor type to a typical application from the course?"
+explanation = "BLDC motors drive drones, fans, hard drives, e-bikes and power tools; steppers give cheap open-loop precision for 3D printers and CNC axes."
+options = [
+  { text = "Stepper motors spin EV traction drives" },
+  { text = "BLDC motors spin drones, fans, and power tools; steppers run 3D printer and CNC axes", correct = true },
+  { text = "PMSM motors are used only as synchronous condensers" },
+  { text = "Induction motors are used only for open-loop positioning" },
+]
+
+[[lessons.quiz]]
+prompt = "At what load angle does the synchronous power-angle curve P = (V*E/Xs) sin(delta) reach maximum, and what happens beyond it?"
+explanation = "P peaks at delta = 90 degrees; pushing past that causes loss of synchronism, known as pole slip."
+options = [
+  { text = "At 0 degrees; the machine speeds up" },
+  { text = "At 90 degrees; beyond it the machine loses synchronism (pole slip)", correct = true },
+  { text = "At 180 degrees; beyond it efficiency peaks" },
+  { text = "At 45 degrees; beyond it slip becomes zero" },
+]

@@ -1,0 +1,314 @@
+title = "Molecular Biology — Basics"
+description = "The molecules of heredity from first principles: the structure of DNA and RNA, base pairing and the double helix, the central dogma, the genetic code, and an overview of replication, transcription and translation. Built on real molecular detail with interactive plots and process diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "DNA structure and the double helix"
+type = "text"
+duration = "10 min"
+body = "00-dna-structure-and-the-double-helix.md"
+
+[[lessons]]
+title = "Quiz: DNA structure and the double helix"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which base pairs are correct in DNA?"
+explanation = "Chargaff's rules: A-T (two H-bonds) and G-C (three H-bonds)."
+options = [
+  { text = "A pairs with T, and G pairs with C", correct = true },
+  { text = "A pairs with G, and T pairs with C" },
+  { text = "A pairs with C, and G pairs with T" },
+  { text = "Every base can pair with any other base" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is GC-rich DNA more thermally stable than AT-rich DNA?"
+explanation = "The extra hydrogen bond in each G-C pair raises the melting temperature."
+options = [
+  { text = "G-C pairs have three hydrogen bonds versus two in A-T", correct = true },
+  { text = "G-C pairs have only one hydrogen bond" },
+  { text = "GC-rich DNA has no phosphate backbone" },
+  { text = "AT pairs are covalently bonded" },
+]
+
+[[lessons.quiz]]
+prompt = "What does it mean that the two DNA strands are antiparallel?"
+explanation = "One strand runs 5'->3' while its partner runs 3'->5'."
+options = [
+  { text = "They run in opposite 5'-to-3' directions", correct = true },
+  { text = "They are identical in sequence" },
+  { text = "They never base pair" },
+  { text = "They are made of different sugars" },
+]
+
+[[lessons]]
+title = "RNA: types and differences from DNA"
+type = "text"
+duration = "10 min"
+body = "02-rna-types-and-differences-from-dna.md"
+
+[[lessons]]
+title = "Quiz: RNA: types and differences from DNA"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which base replaces thymine in RNA?"
+explanation = "RNA uses uracil (U) in place of thymine (T)."
+options = [
+  { text = "Uracil", correct = true },
+  { text = "Cytosine" },
+  { text = "Guanine" },
+  { text = "Adenine" },
+]
+
+[[lessons.quiz]]
+prompt = "Which RNA carries the coding message from gene to ribosome?"
+explanation = "Messenger RNA carries the protein-coding sequence to the ribosome."
+options = [
+  { text = "mRNA", correct = true },
+  { text = "tRNA" },
+  { text = "rRNA" },
+  { text = "miRNA" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes RNA chemically less stable than DNA?"
+explanation = "The 2'-OH of ribose makes RNA more prone to hydrolysis than DNA."
+options = [
+  { text = "The reactive 2'-hydroxyl group on ribose", correct = true },
+  { text = "It has no phosphate backbone" },
+  { text = "It is always double-stranded" },
+  { text = "It contains thymine" },
+]
+
+[[lessons]]
+title = "The central dogma of molecular biology"
+type = "text"
+duration = "11 min"
+body = "04-the-central-dogma-of-molecular-biology.md"
+
+[[lessons]]
+title = "Quiz: The central dogma of molecular biology"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the normal direction of information flow in the central dogma?"
+explanation = "DNA is transcribed to RNA, which is translated to protein."
+options = [
+  { text = "DNA -> RNA -> protein", correct = true },
+  { text = "Protein -> RNA -> DNA" },
+  { text = "RNA -> DNA -> protein" },
+  { text = "Protein -> DNA -> RNA" },
+]
+
+[[lessons.quiz]]
+prompt = "Which enzyme performs reverse transcription (RNA -> DNA)?"
+explanation = "Retroviruses use reverse transcriptase to copy RNA into DNA."
+options = [
+  { text = "Reverse transcriptase", correct = true },
+  { text = "DNA ligase" },
+  { text = "RNA polymerase" },
+  { text = "Helicase" },
+]
+
+[[lessons.quiz]]
+prompt = "The central dogma forbids information flowing in which direction?"
+explanation = "Sequence information does not flow from protein to nucleic acid."
+options = [
+  { text = "From protein back into nucleic acid sequence", correct = true },
+  { text = "From DNA to RNA" },
+  { text = "From RNA to protein" },
+  { text = "From DNA to DNA" },
+]
+
+[[lessons]]
+title = "DNA replication overview"
+type = "text"
+duration = "11 min"
+body = "06-dna-replication-overview.md"
+
+[[lessons]]
+title = "Quiz: DNA replication overview"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does semiconservative replication mean?"
+explanation = "Meselson and Stahl showed each new duplex has one old and one new strand."
+options = [
+  { text = "Each daughter duplex keeps one parental strand and gains one new strand", correct = true },
+  { text = "Both strands of each daughter are brand new" },
+  { text = "The parental duplex stays fully intact" },
+  { text = "Only one of the two strands is ever copied" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the lagging strand made in Okazaki fragments?"
+explanation = "Polymerase works only 5'->3', forcing discontinuous synthesis on the lagging strand."
+options = [
+  { text = "DNA polymerase only synthesizes 5'->3', so the antiparallel strand is built in pieces", correct = true },
+  { text = "Helicase chops the strand into pieces" },
+  { text = "The lagging strand has no template" },
+  { text = "Ligase cuts the DNA into fragments" },
+]
+
+[[lessons.quiz]]
+prompt = "Which enzyme joins Okazaki fragments together?"
+explanation = "DNA ligase seals the nicks between adjacent Okazaki fragments."
+options = [
+  { text = "DNA ligase", correct = true },
+  { text = "Primase" },
+  { text = "Helicase" },
+  { text = "Topoisomerase" },
+]
+
+[[lessons]]
+title = "Transcription and translation overview"
+type = "text"
+duration = "12 min"
+body = "08-transcription-and-translation-overview.md"
+
+[[lessons]]
+title = "Quiz: Transcription and translation overview"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Where does RNA polymerase bind to begin transcription?"
+explanation = "RNA polymerase recognizes and binds the promoter to start transcription."
+options = [
+  { text = "The promoter", correct = true },
+  { text = "The poly-A tail" },
+  { text = "The ribosome" },
+  { text = "The stop codon" },
+]
+
+[[lessons.quiz]]
+prompt = "Which codon typically starts translation?"
+explanation = "AUG is the start codon (methionine); UAA/UAG/UGA are stop codons."
+options = [
+  { text = "AUG", correct = true },
+  { text = "UAA" },
+  { text = "UAG" },
+  { text = "UGA" },
+]
+
+[[lessons.quiz]]
+prompt = "What molecule matches each codon to its amino acid during translation?"
+explanation = "tRNA acts as the adaptor, pairing its anticodon to the mRNA codon."
+options = [
+  { text = "tRNA", correct = true },
+  { text = "DNA polymerase" },
+  { text = "mRNA cap" },
+  { text = "rRNA only" },
+]
+
+[[lessons]]
+title = "The genetic code"
+type = "text"
+duration = "11 min"
+body = "10-the-genetic-code.md"
+
+[[lessons]]
+title = "Quiz: The genetic code"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many bases make up a codon?"
+explanation = "Codons are triplets, giving 4^3 = 64 possible codons."
+options = [
+  { text = "Three", correct = true },
+  { text = "One" },
+  { text = "Two" },
+  { text = "Four" },
+]
+
+[[lessons.quiz]]
+prompt = "What does it mean that the genetic code is degenerate?"
+explanation = "Degeneracy means multiple synonymous codons map to the same amino acid."
+options = [
+  { text = "Most amino acids are encoded by more than one codon", correct = true },
+  { text = "Each codon codes for several amino acids" },
+  { text = "Some codons code for nothing at all" },
+  { text = "The code differs in every organism" },
+]
+
+[[lessons.quiz]]
+prompt = "How many stop codons are there in the standard genetic code?"
+explanation = "Of the 64 codons, three signal termination."
+options = [
+  { text = "Three (UAA, UAG, UGA)", correct = true },
+  { text = "One" },
+  { text = "Twenty" },
+  { text = "Sixty-four" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which sugar distinguishes DNA from RNA?"
+explanation = "DNA uses deoxyribose; RNA uses ribose with a 2'-OH."
+options = [
+  { text = "Deoxyribose (DNA) versus ribose (RNA)", correct = true },
+  { text = "Glucose versus fructose" },
+  { text = "Ribose (DNA) versus deoxyribose (RNA)" },
+  { text = "They use the same sugar" },
+]
+
+[[lessons.quiz]]
+prompt = "In the double helix, which pairing is correct?"
+explanation = "A-T and G-C are the complementary base pairs."
+options = [
+  { text = "Adenine with thymine", correct = true },
+  { text = "Adenine with guanine" },
+  { text = "Cytosine with thymine" },
+  { text = "Guanine with adenine" },
+]
+
+[[lessons.quiz]]
+prompt = "Transcription produces which molecule?"
+explanation = "Transcription copies a gene into RNA."
+options = [
+  { text = "RNA from a DNA template", correct = true },
+  { text = "DNA from an RNA template" },
+  { text = "Protein from RNA" },
+  { text = "DNA from a protein" },
+]
+
+[[lessons.quiz]]
+prompt = "DNA replication is described as semiconservative because:"
+explanation = "Each daughter molecule conserves one parental strand."
+options = [
+  { text = "Each new duplex retains one original strand", correct = true },
+  { text = "Both new strands are entirely new" },
+  { text = "No new strands are synthesized" },
+  { text = "The genome is replicated only once per lifetime" },
+]
+
+[[lessons.quiz]]
+prompt = "Translation occurs at which cellular machine?"
+explanation = "Ribosomes read mRNA codons to assemble polypeptides."
+options = [
+  { text = "The ribosome", correct = true },
+  { text = "The nucleus" },
+  { text = "DNA polymerase" },
+  { text = "The Golgi apparatus" },
+]
+
+[[lessons.quiz]]
+prompt = "Because the genetic code is degenerate, many point mutations are:"
+explanation = "Redundant codons mean some base changes do not alter the encoded amino acid."
+options = [
+  { text = "Silent (synonymous), causing no amino-acid change", correct = true },
+  { text = "Always lethal" },
+  { text = "Always frameshifts" },
+  { text = "Impossible to occur" },
+]

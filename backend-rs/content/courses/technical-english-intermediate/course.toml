@@ -1,0 +1,314 @@
+title = "Technical English for Engineers — Intermediate"
+description = "Move from single sentences to real engineering conversations: describing processes and pipelines step by step, comparing options and trade-offs, giving polite code-review feedback, writing incident reports in the past tense, using conditionals to reason about bugs, and speaking up in standups and meetings."
+level = "Intermediate"
+
+[[lessons]]
+title = "Describing processes & pipelines (sequencing)"
+type = "text"
+duration = "10 min"
+body = "00-describing-processes-pipelines-sequencing.md"
+
+[[lessons]]
+title = "Quiz: Describing processes & pipelines (sequencing)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which word best starts the last step of a process?"
+explanation = "'Finally,' introduces the last step; 'First,' starts and 'Then/Next' link middle steps."
+options = [
+  { text = "[[keep]]First,[[/keep]]" },
+  { text = "[[keep]]Then,[[/keep]]" },
+  { text = "[[keep]]Finally,[[/keep]]", correct = true },
+  { text = "[[keep]]Next,[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Choose the correct passive sentence for an automatic step:"
+explanation = "The passive is 'be' + past participle: 'is built', 'is pushed'."
+options = [
+  { text = "[[keep]]\"The image is built and pushed to the registry.\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"The image building and pushing to the registry.\"[[/keep]]" },
+  { text = "[[keep]]\"The image build and push to the registry.\"[[/keep]]" },
+  { text = "[[keep]]\"The image is build and push to the registry.\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Choose the correct word: \"The tests run ___ the deployment.\""
+explanation = "Tests come first, so they run 'before' the deployment."
+options = [
+  { text = "[[keep]]before[[/keep]]", correct = true },
+  { text = "[[keep]]while[[/keep]]" },
+  { text = "[[keep]]during[[/keep]]" },
+  { text = "[[keep]]since[[/keep]]" },
+]
+
+[[lessons]]
+title = "Comparing options & trade-offs"
+type = "text"
+duration = "9 min"
+body = "02-comparing-options-trade-offs.md"
+
+[[lessons]]
+title = "Quiz: Comparing options & trade-offs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Choose the correct comparative: \"Redis is ___ Postgres for caching.\""
+explanation = "Short adjectives form the comparative with -er + than: 'faster than'."
+options = [
+  { text = "[[keep]]more fast than[[/keep]]" },
+  { text = "[[keep]]faster than[[/keep]]", correct = true },
+  { text = "[[keep]]the fastest than[[/keep]]" },
+  { text = "[[keep]]fast than[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the word [[keep]]trade-off[[/keep]] mean?"
+explanation = "A trade-off is when improving one quality costs you another (e.g. speed vs memory)."
+options = [
+  { text = "you gain one thing but lose another", correct = true },
+  { text = "a discount on cloud services" },
+  { text = "a meeting to compare prices" },
+  { text = "a type of deployment" },
+]
+
+[[lessons.quiz]]
+prompt = "Which connector correctly contrasts two ideas?"
+explanation = "'however' signals a contrast; 'because/therefore/so' signal cause or result."
+options = [
+  { text = "[[keep]]\"It's reliable; however, it's harder to set up.\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"It's reliable; because it's harder to set up.\"[[/keep]]" },
+  { text = "[[keep]]\"It's reliable; therefore it's harder to set up.\"[[/keep]]" },
+  { text = "[[keep]]\"It's reliable; so it's harder to set up.\"[[/keep]]" },
+]
+
+[[lessons]]
+title = "Code-review English (polite suggestions & requests)"
+type = "text"
+duration = "10 min"
+body = "04-code-review-english-polite-suggestions-requests.md"
+
+[[lessons]]
+title = "Quiz: Code-review English (polite suggestions & requests)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which is the most polite review comment?"
+explanation = "Modal questions ('Would it make sense to...?') soften a request into a suggestion."
+options = [
+  { text = "[[keep]]\"Would it make sense to add a test here?\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"Add a test.\"[[/keep]]" },
+  { text = "[[keep]]\"This has no tests, obviously.\"[[/keep]]" },
+  { text = "[[keep]]\"You forgot the tests again.\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "In review comments, what does the prefix [[keep]]Nit:[[/keep]] signal?"
+explanation = "'Nit' marks a minor, non-blocking point; 'Blocking' marks something that must be fixed."
+options = [
+  { text = "a tiny, optional point", correct = true },
+  { text = "a change that must be made before merge" },
+  { text = "a security vulnerability" },
+  { text = "a question for the whole team" },
+]
+
+[[lessons.quiz]]
+prompt = "How should you respond graciously to good feedback?"
+explanation = "Accepting feedback warmly ('Good point, I'll fix that') keeps the review collaborative."
+options = [
+  { text = "[[keep]]\"Good point, I'll fix that.\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"That's not my problem.\"[[/keep]]" },
+  { text = "[[keep]]\"It works on my machine.\"[[/keep]]" },
+  { text = "[[keep]]\"You don't understand the code.\"[[/keep]]" },
+]
+
+[[lessons]]
+title = "Incident reports & postmortems (past tenses)"
+type = "text"
+duration = "10 min"
+body = "06-incident-reports-postmortems-past-tenses.md"
+
+[[lessons]]
+title = "Quiz: Incident reports & postmortems (past tenses)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Choose the correct past simple: \"The service ___ at 14:30.\""
+explanation = "A finished action at a known time uses the past simple: 'crashed'."
+options = [
+  { text = "[[keep]]crash[[/keep]]" },
+  { text = "[[keep]]crashed[[/keep]]", correct = true },
+  { text = "[[keep]]crashing[[/keep]]" },
+  { text = "[[keep]]is crashing[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which sentence correctly uses the past continuous for the background?"
+explanation = "Past continuous = was/were + verb-ing, for the background action: 'was increasing'."
+options = [
+  { text = "[[keep]]\"Traffic was increasing when the server went down.\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"Traffic increasing when the server went down.\"[[/keep]]" },
+  { text = "[[keep]]\"Traffic is increasing when the server went down.\"[[/keep]]" },
+  { text = "[[keep]]\"Traffic increase when the server goes down.\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "What does it mean for a postmortem to be [[keep]]blameless[[/keep]]?"
+explanation = "A blameless postmortem focuses on causes to learn from, not on blaming a person."
+options = [
+  { text = "it describes what failed, not who is guilty", correct = true },
+  { text = "it has no conclusion" },
+  { text = "nobody reads it" },
+  { text = "it never mentions the outage" },
+]
+
+[[lessons]]
+title = "Conditionals for debugging"
+type = "text"
+duration = "9 min"
+body = "08-conditionals-for-debugging.md"
+
+[[lessons]]
+title = "Quiz: Conditionals for debugging"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Choose the correct zero conditional (a general rule):"
+explanation = "The zero conditional uses present + present for an always-true rule."
+options = [
+  { text = "[[keep]]\"If the input is empty, the function returns null.\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"If the input is empty, the function will return null.\"[[/keep]]" },
+  { text = "[[keep]]\"If the input were empty, the function would return null.\"[[/keep]]" },
+  { text = "[[keep]]\"If the input empty, the function return null.\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Complete the first conditional: \"If we add an index, the query ___ faster.\""
+explanation = "First conditional (likely future): if + present, ... will + verb: 'will be'."
+options = [
+  { text = "[[keep]]will be[[/keep]]", correct = true },
+  { text = "[[keep]]would be[[/keep]]" },
+  { text = "[[keep]]is[[/keep]]" },
+  { text = "[[keep]]was[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which sentence is a second conditional (hypothetical)?"
+explanation = "Second conditional: if + past, ... would + verb, for a hypothetical situation."
+options = [
+  { text = "[[keep]]\"If the database were down, we would see connection errors.\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"If the database is down, we will see connection errors.\"[[/keep]]" },
+  { text = "[[keep]]\"If the database is down, we see connection errors.\"[[/keep]]" },
+  { text = "[[keep]]\"If the database down, we seeing connection errors.\"[[/keep]]" },
+]
+
+[[lessons]]
+title = "Standups & meeting English"
+type = "text"
+duration = "9 min"
+body = "10-standups-meeting-english.md"
+
+[[lessons]]
+title = "Quiz: Standups & meeting English"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does it mean to say you are [[keep]]blocked[[/keep]] in a standup?"
+explanation = "A blocker is something stopping you; saying you're blocked asks the team for help."
+options = [
+  { text = "something is stopping you from making progress", correct = true },
+  { text = "you finished all your work" },
+  { text = "you will work from home" },
+  { text = "you are on vacation" },
+]
+
+[[lessons.quiz]]
+prompt = "What does [[keep]]\"Let's take this offline\"[[/keep]] mean in a meeting?"
+explanation = "'Take it offline' means move a long side-topic out of the current meeting."
+options = [
+  { text = "let's discuss this later, not now", correct = true },
+  { text = "let's turn off the internet" },
+  { text = "let's cancel the meeting" },
+  { text = "let's write it down on paper" },
+]
+
+[[lessons.quiz]]
+prompt = "Choose the correct future form: \"Today ___ start on the password-reset flow.\""
+explanation = "Future plans for today use will / I'll: 'Today I'll start...'."
+options = [
+  { text = "[[keep]]I'll[[/keep]]", correct = true },
+  { text = "[[keep]]I[[/keep]]" },
+  { text = "[[keep]]I'm[[/keep]]" },
+  { text = "[[keep]]I was[[/keep]]" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which sentence correctly sequences a step in a pipeline?"
+explanation = "'After + present, we + present' clearly orders the steps."
+options = [
+  { text = "[[keep]]\"After the build passes, we deploy.\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"After the build passes, we deploying.\"[[/keep]]" },
+  { text = "[[keep]]\"After the build pass, we deploys.\"[[/keep]]" },
+  { text = "[[keep]]\"The build passes after we will deploy.\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Choose the correct comparative: \"A microservice is ___ a monolith.\""
+explanation = "Longer adjectives use 'more ... than': 'more flexible than'."
+options = [
+  { text = "[[keep]]more flexible than[[/keep]]", correct = true },
+  { text = "[[keep]]flexibler than[[/keep]]" },
+  { text = "[[keep]]more flexible that[[/keep]]" },
+  { text = "[[keep]]most flexible than[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which review comment is polite and collaborative?"
+explanation = "Asking 'What do you think about...?' invites discussion rather than giving an order."
+options = [
+  { text = "[[keep]]\"What do you think about doing it this way instead?\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"Don't do it this way.\"[[/keep]]" },
+  { text = "[[keep]]\"This is wrong.\"[[/keep]]" },
+  { text = "[[keep]]\"Change it.\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Choose the correct past tense for a postmortem: \"We ___ the change and the service recovered.\""
+explanation = "A finished past action uses the past simple: 'reverted'."
+options = [
+  { text = "[[keep]]reverted[[/keep]]", correct = true },
+  { text = "[[keep]]revert[[/keep]]" },
+  { text = "[[keep]]reverting[[/keep]]" },
+  { text = "[[keep]]will revert[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a correct first conditional for a prediction?"
+explanation = "First conditional: if + present, ... will + base verb."
+options = [
+  { text = "[[keep]]\"If you pass a negative number, it will throw an error.\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"If you pass a negative number, it throws will an error.\"[[/keep]]" },
+  { text = "[[keep]]\"If you passed a negative number, it will throw an error.\"[[/keep]]" },
+  { text = "[[keep]]\"If you will pass a negative number, it throws an error.\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Complete the standup update: \"Yesterday I ___ the login API.\""
+explanation = "'Yesterday' signals the past simple: 'I finished'."
+options = [
+  { text = "[[keep]]finished[[/keep]]", correct = true },
+  { text = "[[keep]]finish[[/keep]]" },
+  { text = "[[keep]]will finish[[/keep]]" },
+  { text = "[[keep]]am finishing[[/keep]]" },
+]

@@ -1,0 +1,314 @@
+title = "QSAR & Pharmacophore Modeling — Advanced"
+description = "State-of-the-art and applied QSAR: 3D-QSAR with CoMFA and CoMSIA, pharmacophore modeling and screening, the applicability domain that bounds reliable prediction, deep learning on molecular graphs, interpretability and matched-pair attribution, and regulatory-grade modeling under the OECD principles. Interactive plots and pipeline diagrams throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "3D-QSAR: CoMFA and CoMSIA"
+type = "text"
+duration = "14 min"
+body = "00-3d-qsar-comfa-and-comsia.md"
+
+[[lessons]]
+title = "Quiz: 3D-QSAR: CoMFA and CoMSIA"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In CoMFA, what is computed at each grid point?"
+explanation = "CoMFA grids hold Lennard-Jones and Coulombic probe energies, regressed by PLS."
+options = [
+  { text = "steric and electrostatic interaction energies with a probe", correct = true },
+  { text = "the molecular weight" },
+  { text = "the assay IC50" },
+  { text = "the patent number" },
+]
+
+[[lessons.quiz]]
+prompt = "How does CoMSIA differ from CoMFA?"
+explanation = "Gaussian functions avoid CoMFA's steep singularities near atoms."
+options = [
+  { text = "it uses smooth Gaussian similarity fields and adds hydrophobic/HB fields", correct = true },
+  { text = "it ignores all electrostatics" },
+  { text = "it requires no alignment" },
+  { text = "it uses only 2D descriptors" },
+]
+
+[[lessons.quiz]]
+prompt = "The biggest practical weakness of 3D-QSAR is:"
+explanation = "Poor alignment yields meaningless fields; bioactive conformation matters."
+options = [
+  { text = "dependence on correct molecular alignment", correct = true },
+  { text = "inability to use PLS" },
+  { text = "requiring no conformations" },
+  { text = "producing no contour maps" },
+]
+
+[[lessons]]
+title = "Pharmacophore modeling"
+type = "text"
+duration = "13 min"
+body = "02-pharmacophore-modeling.md"
+
+[[lessons]]
+title = "Quiz: Pharmacophore modeling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A pharmacophore describes:"
+explanation = "It is an abstract pattern of features, not specific atoms."
+options = [
+  { text = "the spatial arrangement of features required for target interaction", correct = true },
+  { text = "the exact atoms of one specific molecule" },
+  { text = "the synthesis route" },
+  { text = "the assay concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "A ligand-based pharmacophore is built by:"
+explanation = "Structure-based models instead read features from a complex or binding site."
+options = [
+  { text = "aligning several known actives and extracting common features", correct = true },
+  { text = "reading features from a protein structure only" },
+  { text = "randomly placing spheres" },
+  { text = "measuring melting points" },
+]
+
+[[lessons.quiz]]
+prompt = "What do exclusion volumes in a pharmacophore represent?"
+explanation = "Exclusion volumes mark sterically forbidden space, improving selectivity."
+options = [
+  { text = "forbidden regions of space the ligand must avoid", correct = true },
+  { text = "preferred hydrogen-bond donors" },
+  { text = "the optimum logP" },
+  { text = "the assay temperature" },
+]
+
+[[lessons]]
+title = "Pharmacophore-based virtual screening"
+type = "text"
+duration = "13 min"
+body = "04-pharmacophore-based-virtual-screening.md"
+
+[[lessons]]
+title = "Quiz: Pharmacophore-based virtual screening"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Before matching a flexible molecule to a 3D pharmacophore, you must:"
+explanation = "Each molecule is expanded into conformers, then tested against the query spheres."
+options = [
+  { text = "generate plausible conformers", correct = true },
+  { text = "crystallize it" },
+  { text = "measure its IC50" },
+  { text = "compute its price" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the enrichment factor measure?"
+explanation = "EF compares actives found in the top fraction to random expectation."
+options = [
+  { text = "how much the screen concentrates known actives near the top of the ranking", correct = true },
+  { text = "the molecular weight of hits" },
+  { text = "the number of atoms" },
+  { text = "the solvent polarity" },
+]
+
+[[lessons.quiz]]
+prompt = "Pharmacophore screening is often used as:"
+explanation = "It shrinks the library that needs expensive docking and scoring."
+options = [
+  { text = "a fast prefilter before slower molecular docking", correct = true },
+  { text = "a replacement for synthesizing every molecule by hand" },
+  { text = "a method to set assay pH" },
+  { text = "a way to compute melting points" },
+]
+
+[[lessons]]
+title = "The applicability domain"
+type = "text"
+duration = "12 min"
+body = "06-the-applicability-domain.md"
+
+[[lessons]]
+title = "Quiz: The applicability domain"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The applicability domain of a QSAR model is:"
+explanation = "Predictions outside the AD are extrapolations and untrustworthy."
+options = [
+  { text = "the region of descriptor space where predictions are reliable", correct = true },
+  { text = "the list of authors" },
+  { text = "the assay vendor" },
+  { text = "the maximum molecular weight allowed by law" },
+]
+
+[[lessons.quiz]]
+prompt = "The leverage approach to the applicability domain uses:"
+explanation = "Williams plots flag high-leverage compounds beyond h*."
+options = [
+  { text = "the diagonal of the hat matrix with a warning value h* = 3p/n", correct = true },
+  { text = "the molecular formula" },
+  { text = "the synthesis yield" },
+  { text = "the assay duration" },
+]
+
+[[lessons.quiz]]
+prompt = "As a compound moves farther from the training data, prediction reliability:"
+explanation = "Reliability decays with distance from the training centroid."
+options = [
+  { text = "decreases", correct = true },
+  { text = "increases" },
+  { text = "stays perfectly constant" },
+  { text = "becomes exactly 1" },
+]
+
+[[lessons]]
+title = "Deep learning and generative QSAR"
+type = "text"
+duration = "14 min"
+body = "08-deep-learning-and-generative-qsar.md"
+
+[[lessons]]
+title = "Quiz: Deep learning and generative QSAR"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does transfer learning / pretraining provide for QSAR?"
+explanation = "Pretraining lifts the data-efficiency curve when labeled data are scarce."
+options = [
+  { text = "a representation learned from large unlabeled data before fine-tuning on a small activity set", correct = true },
+  { text = "a guarantee of zero error" },
+  { text = "elimination of all descriptors" },
+  { text = "a way to skip validation" },
+]
+
+[[lessons.quiz]]
+prompt = "Multitask learning improves models by:"
+explanation = "Related endpoints share representation, helping data-poor tasks."
+options = [
+  { text = "training one network on many endpoints to borrow statistical strength", correct = true },
+  { text = "using one descriptor only" },
+  { text = "training a separate model per molecule" },
+  { text = "ignoring all but one assay" },
+]
+
+[[lessons.quiz]]
+prompt = "Generative QSAR models (VAEs, RL agents) are used to:"
+explanation = "They invert QSAR to propose novel candidates in a design-make-test-analyze loop."
+options = [
+  { text = "design new molecules optimized for predicted activity", correct = true },
+  { text = "only fit existing data" },
+  { text = "measure assay pH" },
+  { text = "compute molecular weight faster" },
+]
+
+[[lessons]]
+title = "Interpretability and regulatory QSAR"
+type = "text"
+duration = "13 min"
+body = "10-interpretability-and-regulatory-qsar.md"
+
+[[lessons]]
+title = "Quiz: Interpretability and regulatory QSAR"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "SHAP values are used in QSAR to:"
+explanation = "SHAP and feature importance explain which inputs drive a prediction."
+options = [
+  { text = "attribute a prediction to individual descriptors", correct = true },
+  { text = "synthesize the molecule" },
+  { text = "measure solubility" },
+  { text = "set the assay temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "How many OECD principles must a regulatory QSAR satisfy?"
+explanation = "Defined endpoint, unambiguous algorithm, defined AD, statistics, and mechanism."
+options = [
+  { text = "five", correct = true },
+  { text = "two" },
+  { text = "ten" },
+  { text = "zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Conformal prediction provides:"
+explanation = "Higher required coverage widens the interval, exposing the accuracy-confidence trade-off."
+options = [
+  { text = "calibrated prediction intervals quantifying confidence", correct = true },
+  { text = "the exact synthesis cost" },
+  { text = "the molecule's color" },
+  { text = "a guarantee of zero uncertainty" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "CoMFA descriptors come from:"
+explanation = "Grid probe energies are regressed against activity by PLS."
+options = [
+  { text = "steric and electrostatic field energies on a 3D grid", correct = true },
+  { text = "a single logP value" },
+  { text = "the assay vendor" },
+  { text = "patent text" },
+]
+
+[[lessons.quiz]]
+prompt = "A pharmacophore is an abstraction of:"
+explanation = "Features like HBD/HBA, aromatic and hydrophobic groups in defined geometry."
+options = [
+  { text = "the features and geometry required for target binding", correct = true },
+  { text = "the exact atoms of one molecule" },
+  { text = "the synthesis route" },
+  { text = "the price" },
+]
+
+[[lessons.quiz]]
+prompt = "Virtual screening quality is commonly summarized by:"
+explanation = "These quantify how well actives are ranked near the top."
+options = [
+  { text = "enrichment factor and ROC/AUC", correct = true },
+  { text = "molecular weight only" },
+  { text = "the number of authors" },
+  { text = "solvent boiling point" },
+]
+
+[[lessons.quiz]]
+prompt = "The applicability domain answers the question:"
+explanation = "Outside the AD, predictions are unreliable extrapolations."
+options = [
+  { text = "is this new compound similar enough to the training data to trust the prediction", correct = true },
+  { text = "what is the molecule's price" },
+  { text = "who synthesized it" },
+  { text = "what is the assay pH" },
+]
+
+[[lessons.quiz]]
+prompt = "A key advantage of graph neural networks over fixed fingerprints is:"
+explanation = "Learned representations can outperform fixed descriptors when data are abundant."
+options = [
+  { text = "they learn task-specific representations end to end from the graph", correct = true },
+  { text = "they need no data" },
+  { text = "they ignore molecular structure" },
+  { text = "they cannot overfit" },
+]
+
+[[lessons.quiz]]
+prompt = "The five OECD principles include all of the following EXCEPT:"
+explanation = "Price is not an OECD principle; endpoint, algorithm, AD, statistics and mechanism are."
+options = [
+  { text = "a minimum acceptable retail price", correct = true },
+  { text = "a defined endpoint" },
+  { text = "a defined applicability domain" },
+  { text = "appropriate statistics for fit and predictivity" },
+]

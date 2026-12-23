@@ -1,0 +1,467 @@
+title = "Wastewater & Effluent Treatment"
+description = "Cleaning up sewage and industrial effluents from characterization through primary, secondary and tertiary treatment: activated sludge and biofilm reactors, anaerobic UASB reactors, stabilization ponds, nitrogen and phosphorus removal, and sludge management and reuse - with a worked design calculation and a diagram in every lesson."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the fundamental purpose of wastewater treatment?"
+explanation = "Treatment protects the receiving water and meets discharge standards such as CONAMA 430; drinking-water treatment is a separate discipline."
+options = [
+  { text = "To make water taste better for drinking" },
+  { text = "To remove solids, organic matter, nutrients and pathogens so the effluent can be discharged safely and legally", correct = true },
+  { text = "To generate electricity from rivers" },
+  { text = "To desalinate seawater" },
+]
+
+[[lessons.quiz]]
+prompt = "Which regulatory framework sets effluent discharge standards in Brazil?"
+explanation = "CONAMA 357 classifies water bodies and 430 sets discharge conditions and standards for effluents in Brazil."
+options = [
+  { text = "The US Clean Air Act" },
+  { text = "CONAMA resolutions 357 and 430", correct = true },
+  { text = "The IPCC guidelines" },
+  { text = "ISO 9001" },
+]
+
+[[lessons]]
+title = "Wastewater characterization"
+type = "text"
+duration = "10 min"
+body = "02-wastewater-characterization.md"
+
+[[lessons]]
+title = "Quiz: Wastewater characterization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between BOD and COD?"
+explanation = "COD >= BOD; the COD/BOD ratio indicates how biodegradable an effluent is."
+options = [
+  { text = "They are two names for the same test" },
+  { text = "BOD is the oxygen to degrade only biodegradable organic matter; COD is the oxygen to chemically oxidize all organic matter, so COD is always higher", correct = true },
+  { text = "BOD measures solids and COD measures nitrogen" },
+  { text = "COD is always lower than BOD" },
+]
+
+[[lessons.quiz]]
+prompt = "A pollutant load in kg/day is calculated how?"
+explanation = "Load = flow x concentration; it is the mass per day that drives reactor sizing."
+options = [
+  { text = "Concentration divided by flow" },
+  { text = "Flow times concentration, with consistent units", correct = true },
+  { text = "Flow plus concentration" },
+  { text = "Population divided by flow" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a high COD/BOD ratio matter for treatment choice?"
+explanation = "Domestic sewage has COD/BOD near 2; many industrial effluents are far higher and may need physical-chemical steps."
+options = [
+  { text = "It means the effluent is highly biodegradable" },
+  { text = "It signals a large non-biodegradable fraction, so purely biological treatment may not be enough", correct = true },
+  { text = "It has no effect on treatment" },
+  { text = "It means there are no suspended solids" },
+]
+
+[[lessons]]
+title = "Preliminary and primary treatment"
+type = "text"
+duration = "10 min"
+body = "04-preliminary-and-primary-treatment.md"
+
+[[lessons]]
+title = "Quiz: Preliminary and primary treatment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the job of a grit chamber (desarenador)?"
+explanation = "Grit removal protects pumps and later units from abrasion; it targets inorganic sand, not organics."
+options = [
+  { text = "To remove dissolved organic matter" },
+  { text = "To slow the flow so dense sand and grit settle while lighter organics stay suspended", correct = true },
+  { text = "To disinfect the effluent" },
+  { text = "To add oxygen to the water" },
+]
+
+[[lessons.quiz]]
+prompt = "Primary treatment removes pollutants by what mechanism?"
+explanation = "Primary settling is pure physics - no biology - producing primary sludge and typically removing 25 to 40 percent of BOD."
+options = [
+  { text = "Biological oxidation by bacteria" },
+  { text = "Plain gravity sedimentation of settleable solids", correct = true },
+  { text = "Chemical precipitation of phosphorus" },
+  { text = "Membrane filtration" },
+]
+
+[[lessons.quiz]]
+prompt = "A primary settling tank is sized principally from which parameter?"
+explanation = "Area = flow / surface loading rate; for domestic sewage a value near 40 m3 per m2 per day is common."
+options = [
+  { text = "Its surface overloading (hydraulic loading) rate", correct = true },
+  { text = "The influent nitrogen concentration" },
+  { text = "The biogas production rate" },
+  { text = "The chlorine dose" },
+]
+
+[[lessons]]
+title = "Activated sludge"
+type = "text"
+duration = "11 min"
+body = "06-activated-sludge.md"
+
+[[lessons]]
+title = "Quiz: Activated sludge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Activated sludge is what kind of biological process?"
+explanation = "The biomass (MLSS) is suspended in the aeration tank; the clarifier settles it and returns most as RAS."
+options = [
+  { text = "Attached-growth on fixed media" },
+  { text = "Suspended-growth: biomass floats in an aerated mixed liquor and is settled and recycled", correct = true },
+  { text = "Purely anaerobic with no oxygen" },
+  { text = "A physical membrane process" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is sludge age (solids retention time) increased to achieve nitrification?"
+explanation = "Slow-growing nitrifying bacteria need a long enough solids retention time to establish and stay in the system."
+options = [
+  { text = "Nitrifiers grow slowly and are washed out at short sludge age", correct = true },
+  { text = "Longer sludge age removes suspended solids only" },
+  { text = "It reduces the aeration requirement" },
+  { text = "Nitrifiers are unaffected by sludge age" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of return activated sludge (RAS)?"
+explanation = "Recycling biomass maintains a high MLSS; only the surplus is wasted as secondary sludge."
+options = [
+  { text = "To dilute the influent" },
+  { text = "To recycle settled biomass from the clarifier back to the aeration tank, keeping the population high", correct = true },
+  { text = "To add chemicals for phosphorus removal" },
+  { text = "To disinfect the final effluent" },
+]
+
+[[lessons]]
+title = "Biological filters and biofilm reactors"
+type = "text"
+duration = "10 min"
+body = "08-biological-filters-and-biofilm-reactors.md"
+
+[[lessons]]
+title = "Quiz: Biological filters and biofilm reactors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes attached-growth (biofilm) systems from activated sludge?"
+explanation = "The biofilm clings to media, making the process robust to flow variation and simpler to operate."
+options = [
+  { text = "They use no bacteria at all" },
+  { text = "Bacteria grow as a biofilm on fixed or moving media rather than suspended in the liquid, so they are not washed out", correct = true },
+  { text = "They require no oxygen" },
+  { text = "They only remove suspended solids" },
+]
+
+[[lessons.quiz]]
+prompt = "Why did plastic media largely replace stone in trickling filters?"
+explanation = "More surface area per cubic metre means more biofilm and higher treatment capacity."
+options = [
+  { text = "Plastic is cheaper to mine" },
+  { text = "Plastic offers a much higher specific surface area, so more biofilm and more treatment fit in the same volume", correct = true },
+  { text = "Stone dissolves in sewage" },
+  { text = "Plastic removes the need for a clarifier" },
+]
+
+[[lessons.quiz]]
+prompt = "In an MBBR, where does the biomass live?"
+explanation = "MBBR carriers provide large biofilm area in a compact tank; rotating discs describe an RBC instead."
+options = [
+  { text = "Dissolved uniformly in the water" },
+  { text = "On small free-floating plastic carriers kept moving in the aerated tank", correct = true },
+  { text = "On slowly rotating discs on a shaft" },
+  { text = "At the bottom as settled sludge only" },
+]
+
+[[lessons]]
+title = "Anaerobic reactors (UASB)"
+type = "text"
+duration = "11 min"
+body = "10-anaerobic-reactors-uasb.md"
+
+[[lessons]]
+title = "Quiz: Anaerobic reactors (UASB)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a defining advantage of anaerobic (UASB) treatment over aerobic processes?"
+explanation = "Anaerobic treatment saves energy and produces methane and little sludge, but its removal is partial."
+options = [
+  { text = "It achieves near 100 percent BOD removal alone" },
+  { text = "It needs no aeration, produces far less sludge, and recovers energy as biogas", correct = true },
+  { text = "It requires no reactor at all" },
+  { text = "It removes phosphorus completely" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a UASB usually followed by a polishing (post-treatment) step?"
+explanation = "A trickling filter, pond or activated-sludge polishing stage brings the effluent to standard."
+options = [
+  { text = "Because it produces too much oxygen" },
+  { text = "Because its BOD removal of roughly 60 to 75 percent is often not enough to meet discharge standards on its own", correct = true },
+  { text = "Because the biogas must be re-treated" },
+  { text = "Because it removes all nutrients but no organics" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the three-phase separator at the top of a UASB do?"
+explanation = "The GLS separator is what keeps the sludge blanket in the reactor while venting gas and passing treated water."
+options = [
+  { text = "It adds oxygen to the reactor" },
+  { text = "It separates biogas, lets sludge settle back, and releases the clarified liquid", correct = true },
+  { text = "It pumps sewage into the reactor" },
+  { text = "It disinfects the effluent with chlorine" },
+]
+
+[[lessons]]
+title = "Stabilization ponds"
+type = "text"
+duration = "10 min"
+body = "12-stabilization-ponds.md"
+
+[[lessons]]
+title = "Quiz: Stabilization ponds"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What drives the aerobic treatment inside a facultative pond?"
+explanation = "Photosynthetic algae supply the oxygen; the symbiosis is the heart of pond treatment."
+options = [
+  { text = "Mechanical surface aerators only" },
+  { text = "An algae-bacteria symbiosis - algae release oxygen in sunlight which bacteria use to degrade organics", correct = true },
+  { text = "Injected pure oxygen" },
+  { text = "Chemical oxidants dosed at the inlet" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the primary purpose of a maturation pond?"
+explanation = "Maturation (polishing) ponds are the pathogen-removal stage for safe reuse or discharge."
+options = [
+  { text = "To remove grit" },
+  { text = "To generate biogas" },
+  { text = "Pathogen die-off through sunlight, high pH and long retention, meeting coliform limits", correct = true },
+  { text = "To settle primary sludge" },
+]
+
+[[lessons.quiz]]
+prompt = "A facultative pond's area is sized principally from what?"
+explanation = "Area = BOD load / surface loading rate; warmer climates allow higher loading and smaller ponds."
+options = [
+  { text = "Its surface BOD loading rate, which depends on temperature", correct = true },
+  { text = "The biogas yield" },
+  { text = "The chlorine dose" },
+  { text = "The influent phosphorus concentration" },
+]
+
+[[lessons]]
+title = "Nutrient removal (nitrogen and phosphorus)"
+type = "text"
+duration = "11 min"
+body = "14-nutrient-removal-nitrogen-and-phosphorus.md"
+
+[[lessons]]
+title = "Quiz: Nutrient removal (nitrogen and phosphorus)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is nitrogen ultimately removed from wastewater biologically?"
+explanation = "The two-step aerobic-then-anoxic sequence sends nitrogen off as gas to the atmosphere."
+options = [
+  { text = "It is precipitated as a solid with alum" },
+  { text = "Nitrification oxidizes ammonia to nitrate aerobically, then denitrification converts nitrate to nitrogen gas under anoxic conditions", correct = true },
+  { text = "It is filtered out by a membrane" },
+  { text = "It settles as primary sludge" },
+]
+
+[[lessons.quiz]]
+prompt = "What conditions does denitrification require?"
+explanation = "Denitrifiers use nitrate as their oxygen source only when free oxygen is absent."
+options = [
+  { text = "Plenty of dissolved oxygen" },
+  { text = "Anoxic conditions - no free oxygen but nitrate present - plus a carbon source", correct = true },
+  { text = "Strong sunlight" },
+  { text = "A high chlorine residual" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Enhanced Biological Phosphorus Removal (EBPR) work?"
+explanation = "PAOs accumulate P beyond their metabolic need; wasting that biomass removes the phosphorus. Chemical precipitation is the alternative."
+options = [
+  { text = "By dosing ferric chloride at the inlet" },
+  { text = "Alternating anaerobic and aerobic zones select for PAOs that take up excess phosphorus and carry it out in the wasted sludge", correct = true },
+  { text = "By boiling off the phosphorus" },
+  { text = "By nitrifying the phosphate" },
+]
+
+[[lessons]]
+title = "Sludge treatment, reuse and industrial effluents"
+type = "text"
+duration = "11 min"
+body = "16-sludge-treatment-reuse-and-industrial-effluents.md"
+
+[[lessons]]
+title = "Quiz: Sludge treatment, reuse and industrial effluents"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is sludge management so important in a treatment plant?"
+explanation = "Pollutants are not destroyed but concentrated; the sludge must be stabilized, dewatered and safely disposed of or reused."
+options = [
+  { text = "Sludge is harmless and can be ignored" },
+  { text = "Treatment concentrates pollutants into sludge that is bulky, unstable and pathogenic, and handling it can be about half the plant cost", correct = true },
+  { text = "Sludge is the final clean effluent" },
+  { text = "Sludge removes the need for disinfection" },
+]
+
+[[lessons.quiz]]
+prompt = "What does anaerobic digestion do for sludge?"
+explanation = "Digestion is the stabilization step; anaerobic digestion also yields energy as biogas."
+options = [
+  { text = "It adds water to the sludge" },
+  { text = "It stabilizes the sludge by reducing volatile solids and pathogens while producing biogas", correct = true },
+  { text = "It disinfects the final effluent with chlorine" },
+  { text = "It thickens the sludge only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do many industrial effluents need pretreatment before biological treatment?"
+explanation = "Tailored pretreatment protects the biological stage and meets pretreatment limits before discharge to a sewer or river."
+options = [
+  { text = "Because they are always cleaner than sewage" },
+  { text = "They can be toxic, extreme in pH, or poorly biodegradable, so steps like equalization, neutralization and physical-chemical treatment are needed first", correct = true },
+  { text = "Because biology works better on toxic waste" },
+  { text = "Because they contain no organic matter" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "A pollutant load in kg/day equals what?"
+explanation = "Load = flow x concentration; it drives all downstream sizing."
+options = [
+  { text = "Concentration divided by flow" },
+  { text = "Flow times concentration in consistent units", correct = true },
+  { text = "Population times BOD concentration" },
+  { text = "Flow minus concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about BOD and COD is correct?"
+explanation = "COD oxidizes all organics chemically; BOD only the biodegradable fraction."
+options = [
+  { text = "BOD is always higher than COD" },
+  { text = "COD is always greater than or equal to BOD, and the COD/BOD ratio indicates biodegradability", correct = true },
+  { text = "They measure suspended solids" },
+  { text = "They are unrelated to organic matter" },
+]
+
+[[lessons.quiz]]
+prompt = "Preliminary and primary treatment remove pollutants by what means?"
+explanation = "These first stages are physical; biology begins at secondary treatment."
+options = [
+  { text = "Biological oxidation" },
+  { text = "Physical processes - screening, grit removal and gravity sedimentation - with no biology", correct = true },
+  { text = "Chemical nitrification" },
+  { text = "Membrane osmosis" },
+]
+
+[[lessons.quiz]]
+prompt = "In activated sludge, what are the two key control parameters?"
+explanation = "F/M sets how hard the biomass works; sludge age governs stability and enables nitrification."
+options = [
+  { text = "Chlorine dose and pH" },
+  { text = "F/M ratio and sludge age (solids retention time)", correct = true },
+  { text = "Biogas yield and cake dryness" },
+  { text = "Pond depth and retention time" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main advantage of biofilm (attached-growth) reactors?"
+explanation = "Media surface area governs their capacity; the biofilm stays put."
+options = [
+  { text = "They need no bacteria" },
+  { text = "Biomass grows on media and cannot wash out, so they are robust to flow swings and simple to operate", correct = true },
+  { text = "They remove all phosphorus automatically" },
+  { text = "They require no clarifier or media" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a UASB reactor often followed by a polishing step?"
+explanation = "UASB saves energy and sludge but usually needs an aerobic polishing stage to hit discharge limits."
+options = [
+  { text = "It over-treats the sewage" },
+  { text = "Its anaerobic BOD removal is partial (about 60 to 75 percent), so a post-treatment is needed to meet standards", correct = true },
+  { text = "It produces too much oxygen" },
+  { text = "It removes only phosphorus" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the algae-bacteria symbiosis provide in a facultative pond?"
+explanation = "This natural oxygen supply is the heart of facultative pond treatment; maturation ponds then remove pathogens."
+options = [
+  { text = "Chemical coagulation" },
+  { text = "Algae release oxygen by photosynthesis that bacteria use to degrade organic matter", correct = true },
+  { text = "Anaerobic digestion of solids" },
+  { text = "Mechanical mixing" },
+]
+
+[[lessons.quiz]]
+prompt = "How is nitrogen ultimately removed from wastewater?"
+explanation = "Aerobic nitrification then anoxic denitrification sends nitrogen off as gas."
+options = [
+  { text = "Precipitated with alum as a solid" },
+  { text = "Nitrified to nitrate aerobically, then denitrified to nitrogen gas under anoxic conditions", correct = true },
+  { text = "Settled as primary sludge" },
+  { text = "Filtered by membranes" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pair correctly describes phosphorus removal routes?"
+explanation = "Phosphorus leaves in the sludge, either precipitated chemically or taken up biologically by PAOs."
+options = [
+  { text = "Nitrification and denitrification" },
+  { text = "Chemical precipitation with a metal salt, and Enhanced Biological Phosphorus Removal via PAOs", correct = true },
+  { text = "Screening and grit removal" },
+  { text = "Aeration and clarification only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct sequence of a typical sludge handling chain?"
+explanation = "Concentrate, stabilize, dewater, dispose or reuse - treatment concentrates pollutants into sludge that must be managed."
+options = [
+  { text = "Disinfection, then aeration, then screening" },
+  { text = "Thickening, stabilization (digestion), dewatering, then final disposal or reuse as biosolids", correct = true },
+  { text = "Chlorination, then settling, then flotation" },
+  { text = "Denitrification, then grit removal" },
+]

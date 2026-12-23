@@ -1,0 +1,467 @@
+title = "GeoAI: Deep Learning for Geospatial"
+description = "Deep learning applied to Earth observation: CNNs and vision transformers for satellite and aerial imagery, semantic segmentation, object detection, change detection, and geospatial foundation models (SatMAE, Prithvi) - with real PyTorch snippets, spectral-index formulas and a diagram in every lesson."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is GeoAI, as used in this course?"
+explanation = "GeoAI turns the flood of satellite and aerial pixels into labels, masks and change maps using neural networks."
+options = [
+  { text = "A single satellite operated by one agency" },
+  { text = "A file format for storing coordinates" },
+  { text = "The practice of applying deep learning to Earth observation imagery to produce maps, counts and change detection", correct = true },
+  { text = "A replacement for coordinate reference systems" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is deep learning attractive for Earth observation right now?"
+explanation = "The data volume is the driver: automation is the only way to keep up with continuous global coverage."
+options = [
+  { text = "Because satellites stopped producing data" },
+  { text = "Missions like Sentinel-2 image the planet every few days, producing far more imagery than people can inspect by hand", correct = true },
+  { text = "Because pixels no longer have coordinates" },
+  { text = "Because CRS transforms became impossible" },
+]
+
+[[lessons]]
+title = "From pixels to labels: deep learning for imagery"
+type = "text"
+duration = "10 min"
+body = "02-from-pixels-to-labels-deep-learning-for-imagery.md"
+
+[[lessons]]
+title = "Quiz: From pixels to labels: deep learning for imagery"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is a multispectral satellite tile represented for a neural network?"
+explanation = "A Sentinel-2 tile is bands by H by W - for example 13 by 512 by 512; the bands are the input channels."
+options = [
+  { text = "As a single scalar number" },
+  { text = "As a tensor of channels by height by width, where channels are the spectral bands", correct = true },
+  { text = "As a list of latitude and longitude pairs only" },
+  { text = "As plain text describing the scene" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the key difference between classic indices like NDVI and a CNN?"
+explanation = "NDVI = (NIR - Red) / (NIR + Red) is written by a human; a CNN fits its filters to the data."
+options = [
+  { text = "NDVI needs a GPU; CNNs do not" },
+  { text = "NDVI is a hand-designed feature; a CNN learns its features from labelled examples", correct = true },
+  { text = "CNNs cannot read infrared bands" },
+  { text = "They are identical operations" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must a geospatial model input often accept more than 3 channels?"
+explanation = "Set in_channels to the number of bands you feed; the extra bands carry information RGB alone lacks."
+options = [
+  { text = "To store the file name" },
+  { text = "Because RGB is illegal in remote sensing" },
+  { text = "Because near-infrared and short-wave infrared bands carry vegetation, water and moisture signal beyond RGB", correct = true },
+  { text = "To make the tensor square" },
+]
+
+[[lessons]]
+title = "Preparing geospatial training data (tiles, labels, augmentation)"
+type = "text"
+duration = "11 min"
+body = "04-preparing-geospatial-training-data-tiles-labels-augmentation.md"
+
+[[lessons]]
+title = "Quiz: Preparing geospatial training data (tiles, labels, augmentation)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why split a geospatial dataset by region rather than by random tiles?"
+explanation = "Spatial autocorrelation means adjacent tiles look alike; split by scene or region so validation is truly unseen."
+options = [
+  { text = "Random splits are slower to compute" },
+  { text = "Neighbouring tiles are nearly identical, so a random split leaks information and inflates validation scores", correct = true },
+  { text = "Regions have prettier boundaries" },
+  { text = "Random splitting corrupts the GeoTIFF" },
+]
+
+[[lessons.quiz]]
+prompt = "When rasterizing label polygons for segmentation, what must match the imagery?"
+explanation = "Burn polygons onto the same out_shape and transform as the raster so each mask pixel matches its image pixel."
+options = [
+  { text = "The file name only" },
+  { text = "The compression codec" },
+  { text = "The grid (shape and transform) and the CRS, so labels align pixel-for-pixel with the image", correct = true },
+  { text = "The satellite's orbit number" },
+]
+
+[[lessons.quiz]]
+prompt = "Which augmentation is generally safe for overhead imagery?"
+explanation = "Flips and right-angle rotations respect the top-down geometry; aggressive colour changes can destroy band physics."
+options = [
+  { text = "Nothing can be augmented" },
+  { text = "Geometric flips and 90-degree rotations, because overhead imagery is roughly rotation-invariant", correct = true },
+  { text = "Deleting random bands every batch" },
+  { text = "Rewriting the coordinates randomly" },
+]
+
+[[lessons]]
+title = "CNNs for scene classification"
+type = "text"
+duration = "10 min"
+body = "06-cnns-for-scene-classification.md"
+
+[[lessons]]
+title = "Quiz: CNNs for scene classification"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does scene classification output for an input tile?"
+explanation = "Classification is one label per image (for example EuroSAT land-use classes); per-pixel labels are segmentation."
+options = [
+  { text = "A label for every pixel" },
+  { text = "Bounding boxes around objects" },
+  { text = "One class label for the whole tile", correct = true },
+  { text = "A change map between two dates" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does pooling or striding help a CNN?"
+explanation = "Downsampling grows the receptive field: deeper filters respond to larger structures."
+options = [
+  { text = "It adds more color to the image" },
+  { text = "It downsamples so deeper layers have a larger receptive field and see broader context", correct = true },
+  { text = "It stores the coordinate reference system" },
+  { text = "It removes the need for labels" },
+]
+
+[[lessons.quiz]]
+prompt = "When fine-tuning a pretrained ImageNet backbone on 13-band imagery, what changes?"
+explanation = "The RGB stem cannot read 13 bands, and the head must match your class count; the middle layers transfer usefully."
+options = [
+  { text = "Nothing; it works unmodified" },
+  { text = "Adapt the first conv layer to accept the band count and replace the classifier head with your number of classes", correct = true },
+  { text = "You must retrain ImageNet from scratch" },
+  { text = "You delete all convolution layers" },
+]
+
+[[lessons]]
+title = "Semantic segmentation (U-Net) for land cover"
+type = "text"
+duration = "11 min"
+body = "08-semantic-segmentation-u-net-for-land-cover.md"
+
+[[lessons]]
+title = "Quiz: Semantic segmentation (U-Net) for land cover"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does semantic segmentation produce?"
+explanation = "Segmentation is dense prediction - a land-cover class at every pixel, ideal for mapping."
+options = [
+  { text = "One label for the whole tile" },
+  { text = "A class label for every pixel", correct = true },
+  { text = "A single bounding box" },
+  { text = "Only the image histogram" },
+]
+
+[[lessons.quiz]]
+prompt = "What do the skip connections in a U-Net do?"
+explanation = "Downsampling loses spatial detail; skips restore it so edges like coastlines stay crisp."
+options = [
+  { text = "They skip training to save time" },
+  { text = "They carry high-resolution encoder features to the decoder so sharp boundaries are preserved", correct = true },
+  { text = "They delete the bottleneck" },
+  { text = "They convert the CRS" },
+]
+
+[[lessons.quiz]]
+prompt = "Why prefer mean IoU over plain accuracy for land-cover segmentation?"
+explanation = "If 90 percent of pixels are one class, predicting only that class scores high accuracy but poor mIoU."
+options = [
+  { text = "IoU is easier to spell" },
+  { text = "Accuracy is misleading when one class dominates; IoU per class measures overlap fairly, including rare classes", correct = true },
+  { text = "Accuracy cannot be computed on rasters" },
+  { text = "IoU ignores the labels entirely" },
+]
+
+[[lessons]]
+title = "Object detection in aerial and satellite imagery"
+type = "text"
+duration = "11 min"
+body = "10-object-detection-in-aerial-and-satellite-imagery.md"
+
+[[lessons]]
+title = "Quiz: Object detection in aerial and satellite imagery"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does object detection output that classification does not?"
+explanation = "Detection localizes and counts discrete objects; classification gives one label for the whole tile."
+options = [
+  { text = "A single global label" },
+  { text = "A bounding box, class and confidence for each individual object, so objects can be located and counted", correct = true },
+  { text = "Only a per-pixel mask" },
+  { text = "The CRS of the scene" },
+]
+
+[[lessons.quiz]]
+prompt = "What is non-maximum suppression (NMS) used for?"
+explanation = "Detectors emit many overlapping candidates; NMS keeps the best per object using an IoU threshold."
+options = [
+  { text = "Increasing image brightness" },
+  { text = "Removing duplicate overlapping boxes, keeping the highest confidence one based on IoU overlap", correct = true },
+  { text = "Rasterizing polygons" },
+  { text = "Splitting the dataset by region" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are oriented bounding boxes common in aerial detection?"
+explanation = "A rotated box hugs an angled ship tightly where an axis-aligned box would include much background."
+options = [
+  { text = "They render faster" },
+  { text = "Overhead objects such as ships appear at any orientation, which axis-aligned boxes fit loosely", correct = true },
+  { text = "They avoid needing any training data" },
+  { text = "They are required by GeoTIFF" },
+]
+
+[[lessons]]
+title = "Change detection with deep learning"
+type = "text"
+duration = "11 min"
+body = "12-change-detection-with-deep-learning.md"
+
+[[lessons]]
+title = "Quiz: Change detection with deep learning"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the goal of change detection?"
+explanation = "Change detection exploits repeat coverage to flag differences such as new buildings, floods or deforestation."
+options = [
+  { text = "Classify a single image into one land-use class" },
+  { text = "Compare imagery of the same place at different dates and map what actually changed on the ground", correct = true },
+  { text = "Draw boxes around every vehicle" },
+  { text = "Convert a raster to a new CRS" },
+]
+
+[[lessons.quiz]]
+prompt = "Why co-register and normalize the two dates before detecting change?"
+explanation = "Misregistration and illumination differences are nuisance change; aligning and normalizing removes them first."
+options = [
+  { text = "To make the files smaller" },
+  { text = "So a pixel means the same ground location and brightness differences from sun or season are not mistaken for change", correct = true },
+  { text = "Because change detection needs no labels" },
+  { text = "To remove the near-infrared band" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a Siamese network in this context?"
+explanation = "Shared weights ensure both dates are embedded the same way; the model learns the difference, not raw pixel subtraction."
+options = [
+  { text = "Two unrelated models trained separately" },
+  { text = "One shared-weight encoder that embeds both dates so they can be compared in feature space", correct = true },
+  { text = "A network that only reads RGB" },
+  { text = "A tool that georeferences rasters" },
+]
+
+[[lessons]]
+title = "Vision transformers and geospatial foundation models (SatMAE, Prithvi)"
+type = "text"
+duration = "12 min"
+body = "14-vision-transformers-and-geospatial-foundation-models-satmae.md"
+
+[[lessons]]
+title = "Quiz: Vision transformers and geospatial foundation models (SatMAE, Prithvi)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a vision transformer process an image?"
+explanation = "Patches become tokens; self-attention lets distant regions interact directly, giving a global view."
+options = [
+  { text = "It only reads the center pixel" },
+  { text = "It splits the image into patches, embeds each as a token, and uses self-attention so patches relate globally", correct = true },
+  { text = "It converts the image to a single number first" },
+  { text = "It requires exactly three bands" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the core idea of a geospatial foundation model like SatMAE or Prithvi?"
+explanation = "Unlabelled imagery is abundant; self-supervised pretraining yields weights that fine-tune well with few labels."
+options = [
+  { text = "Train separately from scratch on every task" },
+  { text = "Pretrain on huge unlabelled imagery with a self-supervised objective, then fine-tune on small labelled tasks", correct = true },
+  { text = "Avoid using satellite imagery entirely" },
+  { text = "Only work on RGB photos" },
+]
+
+[[lessons.quiz]]
+prompt = "What self-supervised task does a masked autoencoder like SatMAE use?"
+explanation = "Mask-and-reconstruct forces the model to learn image structure with no human labels at all."
+options = [
+  { text = "Predicting the file name" },
+  { text = "Hiding most image patches and training the model to reconstruct them, learning structure without labels", correct = true },
+  { text = "Manually labelling every pixel" },
+  { text = "Sorting tiles by acquisition date" },
+]
+
+[[lessons]]
+title = "MLOps for geospatial: inference at scale and evaluation"
+type = "text"
+duration = "11 min"
+body = "16-mlops-for-geospatial-inference-at-scale-and-evaluation.md"
+
+[[lessons]]
+title = "Quiz: MLOps for geospatial: inference at scale and evaluation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why run inference on overlapping tiles for a large scene?"
+explanation = "Edge artifacts appear at tile boundaries; overlap and blend removes the seams in the mosaic."
+options = [
+  { text = "To make the output file larger on purpose" },
+  { text = "So objects split across tile edges are not cut in half; overlapping predictions are blended at the seams", correct = true },
+  { text = "Because non-overlapping tiles are illegal" },
+  { text = "To change the coordinate reference system" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the right evaluation discipline for a geospatial model?"
+explanation = "Hold out a different scene or area; adjacent tiles leak, so same-area testing overstates real performance."
+options = [
+  { text = "Test on the same tiles used in training" },
+  { text = "Use task-appropriate metrics on a spatially held-out region so the score reflects new geography", correct = true },
+  { text = "Report only training accuracy" },
+  { text = "Never compute any metric" },
+]
+
+[[lessons.quiz]]
+prompt = "What is domain shift and why does it matter in production?"
+explanation = "The world the model sees changes; monitoring predictions and retraining keeps it trustworthy."
+options = [
+  { text = "A change in file format" },
+  { text = "Sensors, seasons and land use drift over time, so a model degrades and must be monitored and retrained", correct = true },
+  { text = "A bug in the GeoTIFF header" },
+  { text = "A type of coordinate transform" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "How is a multispectral tile fed to a neural network, and what does a CNN learn?"
+explanation = "Bands are input channels; convolution learns edges and textures that classic indices like NDVI encode by hand."
+options = [
+  { text = "As text; the CNN learns to spell class names" },
+  { text = "As a channels-by-H-by-W tensor; the CNN learns features from labelled data instead of hand-designed indices", correct = true },
+  { text = "As a list of coordinates; the CNN learns projections" },
+  { text = "As a single scalar; the CNN learns nothing" },
+]
+
+[[lessons.quiz]]
+prompt = "Why split geospatial data by region rather than randomly?"
+explanation = "Spatial autocorrelation means adjacent tiles are alike; split by scene so validation is genuinely unseen."
+options = [
+  { text = "Random splits are illegal" },
+  { text = "Neighbouring tiles are nearly identical, so random splits leak and inflate validation scores", correct = true },
+  { text = "Regions compress better" },
+  { text = "It changes the CRS" },
+]
+
+[[lessons.quiz]]
+prompt = "Classification, segmentation and detection differ in output. Which mapping is correct?"
+explanation = "One label per tile, per-pixel labels, and per-object boxes are the three output shapes."
+options = [
+  { text = "Classification gives per-pixel masks" },
+  { text = "Classification gives one label per tile, segmentation a label per pixel, detection a box per object", correct = true },
+  { text = "Detection gives one label per tile" },
+  { text = "Segmentation gives one box per object" },
+]
+
+[[lessons.quiz]]
+prompt = "What role do skip connections play in a U-Net?"
+explanation = "Encoder learns what, decoder plus skips restore where, keeping edges crisp after downsampling."
+options = [
+  { text = "They skip training epochs" },
+  { text = "They pass high-resolution encoder features to the decoder so boundaries stay sharp", correct = true },
+  { text = "They remove the bottleneck layer" },
+  { text = "They store the geotransform" },
+]
+
+[[lessons.quiz]]
+prompt = "In object detection, what does non-maximum suppression do?"
+explanation = "Detectors emit many candidates; NMS deduplicates by IoU overlap."
+options = [
+  { text = "Brightens the image" },
+  { text = "Removes duplicate overlapping boxes using IoU, keeping the highest-confidence detection per object", correct = true },
+  { text = "Rasterizes label polygons" },
+  { text = "Normalizes the bands" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a Siamese, shared-weight encoder used for change detection?"
+explanation = "Shared weights make the two embeddings comparable; learning the difference beats raw pixel subtraction."
+options = [
+  { text = "To read only RGB bands" },
+  { text = "So both dates are embedded the same way and the model compares them in feature space, not raw pixels", correct = true },
+  { text = "To avoid needing two dates" },
+  { text = "To convert coordinates faster" },
+]
+
+[[lessons.quiz]]
+prompt = "Before comparing two dates for change, what must you do first?"
+explanation = "Misregistration and illumination are nuisance change; align and normalize to isolate real change."
+options = [
+  { text = "Delete the near-infrared band" },
+  { text = "Co-register and normalize the images so alignment and brightness differences are not read as change", correct = true },
+  { text = "Randomly shuffle the pixels" },
+  { text = "Convert both to JPEG" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the core idea behind geospatial foundation models such as SatMAE and Prithvi?"
+explanation = "Abundant unlabelled imagery pretrains a model that fine-tunes well with few labels."
+options = [
+  { text = "Train from scratch on every new task" },
+  { text = "Pretrain self-supervised on huge unlabelled imagery, then fine-tune on small labelled tasks", correct = true },
+  { text = "Only use hand-labelled data" },
+  { text = "Avoid transformers entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "Which metric suits imbalanced land-cover segmentation better than plain accuracy?"
+explanation = "When one class dominates, accuracy is misleading; mean IoU measures overlap fairly across classes."
+options = [
+  { text = "File size" },
+  { text = "Mean IoU per class", correct = true },
+  { text = "Deployment frequency" },
+  { text = "Pixel brightness" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must geospatial models be monitored after deployment?"
+explanation = "The world the model sees shifts; monitoring and retraining keep predictions trustworthy."
+options = [
+  { text = "GeoTIFF headers expire" },
+  { text = "Sensors, seasons and land use drift over time (domain shift), so accuracy degrades and retraining is needed", correct = true },
+  { text = "Coordinates change every night" },
+  { text = "Models never change once trained" },
+]

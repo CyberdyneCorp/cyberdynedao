@@ -1,0 +1,314 @@
+title = "Protein Structure Prediction — Basics"
+description = "How a one-dimensional amino-acid sequence specifies a three-dimensional fold: the levels of protein structure, the folding problem, the energy landscape, and the experimental methods that give us the structures we learn from. Then the first computational idea that works — homology (comparative) modeling — explained with interactive plots and pipeline diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "From sequence to structure: the folding problem"
+type = "text"
+duration = "11 min"
+body = "00-from-sequence-to-structure-the-folding-problem.md"
+
+[[lessons]]
+title = "Quiz: From sequence to structure: the folding problem"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What did Anfinsen's ribonuclease experiment support?"
+explanation = "It supported the thermodynamic hypothesis."
+options = [
+  { text = "The native fold is encoded in the sequence and is the free-energy minimum", correct = true },
+  { text = "Proteins need other proteins to fold at all" },
+  { text = "DNA determines structure without translation" },
+  { text = "Folding is purely random" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Levinthal's paradox highlight?"
+explanation = "Folding is fast because the landscape is a funnel."
+options = [
+  { text = "Random conformational search would take impossibly long, yet folding is fast", correct = true },
+  { text = "Proteins cannot fold without enzymes" },
+  { text = "Sequences are unrelated to structure" },
+  { text = "Folding always fails in the test tube" },
+]
+
+[[lessons.quiz]]
+prompt = "The folding energy landscape is best described as what shape?"
+explanation = "A funnel guides many unfolded states to the native minimum."
+options = [
+  { text = "Funnel-shaped toward a native basin", correct = true },
+  { text = "A flat plateau" },
+  { text = "A single tall spike" },
+  { text = "A perfect sphere" },
+]
+
+[[lessons]]
+title = "The four levels of protein structure"
+type = "text"
+duration = "11 min"
+body = "02-the-four-levels-of-protein-structure.md"
+
+[[lessons]]
+title = "Quiz: The four levels of protein structure"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which is the correct order of structural levels?"
+explanation = "Sequence, local H-bonding, 3D chain, then multi-chain assembly."
+options = [
+  { text = "Primary, secondary, tertiary, quaternary", correct = true },
+  { text = "Tertiary, primary, quaternary, secondary" },
+  { text = "Quaternary, tertiary, secondary, primary" },
+  { text = "Secondary, primary, tertiary, quaternary" },
+]
+
+[[lessons.quiz]]
+prompt = "The Ramachandran plot maps which backbone angles?"
+explanation = "Allowed phi/psi regions correspond to helices and strands."
+options = [
+  { text = "phi and psi dihedral angles", correct = true },
+  { text = "Bond lengths and masses" },
+  { text = "Temperature and pressure" },
+  { text = "Charge and hydrophobicity" },
+]
+
+[[lessons.quiz]]
+prompt = "Alpha-helices and beta-sheets are examples of which level?"
+explanation = "They are local backbone hydrogen-bonded motifs."
+options = [
+  { text = "Secondary structure", correct = true },
+  { text = "Primary structure" },
+  { text = "Quaternary structure" },
+  { text = "Genetic structure" },
+]
+
+[[lessons]]
+title = "Forces that stabilise the fold"
+type = "text"
+duration = "10 min"
+body = "04-forces-that-stabilise-the-fold.md"
+
+[[lessons]]
+title = "Quiz: Forces that stabilise the fold"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is usually the dominant driving force of folding in water?"
+explanation = "Burying nonpolar side chains minimises water ordering."
+options = [
+  { text = "The hydrophobic effect", correct = true },
+  { text = "Covalent disulfide bonds only" },
+  { text = "Gravity" },
+  { text = "Magnetic interactions" },
+]
+
+[[lessons.quiz]]
+prompt = "Typical net folding stability of a protein is about what?"
+explanation = "Stability is a small difference between large terms."
+options = [
+  { text = "5-15 kcal/mol (marginally stable)", correct = true },
+  { text = "Several thousand kcal/mol" },
+  { text = "Exactly zero always" },
+  { text = "Negative infinity" },
+]
+
+[[lessons.quiz]]
+prompt = "A two-state thermal denaturation curve is characterised by what?"
+explanation = "Folded fraction drops sharply around Tm."
+options = [
+  { text = "A sigmoidal transition with a melting temperature Tm", correct = true },
+  { text = "A straight horizontal line" },
+  { text = "A curve that never changes" },
+  { text = "A random scatter" },
+]
+
+[[lessons]]
+title = "How experimental structures are determined"
+type = "text"
+duration = "11 min"
+body = "06-how-experimental-structures-are-determined.md"
+
+[[lessons]]
+title = "Quiz: How experimental structures are determined"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Where are most experimentally solved structures deposited?"
+explanation = "The PDB is the central structure repository."
+options = [
+  { text = "The Protein Data Bank (PDB)", correct = true },
+  { text = "GenBank" },
+  { text = "UniProt" },
+  { text = "PubMed" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technique images frozen single particles?"
+explanation = "Cryo-EM freezes particles and reconstructs density."
+options = [
+  { text = "Cryo-electron microscopy", correct = true },
+  { text = "X-ray crystallography" },
+  { text = "Mass spectrometry" },
+  { text = "PCR" },
+]
+
+[[lessons.quiz]]
+prompt = "Lower resolution numbers (in angstrom) generally mean what?"
+explanation = "Smaller resolution values give finer detail."
+options = [
+  { text = "Sharper, more detailed maps", correct = true },
+  { text = "Worse, blurrier maps" },
+  { text = "No structural information" },
+  { text = "A larger protein" },
+]
+
+[[lessons]]
+title = "Homology modeling: structure follows sequence"
+type = "text"
+duration = "12 min"
+body = "08-homology-modeling-structure-follows-sequence.md"
+
+[[lessons]]
+title = "Quiz: Homology modeling: structure follows sequence"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Homology modeling relies on which key biological fact?"
+explanation = "Conserved folds let us copy a template's structure."
+options = [
+  { text = "Structure is more conserved than sequence among homologs", correct = true },
+  { text = "Sequence is more conserved than structure" },
+  { text = "Homologs never share folds" },
+  { text = "Structure is random" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the 'twilight zone' in homology modeling?"
+explanation = "Low identity makes alignment and modeling unreliable."
+options = [
+  { text = "Sequence identity below ~25-30% where models are unreliable", correct = true },
+  { text = "Identity above 90%" },
+  { text = "The region of perfect models" },
+  { text = "A type of X-ray detector" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool is a classic homology-modeling program?"
+explanation = "MODELLER (and SWISS-MODEL) build comparative models."
+options = [
+  { text = "MODELLER", correct = true },
+  { text = "BLAST" },
+  { text = "DSSP" },
+  { text = "Excel" },
+]
+
+[[lessons]]
+title = "When homology fails: the de novo problem"
+type = "text"
+duration = "10 min"
+body = "10-when-homology-fails-the-de-novo-problem.md"
+
+[[lessons]]
+title = "Quiz: When homology fails: the de novo problem"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When is template-free (de novo) prediction needed?"
+explanation = "Novel folds and twilight-zone sequences lack templates."
+options = [
+  { text = "When no reliable template is detectable", correct = true },
+  { text = "When identity is above 90%" },
+  { text = "Whenever a template exists" },
+  { text = "Only for DNA" },
+]
+
+[[lessons.quiz]]
+prompt = "How does classic Rosetta build de novo models?"
+explanation = "Fragment assembly plus scoring searches conformations."
+options = [
+  { text = "Assembling PDB fragments with Monte Carlo and an energy function", correct = true },
+  { text = "Copying a single known template exactly" },
+  { text = "Reading the structure from a database" },
+  { text = "Translating DNA directly to coordinates" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is de novo prediction historically limited to small proteins?"
+explanation = "Sampling cost explodes with chain length."
+options = [
+  { text = "Conformational search is very expensive and grows with size", correct = true },
+  { text = "Large proteins have no sequence" },
+  { text = "Small proteins have no structure" },
+  { text = "It is forbidden by Anfinsen" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The thermodynamic hypothesis states that the native fold is what?"
+explanation = "Anfinsen showed structure follows from sequence."
+options = [
+  { text = "The global free-energy minimum encoded by the sequence", correct = true },
+  { text = "A random accident" },
+  { text = "Determined only by chaperones" },
+  { text = "Independent of the amino-acid sequence" },
+]
+
+[[lessons.quiz]]
+prompt = "Which level of structure is the amino-acid sequence itself?"
+explanation = "Primary structure is the linear sequence."
+options = [
+  { text = "Primary", correct = true },
+  { text = "Secondary" },
+  { text = "Tertiary" },
+  { text = "Quaternary" },
+]
+
+[[lessons.quiz]]
+prompt = "The main entropic driving force of folding in water is the:"
+explanation = "Burying nonpolar residues frees ordered water."
+options = [
+  { text = "Hydrophobic effect", correct = true },
+  { text = "Disulfide bond" },
+  { text = "Peptide bond" },
+  { text = "Ionic radius" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method determines structures from a crystal's diffraction?"
+explanation = "Crystallography uses X-ray diffraction."
+options = [
+  { text = "X-ray crystallography", correct = true },
+  { text = "NMR" },
+  { text = "Cryo-EM" },
+  { text = "Sanger sequencing" },
+]
+
+[[lessons.quiz]]
+prompt = "Homology-model accuracy depends most strongly on what?"
+explanation = "Higher identity yields lower-RMSD models."
+options = [
+  { text = "Sequence identity to the template", correct = true },
+  { text = "The day of the week" },
+  { text = "Protein color" },
+  { text = "Number of authors" },
+]
+
+[[lessons.quiz]]
+prompt = "Template-free prediction is required when:"
+explanation = "De novo methods handle novel or twilight-zone folds."
+options = [
+  { text = "No usable template can be found for the query", correct = true },
+  { text = "A high-identity template exists" },
+  { text = "The protein is already in the PDB" },
+  { text = "The sequence is unknown" },
+]

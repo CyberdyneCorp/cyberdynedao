@@ -1,0 +1,345 @@
+title = "Sensors & Instrumentation -- Advanced: Fusion & Precision"
+description = "High-end measurement: sensor fusion and estimation (Kalman and complementary filters), calibration/linearization/compensation for drift, precision and low-noise techniques (lock-in, chopping, averaging, shielding), MEMS and modern sensors (accelerometer, gyro, IMU, pressure, optical, Hall), and instrumentation systems and standards (DAQ, SCADA, IoT) - dual MATLAB/Python, interactive plots, a runnable fusion lab, and a real-world applications tour."
+level = "Advanced"
+
+[[lessons]]
+title = "Sensor fusion & estimation"
+type = "text"
+duration = "13 min"
+body = "00-sensor-fusion-estimation.md"
+
+[[lessons]]
+title = "Quiz: Sensor fusion & estimation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does fusing a gyroscope and an accelerometer work well for estimating tilt?"
+explanation = "The gyro is smooth and fast but drifts; the accel is drift-free but noisy, so they complement each other across frequency."
+options = [
+  { text = "Both sensors are perfectly accurate so they confirm each other" },
+  { text = "They fail in opposite frequency bands: the gyro drifts at low frequency, the accel is noisy", correct = true },
+  { text = "The accelerometer is faster than the gyro at every frequency" },
+  { text = "The gyro provides a drift-free absolute angle and the accel provides smooth changes" },
+]
+
+[[lessons.quiz]]
+prompt = "In the complementary filter, what does the blend factor alpha control?"
+explanation = "theta = alpha*(theta + gyro*dt) + (1-alpha)*accel_angle, so alpha sets the gyro vs accel weighting."
+options = [
+  { text = "How much weight is given to the integrated gyro vs the accelerometer angle", correct = true },
+  { text = "The sample period dt of the loop" },
+  { text = "The covariance of the Kalman state estimate" },
+  { text = "The Hall coefficient of the magnetometer" },
+]
+
+[[lessons.quiz]]
+prompt = "What do the two steps of the Kalman filter do each cycle?"
+explanation = "The Kalman filter predicts with a motion model (uncertainty grows), then updates with the measurement weighted by gain K."
+options = [
+  { text = "Calibrate then linearize the raw sensor reading" },
+  { text = "Modulate then demodulate the signal at a reference frequency" },
+  { text = "Predict advances the state and grows uncertainty; Update blends the measurement via the Kalman gain", correct = true },
+  { text = "Average N samples then shield the wiring" },
+]
+
+[[lessons]]
+title = "Calibration, linearization & compensation"
+type = "text"
+duration = "12 min"
+body = "02-calibration-linearization-compensation.md"
+
+[[lessons]]
+title = "Quiz: Calibration, linearization & compensation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the purpose of linearization for a sensor?"
+explanation = "Linearization straightens the curve using a polynomial fit or a lookup table with interpolation."
+options = [
+  { text = "To remove temperature drift from the offset" },
+  { text = "To improve SNR by averaging many samples" },
+  { text = "To straighten a nonlinear sensor curve, e.g. via a polynomial fit or a lookup table", correct = true },
+  { text = "To reject ambient light using modulated LEDs" },
+]
+
+[[lessons.quiz]]
+prompt = "Temperature compensation typically corrects which two drifting parameters?"
+explanation = "Offset (zero) drift and span (sensitivity/slope) drift both wander with temperature and are compensated."
+options = [
+  { text = "Offset/zero drift and span/sensitivity drift", correct = true },
+  { text = "Sample rate and channel count" },
+  { text = "Kalman gain and process noise" },
+  { text = "Duty cycle and sleep current" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a two-point calibration insufficient for a curved sensor?"
+explanation = "A single gain/offset only fixes a straight line; curved sensors need multi-point calibration with a fit or LUT."
+options = [
+  { text = "It overcorrects and inverts the sensor reading" },
+  { text = "It only fixes a straight line, so a curved response needs many points and a fit or LUT", correct = true },
+  { text = "It requires a lock-in amplifier to function" },
+  { text = "It cannot be done in software" },
+]
+
+[[lessons]]
+title = "Precision & low-noise measurement"
+type = "text"
+duration = "12 min"
+body = "04-precision-low-noise-measurement.md"
+
+[[lessons]]
+title = "Quiz: Precision & low-noise measurement"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "By how much does averaging N uncorrelated samples improve SNR?"
+explanation = "Random noise is uncorrelated between samples, so averaging N samples improves SNR by sqrt(N)."
+options = [
+  { text = "By a factor of N" },
+  { text = "By a factor of sqrt(N)", correct = true },
+  { text = "By a factor of N squared" },
+  { text = "It does not improve SNR at all" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a lock-in amplifier recover a tiny signal buried in noise?"
+explanation = "The lock-in modulates at fref then multiplies by a reference and low-pass filters, so only signal at fref survives."
+options = [
+  { text = "It averages thousands of samples at DC" },
+  { text = "It increases the supply voltage to boost the signal" },
+  { text = "It modulates at a reference frequency then uses synchronous detection so only components at fref survive", correct = true },
+  { text = "It fits a cubic polynomial to the noisy data" },
+]
+
+[[lessons.quiz]]
+prompt = "What does chopper stabilization correct in an amplifier?"
+explanation = "Chopper stabilization swaps inputs to correct slow offset and 1/f noise by modulating above the noisy region."
+options = [
+  { text = "Slow offset and 1/f noise, by modulating the signal above the noisy region", correct = true },
+  { text = "The aliasing caused by undersampling" },
+  { text = "The temperature span drift of a thermistor" },
+  { text = "The Coriolis error of a MEMS gyro" },
+]
+
+[[lessons]]
+title = "MEMS & modern sensors"
+type = "text"
+duration = "12 min"
+body = "06-mems-modern-sensors.md"
+
+[[lessons]]
+title = "Quiz: MEMS & modern sensors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does MEMS stand for and what does it put on a silicon chip?"
+explanation = "MEMS (micro-electro-mechanical systems) put tiny mechanical structures such as springs, masses, and beams on silicon."
+options = [
+  { text = "Multi-Element Measurement System; multiple ADCs" },
+  { text = "Micro-electro-mechanical systems; tiny mechanical structures like springs and masses", correct = true },
+  { text = "Modulated Edge Measurement Sensor; a lock-in detector" },
+  { text = "Magnetic Effect Motion Sensor; Hall plates only" },
+]
+
+[[lessons.quiz]]
+prompt = "Which MEMS sensor uses the Coriolis force acting on a vibrating mass?"
+explanation = "The MEMS gyroscope measures angular rate via the Coriolis force on a vibrating mass."
+options = [
+  { text = "Accelerometer" },
+  { text = "Gyroscope", correct = true },
+  { text = "Pressure sensor" },
+  { text = "Photodiode" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does an IMU run sensor fusion internally?"
+explanation = "An IMU fuses its accel and gyro (and often magnetometer) so the drifting gyro and noisy accel produce a clean orientation."
+options = [
+  { text = "To increase its sample rate beyond the ADC limit" },
+  { text = "To reduce its power consumption by duty cycling" },
+  { text = "Because a gyro drifts and an accelerometer is noisy, so fusion yields a clean drift-free orientation", correct = true },
+  { text = "To convert magnetic field into a Hall voltage" },
+]
+
+[[lessons]]
+title = "Instrumentation systems & standards"
+type = "text"
+duration = "11 min"
+body = "08-instrumentation-systems-standards.md"
+
+[[lessons]]
+title = "Quiz: Instrumentation systems & standards"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a DAQ system bundle together?"
+explanation = "A DAQ system bundles signal conditioning, multiplexing, ADCs, and a host interface such as USB, Ethernet, or PCIe."
+options = [
+  { text = "Signal conditioning, multiplexing, ADCs, and a host interface", correct = true },
+  { text = "A gyro, an accelerometer, and a magnetometer" },
+  { text = "A lock-in amplifier and a chopper op-amp" },
+  { text = "Only a battery and a wireless radio" },
+]
+
+[[lessons.quiz]]
+prompt = "What is SCADA used for?"
+explanation = "SCADA (Supervisory Control And Data Acquisition) monitors and controls distributed processes through PLCs and RTUs."
+options = [
+  { text = "Linearizing a single nonlinear sensor" },
+  { text = "Supervisory monitoring and control of distributed industrial processes via PLCs and RTUs", correct = true },
+  { text = "Fusing a gyro and accelerometer on one chip" },
+  { text = "Averaging samples to improve SNR" },
+]
+
+[[lessons.quiz]]
+prompt = "For an IoT battery sensor, what is the defining constraint and key technique?"
+explanation = "The defining IoT constraint is energy, so duty cycling (sleep most of the time, wake briefly) extends battery life."
+options = [
+  { text = "Channel count; simultaneous sampling" },
+  { text = "CMRR; driven-right-leg guarding" },
+  { text = "Energy; duty cycling so the device sleeps most of the time and wakes briefly", correct = true },
+  { text = "Hall coefficient; magnetoresistive sensing" },
+]
+
+[[lessons]]
+title = "Lab: Kalman & complementary sensor fusion"
+type = "code"
+duration = "14 min"
+body = "10-lab-kalman-complementary-sensor-fusion.md"
+
+[[lessons]]
+title = "Quiz: Lab: Kalman & complementary sensor fusion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, why does the gyro-only estimate (cumsum of gyro times dt) drift away?"
+explanation = "gyro_only integrates the gyro signal including the constant gyro_bias, so the bias accumulates and the estimate drifts."
+options = [
+  { text = "Because the accelerometer angle is too noisy" },
+  { text = "Because integrating the constant gyro_bias accumulates a growing error", correct = true },
+  { text = "Because alpha is set too low in the complementary filter" },
+  { text = "Because the Kalman gain K is fixed at 1" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab Kalman filter, what does lowering R toward Q do?"
+explanation = "The Try-it note: lowering R toward Q makes the Kalman filter trust the noisy accel more, giving a noisier estimate."
+options = [
+  { text = "Makes the filter trust the noisy accelerometer more, producing a noisier estimate", correct = true },
+  { text = "Makes the filter ignore the accelerometer entirely" },
+  { text = "Increases the gyro_bias to drift off-screen" },
+  { text = "Changes the true_angle ground truth" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the complementary filter update line in the lab compute?"
+explanation = "The complementary step blends the gyro-integrated previous estimate with the accel angle using alpha = 0.98."
+options = [
+  { text = "A polynomial fit of the calibration data" },
+  { text = "The RMS error of each estimator" },
+  { text = "comp[k] = alpha*(comp[k-1] + gyro[k]*dt) + (1-alpha)*accel_angle[k]", correct = true },
+  { text = "The synchronous lock-in detection of the signal" },
+]
+
+[[lessons]]
+title = "Applications: industrial, medical, automotive & IoT"
+type = "text"
+duration = "11 min"
+body = "12-applications-industrial-medical-automotive-iot.md"
+
+[[lessons]]
+title = "Quiz: Applications: industrial, medical, automotive & IoT"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are 4-20 mA current loops favored for industrial sensor transmission?"
+explanation = "4-20 mA current loops give noise-immune analog transmission over long cables in industrial settings."
+options = [
+  { text = "They require no power supply" },
+  { text = "They are noise-immune analog transmission over long cables", correct = true },
+  { text = "They are the only way to fuse multiple sensors" },
+  { text = "They eliminate the need for calibration" },
+]
+
+[[lessons.quiz]]
+prompt = "Which precision technique is used in pulse oximetry to reject ambient light?"
+explanation = "Pulse oximetry uses an optical sensor with lock-in style modulated LEDs to reject ambient light."
+options = [
+  { text = "Lock-in style modulated LEDs", correct = true },
+  { text = "Duty-cycled deep sleep" },
+  { text = "4-20 mA current loops" },
+  { text = "Polynomial linearization" },
+]
+
+[[lessons.quiz]]
+prompt = "In a modern car, which bus commonly ties the hundreds of sensors together?"
+explanation = "A modern car ties its many sensors together over the CAN bus, with functional safety governed by ISO 26262."
+options = [
+  { text = "Modbus" },
+  { text = "OPC-UA" },
+  { text = "CAN", correct = true },
+  { text = "LoRa" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which statement best captures the role of the Kalman filter in sensor fusion?"
+explanation = "The Kalman filter is the optimal fusion engine for linear Gaussian systems; it predicts then updates with the gain-weighted measurement."
+options = [
+  { text = "It straightens a nonlinear sensor curve using a lookup table" },
+  { text = "It is the optimal fusion engine for linear Gaussian systems, predicting then updating with a gain-weighted measurement", correct = true },
+  { text = "It rejects 1/f noise by chopping the amplifier inputs" },
+  { text = "It extends battery life by duty cycling the radio" },
+]
+
+[[lessons.quiz]]
+prompt = "A pressure sensor calibrated at 25 C reads wrong on a cold morning. What fixes this?"
+explanation = "Temperature compensation measures temperature and corrects offset and gain drift so the reading stays accurate."
+options = [
+  { text = "Averaging more samples" },
+  { text = "Increasing the modulation frequency" },
+  { text = "Temperature compensation that measures T and corrects offset and gain drift", correct = true },
+  { text = "Switching from CAN to Modbus" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the single most powerful idea behind lock-in amplifiers, choppers, and AC bridge excitation?"
+explanation = "The unifying precision idea is to modulate away from DC into a quiet part of the spectrum, measure there, and bring it back."
+options = [
+  { text = "Fit a higher-order polynomial to the data" },
+  { text = "Modulate away from DC: measure where the spectrum is quiet, then bring it back", correct = true },
+  { text = "Sample as fast as the ADC allows" },
+  { text = "Use a single-point ground only" },
+]
+
+[[lessons.quiz]]
+prompt = "An IMU combines a 3-axis accelerometer and a 3-axis gyro (often a magnetometer). What does fusion give it?"
+explanation = "Fusing the noisy accel with the drifting gyro (and magnetometer) yields a clean, drift-free orientation estimate."
+options = [
+  { text = "A higher ADC resolution" },
+  { text = "Immunity to the Coriolis force" },
+  { text = "A clean, drift-free orientation estimate", correct = true },
+  { text = "A noise-immune 4-20 mA output" },
+]
+
+[[lessons.quiz]]
+prompt = "Why fuse multiple sensors instead of trusting one, per the automotive example?"
+explanation = "The applications plot shows the fused error scaling about as 1/sqrt(N), far below a single sensor's error."
+options = [
+  { text = "Fusion removes the need for any calibration" },
+  { text = "A single sensor is cheaper to install" },
+  { text = "The fused error shrinks roughly as 1/sqrt(N) compared to a single sensor's larger error", correct = true },
+  { text = "Fusion increases the duty cycle of each sensor" },
+]

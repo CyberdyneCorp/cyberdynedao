@@ -1,0 +1,314 @@
+title = "Advanced Control Systems — Intermediate"
+description = "The core of state-space design: place closed-loop poles with state feedback, estimate unmeasured states with an observer (and the separation principle), trade effort against performance with the LQR, add integral action for tracking, then step into nonlinear systems — equilibria, linearization, phase portraits and Lyapunov stability."
+level = "Intermediate"
+
+[[lessons]]
+title = "Pole placement & state feedback"
+type = "text"
+duration = "12 min"
+body = "00-pole-placement-state-feedback.md"
+
+[[lessons]]
+title = "Quiz: Pole placement & state feedback"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "State feedback u = -Kx lets you place the closed-loop poles arbitrarily if the system is:"
+explanation = "Arbitrary pole placement requires controllability."
+options = [
+  { text = "controllable", correct = true },
+  { text = "unobservable" },
+  { text = "open-loop unstable" },
+  { text = "single-output" },
+]
+
+[[lessons.quiz]]
+prompt = "The closed-loop dynamics under u = -Kx are governed by:"
+explanation = "Eigenvalues of A-BK are the closed-loop poles."
+options = [
+  { text = "(A - BK)", correct = true },
+  { text = "(A - C)" },
+  { text = "(A + D)" },
+  { text = "B alone" },
+]
+
+[[lessons.quiz]]
+prompt = "Placing poles further into the left half-plane generally gives:"
+explanation = "Aggressive poles cost actuator effort."
+options = [
+  { text = "faster response but larger control effort", correct = true },
+  { text = "slower response, less effort" },
+  { text = "instability" },
+  { text = "no change" },
+]
+
+[[lessons]]
+title = "State observers & the separation principle"
+type = "text"
+duration = "12 min"
+body = "02-state-observers-the-separation-principle.md"
+
+[[lessons]]
+title = "Quiz: State observers & the separation principle"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An observer (estimator) is needed when:"
+explanation = "Observers reconstruct unmeasured states from outputs."
+options = [
+  { text = "the full state is not directly measured", correct = true },
+  { text = "the system has no inputs" },
+  { text = "all states are sensors" },
+  { text = "the plant is static" },
+]
+
+[[lessons.quiz]]
+prompt = "The separation principle states that:"
+explanation = "Closed-loop poles = controller poles union observer poles."
+options = [
+  { text = "controller and observer gains can be designed independently", correct = true },
+  { text = "they must be identical" },
+  { text = "observers make systems unstable" },
+  { text = "feedback is unnecessary" },
+]
+
+[[lessons.quiz]]
+prompt = "Observer error dynamics are governed by:"
+explanation = "L is the observer gain; A-LC sets error decay."
+options = [
+  { text = "(A - LC)", correct = true },
+  { text = "(A - BK)" },
+  { text = "(C - D)" },
+  { text = "B" },
+]
+
+[[lessons]]
+title = "The linear quadratic regulator (LQR)"
+type = "text"
+duration = "12 min"
+body = "04-the-linear-quadratic-regulator-lqr.md"
+
+[[lessons]]
+title = "Quiz: The linear quadratic regulator (LQR)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "LQR designs feedback by minimizing:"
+explanation = "J = integral of x'Qx + u'Ru."
+options = [
+  { text = "a quadratic cost of state and control effort", correct = true },
+  { text = "the number of poles" },
+  { text = "the sampling rate" },
+  { text = "the output offset" },
+]
+
+[[lessons.quiz]]
+prompt = "Increasing R (relative to Q) in LQR yields:"
+explanation = "R penalizes control effort."
+options = [
+  { text = "more conservative control (less effort)", correct = true },
+  { text = "faster, more aggressive control" },
+  { text = "guaranteed instability" },
+  { text = "no effect" },
+]
+
+[[lessons.quiz]]
+prompt = "The LQR gain is obtained by solving:"
+explanation = "K = R^-1 B' P, with P from the Riccati equation."
+options = [
+  { text = "the algebraic Riccati equation", correct = true },
+  { text = "a Bode integral" },
+  { text = "the FFT" },
+  { text = "Ohm's law" },
+]
+
+[[lessons]]
+title = "Integral action & reference tracking"
+type = "text"
+duration = "11 min"
+body = "06-integral-action-reference-tracking.md"
+
+[[lessons]]
+title = "Quiz: Integral action & reference tracking"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Adding integral action to state feedback primarily:"
+explanation = "Integral action drives steady-state error to zero."
+options = [
+  { text = "eliminates steady-state error to step references/disturbances", correct = true },
+  { text = "increases noise" },
+  { text = "removes all poles" },
+  { text = "disables the observer" },
+]
+
+[[lessons.quiz]]
+prompt = "To track a non-zero reference, a common approach is:"
+explanation = "State augmentation with integral error enables tracking."
+options = [
+  { text = "augment the state with the integral of the tracking error", correct = true },
+  { text = "remove feedback" },
+  { text = "set Q = 0" },
+  { text = "ignore the reference" },
+]
+
+[[lessons.quiz]]
+prompt = "Steady-state error to a step with pure proportional state feedback is generally:"
+explanation = "Without integral action or feedforward, offset remains."
+options = [
+  { text = "non-zero unless explicitly compensated", correct = true },
+  { text = "always zero" },
+  { text = "infinite" },
+  { text = "negative" },
+]
+
+[[lessons]]
+title = "Introduction to nonlinear systems"
+type = "text"
+duration = "12 min"
+body = "08-introduction-to-nonlinear-systems.md"
+
+[[lessons]]
+title = "Quiz: Introduction to nonlinear systems"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Linearization approximates a nonlinear system near:"
+explanation = "The Jacobian linearizes about an equilibrium."
+options = [
+  { text = "an equilibrium (operating) point", correct = true },
+  { text = "infinity" },
+  { text = "the origin only, never elsewhere" },
+  { text = "the output saturation" },
+]
+
+[[lessons.quiz]]
+prompt = "A feature nonlinear systems can show that linear ones cannot is:"
+explanation = "Limit cycles, bifurcations, multiple equilibria are nonlinear phenomena."
+options = [
+  { text = "limit cycles & multiple equilibria", correct = true },
+  { text = "a single transfer function" },
+  { text = "superposition" },
+  { text = "constant gain" },
+]
+
+[[lessons.quiz]]
+prompt = "Superposition (scaling/adding responses) holds for:"
+explanation = "Superposition is a defining property of linearity."
+options = [
+  { text = "linear systems only", correct = true },
+  { text = "all nonlinear systems" },
+  { text = "chaotic systems" },
+  { text = "saturating systems" },
+]
+
+[[lessons]]
+title = "Lyapunov stability"
+type = "text"
+duration = "11 min"
+body = "10-lyapunov-stability.md"
+
+[[lessons]]
+title = "Quiz: Lyapunov stability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A Lyapunov function V(x) for stability must be:"
+explanation = "V > 0 and V' <= 0 prove stability without solving the ODE."
+options = [
+  { text = "positive definite with a negative (semi)definite derivative", correct = true },
+  { text = "negative everywhere" },
+  { text = "constant" },
+  { text = "the input signal" },
+]
+
+[[lessons.quiz]]
+prompt = "Lyapunov's direct method is valuable because it:"
+explanation = "It infers stability from an energy-like function."
+options = [
+  { text = "proves stability without explicitly solving the equations", correct = true },
+  { text = "requires the closed-form solution" },
+  { text = "only works for linear systems" },
+  { text = "needs the FFT" },
+]
+
+[[lessons.quiz]]
+prompt = "For a linear system, a Lyapunov function can be found by solving:"
+explanation = "Solving for P > 0 proves stability."
+options = [
+  { text = "the Lyapunov equation A'P + PA = -Q", correct = true },
+  { text = "Ohm's law" },
+  { text = "the wave equation" },
+  { text = "a Bode plot" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Arbitrary pole placement via u = -Kx requires the system to be:"
+explanation = "Controllability enables pole placement."
+options = [
+  { text = "controllable", correct = true },
+  { text = "unobservable" },
+  { text = "static" },
+  { text = "scalar" },
+]
+
+[[lessons.quiz]]
+prompt = "The separation principle allows:"
+explanation = "Design K and L separately."
+options = [
+  { text = "independent design of controller and observer", correct = true },
+  { text = "only one of them" },
+  { text = "identical gains" },
+  { text = "no feedback" },
+]
+
+[[lessons.quiz]]
+prompt = "LQR minimizes:"
+explanation = "Via the Riccati equation."
+options = [
+  { text = "a quadratic state + control cost", correct = true },
+  { text = "the pole count" },
+  { text = "the bandwidth" },
+  { text = "the offset" },
+]
+
+[[lessons.quiz]]
+prompt = "Integral action is added to:"
+explanation = "Eliminates offset."
+options = [
+  { text = "remove steady-state error", correct = true },
+  { text = "add noise" },
+  { text = "destabilize" },
+  { text = "remove poles" },
+]
+
+[[lessons.quiz]]
+prompt = "Linearization is performed about:"
+explanation = "Using the Jacobian."
+options = [
+  { text = "an equilibrium point", correct = true },
+  { text = "infinity" },
+  { text = "the noise floor" },
+  { text = "the sample time" },
+]
+
+[[lessons.quiz]]
+prompt = "A valid Lyapunov function is:"
+explanation = "Energy-like certificate of stability."
+options = [
+  { text = "positive definite with V' <= 0", correct = true },
+  { text = "negative definite" },
+  { text = "constant" },
+  { text = "the input" },
+]

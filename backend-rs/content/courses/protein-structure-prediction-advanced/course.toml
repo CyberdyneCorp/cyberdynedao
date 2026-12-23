@@ -1,0 +1,273 @@
+title = "Protein Structure Prediction — Advanced"
+description = "State-of-the-art end-to-end deep learning: AlphaFold2's Evoformer and structure module, RoseTTAFold's three-track design, predicted confidence (pLDDT, PAE), model quality assessment, complexes and the frontier of design and dynamics. Interactive plots and diagrams ground the architectures and metrics."
+level = "Advanced"
+
+[[lessons]]
+title = "AlphaFold2: end-to-end structure prediction"
+type = "text"
+duration = "13 min"
+body = "00-alphafold2-end-to-end-structure-prediction.md"
+
+[[lessons]]
+title = "Quiz: AlphaFold2: end-to-end structure prediction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "AlphaFold2 won which competition in 2020?"
+explanation = "AF2 achieved near-experimental accuracy at CASP14."
+options = [
+  { text = "CASP14", correct = true },
+  { text = "The Nobel lottery" },
+  { text = "CASP1" },
+  { text = "ImageNet" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two modules define AlphaFold2's architecture?"
+explanation = "Evoformer reasons over MSA/pair; the structure module builds 3D."
+options = [
+  { text = "The Evoformer and the structure module", correct = true },
+  { text = "BLAST and Clustal" },
+  { text = "A decision tree and SVM" },
+  { text = "PCR and gel" },
+]
+
+[[lessons.quiz]]
+prompt = "What does AF2's 'recycling' do?"
+explanation = "Recycling iteratively improves the prediction."
+options = [
+  { text = "Feeds outputs back into the network for iterative refinement", correct = true },
+  { text = "Deletes the prediction" },
+  { text = "Reuses old crystals" },
+  { text = "Recomputes the MSA from scratch only" },
+]
+
+[[lessons]]
+title = "RoseTTAFold and the three-track idea"
+type = "text"
+duration = "11 min"
+body = "02-rosettafold-and-the-three-track-idea.md"
+
+[[lessons]]
+title = "Quiz: RoseTTAFold and the three-track idea"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "RoseTTAFold's three tracks operate at which levels?"
+explanation = "Information flows among 1D, 2D and 3D representations."
+options = [
+  { text = "1D sequence/MSA, 2D pairwise, 3D coordinates", correct = true },
+  { text = "DNA, RNA, protein" },
+  { text = "Past, present, future" },
+  { text = "Helix, sheet, coil only" },
+]
+
+[[lessons.quiz]]
+prompt = "Which lab released RoseTTAFold?"
+explanation = "RoseTTAFold came from the Baker lab."
+options = [
+  { text = "The Baker lab", correct = true },
+  { text = "DeepMind only" },
+  { text = "The Sanger Centre" },
+  { text = "NASA" },
+]
+
+[[lessons.quiz]]
+prompt = "Which RoseTTAFold descendant is used for de novo protein design?"
+explanation = "RFdiffusion generates novel backbones by denoising."
+options = [
+  { text = "RFdiffusion", correct = true },
+  { text = "PSI-BLAST" },
+  { text = "DSSP" },
+  { text = "Clustal Omega" },
+]
+
+[[lessons]]
+title = "Confidence metrics: pLDDT and PAE"
+type = "text"
+duration = "11 min"
+body = "04-confidence-metrics-plddt-and-pae.md"
+
+[[lessons]]
+title = "Quiz: Confidence metrics: pLDDT and PAE"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does pLDDT estimate?"
+explanation = "pLDDT scores local confidence per residue."
+options = [
+  { text = "Per-residue local prediction accuracy (0-100)", correct = true },
+  { text = "The melting temperature" },
+  { text = "The molecular weight" },
+  { text = "The number of chains" },
+]
+
+[[lessons.quiz]]
+prompt = "A very low pLDDT region often indicates what?"
+explanation = "Low pLDDT correlates with disordered regions."
+options = [
+  { text = "Intrinsic disorder rather than a simple error", correct = true },
+  { text = "A perfect crystal" },
+  { text = "High resolution" },
+  { text = "A disulfide bond" },
+]
+
+[[lessons.quiz]]
+prompt = "PAE (Predicted Aligned Error) is especially useful for judging:"
+explanation = "PAE reveals confident domains and uncertain orientations."
+options = [
+  { text = "Relative domain positions and orientations", correct = true },
+  { text = "The exact sequence" },
+  { text = "The codon usage" },
+  { text = "The crystallisation buffer" },
+]
+
+[[lessons]]
+title = "Model quality assessment (MQA)"
+type = "text"
+duration = "11 min"
+body = "06-model-quality-assessment-mqa.md"
+
+[[lessons]]
+title = "Quiz: Model quality assessment (MQA)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which metric is length-normalised and >0.5 means the same fold?"
+explanation = "TM-score is robust to length and fold-discriminative."
+options = [
+  { text = "TM-score", correct = true },
+  { text = "RMSD" },
+  { text = "pH" },
+  { text = "R-free" },
+]
+
+[[lessons.quiz]]
+prompt = "Consensus MQA estimates model quality by:"
+explanation = "Consensus exploits agreement among decoys."
+options = [
+  { text = "Comparing across many decoys; good models cluster together", correct = true },
+  { text = "Reading the answer key" },
+  { text = "Measuring the gel band" },
+  { text = "Counting atoms only" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is the CASP-standard superposition-based accuracy metric?"
+explanation = "GDT_TS is the long-standing CASP backbone metric."
+options = [
+  { text = "GDT_TS", correct = true },
+  { text = "Codon adaptation index" },
+  { text = "Isoelectric point" },
+  { text = "Tm" },
+]
+
+[[lessons]]
+title = "Complexes, design and the frontier"
+type = "text"
+duration = "12 min"
+body = "08-complexes-design-and-the-frontier.md"
+
+[[lessons]]
+title = "Quiz: Complexes, design and the frontier"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which metric scores protein-protein interface quality?"
+explanation = "ipTM and DockQ assess complex interfaces."
+options = [
+  { text = "DockQ / ipTM", correct = true },
+  { text = "Q3" },
+  { text = "Neff/L" },
+  { text = "R-factor" },
+]
+
+[[lessons.quiz]]
+prompt = "ProteinMPNN is used for what?"
+explanation = "ProteinMPNN designs sequences for a given backbone."
+options = [
+  { text = "Designing sequences that fold to a target backbone", correct = true },
+  { text = "Aligning DNA" },
+  { text = "Solving crystals" },
+  { text = "Measuring entropy of water" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are protein language models (e.g. ESMFold) attractive for orphan proteins?"
+explanation = "Language models help when MSAs are shallow or absent."
+options = [
+  { text = "They predict structure from a single sequence without a deep MSA", correct = true },
+  { text = "They require the deepest possible MSA" },
+  { text = "They need a crystal first" },
+  { text = "They only work on DNA" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The AlphaFold2 module that jointly processes MSA and pair features is the:"
+explanation = "The Evoformer is the deep attention trunk."
+options = [
+  { text = "Evoformer", correct = true },
+  { text = "Structure module" },
+  { text = "Distogram only" },
+  { text = "BLAST core" },
+]
+
+[[lessons.quiz]]
+prompt = "RoseTTAFold's defining design is its:"
+explanation = "Three coupled tracks refine one another."
+options = [
+  { text = "Three-track (1D/2D/3D) architecture", correct = true },
+  { text = "Single fragment library" },
+  { text = "Pure homology pipeline" },
+  { text = "Use of NMR restraints only" },
+]
+
+[[lessons.quiz]]
+prompt = "pLDDT below ~50 most often signals:"
+explanation = "Very low pLDDT flags disordered regions."
+options = [
+  { text = "Intrinsic disorder", correct = true },
+  { text = "A perfect model" },
+  { text = "A salt bridge" },
+  { text = "High resolution" },
+]
+
+[[lessons.quiz]]
+prompt = "A length-normalised fold-similarity score (>0.5 = same fold) is:"
+explanation = "TM-score normalises for length."
+options = [
+  { text = "TM-score", correct = true },
+  { text = "RMSD" },
+  { text = "Q3" },
+  { text = "Tm" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pairing designs novel proteins end to end?"
+explanation = "RFdiffusion generates backbones; ProteinMPNN designs sequences."
+options = [
+  { text = "RFdiffusion (backbone) + ProteinMPNN (sequence)", correct = true },
+  { text = "BLAST + Clustal" },
+  { text = "DSSP + STRIDE" },
+  { text = "PCR + gel" },
+]
+
+[[lessons.quiz]]
+prompt = "An advantage of protein language model predictors (ESMFold) is:"
+explanation = "They trade some accuracy for speed and MSA independence."
+options = [
+  { text = "Fast, MSA-independent prediction from a single sequence", correct = true },
+  { text = "They need an experimental structure first" },
+  { text = "They only work with quaternary structure" },
+  { text = "They ignore the amino-acid sequence" },
+]

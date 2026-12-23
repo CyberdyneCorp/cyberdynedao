@@ -1,0 +1,314 @@
+title = "Technical English for Engineers — Basics"
+description = "Start speaking and writing engineering English with confidence: the core vocabulary of software and hardware work, describing what you build in the present simple, saying numbers and units out loud, reading code and documentation aloud, asking questions in meetings, and writing clear emails, chat messages, and pull-request comments."
+level = "Beginner"
+
+[[lessons]]
+title = "Core engineering & software vocabulary"
+type = "text"
+duration = "9 min"
+body = "00-core-engineering-software-vocabulary.md"
+
+[[lessons]]
+title = "Quiz: Core engineering & software vocabulary"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which word means an error in the code?"
+explanation = "A bug is an error in the code; a feature is a capability the software offers."
+options = [
+  { text = "[[keep]]a feature[[/keep]]" },
+  { text = "[[keep]]a bug[[/keep]]", correct = true },
+  { text = "[[keep]]a deployment[[/keep]]" },
+  { text = "[[keep]]a requirement[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Choose the correct word: \"We need to ___ this bug before the release.\""
+explanation = "You fix a bug. You build software, deploy code, and run a program."
+options = [
+  { text = "[[keep]]build[[/keep]]" },
+  { text = "[[keep]]deploy[[/keep]]" },
+  { text = "[[keep]]fix[[/keep]]", correct = true },
+  { text = "[[keep]]run[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is it wrong to say \"two softwares\"?"
+explanation = "Software (like hardware) is uncountable; quantify it with 'a piece of software'."
+options = [
+  { text = "[[keep]]software[[/keep]] is uncountable; say [[keep]]\"two pieces of software\"[[/keep]]", correct = true },
+  { text = "[[keep]]software[[/keep]] is always plural already" },
+  { text = "[[keep]]software[[/keep]] must be written with a capital letter" },
+  { text = "There is nothing wrong with \"two softwares\"" },
+]
+
+[[lessons]]
+title = "Describing what you build (present simple)"
+type = "text"
+duration = "9 min"
+body = "02-describing-what-you-build-present-simple.md"
+
+[[lessons]]
+title = "Quiz: Describing what you build (present simple)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Choose the correct form: \"The server ___ the user data.\""
+explanation = "With 'it' / a singular subject in the present simple, add -s: the server stores."
+options = [
+  { text = "[[keep]]store[[/keep]]" },
+  { text = "[[keep]]stores[[/keep]]", correct = true },
+  { text = "[[keep]]storing[[/keep]]" },
+  { text = "[[keep]]is store[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which sentence correctly makes the present simple negative?"
+explanation = "Negatives use does not / do not + base verb: 'does not store'."
+options = [
+  { text = "[[keep]]\"The cache does not store passwords.\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"The cache not store passwords.\"[[/keep]]" },
+  { text = "[[keep]]\"The cache stores not passwords.\"[[/keep]]" },
+  { text = "[[keep]]\"The cache no stores passwords.\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is the correct present-simple question?"
+explanation = "After 'does', the main verb stays in its base form: 'Does the function handle...'."
+options = [
+  { text = "[[keep]]\"Does the function handle empty input?\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"Does the function handles empty input?\"[[/keep]]" },
+  { text = "[[keep]]\"The function handles empty input?\"[[/keep]]" },
+  { text = "[[keep]]\"Do the function handle empty input?\"[[/keep]]" },
+]
+
+[[lessons]]
+title = "Numbers, units & measurements"
+type = "text"
+duration = "8 min"
+body = "04-numbers-units-measurements.md"
+
+[[lessons]]
+title = "Quiz: Numbers, units & measurements"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do you read the number `3.5` aloud in English?"
+explanation = "English uses a point for decimals: 3.5 is 'three point five'."
+options = [
+  { text = "[[keep]]\"three comma five\"[[/keep]]" },
+  { text = "[[keep]]\"three point five\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"three and five\"[[/keep]]" },
+  { text = "[[keep]]\"thirty-five\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you read `50 req/s` aloud?"
+explanation = "The symbol / is read 'per' in a rate: 'fifty requests per second'."
+options = [
+  { text = "[[keep]]\"fifty requests slash seconds\"[[/keep]]" },
+  { text = "[[keep]]\"fifty requests per second\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"fifty requests for second\"[[/keep]]" },
+  { text = "[[keep]]\"five zero requests second\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you read the version `v2.10.3`?"
+explanation = "Read each part separately with 'point' between them: two point ten point three."
+options = [
+  { text = "[[keep]]\"version two point ten point three\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"version two hundred ten point three\"[[/keep]]" },
+  { text = "[[keep]]\"version two comma ten comma three\"[[/keep]]" },
+  { text = "[[keep]]\"version twenty-one hundred three\"[[/keep]]" },
+]
+
+[[lessons]]
+title = "Reading code & documentation aloud"
+type = "text"
+duration = "10 min"
+body = "06-reading-code-documentation-aloud.md"
+
+[[lessons]]
+title = "Quiz: Reading code & documentation aloud"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the spoken name of the symbol `_`?"
+explanation = "_ is read 'underscore'. The dash/hyphen is the symbol -."
+options = [
+  { text = "[[keep]]\"dash\"[[/keep]]" },
+  { text = "[[keep]]\"underscore\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"hyphen\"[[/keep]]" },
+  { text = "[[keep]]\"dot\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you read the file path `src/app/main.py` aloud?"
+explanation = "/ is read 'slash' and . is read 'dot': 'src slash app slash main dot py'."
+options = [
+  { text = "[[keep]]\"src slash app slash main dot py\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"src backslash app backslash main dot py\"[[/keep]]" },
+  { text = "[[keep]]\"src dot app dot main slash py\"[[/keep]]" },
+  { text = "[[keep]]\"src app main py\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Choose the natural way to describe what code does: \"This loop ___ over the list and prints each item.\""
+explanation = "Describe what code does in the present simple; 'the loop' is singular: 'iterates'."
+options = [
+  { text = "[[keep]]iterate[[/keep]]" },
+  { text = "[[keep]]iterates[[/keep]]", correct = true },
+  { text = "[[keep]]iterating[[/keep]]" },
+  { text = "[[keep]]iterated[[/keep]]" },
+]
+
+[[lessons]]
+title = "Asking questions & clarifying in meetings"
+type = "text"
+duration = "9 min"
+body = "08-asking-questions-clarifying-in-meetings.md"
+
+[[lessons]]
+title = "Quiz: Asking questions & clarifying in meetings"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "You did not hear the last sentence. What is the polite thing to say?"
+explanation = "'Could you repeat that, please?' is polite and clear; bare commands sound rude."
+options = [
+  { text = "[[keep]]\"Could you repeat that, please?\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"Repeat.\"[[/keep]]" },
+  { text = "[[keep]]\"I don't listen you.\"[[/keep]]" },
+  { text = "[[keep]]\"Talk again now.\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which phrase confirms that you understood correctly?"
+explanation = "Repeating it back ('if I understand correctly... is that right?') confirms understanding."
+options = [
+  { text = "[[keep]]\"So, if I understand correctly, we deploy on Friday. Is that right?\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"I don't care about the details.\"[[/keep]]" },
+  { text = "[[keep]]\"Let's take this offline.\"[[/keep]]" },
+  { text = "[[keep]]\"That's all from me.\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Choose the correct question word: \"___ is the deadline?\""
+explanation = "'When' asks about time, which a deadline is. 'Who' asks about a person."
+options = [
+  { text = "[[keep]]Who[[/keep]]" },
+  { text = "[[keep]]When[[/keep]]", correct = true },
+  { text = "[[keep]]Where[[/keep]]" },
+  { text = "[[keep]]Why[[/keep]]" },
+]
+
+[[lessons]]
+title = "Email & chat / PR-comment basics"
+type = "text"
+duration = "10 min"
+body = "10-email-chat-pr-comment-basics.md"
+
+[[lessons]]
+title = "Quiz: Email & chat / PR-comment basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the PR comment \"LGTM\" mean?"
+explanation = "LGTM = 'Looks good to me', a common way to approve a pull request."
+options = [
+  { text = "[[keep]]\"Looks good to me\"[[/keep]] — an approval", correct = true },
+  { text = "[[keep]]\"Let's get this merged\"[[/keep]]" },
+  { text = "[[keep]]\"Leave good test materials\"[[/keep]]" },
+  { text = "[[keep]]\"Looking great, too much\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is the most polite PR comment asking for a change?"
+explanation = "A question with 'Could we...' is collaborative; blunt orders feel harsh."
+options = [
+  { text = "[[keep]]\"Could we rename this variable to make it clearer?\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"This name is bad.\"[[/keep]]" },
+  { text = "[[keep]]\"Rename. Now.\"[[/keep]]" },
+  { text = "[[keep]]\"Why did you write this?\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the abbreviation \"ASAP\" mean?"
+explanation = "ASAP = 'as soon as possible'. FYI = 'for your information'."
+options = [
+  { text = "[[keep]]\"as soon as possible\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"as simple as possible\"[[/keep]]" },
+  { text = "[[keep]]\"after support and planning\"[[/keep]]" },
+  { text = "[[keep]]\"a server and a port\"[[/keep]]" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which sentence uses the present simple correctly?"
+explanation = "A singular subject ('the API') takes -s in the present simple: accepts, returns."
+options = [
+  { text = "[[keep]]\"The API accepts JSON and returns JSON.\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"The API accept JSON and return JSON.\"[[/keep]]" },
+  { text = "[[keep]]\"The API accepting JSON and returning JSON.\"[[/keep]]" },
+  { text = "[[keep]]\"The API is accept JSON and is return JSON.\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Choose the correct word: \"There is a ___ in the login page.\""
+explanation = "An error in the code is a bug."
+options = [
+  { text = "[[keep]]bug[[/keep]]", correct = true },
+  { text = "[[keep]]feature[[/keep]]" },
+  { text = "[[keep]]deployment[[/keep]]" },
+  { text = "[[keep]]server[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you read `200 ms` aloud?"
+explanation = "ms is milliseconds: 'two hundred milliseconds'."
+options = [
+  { text = "[[keep]]\"two hundred milliseconds\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"two hundred meters per second\"[[/keep]]" },
+  { text = "[[keep]]\"two zero zero microseconds\"[[/keep]]" },
+  { text = "[[keep]]\"twenty milliseconds\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the spoken name of the symbol `.` in `main.py`?"
+explanation = "In code and file names the . is read 'dot': 'main dot py'."
+options = [
+  { text = "[[keep]]\"dot\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"point\"[[/keep]]" },
+  { text = "[[keep]]\"period stop\"[[/keep]]" },
+  { text = "[[keep]]\"slash\"[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "You did not understand a word in a meeting. What is the best thing to do?"
+explanation = "Asking a clear, polite question is better than guessing wrong or staying silent."
+options = [
+  { text = "Ask politely, e.g. [[keep]]\"What do you mean by 'rollback'?\"[[/keep]]", correct = true },
+  { text = "Stay silent and guess the meaning later" },
+  { text = "Pretend you understood and move on" },
+  { text = "Leave the meeting" },
+]
+
+[[lessons.quiz]]
+prompt = "Which message is appropriately polite for team chat?"
+explanation = "Chat is informal but should stay polite; a short, friendly question works well."
+options = [
+  { text = "[[keep]]\"Hey, quick question — is staging down?\"[[/keep]]", correct = true },
+  { text = "[[keep]]\"FIX STAGING NOW\"[[/keep]]" },
+  { text = "[[keep]]\"staging broken your fault\"[[/keep]]" },
+  { text = "[[keep]]\"why is nothing working\"[[/keep]]" },
+]

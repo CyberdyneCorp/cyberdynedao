@@ -1,0 +1,314 @@
+title = "Computational Fluid Dynamics — Basics"
+description = "Build intuition for what a CFD solver actually does: the governing conservation laws, why the equations are discretised, the finite-volume idea of fluxes through cell faces, the role of the mesh, what boundary conditions mean, and how an iterative solve marches to a converged answer. Interactive plots, workflow diagrams and short code throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "What CFD is and the governing equations"
+type = "text"
+duration = "11 min"
+body = "00-what-cfd-is-and-the-governing-equations.md"
+
+[[lessons]]
+title = "Quiz: What CFD is and the governing equations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which three conservation laws form the basis of CFD?"
+explanation = "CFD solves the conservation of mass, momentum (Navier-Stokes) and energy."
+options = [
+  { text = "mass, momentum and energy", correct = true },
+  { text = "charge, spin and energy" },
+  { text = "force, torque and power" },
+  { text = "pressure, temperature and density" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are the Navier-Stokes equations hard to solve analytically?"
+explanation = "The convective term (u . grad)u is nonlinear, which also makes turbulence possible."
+options = [
+  { text = "the convective term makes them nonlinear", correct = true },
+  { text = "they are purely linear" },
+  { text = "they have no pressure term" },
+  { text = "they ignore viscosity entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "The continuity equation for incompressible flow states that:"
+explanation = "Incompressible continuity is div(u) = 0."
+options = [
+  { text = "the divergence of velocity is zero", correct = true },
+  { text = "pressure equals density" },
+  { text = "velocity is constant in time" },
+  { text = "viscosity is zero" },
+]
+
+[[lessons]]
+title = "From PDEs to a grid: discretisation"
+type = "text"
+duration = "12 min"
+body = "02-from-pdes-to-a-grid-discretisation.md"
+
+[[lessons]]
+title = "Quiz: From PDEs to a grid: discretisation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why must the PDEs be discretised?"
+explanation = "Derivatives are replaced by algebraic approximations at a finite set of cells/points."
+options = [
+  { text = "a computer cannot store a continuous field", correct = true },
+  { text = "the equations are linear" },
+  { text = "fluids have no viscosity" },
+  { text = "to remove the pressure term" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method is conservative by construction and dominates commercial CFD?"
+explanation = "FVM integrates the conservation law per cell, so flux leaving one cell enters its neighbour."
+options = [
+  { text = "finite volume (FVM)", correct = true },
+  { text = "finite difference (FDM)" },
+  { text = "spectral collocation" },
+  { text = "Monte Carlo" },
+]
+
+[[lessons.quiz]]
+prompt = "A second-order scheme has a truncation error that scales as:"
+explanation = "Second order means halving dx cuts the error roughly fourfold."
+options = [
+  { text = "dx^2", correct = true },
+  { text = "dx" },
+  { text = "1/dx" },
+  { text = "constant" },
+]
+
+[[lessons]]
+title = "The finite-volume method and fluxes"
+type = "text"
+duration = "13 min"
+body = "04-the-finite-volume-method-and-fluxes.md"
+
+[[lessons]]
+title = "Quiz: The finite-volume method and fluxes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In FVM, a volume integral of a flux is converted into:"
+explanation = "The divergence theorem turns the volume integral into face-flux sums."
+options = [
+  { text = "a sum of fluxes through the cell faces", correct = true },
+  { text = "a single value at the cell centre" },
+  { text = "a time derivative" },
+  { text = "a surface tension term" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is FVM globally conservative?"
+explanation = "Shared-face fluxes cancel, so the global balance is exact regardless of mesh quality."
+options = [
+  { text = "flux leaving one cell exactly enters its neighbour", correct = true },
+  { text = "it ignores diffusion" },
+  { text = "it uses only structured meshes" },
+  { text = "it assumes inviscid flow" },
+]
+
+[[lessons.quiz]]
+prompt = "The face value of the transported scalar is obtained by:"
+explanation = "The interpolation/scheme choice controls accuracy and stability."
+options = [
+  { text = "interpolation from neighbouring cell centroids", correct = true },
+  { text = "setting it to zero" },
+  { text = "the global average" },
+  { text = "the inlet value everywhere" },
+]
+
+[[lessons]]
+title = "Meshes: structured, unstructured and quality"
+type = "text"
+duration = "12 min"
+body = "06-meshes-structured-unstructured-and-quality.md"
+
+[[lessons]]
+title = "Quiz: Meshes: structured, unstructured and quality"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An unstructured mesh is preferred when:"
+explanation = "Unstructured tet/poly meshes handle industrial geometry flexibly."
+options = [
+  { text = "the geometry is complex and arbitrary", correct = true },
+  { text = "the domain is a perfect box" },
+  { text = "you need (i,j,k) ordering" },
+  { text = "there are no walls" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a mesh quality metric to keep low?"
+explanation = "High skewness distorts cells and causes numerical diffusion or divergence."
+options = [
+  { text = "skewness", correct = true },
+  { text = "Reynolds number" },
+  { text = "Mach number" },
+  { text = "density" },
+]
+
+[[lessons.quiz]]
+prompt = "Prism layers near a wall in a hybrid mesh are used to:"
+explanation = "Thin prism layers capture the steep near-wall gradients."
+options = [
+  { text = "resolve the boundary layer", correct = true },
+  { text = "speed up the bulk flow" },
+  { text = "remove the need for BCs" },
+  { text = "make the mesh coarser" },
+]
+
+[[lessons]]
+title = "Boundary and initial conditions"
+type = "text"
+duration = "12 min"
+body = "08-boundary-and-initial-conditions.md"
+
+[[lessons]]
+title = "Quiz: Boundary and initial conditions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A Dirichlet boundary condition fixes:"
+explanation = "Dirichlet sets the value (e.g. inlet velocity); Neumann sets the gradient."
+options = [
+  { text = "the value of the variable", correct = true },
+  { text = "the normal gradient" },
+  { text = "the second derivative" },
+  { text = "the time step" },
+]
+
+[[lessons.quiz]]
+prompt = "A no-slip wall imposes:"
+explanation = "Viscous fluids satisfy u = 0 at a solid wall (no-slip)."
+options = [
+  { text = "zero fluid velocity at the wall", correct = true },
+  { text = "zero pressure" },
+  { text = "maximum velocity" },
+  { text = "zero temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Fixing both velocity and pressure at the same patch tends to make the problem:"
+explanation = "BCs must be physically consistent; over-specifying makes the problem ill-posed."
+options = [
+  { text = "over-constrained / ill-posed", correct = true },
+  { text = "more accurate" },
+  { text = "conservative" },
+  { text = "faster to converge" },
+]
+
+[[lessons]]
+title = "Convergence and residuals"
+type = "text"
+duration = "11 min"
+body = "10-convergence-and-residuals.md"
+
+[[lessons]]
+title = "Quiz: Convergence and residuals"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A residual measures:"
+explanation = "The residual is the per-cell imbalance b - A x of the discretised system."
+options = [
+  { text = "how far the fields are from satisfying the discretised equations", correct = true },
+  { text = "the wall temperature" },
+  { text = "the mesh skewness" },
+  { text = "the Reynolds number" },
+]
+
+[[lessons.quiz]]
+prompt = "Besides low residuals, convergence should also be judged by:"
+explanation = "A steady drag/mass-flow value matters as much as a small residual."
+options = [
+  { text = "monitored quantities of interest flattening out", correct = true },
+  { text = "the number of cells" },
+  { text = "the colour of the contour plot" },
+  { text = "the CAD file size" },
+]
+
+[[lessons.quiz]]
+prompt = "Under-relaxation factors are used to:"
+explanation = "phi_new = phi_old + alpha*delta; too large diverges, too small slows convergence."
+options = [
+  { text = "stabilise the nonlinear iteration by damping updates", correct = true },
+  { text = "increase the time step without limit" },
+  { text = "remove boundary conditions" },
+  { text = "refine the mesh automatically" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "CFD primarily solves which set of governing equations?"
+explanation = "CFD discretises the conservation of mass, momentum and energy."
+options = [
+  { text = "the Navier-Stokes (conservation) equations", correct = true },
+  { text = "Maxwell's equations" },
+  { text = "Schrodinger's equation" },
+  { text = "the heat equation only" },
+]
+
+[[lessons.quiz]]
+prompt = "The finite-volume method is favoured because it is:"
+explanation = "FVM enforces conservation on every cell via face fluxes."
+options = [
+  { text = "conservative by construction", correct = true },
+  { text = "limited to 1-D problems" },
+  { text = "only valid for inviscid flow" },
+  { text = "independent of the mesh" },
+]
+
+[[lessons.quiz]]
+prompt = "Refining the mesh generally:"
+explanation = "More cells lower truncation error but cost more memory and time."
+options = [
+  { text = "reduces discretisation error at higher cost", correct = true },
+  { text = "increases error" },
+  { text = "has no effect on accuracy" },
+  { text = "removes the need for boundary conditions" },
+]
+
+[[lessons.quiz]]
+prompt = "A pressure outlet boundary condition typically:"
+explanation = "Outlets commonly fix gauge pressure with zero-gradient velocity."
+options = [
+  { text = "fixes pressure and lets velocity adjust", correct = true },
+  { text = "fixes velocity and lets pressure adjust" },
+  { text = "sets u = 0" },
+  { text = "imposes symmetry" },
+]
+
+[[lessons.quiz]]
+prompt = "Convergence of an iterative CFD solve is indicated by:"
+explanation = "Both falling residuals and flat quantities of interest are needed."
+options = [
+  { text = "residuals dropping and monitors becoming steady", correct = true },
+  { text = "a single iteration" },
+  { text = "a larger mesh" },
+  { text = "a higher Reynolds number" },
+]
+
+[[lessons.quiz]]
+prompt = "The continuum hypothesis underlying CFD assumes:"
+explanation = "CFD treats density, velocity and pressure as continuous fields."
+options = [
+  { text = "fluid properties are smooth fields, not individual molecules", correct = true },
+  { text = "the fluid is a vacuum" },
+  { text = "molecules are tracked one by one" },
+  { text = "viscosity is always zero" },
+]

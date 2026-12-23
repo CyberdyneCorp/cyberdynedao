@@ -1,0 +1,304 @@
+title = "Signals & Systems — Intermediate"
+description = "Systems and the frequency domain: LTI system properties, impulse response and convolution, Fourier series and the spectrum, the Fourier transform (FFT), and basic filtering — with dual MATLAB/Python, interactive plots, and a runnable FFT lab."
+level = "Intermediate"
+
+[[lessons]]
+title = "Systems & their properties"
+type = "text"
+duration = "10 min"
+body = "00-systems-their-properties.md"
+
+[[lessons]]
+title = "Quiz: Systems & their properties"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What two properties together define an LTI system?"
+explanation = "LTI stands for linear and time-invariant, the class the course is built around."
+options = [
+  { text = "Causal and stable" },
+  { text = "Linear and time-invariant", correct = true },
+  { text = "Bounded and periodic" },
+  { text = "Continuous and discrete" },
+]
+
+[[lessons.quiz]]
+prompt = "Which property does the system y = x^2 fail?"
+explanation = "Squaring breaks superposition, so it is nonlinear."
+options = [
+  { text = "Linearity, because superposition does not hold", correct = true },
+  { text = "Time-invariance, because behaviour drifts in time" },
+  { text = "Causality, because it uses future inputs" },
+  { text = "Stability, because bounded inputs blow up" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the LTI class so important?"
+explanation = "An LTI system is completely described by one signal, its impulse response, and multiplies in the frequency domain."
+options = [
+  { text = "It is the only class of systems that is causal" },
+  { text = "Its inputs are always bounded" },
+  { text = "It is fully described by its impulse response and acts as multiplication in frequency", correct = true },
+  { text = "It never has any output delay" },
+]
+
+[[lessons]]
+title = "Impulse response & convolution"
+type = "text"
+duration = "12 min"
+body = "02-impulse-response-convolution.md"
+
+[[lessons]]
+title = "Quiz: Impulse response & convolution"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the impulse response of an LTI system?"
+explanation = "The impulse response h is what comes out when the system is hit with an impulse."
+options = [
+  { text = "The output when the input is an impulse", correct = true },
+  { text = "The output when the input is a step" },
+  { text = "The frequency where the system peaks" },
+  { text = "The delay between input and output" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the output of an LTI system computed from any input?"
+explanation = "For any input, the output is the input convolved with the impulse response h."
+options = [
+  { text = "By multiplying the input by a constant gain" },
+  { text = "By convolving the input with the impulse response", correct = true },
+  { text = "By adding the impulse response to the input" },
+  { text = "By taking the derivative of the input" },
+]
+
+[[lessons.quiz]]
+prompt = "Convolution can be described as which sequence of steps on h?"
+explanation = "Convolution flips h, slides it across x, and at each position multiplies and sums the overlap."
+options = [
+  { text = "Differentiate, integrate, then add" },
+  { text = "Scale, square, then sum" },
+  { text = "Flip h, slide it across x, and multiply-and-sum the overlap", correct = true },
+  { text = "Delay h, invert it, then subtract" },
+]
+
+[[lessons]]
+title = "Fourier series: building signals from sinusoids"
+type = "text"
+duration = "11 min"
+body = "04-fourier-series-building-signals-from-sinusoids.md"
+
+[[lessons]]
+title = "Quiz: Fourier series: building signals from sinusoids"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to Fourier, any periodic signal can be written as a sum of what?"
+explanation = "Fourier showed a periodic signal is a sum of sinusoids at multiples of its fundamental frequency."
+options = [
+  { text = "Impulses at random times" },
+  { text = "Sinusoids at harmonics of the fundamental frequency", correct = true },
+  { text = "Exponentially decaying pulses" },
+  { text = "Constant DC offsets only" },
+]
+
+[[lessons.quiz]]
+prompt = "Which harmonics appear in the Fourier series of a square wave?"
+explanation = "A square wave is built from odd harmonics with coefficients 1/k that shrink as k grows."
+options = [
+  { text = "Only the fundamental" },
+  { text = "All integer harmonics" },
+  { text = "Only even harmonics" },
+  { text = "Only odd harmonics with shrinking amplitude", correct = true },
+]
+
+[[lessons.quiz]]
+prompt = "What is the Gibbs phenomenon?"
+explanation = "The Gibbs phenomenon is the persistent overshoot at sharp edges of the partial sum."
+options = [
+  { text = "An overshoot near the edges that never fully disappears", correct = true },
+  { text = "The loss of the fundamental frequency" },
+  { text = "An infinite delay in the partial sum" },
+  { text = "The doubling of the signal period" },
+]
+
+[[lessons]]
+title = "The Fourier transform & the spectrum"
+type = "text"
+duration = "12 min"
+body = "06-the-fourier-transform-the-spectrum.md"
+
+[[lessons]]
+title = "Quiz: The Fourier transform & the spectrum"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Fourier transform produce from a time signal?"
+explanation = "The Fourier transform turns a time signal into its frequency content."
+options = [
+  { text = "Its frequency content", correct = true },
+  { text = "Its impulse response" },
+  { text = "Its time derivative" },
+  { text = "Its running average" },
+]
+
+[[lessons.quiz]]
+prompt = "On a computer the DFT is computed quickly by which algorithm?"
+explanation = "The DFT is computed fast by the FFT algorithm."
+options = [
+  { text = "The convolution algorithm" },
+  { text = "The FFT", correct = true },
+  { text = "The moving average" },
+  { text = "Gaussian elimination" },
+]
+
+[[lessons.quiz]]
+prompt = "For a real signal sampled at fs over N points, what is the bin spacing of the spectrum?"
+explanation = "Bin spacing is fs/N, while the highest representable frequency is fs/2 (Nyquist)."
+options = [
+  { text = "fs times N" },
+  { text = "N divided by fs" },
+  { text = "fs divided by N", correct = true },
+  { text = "fs divided by 2" },
+]
+
+[[lessons]]
+title = "Lab: the FFT of a signal"
+type = "code"
+duration = "10 min"
+body = "08-lab-the-fft-of-a-signal.md"
+
+[[lessons]]
+title = "Quiz: Lab: the FFT of a signal"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, why is np.fft.rfft used instead of np.fft.fft?"
+explanation = "For a real signal the spectrum is symmetric, so rfft keeps just the positive half."
+options = [
+  { text = "It keeps only the positive frequencies of a real signal", correct = true },
+  { text = "It runs convolution instead of a transform" },
+  { text = "It doubles the sampling rate" },
+  { text = "It removes the DC component automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "At which frequencies does the two-tone lab signal show spikes?"
+explanation = "The lab signal is a sum of a 5 Hz tone and a 20 Hz tone, so it peaks at 5 and 20 Hz."
+options = [
+  { text = "5 Hz and 20 Hz", correct = true },
+  { text = "1 Hz and 2 Hz" },
+  { text = "50 Hz and 60 Hz" },
+  { text = "250 Hz and 500 Hz" },
+]
+
+[[lessons.quiz]]
+prompt = "With fs = 500, what is the Nyquist frequency reported by the lab?"
+explanation = "Nyquist is fs/2, which is 500/2 = 250 Hz."
+options = [
+  { text = "100 Hz" },
+  { text = "500 Hz" },
+  { text = "250 Hz", correct = true },
+  { text = "40 Hz" },
+]
+
+[[lessons]]
+title = "Filtering basics"
+type = "text"
+duration = "10 min"
+body = "10-filtering-basics.md"
+
+[[lessons]]
+title = "Quiz: Filtering basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a filter in signal processing terms?"
+explanation = "A filter is an LTI system that keeps some frequencies and rejects others."
+options = [
+  { text = "An LTI system that keeps some frequencies and rejects others", correct = true },
+  { text = "A nonlinear squaring device" },
+  { text = "A transform that removes the time axis" },
+  { text = "A system that only delays the input" },
+]
+
+[[lessons.quiz]]
+prompt = "Which filter type is used to kill 50/60 Hz mains hum?"
+explanation = "A band-stop or notch filter passes everything except a narrow band, ideal for mains hum."
+options = [
+  { text = "Low-pass" },
+  { text = "High-pass" },
+  { text = "Band-stop (notch)", correct = true },
+  { text = "All-pass" },
+]
+
+[[lessons.quiz]]
+prompt = "A moving-average filter acts as which kind of filter?"
+explanation = "Averaging neighbours smooths fast wiggles while keeping the slow trend, so it is a low-pass filter."
+options = [
+  { text = "High-pass" },
+  { text = "Band-pass" },
+  { text = "Low-pass", correct = true },
+  { text = "Band-stop" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which pair of properties makes a system LTI?"
+explanation = "LTI means linear and time-invariant."
+options = [
+  { text = "Causal and stable" },
+  { text = "Linear and time-invariant", correct = true },
+  { text = "Periodic and bounded" },
+  { text = "Real and even" },
+]
+
+[[lessons.quiz]]
+prompt = "The output of an LTI system equals the input convolved with what?"
+explanation = "Any LTI output is the input convolved with the impulse response h."
+options = [
+  { text = "Its impulse response", correct = true },
+  { text = "Its Fourier series" },
+  { text = "Its Nyquist frequency" },
+  { text = "Its DC offset" },
+]
+
+[[lessons.quiz]]
+prompt = "Convolution in time corresponds to what operation in the frequency domain?"
+explanation = "The convolution theorem says convolving in time equals multiplying spectra."
+options = [
+  { text = "Addition of spectra" },
+  { text = "Multiplication of spectra", correct = true },
+  { text = "Subtraction of spectra" },
+  { text = "Differentiation of spectra" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the magnitude spectrum |X(f)| from an FFT show?"
+explanation = "The magnitude spectrum shows the strength of each frequency present in the signal."
+options = [
+  { text = "The strength of each frequency in the signal", correct = true },
+  { text = "The impulse response over time" },
+  { text = "The phase delay of the system" },
+  { text = "The sampling rate of the signal" },
+]
+
+[[lessons.quiz]]
+prompt = "A long-window moving-average low-pass filter has what main drawback?"
+explanation = "A longer window smooths more but lags and blurs real features, a trade-off made in the frequency domain."
+options = [
+  { text = "It amplifies high-frequency noise" },
+  { text = "It adds a DC offset" },
+  { text = "It lags more and blurs real features", correct = true },
+  { text = "It is not an LTI system" },
+]

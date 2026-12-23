@@ -1,0 +1,467 @@
+title = "PyTorch — Basics"
+description = "Deep learning with PyTorch from zero: tensors, autograd, building models with nn.Module, losses and optimizers, the training loop, Dataset and DataLoader, and a complete digit classifier - explained directly, with runnable examples and a diagram in every lesson."
+level = "Beginner"
+
+[[lessons]]
+title = "Welcome — how this course works"
+type = "text"
+duration = "4 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome — how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What prior knowledge does this course assume?"
+explanation = "Python plus NumPy-style array intuition is enough; a GPU is optional - every example runs on CPU in seconds."
+options = [
+  { text = "Experience with TensorFlow" },
+  { text = "Basic Python and some array thinking", correct = true },
+  { text = "A CUDA-capable GPU" },
+  { text = "Graduate-level calculus" },
+]
+
+[[lessons.quiz]]
+prompt = "What will you be able to do by the end of the course?"
+explanation = "The arc ends with a complete digit classifier: model, training loop, evaluation, saving/loading and GPU use."
+options = [
+  { text = "Deploy large language models to production clusters" },
+  { text = "Write custom CUDA kernels" },
+  { text = "Build, train, evaluate and save a real neural network in PyTorch", correct = true },
+  { text = "Design new optimization algorithms" },
+]
+
+[[lessons]]
+title = "What is PyTorch?"
+type = "text"
+duration = "8 min"
+body = "02-what-is-pytorch.md"
+
+[[lessons]]
+title = "Quiz: What is PyTorch?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the two foundational capabilities everything in PyTorch is built on?"
+explanation = "A NumPy-like tensor library that runs on GPUs, plus an autograd engine that computes gradients - torch.nn is built on both."
+options = [
+  { text = "HTML rendering and CSS styling" },
+  { text = "GPU-capable tensors and automatic differentiation", correct = true },
+  { text = "Database access and networking" },
+  { text = "Image decoding and audio playback" },
+]
+
+[[lessons.quiz]]
+prompt = "What does 'define-by-run' (dynamic graph) mean?"
+explanation = "PyTorch records operations while they happen - ifs, loops and print() behave exactly like ordinary Python."
+options = [
+  { text = "Models must be compiled before any code runs" },
+  { text = "The computation graph is built as your Python code executes, so normal control flow and debugging work", correct = true },
+  { text = "The model definition lives in a YAML file" },
+  { text = "Code only runs when a GPU is attached" },
+]
+
+[[lessons.quiz]]
+prompt = "After y.backward() in the example, what does w.grad contain?"
+explanation = "backward() walks the recorded graph and fills .grad with the derivative of the output with respect to each tracked tensor."
+options = [
+  { text = "The gradient of y with respect to w", correct = true },
+  { text = "A copy of the tensor y" },
+  { text = "The learning rate" },
+  { text = "Nothing - backward only checks for errors" },
+]
+
+[[lessons]]
+title = "Tensors — data in PyTorch"
+type = "text"
+duration = "10 min"
+body = "04-tensors-data-in-pytorch.md"
+
+[[lessons]]
+title = "Quiz: Tensors — data in PyTorch"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does reshape(-1) do to a tensor?"
+explanation = "-1 means 'compute this dimension for me' - reshape(-1) with no other dims flattens the tensor."
+options = [
+  { text = "Reverses the order of its elements" },
+  { text = "Deletes the last dimension" },
+  { text = "Flattens or resizes with the -1 dimension inferred automatically from the element count", correct = true },
+  { text = "Negates every value" },
+]
+
+[[lessons.quiz]]
+prompt = "Which three attributes describe every tensor?"
+explanation = "Dimensions, number type, and whether it lives on CPU or GPU - the first things to check when debugging."
+options = [
+  { text = "shape, dtype and device", correct = true },
+  { text = "rows, columns and depth" },
+  { text = "name, id and version" },
+  { text = "min, max and mean" },
+]
+
+[[lessons.quiz]]
+prompt = "Adding a tensor of shape [3, 1] to one of shape [2] produces shape [3, 2]. What is this mechanism called?"
+explanation = "Broadcasting stretches size-1 (or missing) dimensions so compatible shapes can be combined without copying data by hand."
+options = [
+  { text = "Concatenation" },
+  { text = "Broadcasting", correct = true },
+  { text = "Pooling" },
+  { text = "Padding" },
+]
+
+[[lessons]]
+title = "Autograd — gradients for free"
+type = "text"
+duration = "10 min"
+body = "06-autograd-gradients-for-free.md"
+
+[[lessons]]
+title = "Quiz: Autograd — gradients for free"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does requires_grad=True on a tensor do?"
+explanation = "Tracked tensors become part of the computation graph; backward() then fills their .grad fields."
+options = [
+  { text = "Moves the tensor to the GPU" },
+  { text = "Makes the tensor immutable" },
+  { text = "Tells autograd to record operations on it so gradients can be computed by backward()", correct = true },
+  { text = "Normalizes its values to the 0-1 range" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does every training step call optimizer.zero_grad()?"
+explanation = "backward() adds into .grad; without zeroing, each step would mix old gradients into the new update."
+options = [
+  { text = "Gradients accumulate across backward() calls, so they must be reset before computing the new ones", correct = true },
+  { text = "To reset the model's weights to zero" },
+  { text = "To free all GPU memory" },
+  { text = "It is optional decoration with no effect" },
+]
+
+[[lessons.quiz]]
+prompt = "When should code run inside torch.no_grad()?"
+explanation = "Predictions do not need a graph; no_grad() (and model.eval()) is the standard evaluation idiom."
+options = [
+  { text = "During weight initialization only" },
+  { text = "During inference/evaluation, when gradients are not needed - it skips graph recording, saving memory and time", correct = true },
+  { text = "Never - it disables the model" },
+  { text = "Only when using a GPU" },
+]
+
+[[lessons]]
+title = "Building models with nn.Module"
+type = "text"
+duration = "10 min"
+body = "08-building-models-with-nn-module.md"
+
+[[lessons]]
+title = "Quiz: Building models with nn.Module"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Where do a module's layers get declared, and where is data flow defined?"
+explanation = "__init__ creates the learnable pieces; forward composes them - the universal nn.Module shape."
+options = [
+  { text = "Both in a config dictionary" },
+  { text = "Layers in __init__, data flow in forward", correct = true },
+  { text = "Layers in forward, data flow in __init__" },
+  { text = "Both must be in a separate build() method" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do networks need a nonlinearity like ReLU between linear layers?"
+explanation = "Linear-of-linear is still linear; the nonlinearity is what gives deep networks their expressive power."
+options = [
+  { text = "It makes training run on multiple cores" },
+  { text = "It converts tensors to integers for speed" },
+  { text = "Without it, stacked linear layers collapse into a single linear layer and cannot model curved relationships", correct = true },
+  { text = "It is only needed for image data" },
+]
+
+[[lessons.quiz]]
+prompt = "What does model.parameters() provide?"
+explanation = "The optimizer needs to know which tensors to update; parameters() enumerates exactly those."
+options = [
+  { text = "The model's hyperparameters like learning rate" },
+  { text = "Every learnable weight tensor in the registered layers - what you pass to the optimizer", correct = true },
+  { text = "A summary printout of the architecture" },
+  { text = "The gradients from the last backward pass" },
+]
+
+[[lessons]]
+title = "Losses and optimizers"
+type = "text"
+duration = "9 min"
+body = "10-losses-and-optimizers.md"
+
+[[lessons]]
+title = "Quiz: Losses and optimizers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which loss fits a classification problem, and what does it take as input?"
+explanation = "CrossEntropyLoss expects unnormalized logits and integer targets; adding your own softmax before it is a classic mistake."
+options = [
+  { text = "MSELoss on softmax probabilities" },
+  { text = "CrossEntropyLoss on raw logits plus true class indices - softmax is built in", correct = true },
+  { text = "L1Loss on one-hot vectors only" },
+  { text = "Any loss works equally well for any task" },
+]
+
+[[lessons.quiz]]
+prompt = "What does optimizer.step() do?"
+explanation = "backward() computes gradients; step() applies them - two separate responsibilities."
+options = [
+  { text = "Computes the gradients for the current batch" },
+  { text = "Evaluates the model on the validation set" },
+  { text = "Updates every registered weight using its .grad and the learning rate", correct = true },
+  { text = "Advances the DataLoader to the next batch" },
+]
+
+[[lessons.quiz]]
+prompt = "The training loss oscillates wildly and sometimes explodes to infinity. What is the first thing to try?"
+explanation = "An exploding or oscillating loss is the signature of steps that are too large - reduce lr by a factor of 10 and retry."
+options = [
+  { text = "Adding more layers to the model" },
+  { text = "Lowering the learning rate", correct = true },
+  { text = "Removing the loss function" },
+  { text = "Switching from GPU back to CPU" },
+]
+
+[[lessons]]
+title = "The training loop"
+type = "text"
+duration = "10 min"
+body = "12-the-training-loop.md"
+
+[[lessons]]
+title = "Quiz: The training loop"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the correct order of the five training-loop steps?"
+explanation = "Predict, score, reset old gradients, compute new ones, update - the canonical order (zero_grad anywhere before backward works)."
+options = [
+  { text = "backward, forward, loss, step, zero_grad" },
+  { text = "forward, loss, zero_grad, backward, step", correct = true },
+  { text = "step, zero_grad, forward, backward, loss" },
+  { text = "loss, forward, step, backward, zero_grad" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an epoch?"
+explanation = "Batches make up an epoch; epochs count how many times the model has seen the whole dataset."
+options = [
+  { text = "One weight update" },
+  { text = "One full pass over the training data", correct = true },
+  { text = "One second of training time" },
+  { text = "One layer of the network" },
+]
+
+[[lessons.quiz]]
+prompt = "Why call model.eval() and wrap evaluation in torch.no_grad()?"
+explanation = "Two independent switches with one purpose: honest, efficient evaluation - then model.train() to resume learning."
+options = [
+  { text = "eval() switches layers like dropout to inference behavior; no_grad() skips gradient recording for speed and memory", correct = true },
+  { text = "They freeze the weights permanently" },
+  { text = "They are required or PyTorch raises an error" },
+  { text = "They move the model back to the CPU" },
+]
+
+[[lessons]]
+title = "Data — Dataset and DataLoader"
+type = "text"
+duration = "9 min"
+body = "14-data-dataset-and-dataloader.md"
+
+[[lessons]]
+title = "Quiz: Data — Dataset and DataLoader"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which two methods must a custom Dataset implement?"
+explanation = "How many examples there are, and how to return example i - the DataLoader builds everything else on those two."
+options = [
+  { text = "__len__ and __getitem__", correct = true },
+  { text = "open and close" },
+  { text = "forward and backward" },
+  { text = "fetch and commit" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the DataLoader add on top of a Dataset?"
+explanation = "It turns one-example access into an iterator of shuffled mini-batches ready for the training loop."
+options = [
+  { text = "Gradient computation for the labels" },
+  { text = "Automatic model evaluation" },
+  { text = "Batching and per-epoch shuffling (plus parallel loading)", correct = true },
+  { text = "Compression of the dataset on disk" },
+]
+
+[[lessons.quiz]]
+prompt = "Why train on mini-batches rather than the entire dataset per step?"
+explanation = "Practical memory limits plus a genuine training benefit made batch sizes of 32-256 the standard."
+options = [
+  { text = "PyTorch forbids tensors larger than 1 GB" },
+  { text = "Full datasets rarely fit in memory, and the noise of small batches helps generalization", correct = true },
+  { text = "Mini-batches make the loss exactly zero" },
+  { text = "Batches are only needed for text data" },
+]
+
+[[lessons]]
+title = "End to end — a digit classifier"
+type = "text"
+duration = "12 min"
+body = "16-end-to-end-a-digit-classifier.md"
+
+[[lessons]]
+title = "Quiz: End to end — a digit classifier"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What causes the error 'expected all tensors to be on the same device'?"
+explanation = "Model and data must live together: model.to(device) once, and images.to(device) / labels.to(device) for every batch."
+options = [
+  { text = "Using a batch size larger than 64" },
+  { text = "The model was moved to the GPU but the data batches were not (or vice versa)", correct = true },
+  { text = "Calling backward() twice" },
+  { text = "Mixing float and integer tensors" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the recommended way to save a trained model?"
+explanation = "The state_dict holds only the weight tensors, survives code refactors, and is the convention everywhere."
+options = [
+  { text = "torch.save(model.state_dict(), path) - the weights dictionary", correct = true },
+  { text = "Pickling the entire Python process" },
+  { text = "Copying the .py source file" },
+  { text = "Printing the weights to a log file" },
+]
+
+[[lessons.quiz]]
+prompt = "How is test accuracy computed in the example?"
+explanation = "model(images).argmax(dim=1) turns logits into class predictions; matches divided by dataset size give accuracy."
+options = [
+  { text = "By re-running the training loop on the test set" },
+  { text = "It is read from the loss value directly" },
+  { text = "argmax over the logits picks each predicted class, compared with labels under torch.no_grad()", correct = true },
+  { text = "CrossEntropyLoss returns accuracy as a second value" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "In one sentence, what is PyTorch?"
+explanation = "Tensors + autograd + torch.nn - every lesson in this course is one of those three unfolding."
+options = [
+  { text = "A NumPy-like tensor library with automatic differentiation and GPU support, plus a neural-network toolkit on top", correct = true },
+  { text = "A database for storing model weights" },
+  { text = "A web framework for serving predictions" },
+  { text = "A GPU driver installer" },
+]
+
+[[lessons.quiz]]
+prompt = "A tensor operation fails with a size mismatch. What should you inspect first?"
+explanation = "Most PyTorch bugs are shape bugs; printing .shape at each step finds them fastest."
+options = [
+  { text = "The .shape of every tensor involved", correct = true },
+  { text = "The Python version" },
+  { text = "The learning rate" },
+  { text = "The random seed" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens when loss.backward() is called?"
+explanation = "backward computes gradients; the separate optimizer.step() applies them."
+options = [
+  { text = "The optimizer updates all the weights" },
+  { text = "Autograd walks the recorded graph in reverse and fills .grad for every tensor with requires_grad=True", correct = true },
+  { text = "The model's layers are re-initialized" },
+  { text = "The DataLoader advances one batch" },
+]
+
+[[lessons.quiz]]
+prompt = "Forgetting optimizer.zero_grad() in the loop causes…"
+explanation = "backward() adds into .grad, so stale gradients mix into every step until they are zeroed."
+options = [
+  { text = "an immediate exception" },
+  { text = "the model to train twice as fast" },
+  { text = "gradients from previous steps to accumulate into each update, corrupting training", correct = true },
+  { text = "the loss to become exactly zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pairing is correct for a 10-class classification model?"
+explanation = "CrossEntropyLoss applies the softmax internally - the model outputs plain logits of shape [batch, 10]."
+options = [
+  { text = "Sigmoid output layer + MSELoss" },
+  { text = "Softmax layer + L1Loss" },
+  { text = "Raw logits output + CrossEntropyLoss", correct = true },
+  { text = "Raw logits output + MSELoss on class indices" },
+]
+
+[[lessons.quiz]]
+prompt = "Recite the training loop in order."
+explanation = "Predict, score, reset, differentiate, update - the mantra behind every PyTorch project."
+options = [
+  { text = "forward, loss, zero_grad, backward, step", correct = true },
+  { text = "zero_grad, step, forward, loss, backward" },
+  { text = "backward, step, loss, forward, zero_grad" },
+  { text = "loss, backward, forward, zero_grad, step" },
+]
+
+[[lessons.quiz]]
+prompt = "What separates model.train() from model.eval()?"
+explanation = "Some layers behave differently while learning; the two calls flip that switch - pair eval() with torch.no_grad()."
+options = [
+  { text = "eval() deletes the gradients; train() restores them" },
+  { text = "They switch the behavior of layers like dropout and batch norm between learning and inference modes", correct = true },
+  { text = "train() moves to GPU; eval() moves to CPU" },
+  { text = "Nothing - they are synonyms" },
+]
+
+[[lessons.quiz]]
+prompt = "What division of labor do Dataset and DataLoader have?"
+explanation = "__len__/__getitem__ on one side; batch_size and shuffle on the other."
+options = [
+  { text = "Dataset returns one example by index; DataLoader batches, shuffles and iterates them", correct = true },
+  { text = "Dataset trains the model; DataLoader evaluates it" },
+  { text = "Dataset lives on GPU; DataLoader on CPU" },
+  { text = "They are two names for the same class" },
+]
+
+[[lessons.quiz]]
+prompt = "Your training runs but the loss barely moves. Which is the most reasonable first experiment?"
+explanation = "A flat loss usually means steps too small (or a wiring bug); the learning rate is the first dial to turn."
+options = [
+  { text = "Delete the nonlinearities to simplify the model" },
+  { text = "Raise the learning rate (or check it is not absurdly low)", correct = true },
+  { text = "Reduce the dataset to 10 examples" },
+  { text = "Remove zero_grad to let gradients accumulate" },
+]
+
+[[lessons.quiz]]
+prompt = "Which snippet correctly prepares a saved model for predictions?"
+explanation = "Load the state_dict into a matching architecture, switch to eval mode, and predict without building graphs."
+options = [
+  { text = "model.load_state_dict(torch.load('m.pt')); model.eval(); predictions inside torch.no_grad()", correct = true },
+  { text = "model = torch.load_source('m.py'); model.run()" },
+  { text = "torch.save(model, 'm.pt'); model.train()" },
+  { text = "model.load_weights('m.pt', gradients=True)" },
+]

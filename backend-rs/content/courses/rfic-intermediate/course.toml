@@ -1,0 +1,314 @@
+title = "RFIC & RF Circuit Design — Intermediate"
+description = "The active RF building blocks and how they fail: noise figure and the Friis cascade, linearity (1-dB compression and IP3), low-noise amplifier topologies, mixers (active/passive, conversion gain, image), RF oscillators and phase noise, and receiver/transmitter architectures (superheterodyne vs direct conversion). Interactive plots and block diagrams."
+level = "Intermediate"
+
+[[lessons]]
+title = "Noise in RF: noise figure & Friis"
+type = "text"
+duration = "11 min"
+body = "00-noise-in-rf-noise-figure-friis.md"
+
+[[lessons]]
+title = "Quiz: Noise in RF: noise figure & Friis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a block's noise figure measure?"
+explanation = "Noise figure NF = 10*log10(F), where F is the ratio of input SNR to output SNR, quantifying SNR degradation."
+options = [
+  { text = "How much gain it provides" },
+  { text = "How much it degrades the signal-to-noise ratio, in dB", correct = true },
+  { text = "Its input impedance" },
+  { text = "Its power consumption" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Friis cascade formula, why does the first stage dominate the total noise?"
+explanation = "Friis divides each later stage's (F-1) by the product of preceding gains, so the first stage dominates and we lead with a high-gain LNA."
+options = [
+  { text = "Because the first stage has the most gain after it" },
+  { text = "Because each later stage's noise is divided by the total gain ahead of it", correct = true },
+  { text = "Because later stages add no noise" },
+  { text = "Because noise only exists at the antenna" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the approximate thermal noise floor in a 1 Hz bandwidth at room temperature?"
+explanation = "The thermal noise floor is about -174 dBm/Hz; add bandwidth, NF and required SNR to get sensitivity."
+options = [
+  { text = "-174 dBm/Hz", correct = true },
+  { text = "-104 dBm/Hz" },
+  { text = "0 dBm/Hz" },
+  { text = "+30 dBm/Hz" },
+]
+
+[[lessons]]
+title = "Linearity: 1-dB compression & IP3"
+type = "text"
+duration = "12 min"
+body = "02-linearity-1-db-compression-ip3.md"
+
+[[lessons]]
+title = "Quiz: Linearity: 1-dB compression & IP3"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the 1-dB compression point?"
+explanation = "P1dB marks where gain has compressed 1 dB below small-signal, the top of the usable linear range."
+options = [
+  { text = "The level where the output power reaches zero" },
+  { text = "The level where gain has dropped 1 dB below its small-signal value", correct = true },
+  { text = "The frequency where gain peaks" },
+  { text = "The noise figure plus 1 dB" },
+]
+
+[[lessons.quiz]]
+prompt = "On an IP3 plot, what slopes do the fundamental and the third-order product follow?"
+explanation = "The fundamental rises 1 dB per dB of input while the third-order intermodulation product rises 3 dB per dB; their extrapolated crossing is IP3."
+options = [
+  { text = "Both rise at 1 dB/dB" },
+  { text = "Fundamental at 1 dB/dB, IM3 at 3 dB/dB", correct = true },
+  { text = "Fundamental at 3 dB/dB, IM3 at 1 dB/dB" },
+  { text = "Both rise at 2 dB/dB" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are third-order intermodulation products especially troublesome?"
+explanation = "IM3 products land at 2f1-f2 and 2f2-f1, very close to the tones and often inside the band, so they cannot be filtered out."
+options = [
+  { text = "They appear far outside the band and are easy to filter" },
+  { text = "They fall close to the wanted signal (at 2f1-f2 and 2f2-f1), often in-band and unfilterable", correct = true },
+  { text = "They only occur at DC" },
+  { text = "They increase the noise figure directly" },
+]
+
+[[lessons]]
+title = "The low-noise amplifier (LNA)"
+type = "text"
+duration = "11 min"
+body = "04-the-low-noise-amplifier-lna.md"
+
+[[lessons]]
+title = "Quiz: The low-noise amplifier (LNA)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does the LNA receive so much design attention?"
+explanation = "By Friis the first stage dominates total noise, so a low-noise, high-gain LNA sets the receiver's noise floor."
+options = [
+  { text = "It is the last stage and sets output power" },
+  { text = "As the first active stage it dominates the receiver noise figure via Friis", correct = true },
+  { text = "It consumes the most power on the chip" },
+  { text = "It generates the local oscillator" },
+]
+
+[[lessons.quiz]]
+prompt = "What is special about inductive-source-degeneration in a common-source LNA?"
+explanation = "Source degeneration synthesises a real input resistance from the device parameters, letting noise-match and power-match coincide without a noisy resistor."
+options = [
+  { text = "It adds a large physical resistor for matching" },
+  { text = "It creates a real input resistance from gm and Cgs without adding a noisy resistor", correct = true },
+  { text = "It eliminates the need for any inductors" },
+  { text = "It converts the LNA into an oscillator" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the central trade-off in LNA input design?"
+explanation = "The impedance for minimum noise generally differs from 50 ohms, so the LNA must reconcile noise match with power match."
+options = [
+  { text = "Gain vs supply voltage" },
+  { text = "The 50 ohm power match vs the source impedance that gives minimum noise", correct = true },
+  { text = "Layout area vs clock speed" },
+  { text = "DC current vs output swing only" },
+]
+
+[[lessons]]
+title = "Mixers: conversion gain & image"
+type = "text"
+duration = "11 min"
+body = "06-mixers-conversion-gain-image.md"
+
+[[lessons]]
+title = "Quiz: Mixers: conversion gain & image"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What operation does a mixer fundamentally perform?"
+explanation = "Multiplying two sinusoids yields sum and difference frequencies; a receiver keeps the difference (IF)."
+options = [
+  { text = "It adds the RF and LO voltages" },
+  { text = "It multiplies the RF signal by the LO, producing sum and difference frequencies", correct = true },
+  { text = "It filters out the LO" },
+  { text = "It amplifies without changing frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the image problem in a mixer?"
+explanation = "Both f_LO+f_IF and f_LO-f_IF down-convert to the same IF, so the image must be rejected before or during mixing."
+options = [
+  { text = "The LO leaks to the antenna" },
+  { text = "Two RF frequencies, at f_LO +/- f_IF, both map to the same IF, so an unwanted image folds onto the signal", correct = true },
+  { text = "The mixer reflects all incoming power" },
+  { text = "The conversion gain is always negative" },
+]
+
+[[lessons.quiz]]
+prompt = "How do active and passive mixers typically compare?"
+explanation = "Active mixers can provide conversion gain, while passive mixers have conversion loss but generally better linearity."
+options = [
+  { text = "Active mixers can have gain; passive mixers have loss but better linearity", correct = true },
+  { text = "Passive mixers always have higher gain" },
+  { text = "Active mixers never add noise" },
+  { text = "Both have identical conversion gain" },
+]
+
+[[lessons]]
+title = "RF oscillators & phase noise"
+type = "text"
+duration = "11 min"
+body = "08-rf-oscillators-phase-noise.md"
+
+[[lessons]]
+title = "Quiz: RF oscillators & phase noise"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a cross-coupled LC oscillator sustain oscillation?"
+explanation = "The cross-coupled pair's positive feedback creates a negative resistance that exactly offsets the tank loss, sustaining oscillation at f0."
+options = [
+  { text = "By using an external clock source" },
+  { text = "The cross-coupled pair presents a negative resistance that cancels the tank's loss", correct = true },
+  { text = "By shorting the tank periodically" },
+  { text = "By increasing the supply voltage continuously" },
+]
+
+[[lessons.quiz]]
+prompt = "What is phase noise?"
+explanation = "Phase noise is random phase jitter producing skirts around the carrier, quoted in dBc/Hz at an offset."
+options = [
+  { text = "The DC offset of the oscillator output" },
+  { text = "Random fluctuation of the oscillator's phase, seen as skirts around the carrier (dBc/Hz)", correct = true },
+  { text = "The harmonic distortion of the amplifier" },
+  { text = "The thermal noise of the bias resistor only" },
+]
+
+[[lessons.quiz]]
+prompt = "According to Leeson, phase noise improves with:"
+explanation = "Leeson's model shows phase noise falls with higher tank Q and higher carrier power."
+options = [
+  { text = "Lower tank Q and lower signal power" },
+  { text = "Higher tank Q and higher signal power", correct = true },
+  { text = "Higher temperature" },
+  { text = "A larger divide ratio" },
+]
+
+[[lessons]]
+title = "Receiver & transmitter architectures"
+type = "text"
+duration = "12 min"
+body = "10-receiver-transmitter-architectures.md"
+
+[[lessons]]
+title = "Quiz: Receiver & transmitter architectures"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What characterises a direct-conversion (zero-IF) receiver?"
+explanation = "Zero-IF mixes to baseband with I/Q, removing the image filter but introducing DC offsets, flicker noise and I/Q imbalance."
+options = [
+  { text = "It uses a fixed non-zero intermediate frequency" },
+  { text = "It mixes the signal straight to baseband using I/Q, avoiding an image filter but suffering DC offset and flicker noise", correct = true },
+  { text = "It requires no local oscillator" },
+  { text = "It cannot be integrated on a chip" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main drawback of the superheterodyne architecture?"
+explanation = "Superhet offers excellent selectivity but must deal with the image and needs (often bulky) IF filtering."
+options = [
+  { text = "It has poor selectivity" },
+  { text = "The image frequency must be rejected and the IF filters can be bulky", correct = true },
+  { text = "It cannot demodulate any signal" },
+  { text = "It has no gain" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does direct-conversion dominate modern RFICs?"
+explanation = "Zero-IF is highly integrable, needing no off-chip image filter, which suits single-chip CMOS RFICs."
+options = [
+  { text = "It needs no transistors" },
+  { text = "It integrates onto a single chip without external image filters", correct = true },
+  { text = "It has zero phase noise" },
+  { text = "It works only above 100 GHz" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Why does the first stage of a receiver dominate its noise figure?"
+explanation = "Friis shows later-stage noise is suppressed by preceding gain, so the front-end LNA sets the noise floor."
+options = [
+  { text = "Because it is physically the largest" },
+  { text = "Because Friis divides each later stage's noise by the gain ahead of it", correct = true },
+  { text = "Because only the first stage has thermal noise" },
+  { text = "Because the antenna adds no noise" },
+]
+
+[[lessons.quiz]]
+prompt = "Which relationship between P1dB and IP3 is a common rule of thumb?"
+explanation = "A common rule of thumb is IP3 is roughly P1dB + 10 dB."
+options = [
+  { text = "IP3 is about 10 dB below P1dB" },
+  { text = "IP3 is about P1dB + 10 dB", correct = true },
+  { text = "IP3 equals P1dB" },
+  { text = "IP3 is unrelated to P1dB" },
+]
+
+[[lessons.quiz]]
+prompt = "What does inductive source degeneration achieve in an LNA?"
+explanation = "Source degeneration synthesises a real input resistance from device parameters, aligning the noise and power matches cleanly."
+options = [
+  { text = "It adds gain at DC" },
+  { text = "A real input resistance from gm and Cgs, so noise match and power match can coincide without a noisy resistor", correct = true },
+  { text = "It removes the need for a tank load" },
+  { text = "It increases the supply current tenfold" },
+]
+
+[[lessons.quiz]]
+prompt = "An RF mixer translates frequency by:"
+explanation = "Mixing multiplies RF and LO, generating sum and difference tones; the receiver keeps the difference (IF)."
+options = [
+  { text = "Adding the LO and RF voltages" },
+  { text = "Multiplying RF by the LO, producing sum and difference frequencies", correct = true },
+  { text = "Dividing the RF frequency by N" },
+  { text = "Integrating the RF signal" },
+]
+
+[[lessons.quiz]]
+prompt = "What single specification most distinguishes a good RF oscillator?"
+explanation = "Phase noise is the defining oscillator spec, improving with higher tank Q and signal power."
+options = [
+  { text = "Its DC current" },
+  { text = "Its phase noise (dBc/Hz at an offset)", correct = true },
+  { text = "Its package size" },
+  { text = "Its input impedance" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a true contrast between superheterodyne and zero-IF receivers?"
+explanation = "Superhet uses an IF (image problem, bulky filters); zero-IF mixes to baseband (DC offset, flicker, I/Q imbalance) but integrates well."
+options = [
+  { text = "Zero-IF needs a bulky image filter; superhet does not" },
+  { text = "Superhet uses a non-zero IF and faces the image; zero-IF goes to baseband but faces DC offset and flicker noise", correct = true },
+  { text = "Both place the signal at the same IF" },
+  { text = "Superhet cannot be built with mixers" },
+]

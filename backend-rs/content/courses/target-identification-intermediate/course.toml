@@ -1,0 +1,314 @@
+title = "Computational Target Identification — Intermediate"
+description = "The quantitative core of computational target identification: rigorous differential-expression statistics, network-based prioritisation, human genetics evidence (GWAS, eQTL, colocalisation, Mendelian randomization), druggability and pocket assessment, and how disparate evidence is combined into a target-disease association score. Built with worked equations, interactive plots and analysis-pipeline diagrams."
+level = "Intermediate"
+
+[[lessons]]
+title = "Differential expression done rigorously"
+type = "text"
+duration = "12 min"
+body = "00-differential-expression-done-rigorously.md"
+
+[[lessons]]
+title = "Quiz: Differential expression done rigorously"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which distribution do DESeq2 and edgeR use to model RNA-seq counts?"
+explanation = "Counts are over-dispersed, so a negative binomial with a gene-specific dispersion is used."
+options = [
+  { text = "The negative binomial distribution", correct = true },
+  { text = "The standard normal distribution" },
+  { text = "The uniform distribution" },
+  { text = "The exponential distribution" },
+]
+
+[[lessons.quiz]]
+prompt = "What does empirical Bayes shrinkage in limma improve?"
+explanation = "Moderated variances stabilise small-sample tests and improve power."
+options = [
+  { text = "Variance estimates by borrowing information across genes, raising power", correct = true },
+  { text = "The sequencing read length" },
+  { text = "The number of samples collected" },
+  { text = "The gene's chromosomal position" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Benjamini-Hochberg procedure control?"
+explanation = "BH controls the expected proportion of false positives among discoveries."
+options = [
+  { text = "The false discovery rate among the called genes", correct = true },
+  { text = "The total RNA yield" },
+  { text = "The fold-change magnitude" },
+  { text = "The number of genes in the genome" },
+]
+
+[[lessons]]
+title = "Network-based target prioritisation"
+type = "text"
+duration = "12 min"
+body = "02-network-based-target-prioritisation.md"
+
+[[lessons]]
+title = "Quiz: Network-based target prioritisation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does betweenness centrality measure?"
+explanation = "Betweenness captures a node's role as a bridge in the network."
+options = [
+  { text = "How often a node lies on shortest paths between other nodes", correct = true },
+  { text = "The molecular weight of a protein" },
+  { text = "The number of samples in a study" },
+  { text = "The GC content of a gene" },
+]
+
+[[lessons.quiz]]
+prompt = "What does random walk with restart accomplish in prioritisation?"
+explanation = "RWR implements guilt-by-association via network proximity to seeds."
+options = [
+  { text = "It diffuses signal from disease seed genes to score nearby candidates", correct = true },
+  { text = "It sequences the genome faster" },
+  { text = "It removes all hubs from the graph" },
+  { text = "It computes fold-changes" },
+]
+
+[[lessons.quiz]]
+prompt = "A scale-free network's degree distribution follows what form?"
+explanation = "Power-law degree distributions produce a small number of highly connected hubs."
+options = [
+  { text = "A power law, P(k) ~ k^-gamma, with a few high-degree hubs", correct = true },
+  { text = "A flat uniform distribution" },
+  { text = "A perfectly normal bell curve" },
+  { text = "A single fixed degree for all nodes" },
+]
+
+[[lessons]]
+title = "Genetic evidence: GWAS and eQTL"
+type = "text"
+duration = "12 min"
+body = "04-genetic-evidence-gwas-and-eqtl.md"
+
+[[lessons]]
+title = "Quiz: Genetic evidence: GWAS and eQTL"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is genetic evidence so valuable for target identification?"
+explanation = "Genetically supported targets succeed about twice as often in the clinic."
+options = [
+  { text = "It supports causality and roughly doubles clinical success rates", correct = true },
+  { text = "It is the cheapest assay available" },
+  { text = "It eliminates the need for any validation" },
+  { text = "It measures protein structure directly" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem do eQTLs help solve for GWAS hits?"
+explanation = "eQTLs link expression-altering variants to the responsible gene."
+options = [
+  { text = "Mapping mostly non-coding signals to the gene they regulate", correct = true },
+  { text = "Increasing sequencing depth" },
+  { text = "Removing the need for replication" },
+  { text = "Folding the implicated protein" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the conventional genome-wide significance threshold for GWAS?"
+explanation = "The stringent 5e-8 threshold accounts for the multiple-testing burden across the genome."
+options = [
+  { text = "p < 5e-8", correct = true },
+  { text = "p < 0.05" },
+  { text = "p < 0.5" },
+  { text = "p < 1" },
+]
+
+[[lessons]]
+title = "Colocalisation and Mendelian randomization"
+type = "text"
+duration = "12 min"
+body = "06-colocalisation-and-mendelian-randomization.md"
+
+[[lessons]]
+title = "Quiz: Colocalisation and Mendelian randomization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does colocalisation assess?"
+explanation = "Coloc gives the posterior probability of a shared causal variant."
+options = [
+  { text = "Whether a trait and a gene's expression share the same causal variant", correct = true },
+  { text = "The temperature of the assay" },
+  { text = "The molecular weight of the protein" },
+  { text = "The number of cells sequenced" },
+]
+
+[[lessons.quiz]]
+prompt = "In Mendelian randomization, genetic variants serve as what?"
+explanation = "Randomised-at-conception alleles act as instruments for the exposure."
+options = [
+  { text = "Instrumental variables mimicking a randomized trial", correct = true },
+  { text = "Confounders to be removed" },
+  { text = "The disease outcome itself" },
+  { text = "Laboratory controls" },
+]
+
+[[lessons.quiz]]
+prompt = "What threat to validity does MR-Egger test for?"
+explanation = "Pleiotropy violates the MR assumptions; MR-Egger detects and adjusts for it."
+options = [
+  { text = "Pleiotropy, where an instrument affects the outcome bypassing the exposure", correct = true },
+  { text = "Low sequencing depth" },
+  { text = "Protein misfolding" },
+  { text = "Sample contamination" },
+]
+
+[[lessons]]
+title = "Druggability and pocket assessment"
+type = "text"
+duration = "11 min"
+body = "08-druggability-and-pocket-assessment.md"
+
+[[lessons]]
+title = "Quiz: Druggability and pocket assessment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a small-molecule druggability assessment chiefly look for?"
+explanation = "Pocket geometry and chemistry determine small-molecule tractability."
+options = [
+  { text = "A suitable binding pocket of adequate volume, depth and hydrophobicity", correct = true },
+  { text = "A high molecular weight" },
+  { text = "A long mRNA transcript" },
+  { text = "A high GC content" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tools detect and score binding pockets from structure?"
+explanation = "These cavity-detection tools quantify pocket descriptors for druggability."
+options = [
+  { text = "fpocket, SiteMap and DoGSiteScorer", correct = true },
+  { text = "BLAST and Bowtie" },
+  { text = "DESeq2 and edgeR" },
+  { text = "limma and voom" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are flat protein-protein interfaces often called undruggable?"
+explanation = "Shallow, polar, flat surfaces resist classical small-molecule binding."
+options = [
+  { text = "They lack deep, enclosed pockets for conventional small molecules", correct = true },
+  { text = "They have too many deep pockets" },
+  { text = "They cannot be crystallised at all" },
+  { text = "They are never disease-relevant" },
+]
+
+[[lessons]]
+title = "Aggregating evidence into a target score"
+type = "text"
+duration = "11 min"
+body = "10-aggregating-evidence-into-a-target-score.md"
+
+[[lessons]]
+title = "Quiz: Aggregating evidence into a target score"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Open Targets platform produce?"
+explanation = "It harmonises and aggregates evidence into an overall association score."
+options = [
+  { text = "A target-disease association score combining many data types", correct = true },
+  { text = "A single GWAS p-value" },
+  { text = "A protein crystal structure" },
+  { text = "A cell-culture protocol" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a harmonic-sum aggregation used across evidence?"
+explanation = "The harmonic sum weights the top-ranked scores most but credits multiple strands."
+options = [
+  { text = "It is dominated by the strongest evidence while still rewarding corroboration", correct = true },
+  { text = "It ignores all but the weakest evidence" },
+  { text = "It only counts the number of genes" },
+  { text = "It requires no scoring at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the practical effect of diminishing returns in evidence aggregation?"
+explanation = "Concave aggregation rewards independent corroboration over redundant weak signals."
+options = [
+  { text = "Single-source claims are penalised; convergent orthogonal support is rewarded", correct = true },
+  { text = "More weak evidence always wins" },
+  { text = "Evidence is ignored entirely" },
+  { text = "The score becomes negative" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which method models RNA-seq counts with a gene-specific dispersion?"
+explanation = "Over-dispersed counts require a negative binomial with estimated dispersion."
+options = [
+  { text = "DESeq2 / edgeR with the negative binomial", correct = true },
+  { text = "A simple t-test on raw counts" },
+  { text = "A Fourier transform" },
+  { text = "Principal component analysis only" },
+]
+
+[[lessons.quiz]]
+prompt = "Random walk with restart on a PPI network implements which principle?"
+explanation = "RWR scores candidates by network proximity to known disease genes."
+options = [
+  { text = "Guilt by association via proximity to disease seed genes", correct = true },
+  { text = "Random sequencing of reads" },
+  { text = "Crystallographic phasing" },
+  { text = "Codon optimisation" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does genetic support strengthen a target hypothesis?"
+explanation = "Genetics is the strongest non-experimental causal signal."
+options = [
+  { text = "It provides causal evidence and predicts higher clinical success", correct = true },
+  { text = "It lowers the cost of sequencing" },
+  { text = "It guarantees a deep binding pocket" },
+  { text = "It removes the need for any model" },
+]
+
+[[lessons.quiz]]
+prompt = "Mendelian randomization estimates what?"
+explanation = "Using genetic instruments, MR infers the causal exposure-outcome effect."
+options = [
+  { text = "The causal effect of a target's activity on disease risk", correct = true },
+  { text = "The crystal structure of the target" },
+  { text = "The sequencing error rate" },
+  { text = "The melting temperature of DNA" },
+]
+
+[[lessons.quiz]]
+prompt = "Which signal indicates a small-molecule-druggable target?"
+explanation = "Pocket geometry and chemistry drive small-molecule tractability."
+options = [
+  { text = "A deep, enclosed, suitably hydrophobic binding pocket", correct = true },
+  { text = "A flat, polar protein surface" },
+  { text = "A very long mRNA" },
+  { text = "A high chromosomal copy number" },
+]
+
+[[lessons.quiz]]
+prompt = "How should disparate lines of target evidence be combined?"
+explanation = "Platforms aggregate harmonised evidence so convergent strands raise confidence."
+options = [
+  { text = "Harmonised per data type then aggregated, rewarding orthogonal support", correct = true },
+  { text = "By keeping only the single weakest source" },
+  { text = "By averaging without any harmonisation" },
+  { text = "By ignoring genetics entirely" },
+]

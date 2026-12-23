@@ -1,0 +1,467 @@
+title = "React — Basics"
+description = "Build user interfaces with React from zero: components, JSX, props, state, events, controlled forms, lists, effects and data fetching - explained directly, with small realistic examples (a profile card, a counter, a todo list) and a diagram in every lesson."
+level = "Beginner"
+
+[[lessons]]
+title = "Welcome — how this course works"
+type = "text"
+duration = "4 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome — how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What style of React does this course teach?"
+explanation = "All examples use function components and hooks - the way React has been written since hooks arrived, and the only style new code should use."
+options = [
+  { text = "Class components with lifecycle methods" },
+  { text = "Modern function components with hooks", correct = true },
+  { text = "Server-side templates rendered by PHP" },
+  { text = "jQuery-style direct DOM manipulation" },
+]
+
+[[lessons.quiz]]
+prompt = "What prior knowledge does the course assume?"
+explanation = "React builds directly on the web platform: you write JavaScript that produces HTML-like markup, so the basics of all three are the prerequisite."
+options = [
+  { text = "None at all - it teaches programming from zero" },
+  { text = "Deep TypeScript and build-tooling experience" },
+  { text = "Basic HTML, CSS and JavaScript", correct = true },
+  { text = "A previous UI framework such as Angular" },
+]
+
+[[lessons]]
+title = "What is React and why does it exist?"
+type = "text"
+duration = "8 min"
+body = "02-what-is-react-and-why-does-it-exist.md"
+
+[[lessons]]
+title = "Quiz: What is React and why does it exist?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does 'declarative UI' mean in React?"
+explanation = "React inverts the old model: instead of imperative DOM edits you return the desired markup, and React reconciles the real DOM to match it."
+options = [
+  { text = "You describe what the UI should look like for given data, and React applies the DOM changes", correct = true },
+  { text = "You write step-by-step DOM update instructions" },
+  { text = "The UI is declared in XML configuration files" },
+  { text = "Every component must declare its CSS inline" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is the correct direction of React's data flow loop?"
+explanation = "It is a one-way loop: data drives the render, the render produces the UI, and user events feed back into the data."
+options = [
+  { text = "UI changes state directly, state edits the DOM" },
+  { text = "State change -> render -> UI -> user event -> state change", correct = true },
+  { text = "Events edit the DOM, the DOM updates the state" },
+  { text = "Render happens once; afterwards only the DOM changes" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the three concepts the lesson says carry all of React?"
+explanation = "Components are the building blocks, props are their inputs, and state is the data that changes over time."
+options = [
+  { text = "Routers, reducers and middlewares" },
+  { text = "Templates, controllers and services" },
+  { text = "Components, props and state", correct = true },
+  { text = "Classes, mixins and decorators" },
+]
+
+[[lessons]]
+title = "JSX — markup inside JavaScript"
+type = "text"
+duration = "9 min"
+body = "04-jsx-markup-inside-javascript.md"
+
+[[lessons]]
+title = "Quiz: JSX — markup inside JavaScript"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What do curly braces { } do inside JSX?"
+explanation = "Braces evaluate a JavaScript expression - a variable, a ternary, a function call - and place its result in the markup."
+options = [
+  { text = "Define a CSS block scoped to the component" },
+  { text = "Embed any JavaScript expression into the markup", correct = true },
+  { text = "Mark a section as HTML comments" },
+  { text = "Create a new component automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is it className instead of class in JSX?"
+explanation = "JSX compiles to JavaScript, where class already means something else - so the DOM property name className is used."
+options = [
+  { text = "It is a typo React kept for compatibility" },
+  { text = "className applies CSS faster than class" },
+  { text = "JSX only accepts camelCase words" },
+  { text = "JSX attributes are JavaScript property names, and class is a reserved word in JavaScript", correct = true },
+]
+
+[[lessons.quiz]]
+prompt = "A component needs to return two sibling elements without adding an extra wrapper div. What do you use?"
+explanation = "A return has one root element; fragments group siblings without rendering any extra DOM node."
+options = [
+  { text = "A fragment: <>...</>", correct = true },
+  { text = "Two separate return statements" },
+  { text = "A semicolon between the elements" },
+  { text = "It is impossible - JSX requires a div wrapper" },
+]
+
+[[lessons]]
+title = "Components and props"
+type = "text"
+duration = "9 min"
+body = "06-components-and-props.md"
+
+[[lessons]]
+title = "Quiz: Components and props"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What makes a JavaScript function a React component?"
+explanation = "That is the whole contract: a capitalized function returning markup. The capital letter is how JSX tells components from HTML tags."
+options = [
+  { text = "It must extend the React.Component class" },
+  { text = "It must be registered in a components.json file" },
+  { text = "It starts with a capital letter and returns JSX", correct = true },
+  { text = "It must live in a file ending in .component.js" },
+]
+
+[[lessons.quiz]]
+prompt = "A child component wants to change a prop it received. What is the correct React answer?"
+explanation = "One-way data flow: children read props, parents own changes. Data that changes over time belongs in state."
+options = [
+  { text = "Assign to it: props.label = 'new value'" },
+  { text = "It cannot - props are read-only; changing data is the parent's job via state", correct = true },
+  { text = "Call props.update() with the new value" },
+  { text = "Clone the props object and mutate the clone into the DOM" },
+]
+
+[[lessons.quiz]]
+prompt = "What is props.children?"
+explanation = "Nesting content inside <Card>...</Card> delivers it to Card as the children prop - the basis of wrapper components."
+options = [
+  { text = "A list of every component in the app" },
+  { text = "The component's internal state" },
+  { text = "An array of the component's CSS child selectors" },
+  { text = "Whatever the parent nested between the component's opening and closing tags", correct = true },
+]
+
+[[lessons]]
+title = "State — making it interactive with useState"
+type = "text"
+duration = "10 min"
+body = "08-state-making-it-interactive-with-usestate.md"
+
+[[lessons]]
+title = "Quiz: State — making it interactive with useState"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does useState(0) return?"
+explanation = "const [count, setCount] = useState(0) - array destructuring of the value/setter pair is the idiom."
+options = [
+  { text = "The number 0 only" },
+  { text = "A pair: the current value and a setter function", correct = true },
+  { text = "An object with .get() and .set() methods" },
+  { text = "A promise that resolves to the state" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does count = count + 1 fail to update the UI?"
+explanation = "Renders are driven by setter calls. Without setCount, React has no idea anything changed."
+options = [
+  { text = "Numbers are immutable in JavaScript" },
+  { text = "The variable is a const and throws at compile time" },
+  { text = "React only re-renders when the setter is called - a plain assignment is invisible to it", correct = true },
+  { text = "It works, but only in development mode" },
+]
+
+[[lessons.quiz]]
+prompt = "You have const [items, setItems] = useState([]). What is the correct way to add an element?"
+explanation = "State updates are replacements: build a new array with spread and pass it to the setter. Mutating the existing array skips the re-render."
+options = [
+  { text = "items.push(newItem)" },
+  { text = "setItems(items.push(newItem))" },
+  { text = "setItems([...items, newItem])", correct = true },
+  { text = "items = items.concat(newItem)" },
+]
+
+[[lessons]]
+title = "Events and controlled forms"
+type = "text"
+duration = "10 min"
+body = "10-events-and-controlled-forms.md"
+
+[[lessons]]
+title = "Quiz: Events and controlled forms"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is wrong with <button onClick={save()}>?"
+explanation = "The braces evaluate the expression at render time, so save() executes right away. onClick={save} or onClick={() => save()} is correct."
+options = [
+  { text = "onClick must be written onclick in JSX" },
+  { text = "save() runs immediately during render instead of on click - pass the function itself or an arrow", correct = true },
+  { text = "Buttons cannot receive onClick in React" },
+  { text = "Nothing - that is the recommended form" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes an input 'controlled'?"
+explanation = "value={email} plus onChange={...setEmail...} makes state the single source of truth for what the input shows."
+options = [
+  { text = "It has the disabled attribute managed by CSS" },
+  { text = "It is inside a <form> element" },
+  { text = "It validates itself with the required attribute" },
+  { text = "Its value comes from state and onChange writes every keystroke back to that state", correct = true },
+]
+
+[[lessons.quiz]]
+prompt = "Why call event.preventDefault() in a form's onSubmit handler?"
+explanation = "Browsers submit forms with a page navigation by default; a React app handles the data itself, so it cancels that."
+options = [
+  { text = "To stop the browser's default full-page reload on submit", correct = true },
+  { text = "To prevent React from re-rendering" },
+  { text = "To disable the submit button permanently" },
+  { text = "To clear all state in the component" },
+]
+
+[[lessons]]
+title = "Rendering lists and conditions"
+type = "text"
+duration = "9 min"
+body = "12-rendering-lists-and-conditions.md"
+
+[[lessons]]
+title = "Quiz: Rendering lists and conditions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does each element in a rendered list need a key prop?"
+explanation = "Keys are identities. Without stable keys, React matches items by position and per-row state can stick to the wrong row."
+options = [
+  { text = "Keys are required for CSS styling of list items" },
+  { text = "React uses keys to identify items across renders so reorders and inserts update the right rows", correct = true },
+  { text = "Keys make the list render faster on the first paint only" },
+  { text = "The browser requires keys on <li> elements" },
+]
+
+[[lessons.quiz]]
+prompt = "When is key={index} a problem?"
+explanation = "Index keys are acceptable for static lists, but any mutation of order breaks the identity mapping - use the data's own id."
+options = [
+  { text = "Always - React throws an error for numeric keys" },
+  { text = "Never - index is the recommended key" },
+  { text = "When the list can be reordered, filtered or have items inserted, because indexes shift identity", correct = true },
+  { text = "Only in production builds" },
+]
+
+[[lessons.quiz]]
+prompt = "What can go wrong with {items.length && <List />}?"
+explanation = "JavaScript's && returns the left value when falsy - and 0 is renderable. Write items.length > 0 && ... instead."
+options = [
+  { text = "It renders the number 0 when the array is empty", correct = true },
+  { text = "It crashes when items is undefined only in dev mode" },
+  { text = "&& is not allowed inside JSX braces" },
+  { text = "It renders the list twice" },
+]
+
+[[lessons]]
+title = "useEffect and fetching data"
+type = "text"
+duration = "10 min"
+body = "14-useeffect-and-fetching-data.md"
+
+[[lessons]]
+title = "Quiz: useEffect and fetching data"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When does an effect with dependency array [] run?"
+explanation = "An empty array means no dependency can change, so the effect runs once after mount - the classic place for an initial fetch."
+options = [
+  { text = "Before every render" },
+  { text = "Once, after the component's first render", correct = true },
+  { text = "Only when the component unmounts" },
+  { text = "Every time any state in the app changes" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the function returned from an effect for?"
+explanation = "Effects that start something must be able to stop it; the returned cleanup is where that happens."
+options = [
+  { text = "It renders a fallback UI while loading" },
+  { text = "It is called immediately to validate the effect" },
+  { text = "Cleanup - it runs before the effect re-runs and on unmount, to cancel timers, requests and subscriptions", correct = true },
+  { text = "It memoizes the effect's result" },
+]
+
+[[lessons.quiz]]
+prompt = "An effect with no dependency array calls setCount(count + 1). What happens?"
+explanation = "No dependency array means run after every render - and the setter causes the next render. Constrain effects with dependencies."
+options = [
+  { text = "React batches it into a single update" },
+  { text = "Nothing - effects cannot call setters" },
+  { text = "The count updates once and stops" },
+  { text = "An infinite loop: every render triggers the effect, which triggers another render", correct = true },
+]
+
+[[lessons]]
+title = "Composition — lifting state up"
+type = "text"
+duration = "10 min"
+body = "16-composition-lifting-state-up.md"
+
+[[lessons]]
+title = "Quiz: Composition — lifting state up"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Two sibling components need to share the same changing data. Where does the state go?"
+explanation = "Lifting state up: one owner, one source of truth, both siblings receive it as props."
+options = [
+  { text = "Duplicated in both components, kept in sync manually" },
+  { text = "In the closest common parent, passed down as props", correct = true },
+  { text = "In a global variable outside React" },
+  { text = "In the browser's localStorage" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a child like TodoInput change the todos it does not own?"
+explanation = "Data down, events up: the parent passes a function, the child calls it, the owner performs the state update."
+options = [
+  { text = "It mutates the todos prop directly" },
+  { text = "It re-renders the parent with new props" },
+  { text = "It calls a callback prop (onAdd) so the owner updates its own state", correct = true },
+  { text = "It dispatches a DOM event that React intercepts" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the remaining count computed with filter() during render instead of stored in its own useState?"
+explanation = "If it can be calculated from state you already have, calculate it - fewer states, fewer sync bugs."
+options = [
+  { text = "Derived data is computed from existing state - storing it separately creates two sources of truth to keep in sync", correct = true },
+  { text = "useState cannot hold numbers" },
+  { text = "filter() is faster than reading state" },
+  { text = "Storing it would require a second component" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What is the core promise of React's declarative model?"
+explanation = "Change the data, and the page follows - React reconciles the DOM to match what you declared."
+options = [
+  { text = "The DOM is never updated after the first render" },
+  { text = "You describe the UI for a given state and React keeps the real DOM in sync when state changes", correct = true },
+  { text = "All rendering happens on the server" },
+  { text = "CSS is generated automatically from the markup" },
+]
+
+[[lessons.quiz]]
+prompt = "Which JSX snippet is valid?"
+explanation = "className instead of class, braces for expressions, and every tag self-closes."
+options = [
+  { text = "<img class=\"pic\" src=url>" },
+  { text = "<img className=\"pic\" src={url} />", correct = true },
+  { text = "<img className=\"pic\" src={url}>" },
+  { text = "<image class={pic} src='{url}' />" },
+]
+
+[[lessons.quiz]]
+prompt = "A component receives { title } as a prop and needs it to change when the user clicks. What is the React-correct design?"
+explanation = "Props are read-only; changing data is the state owner's job - data down, events up."
+options = [
+  { text = "Reassign: title = newTitle inside the click handler" },
+  { text = "Store a copy in a global and edit that" },
+  { text = "The owner of title keeps it in state and passes a callback the child calls on click", correct = true },
+  { text = "Use document.querySelector to update the heading" },
+]
+
+[[lessons.quiz]]
+prompt = "setCount(count + 1) is called three times in one click handler. What guarantees all three increments apply?"
+explanation = "The function form receives the latest value, so queued updates compose instead of all reading the same stale count."
+options = [
+  { text = "Calling the setter with the function form: setCount(p => p + 1)", correct = true },
+  { text = "Adding await before each call" },
+  { text = "Calling setCount(count + 3) is the only possible fix" },
+  { text = "Wrapping the handler in useEffect" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must state arrays be replaced (spread) instead of mutated (push)?"
+explanation = "New data means new object/array identity. Same reference reads as no change."
+options = [
+  { text = "push is deprecated in modern JavaScript" },
+  { text = "Spread is faster than push" },
+  { text = "React detects changes by comparing references - a mutated array is the same reference, so no re-render happens", correct = true },
+  { text = "Mutation is fine; both work identically" },
+]
+
+[[lessons.quiz]]
+prompt = "In a controlled input, what is the single source of truth for what the field displays?"
+explanation = "value={state} + onChange={setState} - the state is the form; the input just renders it."
+options = [
+  { text = "The DOM element's internal value" },
+  { text = "The component's state, bound via value and onChange", correct = true },
+  { text = "The browser's autofill store" },
+  { text = "The form's action attribute" },
+]
+
+[[lessons.quiz]]
+prompt = "Which key choice is safest for a reorderable todo list?"
+explanation = "Stable, data-owned ids preserve item identity across reorders; random keys remount every row and index keys shift identity."
+options = [
+  { text = "key={Math.random()}" },
+  { text = "key={index}" },
+  { text = "key={todo.id}", correct = true },
+  { text = "No key - React infers identity" },
+]
+
+[[lessons.quiz]]
+prompt = "You need to load data from an API when the component first appears. Where does the fetch go?"
+explanation = "Render must stay pure; side effects like fetching run in useEffect - [] scopes it to after the first render."
+options = [
+  { text = "Directly in the component body, before the return" },
+  { text = "Inside useEffect with an empty dependency array", correct = true },
+  { text = "Inside the onClick of the root element" },
+  { text = "In a setTimeout at module load" },
+]
+
+[[lessons.quiz]]
+prompt = "What runs when a component using useEffect unmounts?"
+explanation = "Cleanup runs on unmount (and before each re-run) - cancelling subscriptions, timers and in-flight requests."
+options = [
+  { text = "The effect body runs one final time" },
+  { text = "Nothing - unmount is not observable" },
+  { text = "The component's initial state is restored" },
+  { text = "The effect's returned cleanup function", correct = true },
+]
+
+[[lessons.quiz]]
+prompt = "The remaining-items counter in the todo app is derived with filter().length instead of stored in useState because…"
+explanation = "Compute what you can, store only what you must - the fewer states, the fewer sync bugs."
+options = [
+  { text = "numbers cannot be stored in state" },
+  { text = "storing derivable data creates a second source of truth that can drift out of sync", correct = true },
+  { text = "filter() memoizes automatically" },
+  { text = "useState is limited to five per component" },
+]

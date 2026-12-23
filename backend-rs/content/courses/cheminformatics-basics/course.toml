@@ -1,0 +1,273 @@
+title = "Cheminformatics — Basics"
+description = "What cheminformatics is and how molecules become data: atoms and bonds as a graph, line notations such as SMILES and InChI, the importance of canonicalisation, hydrogen handling and valence, and the file formats and databases that hold chemical structures. Built on real chemical detail with interactive plots and pipeline diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "What is cheminformatics and why it exists"
+type = "text"
+duration = "10 min"
+body = "00-what-is-cheminformatics-and-why-it-exists.md"
+
+[[lessons]]
+title = "Quiz: What is cheminformatics and why it exists"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Cheminformatics is best described as the science of what?"
+explanation = "It applies computation and statistics to chemical structures and data."
+options = [
+  { text = "Representing, storing, searching and analysing chemical information with computers", correct = true },
+  { text = "Synthesising new reagents in a wet lab" },
+  { text = "Designing laboratory glassware" },
+  { text = "Manufacturing pharmaceutical tablets" },
+]
+
+[[lessons.quiz]]
+prompt = "Which databases are major public sources of chemical structures?"
+explanation = "PubChem and ChEMBL hold tens of millions of compounds with measured data."
+options = [
+  { text = "PubChem and ChEMBL", correct = true },
+  { text = "GenBank and UniProt" },
+  { text = "IMDb and Wikipedia" },
+  { text = "PDB and only PDB" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is computational triage essential in chemistry?"
+explanation = "Estimated drug-like space is ~10^60 molecules, so we must choose computationally."
+options = [
+  { text = "Drug-like chemical space is far larger than what can be synthesised and tested", correct = true },
+  { text = "Computers can perform chemical reactions directly" },
+  { text = "Lab instruments stopped working" },
+  { text = "There are too few known molecules to study" },
+]
+
+[[lessons]]
+title = "Molecules as graphs: atoms, bonds and valence"
+type = "text"
+duration = "11 min"
+body = "02-molecules-as-graphs-atoms-bonds-and-valence.md"
+
+[[lessons]]
+title = "Quiz: Molecules as graphs: atoms, bonds and valence"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the molecular-graph abstraction, what are atoms and bonds?"
+explanation = "A molecule is modelled as a graph: atoms = nodes, bonds = edges."
+options = [
+  { text = "Atoms are vertices (nodes) and bonds are edges", correct = true },
+  { text = "Atoms are edges and bonds are vertices" },
+  { text = "Both are edges" },
+  { text = "Both are 3D coordinates only" },
+]
+
+[[lessons.quiz]]
+prompt = "How many bonds does a neutral carbon atom typically form?"
+explanation = "Neutral carbon has a valence of four."
+options = [
+  { text = "Four", correct = true },
+  { text = "One" },
+  { text = "Two" },
+  { text = "Six" },
+]
+
+[[lessons.quiz]]
+prompt = "Substructure search is an instance of which graph problem?"
+explanation = "Finding a pattern inside a molecule is subgraph isomorphism."
+options = [
+  { text = "Subgraph isomorphism", correct = true },
+  { text = "Shortest path" },
+  { text = "Minimum spanning tree" },
+  { text = "Topological sort" },
+]
+
+[[lessons]]
+title = "SMILES: writing molecules as text"
+type = "text"
+duration = "12 min"
+body = "04-smiles-writing-molecules-as-text.md"
+
+[[lessons]]
+title = "Quiz: SMILES: writing molecules as text"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does SMILES encode?"
+explanation = "SMILES walks the graph and writes atoms and bonds as text."
+options = [
+  { text = "A molecular graph as a compact ASCII string", correct = true },
+  { text = "A 3D protein fold" },
+  { text = "A reaction rate constant" },
+  { text = "A spectroscopy trace" },
+]
+
+[[lessons.quiz]]
+prompt = "In SMILES, how is a benzene ring commonly written?"
+explanation = "Lowercase letters denote aromatic atoms; matching ring digits close the ring."
+options = [
+  { text = "c1ccccc1", correct = true },
+  { text = "C-C-C-C-C-C" },
+  { text = "[Bz]" },
+  { text = "O=C=O" },
+]
+
+[[lessons.quiz]]
+prompt = "A key limitation of raw SMILES strings is that they are:"
+explanation = "Ethanol is both CCO and OCC, so canonicalisation is needed to compare."
+options = [
+  { text = "Non-unique: one molecule has many valid strings", correct = true },
+  { text = "Always exactly one per molecule" },
+  { text = "Unable to represent rings" },
+  { text = "Binary, not text" },
+]
+
+[[lessons]]
+title = "Canonicalisation and structure validation"
+type = "text"
+duration = "11 min"
+body = "06-canonicalisation-and-structure-validation.md"
+
+[[lessons]]
+title = "Quiz: Canonicalisation and structure validation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What problem does canonicalisation solve?"
+explanation = "Canonical ordering yields a single canonical SMILES so duplicates can be found."
+options = [
+  { text = "It produces one deterministic SMILES per molecule for comparison", correct = true },
+  { text = "It computes binding energies" },
+  { text = "It draws 3D structures" },
+  { text = "It measures reaction yields" },
+]
+
+[[lessons.quiz]]
+prompt = "Which classic algorithm underlies canonical atom ranking?"
+explanation = "Morgan-style iterative refinement of atom invariants gives a canonical order."
+options = [
+  { text = "The Morgan algorithm", correct = true },
+  { text = "Dijkstra's algorithm" },
+  { text = "Newton-Raphson" },
+  { text = "Gaussian elimination" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an InChIKey used for?"
+explanation = "The InChIKey is a hashed, searchable key for exact-match retrieval."
+options = [
+  { text = "A fixed-length hash for exact-structure lookup", correct = true },
+  { text = "Measuring lipophilicity" },
+  { text = "Encoding 3D coordinates" },
+  { text = "Storing reaction mechanisms" },
+]
+
+[[lessons]]
+title = "Chemical file formats and databases"
+type = "text"
+duration = "10 min"
+body = "08-chemical-file-formats-and-databases.md"
+
+[[lessons]]
+title = "Quiz: Chemical file formats and databases"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an SDF file typically contain?"
+explanation = "SDF concatenates Molfiles with associated data, ideal for screening libraries."
+options = [
+  { text = "Many molecules plus tagged property fields", correct = true },
+  { text = "Only a single protein sequence" },
+  { text = "Raw spectrometer voltages" },
+  { text = "Compiled program code" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a recommended ingest practice for chemical databases?"
+explanation = "Canonicalising on ingest enables deduplication and exact lookup."
+options = [
+  { text = "Convert structures to a canonical form and store the InChIKey", correct = true },
+  { text = "Keep every random SMILES string as-is" },
+  { text = "Discard all identifiers" },
+  { text = "Store only the molecular weight" },
+]
+
+[[lessons.quiz]]
+prompt = "ChEMBL is best known for holding what?"
+explanation = "ChEMBL curates bioactive compounds and their activity data."
+options = [
+  { text = "Bioactive molecules with measured potencies", correct = true },
+  { text = "Only protein crystal structures" },
+  { text = "Genome sequences" },
+  { text = "Weather records" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The dominant abstraction for a molecule in cheminformatics is:"
+explanation = "Molecules are modelled as graphs."
+options = [
+  { text = "A graph of atoms (nodes) and bonds (edges)", correct = true },
+  { text = "A single floating-point number" },
+  { text = "A bitmap image" },
+  { text = "A sound waveform" },
+]
+
+[[lessons.quiz]]
+prompt = "Which SMILES string represents acetic acid?"
+explanation = "CC(=O)O is acetic acid; CCO is ethanol."
+options = [
+  { text = "CC(=O)O", correct = true },
+  { text = "CCO" },
+  { text = "O=C=O" },
+  { text = "c1ccccc1" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must SMILES be canonicalised before string comparison?"
+explanation = "Non-uniqueness means raw strings cannot be compared directly."
+options = [
+  { text = "Because one molecule can be written as many different valid SMILES", correct = true },
+  { text = "Because SMILES cannot store rings" },
+  { text = "Because SMILES is a binary format" },
+  { text = "Because canonical SMILES is shorter to type" },
+]
+
+[[lessons.quiz]]
+prompt = "Sanitisation of a structure includes perceiving aromaticity using which rule?"
+explanation = "Aromaticity perception checks Huckel's 4n+2 condition."
+options = [
+  { text = "Huckel's 4n+2 rule", correct = true },
+  { text = "The octet rule only" },
+  { text = "Hund's rule" },
+  { text = "The Pauli exclusion principle" },
+]
+
+[[lessons.quiz]]
+prompt = "Which format is best for shipping a screening library with per-molecule data?"
+explanation = "SDF carries many structures plus tagged property fields."
+options = [
+  { text = "SDF", correct = true },
+  { text = "Plain CSV of names only" },
+  { text = "A single PDB file" },
+  { text = "A JPEG image" },
+]
+
+[[lessons.quiz]]
+prompt = "Searching a database for a substructure corresponds to which problem?"
+explanation = "Substructure search is subgraph isomorphism on molecular graphs."
+options = [
+  { text = "Subgraph isomorphism", correct = true },
+  { text = "Sorting" },
+  { text = "Linear regression" },
+  { text = "Fourier transform" },
+]

@@ -1,0 +1,467 @@
+title = "Engineering Geology"
+description = "The geological basis of civil engineering: rocks and soils, groundwater, geological hazards, and how site investigation informs foundations, tunnels and dams. Every lesson pairs a direct explanation with a real classification, formula or field method and a diagram, grounded in standards such as USCS, RQD and Eurocode 7."
+level = "Beginner"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does engineering geology matter for civil engineering?"
+explanation = "The ground carries every structure; reading it correctly is the foundation of safe design."
+options = [
+  { text = "It only matters for mining, not construction" },
+  { text = "Every structure ultimately rests on the ground, so its geology governs whether foundations, tunnels and dams are safe", correct = true },
+  { text = "It is only about identifying pretty crystals" },
+  { text = "It replaces the need for structural design" },
+]
+
+[[lessons.quiz]]
+prompt = "How is each lesson in this course structured?"
+explanation = "Explain one idea, show a real example, draw it, then check understanding with a quiz."
+options = [
+  { text = "A long theory dump with no examples" },
+  { text = "A direct explanation with a concrete example and a diagram, followed by a short quiz", correct = true },
+  { text = "Only multiple-choice questions" },
+  { text = "Video lectures with no text" },
+]
+
+[[lessons]]
+title = "Minerals and rocks"
+type = "text"
+duration = "10 min"
+body = "02-minerals-and-rocks.md"
+
+[[lessons]]
+title = "Quiz: Minerals and rocks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do the three rock families form?"
+explanation = "The rock cycle: melt to igneous, weather and cement to sedimentary, cook under pressure to metamorphic."
+options = [
+  { text = "All three crystallize from magma" },
+  { text = "Igneous from cooling magma, sedimentary from deposition and cementation, metamorphic from heat and pressure on existing rock", correct = true },
+  { text = "They are defined only by their color" },
+  { text = "Sedimentary rocks form by melting" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a coarse-grained granite tend to be stronger than a fine-grained volcanic ash?"
+explanation = "Slow intrusive cooling gives coarse, interlocking crystals - a durable, high-strength fabric."
+options = [
+  { text = "It is a different color" },
+  { text = "It cooled slowly underground, forming large interlocking crystals that bind the rock tightly", correct = true },
+  { text = "It contains more water" },
+  { text = "It is always younger" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Unconfined Compressive Strength (UCS) describe?"
+explanation = "UCS in MPa is the standard intact-strength measure - fresh granite is very strong, weak shale is very weak."
+options = [
+  { text = "How much water a rock can hold" },
+  { text = "The color index of the rock" },
+  { text = "The stress an intact rock sample can carry before failing in compression, used to rank rock strength", correct = true },
+  { text = "The age of the rock in millions of years" },
+]
+
+[[lessons]]
+title = "Weathering and soil formation"
+type = "text"
+duration = "10 min"
+body = "04-weathering-and-soil-formation.md"
+
+[[lessons]]
+title = "Quiz: Weathering and soil formation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between physical and chemical weathering?"
+explanation = "Physical = mechanical break-up (coarse debris); chemical = mineral alteration (fine clays), fastest when warm and wet."
+options = [
+  { text = "Physical only happens underwater" },
+  { text = "Physical breaks rock into smaller pieces without changing chemistry; chemical alters the minerals themselves, forming clays or dissolving rock", correct = true },
+  { text = "They are two names for the same process" },
+  { text = "Chemical weathering only affects metals" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a weathering grade of W6 (residual soil) indicate?"
+explanation = "W1 is fresh rock, W6 is residual soil; the grade tells you how deep sound ground lies."
+options = [
+  { text = "Fresh, unweathered rock" },
+  { text = "Rock discolored only on the surfaces" },
+  { text = "The rock has fully decomposed to an engineering soil with its original fabric destroyed", correct = true },
+  { text = "A rock that cannot weather any further because it is metal" },
+]
+
+[[lessons.quiz]]
+prompt = "How does residual soil differ from transported soil?"
+explanation = "In-place vs moved: residual keeps parent-rock structure, transported is sorted by river, wind, gravity or ice."
+options = [
+  { text = "Residual soil is always stronger" },
+  { text = "Residual soil forms in place from the rock below and keeps a relict structure; transported soil is moved and deposited, sorted by the process that carried it", correct = true },
+  { text = "Transported soil never contains clay" },
+  { text = "They behave identically in foundations" },
+]
+
+[[lessons]]
+title = "Geological structures"
+type = "text"
+duration = "10 min"
+body = "06-geological-structures.md"
+
+[[lessons]]
+title = "Quiz: Geological structures"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between a joint and a fault?"
+explanation = "Movement is the distinction: faults slipped (weak, crushed zones), joints did not."
+options = [
+  { text = "A joint is bigger than a fault" },
+  { text = "A fault is a fracture along which the two sides have moved relative to each other; a joint is a fracture with no relative movement", correct = true },
+  { text = "A joint only occurs in soil" },
+  { text = "Faults never carry water" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the strength of a rock mass often governed by its discontinuities rather than the intact rock?"
+explanation = "A strong rock cut by adversely oriented joints can still fail along them - map the planes."
+options = [
+  { text = "Because intact rock has no strength at all" },
+  { text = "Discontinuities are planes of weakness along which the mass can slide, drain and weather, so they usually control how it fails", correct = true },
+  { text = "Because discontinuities are always vertical" },
+  { text = "Because intact rock is always weaker than joints" },
+]
+
+[[lessons.quiz]]
+prompt = "What does 'dip and dip direction' describe?"
+explanation = "Orientation drives kinematic slope analysis - a plane daylighting steeper than its friction angle can slide."
+options = [
+  { text = "The rock's chemical composition" },
+  { text = "The age of the fault" },
+  { text = "The orientation of a discontinuity: the steepest angle it makes with horizontal and the compass bearing it slopes toward", correct = true },
+  { text = "The temperature at which the rock formed" },
+]
+
+[[lessons]]
+title = "Groundwater and aquifers"
+type = "text"
+duration = "10 min"
+body = "08-groundwater-and-aquifers.md"
+
+[[lessons]]
+title = "Quiz: Groundwater and aquifers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between porosity and permeability?"
+explanation = "Clay shows the contrast: high porosity but very low permeability."
+options = [
+  { text = "They are the same property" },
+  { text = "Porosity is how much void space (water) the ground can hold; permeability is how easily water flows through it", correct = true },
+  { text = "Porosity only applies to rock, permeability only to soil" },
+  { text = "Permeability measures the color of the water" },
+]
+
+[[lessons.quiz]]
+prompt = "In Darcy's law Q = k i A, what is the hydraulic gradient i?"
+explanation = "i = head loss / distance; multiply by k and A to get the flow rate."
+options = [
+  { text = "The permeability of the soil" },
+  { text = "The total flow area" },
+  { text = "The head drop divided by the flow length - a dimensionless measure of the driving slope of the water", correct = true },
+  { text = "The temperature of the groundwater" },
+]
+
+[[lessons.quiz]]
+prompt = "How does rising pore water pressure make ground more likely to fail?"
+explanation = "Terzaghi's effective stress principle: more pore pressure, less effective stress, less strength - a classic failure trigger."
+options = [
+  { text = "It has no effect on strength" },
+  { text = "It reduces effective stress (total stress minus pore pressure), lowering the strength holding the soil grains together", correct = true },
+  { text = "It freezes the soil solid" },
+  { text = "It increases the rock's UCS" },
+]
+
+[[lessons]]
+title = "Geological hazards and mass movements"
+type = "text"
+duration = "10 min"
+body = "10-geological-hazards-and-mass-movements.md"
+
+[[lessons]]
+title = "Quiz: Geological hazards and mass movements"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a slope's Factor of Safety represent?"
+explanation = "FoS = resisting / driving; design typically targets 1.3 to 1.5, and FoS = 1 is limiting equilibrium."
+options = [
+  { text = "The steepness of the slope in degrees" },
+  { text = "The ratio of resisting forces to driving forces; below 1 means failure", correct = true },
+  { text = "The number of landslides that have occurred" },
+  { text = "The permeability of the slope material" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a rotational slide differ from a planar slide?"
+explanation = "Curved failure surface = rotational (slump); flat discontinuity = planar slide."
+options = [
+  { text = "A rotational slide only happens in rock" },
+  { text = "A rotational slide moves on a curved surface (common in clay); a planar slide moves on a flat plane such as a joint or bedding (common in rock)", correct = true },
+  { text = "They are identical" },
+  { text = "A planar slide is always slower than creep" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does heavy rainfall so often trigger landslides?"
+explanation = "The effective-stress link again: pore pressure up, resistance down, a marginal slope fails."
+options = [
+  { text = "Rain increases the rock's UCS" },
+  { text = "Rain has no effect on slopes" },
+  { text = "It raises pore water pressure, which lowers effective stress and shear strength, dropping the Factor of Safety below 1", correct = true },
+  { text = "Rain only causes rockfalls, never flows" },
+]
+
+[[lessons]]
+title = "Site investigation methods"
+type = "text"
+duration = "10 min"
+body = "12-site-investigation-methods.md"
+
+[[lessons]]
+title = "Quiz: Site investigation methods"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why combine boreholes with geophysics in a site investigation?"
+explanation = "Direct-at-points plus indirect-continuous gives a ground model that is both accurate and complete."
+options = [
+  { text = "Geophysics is always more accurate than boreholes" },
+  { text = "Boreholes give direct samples at points but are sparse; geophysics images cheaply between them but must be calibrated against the boreholes", correct = true },
+  { text = "Boreholes are only for water wells" },
+  { text = "Geophysics samples the soil directly" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Rock Quality Designation (RQD) measure?"
+explanation = "RQD = sum of pieces >= 100 mm / total run x 100; higher percent means better, less fractured rock."
+options = [
+  { text = "The chemical composition of the rock" },
+  { text = "The percentage of a core run made up of sound intact pieces at least 100 mm long - an index of rock mass quality", correct = true },
+  { text = "The depth of the water table" },
+  { text = "The number of boreholes drilled" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Standard Penetration Test (SPT) N-value index?"
+explanation = "SPT counts blows N per 300 mm - a quick in-situ index of soil density and strength."
+options = [
+  { text = "The temperature of the ground" },
+  { text = "The permeability in m/s" },
+  { text = "The density or consistency of soil, from the blow count to drive a sampler 300 mm", correct = true },
+  { text = "The age of the rock" },
+]
+
+[[lessons]]
+title = "Geology for foundations, tunnels and dams"
+type = "text"
+duration = "11 min"
+body = "14-geology-for-foundations-tunnels-and-dams.md"
+
+[[lessons]]
+title = "Quiz: Geology for foundations, tunnels and dams"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When are deep (pile) foundations used instead of shallow footings?"
+explanation = "Shallow ground good = spread the load near surface; good ground deep = pile down to it."
+options = [
+  { text = "Whenever the building is tall, regardless of ground" },
+  { text = "When competent ground is deep, beneath soft or weathered material, so load must be carried down to it", correct = true },
+  { text = "Only in dry climates" },
+  { text = "Never - shallow footings always work" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is geology 'everything' for a tunnel?"
+explanation = "RMR and the Q-system turn the ground model into support requirements; a fault or water zone can flood or collapse a heading."
+options = [
+  { text = "Because tunnels are always in soil, never rock" },
+  { text = "The tunnel is built entirely within the ground, so rock mass quality and features like faults or water-bearing zones decide behavior and the support needed", correct = true },
+  { text = "Because tunnels do not need any support" },
+  { text = "Because tunnels carry no load" },
+]
+
+[[lessons.quiz]]
+prompt = "What is 'piping' (internal erosion) in a dam foundation, and why does it matter?"
+explanation = "Piping is a leading cause of embankment dam failure; a grout curtain cuts off the seepage that drives it."
+options = [
+  { text = "Water flowing through the dam's drainage pipes as designed" },
+  { text = "Seeping water progressively carrying soil particles away, eroding a channel that can lead to dam failure", correct = true },
+  { text = "A method of measuring reservoir depth" },
+  { text = "The freezing of water in the reservoir" },
+]
+
+[[lessons]]
+title = "Geospatial hazard mapping and monitoring"
+type = "text"
+duration = "10 min"
+body = "16-geospatial-hazard-mapping-and-monitoring.md"
+
+[[lessons]]
+title = "Quiz: Geospatial hazard mapping and monitoring"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the role of GIS in geological hazard mapping?"
+explanation = "GIS is the platform that overlays the controlling factors to score susceptibility across a landscape."
+options = [
+  { text = "It drills the boreholes" },
+  { text = "It layers and combines spatial data - geology, slope, rainfall, land use, past failures - so they can be analyzed together across an area", correct = true },
+  { text = "It measures the UCS of rock samples" },
+  { text = "It replaces the need for any field data" },
+]
+
+[[lessons.quiz]]
+prompt = "What does InSAR (satellite radar interferometry) provide for slope monitoring?"
+explanation = "InSAR detects tiny, wide-area displacement remotely - an early signal of instability."
+options = [
+  { text = "The chemical composition of the soil" },
+  { text = "The exact borehole depth" },
+  { text = "Millimetre-precision measurement of ground movement over wide areas, catching slow creep before collapse", correct = true },
+  { text = "The rock's RQD value" },
+]
+
+[[lessons.quiz]]
+prompt = "How does an early-warning system turn monitoring into safety?"
+explanation = "Sensors to data to threshold to alert: warning hours ahead turns a disaster into a near miss."
+options = [
+  { text = "By making the slope stronger automatically" },
+  { text = "Live sensor data is compared against thresholds (e.g. pore pressure or rainfall); exceeding them triggers an alert and evacuation before failure", correct = true },
+  { text = "By predicting the exact day a slope formed" },
+  { text = "By replacing the site investigation" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "How are the three rock families distinguished?"
+explanation = "Formation process defines the family and predicts engineering behavior."
+options = [
+  { text = "By color alone" },
+  { text = "By how they form: igneous from cooling magma, sedimentary from deposition and cementation, metamorphic from heat and pressure", correct = true },
+  { text = "By their age only" },
+  { text = "All three form by melting" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes residual soil from transported soil?"
+explanation = "In-place weathering vs moved-and-deposited - a fundamental distinction for behavior."
+options = [
+  { text = "Residual soil is always coarser" },
+  { text = "Residual soil forms in place from the rock below and keeps a relict structure; transported soil was moved and deposited, sorted by the carrying process", correct = true },
+  { text = "Transported soil never holds water" },
+  { text = "They behave identically" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a rock mass often only as strong as its discontinuities?"
+explanation = "Map orientation, spacing and condition of discontinuities - they, not the intact rock, tend to control failure."
+options = [
+  { text = "Because intact rock has no strength" },
+  { text = "Joints, faults and bedding are planes of weakness along which the mass can slide and fail, usually governing its behavior", correct = true },
+  { text = "Because discontinuities are always horizontal" },
+  { text = "Because the intact rock always fails first" },
+]
+
+[[lessons.quiz]]
+prompt = "In Darcy's law Q = k i A, what does k represent?"
+explanation = "k is permeability; i is the gradient and A the area - together they give the flow rate."
+options = [
+  { text = "The porosity fraction" },
+  { text = "The hydraulic conductivity (permeability) - how easily water flows through the ground", correct = true },
+  { text = "The hydraulic gradient" },
+  { text = "The cross-sectional area" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the effective-stress principle, how does rising pore water pressure affect soil strength?"
+explanation = "More pore pressure means less effective stress and less strength - the link behind many landslides."
+options = [
+  { text = "It increases strength" },
+  { text = "It has no effect" },
+  { text = "It reduces effective stress (total stress minus pore pressure), lowering strength - a common failure trigger", correct = true },
+  { text = "It only changes the soil color" },
+]
+
+[[lessons.quiz]]
+prompt = "A slope has a Factor of Safety of 0.9. What does this mean?"
+explanation = "FoS = resisting / driving; below 1 means failure, 1 is limiting equilibrium, design targets 1.3 to 1.5."
+options = [
+  { text = "The slope is very stable" },
+  { text = "Driving forces exceed resisting forces, so the slope is failing (FoS below 1)", correct = true },
+  { text = "The slope is exactly at limiting equilibrium" },
+  { text = "The slope is 90 degrees steep" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Rock Quality Designation (RQD) of 90 percent indicate?"
+explanation = "RQD 90-100 percent is 'Excellent'; it indexes how intact and unfractured the rock mass is."
+options = [
+  { text = "Very poor, highly fractured rock" },
+  { text = "Excellent-quality rock - 90 percent of the core run is sound intact pieces at least 100 mm long", correct = true },
+  { text = "The rock is 90 million years old" },
+  { text = "The water table is 90 m deep" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should a site investigation combine boreholes and geophysics?"
+explanation = "Point-accurate plus area-continuous, one calibrating the other, builds a reliable ground model."
+options = [
+  { text = "Geophysics samples the ground directly" },
+  { text = "Boreholes give direct truth at sparse points while geophysics images cheaply between them and is calibrated against the boreholes", correct = true },
+  { text = "Boreholes are only for measuring temperature" },
+  { text = "They give the same information, so either alone is enough" },
+]
+
+[[lessons.quiz]]
+prompt = "For a dam foundation, which two geological questions dominate?"
+explanation = "Stability and seepage - a grout curtain is the classic cutoff for the seepage that drives piping."
+options = [
+  { text = "Rock color and mineral names" },
+  { text = "Can the foundation carry the load without failing, and will water leak through or under it (seepage and piping)", correct = true },
+  { text = "How old the rock is and its RQD only" },
+  { text = "The height of the dam and its paint" },
+]
+
+[[lessons.quiz]]
+prompt = "How does modern geospatial monitoring improve on a single borehole for hazards?"
+explanation = "Hazards act across landscapes and over time; geospatial tools map and watch them at that scale to warn before failure."
+options = [
+  { text = "It does not - a borehole is always enough" },
+  { text = "GIS, remote sensing (LiDAR, InSAR) and IoT sensors extend geology from a point to a landscape and from a snapshot to real time, enabling prediction and early warning", correct = true },
+  { text = "It only measures rock color from space" },
+  { text = "It replaces the need for any ground investigation" },
+]

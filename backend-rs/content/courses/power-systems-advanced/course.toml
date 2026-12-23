@@ -1,0 +1,386 @@
+title = "Power Systems & the Grid -- Advanced: Stability, Renewables & Smart Grid"
+description = "The dynamic and modern grid: rotor-angle stability (the swing equation and equal-area criterion), frequency and load-frequency control (governor droop, AGC), renewable integration (grid-tied inverters, the duck curve, grid codes), HVDC and FACTS, and the smart grid (metering, demand response, microgrids, resiliency) - with dual MATLAB/Python, interactive plots, a runnable swing-equation/droop lab, and a closing applications lesson."
+level = "Advanced"
+
+[[lessons]]
+title = "Power system stability & the swing equation"
+type = "text"
+duration = "13 min"
+body = "00-power-system-stability-the-swing-equation.md"
+
+[[lessons]]
+title = "Quiz: Power system stability & the swing equation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the swing equation, what does the inertia constant H represent?"
+explanation = "H is the inertia constant, the stored kinetic energy of the rotating mass per MVA of rating."
+options = [
+  { text = "the mechanical input power Pm" },
+  { text = "the stored kinetic energy per MVA", correct = true },
+  { text = "the electrical output power Pe" },
+  { text = "the line reactance X" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the swing equation, when does a generator rotor accelerate or decelerate?"
+explanation = "When Pm is not equal to Pe the rotor accelerates or decelerates, which is the swing."
+options = [
+  { text = "only when the line reactance X changes" },
+  { text = "when frequency equals exactly 50 Hz" },
+  { text = "when the mechanical power Pm differs from the electrical power Pe", correct = true },
+  { text = "only during normal steady-state operation" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is falling system inertia a concern as inverter-based renewables are added?"
+explanation = "Inverter-based renewables have no spinning inertia, lowering total H so frequency changes faster after a disturbance."
+options = [
+  { text = "inverters add too much spinning mass to the grid" },
+  { text = "inverters have no spinning inertia, so total H falls and frequency moves faster after a disturbance", correct = true },
+  { text = "inverters force the grid frequency above 60 Hz permanently" },
+  { text = "inverters eliminate the need for protection entirely" },
+]
+
+[[lessons]]
+title = "The equal-area criterion"
+type = "text"
+duration = "12 min"
+body = "02-the-equal-area-criterion.md"
+
+[[lessons]]
+title = "Quiz: The equal-area criterion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the stability condition stated by the equal-area criterion?"
+explanation = "Stability holds when the decelerating area A2 is at least as large as the accelerating area A1."
+options = [
+  { text = "the machine is stable if A2 is greater than or equal to A1", correct = true },
+  { text = "the machine is stable if A1 is always greater than A2" },
+  { text = "the machine is stable only if A1 equals zero" },
+  { text = "the machine is stable if rotor angle stays below 30 degrees" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to the rotor during the fault, before the breaker clears it?"
+explanation = "When Pe drops below Pm the rotor accelerates and delta grows, building the accelerating area A1."
+options = [
+  { text = "it decelerates and gives back energy" },
+  { text = "it accelerates and stores kinetic energy as the accelerating area A1", correct = true },
+  { text = "it stays exactly at the steady angle delta0" },
+  { text = "it instantly reaches the unstable equilibrium angle" },
+]
+
+[[lessons.quiz]]
+prompt = "The critical clearing angle directly sets which practical requirement?"
+explanation = "The critical clearing time corresponding to the critical clearing angle sets relay and breaker speed, hence 3-5 cycle clearing."
+options = [
+  { text = "the nominal grid frequency of 50 or 60 Hz" },
+  { text = "the per-unit base for line impedance" },
+  { text = "the relay and breaker speed, e.g. clearing faults in 3-5 cycles", correct = true },
+  { text = "the inertia constant H of every generator" },
+]
+
+[[lessons]]
+title = "Frequency & load-frequency control"
+type = "text"
+duration = "12 min"
+body = "04-frequency-load-frequency-control.md"
+
+[[lessons]]
+title = "Quiz: Frequency & load-frequency control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "If generation exceeds load on a synchronous grid, what happens to frequency?"
+explanation = "Excess generation speeds the machines up, so frequency rises; frequency is a direct readout of power balance."
+options = [
+  { text = "frequency rises as machines speed up", correct = true },
+  { text = "frequency falls as machines slow down" },
+  { text = "frequency stays fixed regardless of balance" },
+  { text = "frequency drops to zero immediately" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a 5 percent governor droop R mean?"
+explanation = "Droop R is the percent frequency change for a 100 percent power change, so 5 percent droop means a 5 percent frequency drop calls for 100 percent more output."
+options = [
+  { text = "a 5 percent frequency drop calls for 100 percent more output", correct = true },
+  { text = "the generator output never changes with frequency" },
+  { text = "a 100 percent frequency drop calls for 5 percent more output" },
+  { text = "frequency must stay within 5 Hz of nominal" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the job of secondary control (AGC) compared to primary governor droop?"
+explanation = "AGC is the slow secondary layer that restores nominal frequency and returns scheduled interchange over minutes."
+options = [
+  { text = "it arrests the frequency drop within seconds" },
+  { text = "it restores frequency to exactly 50/60 Hz and returns interchange to schedule over minutes", correct = true },
+  { text = "it physically opens breakers during a fault" },
+  { text = "it replaces the need for spinning reserve" },
+]
+
+[[lessons]]
+title = "Renewable integration: inverters, the duck curve & grid codes"
+type = "text"
+duration = "12 min"
+body = "06-renewable-integration-inverters-the-duck-curve-grid-codes.md"
+
+[[lessons]]
+title = "Quiz: Renewable integration: inverters, the duck curve & grid codes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does a standard grid-tied inverter provide no natural inertia?"
+explanation = "An inverter has no rotating mass, so it provides no natural inertia unless made grid-forming with synthetic inertia."
+options = [
+  { text = "it runs at a different frequency than the grid" },
+  { text = "it has no rotating mass unless programmed to mimic it", correct = true },
+  { text = "it converts AC to DC only" },
+  { text = "it always trips during voltage dips" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the duck curve?"
+explanation = "The duck curve is net load shaped like a duck: a deep midday belly from solar and a steep evening ramp."
+options = [
+  { text = "net load (demand minus solar) that dips at midday then ramps steeply at sunset", correct = true },
+  { text = "the rotor-angle swing after a fault" },
+  { text = "the power-angle curve of a synchronous machine" },
+  { text = "the cost of HVDC versus AC over distance" },
+]
+
+[[lessons.quiz]]
+prompt = "Which behavior does a grid-code fault ride-through requirement enforce?"
+explanation = "Fault ride-through requires plants to stay connected through brief voltage dips so they do not all trip and crash frequency."
+options = [
+  { text = "renewables must trip off instantly at any voltage dip" },
+  { text = "renewables must stay connected through brief voltage dips instead of all tripping at once", correct = true },
+  { text = "renewables must always run at maximum output" },
+  { text = "renewables must convert their output to DC" },
+]
+
+[[lessons]]
+title = "HVDC & FACTS: power-electronic grid control"
+type = "text"
+duration = "12 min"
+body = "08-hvdc-facts-power-electronic-grid-control.md"
+
+[[lessons]]
+title = "Quiz: HVDC & FACTS: power-electronic grid control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which capability is unique to HVDC and impossible for AC?"
+explanation = "HVDC can form an asynchronous tie between grids at different frequencies or out of phase, which AC cannot do."
+options = [
+  { text = "transforming voltage up and down" },
+  { text = "an asynchronous tie linking grids at different frequencies", correct = true },
+  { text = "carrying reactive power across a transformer" },
+  { text = "providing spinning inertia to the grid" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is HVDC preferred for long undersea cables?"
+explanation = "AC cable capacitance draws charging current that consumes capacity over distance; HVDC has no charging current, making it the choice for long undersea cables."
+options = [
+  { text = "DC cables are cheaper to manufacture than any AC cable" },
+  { text = "AC cable charging current would consume all the capacity, while DC has no charging current", correct = true },
+  { text = "undersea cables require no converters at all" },
+  { text = "DC eliminates the need for grid codes" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a FACTS device such as a STATCOM do?"
+explanation = "FACTS devices inject controllable reactive power or voltage into an AC line to steer flow and stabilize voltage faster than mechanical switches."
+options = [
+  { text = "converts bulk power from AC to DC for long-haul transport" },
+  { text = "injects controllable reactive power or voltage to steer flow and stabilize voltage", correct = true },
+  { text = "provides mechanical inertia from a spinning rotor" },
+  { text = "sets the nominal system frequency" },
+]
+
+[[lessons]]
+title = "The smart grid: metering, demand response & microgrids"
+type = "text"
+duration = "11 min"
+body = "10-the-smart-grid-metering-demand-response-microgrids.md"
+
+[[lessons]]
+title = "Quiz: The smart grid: metering, demand response & microgrids"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What do PMUs (phasor measurement units) provide to grid operators?"
+explanation = "PMUs sample phasors GPS-synchronized 30-60 times a second, giving operators a live wide-area picture (a WAMS)."
+options = [
+  { text = "monthly meter readings for billing" },
+  { text = "GPS-synchronized voltage/current phasor samples 30-60 times a second for a wide-area picture", correct = true },
+  { text = "automatic conversion of AC to DC" },
+  { text = "governor droop response within seconds" },
+]
+
+[[lessons.quiz]]
+prompt = "What does demand response do in the smart grid?"
+explanation = "Demand response flexes demand to match supply, shifting loads like thermostats and EV chargers to cheap or abundant hours."
+options = [
+  { text = "it only matches generation to a fixed demand" },
+  { text = "it flexes demand to match supply by shifting consumption to cheap/abundant hours", correct = true },
+  { text = "it disconnects all renewables during peaks" },
+  { text = "it replaces transmission lines with HVDC" },
+]
+
+[[lessons.quiz]]
+prompt = "What defines a microgrid?"
+explanation = "A microgrid is a local cluster of generation, storage, and load that can run grid-connected or disconnect and run as an island."
+options = [
+  { text = "a single large central power plant feeding passive consumers" },
+  { text = "a local cluster of generation, storage, and load that can island during an outage", correct = true },
+  { text = "a long-distance HVDC transmission corridor" },
+  { text = "a phasor measurement unit on the transmission system" },
+]
+
+[[lessons]]
+title = "Lab: swing equation, equal-area & governor droop"
+type = "code"
+duration = "14 min"
+body = "12-lab-swing-equation-equal-area-governor-droop.md"
+
+[[lessons]]
+title = "Quiz: Lab: swing equation, equal-area & governor droop"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what change to the fault clearing time makes the rotor swing past recovery (unstable)?"
+explanation = "The lab notes that pushing fault_off to 0.4 s makes the rotor swing past recovery and go unstable."
+options = [
+  { text = "pushing fault_off to 0.4 s", correct = true },
+  { text = "setting Pmax to 2.0" },
+  { text = "setting H to 4.0" },
+  { text = "setting ws to 2 pi 60" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the steady rotor angle delta0 computed in the lab?"
+explanation = "delta0 = np.arcsin(Pm/Pmax) gives the steady rotor angle where Pm meets Pe."
+options = [
+  { text = "np.arcsin(Pm/Pmax)", correct = true },
+  { text = "np.arccos(Pm/Pmax)" },
+  { text = "np.pi minus Pm" },
+  { text = "ws divided by 2H" },
+]
+
+[[lessons.quiz]]
+prompt = "When two units with different droop share a load increase, what do they share in common?"
+explanation = "Both units settle to one common frequency deviation df, and each picks up power as -df/R according to its droop."
+options = [
+  { text = "the same mechanical power Pm" },
+  { text = "the same common frequency deviation df", correct = true },
+  { text = "the same inertia constant H" },
+  { text = "the same critical clearing angle" },
+]
+
+[[lessons]]
+title = "Applications, use cases & the throughline"
+type = "text"
+duration = "11 min"
+body = "14-applications-use-cases-the-throughline.md"
+
+[[lessons]]
+title = "Quiz: Applications, use cases & the throughline"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the worked thread of surviving a generator trip, what acts first after frequency falls?"
+explanation = "Governor droop on every machine picks up the deficit within seconds to arrest the dip, then AGC restores nominal over minutes."
+options = [
+  { text = "governor droop on every machine picks up the deficit within seconds", correct = true },
+  { text = "microgrids island the entire grid immediately" },
+  { text = "HVDC converters shut down all renewables" },
+  { text = "smart meters send monthly bills" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lesson, what is the grand challenge reshaping the grid?"
+explanation = "The grand challenge is decarbonization: rebuilding the grid around inverter-based renewables with falling inertia, the duck curve, storage, HVDC, and a smart grid."
+options = [
+  { text = "decarbonization, rebuilding the grid around inverter-based renewables", correct = true },
+  { text = "eliminating all transmission lines" },
+  { text = "returning to one-way power flow from big plants" },
+  { text = "removing protection from the grid" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool is used to flag an overloaded line during contingency analysis?"
+explanation = "Power-flow and contingency tools run on the Ybus flag overloaded lines so operators can reroute, helped by FACTS flow control."
+options = [
+  { text = "the swing equation integrated in real time" },
+  { text = "power-flow / contingency tools run on the Ybus", correct = true },
+  { text = "smart meters reporting consumption" },
+  { text = "governor droop curves" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which quantity is the shared, system-wide readout of power balance on a synchronous grid?"
+explanation = "Frequency is shared by every connected machine and is a direct readout of generation-versus-load balance."
+options = [
+  { text = "the rotor angle delta of one machine" },
+  { text = "the grid frequency", correct = true },
+  { text = "the line reactance X" },
+  { text = "the inertia constant H" },
+]
+
+[[lessons.quiz]]
+prompt = "The equal-area criterion judges transient stability by comparing what?"
+explanation = "It compares the accelerating area A1 to the decelerating area A2; the machine stays in step if A2 is at least A1."
+options = [
+  { text = "the accelerating area A1 against the decelerating area A2 under the power-angle curve", correct = true },
+  { text = "the mechanical power against the inertia constant" },
+  { text = "the droop of two competing governors" },
+  { text = "the cost of HVDC against AC over distance" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does adding inverter-based renewables make grid frequency move faster after a disturbance?"
+explanation = "Inverters have no rotating mass, so total system inertia H falls and frequency changes faster after a disturbance."
+options = [
+  { text = "inverters increase the line reactance" },
+  { text = "inverters lack spinning inertia, lowering total system H", correct = true },
+  { text = "inverters raise the nominal frequency above 60 Hz" },
+  { text = "inverters force AGC to act within seconds" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technology can tie together two grids running at different frequencies?"
+explanation = "HVDC forms an asynchronous tie linking grids at different frequencies or out of phase, which AC cannot do."
+options = [
+  { text = "a FACTS SVC" },
+  { text = "a tap-changing transformer" },
+  { text = "an HVDC link as an asynchronous tie", correct = true },
+  { text = "governor droop control" },
+]
+
+[[lessons.quiz]]
+prompt = "In the smart grid, demand response improves reliability by doing what?"
+explanation = "Demand response flexes load to match supply, shifting consumption to cheap or abundant hours and shaving peaks, deferring new plant construction."
+options = [
+  { text = "shifting consumption to cheap/abundant hours to shave peaks", correct = true },
+  { text = "permanently disconnecting all consumers from the grid" },
+  { text = "converting all generation to DC" },
+  { text = "removing the need for spinning reserve and AGC" },
+]

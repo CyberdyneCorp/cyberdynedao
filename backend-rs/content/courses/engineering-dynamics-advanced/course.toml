@@ -1,0 +1,314 @@
+title = "Engineering Dynamics — Advanced"
+description = "Rigid-body planar kinematics and kinetics, the parallel-axis theorem and rolling, energy and momentum for rigid bodies, then an introduction to vibration: free/damped response, forced response and resonance, with modern simulation, frequency-response and optimization workflows."
+level = "Advanced"
+
+[[lessons]]
+title = "Rigid-body planar kinematics"
+type = "text"
+duration = "13 min"
+body = "00-rigid-body-planar-kinematics.md"
+
+[[lessons]]
+title = "Quiz: Rigid-body planar kinematics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many degrees of freedom does a rigid body have in planar motion?"
+explanation = "Planar rigid-body motion has two translational and one rotational DOF."
+options = [
+  { text = "Three (two translation, one rotation)", correct = true },
+  { text = "Two" },
+  { text = "Six" },
+  { text = "One" },
+]
+
+[[lessons.quiz]]
+prompt = "The rigid-body velocity equation is?"
+explanation = "Velocities relate through v_B = v_A + omega x r_B/A."
+options = [
+  { text = "v_B = v_A + omega cross r_B/A", correct = true },
+  { text = "v_B = v_A * r_B/A" },
+  { text = "v_B = omega / r_B/A" },
+  { text = "v_B = v_A - alpha r_B/A" },
+]
+
+[[lessons.quiz]]
+prompt = "At the instantaneous center of zero velocity, a point's speed equals?"
+explanation = "Every point appears to rotate purely about the IC, so v = omega * d."
+options = [
+  { text = "omega times its distance to the IC", correct = true },
+  { text = "Zero everywhere" },
+  { text = "v_A always" },
+  { text = "alpha times distance" },
+]
+
+[[lessons]]
+title = "Mass moment of inertia and the parallel-axis theorem"
+type = "text"
+duration = "12 min"
+body = "02-mass-moment-of-inertia-and-the-parallel-axis-theorem.md"
+
+[[lessons]]
+title = "Quiz: Mass moment of inertia and the parallel-axis theorem"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The parallel-axis theorem states?"
+explanation = "Shifting a distance d from the centroidal axis adds m d^2."
+options = [
+  { text = "I = I_G + m d^2", correct = true },
+  { text = "I = I_G - m d^2" },
+  { text = "I = I_G / (m d^2)" },
+  { text = "I = m d^2 only" },
+]
+
+[[lessons.quiz]]
+prompt = "A thin rod about its end has how much inertia compared with about its center?"
+explanation = "I_end = (1/3) m L^2 vs I_center = (1/12) m L^2, a factor of 4."
+options = [
+  { text = "Four times as much", correct = true },
+  { text = "Half as much" },
+  { text = "The same" },
+  { text = "Twice as much" },
+]
+
+[[lessons.quiz]]
+prompt = "The radius of gyration k is defined by?"
+explanation = "k packages the mass distribution as an equivalent distance: I = m k^2."
+options = [
+  { text = "k = sqrt(I/m)", correct = true },
+  { text = "k = I m" },
+  { text = "k = I / m^2" },
+  { text = "k = m / I" },
+]
+
+[[lessons]]
+title = "Rigid-body kinetics and rolling"
+type = "text"
+duration = "13 min"
+body = "04-rigid-body-kinetics-and-rolling.md"
+
+[[lessons]]
+title = "Quiz: Rigid-body kinetics and rolling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The rotational equation of motion about the mass center is?"
+explanation = "Moments about G equal I_G times the angular acceleration."
+options = [
+  { text = "Sum of moments about G = I_G alpha", correct = true },
+  { text = "Sum of moments about G = m a_G" },
+  { text = "Sum of moments about G = 0 always" },
+  { text = "Sum of moments about G = I_G omega" },
+]
+
+[[lessons.quiz]]
+prompt = "Rolling without slipping imposes which constraint?"
+explanation = "The contact point is the IC, giving a_G = R alpha (and v_G = R omega)."
+options = [
+  { text = "a_G = R alpha", correct = true },
+  { text = "a_G = R omega^2" },
+  { text = "a_G = 0" },
+  { text = "alpha = 0" },
+]
+
+[[lessons.quiz]]
+prompt = "Which body rolls fastest down an incline?"
+explanation = "a_G = g sin(theta)/(1 + I/(mR^2)); the sphere has the smallest factor (0.4), so it is fastest."
+options = [
+  { text = "A solid sphere (smallest I/(mR^2))", correct = true },
+  { text = "A hoop" },
+  { text = "A solid cylinder" },
+  { text = "They all roll at the same rate" },
+]
+
+[[lessons]]
+title = "Energy and momentum for rigid bodies"
+type = "text"
+duration = "12 min"
+body = "06-energy-and-momentum-for-rigid-bodies.md"
+
+[[lessons]]
+title = "Quiz: Energy and momentum for rigid bodies"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The kinetic energy of a rigid body in planar motion is?"
+explanation = "It combines translational and rotational kinetic energy."
+options = [
+  { text = "(1/2) m v_G^2 + (1/2) I_G omega^2", correct = true },
+  { text = "(1/2) m v_G^2 only" },
+  { text = "(1/2) I_G omega^2 only" },
+  { text = "m v_G + I_G omega" },
+]
+
+[[lessons.quiz]]
+prompt = "For rolling without slipping, the friction force does how much work?"
+explanation = "The contact point is momentarily at rest, so static friction does no work during rolling."
+options = [
+  { text = "Zero, because its point of application is instantaneously at rest", correct = true },
+  { text = "Negative work equal to mu N d" },
+  { text = "Positive work equal to the kinetic energy" },
+  { text = "Half the gravitational work" },
+]
+
+[[lessons.quiz]]
+prompt = "Angular momentum of a rigid body about its mass center is?"
+explanation = "H_G = I_G omega; angular impulse equals I_G times the change in omega."
+options = [
+  { text = "H_G = I_G omega", correct = true },
+  { text = "H_G = m v_G" },
+  { text = "H_G = (1/2) I_G omega^2" },
+  { text = "H_G = I_G alpha" },
+]
+
+[[lessons]]
+title = "Introduction to vibration: free and damped response"
+type = "text"
+duration = "13 min"
+body = "08-introduction-to-vibration-free-and-damped-response.md"
+
+[[lessons]]
+title = "Quiz: Introduction to vibration: free and damped response"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The natural frequency of a mass-spring system is?"
+explanation = "omega_n = sqrt(k/m) for an undamped mass-spring oscillator."
+options = [
+  { text = "omega_n = sqrt(k/m)", correct = true },
+  { text = "omega_n = sqrt(m/k)" },
+  { text = "omega_n = k/m" },
+  { text = "omega_n = m k" },
+]
+
+[[lessons.quiz]]
+prompt = "A damping ratio of 0 < zeta < 1 produces what response?"
+explanation = "Underdamped systems oscillate while decaying, at omega_d = omega_n sqrt(1 - zeta^2)."
+options = [
+  { text = "Underdamped: decaying oscillation at omega_d", correct = true },
+  { text = "Overdamped: slow non-oscillating return" },
+  { text = "Critically damped: fastest non-oscillating return" },
+  { text = "Undamped: constant-amplitude oscillation" },
+]
+
+[[lessons.quiz]]
+prompt = "The logarithmic decrement is used to?"
+explanation = "delta = ln(x_n/x_{n+1}) = 2 pi zeta / sqrt(1 - zeta^2) gives zeta from successive peaks."
+options = [
+  { text = "Estimate the damping ratio from a decaying trace", correct = true },
+  { text = "Measure the natural frequency directly" },
+  { text = "Compute the spring stiffness" },
+  { text = "Find the resonant amplitude" },
+]
+
+[[lessons]]
+title = "Forced vibration, resonance and design optimization"
+type = "text"
+duration = "14 min"
+body = "10-forced-vibration-resonance-and-design-optimization.md"
+
+[[lessons]]
+title = "Quiz: Forced vibration, resonance and design optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Resonance of a forced oscillator occurs near which frequency ratio?"
+explanation = "The magnification factor peaks when the drive frequency nears the natural frequency, r ~= 1."
+options = [
+  { text = "r = omega/omega_n approximately 1", correct = true },
+  { text = "r = 0" },
+  { text = "r much greater than 1" },
+  { text = "r negative" },
+]
+
+[[lessons.quiz]]
+prompt = "Increasing damping near resonance does what to the response peak?"
+explanation = "More damping reduces the peak magnification and broadens the response."
+options = [
+  { text = "Lowers and flattens it", correct = true },
+  { text = "Raises it sharply" },
+  { text = "Shifts it to r = 0" },
+  { text = "Has no effect" },
+]
+
+[[lessons.quiz]]
+prompt = "For vibration isolation, the mount should be designed so that?"
+explanation = "Above r = sqrt(2) the transmissibility falls below unity, isolating the base from the force."
+options = [
+  { text = "r is greater than sqrt(2), where transmissibility drops below one", correct = true },
+  { text = "r equals 1" },
+  { text = "r is exactly zero" },
+  { text = "damping is removed entirely" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The acceleration relation for a point on a rigid body includes which centripetal term?"
+explanation = "a_B = a_A + alpha x r_B/A - omega^2 r_B/A; the last term is centripetal."
+options = [
+  { text = "-omega^2 r_B/A", correct = true },
+  { text = "+alpha r_B/A only" },
+  { text = "-alpha^2 r_B/A" },
+  { text = "+omega r_B/A" },
+]
+
+[[lessons.quiz]]
+prompt = "A solid cylinder rolling down a theta incline has acceleration?"
+explanation = "With I/(mR^2) = 1/2, a_G = g sin(theta)/(1 + 1/2) = (2/3) g sin(theta)."
+options = [
+  { text = "(2/3) g sin(theta)", correct = true },
+  { text = "(1/2) g sin(theta)" },
+  { text = "g sin(theta)" },
+  { text = "(2/5) g sin(theta)" },
+]
+
+[[lessons.quiz]]
+prompt = "Which energy expression is correct for a rolling rigid body?"
+explanation = "Total kinetic energy is the sum of translational and rotational parts."
+options = [
+  { text = "T = (1/2) m v_G^2 + (1/2) I_G omega^2", correct = true },
+  { text = "T = (1/2) I_G omega^2 only" },
+  { text = "T = m v_G^2" },
+  { text = "T = I_G alpha" },
+]
+
+[[lessons.quiz]]
+prompt = "The damping ratio is defined as?"
+explanation = "zeta = c / (2 sqrt(km)); zeta = 1 is critical damping."
+options = [
+  { text = "zeta = c / (2 sqrt(k m))", correct = true },
+  { text = "zeta = c / k" },
+  { text = "zeta = 2 sqrt(k m) / c" },
+  { text = "zeta = c m" },
+]
+
+[[lessons.quiz]]
+prompt = "The steady-state magnification factor is largest when?"
+explanation = "Light damping at r ~= 1 gives the large resonant peak in M(r)."
+options = [
+  { text = "The frequency ratio r is near 1 and damping is light", correct = true },
+  { text = "r is much greater than 1" },
+  { text = "damping is very high" },
+  { text = "the force amplitude is zero" },
+]
+
+[[lessons.quiz]]
+prompt = "A modern design loop minimizing peak transmissibility typically uses?"
+explanation = "Treating stiffness/damping as variables and optimizing a cost (often with surrogate or Bayesian methods) is standard practice."
+options = [
+  { text = "Numerical optimization (e.g. scipy.optimize) over design variables", correct = true },
+  { text = "Only hand calculation of one case" },
+  { text = "Ignoring damping entirely" },
+  { text = "Static equilibrium analysis alone" },
+]

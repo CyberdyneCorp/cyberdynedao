@@ -1,0 +1,467 @@
+title = "DevOps Fundamentals"
+description = "The DevOps big picture, before the tools: culture and the lifecycle loop, continuous integration and delivery, infrastructure as code, containers and orchestration, observability, and how teams measure themselves (DORA, SRE) - with real pipeline, Dockerfile and Terraform examples and a diagram in every lesson."
+level = "Beginner"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is DevOps, fundamentally?"
+explanation = "DevOps is culture + practices + tooling; the goal is fast, safe, frequent delivery, not any one product."
+options = [
+  { text = "A single tool you install on a server" },
+  { text = "A job title for the person who runs the servers" },
+  { text = "A culture and set of practices for delivering software quickly, safely and often - the tools are how, not what", correct = true },
+  { text = "A programming language for automation" },
+]
+
+[[lessons.quiz]]
+prompt = "How does this course relate to the Docker/Kubernetes/Terraform courses in the track?"
+explanation = "Learn the map first (this course), then the tools (the deep-dive courses) make sense in context."
+options = [
+  { text = "It replaces them" },
+  { text = "It is the big-picture overview that shows where each tool fits, before the tool-specific deep dives", correct = true },
+  { text = "It only covers cloud billing" },
+  { text = "It is unrelated to the other DevOps courses" },
+]
+
+[[lessons]]
+title = "What is DevOps? Culture and the loop"
+type = "text"
+duration = "9 min"
+body = "02-what-is-devops-culture-and-the-loop.md"
+
+[[lessons]]
+title = "Quiz: What is DevOps? Culture and the loop"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What was the 'wall of confusion' DevOps set out to remove?"
+explanation = "Dev wanted change, Ops wanted stability; DevOps aligns them with shared ownership - 'you build it, you run it.'"
+options = [
+  { text = "A firewall between the office and the internet" },
+  { text = "The divide between Development (rewarded for change) and Operations (rewarded for stability), whose conflicting incentives made releases slow and risky", correct = true },
+  { text = "The gap between frontend and backend code" },
+  { text = "The barrier between staging and the database" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the M in CALMS stand for?"
+explanation = "CALMS = Culture, Automation, Lean, Measurement, Sharing."
+options = [
+  { text = "Microservices" },
+  { text = "Monitoring tools" },
+  { text = "Measurement - deciding with data", correct = true },
+  { text = "Migration" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the DevOps lifecycle drawn as an infinite loop?"
+explanation = "Plan-code-build-test-release-deploy-operate-monitor, then back to plan: continuous flow and feedback."
+options = [
+  { text = "Because the tools run in an infinite loop" },
+  { text = "Software is never 'done' - feedback from monitoring in production flows back into planning the next change", correct = true },
+  { text = "Because deployments must repeat exactly every hour" },
+  { text = "It is just a logo, with no meaning" },
+]
+
+[[lessons]]
+title = "Continuous Integration"
+type = "text"
+duration = "10 min"
+body = "04-continuous-integration.md"
+
+[[lessons]]
+title = "Quiz: Continuous Integration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Continuous Integration automate?"
+explanation = "CI = build + test on every push to a shared branch; fast feedback on small changes."
+options = [
+  { text = "Deploying to production servers" },
+  { text = "Building and testing every pushed change automatically, so integration problems are caught within minutes", correct = true },
+  { text = "Provisioning cloud infrastructure" },
+  { text = "Writing the code itself" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are long-lived feature branches discouraged in CI?"
+explanation = "Integrate to main frequently (ideally per change) so conflicts surface small and early."
+options = [
+  { text = "They use too much disk space" },
+  { text = "They hide integration problems until a large, painful merge - defeating the point of integrating continuously", correct = true },
+  { text = "Git cannot handle more than one branch" },
+  { text = "They make the pipeline run faster" },
+]
+
+[[lessons.quiz]]
+prompt = "In CI, what should happen when the pipeline goes red (a build fails)?"
+explanation = "A red build stops the line; a healthy main is a shared responsibility."
+options = [
+  { text = "Ignore it and keep merging" },
+  { text = "Deploy anyway to save time" },
+  { text = "Fixing it becomes the team's top priority - you do not build on a broken main", correct = true },
+  { text = "Delete the failing test" },
+]
+
+[[lessons]]
+title = "Continuous Delivery and Deployment"
+type = "text"
+duration = "10 min"
+body = "06-continuous-delivery-and-deployment.md"
+
+[[lessons]]
+title = "Quiz: Continuous Delivery and Deployment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between Continuous Delivery and Continuous Deployment?"
+explanation = "Both automate up to production; the difference is whether a human presses the final button."
+options = [
+  { text = "They are the same thing" },
+  { text = "Delivery keeps every passing change ready to release behind a human go/no-go; Deployment releases every passing change to production automatically", correct = true },
+  { text = "Delivery is for hardware, Deployment for software" },
+  { text = "Deployment requires no testing" },
+]
+
+[[lessons.quiz]]
+prompt = "Why 'build once, promote the same artifact' through environments?"
+explanation = "The thing you tested in staging must be the exact thing that reaches production."
+options = [
+  { text = "To use less CI compute" },
+  { text = "Rebuilding per environment risks shipping something different from what you tested", correct = true },
+  { text = "Because artifacts expire after one deploy" },
+  { text = "It is required by YAML syntax" },
+]
+
+[[lessons.quiz]]
+prompt = "A canary release does what?"
+explanation = "Canary limits blast radius: prove health on a few percent of traffic first. (Two-environment switching is blue-green.)"
+options = [
+  { text = "Deploys to all users at once" },
+  { text = "Runs the tests a second time" },
+  { text = "Routes a small slice of traffic to the new version and watches metrics before ramping up", correct = true },
+  { text = "Keeps two full environments and switches between them" },
+]
+
+[[lessons]]
+title = "Infrastructure as Code"
+type = "text"
+duration = "10 min"
+body = "08-infrastructure-as-code.md"
+
+[[lessons]]
+title = "Quiz: Infrastructure as Code"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Infrastructure as Code mean?"
+explanation = "The files are the source of truth; the tool makes real infrastructure match them - reproducible and reviewable."
+options = [
+  { text = "Writing application code that needs no servers" },
+  { text = "Defining infrastructure (servers, networks, databases) in version-controlled files that a tool applies", correct = true },
+  { text = "Storing passwords in the codebase" },
+  { text = "Coding directly on the production server" },
+]
+
+[[lessons.quiz]]
+prompt = "What does 'idempotent' mean for an IaC tool?"
+explanation = "Idempotence lets you re-apply safely: only drift is corrected, so the outcome is predictable."
+options = [
+  { text = "It can only run once" },
+  { text = "It deletes everything and rebuilds each run" },
+  { text = "Applying the same config repeatedly converges to the same state - already-correct resources are left untouched", correct = true },
+  { text = "It runs faster the second time" },
+]
+
+[[lessons.quiz]]
+prompt = "In a declarative IaC file, what do you specify?"
+explanation = "Declarative = describe what you want; the tool figures out how (imperative would be the step-by-step how)."
+options = [
+  { text = "The exact shell commands to run in order" },
+  { text = "The desired end state - the tool computes the steps to reach it", correct = true },
+  { text = "Only the deletion steps" },
+  { text = "The CPU instructions for the server" },
+]
+
+[[lessons]]
+title = "Containers and orchestration"
+type = "text"
+duration = "10 min"
+body = "10-containers-and-orchestration.md"
+
+[[lessons]]
+title = "Quiz: Containers and orchestration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What problem does a container solve?"
+explanation = "Containers end 'works on my machine' by shipping the environment with the app - lighter than a VM (shared kernel)."
+options = [
+  { text = "It makes code run without any server" },
+  { text = "It packages an app with its runtime, libraries and config into one portable unit that runs the same everywhere", correct = true },
+  { text = "It encrypts the source code" },
+  { text = "It replaces the need for testing" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between a Docker image and a container?"
+explanation = "docker build -> image (artifact in a registry); docker run -> container (a live instance)."
+options = [
+  { text = "They are the same thing" },
+  { text = "An image is the built, versioned artifact; a container is a running instance of an image", correct = true },
+  { text = "An image runs; a container is just a file" },
+  { text = "A container is bigger than its image" },
+]
+
+[[lessons.quiz]]
+prompt = "What does an orchestrator like Kubernetes do?"
+explanation = "You declare the desired state (e.g. 3 replicas); Kubernetes continuously reconciles reality to it."
+options = [
+  { text = "Compiles the application source code" },
+  { text = "Writes the Dockerfile for you" },
+  { text = "Maintains a declared desired state across a cluster - restarting, rescheduling and scaling containers automatically", correct = true },
+  { text = "Runs only a single container on one machine" },
+]
+
+[[lessons]]
+title = "Observability - logs, metrics, traces"
+type = "text"
+duration = "10 min"
+body = "12-observability-logs-metrics-traces.md"
+
+[[lessons]]
+title = "Quiz: Observability - logs, metrics, traces"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the three pillars of observability?"
+explanation = "Logs (events), metrics (numbers over time), traces (a request's path across services)."
+options = [
+  { text = "Build, test, deploy" },
+  { text = "Logs, metrics, and traces", correct = true },
+  { text = "Dev, staging, production" },
+  { text = "CPU, memory, disk" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pillar is best for a health dashboard and alerting?"
+explanation = "Metrics give health at a glance; traces localize a problem, logs give the detail."
+options = [
+  { text = "Logs" },
+  { text = "Traces" },
+  { text = "Metrics - cheap numeric time series, ideal for dashboards and thresholds", correct = true },
+  { text = "None - use screenshots" },
+]
+
+[[lessons.quiz]]
+prompt = "What is 'alert fatigue' and how do you avoid it?"
+explanation = "Noisy alerts get ignored; page on symptoms users actually feel (error rate, latency)."
+options = [
+  { text = "Servers overheating - add fans" },
+  { text = "People ignoring the pager because there are too many alerts; avoid it by alerting on user-facing symptoms, not every internal blip", correct = true },
+  { text = "The pipeline running too slowly" },
+  { text = "Logs filling the disk" },
+]
+
+[[lessons]]
+title = "Reliability and DORA metrics"
+type = "text"
+duration = "10 min"
+body = "14-reliability-and-dora-metrics.md"
+
+[[lessons]]
+title = "Quiz: Reliability and DORA metrics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which set correctly lists the four DORA metrics?"
+explanation = "Two speed (frequency, lead time) and two stability (change failure rate, time to restore) metrics."
+options = [
+  { text = "CPU, memory, disk, network" },
+  { text = "Deployment frequency, lead time for changes, change failure rate, time to restore service", correct = true },
+  { text = "Uptime, latency, cost, headcount" },
+  { text = "Commits, branches, merges, tags" },
+]
+
+[[lessons.quiz]]
+prompt = "What does DORA research say about speed vs stability?"
+explanation = "Elite performers score high on both; the practices that speed you up also make you more stable."
+options = [
+  { text = "You must trade one for the other" },
+  { text = "The best teams excel at both - speed and stability go together, they are not a trade-off", correct = true },
+  { text = "Stability does not matter" },
+  { text = "Only speed can be measured" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the point of an SRE 'error budget'?"
+explanation = "Reliable enough, not perfect - the budget balances new features against stability. Blameless postmortems keep the learning honest."
+options = [
+  { text = "To bill customers for downtime" },
+  { text = "To fire whoever caused an outage" },
+  { text = "100% reliability is the wrong target; you set an objective and treat the allowed unreliability as a budget to spend on shipping features", correct = true },
+  { text = "To prevent any deployment ever" },
+]
+
+[[lessons]]
+title = "Putting it together - commit to production"
+type = "text"
+duration = "9 min"
+body = "16-putting-it-together-commit-to-production.md"
+
+[[lessons]]
+title = "Quiz: Putting it together - commit to production"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the end-to-end flow, what produces the artifact that gets deployed?"
+explanation = "Build once in CI, promote the same artifact through staging to production."
+options = [
+  { text = "The developer builds it by hand on production" },
+  { text = "A passing CI pipeline builds a versioned artifact once (often a container image), which is then promoted", correct = true },
+  { text = "Each environment builds its own from scratch" },
+  { text = "The monitoring system generates it" },
+]
+
+[[lessons.quiz]]
+prompt = "What closes the DevOps loop in the end-to-end path?"
+explanation = "Observe in production, learn, feed it into the next commit - flow and feedback."
+options = [
+  { text = "Deleting the old servers" },
+  { text = "Feedback from observing production flows back into planning the next change", correct = true },
+  { text = "Rebuilding the artifact nightly" },
+  { text = "Turning off alerts once deployed" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a sensible way to adopt DevOps on a project?"
+explanation = "Incremental adoption: each practice shortens the idea-to-feedback loop, which is the point."
+options = [
+  { text = "Adopt every tool at once on day one" },
+  { text = "Start with CI, then automated deployment, then infrastructure as code, then observability - each step shortens the feedback loop", correct = true },
+  { text = "Never change anything already working" },
+  { text = "Only measure, never automate" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "In one sentence, what is DevOps?"
+explanation = "Flow (idea to production) and feedback (production to next change) - tools serve that goal."
+options = [
+  { text = "A single automation tool" },
+  { text = "A culture and set of practices for delivering software quickly, safely and often, built on flow and feedback", correct = true },
+  { text = "The team that only runs servers" },
+  { text = "A cloud provider" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Continuous Integration guarantee?"
+explanation = "CI is build+test on every push to a shared branch; it is the foundation continuous delivery builds on."
+options = [
+  { text = "Automatic production deploys" },
+  { text = "Every pushed change is built and tested automatically, catching integration issues within minutes", correct = true },
+  { text = "Zero bugs ever reach any branch" },
+  { text = "Servers defined in code" },
+]
+
+[[lessons.quiz]]
+prompt = "Continuous Deployment differs from Continuous Delivery because it…"
+explanation = "Delivery keeps builds releasable behind a button; deployment presses the button automatically."
+options = [
+  { text = "skips testing entirely" },
+  { text = "only works for mobile apps" },
+  { text = "releases every change that passes the pipeline to production automatically, with no human gate", correct = true },
+  { text = "requires manual builds" },
+]
+
+[[lessons.quiz]]
+prompt = "Why 'build once, promote the same artifact'?"
+explanation = "The tested artifact and the released artifact must be identical."
+options = [
+  { text = "To save disk space" },
+  { text = "So production runs exactly what was tested in staging - rebuilding per environment risks divergence", correct = true },
+  { text = "Because artifacts cannot be copied" },
+  { text = "It is a Kubernetes requirement" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes an Infrastructure-as-Code tool 'idempotent'?"
+explanation = "Idempotence makes re-applying safe: only drift is corrected."
+options = [
+  { text = "It runs exactly once" },
+  { text = "Re-applying the same config converges to the same state; already-correct resources are untouched", correct = true },
+  { text = "It rebuilds everything each run" },
+  { text = "It only creates, never updates" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between a container image and a container?"
+explanation = "docker build -> image; docker run -> container."
+options = [
+  { text = "Nothing" },
+  { text = "The image is the built, versioned artifact; the container is a running instance of it", correct = true },
+  { text = "The container is stored in a registry, the image runs" },
+  { text = "Images are only for Windows" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a container orchestrator like Kubernetes provide?"
+explanation = "Declare desired state (e.g. 3 replicas); Kubernetes reconciles reality to it continuously."
+options = [
+  { text = "A code editor" },
+  { text = "Maintaining a declared desired state across a cluster - self-healing, scaling, and rescheduling containers", correct = true },
+  { text = "A single container on one laptop" },
+  { text = "A replacement for version control" },
+]
+
+[[lessons.quiz]]
+prompt = "Metrics tell you something is wrong, traces tell you where - what do logs give you?"
+explanation = "Logs are the detailed events; metrics are health, traces localize across services - used together."
+options = [
+  { text = "The exact detail of what happened for a specific event", correct = true },
+  { text = "The CPU temperature" },
+  { text = "The deployment frequency" },
+  { text = "The Dockerfile" },
+]
+
+[[lessons.quiz]]
+prompt = "Which are the four DORA metrics?"
+explanation = "Two speed, two stability - and elite teams excel at both."
+options = [
+  { text = "Uptime, cost, headcount, latency" },
+  { text = "Deployment frequency, lead time for changes, change failure rate, time to restore service", correct = true },
+  { text = "Commits, PRs, merges, releases" },
+  { text = "CPU, memory, disk, network" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a blameless postmortem?"
+explanation = "People are honest only when not punished; honesty is how you fix the real, systemic causes."
+options = [
+  { text = "To identify who to fire" },
+  { text = "To avoid ever writing about incidents" },
+  { text = "To analyze the system and process that allowed an incident, without blaming individuals, so causes get honestly fixed", correct = true },
+  { text = "To increase the alert count" },
+]

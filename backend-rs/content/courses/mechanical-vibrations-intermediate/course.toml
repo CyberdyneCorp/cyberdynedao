@@ -1,0 +1,273 @@
+title = "Mechanical Vibrations — Intermediate"
+description = "The quantitative core: frequency response and the magnification factor, transmissibility and vibration isolation, base excitation and rotating unbalance, the tuned mass damper, and measurement of damping. NumPy/SciPy and MATLAB code throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Frequency response and the magnification factor"
+type = "text"
+duration = "13 min"
+body = "00-frequency-response-and-the-magnification-factor.md"
+
+[[lessons]]
+title = "Quiz: Frequency response and the magnification factor"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The dynamic magnification factor M(r) is given by?"
+explanation = "M(r) = X/X_static for a harmonically forced SDOF system."
+options = [
+  { text = "1 / sqrt((1 - r^2)^2 + (2 zeta r)^2)", correct = true },
+  { text = "(1 - r^2)^2 + (2 zeta r)^2" },
+  { text = "1 / (1 - r^2)" },
+  { text = "2 zeta r" },
+]
+
+[[lessons.quiz]]
+prompt = "Near resonance the peak magnification is approximately?"
+explanation = "Lightly damped systems peak near 1/(2 zeta), so low damping means a tall peak."
+options = [
+  { text = "1/(2 zeta)", correct = true },
+  { text = "2 zeta" },
+  { text = "1 - zeta" },
+  { text = "zeta^2" },
+]
+
+[[lessons.quiz]]
+prompt = "At the resonance crossing r = 1, the phase lag is about?"
+explanation = "Phi = 90 degrees at r = 1 regardless of damping, the cleanest resonance marker."
+options = [
+  { text = "90 degrees", correct = true },
+  { text = "0 degrees" },
+  { text = "180 degrees" },
+  { text = "45 degrees" },
+]
+
+[[lessons]]
+title = "Transmissibility and vibration isolation"
+type = "text"
+duration = "13 min"
+body = "02-transmissibility-and-vibration-isolation.md"
+
+[[lessons]]
+title = "Quiz: Transmissibility and vibration isolation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Force transmissibility curves all pass through T_r = 1 at which frequency ratio?"
+explanation = "All transmissibility curves cross unity at r = sqrt(2); isolation needs r > sqrt(2)."
+options = [
+  { text = "r = sqrt(2)", correct = true },
+  { text = "r = 1" },
+  { text = "r = 0" },
+  { text = "r = 2" },
+]
+
+[[lessons.quiz]]
+prompt = "To isolate a machine, the mount should be designed so that?"
+explanation = "A soft mount (low omega_n) puts operation in the r > sqrt(2) isolation region."
+options = [
+  { text = "The operating frequency lies well above the mount natural frequency", correct = true },
+  { text = "The operating frequency equals the mount natural frequency" },
+  { text = "The mount is as stiff as possible" },
+  { text = "Damping is removed entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "For r > sqrt(2), increasing damping has what effect on isolation?"
+explanation = "More damping helps near resonance but raises T_r above sqrt(2), worsening isolation."
+options = [
+  { text = "It worsens isolation", correct = true },
+  { text = "It always improves isolation" },
+  { text = "It has no effect at all" },
+  { text = "It shifts the crossover to r = 1" },
+]
+
+[[lessons]]
+title = "Base excitation and rotating unbalance"
+type = "text"
+duration = "13 min"
+body = "04-base-excitation-and-rotating-unbalance.md"
+
+[[lessons]]
+title = "Quiz: Base excitation and rotating unbalance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For rotating unbalance, the injected force scales with?"
+explanation = "The eccentric mass produces a force m e omega^2, growing with the square of speed."
+options = [
+  { text = "omega^2 (the square of speed)", correct = true },
+  { text = "omega (linearly with speed)" },
+  { text = "1/omega" },
+  { text = "a constant independent of speed" },
+]
+
+[[lessons.quiz]]
+prompt = "For rotating unbalance at high speed (r >> 1), the response MX/(me) approaches?"
+explanation = "MX/(me) -> 1 as r grows, so the mass amplitude approaches me/M."
+options = [
+  { text = "A constant value of about 1", correct = true },
+  { text = "Zero" },
+  { text = "Infinity" },
+  { text = "r^4" },
+]
+
+[[lessons.quiz]]
+prompt = "Base excitation displacement transmissibility uses the same formula as?"
+explanation = "Mass displacement transmissibility for base motion equals the force transmissibility."
+options = [
+  { text = "Force transmissibility", correct = true },
+  { text = "The logarithmic decrement" },
+  { text = "The static deflection formula" },
+  { text = "The mass matrix eigenvalues" },
+]
+
+[[lessons]]
+title = "The tuned mass damper"
+type = "text"
+duration = "12 min"
+body = "06-the-tuned-mass-damper.md"
+
+[[lessons]]
+title = "Quiz: The tuned mass damper"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An ideal undamped tuned absorber tuned to the disturbance frequency does what to the primary mass?"
+explanation = "The absorber moves out of phase and its spring force cancels the applied force."
+options = [
+  { text = "Drives its steady amplitude toward zero", correct = true },
+  { text = "Doubles its amplitude" },
+  { text = "Has no effect" },
+  { text = "Increases its natural frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Den Hartog's optimum tuning ratio for mass ratio mu is?"
+explanation = "Den Hartog tuning sets the absorber frequency to 1/(1 + mu) of the primary."
+options = [
+  { text = "omega2/omega1 = 1/(1 + mu)", correct = true },
+  { text = "omega2/omega1 = 1 + mu" },
+  { text = "omega2/omega1 = mu" },
+  { text = "omega2/omega1 = sqrt(mu)" },
+]
+
+[[lessons.quiz]]
+prompt = "Taipei 101 famously uses which device to limit sway?"
+explanation = "Its 660-tonne pendulum TMD is a classic real-world dynamic absorber."
+options = [
+  { text = "A large pendulum tuned mass damper", correct = true },
+  { text = "A magnetic levitation core" },
+  { text = "Active rocket thrusters" },
+  { text = "A water-filled flywheel" },
+]
+
+[[lessons]]
+title = "Measuring damping and the half-power method"
+type = "text"
+duration = "12 min"
+body = "08-measuring-damping-and-the-half-power-method.md"
+
+[[lessons]]
+title = "Quiz: Measuring damping and the half-power method"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The half-power (3 dB) points on an FRF are where the response falls to?"
+explanation = "At -3 dB the magnitude is 1/sqrt(2) of the peak; the bandwidth gives damping."
+options = [
+  { text = "1/sqrt(2) of the peak", correct = true },
+  { text = "Half of the peak" },
+  { text = "Zero" },
+  { text = "Twice the peak" },
+]
+
+[[lessons.quiz]]
+prompt = "The half-power method estimates damping as?"
+explanation = "The fractional bandwidth between the half-power points equals 2 zeta."
+options = [
+  { text = "zeta ~ (omega2 - omega1) / (2 omega_n)", correct = true },
+  { text = "zeta ~ (omega2 - omega1) * omega_n" },
+  { text = "zeta ~ omega_n / (omega2 - omega1)" },
+  { text = "zeta ~ omega2 + omega1" },
+]
+
+[[lessons.quiz]]
+prompt = "The quality factor Q is approximately?"
+explanation = "A sharp, narrow peak (high Q) means light damping, Q ~ 1/(2 zeta)."
+options = [
+  { text = "1/(2 zeta)", correct = true },
+  { text = "2 zeta" },
+  { text = "zeta^2" },
+  { text = "1 - zeta" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The magnification factor peaks near which frequency ratio?"
+explanation = "Resonance sits near r = 1 with peak height ~ 1/(2 zeta)."
+options = [
+  { text = "r close to 1", correct = true },
+  { text = "r close to 0" },
+  { text = "r close to 10" },
+  { text = "r exactly sqrt(2)" },
+]
+
+[[lessons.quiz]]
+prompt = "Vibration isolation (T_r < 1) requires the frequency ratio to be?"
+explanation = "Below sqrt(2) the mount amplifies; isolation only happens for r > sqrt(2)."
+options = [
+  { text = "Greater than sqrt(2)", correct = true },
+  { text = "Less than 1" },
+  { text = "Exactly 1" },
+  { text = "Exactly sqrt(2)" },
+]
+
+[[lessons.quiz]]
+prompt = "Rotating-unbalance force grows with speed as?"
+explanation = "The eccentric mass injects m e omega^2, so response rises with speed."
+options = [
+  { text = "omega^2", correct = true },
+  { text = "omega" },
+  { text = "1/omega" },
+  { text = "constant" },
+]
+
+[[lessons.quiz]]
+prompt = "A tuned mass damper works by?"
+explanation = "The absorber moves out of phase and counteracts the applied force."
+options = [
+  { text = "Adding a secondary mass-spring tuned to absorb energy at the disturbance frequency", correct = true },
+  { text = "Increasing the primary stiffness only" },
+  { text = "Removing all damping from the system" },
+  { text = "Lowering the excitation amplitude at the source" },
+]
+
+[[lessons.quiz]]
+prompt = "The logarithmic decrement is best used in which domain?"
+explanation = "Log decrement reads successive peaks in a decaying free response."
+options = [
+  { text = "Time domain, from a free ring-down", correct = true },
+  { text = "Frequency domain, from an FRF sweep" },
+  { text = "Static loading tests" },
+  { text = "Thermal measurements" },
+]
+
+[[lessons.quiz]]
+prompt = "A high quality factor Q on an FRF peak indicates?"
+explanation = "Q ~ 1/(2 zeta); a tall narrow peak corresponds to low damping."
+options = [
+  { text = "Light damping and a sharp, narrow peak", correct = true },
+  { text = "Heavy damping and a broad peak" },
+  { text = "That the system is overdamped" },
+  { text = "Zero natural frequency" },
+]

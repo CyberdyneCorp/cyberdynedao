@@ -1,0 +1,273 @@
+title = "Engineering Thermodynamics — Intermediate"
+description = "The quantitative core: the first law for open systems (SFEE), the second law and Carnot limit, entropy and isentropic processes, and a first full pass at the Rankine vapour power cycle - with property-table code, T-s diagrams and component-by-component energy balances."
+level = "Intermediate"
+
+[[lessons]]
+title = "First law for control volumes (SFEE)"
+type = "text"
+duration = "12 min"
+body = "00-first-law-for-control-volumes-sfee.md"
+
+[[lessons]]
+title = "Quiz: First law for control volumes (SFEE)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does enthalpy h, not internal energy u, appear in the SFEE?"
+explanation = "For open systems, flow work pv combines with u to give h = u + pv."
+options = [
+  { text = "It bundles in the flow work pv done pushing fluid across the boundary", correct = true },
+  { text = "Internal energy is undefined for flowing fluids" },
+  { text = "Enthalpy is always larger" },
+  { text = "Flow work is ignored" },
+]
+
+[[lessons.quiz]]
+prompt = "An ideal throttling valve (no shaft work, adiabatic) satisfies which relation?"
+explanation = "A throttle is isenthalpic: h1 = h2."
+options = [
+  { text = "h1 = h2 (isenthalpic)", correct = true },
+  { text = "s1 = s2 (isentropic)" },
+  { text = "T1 = T2 (isothermal)" },
+  { text = "p1 = p2 (isobaric)" },
+]
+
+[[lessons.quiz]]
+prompt = "For an adiabatic turbine with negligible KE/PE, the specific shaft work is:"
+explanation = "Steady adiabatic turbine: w_s = h1 - h2 (work out positive)."
+options = [
+  { text = "w_s = h1 - h2", correct = true },
+  { text = "w_s = h2 - h1" },
+  { text = "w_s = u1 - u2" },
+  { text = "w_s = 0" },
+]
+
+[[lessons]]
+title = "The second law and the Carnot limit"
+type = "text"
+duration = "12 min"
+body = "02-the-second-law-and-the-carnot-limit.md"
+
+[[lessons]]
+title = "Quiz: The second law and the Carnot limit"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Kelvin-Planck statement of the second law says:"
+explanation = "Kelvin-Planck: some heat must be rejected; 100% conversion from one reservoir is impossible."
+options = [
+  { text = "No cycle can convert heat entirely into work from a single reservoir", correct = true },
+  { text = "Heat flows spontaneously from cold to hot" },
+  { text = "Energy is always conserved" },
+  { text = "Entropy of the universe decreases" },
+]
+
+[[lessons.quiz]]
+prompt = "The Carnot efficiency between reservoirs at TH and TL is:"
+explanation = "Reversible (Carnot) efficiency is 1 - TL/TH with absolute temperatures."
+options = [
+  { text = "1 - TL/TH", correct = true },
+  { text = "1 - TH/TL" },
+  { text = "TL/TH" },
+  { text = "TH/(TH - TL)" },
+]
+
+[[lessons.quiz]]
+prompt = "Raising the source temperature TH (fixed TL) does what to the Carnot ceiling?"
+explanation = "Higher TH increases 1 - TL/TH, so the efficiency ceiling rises."
+options = [
+  { text = "Raises it", correct = true },
+  { text = "Lowers it" },
+  { text = "Leaves it unchanged" },
+  { text = "Drives it negative" },
+]
+
+[[lessons]]
+title = "Entropy and isentropic processes"
+type = "text"
+duration = "13 min"
+body = "04-entropy-and-isentropic-processes.md"
+
+[[lessons]]
+title = "Quiz: Entropy and isentropic processes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Entropy generation S_gen for any real process obeys:"
+explanation = "The second law requires S_gen >= 0; it is zero only for reversible processes."
+options = [
+  { text = "S_gen >= 0", correct = true },
+  { text = "S_gen <= 0" },
+  { text = "S_gen = 0 always" },
+  { text = "S_gen can be any sign" },
+]
+
+[[lessons.quiz]]
+prompt = "A reversible adiabatic process is:"
+explanation = "Reversible (S_gen=0) plus adiabatic (Q=0) gives constant entropy."
+options = [
+  { text = "Isentropic (constant entropy)", correct = true },
+  { text = "Isenthalpic" },
+  { text = "Isobaric" },
+  { text = "Isothermal" },
+]
+
+[[lessons.quiz]]
+prompt = "For an isentropic ideal gas, T2/T1 equals:"
+explanation = "Isentropic ideal-gas relation: T2/T1 = (p2/p1)^((gamma-1)/gamma)."
+options = [
+  { text = "(p2/p1)^((gamma-1)/gamma)", correct = true },
+  { text = "(p2/p1)^gamma" },
+  { text = "p2/p1" },
+  { text = "(p1/p2)^gamma" },
+]
+
+[[lessons]]
+title = "The Rankine vapour power cycle"
+type = "text"
+duration = "14 min"
+body = "06-the-rankine-vapour-power-cycle.md"
+
+[[lessons]]
+title = "Quiz: The Rankine vapour power cycle"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does Rankine use water that changes phase rather than a gas cycle?"
+explanation = "Pumping incompressible liquid needs little work, unlike compressing a gas."
+options = [
+  { text = "Pumping liquid costs far less than compressing vapour", correct = true },
+  { text = "Water cannot be heated" },
+  { text = "Gases cannot drive turbines" },
+  { text = "Phase change violates the first law" },
+]
+
+[[lessons.quiz]]
+prompt = "In the ideal Rankine cycle, the boiler process is:"
+explanation = "Heat is added at constant pressure in the boiler (2->3)."
+options = [
+  { text = "Isobaric heat addition", correct = true },
+  { text = "Isentropic expansion" },
+  { text = "Isenthalpic throttling" },
+  { text = "Constant-volume heating" },
+]
+
+[[lessons.quiz]]
+prompt = "Thermal efficiency of the ideal Rankine cycle can be written as:"
+explanation = "eta = (w_t - w_p)/q_in = 1 - q_out/q_in."
+options = [
+  { text = "1 - q_out/q_in", correct = true },
+  { text = "1 - q_in/q_out" },
+  { text = "w_p/w_t" },
+  { text = "q_in/w_net" },
+]
+
+[[lessons]]
+title = "Improving Rankine: reheat and regeneration"
+type = "text"
+duration = "12 min"
+body = "08-improving-rankine-reheat-and-regeneration.md"
+
+[[lessons]]
+title = "Quiz: Improving Rankine: reheat and regeneration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The main purpose of reheat in a Rankine cycle is to:"
+explanation = "Reheat avoids excessive moisture at turbine exit while adding output."
+options = [
+  { text = "Keep turbine-exit steam quality high and add work", correct = true },
+  { text = "Reduce boiler pressure" },
+  { text = "Eliminate the condenser" },
+  { text = "Make the pump unnecessary" },
+]
+
+[[lessons.quiz]]
+prompt = "Regeneration improves efficiency primarily by:"
+explanation = "Bled steam preheats feedwater, so less external heat is added at low temperature."
+options = [
+  { text = "Preheating feedwater, raising the mean heat-addition temperature", correct = true },
+  { text = "Lowering the condenser temperature" },
+  { text = "Increasing turbine exit moisture" },
+  { text = "Removing the boiler" },
+]
+
+[[lessons.quiz]]
+prompt = "Adding more feedwater heaters gives:"
+explanation = "Each extra heater helps less than the previous one - diminishing returns."
+options = [
+  { text = "Diminishing efficiency returns", correct = true },
+  { text = "Linearly unlimited gains" },
+  { text = "No change at all" },
+  { text = "Decreasing efficiency" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "For a steady adiabatic nozzle (no shaft work), the exit velocity is found from:"
+explanation = "A nozzle converts enthalpy drop into kinetic energy."
+options = [
+  { text = "V2 = sqrt(V1^2 + 2(h1 - h2))", correct = true },
+  { text = "V2 = h1 - h2" },
+  { text = "V2 = sqrt(2 q)" },
+  { text = "V2 = V1" },
+]
+
+[[lessons.quiz]]
+prompt = "A refrigerator's reversible coefficient of performance is:"
+explanation = "COP_ref(Carnot) = TL/(TH - TL); the heat pump version adds 1."
+options = [
+  { text = "TL/(TH - TL)", correct = true },
+  { text = "TH/(TH - TL)" },
+  { text = "1 - TL/TH" },
+  { text = "(TH - TL)/TL" },
+]
+
+[[lessons.quiz]]
+prompt = "The Clausius inequality states that for a cycle:"
+explanation = "Clausius inequality: closed integral of dQ/T <= 0, equality for reversible cycles."
+options = [
+  { text = "The cyclic integral of dQ/T is <= 0", correct = true },
+  { text = "The cyclic integral of dQ/T is > 0" },
+  { text = "dU = 0 only if reversible" },
+  { text = "Q = W for every cycle" },
+]
+
+[[lessons.quiz]]
+prompt = "Turbine isentropic efficiency is defined as:"
+explanation = "Actual work over ideal (isentropic) work: (h1-h2)/(h1-h2s)."
+options = [
+  { text = "(h1 - h2)/(h1 - h2s)", correct = true },
+  { text = "(h1 - h2s)/(h1 - h2)" },
+  { text = "(h2 - h1)/(h2s - h1)" },
+  { text = "h2/h1" },
+]
+
+[[lessons.quiz]]
+prompt = "Which change LOWERS Rankine thermal efficiency?"
+explanation = "Higher condenser pressure raises the heat-rejection temperature, cutting efficiency."
+options = [
+  { text = "Raising the condenser pressure", correct = true },
+  { text = "Raising the boiler pressure" },
+  { text = "Superheating the steam" },
+  { text = "Adding regeneration" },
+]
+
+[[lessons.quiz]]
+prompt = "The pump work in a Rankine cycle is approximated by:"
+explanation = "For nearly incompressible liquid, w_p = h2 - h1 ~ v1(p2 - p1)."
+options = [
+  { text = "v1 (p2 - p1)", correct = true },
+  { text = "cp (T2 - T1)" },
+  { text = "R T ln(p2/p1)" },
+  { text = "h3 - h4" },
+]

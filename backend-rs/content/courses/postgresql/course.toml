@@ -1,0 +1,181 @@
+title = "PostgreSQL — Beyond SQL"
+description = "The advanced open-source relational database: psql and rich types, then Postgres superpowers — JSONB, upserts, CTEs and window functions — plus indexing and integrity. Assumes you know basic SQL."
+level = "Intermediate"
+
+[[lessons]]
+title = "PostgreSQL essentials"
+type = "text"
+duration = "9 min"
+body = "00-postgresql-essentials.md"
+
+[[lessons]]
+title = "Quiz: PostgreSQL essentials"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which shell command connects to and explores a PostgreSQL database?"
+explanation = "The lesson connects and explores with the psql shell."
+options = [
+  { text = "pgsh" },
+  { text = "psql", correct = true },
+  { text = "pgcli-only" },
+  { text = "postgres-shell" },
+]
+
+[[lessons.quiz]]
+prompt = "In psql, which meta-command lists the tables?"
+explanation = "\\dt lists tables, while \\l lists databases and \\d users describes a table."
+options = [
+  { text = "\\l" },
+  { text = "\\d users" },
+  { text = "\\dt", correct = true },
+  { text = "\\q" },
+]
+
+[[lessons.quiz]]
+prompt = "Which property describes PostgreSQL according to the lesson?"
+explanation = "The lesson calls Postgres a standards-compliant, fully ACID database."
+options = [
+  { text = "It is a NoSQL document store with no SQL support" },
+  { text = "It is fully ACID and standards-compliant", correct = true },
+  { text = "It only supports INTEGER and TEXT types" },
+  { text = "It cannot be extended with extensions" },
+]
+
+[[lessons]]
+title = "Beyond standard SQL"
+type = "text"
+duration = "11 min"
+body = "02-beyond-standard-sql.md"
+
+[[lessons]]
+title = "Quiz: Beyond standard SQL"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which JSONB operator returns a value as text?"
+explanation = "The lesson notes that ->> gets text from a JSONB value."
+options = [
+  { text = "->" },
+  { text = "->>", correct = true },
+  { text = "#>" },
+  { text = "@>" },
+]
+
+[[lessons.quiz]]
+prompt = "What does an INSERT with ON CONFLICT DO UPDATE accomplish?"
+explanation = "ON CONFLICT DO UPDATE is the upsert pattern that inserts or updates."
+options = [
+  { text = "It deletes conflicting rows" },
+  { text = "It performs an upsert, inserting or updating", correct = true },
+  { text = "It always raises an error on conflict" },
+  { text = "It creates a new table" },
+]
+
+[[lessons.quiz]]
+prompt = "How do window functions differ from GROUP BY?"
+explanation = "Window functions compute across rows without collapsing them, unlike GROUP BY."
+options = [
+  { text = "They compute across rows without collapsing them", correct = true },
+  { text = "They always collapse rows into one" },
+  { text = "They cannot use PARTITION BY" },
+  { text = "They only work on JSONB columns" },
+]
+
+[[lessons]]
+title = "Performance & integrity"
+type = "text"
+duration = "9 min"
+body = "04-performance-integrity.md"
+
+[[lessons]]
+title = "Quiz: Performance & integrity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which index type powers fast JSONB and array containment queries?"
+explanation = "GIN indexes power fast JSONB and array containment queries."
+options = [
+  { text = "B-tree" },
+  { text = "GIN", correct = true },
+  { text = "Hash" },
+  { text = "BRIN" },
+]
+
+[[lessons.quiz]]
+prompt = "What does EXPLAIN ANALYZE show?"
+explanation = "EXPLAIN ANALYZE shows how Postgres executes a query and where the time goes."
+options = [
+  { text = "It rewrites the query automatically" },
+  { text = "How Postgres executes a query and where time goes", correct = true },
+  { text = "The list of all databases" },
+  { text = "The table schema definition" },
+]
+
+[[lessons.quiz]]
+prompt = "On a big table, a Seq Scan in the query plan usually indicates what?"
+explanation = "A Seq Scan on a big table usually means you need an index."
+options = [
+  { text = "The query is optimal" },
+  { text = "You need an index", correct = true },
+  { text = "The table is corrupted" },
+  { text = "A foreign key is missing" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "Which list correctly contains rich types offered by PostgreSQL?"
+explanation = "The lesson lists BOOLEAN, TIMESTAMPTZ, UUID, NUMERIC, arrays, and JSONB among rich types."
+options = [
+  { text = "BOOLEAN, TIMESTAMPTZ, UUID, JSONB, arrays", correct = true },
+  { text = "Only INTEGER and TEXT" },
+  { text = "VARCHAR and BLOB only" },
+  { text = "DOCUMENT and COLLECTION" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a WITH clause (CTE) in a query?"
+explanation = "A CTE uses WITH to name a subquery so complex queries read top-to-bottom."
+options = [
+  { text = "It names a subquery so complex queries read top-to-bottom", correct = true },
+  { text = "It creates an index automatically" },
+  { text = "It enforces a foreign key constraint" },
+  { text = "It converts JSON to text" },
+]
+
+[[lessons.quiz]]
+prompt = "Which constraints can the database enforce to keep data consistent?"
+explanation = "The lesson lists foreign keys, CHECK, UNIQUE, and NOT NULL constraints."
+options = [
+  { text = "Foreign keys, CHECK, UNIQUE, and NOT NULL", correct = true },
+  { text = "Only NOT NULL" },
+  { text = "Only primary keys" },
+  { text = "No constraints are supported" },
+]
+
+[[lessons.quiz]]
+prompt = "Which extensions are cited as adding whole new capabilities to Postgres?"
+explanation = "The essentials lesson cites pgvector (embeddings) and PostGIS (geospatial) as extensions."
+options = [
+  { text = "pgvector for embeddings and PostGIS for geospatial", correct = true },
+  { text = "psql and pgcli" },
+  { text = "B-tree and GIN" },
+  { text = "BEGIN and COMMIT" },
+]
+
+[[lessons.quiz]]
+prompt = "Wrapping changes in BEGIN and COMMIT does what?"
+explanation = "Constraints wrapped in transactions (BEGIN/COMMIT) keep data consistent."
+options = [
+  { text = "Wraps them in a transaction to keep data consistent", correct = true },
+  { text = "Creates a GIN index" },
+  { text = "Lists the databases" },
+  { text = "Performs an upsert" },
+]

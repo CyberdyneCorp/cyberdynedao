@@ -1,0 +1,585 @@
+title = "Fine-Tuning Large Language Models"
+description = "Fine-tune models from the ground up: start with a small neural network in PyTorch, then scale to large language models with transfer learning, LoRA and QLoRA, instruction-tuning data, evaluation and deployment - with hands-on code, diagrams, and practitioner video lessons."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "6 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does this course start?"
+options = [
+  { text = "With fine-tuning a small model in PyTorch, then scaling to LLMs", correct = true },
+  { text = "With deploying a giant model on a cluster" },
+  { text = "With no code at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What is in the second half of the course?"
+options = [
+  { text = "Video lessons from practitioners, each with a written summary and mindmap", correct = true },
+  { text = "Only multiple-choice questions" },
+  { text = "A single PDF" },
+]
+
+[[lessons]]
+title = "What fine-tuning is and why it matters"
+type = "text"
+duration = "9 min"
+body = "02-what-fine-tuning-is-and-why-it-matters.md"
+
+[[lessons]]
+title = "Quiz: What fine-tuning is and why it matters"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does fine-tuning change, compared with prompting or RAG?"
+explanation = "Fine-tuning continues training and updates the weights; prompting and RAG leave the weights untouched."
+options = [
+  { text = "It changes the model's weights", correct = true },
+  { text = "It only changes the input prompt" },
+  { text = "It only adds documents at inference time" },
+]
+
+[[lessons.quiz]]
+prompt = "For adding fresh, frequently-changing facts, which tool is usually the best fit?"
+explanation = "Fine-tuning teaches behavior and form; RAG is the better tool for injecting up-to-date facts."
+options = [
+  { text = "Retrieval augmented generation (RAG)", correct = true },
+  { text = "Full fine-tuning every hour" },
+  { text = "Deleting the base model" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a 'base model'?"
+options = [
+  { text = "A raw next-token predictor from pretraining", correct = true },
+  { text = "A model that has been quantized to 4-bit" },
+  { text = "A dataset of instructions" },
+]
+
+[[lessons]]
+title = "Training a neural network in PyTorch"
+type = "text"
+duration = "11 min"
+body = "04-training-a-neural-network-in-pytorch.md"
+
+[[lessons]]
+title = "Quiz: Training a neural network in PyTorch"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the correct order inside a PyTorch training step?"
+explanation = "You compute outputs and loss, clear old gradients, backpropagate, then update the weights."
+options = [
+  { text = "forward, loss, zero_grad, backward, step", correct = true },
+  { text = "backward, step, forward, loss, zero_grad" },
+  { text = "step, forward, backward, loss, zero_grad" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `loss.backward()` do?"
+explanation = "backward() computes gradients; the optimizer's step() applies them."
+options = [
+  { text = "Uses autograd to compute gradients of the loss w.r.t. parameters", correct = true },
+  { text = "Updates the weights directly" },
+  { text = "Loads the next batch of data" },
+]
+
+[[lessons.quiz]]
+prompt = "Why call `optimizer.zero_grad()` each step?"
+options = [
+  { text = "PyTorch accumulates gradients, so old ones must be cleared", correct = true },
+  { text = "It frees the GPU entirely" },
+  { text = "It shuffles the dataset" },
+]
+
+[[lessons]]
+title = "Fine-tuning a small model in PyTorch"
+type = "text"
+duration = "11 min"
+body = "06-fine-tuning-a-small-model-in-pytorch.md"
+
+[[lessons]]
+title = "Quiz: Fine-tuning a small model in PyTorch"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do you freeze the backbone when fine-tuning a small pretrained model?"
+explanation = "Freezing keeps the general features and means fewer parameters to update - faster and lighter."
+options = [
+  { text = "To reuse learned features and update only a small, cheap part", correct = true },
+  { text = "To make the model forget everything it learned" },
+  { text = "Because frozen layers train faster than the optimizer" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with training from scratch, fine-tuning uses a learning rate that is:"
+explanation = "A small LR nudges the good pretrained weights instead of overwriting them."
+options = [
+  { text = "Much smaller", correct = true },
+  { text = "Much larger" },
+  { text = "Exactly the same and never changes" },
+]
+
+[[lessons.quiz]]
+prompt = "In PyTorch, how do you stop a parameter from being updated?"
+options = [
+  { text = "Set param.requires_grad = False", correct = true },
+  { text = "Delete the parameter from the model" },
+  { text = "Call param.backward()" },
+]
+
+[[lessons]]
+title = "From small models to large language models"
+type = "text"
+duration = "10 min"
+body = "08-from-small-models-to-large-language-models.md"
+
+[[lessons]]
+title = "Quiz: From small models to large language models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What objective is an LLM trained on?"
+explanation = "Self-supervised next-token prediction at scale produces fluent language."
+options = [
+  { text = "Predicting the next token given the previous tokens", correct = true },
+  { text = "Sorting tokens alphabetically" },
+  { text = "Compressing images" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between a base model and an instruct model?"
+options = [
+  { text = "The instruct model was fine-tuned to follow instructions helpfully", correct = true },
+  { text = "The base model is always larger" },
+  { text = "The instruct model cannot generate text" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a tokenizer do?"
+options = [
+  { text = "Splits text into subword tokens and maps them to integer IDs", correct = true },
+  { text = "Computes gradients for the optimizer" },
+  { text = "Stores the model on the GPU" },
+]
+
+[[lessons]]
+title = "Full fine-tuning vs parameter-efficient fine-tuning"
+type = "text"
+duration = "12 min"
+body = "10-full-fine-tuning-vs-parameter-efficient-fine-tuning.md"
+
+[[lessons]]
+title = "Quiz: Full fine-tuning vs parameter-efficient fine-tuning"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does LoRA train instead of the full weight matrix?"
+explanation = "LoRA freezes W and learns a low-rank update B*A, a tiny fraction of the parameters."
+options = [
+  { text = "Two small low-rank matrices whose product is added to the frozen weight", correct = true },
+  { text = "A brand new full-size copy of every layer" },
+  { text = "Only the tokenizer vocabulary" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the 'Q' in QLoRA add over plain LoRA?"
+explanation = "QLoRA quantizes the base to 4-bit so large models fit on a single consumer GPU."
+options = [
+  { text = "It loads the frozen base model in 4-bit quantized form to save memory", correct = true },
+  { text = "It doubles the learning rate" },
+  { text = "It removes the need for any training data" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is full fine-tuning of a large LLM so memory-hungry?"
+options = [
+  { text = "Weights, gradients, and optimizer state for every parameter sit on the GPU", correct = true },
+  { text = "Because it never uses a GPU" },
+  { text = "Because it must store the entire internet" },
+]
+
+[[lessons]]
+title = "Preparing data for instruction tuning"
+type = "text"
+duration = "10 min"
+body = "12-preparing-data-for-instruction-tuning.md"
+
+[[lessons]]
+title = "Quiz: Preparing data for instruction tuning"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For instruction tuning, what generally matters most?"
+explanation = "Quality and consistency beat raw volume; the model copies whatever patterns it sees."
+options = [
+  { text = "A small set of clean, consistent, high-quality examples", correct = true },
+  { text = "The largest possible number of noisy examples" },
+  { text = "Using no examples at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must you format data with the model's own chat template?"
+explanation = "Mismatched templates degrade results; apply_chat_template uses the correct format."
+options = [
+  { text = "The model was trained with those special tokens and role markers", correct = true },
+  { text = "Because JSONL is required by law" },
+  { text = "To make the file larger" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a validation split for?"
+options = [
+  { text = "Data held out from training to check for overfitting and real progress", correct = true },
+  { text = "Extra data mixed into training to speed it up" },
+  { text = "The tokenizer vocabulary" },
+]
+
+[[lessons]]
+title = "Evaluating and deploying fine-tuned models"
+type = "text"
+duration = "10 min"
+body = "14-evaluating-and-deploying-fine-tuned-models.md"
+
+[[lessons]]
+title = "Quiz: Evaluating and deploying fine-tuned models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Training loss falls but validation loss rises. What is happening?"
+explanation = "Diverging train and validation loss is the classic sign of overfitting."
+options = [
+  { text = "Overfitting - the model is memorizing the training set", correct = true },
+  { text = "The model is perfectly generalizing" },
+  { text = "The tokenizer has changed" },
+]
+
+[[lessons.quiz]]
+prompt = "What does merging a LoRA adapter produce?"
+explanation = "merge_and_unload folds the low-rank update into W so you can ship one model."
+options = [
+  { text = "A single standalone model with the adapter folded into the base weights", correct = true },
+  { text = "A larger training dataset" },
+  { text = "A new tokenizer" },
+]
+
+[[lessons.quiz]]
+prompt = "Why quantize a model to a format like GGUF before serving?"
+options = [
+  { text = "Lower memory and higher throughput, trading a little quality", correct = true },
+  { text = "To make it impossible to run on CPU" },
+  { text = "To delete the fine-tuned weights" },
+]
+
+[[lessons]]
+title = "Video: Train a tiny LLM from scratch on your PC"
+type = "video"
+duration = "13 min"
+content_url = "https://www.youtube.com/watch?v=T9egZA5ppQw"
+body = "16-video-train-a-tiny-llm-from-scratch-on-your-pc.md"
+
+[[lessons]]
+title = "Quiz: Video: Train a tiny LLM from scratch on your PC"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the video, what size model is trained on the roughly 1 megabyte complete works of Shakespeare?"
+explanation = "Gary trains a 10 million parameter model on about 1 megabyte of Shakespeare text; the 24 million parameter model is used later with the larger TinyStories dataset."
+options = [
+  { text = "A 10 million parameter model", correct = true },
+  { text = "A 24 million parameter model" },
+  { text = "A 1 billion parameter model" },
+  { text = "A 50 million parameter model" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the TinyStories dataset let a very small model learn to produce fluent, consistent stories?"
+explanation = "TinyStories is a synthetic dataset of short stories using only words a young child would know, so the simple structure and limited vocabulary let a small model learn word relationships much faster."
+options = [
+  { text = "It uses simple sentences and a small vocabulary a three or four year old would understand", correct = true },
+  { text = "It contains factual answers like the capital of France" },
+  { text = "It is written entirely in Shakespearean English" },
+  { text = "It requires a large GPU cluster to process" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the tokens-per-parameter argument do when training the larger model?"
+explanation = "Tokens-per-parameter works out how big the model should be based on how many tokens fit each parameter, and the video mentions studies suggesting 20 is a good optimum value."
+options = [
+  { text = "It automatically sizes the model, with about 20 cited as a good optimum", correct = true },
+  { text = "It sets the random seed used during text generation" },
+  { text = "It selects which PyTorch variant to install" },
+  { text = "It downloads the pre-trained checkpoint from HuggingFace" },
+]
+
+[[lessons]]
+title = "Video: Fine-tune your own LLM in minutes"
+type = "video"
+duration = "13 min"
+content_url = "https://www.youtube.com/watch?v=g80Q1sVtikE"
+body = "18-video-fine-tune-your-own-llm-in-minutes.md"
+
+[[lessons]]
+title = "Quiz: Video: Fine-tune your own LLM in minutes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to the video, what is fine-tuning?"
+explanation = "The video opens by defining fine-tuning as adjusting a base model's weights to improve the model's performance on certain specific tasks, which lets small models outperform much larger ones on that task."
+options = [
+  { text = "Adjusting a base model's weights to improve performance on specific tasks", correct = true },
+  { text = "Writing a longer system prompt so the model behaves differently" },
+  { text = "Training a brand new model from scratch on random data" },
+  { text = "Increasing a model's context window so it reads more text" },
+]
+
+[[lessons.quiz]]
+prompt = "What tooling stack does the presenter use to run the fine-tuning?"
+explanation = "The demo uses Unsloth, an open-source fine-tuning library, run in a Google Colab notebook that provides a free Tesla T4 GPU to execute the training code."
+options = [
+  { text = "The Unsloth library inside a Google Colab notebook on a free Tesla T4 GPU", correct = true },
+  { text = "OpenAI's hosted fine-tuning API from the command line" },
+  { text = "A local install of PyTorch Lightning on an H100" },
+  { text = "Hugging Face AutoTrain running on a Google TPU" },
+]
+
+[[lessons.quiz]]
+prompt = "In the demo, what is the role of the LoRA adapters cell?"
+explanation = "The presenter explains the LoRA adapters cell adds adapters so that only a small part of the parameters actually get fine-tuned, which is what keeps the run fast and cheap on a free GPU."
+options = [
+  { text = "It makes only a small part of the model's parameters get fine-tuned", correct = true },
+  { text = "It converts the ShareGPT dataset into ChatML format" },
+  { text = "It downloads the base model from Hugging Face" },
+  { text = "It enables the model to output separate chain-of-thought channels" },
+]
+
+[[lessons]]
+title = "Video: Fine-tuning LLM models - a full deep dive"
+type = "video"
+duration = "2 hr 37 min"
+content_url = "https://www.youtube.com/watch?v=iOdFUJiB0Zc"
+body = "20-video-fine-tuning-llm-models-a-full-deep-dive.md"
+
+[[lessons]]
+title = "Quiz: Video: Fine-tuning LLM models - a full deep dive"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to the video, what does quantization do to an LLM?"
+explanation = "The instructor defines quantization as conversion from a higher memory format to a lower memory format, for example FP32 to FP16 or int8, which shrinks the model and makes inference faster on limited hardware, with a small loss of accuracy."
+options = [
+  { text = "It converts the model weights from a higher memory format such as FP32 to a lower one such as FP16 or int8 to reduce size and speed up inference", correct = true },
+  { text = "It adds more parameters to the model so it can store more knowledge" },
+  { text = "It permanently removes entire layers from the neural network" },
+  { text = "It converts text prompts into image embeddings" },
+]
+
+[[lessons.quiz]]
+prompt = "How does LoRA reduce the number of trainable parameters during fine-tuning?"
+explanation = "LoRA freezes the pre-trained weights and tracks only the changes, decomposing the update into two smaller matrices B and A (W0 plus BA). The rank sets how many trainable parameters this costs, which is far fewer than full-parameter fine-tuning."
+options = [
+  { text = "It tracks the weight changes and decomposes that update matrix into two smaller matrices whose product reconstructs it, controlled by the rank", correct = true },
+  { text = "It updates every weight in the base model at full precision" },
+  { text = "It deletes the pre-trained weights and trains a brand new model from scratch" },
+  { text = "It converts all weights to ternary values of -1, 0, and 1" },
+]
+
+[[lessons.quiz]]
+prompt = "In the 1-bit LLM (BitNet b1.58) section, why does the matrix multiplication become mostly addition?"
+explanation = "BitNet b1.58 stores each weight as one of three values -1, 0, or 1. Multiplying any input by these is trivial (0 zeros it, 1 keeps it, -1 negates it), so the costly floating point multiplications collapse into integer addition, saving memory, latency, and energy."
+options = [
+  { text = "Because every weight is ternary (-1, 0, or 1), so multiplying an input by a weight is trivial and the operation reduces to integer addition", correct = true },
+  { text = "Because the model no longer uses any weights at all" },
+  { text = "Because the inputs are quantized to 32-bit floating point" },
+  { text = "Because BitNet replaces addition with a lookup table of precomputed products" },
+]
+
+[[lessons]]
+title = "Video: Fine-tuning tiny LLMs for on-device agents"
+type = "video"
+duration = "21 min"
+content_url = "https://www.youtube.com/watch?v=-TiET_K-E_g"
+body = "22-video-fine-tuning-tiny-llms-for-on-device-agents.md"
+
+[[lessons]]
+title = "Quiz: Video: Fine-tuning tiny LLMs for on-device agents"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What accuracy improvement did the team report after fine-tuning FunctionGemma on the app-intents task?"
+explanation = "Out of the box FunctionGemma scored about 46 percent on the app-intents functions. After synthetically creating a dataset and fine-tuning, accuracy rose to over 90 percent for eight of the ten functions, with two functions remaining lower."
+options = [
+  { text = "From about 46 percent out of the box to over 90 percent for eight of the ten functions", correct = true },
+  { text = "From 90 percent down to 46 percent after quantization" },
+  { text = "From 46 percent to exactly 100 percent on all ten functions" },
+  { text = "No measurable change, since fine-tuning tiny models does not help" },
+]
+
+[[lessons.quiz]]
+prompt = "How is FunctionGemma described in the talk?"
+explanation = "FunctionGemma is a 270 million parameter model based on Gemma 3, published with the DeepMind team, that provides robust function calling once fine-tuned and runs fast even on a legacy Pixel 7."
+options = [
+  { text = "A 270 million parameter model based on Gemma 3 that does robust function calling when fine-tuned", correct = true },
+  { text = "A 7 billion parameter cloud-only model for image generation" },
+  { text = "A transcription runtime that replaces MediaPipe" },
+  { text = "A closed-source model that only runs on the newest Pixel hardware" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the talk, how does the on-device skill harness keep the prompt manageable?"
+explanation = "The harness places the system prompt plus short skill descriptions into the model so it knows which skills exist, then uses a load-skill tool call to pull in the full skill details only when needed."
+options = [
+  { text = "It puts short skill descriptions in the prompt and loads the full skill only on demand via a load-skill tool call", correct = true },
+  { text = "It loads every function and detail of all skills into the prompt at startup" },
+  { text = "It sends all skills to a cloud server to be filtered before use" },
+  { text = "It disables skills entirely because tiny models cannot use tools" },
+]
+
+[[lessons]]
+title = "Video: Steering LLM behavior without fine-tuning"
+type = "video"
+duration = "18 min"
+content_url = "https://www.youtube.com/watch?v=F2jd5WuT-zg"
+body = "24-video-steering-llm-behavior-without-fine-tuning.md"
+
+[[lessons]]
+title = "Quiz: Video: Steering LLM behavior without fine-tuning"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to the video, what fundamentally distinguishes steering from fine-tuning?"
+explanation = "The video stresses that steering does not modify weights or rewire the model; it adds a concept vector to the activations during the forward pass at inference time, unlike fine-tuning which needs demonstration data and compute to change weights."
+options = [
+  { text = "Steering intervenes on the model's activations at inference time without changing any weights", correct = true },
+  { text = "Steering updates the model's weights using a small number of gradient steps" },
+  { text = "Steering rewrites the system prompt automatically before each generation" },
+  { text = "Steering retrains only the final linear head while freezing all other layers" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the presenter recommend steering concept vectors located in the middle layers of the model?"
+explanation = "The video explains that early layers activate when a concept has just appeared in the input and late layers activate when the model is about to output a token, while middle layers hold abstract reasoning, making them the best place to influence behavior without forcing exact wording."
+options = [
+  { text = "Middle layers are where the model tends to represent abstract concepts and reason on them, so it is influenced without merely reproducing exact words", correct = true },
+  { text = "Middle layers contain the embedding layer that maps every token to a vector" },
+  { text = "Middle layers require the smallest steering coefficient to avoid gibberish" },
+  { text = "Middle layers are the only layers where hooks can be registered in Transformers" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the video state as a key limitation of steering?"
+explanation = "The video notes drawbacks including the difficulty of finding a stable sweet spot for the coefficient and, importantly, that steering works only for concepts the model has already learned to represent and cannot add new knowledge."
+options = [
+  { text = "It works best for concepts the model already represents and will not teach the model new knowledge", correct = true },
+  { text = "It permanently corrupts the model weights after a few generations" },
+  { text = "It can only be applied to closed-source models, not open-source ones" },
+  { text = "It requires more demonstration data than supervised fine-tuning" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which best describes fine-tuning?"
+options = [
+  { text = "Continuing training on curated data to adapt a pretrained model's weights", correct = true },
+  { text = "Writing a longer prompt" },
+  { text = "Adding documents at inference time" },
+]
+
+[[lessons.quiz]]
+prompt = "You want a small model to consistently output a specific JSON format. Best tool?"
+explanation = "Consistent form and behavior is exactly what fine-tuning is for."
+options = [
+  { text = "Fine-tuning", correct = true },
+  { text = "A bigger system prompt only, guaranteed to work" },
+  { text = "Deleting the tokenizer" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the standard PyTorch training-step order?"
+options = [
+  { text = "forward, loss, zero_grad, backward, step", correct = true },
+  { text = "step, backward, loss, forward" },
+  { text = "loss, step, forward, backward" },
+]
+
+[[lessons.quiz]]
+prompt = "LoRA reduces cost by:"
+options = [
+  { text = "Freezing W and training two small low-rank matrices", correct = true },
+  { text = "Training a full copy of every layer" },
+  { text = "Removing all attention layers" },
+]
+
+[[lessons.quiz]]
+prompt = "QLoRA additionally:"
+options = [
+  { text = "Loads the frozen base in 4-bit to save memory", correct = true },
+  { text = "Requires 8 GPUs minimum" },
+  { text = "Needs no adapters" },
+]
+
+[[lessons.quiz]]
+prompt = "The single objective behind LLM pretraining is:"
+options = [
+  { text = "Next-token prediction", correct = true },
+  { text = "Image classification" },
+  { text = "Alphabetical sorting" },
+]
+
+[[lessons.quiz]]
+prompt = "For instruction-tuning data, the strongest lever is usually:"
+options = [
+  { text = "Clean, consistent, high-quality examples in the model's chat template", correct = true },
+  { text = "Sheer volume of noisy examples" },
+  { text = "Never using a validation split" },
+]
+
+[[lessons.quiz]]
+prompt = "Training loss keeps dropping while validation loss climbs. You should:"
+options = [
+  { text = "Stop early or add data - it is overfitting", correct = true },
+  { text = "Train much longer, it is going well" },
+  { text = "Raise the learning rate a lot" },
+]
+
+[[lessons.quiz]]
+prompt = "To ship a LoRA fine-tune as one standalone model you:"
+options = [
+  { text = "Merge the adapter into the base weights", correct = true },
+  { text = "Delete the base model" },
+  { text = "Retrain from scratch" },
+]
+
+[[lessons.quiz]]
+prompt = "When is changing behavior WITHOUT fine-tuning (prompting or steering) the right call?"
+explanation = "Try the cheap tools first; fine-tune when they are not enough."
+options = [
+  { text = "When prompting or retrieval already gets the behavior you need", correct = true },
+  { text = "Always, fine-tuning never works" },
+  { text = "Never, fine-tuning is always required" },
+]

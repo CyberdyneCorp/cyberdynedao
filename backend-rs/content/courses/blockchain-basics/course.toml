@@ -1,0 +1,263 @@
+title = "Blockchain Basics"
+description = "Understand blockchains from first principles: the distributed-ledger idea, hashing and how blocks chain together, Proof-of-Work consensus (with a miner you run yourself), and how Bitcoin ties it all into peer-to-peer digital money."
+level = "Beginner"
+
+[[lessons]]
+title = "What is a blockchain?"
+type = "text"
+duration = "8 min"
+body = "00-what-is-a-blockchain.md"
+
+[[lessons]]
+title = "Quiz: What is a blockchain?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is a blockchain described as a distributed ledger?"
+explanation = "A blockchain is a distributed ledger where many computers hold the same history and agree without trusting a central authority."
+options = [
+  { text = "A single database stored only on one trusted central server" },
+  { text = "A database that many computers keep a copy of, agreeing on the same history without a central authority", correct = true },
+  { text = "A spreadsheet that a bank edits on behalf of its customers" },
+  { text = "A private file that only miners are allowed to read" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem does a blockchain solve for digital money?"
+explanation = "Because digital money is just data that can be copied, a blockchain prevents double-spending by having everyone agree which transaction came first."
+options = [
+  { text = "Slow internet connections between banks" },
+  { text = "The high cost of printing paper currency" },
+  { text = "Double-spending, where the same coin could be copied and paid to two people", correct = true },
+  { text = "Forgetting your account password" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lesson, why do you store only small things like amounts and hashes on a blockchain?"
+explanation = "Every write costs a gas fee, so you store small things like amounts, hashes, and short strings rather than files."
+options = [
+  { text = "Because every write costs money in the form of a gas fee", correct = true },
+  { text = "Because the kernel cannot read large files" },
+  { text = "Because reading is slow but writing is free" },
+  { text = "Because files must always be encrypted first" },
+]
+
+[[lessons]]
+title = "Hashing & blocks"
+type = "text"
+duration = "9 min"
+body = "02-hashing-blocks.md"
+
+[[lessons]]
+title = "Quiz: Hashing & blocks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which hash function does Bitcoin use as described in the lesson?"
+explanation = "The lesson states Bitcoin uses SHA-256 to turn any input into a fixed-size fingerprint."
+options = [
+  { text = "MD5" },
+  { text = "SHA-256", correct = true },
+  { text = "CRC32" },
+  { text = "Base64" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the avalanche property of a hash function mean?"
+explanation = "Avalanche means changing one character of the input makes the resulting hash look completely different."
+options = [
+  { text = "The same input always produces the same hash" },
+  { text = "You can reverse the hash back into its input" },
+  { text = "Change one character and the hash looks completely different", correct = true },
+  { text = "The hash grows longer as the input grows longer" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does editing Block 1 break every block after it?"
+explanation = "Each block includes the previous block's hash, so editing a block changes its hash and the next block's previous-hash no longer matches, breaking the chain."
+options = [
+  { text = "Because the timestamp field is recalculated for the whole chain" },
+  { text = "Because each block includes the previous block's hash, so a changed hash no longer matches", correct = true },
+  { text = "Because miners delete blocks that have been edited" },
+  { text = "Because the nonce is shared across all blocks at once" },
+]
+
+[[lessons]]
+title = "Consensus & Proof of Work"
+type = "text"
+duration = "10 min"
+body = "04-consensus-proof-of-work.md"
+
+[[lessons]]
+title = "Quiz: Consensus & Proof of Work"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In Proof of Work, what are miners searching for?"
+explanation = "Miners race to find a nonce that makes the block hash fall below a target, in practice starting with N zeros."
+options = [
+  { text = "A previous hash that matches the genesis block" },
+  { text = "A nonce that makes the block's hash fall below a target, such as starting with N zeros", correct = true },
+  { text = "A validator chosen by the size of their stake" },
+  { text = "A timestamp that is earlier than all other blocks" },
+]
+
+[[lessons.quiz]]
+prompt = "What asymmetry makes Proof of Work secure?"
+explanation = "Finding the nonce takes lots of guessing while verifying it is a single instant hash, and that asymmetry secures the chain."
+options = [
+  { text = "Finding the nonce is hard but checking it is instant", correct = true },
+  { text = "Finding the nonce is instant but checking it is hard" },
+  { text = "Both finding and checking the nonce are equally hard" },
+  { text = "Neither finding nor checking the nonce requires any work" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with Proof of Work, what is true of Proof of Stake?"
+explanation = "The lesson's table shows Proof of Stake uses low energy and selects a validator chosen by stake, unlike Proof of Work."
+options = [
+  { text = "It uses very high energy and is used by Bitcoin" },
+  { text = "It picks the writer as the first to solve a hash puzzle" },
+  { text = "It uses low energy and chooses a validator by stake", correct = true },
+  { text = "It requires controlling 51% of the hash power to attack" },
+]
+
+[[lessons]]
+title = "Mine a block (toy example)"
+type = "code"
+duration = "10 min"
+body = "06-mine-a-block-toy-example.md"
+
+[[lessons]]
+title = "Quiz: Mine a block (toy example)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the variable named zeros control in the toy miner?"
+explanation = "The lesson sets zeros as the difficulty, where more required leading zeros means more work."
+options = [
+  { text = "The number of transactions in the block" },
+  { text = "The difficulty: more zeros means more work", correct = true },
+  { text = "The reward paid to the miner" },
+  { text = "The length of the block hash in characters" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the toy miner find a valid nonce?"
+explanation = "The code loops, incrementing nonce and rehashing until the digest startswith the target string of zeros."
+options = [
+  { text = "It picks a random nonce once and accepts whatever hash results" },
+  { text = "It increments the nonce in a loop until the digest starts with the target zeros", correct = true },
+  { text = "It reverses the target hash to compute the nonce directly" },
+  { text = "It asks the network to supply the correct nonce" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the comment say about the toy_hash function compared with real Bitcoin?"
+explanation = "The comment notes toy_hash is a tiny teaching hash that is not secure, whereas real Bitcoin uses SHA-256."
+options = [
+  { text = "It is more secure than SHA-256" },
+  { text = "It is a tiny teaching hash that is not secure, while real Bitcoin uses SHA-256", correct = true },
+  { text = "It is the exact hash Bitcoin uses in production" },
+  { text = "It cannot produce leading zeros at all" },
+]
+
+[[lessons]]
+title = "Bitcoin"
+type = "text"
+duration = "9 min"
+body = "08-bitcoin.md"
+
+[[lessons]]
+title = "Quiz: Bitcoin"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Who launched Bitcoin and in what year?"
+explanation = "Bitcoin was launched in 2009 by the pseudonymous Satoshi Nakamoto as a peer-to-peer electronic cash system."
+options = [
+  { text = "Vitalik Buterin in 2015" },
+  { text = "The pseudonymous Satoshi Nakamoto in 2009", correct = true },
+  { text = "A consortium of banks in 2009" },
+  { text = "Satoshi Nakamoto in 2140" },
+]
+
+[[lessons.quiz]]
+prompt = "What is Bitcoin's maximum supply?"
+explanation = "Bitcoin has a fixed maximum supply of 21 million, which creates digital scarcity."
+options = [
+  { text = "Unlimited, growing with demand" },
+  { text = "21 million, a fixed cap", correct = true },
+  { text = "210,000 coins" },
+  { text = "100 million satoshis" },
+]
+
+[[lessons.quiz]]
+prompt = "In the UTXO model, how does a Bitcoin wallet hold value?"
+explanation = "Bitcoin does not store balances; a wallet owns Unspent Transaction Outputs that are consumed whole as inputs, creating new outputs."
+options = [
+  { text = "As an account balance updated by the bank" },
+  { text = "As Unspent Transaction Outputs that are consumed whole as inputs", correct = true },
+  { text = "As a single number stored on a central server" },
+  { text = "As staked tokens earning interest" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "Which statement best captures what a blockchain is?"
+explanation = "A blockchain is a distributed ledger that many computers copy and agree on without trusting a central authority."
+options = [
+  { text = "A central server owned by a bank that records all payments" },
+  { text = "A distributed ledger many computers copy and agree on without a central authority", correct = true },
+  { text = "A single offline file that stores money as plain text" },
+  { text = "A graphical app that prints new coins on demand" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is tampering with an old block detectable?"
+explanation = "Each block includes the previous block's hash, so altering a block changes its hash and breaks the link to every block after it."
+options = [
+  { text = "Because each block embeds the previous block's hash, so a change breaks every later block", correct = true },
+  { text = "Because the bank reviews every block before it is added" },
+  { text = "Because the nonce is encrypted with a private key" },
+  { text = "Because blocks store their data only in plain text" },
+]
+
+[[lessons.quiz]]
+prompt = "What must an attacker control to rewrite history under Proof of Work?"
+explanation = "A 51% attack requires controlling more than half the network's hash power to out-mine everyone else."
+options = [
+  { text = "More than 50% of the network's hash power", correct = true },
+  { text = "The single trusted middleman's private key" },
+  { text = "More than half of all UTXOs in existence" },
+  { text = "The genesis block's timestamp" },
+]
+
+[[lessons.quiz]]
+prompt = "Which property does Bitcoin's 21 million cap create?"
+explanation = "The fixed 21 million cap creates digital scarcity because no new money can be printed beyond it."
+options = [
+  { text = "Unlimited money printing" },
+  { text = "Digital scarcity with a fixed supply", correct = true },
+  { text = "A guaranteed yearly interest rate" },
+  { text = "A reliance on a central bank" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes Proof of Work hashing effective for securing the chain?"
+explanation = "Proof of Work relies on the asymmetry that finding a valid nonce is hard but checking it is a single instant hash."
+options = [
+  { text = "Finding a valid nonce is hard while verifying it is instant", correct = true },
+  { text = "Both finding and verifying a nonce take the same long time" },
+  { text = "Hashes can be reversed to recover the original input" },
+  { text = "The same input can produce many different hashes" },
+]

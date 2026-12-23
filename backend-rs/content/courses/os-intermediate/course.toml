@@ -1,0 +1,110 @@
+title = "Operating Systems — Intermediate"
+description = "The classic algorithms: CPU scheduling (FCFS/SJF/RR/priority), concurrency and synchronization, deadlock and the banker's algorithm, and demand paging with page-replacement policies — several runnable as simulations you compare yourself."
+level = "Intermediate"
+
+[[lessons]]
+title = "CPU scheduling algorithms"
+type = "text"
+duration = "11 min"
+body = "00-cpu-scheduling-algorithms.md"
+
+[[lessons]]
+title = "Compare schedulers by average wait"
+type = "code"
+duration = "13 min"
+body = "01-compare-schedulers-by-average-wait.md"
+
+[[lessons]]
+title = "Concurrency: races, mutexes & semaphores"
+type = "text"
+duration = "11 min"
+body = "02-concurrency-races-mutexes-semaphores.md"
+
+[[lessons]]
+title = "Deadlock"
+type = "text"
+duration = "10 min"
+body = "03-deadlock.md"
+
+[[lessons]]
+title = "Banker's algorithm: is this state safe?"
+type = "code"
+duration = "14 min"
+body = "04-banker-s-algorithm-is-this-state-safe.md"
+
+[[lessons]]
+title = "Paging, page faults & the TLB"
+type = "text"
+duration = "10 min"
+body = "05-paging-page-faults-the-tlb.md"
+
+[[lessons]]
+title = "Page replacement: FIFO vs LRU"
+type = "code"
+duration = "13 min"
+body = "06-page-replacement-fifo-vs-lru.md"
+
+[[lessons]]
+title = "Quiz: Scheduling, Concurrency & Memory"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which scheduling algorithm gives the optimal average waiting time?"
+explanation = "Running shortest bursts first provably minimises average waiting time (but needs burst estimates)."
+options = [
+  { text = "Shortest Job First (SJF)", correct = true },
+  { text = "First-Come-First-Served (FCFS)" },
+  { text = "Round-robin with a large quantum" },
+  { text = "Random" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a race condition?"
+explanation = "Unsynchronised shared-data access yields timing-dependent, incorrect results."
+options = [
+  { text = "A bug where the result depends on the timing/interleaving of concurrent accesses", correct = true },
+  { text = "Two CPUs running at different speeds" },
+  { text = "A process that runs too fast" },
+  { text = "A deadlock between threads" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a reliable, practical way to prevent deadlock?"
+explanation = "Consistent lock ordering breaks the circular-wait Coffman condition."
+options = [
+  { text = "Always acquire multiple locks in the same global order (no circular wait)", correct = true },
+  { text = "Use more threads" },
+  { text = "Never release any lock" },
+  { text = "Give every process maximum priority" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the banker's algorithm check before granting resources?"
+explanation = "It only grants a request if a safe completion sequence still exists, avoiding deadlock."
+options = [
+  { text = "That the system stays in a safe state — a sequence exists where all processes can finish", correct = true },
+  { text = "That the process has the highest priority" },
+  { text = "That memory is encrypted" },
+  { text = "That no other process is running" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the TLB important for paging performance?"
+explanation = "The TLB makes address translation fast by caching hot mappings."
+options = [
+  { text = "It caches recent virtual→physical translations so most lookups skip the page table", correct = true },
+  { text = "It stores files on disk" },
+  { text = "It schedules processes" },
+  { text = "It encrypts page tables" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does LRU usually beat FIFO for page replacement?"
+explanation = "LRU keeps recently-touched pages; FIFO can evict a hot page just because it loaded early."
+options = [
+  { text = "It exploits locality — recently used pages are likely to be used again soon", correct = true },
+  { text = "It uses less memory" },
+  { text = "It never has page faults" },
+  { text = "It evicts random pages" },
+]

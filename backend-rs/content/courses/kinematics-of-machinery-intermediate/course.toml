@@ -1,0 +1,273 @@
+title = "Kinematics & Dynamics of Machinery — Intermediate"
+description = "The core quantitative methods of machine kinematics: vector-loop position analysis and its numerical solution, velocity and acceleration analysis (including the Coriolis term), instantaneous centers, cam profile design with standard follower motions, and gear trains and ratios. Includes runnable Python/MATLAB for loop closure and cam generation."
+level = "Intermediate"
+
+[[lessons]]
+title = "Vector-loop position analysis"
+type = "text"
+duration = "13 min"
+body = "00-vector-loop-position-analysis.md"
+
+[[lessons]]
+title = "Quiz: Vector-loop position analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The vector-loop (loop-closure) equation expresses that:"
+explanation = "Closure means the position vectors form a closed polygon, summing to zero."
+options = [
+  { text = "the link vectors sum to zero around the closed chain", correct = true },
+  { text = "the link masses are equal" },
+  { text = "the angular velocities cancel" },
+  { text = "friction is neglected" },
+]
+
+[[lessons.quiz]]
+prompt = "Splitting the complex four-bar loop into real and imaginary parts gives:"
+explanation = "Real and imaginary parts yield two nonlinear scalar equations for theta3 and theta4."
+options = [
+  { text = "two scalar equations in two unknown angles", correct = true },
+  { text = "one linear equation" },
+  { text = "four independent unknowns" },
+  { text = "no usable equations" },
+]
+
+[[lessons.quiz]]
+prompt = "These position equations are typically solved numerically with:"
+explanation = "The position equations are nonlinear (sines/cosines), so Newton-Raphson is standard."
+options = [
+  { text = "Newton-Raphson iteration", correct = true },
+  { text = "simple matrix inversion of a linear system" },
+  { text = "the quadratic formula only" },
+  { text = "a Fourier transform" },
+]
+
+[[lessons]]
+title = "Velocity analysis and instant centers"
+type = "text"
+duration = "12 min"
+body = "02-velocity-analysis-and-instant-centers.md"
+
+[[lessons]]
+title = "Quiz: Velocity analysis and instant centers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Differentiating the position loop once with respect to time gives equations that are:"
+explanation = "Once positions are known, the velocity loop is a linear system in w3 and w4."
+options = [
+  { text = "linear in the unknown angular velocities", correct = true },
+  { text = "still nonlinear in the velocities" },
+  { text = "independent of position" },
+  { text = "quadratic in the velocities" },
+]
+
+[[lessons.quiz]]
+prompt = "The number of instant centers of an n-link mechanism is:"
+explanation = "Each pair of links has one instant center, giving N = n(n-1)/2."
+options = [
+  { text = "n(n-1)/2", correct = true },
+  { text = "n(n+1)/2" },
+  { text = "2n" },
+  { text = "n squared" },
+]
+
+[[lessons.quiz]]
+prompt = "The Kennedy-Aronhold theorem states that for any three bodies, their three instant centers are:"
+explanation = "Kennedy's theorem: the three ICs shared by any three bodies are collinear."
+options = [
+  { text = "collinear (lie on one straight line)", correct = true },
+  { text = "always coincident" },
+  { text = "perpendicular" },
+  { text = "at infinity" },
+]
+
+[[lessons]]
+title = "Acceleration analysis and the Coriolis term"
+type = "text"
+duration = "12 min"
+body = "04-acceleration-analysis-and-the-coriolis-term.md"
+
+[[lessons]]
+title = "Quiz: Acceleration analysis and the Coriolis term"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The normal (centripetal) acceleration of a point on a rotating link has magnitude:"
+explanation = "Normal acceleration is omega^2 * r, directed toward the center of rotation."
+options = [
+  { text = "omega squared times r", correct = true },
+  { text = "alpha times r" },
+  { text = "omega times r" },
+  { text = "2 omega r" },
+]
+
+[[lessons.quiz]]
+prompt = "Coriolis acceleration appears whenever a point:"
+explanation = "The 2*omega*v_rel Coriolis term arises with relative sliding on a rotating member."
+options = [
+  { text = "slides along a link that is also rotating", correct = true },
+  { text = "moves in a straight line at constant speed" },
+  { text = "is fixed to a rigid link" },
+  { text = "is at the center of rotation" },
+]
+
+[[lessons.quiz]]
+prompt = "The magnitude of the Coriolis acceleration is:"
+explanation = "a_cor = 2 * omega x v_rel, magnitude 2*omega*v_rel."
+options = [
+  { text = "2 omega v_rel", correct = true },
+  { text = "omega squared r" },
+  { text = "alpha r" },
+  { text = "omega v_rel / 2" },
+]
+
+[[lessons]]
+title = "Cam profiles and follower motion"
+type = "text"
+duration = "13 min"
+body = "06-cam-profiles-and-follower-motion.md"
+
+[[lessons]]
+title = "Quiz: Cam profiles and follower motion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The fundamental law of cam design requires that the follower's:"
+explanation = "Continuity of s, v and a (finite jerk) avoids shock and vibration."
+options = [
+  { text = "displacement, velocity and acceleration all be continuous", correct = true },
+  { text = "velocity be constant" },
+  { text = "acceleration be infinite at dwells" },
+  { text = "displacement be discontinuous" },
+]
+
+[[lessons.quiz]]
+prompt = "Which standard rise motion has acceleration that starts and ends at zero?"
+explanation = "Cycloidal motion has zero acceleration at both boundaries, ideal for high speed."
+options = [
+  { text = "cycloidal", correct = true },
+  { text = "constant velocity" },
+  { text = "simple harmonic" },
+  { text = "constant acceleration with sudden reversal" },
+]
+
+[[lessons.quiz]]
+prompt = "For a translating follower, the pressure angle should generally be kept below about:"
+explanation = "Keeping the pressure angle under ~30 deg limits side thrust; enlarge the base circle if exceeded."
+options = [
+  { text = "30 degrees", correct = true },
+  { text = "80 degrees" },
+  { text = "60 degrees" },
+  { text = "0 degrees exactly" },
+]
+
+[[lessons]]
+title = "Gear trains and the train value"
+type = "text"
+duration = "12 min"
+body = "08-gear-trains-and-the-train-value.md"
+
+[[lessons]]
+title = "Quiz: Gear trains and the train value"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a single external mesh, the speed ratio omega3/omega2 equals:"
+explanation = "Ratio is inverse to tooth counts; the minus sign reflects reversed rotation for external gears."
+options = [
+  { text = "minus N2/N3", correct = true },
+  { text = "plus N3/N2" },
+  { text = "N2 times N3" },
+  { text = "N2 plus N3" },
+]
+
+[[lessons.quiz]]
+prompt = "In a simple gear train, idler gears between input and output:"
+explanation = "Idlers cancel in a simple train; only the first and last gears set the magnitude."
+options = [
+  { text = "do not change the overall ratio (only the sense)", correct = true },
+  { text = "multiply the ratio by their tooth count" },
+  { text = "double the output torque" },
+  { text = "set the train value alone" },
+]
+
+[[lessons.quiz]]
+prompt = "Epicyclic (planetary) trains are most easily solved with the:"
+explanation = "The relative-to-carrier formula (w_last - w_c)/(w_first - w_c) = e handles planetaries."
+options = [
+  { text = "formula method using motion relative to the carrier", correct = true },
+  { text = "simple-train idler cancellation rule" },
+  { text = "Freudenstein equation" },
+  { text = "Kennedy theorem" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Loop-closure position equations for a four-bar are:"
+explanation = "Sines and cosines make them nonlinear; Newton-Raphson or Freudenstein solves them."
+options = [
+  { text = "nonlinear and solved iteratively", correct = true },
+  { text = "linear and solved by inversion" },
+  { text = "trivially zero" },
+  { text = "independent of crank angle" },
+]
+
+[[lessons.quiz]]
+prompt = "After positions are known, the velocity equations are:"
+explanation = "Differentiating once yields a linear system for the unknown angular velocities."
+options = [
+  { text = "linear in the angular velocities", correct = true },
+  { text = "nonlinear in the velocities" },
+  { text = "undefined" },
+  { text = "quadratic" },
+]
+
+[[lessons.quiz]]
+prompt = "The Coriolis term 2*omega*v_rel must be included when there is:"
+explanation = "Relative sliding on a rotating member produces the Coriolis acceleration."
+options = [
+  { text = "sliding along a rotating link", correct = true },
+  { text = "pure rotation of a rigid link" },
+  { text = "a stationary mechanism" },
+  { text = "constant straight-line motion" },
+]
+
+[[lessons.quiz]]
+prompt = "The preferred high-speed cam rise motion is:"
+explanation = "Cycloidal motion has continuous, zero-at-ends acceleration, minimizing vibration."
+options = [
+  { text = "cycloidal", correct = true },
+  { text = "constant velocity" },
+  { text = "instantaneous step" },
+  { text = "simple harmonic for shock loads" },
+]
+
+[[lessons.quiz]]
+prompt = "The train value e of a compound gear train is:"
+explanation = "e = (product of drivers)/(product of driven), multiplying across each mesh."
+options = [
+  { text = "product of driver teeth over product of driven teeth", correct = true },
+  { text = "sum of all tooth counts" },
+  { text = "set only by the idler gears" },
+  { text = "the first gear's tooth count" },
+]
+
+[[lessons.quiz]]
+prompt = "The number of instant centers in a four-bar (n = 4) is:"
+explanation = "N = n(n-1)/2 = 4*3/2 = 6."
+options = [
+  { text = "6", correct = true },
+  { text = "4" },
+  { text = "3" },
+  { text = "12" },
+]

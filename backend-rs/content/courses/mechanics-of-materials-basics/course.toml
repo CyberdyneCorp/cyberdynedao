@@ -1,0 +1,314 @@
+title = "Mechanics of Materials — Basics"
+description = "The intuition and fundamentals of how solid bodies respond to load: normal and shear stress, normal and shear strain, the stress-strain curve and Hooke's law, Poisson's ratio and the elastic constants, and the design quantities of factor of safety and allowable stress. Interactive plots and diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "Normal and shear stress"
+type = "text"
+duration = "10 min"
+body = "00-normal-and-shear-stress.md"
+
+[[lessons]]
+title = "Quiz: Normal and shear stress"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Normal stress on a cut face is defined as:"
+explanation = "Normal stress sigma = N/A uses the force component perpendicular to the face."
+options = [
+  { text = "force component perpendicular to the face divided by area", correct = true },
+  { text = "force component tangent to the face divided by area" },
+  { text = "force times area" },
+  { text = "the change in length divided by original length" },
+]
+
+[[lessons.quiz]]
+prompt = "Shear stress on a face is the:"
+explanation = "Shear stress tau = V/A uses the in-plane (tangential) force component."
+options = [
+  { text = "tangential force component divided by area", correct = true },
+  { text = "perpendicular force divided by area" },
+  { text = "moment divided by area" },
+  { text = "pressure times volume" },
+]
+
+[[lessons.quiz]]
+prompt = "For a bar of fixed area, increasing the axial force will:"
+explanation = "Since sigma = N/A and A is fixed, stress rises in proportion to N."
+options = [
+  { text = "increase the normal stress proportionally", correct = true },
+  { text = "decrease the normal stress" },
+  { text = "leave the stress unchanged" },
+  { text = "convert the stress entirely to shear" },
+]
+
+[[lessons]]
+title = "Normal and shear strain"
+type = "text"
+duration = "10 min"
+body = "02-normal-and-shear-strain.md"
+
+[[lessons]]
+title = "Quiz: Normal and shear strain"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Normal strain is defined as:"
+explanation = "Normal strain epsilon = delta / L0 is dimensionless."
+options = [
+  { text = "change in length divided by original length", correct = true },
+  { text = "force divided by area" },
+  { text = "change in angle between fibres" },
+  { text = "stress times Young's modulus" },
+]
+
+[[lessons.quiz]]
+prompt = "Shear strain measures:"
+explanation = "Shear strain gamma is the angular distortion of an initially right angle."
+options = [
+  { text = "the change in an originally right angle, in radians", correct = true },
+  { text = "the fractional change in length" },
+  { text = "the force per unit area" },
+  { text = "the volume change of the body" },
+]
+
+[[lessons.quiz]]
+prompt = "True strain differs from engineering strain because it uses:"
+explanation = "True strain epsilon_t = ln(L/L0) is based on the instantaneous length."
+options = [
+  { text = "the current length instead of the original length", correct = true },
+  { text = "the original area instead of current area" },
+  { text = "the applied force instead of the stress" },
+  { text = "a logarithm of the stress" },
+]
+
+[[lessons]]
+title = "The stress-strain curve"
+type = "text"
+duration = "12 min"
+body = "04-the-stress-strain-curve.md"
+
+[[lessons]]
+title = "Quiz: The stress-strain curve"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "On a ductile metal's stress-strain curve, the ultimate tensile strength is:"
+explanation = "The ultimate tensile strength sigma_u is the maximum stress on the curve."
+options = [
+  { text = "the peak stress reached before fracture", correct = true },
+  { text = "the stress at first yield" },
+  { text = "the stress at the proportional limit" },
+  { text = "the stress at zero strain" },
+]
+
+[[lessons.quiz]]
+prompt = "The 0.2 percent offset method is used to define the:"
+explanation = "The 0.2% offset construction locates a practical yield strength for metals without a sharp knee."
+options = [
+  { text = "yield strength when there is no sharp yield point", correct = true },
+  { text = "ultimate strength" },
+  { text = "Young's modulus" },
+  { text = "Poisson's ratio" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with ductile materials, brittle materials typically:"
+explanation = "Brittle materials fracture with almost no plastic region and low toughness."
+options = [
+  { text = "fracture near the elastic limit with little plastic deformation", correct = true },
+  { text = "show a long strain-hardening region" },
+  { text = "absorb more energy before fracture" },
+  { text = "have a higher Poisson's ratio by definition" },
+]
+
+[[lessons]]
+title = "Hooke's law and Young's modulus"
+type = "text"
+duration = "11 min"
+body = "06-hooke-s-law-and-young-s-modulus.md"
+
+[[lessons]]
+title = "Quiz: Hooke's law and Young's modulus"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Hooke's law for uniaxial loading states that:"
+explanation = "In the linear-elastic region stress is proportional to strain: sigma = E*epsilon."
+options = [
+  { text = "sigma = E times epsilon", correct = true },
+  { text = "sigma = E divided by epsilon" },
+  { text = "epsilon = E times sigma" },
+  { text = "sigma = E times epsilon squared" },
+]
+
+[[lessons.quiz]]
+prompt = "Young's modulus E represents the material's:"
+explanation = "E is the elastic stiffness, the slope of the stress-strain line."
+options = [
+  { text = "stiffness (slope of the elastic line)", correct = true },
+  { text = "strength at fracture" },
+  { text = "ductility" },
+  { text = "density" },
+]
+
+[[lessons.quiz]]
+prompt = "The axial deformation of a uniform bar is:"
+explanation = "Combining Hooke's law with the definitions gives delta = NL/(AE)."
+options = [
+  { text = "delta = N L / (A E)", correct = true },
+  { text = "delta = A E / (N L)" },
+  { text = "delta = N A / (L E)" },
+  { text = "delta = E L / (N A)" },
+]
+
+[[lessons]]
+title = "Poisson's ratio and elastic constants"
+type = "text"
+duration = "10 min"
+body = "08-poisson-s-ratio-and-elastic-constants.md"
+
+[[lessons]]
+title = "Quiz: Poisson's ratio and elastic constants"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Poisson's ratio is the ratio of:"
+explanation = "nu = -epsilon_lateral / epsilon_axial; about 0.3 for many metals."
+options = [
+  { text = "lateral contraction to axial extension (with a sign)", correct = true },
+  { text = "stress to strain" },
+  { text = "shear stress to shear strain" },
+  { text = "axial force to area" },
+]
+
+[[lessons.quiz]]
+prompt = "For an isotropic material, how many independent elastic constants are there?"
+explanation = "Knowing any two (e.g. E and nu) fixes G and K and the full response."
+options = [
+  { text = "two", correct = true },
+  { text = "one" },
+  { text = "three" },
+  { text = "six" },
+]
+
+[[lessons.quiz]]
+prompt = "The shear modulus is related to E and nu by:"
+explanation = "G = E / (2(1+nu)); the bulk modulus K = E / (3(1-2nu))."
+options = [
+  { text = "G = E / (2(1 + nu))", correct = true },
+  { text = "G = E times (1 + nu)" },
+  { text = "G = E / (3(1 - 2 nu))" },
+  { text = "G = 2 E (1 + nu)" },
+]
+
+[[lessons]]
+title = "Factor of safety and allowable stress"
+type = "text"
+duration = "10 min"
+body = "10-factor-of-safety-and-allowable-stress.md"
+
+[[lessons]]
+title = "Quiz: Factor of safety and allowable stress"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The factor of safety is defined as:"
+explanation = "n = sigma_fail / sigma_allow, so sigma_allow = sigma_fail / n."
+options = [
+  { text = "failure stress divided by allowable stress", correct = true },
+  { text = "allowable stress divided by failure stress" },
+  { text = "load divided by area" },
+  { text = "strain divided by stress" },
+]
+
+[[lessons.quiz]]
+prompt = "Increasing the factor of safety, for a fixed material, generally:"
+explanation = "Higher n means lower allowable stress, requiring a larger, heavier member."
+options = [
+  { text = "lowers the allowable stress and increases member size", correct = true },
+  { text = "raises the allowable stress" },
+  { text = "has no effect on member size" },
+  { text = "reduces the member weight" },
+]
+
+[[lessons.quiz]]
+prompt = "Modern codes such as AISC LRFD and Eurocode refine the single safety factor by:"
+explanation = "LRFD uses separate load and resistance factors rather than one lumped FoS."
+options = [
+  { text = "applying separate partial factors to loads and to resistance", correct = true },
+  { text = "ignoring material strength variability" },
+  { text = "using only the ultimate strength" },
+  { text = "setting the factor of safety to exactly 1" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Stress has units of:"
+explanation = "Stress is force per unit area, measured in pascals."
+options = [
+  { text = "pascals (N/m^2)", correct = true },
+  { text = "newtons" },
+  { text = "metres" },
+  { text = "dimensionless" },
+]
+
+[[lessons.quiz]]
+prompt = "Strain is:"
+explanation = "Normal strain is a ratio of lengths and therefore dimensionless."
+options = [
+  { text = "dimensionless", correct = true },
+  { text = "measured in pascals" },
+  { text = "measured in newtons" },
+  { text = "measured in metres squared" },
+]
+
+[[lessons.quiz]]
+prompt = "Young's modulus is the slope of which part of the stress-strain curve?"
+explanation = "E is the slope of the elastic (linear) portion."
+options = [
+  { text = "the initial linear-elastic region", correct = true },
+  { text = "the necking region" },
+  { text = "the fracture point" },
+  { text = "the strain-hardening peak" },
+]
+
+[[lessons.quiz]]
+prompt = "A material with Poisson's ratio near 0.5 is nearly:"
+explanation = "nu near 0.5 (like rubber) implies almost no volume change."
+options = [
+  { text = "incompressible", correct = true },
+  { text = "infinitely stiff" },
+  { text = "perfectly brittle" },
+  { text = "frictionless" },
+]
+
+[[lessons.quiz]]
+prompt = "If sigma_y = 300 MPa and the factor of safety is 3, the allowable stress is:"
+explanation = "sigma_allow = sigma_y / n = 300 / 3 = 100 MPa."
+options = [
+  { text = "100 MPa", correct = true },
+  { text = "900 MPa" },
+  { text = "300 MPa" },
+  { text = "3 MPa" },
+]
+
+[[lessons.quiz]]
+prompt = "The energy absorbed per unit volume up to fracture corresponds to:"
+explanation = "Toughness is the total area under the stress-strain curve."
+options = [
+  { text = "the area under the stress-strain curve", correct = true },
+  { text = "the slope of the elastic line" },
+  { text = "Poisson's ratio" },
+  { text = "the factor of safety" },
+]

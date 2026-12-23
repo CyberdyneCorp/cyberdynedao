@@ -1,0 +1,273 @@
+title = "Next-Generation Sequencing Analysis — Advanced"
+description = "State-of-the-art and applied NGS analysis. Structural-variant and copy-number detection, somatic calling and tumor purity, deep-learning callers (DeepVariant) and pangenome graph references, reproducible workflows (Nextflow/Snakemake, nf-core), and benchmarking against truth sets. Modern tools and methods with interactive plots and diagrams."
+level = "Advanced"
+
+[[lessons]]
+title = "Structural variants and copy number"
+type = "text"
+duration = "12 min"
+body = "00-structural-variants-and-copy-number.md"
+
+[[lessons]]
+title = "Quiz: Structural variants and copy number"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which three short-read signals do SV callers triangulate?"
+explanation = "Manta/DELLY combine paired-end, split-read and depth evidence."
+options = [
+  { text = "Discordant pairs, split reads, and read-depth changes", correct = true },
+  { text = "GC content, adapter, and read name" },
+  { text = "MAPQ, FLAG, and CIGAR only" },
+  { text = "QUAL, FILTER, and INFO" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do long reads improve SV detection?"
+explanation = "Spanning the event gives precise breakpoints and high sensitivity."
+options = [
+  { text = "A single read can span an entire SV breakpoint", correct = true },
+  { text = "They have zero error" },
+  { text = "They are always cheaper" },
+  { text = "They cannot align to a reference" },
+]
+
+[[lessons.quiz]]
+prompt = "A heterozygous deletion changes normalized read depth to about:"
+explanation = "Losing one copy halves the expected depth over the region."
+options = [
+  { text = "0.5x of the diploid baseline", correct = true },
+  { text = "2x of baseline" },
+  { text = "Unchanged baseline" },
+  { text = "Zero everywhere" },
+]
+
+[[lessons]]
+title = "Somatic variant calling and tumor purity"
+type = "text"
+duration = "12 min"
+body = "02-somatic-variant-calling-and-tumor-purity.md"
+
+[[lessons]]
+title = "Quiz: Somatic variant calling and tumor purity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How are somatic variants distinguished from germline?"
+explanation = "Mutect2/Strelka2 contrast tumor vs matched normal pileups."
+options = [
+  { text = "By subtracting a matched normal sample", correct = true },
+  { text = "By their Phred+33 encoding" },
+  { text = "By read length alone" },
+  { text = "By the FASTQ header" },
+]
+
+[[lessons.quiz]]
+prompt = "For a clonal diploid heterozygous somatic mutation, VAF equals about:"
+explanation = "VAF scales with tumor purity for a clonal diploid het."
+options = [
+  { text = "purity / 2", correct = true },
+  { text = "purity x 2" },
+  { text = "Always 0.5" },
+  { text = "Always 1.0" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does somatic / ctDNA calling demand high depth?"
+explanation = "Low-VAF variants need deep coverage (and UMIs for ctDNA) to detect."
+options = [
+  { text = "Subclonal and low-purity variants have very low VAF", correct = true },
+  { text = "Tumors have no mutations" },
+  { text = "Depth has no effect on sensitivity" },
+  { text = "Germline het VAF is hard to detect" },
+]
+
+[[lessons]]
+title = "Deep learning and pangenome references"
+type = "text"
+duration = "12 min"
+body = "04-deep-learning-and-pangenome-references.md"
+
+[[lessons]]
+title = "Quiz: Deep learning and pangenome references"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does DeepVariant call genotypes?"
+explanation = "DeepVariant treats calling as CNN image classification."
+options = [
+  { text = "By rendering the pileup as a tensor and classifying with a CNN", correct = true },
+  { text = "With a fixed QUAL cutoff" },
+  { text = "By Sanger chain termination" },
+  { text = "By counting chromosomes" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem does a pangenome graph reference reduce?"
+explanation = "Encoding many haplotypes lets reads align to the closest path."
+options = [
+  { text = "Reference bias against non-reference alleles", correct = true },
+  { text = "The need for any alignment" },
+  { text = "Sequencing error in raw reads" },
+  { text = "The size of the FASTQ file" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool aligns reads to a pangenome graph?"
+explanation = "vg giraffe maps reads onto a variation graph."
+options = [
+  { text = "vg giraffe", correct = true },
+  { text = "FastQC" },
+  { text = "Trimmomatic" },
+  { text = "tabix" },
+]
+
+[[lessons]]
+title = "Reproducible NGS pipelines"
+type = "text"
+duration = "11 min"
+body = "06-reproducible-ngs-pipelines.md"
+
+[[lessons]]
+title = "Quiz: Reproducible NGS pipelines"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do Nextflow and Snakemake model a pipeline?"
+explanation = "A DAG lets the engine parallelize, cache and resume steps."
+options = [
+  { text = "As a directed acyclic graph of tasks with declared I/O", correct = true },
+  { text = "As a single monolithic shell script" },
+  { text = "As a VCF file" },
+  { text = "As a CNN" },
+]
+
+[[lessons.quiz]]
+prompt = "What pins exact tool versions for reproducibility?"
+explanation = "Containers/conda fix every dependency version."
+options = [
+  { text = "Containers (Docker/Singularity) or conda environments", correct = true },
+  { text = "Larger read length" },
+  { text = "A higher Phred score" },
+  { text = "More chromosomes" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the nf-core project provide?"
+explanation = "nf-core/sarek and nf-core/rnaseq bake in best practices."
+options = [
+  { text = "Community-curated, peer-reviewed Nextflow pipelines", correct = true },
+  { text = "A new sequencing chemistry" },
+  { text = "A replacement for VCF" },
+  { text = "A truth set for benchmarking" },
+]
+
+[[lessons]]
+title = "Benchmarking and best practices"
+type = "text"
+duration = "11 min"
+body = "08-benchmarking-and-best-practices.md"
+
+[[lessons]]
+title = "Quiz: Benchmarking and best practices"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Genome in a Bottle (GIAB) project provide?"
+explanation = "GIAB (e.g. HG002) gives a truth set for evaluating callers."
+options = [
+  { text = "Reference samples with high-confidence truth VCF and BED", correct = true },
+  { text = "A new aligner" },
+  { text = "A cloud workflow engine" },
+  { text = "A library prep kit" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use haplotype-aware comparison (hap.py / vcfeval)?"
+explanation = "Indels can be written several ways; haplotype matching avoids false errors."
+options = [
+  { text = "Equivalent representations of the same variant are not counted as errors", correct = true },
+  { text = "It speeds up alignment" },
+  { text = "It removes adapters" },
+  { text = "It increases coverage" },
+]
+
+[[lessons.quiz]]
+prompt = "The F1 score for variant calls is:"
+explanation = "F1 = 2*P*R/(P+R), high only when both precision and recall are high."
+options = [
+  { text = "The harmonic mean of precision and recall", correct = true },
+  { text = "The product of depth and read length" },
+  { text = "The mean Phred score" },
+  { text = "The number of true positives" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which class of variant is hardest to call from short reads?"
+explanation = "A 150 bp read rarely spans an SV breakpoint."
+options = [
+  { text = "Large structural variants spanning breakpoints", correct = true },
+  { text = "Single-nucleotide variants" },
+  { text = "Short indels in unique regions" },
+  { text = "Synonymous SNVs" },
+]
+
+[[lessons.quiz]]
+prompt = "A somatic variant's allele fraction depends primarily on:"
+explanation = "VAF reflects purity, ploidy and subclonal structure."
+options = [
+  { text = "Tumor purity, copy number and clonality", correct = true },
+  { text = "The FASTQ line count" },
+  { text = "The adapter sequence" },
+  { text = "The reference file name" },
+]
+
+[[lessons.quiz]]
+prompt = "DeepVariant's key idea is to:"
+explanation = "It reframes calling as image classification."
+options = [
+  { text = "Classify pileup images of each site with a CNN", correct = true },
+  { text = "Use only a fixed QUAL threshold" },
+  { text = "Skip the reference genome" },
+  { text = "Sequence by chain termination" },
+]
+
+[[lessons.quiz]]
+prompt = "A pangenome graph reference mainly improves:"
+explanation = "Multiple haplotypes reduce bias against non-reference alleles."
+options = [
+  { text = "Recall in diverse/variable regions by cutting reference bias", correct = true },
+  { text = "FASTQ compression" },
+  { text = "Adapter trimming" },
+  { text = "Flow-cell loading" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use a workflow manager like Nextflow for NGS?"
+explanation = "A DAG plus containers makes runs deterministic and scalable."
+options = [
+  { text = "Reproducible, parallel, resumable, portable pipelines", correct = true },
+  { text = "To increase per-base quality" },
+  { text = "To lengthen reads" },
+  { text = "To replace the VCF format" },
+]
+
+[[lessons.quiz]]
+prompt = "Which metrics should a caller benchmark report?"
+explanation = "Report sensitivity, precision and F1 for SNVs and indels separately."
+options = [
+  { text = "Recall, precision and F1, broken out by variant type", correct = true },
+  { text = "Only the total read count" },
+  { text = "Only GC content" },
+  { text = "Only the genome size" },
+]

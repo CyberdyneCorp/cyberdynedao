@@ -1,0 +1,181 @@
+title = "Kubernetes — Intermediate"
+description = "Configure and operate real workloads: ConfigMaps and Secrets, persistent storage, and exposing + autoscaling apps with Ingress and the HPA."
+level = "Intermediate"
+
+[[lessons]]
+title = "Config & Secrets"
+type = "text"
+duration = "9 min"
+body = "00-config-secrets.md"
+
+[[lessons]]
+title = "Quiz: Config & Secrets"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What kind of values are ConfigMaps meant to hold?"
+explanation = "ConfigMaps hold non-sensitive config while Secrets hold sensitive values."
+options = [
+  { text = "Sensitive values like database passwords" },
+  { text = "Non-sensitive configuration", correct = true },
+  { text = "Container images for the registry" },
+  { text = "Persistent storage volumes" },
+]
+
+[[lessons.quiz]]
+prompt = "How are Secret values stored according to the lesson?"
+explanation = "Secrets hold sensitive values that are base64-encoded and can be encrypted at rest."
+options = [
+  { text = "base64-encoded, and can be encrypted at rest", correct = true },
+  { text = "Encrypted with the cluster TLS certificate only" },
+  { text = "As plain text inside the container image" },
+  { text = "Compressed and stored in the ConfigMap" },
+]
+
+[[lessons.quiz]]
+prompt = "What benefit does injecting config via ConfigMaps and Secrets provide?"
+explanation = "Keeping config out of the image lets the same image run across environments with different config and no rebuild."
+options = [
+  { text = "It encrypts all network traffic between Pods" },
+  { text = "It automatically scales the Pod under load" },
+  { text = "The same image runs in dev/staging/prod with different config, no rebuild", correct = true },
+  { text = "It removes the need for a container registry" },
+]
+
+[[lessons]]
+title = "Storage: volumes & PersistentVolumes"
+type = "text"
+duration = "9 min"
+body = "02-storage-volumes-persistentvolumes.md"
+
+[[lessons]]
+title = "Quiz: Storage: volumes & PersistentVolumes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a PersistentVolumeClaim (PVC)?"
+explanation = "A PVC is a Pod's request for storage, while a PV is the actual piece of storage in the cluster."
+options = [
+  { text = "A Pod's request for storage", correct = true },
+  { text = "A piece of storage in the cluster" },
+  { text = "A controller that reconciles custom resources" },
+  { text = "An HTTP entry point that routes by host" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a StorageClass do?"
+explanation = "A StorageClass provisions PVs automatically, which is dynamic provisioning."
+options = [
+  { text = "It restricts which Pods can talk to which" },
+  { text = "It provisions PVs automatically via dynamic provisioning", correct = true },
+  { text = "It caps the CPU and memory a Pod can use" },
+  { text = "It mounts a ConfigMap as a file" },
+]
+
+[[lessons.quiz]]
+prompt = "For stateful apps with stable identity such as databases, what should you use?"
+explanation = "Stateful apps with stable identity should use a StatefulSet with per-Pod PVCs rather than a plain Deployment."
+options = [
+  { text = "A plain Deployment with a shared volume" },
+  { text = "A LoadBalancer Service per Pod" },
+  { text = "A StatefulSet with per-Pod PVCs", correct = true },
+  { text = "A DaemonSet across every node" },
+]
+
+[[lessons]]
+title = "Ingress & autoscaling"
+type = "text"
+duration = "9 min"
+body = "04-ingress-autoscaling.md"
+
+[[lessons]]
+title = "Quiz: Ingress & autoscaling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why use an Ingress instead of a LoadBalancer Service per app?"
+explanation = "An Ingress is one HTTP entry point that routes by host/path to many Services, avoiding a costly LoadBalancer per app."
+options = [
+  { text = "One HTTP entry point routes by host/path to many Services", correct = true },
+  { text = "It encrypts data at rest on persistent volumes" },
+  { text = "It provisions PVs automatically for each Service" },
+  { text = "It restarts containers when a health check fails" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Horizontal Pod Autoscaler (HPA) require to work?"
+explanation = "The HPA adds and removes Pod replicas based on load and needs resource requests set."
+options = [
+  { text = "A StatefulSet instead of a Deployment" },
+  { text = "Resource requests set on the Pods", correct = true },
+  { text = "A NetworkPolicy allowing all traffic" },
+  { text = "An encrypted Secret store" },
+]
+
+[[lessons.quiz]]
+prompt = "With the example autoscale command, what happens when CPU goes above 70%?"
+explanation = "CPU above 70% triggers scale out, and when load drops the HPA scales back in."
+options = [
+  { text = "The Deployment rolls back to the previous version" },
+  { text = "Traffic is blocked until CPU drops" },
+  { text = "The HPA scales out by adding replicas", correct = true },
+  { text = "The Pod is restarted by the liveness probe" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "Which object holds non-sensitive configuration injected into a Pod?"
+explanation = "ConfigMaps hold non-sensitive config while Secrets hold sensitive values."
+options = [
+  { text = "Secret" },
+  { text = "ConfigMap", correct = true },
+  { text = "PersistentVolume" },
+  { text = "Ingress" },
+]
+
+[[lessons.quiz]]
+prompt = "In the PV/PVC model, which separates the request from the supply of storage?"
+explanation = "A PVC is the Pod's request for storage and a PV is the piece of storage in the cluster."
+options = [
+  { text = "A PV is the request and a PVC is the supply" },
+  { text = "A PVC is the Pod's request and a PV is the storage in the cluster", correct = true },
+  { text = "A StorageClass is the request and a PVC is the supply" },
+  { text = "A StatefulSet is the request and a Deployment is the supply" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of an Ingress?"
+explanation = "An Ingress is a single HTTP entry point that routes by host and path to many Services via an ingress controller."
+options = [
+  { text = "To provide one HTTP entry point routing by host/path to many Services", correct = true },
+  { text = "To provision persistent volumes dynamically" },
+  { text = "To give each Pod a stable network identity" },
+  { text = "To cap a Pod's CPU and memory usage" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the HPA do and what does it need?"
+explanation = "The HPA adds and removes Pod replicas based on load and requires resource requests to be set."
+options = [
+  { text = "It encrypts secrets at rest and needs a StorageClass" },
+  { text = "It adds/removes Pod replicas based on load and needs resource requests set", correct = true },
+  { text = "It routes HTTP traffic and needs an ingress controller" },
+  { text = "It provisions PVs and needs a PersistentVolumeClaim" },
+]
+
+[[lessons.quiz]]
+prompt = "What are namespaces used for within one cluster?"
+explanation = "Namespaces are used to isolate teams and environments within a single cluster."
+options = [
+  { text = "To provision storage automatically" },
+  { text = "To isolate teams/environments within one cluster", correct = true },
+  { text = "To route HTTP traffic to Services" },
+  { text = "To encode Secret values in base64" },
+]

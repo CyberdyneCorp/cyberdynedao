@@ -1,0 +1,477 @@
+title = "Bioprocess Engineering"
+description = "Engineering with living systems - cell growth kinetics, bioreactor design, oxygen transfer, sterile operation and downstream purification for pharma, food and biofuels. Every lesson pairs a worked design equation or calculation with a process diagram, from Monod kinetics and oxygen mass transfer to scale-up and product recovery."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a bioprocess?"
+explanation = "Bioprocesses use a biological catalyst - whole cells or isolated enzymes - to convert raw materials into a product."
+options = [
+  { text = "A purely chemical reaction with no catalyst" },
+  { text = "A process that uses living cells or their enzymes to make a product", correct = true },
+  { text = "A way to model climate systems" },
+  { text = "A type of distillation column" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is bioprocess engineering different from ordinary chemical reaction engineering?"
+explanation = "The same transport and balance principles apply, but a living catalyst adds growth, respiration and contamination concerns."
+options = [
+  { text = "It ignores mass and energy balances" },
+  { text = "The catalyst is alive - it grows, respires and dies, so the process must keep it healthy", correct = true },
+  { text = "It never uses heat or mass transfer" },
+  { text = "It only works at very high temperature" },
+]
+
+[[lessons]]
+title = "Industrial microbiology and enzymes"
+type = "text"
+duration = "10 min"
+body = "02-industrial-microbiology-and-enzymes.md"
+
+[[lessons]]
+title = "Quiz: Industrial microbiology and enzymes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In Michaelis-Menten kinetics, what does Km represent?"
+explanation = "Km is the substrate concentration giving v = Vmax/2; a lower Km means higher affinity for the substrate."
+options = [
+  { text = "The maximum possible reaction rate" },
+  { text = "The substrate concentration at which the rate is half of Vmax - a measure of affinity", correct = true },
+  { text = "The total amount of enzyme present" },
+  { text = "The temperature of the reaction" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do industrial processes keep a master and working cell bank?"
+explanation = "A frozen cell bank preserves a consistent strain, so runs are reproducible over the life of the product."
+options = [
+  { text = "To make the culture grow faster" },
+  { text = "So every production run starts from the same, consistent genetic material", correct = true },
+  { text = "To avoid needing a bioreactor" },
+  { text = "Because banks replace sterilization" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an advantage of enzymes as catalysts?"
+explanation = "Enzymes catalyze one reaction with high specificity under mild, near-ambient conditions."
+options = [
+  { text = "They work only at very high temperature and pressure" },
+  { text = "High specificity for one reaction under mild conditions of pH and temperature", correct = true },
+  { text = "They never saturate with substrate" },
+  { text = "They require no substrate at all" },
+]
+
+[[lessons]]
+title = "Cell growth kinetics (Monod)"
+type = "text"
+duration = "11 min"
+body = "04-cell-growth-kinetics-monod.md"
+
+[[lessons]]
+title = "Quiz: Cell growth kinetics (Monod)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Monod equation relates the specific growth rate mu to what?"
+explanation = "Monod: mu = mu_max * S / (Ks + S) - growth rate rises with substrate and saturates at mu_max."
+options = [
+  { text = "The temperature of the reactor only" },
+  { text = "The concentration of the limiting substrate, saturating at mu_max", correct = true },
+  { text = "The color of the culture broth" },
+  { text = "The stirrer speed alone" },
+]
+
+[[lessons.quiz]]
+prompt = "If mu = 0.35 /h during exponential growth, the doubling time is about:"
+explanation = "td = ln(2)/mu = 0.693/0.35 = 1.98 h, about 2 hours."
+options = [
+  { text = "About 0.35 h" },
+  { text = "About 2.0 h", correct = true },
+  { text = "About 10 h" },
+  { text = "It cannot be calculated" },
+]
+
+[[lessons.quiz]]
+prompt = "In a batch culture, why does growth slow into the stationary phase?"
+explanation = "Stationary phase is reached when substrate runs low or inhibitors build up; net growth stops."
+options = [
+  { text = "The cells run out of stirring" },
+  { text = "The limiting substrate is exhausted or inhibitory products accumulate, so growth equals death", correct = true },
+  { text = "The reactor gets too cold to measure" },
+  { text = "The Monod constant Ks becomes negative" },
+]
+
+[[lessons]]
+title = "Bioreactor design and operation"
+type = "text"
+duration = "11 min"
+body = "06-bioreactor-design-and-operation.md"
+
+[[lessons]]
+title = "Quiz: Bioreactor design and operation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a chemostat at steady state, the specific growth rate equals:"
+explanation = "At chemostat steady state mu = D; if D exceeds mu_max the culture washes out."
+options = [
+  { text = "The impeller tip speed" },
+  { text = "The dilution rate D = F/V", correct = true },
+  { text = "The maximum growth rate mu_max always" },
+  { text = "Zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is fed-batch the workhorse of industrial fermentation?"
+explanation = "Controlled feeding avoids substrate inhibition and overflow byproducts while pushing cell density high."
+options = [
+  { text = "It removes the need for any sterilization" },
+  { text = "Feeding substrate slowly keeps sugar low, avoids overflow metabolism, and reaches high cell density", correct = true },
+  { text = "It requires no impeller or aeration" },
+  { text = "It is the only mode that can be sterile" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of baffles in a stirred-tank bioreactor?"
+explanation = "Baffles convert bulk rotation into turbulent mixing, improving oxygen dispersion and homogeneity."
+options = [
+  { text = "To heat the broth" },
+  { text = "To break up swirling flow and improve mixing and gas dispersion", correct = true },
+  { text = "To measure pH" },
+  { text = "To store the product" },
+]
+
+[[lessons]]
+title = "Aeration, agitation and oxygen transfer"
+type = "text"
+duration = "12 min"
+body = "08-aeration-agitation-and-oxygen-transfer.md"
+
+[[lessons]]
+title = "Quiz: Aeration, agitation and oxygen transfer"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is oxygen supply often the limiting factor in aerobic fermentation?"
+explanation = "Low solubility plus high demand makes gas-to-liquid oxygen transfer the usual bottleneck."
+options = [
+  { text = "Oxygen dissolves extremely well in water" },
+  { text = "Oxygen is only sparingly soluble, yet dense cultures consume it in seconds, so it must be transferred continuously", correct = true },
+  { text = "Cells do not need oxygen" },
+  { text = "Oxygen reacts with the impeller" },
+]
+
+[[lessons.quiz]]
+prompt = "In OTR = kLa * (C_star - C_L), what does kLa represent?"
+explanation = "kLa lumps the transfer coefficient and interfacial area; raising agitation and aeration raises it."
+options = [
+  { text = "The oxygen uptake rate of the cells" },
+  { text = "The volumetric mass-transfer coefficient - how well the system moves oxygen from gas to liquid", correct = true },
+  { text = "The saturation concentration of oxygen" },
+  { text = "The reactor temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "A culture has OUR = 60 mmol/(L.h), C_star = 0.25 mmol/L and you hold C_L = 0.05 mmol/L. The minimum kLa is:"
+explanation = "kLa = OUR/(C_star - C_L) = 60/0.20 = 300 per hour."
+options = [
+  { text = "About 12 per hour" },
+  { text = "About 300 per hour", correct = true },
+  { text = "About 60 per hour" },
+  { text = "About 1200 per hour" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a downside of raising agitation to increase kLa?"
+explanation = "More power gives higher kLa but more shear and heat - a design trade-off, especially for shear-sensitive cells."
+options = [
+  { text = "It lowers the oxygen demand of the cells" },
+  { text = "It raises shear (which can damage fragile cells) and adds heat that must be removed", correct = true },
+  { text = "It always sterilizes the broth" },
+  { text = "It has no effect on kLa" },
+]
+
+[[lessons]]
+title = "Sterilization and aseptic processing"
+type = "text"
+duration = "11 min"
+body = "10-sterilization-and-aseptic-processing.md"
+
+[[lessons]]
+title = "Quiz: Sterilization and aseptic processing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Thermal death of microbial spores is usually modeled as:"
+explanation = "Spore death follows first-order kinetics; k_d rises with temperature via the Arrhenius relation."
+options = [
+  { text = "Zero-order (constant rate)" },
+  { text = "First-order decay, N = N0 * exp(-k_d * t)", correct = true },
+  { text = "Instantaneous at any temperature" },
+  { text = "Independent of temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is high-temperature short-time (HTST) sterilization preferred for medium?"
+explanation = "The high activation energy of spore death makes higher temperature far more selective for killing than for nutrient loss."
+options = [
+  { text = "It uses no energy at all" },
+  { text = "Spore death rate climbs with temperature faster than nutrient destruction, so hot-and-fast kills spores while sparing the medium", correct = true },
+  { text = "It avoids the need for a bioreactor" },
+  { text = "It works only below room temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the inlet air to a bioreactor usually sterilized?"
+explanation = "Air and heat-labile streams are sterilized by 0.2 micron filtration rather than heat."
+options = [
+  { text = "By boiling it" },
+  { text = "By 0.2 micron depth or membrane filtration", correct = true },
+  { text = "By adding antibiotics to the air" },
+  { text = "It does not need sterilizing" },
+]
+
+[[lessons]]
+title = "Downstream processing (separation and purification)"
+type = "text"
+duration = "12 min"
+body = "12-downstream-processing-separation-and-purification.md"
+
+[[lessons]]
+title = "Quiz: Downstream processing (separation and purification)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the first job of a typical downstream processing train?"
+explanation = "DSP starts by clarifying the broth - removing cells and debris - before concentration and purification."
+options = [
+  { text = "Freeze-drying the final product" },
+  { text = "Removing insolubles - separating cells from liquid by centrifugation or microfiltration", correct = true },
+  { text = "Running the fermentation" },
+  { text = "Selling the product" },
+]
+
+[[lessons.quiz]]
+prompt = "Four purification steps each recover 90 percent of the product. The overall yield is about:"
+explanation = "Step yields multiply: 0.9^4 = 0.656, roughly 66 percent - so each extra step costs yield."
+options = [
+  { text = "About 90 percent" },
+  { text = "About 66 percent", correct = true },
+  { text = "About 100 percent" },
+  { text = "About 10 percent" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technique gives the highest-resolution, most specific purification, e.g. Protein A for antibodies?"
+explanation = "Affinity chromatography exploits a highly specific interaction (like Protein A binding antibodies) for high selectivity."
+options = [
+  { text = "Centrifugation" },
+  { text = "Affinity chromatography", correct = true },
+  { text = "Sparging" },
+  { text = "Sterilization" },
+]
+
+[[lessons]]
+title = "Fermentation scale-up"
+type = "text"
+duration = "11 min"
+body = "14-fermentation-scale-up.md"
+
+[[lessons]]
+title = "Quiz: Fermentation scale-up"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why can you not hold every variable constant when scaling up a fermenter?"
+explanation = "As size grows, heat transfer, mixing and oxygen transfer scale differently, so criteria like P/V, tip speed and mixing time cannot all be held."
+options = [
+  { text = "Because larger tanks use no power" },
+  { text = "Geometry and physics change with size - volume grows faster than area - so the scale-up criteria conflict", correct = true },
+  { text = "Because the organism changes species" },
+  { text = "Because sterilization becomes unnecessary" },
+]
+
+[[lessons.quiz]]
+prompt = "Which scale-up criterion is most common for aerobic cultures, because it roughly preserves oxygen transfer?"
+explanation = "Constant P/V roughly preserves kLa and thus oxygen transfer, the usual limiting factor."
+options = [
+  { text = "Constant mixing time" },
+  { text = "Constant power per unit volume (P/V)", correct = true },
+  { text = "Constant tank color" },
+  { text = "Constant number of baffles" },
+]
+
+[[lessons.quiz]]
+prompt = "Which criterion is chosen to protect shear-sensitive cells?"
+explanation = "Tip speed sets the maximum shear, so holding it constant protects fragile mammalian or mycelial cells."
+options = [
+  { text = "Constant impeller tip speed", correct = true },
+  { text = "Constant Reynolds number" },
+  { text = "Maximum possible stirrer speed" },
+  { text = "Constant medium cost" },
+]
+
+[[lessons]]
+title = "Bioprocesses for pharma, food and biofuels"
+type = "text"
+duration = "12 min"
+body = "16-bioprocesses-for-pharma-food-and-biofuels.md"
+
+[[lessons]]
+title = "Quiz: Bioprocesses for pharma, food and biofuels"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The theoretical mass yield of ethanol from glucose (C6H12O6 -> 2 C2H5OH + 2 CO2) is about:"
+explanation = "92 g ethanol per 180 g glucose = 0.511 g/g; real yields reach about 90 to 93 percent of this."
+options = [
+  { text = "About 0.25 g/g" },
+  { text = "About 0.51 g/g", correct = true },
+  { text = "About 1.0 g/g" },
+  { text = "About 2.0 g/g" },
+]
+
+[[lessons.quiz]]
+prompt = "What dominates the design of pharmaceutical bioprocessing?"
+explanation = "Pharma runs under GMP with QbD/PAT and ICH guidance; purity, safety and consistency come first."
+options = [
+  { text = "Making the product as cheap as possible above all" },
+  { text = "Purity, safety and consistency under GMP, with validated steps and quality built in by design", correct = true },
+  { text = "Maximizing CO2 output" },
+  { text = "Avoiding any documentation" },
+]
+
+[[lessons.quiz]]
+prompt = "For biofuels, which factors most decide commercial viability?"
+explanation = "Low-value products like fuels live or die on feedstock cost, yield and net energy balance."
+options = [
+  { text = "The color and smell of the fuel" },
+  { text = "Feedstock cost, yield and the overall energy balance, because the product is cheap", correct = true },
+  { text = "The brand name of the reactor" },
+  { text = "The number of chromatography steps" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "In one sentence, what is bioprocess engineering?"
+explanation = "It applies balances, kinetics and transport to a living catalyst that grows, respires and can be contaminated."
+options = [
+  { text = "Only the study of enzymes in test tubes" },
+  { text = "Chemical engineering applied to living catalysts - designing and operating processes that use cells or enzymes to make products", correct = true },
+  { text = "A branch of electrical engineering" },
+  { text = "The design of distillation columns only" },
+]
+
+[[lessons.quiz]]
+prompt = "The Monod equation mu = mu_max * S / (Ks + S) describes:"
+explanation = "Monod links growth rate to substrate; it mirrors Michaelis-Menten enzyme kinetics."
+options = [
+  { text = "Heat loss from the reactor jacket" },
+  { text = "How the specific growth rate depends on the limiting substrate, saturating at mu_max", correct = true },
+  { text = "The freeze-drying rate" },
+  { text = "The cost of chromatography" },
+]
+
+[[lessons.quiz]]
+prompt = "A chemostat reaches steady state when:"
+explanation = "Continuous culture holds mu = D at steady state; if D exceeds mu_max the culture washes out."
+options = [
+  { text = "The stirrer stops" },
+  { text = "The specific growth rate equals the dilution rate, mu = D = F/V (below washout)", correct = true },
+  { text = "All the cells die" },
+  { text = "The temperature reaches 121 C" },
+]
+
+[[lessons.quiz]]
+prompt = "In OTR = kLa * (C_star - C_L), oxygen transfer is limited largely because:"
+explanation = "Low solubility keeps the driving force small; the engineer raises kLa via aeration and agitation to meet demand."
+options = [
+  { text = "Oxygen is too soluble in water" },
+  { text = "Oxygen is only sparingly soluble, so the driving force (C_star - C_L) is small and kLa must be made large", correct = true },
+  { text = "Cells produce their own oxygen" },
+  { text = "The probe cannot read oxygen" },
+]
+
+[[lessons.quiz]]
+prompt = "A culture needs OUR = 100 mmol/(L.h) with C_star = 0.25 and C_L held at 0.05 mmol/L. The required kLa is:"
+explanation = "kLa = OUR/(C_star - C_L) = 100/0.20 = 500 per hour."
+options = [
+  { text = "About 20 per hour" },
+  { text = "About 500 per hour", correct = true },
+  { text = "About 100 per hour" },
+  { text = "About 2000 per hour" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is high-temperature short-time (HTST) sterilization used for medium?"
+explanation = "The high activation energy of spore death makes hot-and-fast selective for killing over nutrient loss."
+options = [
+  { text = "It is the only method that works" },
+  { text = "Spore death rate rises with temperature faster than nutrient destruction, so it kills spores while sparing the medium", correct = true },
+  { text = "It cools the medium below freezing" },
+  { text = "It removes the need to inoculate" },
+]
+
+[[lessons.quiz]]
+prompt = "In downstream processing, why do fewer high-yield steps beat many mediocre ones?"
+explanation = "Overall yield is the product of step yields; 0.9^10 keeps only 35 percent, so minimize the number of steps."
+options = [
+  { text = "Because steps have no effect on yield" },
+  { text = "Step yields multiply, so each extra step multiplies the overall recovery down", correct = true },
+  { text = "Because more steps are always sterile" },
+  { text = "Because chromatography is free" },
+]
+
+[[lessons.quiz]]
+prompt = "Which downstream technique offers the most specific purification of an antibody?"
+explanation = "Affinity chromatography (Protein A binding antibodies) gives very high, specific selectivity."
+options = [
+  { text = "Sparging" },
+  { text = "Protein A affinity chromatography", correct = true },
+  { text = "Sterilization" },
+  { text = "Sedimentation by gravity alone" },
+]
+
+[[lessons.quiz]]
+prompt = "When scaling up an aerobic fermentation, the most common criterion is:"
+explanation = "Constant P/V roughly preserves kLa; tip speed is chosen instead when protecting shear-sensitive cells."
+options = [
+  { text = "Constant mixing time" },
+  { text = "Constant power per unit volume (P/V), to roughly preserve oxygen transfer", correct = true },
+  { text = "Constant Reynolds number" },
+  { text = "Maximum shear at all costs" },
+]
+
+[[lessons.quiz]]
+prompt = "The theoretical ethanol yield from glucose is 0.51 g/g; real fermentation reaches about 90 to 93 percent of it because:"
+explanation = "Not all substrate becomes product - biomass and byproducts take a share, so real yield is below the 0.51 g/g theoretical."
+options = [
+  { text = "The equation is wrong" },
+  { text = "Some sugar is diverted to yeast biomass and byproducts rather than ethanol", correct = true },
+  { text = "The ethanol evaporates completely" },
+  { text = "Glucose weighs more than ethanol per mole only" },
+]

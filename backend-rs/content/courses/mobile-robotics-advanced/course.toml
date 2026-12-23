@@ -1,0 +1,104 @@
+title = "Mobile Robotics & Autonomy — Advanced"
+description = "Mapping, planning, and driving the path: SLAM (EKF-SLAM, pose-graph, loop closure); path planning (Dijkstra, A*, RRT/RRT*, PRM); motion planning and obstacle avoidance (potential fields, dynamic window); and path tracking (pure pursuit, Stanley, MPC). With a runnable A* grid search and pure-pursuit steering lab plus an interactive heuristic/cost plot."
+level = "Advanced"
+
+[[lessons]]
+title = "SLAM: mapping while localizing"
+type = "text"
+duration = "12 min"
+body = "00-slam-mapping-while-localizing.md"
+
+[[lessons]]
+title = "Path planning: Dijkstra, A*, RRT, PRM"
+type = "text"
+duration = "12 min"
+body = "01-path-planning-dijkstra-a-rrt-prm.md"
+
+[[lessons]]
+title = "A* search on an occupancy grid"
+type = "code"
+duration = "15 min"
+body = "02-a-search-on-an-occupancy-grid.md"
+
+[[lessons]]
+title = "Motion planning & obstacle avoidance"
+type = "text"
+duration = "11 min"
+body = "03-motion-planning-obstacle-avoidance.md"
+
+[[lessons]]
+title = "Path tracking: pure pursuit, Stanley & MPC"
+type = "text"
+duration = "11 min"
+body = "04-path-tracking-pure-pursuit-stanley-mpc.md"
+
+[[lessons]]
+title = "Pure-pursuit path tracking"
+type = "code"
+duration = "14 min"
+body = "05-pure-pursuit-path-tracking.md"
+
+[[lessons]]
+title = "Quiz: SLAM, Planning & Path Tracking"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does SLAM solve, and why is it hard?"
+explanation = "SLAM estimates pose and map jointly; robot↔landmark errors are correlated, so observations constrain both. Loop closure corrects accumulated drift."
+options = [
+  { text = "Building a map and localizing in it simultaneously — hard because mapping needs a known pose and localization needs a map (chicken-and-egg), solved jointly via correlated errors", correct = true },
+  { text = "Only localization, against a pre-built map" },
+  { text = "Only mapping, with a perfectly known trajectory" },
+  { text = "Planning the shortest path through a known map" },
+]
+
+[[lessons.quiz]]
+prompt = "How does A* improve on Dijkstra's algorithm?"
+explanation = "Dijkstra is uninformed (expands a circle); A* uses h(n) (e.g. Manhattan/Euclidean) to focus toward the goal. Admissible h ⇒ optimal; h=0 ⇒ Dijkstra."
+options = [
+  { text = "It adds an admissible heuristic h(n): order by f = g + h so the search is guided toward the goal, expanding far fewer nodes while staying optimal", correct = true },
+  { text = "It ignores edge costs entirely" },
+  { text = "It searches randomly instead of by cost" },
+  { text = "It always finds a longer path faster" },
+]
+
+[[lessons.quiz]]
+prompt = "When are sampling-based planners (RRT/RRT*/PRM) preferred over grid search (A*)?"
+explanation = "RRT explores high-DOF spaces fast (probabilistically complete); RRT* converges to optimal; PRM amortizes a roadmap over many queries. A* shines on low-dim grids."
+options = [
+  { text = "In high-dimensional or continuous/kinodynamic spaces where a grid would be astronomically large", correct = true },
+  { text = "Only for tiny 2-D grids" },
+  { text = "Whenever an admissible heuristic exists" },
+  { text = "Never — A* always wins" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the classic failure mode of potential-field obstacle avoidance?"
+explanation = "Goal attracts, obstacles repel, robot follows −∇U; but forces can balance in a trap (local minimum). DWA respects dynamics and avoids this pitfall."
+options = [
+  { text = "Local minima — attractive and repulsive forces can cancel (e.g. in a U-shaped obstacle), trapping the robot short of the goal", correct = true },
+  { text = "It always finds the global optimum" },
+  { text = "It cannot run in real time" },
+  { text = "It requires a full pre-built grid" },
+]
+
+[[lessons.quiz]]
+prompt = "In pure-pursuit path tracking, what does the lookahead distance L_d trade off?"
+explanation = "Pure pursuit steers along the arc to a point L_d ahead. Small L_d = aggressive/oscillating; large L_d = smooth but corner-cutting; often L_d scales with speed."
+options = [
+  { text = "Short L_d → tight but oscillatory tracking; long L_d → smooth but cuts corners (more tracking error)", correct = true },
+  { text = "It sets the robot's maximum speed only" },
+  { text = "It has no effect on tracking behaviour" },
+  { text = "Longer L_d always means tighter tracking" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes MPC from pure pursuit and Stanley?"
+explanation = "MPC optimizes a command sequence over a prediction horizon with explicit constraints, executes the first command, then re-plans. Pure pursuit/Stanley are cheaper, geometric trackers."
+options = [
+  { text = "MPC predicts over a horizon using the dynamics model and optimizes commands subject to constraints (receding horizon) — optimal and constraint-aware, but computationally heavy", correct = true },
+  { text = "MPC ignores the robot's dynamics" },
+  { text = "MPC is the simplest, cheapest controller" },
+  { text = "MPC cannot handle constraints" },
+]

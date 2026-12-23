@@ -1,0 +1,110 @@
+title = "Computer Networking — Basics"
+description = "How computers talk: packets and the layered model, IP addresses and subnets, how a packet actually travels from your laptop to a server, and the everyday protocols — DNS and HTTP. With a runnable subnet calculator you build from bit operations."
+level = "Beginner"
+
+[[lessons]]
+title = "What is a network? Packets vs circuits"
+type = "text"
+duration = "9 min"
+body = "00-what-is-a-network-packets-vs-circuits.md"
+
+[[lessons]]
+title = "The layered model"
+type = "text"
+duration = "10 min"
+body = "01-the-layered-model.md"
+
+[[lessons]]
+title = "IP addresses & subnets"
+type = "text"
+duration = "11 min"
+body = "02-ip-addresses-subnets.md"
+
+[[lessons]]
+title = "Build a subnet calculator"
+type = "code"
+duration = "13 min"
+body = "03-build-a-subnet-calculator.md"
+
+[[lessons]]
+title = "How a packet travels"
+type = "text"
+duration = "10 min"
+body = "04-how-a-packet-travels.md"
+
+[[lessons]]
+title = "DNS: the Internet's phone book"
+type = "text"
+duration = "9 min"
+body = "05-dns-the-internet-s-phone-book.md"
+
+[[lessons]]
+title = "HTTP & the web"
+type = "text"
+duration = "10 min"
+body = "06-http-the-web.md"
+
+[[lessons]]
+title = "Quiz: Networking Basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the main advantage of packet switching over circuit switching?"
+explanation = "Packets are forwarded independently over shared links — efficient and resilient, at the cost of possible loss/reordering."
+options = [
+  { text = "Links are shared efficiently and packets reroute around failures", correct = true },
+  { text = "It reserves a dedicated path for each conversation" },
+  { text = "It guarantees packets never get lost" },
+  { text = "It removes the need for addresses" },
+]
+
+[[lessons.quiz]]
+prompt = "What does encapsulation mean in the layered model?"
+explanation = "Each layer adds its header (TCP, then IP, then Ethernet…); the receiver strips them back off."
+options = [
+  { text = "Each layer wraps the layer above with its own header", correct = true },
+  { text = "All layers share one big header" },
+  { text = "The application layer talks directly to the physical layer" },
+  { text = "Packets are encrypted at every layer" },
+]
+
+[[lessons.quiz]]
+prompt = "For a /24 network, how many usable host addresses are there?"
+explanation = "A /24 leaves 8 host bits → 2^8 = 256, minus the network and broadcast addresses = 254."
+options = [
+  { text = "254 (2^8 − 2, excluding network and broadcast)", correct = true },
+  { text = "256" },
+  { text = "255" },
+  { text = "24" },
+]
+
+[[lessons.quiz]]
+prompt = "What's the difference between a MAC address and an IP address as a packet travels?"
+explanation = "Switches forward by MAC within a link; routers forward by IP between networks — IP endpoints are constant."
+options = [
+  { text = "MAC identifies the next hop on a link (changes each hop); IP is the end-to-end destination (stays the same)", correct = true },
+  { text = "They are the same thing" },
+  { text = "IP changes every hop; MAC stays the same" },
+  { text = "MAC is only used on the Internet backbone" },
+]
+
+[[lessons.quiz]]
+prompt = "What does DNS do?"
+explanation = "DNS resolves names to addresses through root → TLD → authoritative servers, cached by TTL."
+options = [
+  { text = "Translates human-readable names into IP addresses via a cached hierarchy", correct = true },
+  { text = "Encrypts web traffic" },
+  { text = "Assigns MAC addresses" },
+  { text = "Routes packets between networks" },
+]
+
+[[lessons.quiz]]
+prompt = "An HTTP response with status 404 means…"
+explanation = "4xx are client errors; 404 specifically means the resource doesn't exist."
+options = [
+  { text = "Client error — the requested resource was not found", correct = true },
+  { text = "Success" },
+  { text = "Server crashed (5xx)" },
+  { text = "Redirect to another URL" },
+]

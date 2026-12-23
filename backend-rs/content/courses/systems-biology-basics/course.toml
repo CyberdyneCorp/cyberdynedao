@@ -1,0 +1,314 @@
+title = "Systems & Network Biology — Basics"
+description = "Why the whole is more than the parts. The intuition behind systems biology: representing cells as networks of genes, proteins and metabolites; reading pathways; recognising recurring wiring patterns (network motifs); and seeing how feedback produces behaviour no single molecule has. Built on real molecular detail with interactive plots and network diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "What is systems biology?"
+type = "text"
+duration = "10 min"
+body = "00-what-is-systems-biology.md"
+
+[[lessons]]
+title = "Quiz: What is systems biology?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does systems biology differ from classical molecular biology?"
+explanation = "Systems biology is integrative: behaviour emerges from interactions among many parts."
+options = [
+  { text = "It studies components as an interacting network, not in isolation", correct = true },
+  { text = "It only studies single genes one at a time" },
+  { text = "It avoids using mathematical models" },
+  { text = "It ignores experimental data entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an emergent property?"
+explanation = "Bistability of a toggle switch is emergent: neither gene has it alone."
+options = [
+  { text = "A behaviour of the system that no single component has alone", correct = true },
+  { text = "A property of one isolated enzyme" },
+  { text = "The molecular weight of a protein" },
+  { text = "A purely random measurement error" },
+]
+
+[[lessons.quiz]]
+prompt = "Which best describes the systems-biology workflow?"
+explanation = "It is an iterative loop between data and computational models."
+options = [
+  { text = "Measure, model, simulate, predict, then test and refine", correct = true },
+  { text = "Sequence a gene once and stop" },
+  { text = "Only run experiments, never model" },
+  { text = "Only build models, never measure" },
+]
+
+[[lessons]]
+title = "Biological networks and graphs"
+type = "text"
+duration = "11 min"
+body = "02-biological-networks-and-graphs.md"
+
+[[lessons]]
+title = "Quiz: Biological networks and graphs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a biological network graph, what do nodes and edges represent?"
+explanation = "Molecules are nodes, their interactions are edges."
+options = [
+  { text = "Nodes are molecules; edges are interactions", correct = true },
+  { text = "Nodes are interactions; edges are molecules" },
+  { text = "Nodes are time points; edges are samples" },
+  { text = "Both are always undirected reactions" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a hub in a network?"
+explanation = "Hubs have unusually many edges and tend to be biologically important."
+options = [
+  { text = "A high-degree node with many connections, often essential", correct = true },
+  { text = "A node with exactly one edge" },
+  { text = "An edge between two metabolites" },
+  { text = "A node with no edges" },
+]
+
+[[lessons.quiz]]
+prompt = "A scale-free network has a degree distribution that follows what form?"
+explanation = "P(k) ~ k^-gamma is the scale-free signature."
+options = [
+  { text = "A power law: most nodes few links, a few hubs many", correct = true },
+  { text = "A uniform distribution" },
+  { text = "Every node has identical degree" },
+  { text = "A perfectly bell-shaped normal curve" },
+]
+
+[[lessons]]
+title = "Pathways: metabolism, signalling and regulation"
+type = "text"
+duration = "11 min"
+body = "04-pathways-metabolism-signalling-and-regulation.md"
+
+[[lessons]]
+title = "Quiz: Pathways: metabolism, signalling and regulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a signalling pathway like the MAPK cascade primarily do?"
+explanation = "Successive phosphorylations relay and amplify the signal."
+options = [
+  { text = "Transmit and amplify a signal from receptor to nucleus", correct = true },
+  { text = "Replicate the genome" },
+  { text = "Store energy as fat" },
+  { text = "Translate every mRNA in the cell" },
+]
+
+[[lessons.quiz]]
+prompt = "Which resources curate biological pathways in machine-readable form?"
+explanation = "These databases encode pathways for analysis and modelling."
+options = [
+  { text = "KEGG, Reactome and WikiPathways", correct = true },
+  { text = "GenBank reads only" },
+  { text = "Raw microscope images" },
+  { text = "Spreadsheets of lab notes only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a multi-step cascade often give a switch-like response?"
+explanation = "Chaining steps steepens the input-output relation."
+options = [
+  { text = "Successive steps sharpen the dose response into a steep sigmoid", correct = true },
+  { text = "It makes the response perfectly linear" },
+  { text = "It removes all nonlinearity" },
+  { text = "It eliminates the signal completely" },
+]
+
+[[lessons]]
+title = "Network motifs"
+type = "text"
+duration = "11 min"
+body = "06-network-motifs.md"
+
+[[lessons]]
+title = "Quiz: Network motifs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a network motif?"
+explanation = "Motifs are over-represented sub-circuits with identifiable functions."
+options = [
+  { text = "A small sub-circuit appearing far more often than in random networks", correct = true },
+  { text = "A single isolated gene" },
+  { text = "The largest hub in the network" },
+  { text = "A random edge with no function" },
+]
+
+[[lessons.quiz]]
+prompt = "What can a coherent type-1 feed-forward loop with an AND gate do?"
+explanation = "It responds only to persistent input, filtering transient noise."
+options = [
+  { text = "Filter out brief input pulses via a sign-sensitive delay", correct = true },
+  { text = "Permanently shut off all genes" },
+  { text = "Replace the need for any promoter" },
+  { text = "Make the response instantaneous to any noise" },
+]
+
+[[lessons.quiz]]
+prompt = "What is one effect of negative autoregulation?"
+explanation = "A self-repressing gene reaches steady state faster."
+options = [
+  { text = "It speeds the response time and reduces noise", correct = true },
+  { text = "It slows the response and adds noise" },
+  { text = "It makes a gene unable to ever turn on" },
+  { text = "It doubles the genome size" },
+]
+
+[[lessons]]
+title = "Enzyme kinetics and dose response"
+type = "text"
+duration = "11 min"
+body = "08-enzyme-kinetics-and-dose-response.md"
+
+[[lessons]]
+title = "Quiz: Enzyme kinetics and dose response"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Michaelis-Menten equation, what does Km represent?"
+explanation = "Km is the [S] at which v equals Vmax/2; it reflects affinity."
+options = [
+  { text = "The substrate concentration giving half-maximal rate", correct = true },
+  { text = "The maximum possible reaction rate" },
+  { text = "The total enzyme concentration" },
+  { text = "The product concentration at equilibrium" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Hill coefficient greater than 1 indicate?"
+explanation = "n>1 sharpens the dose response, enabling switches."
+options = [
+  { text = "Cooperative binding and a steeper, switch-like response", correct = true },
+  { text = "No binding at all" },
+  { text = "A perfectly linear response" },
+  { text = "That Km is negative" },
+]
+
+[[lessons.quiz]]
+prompt = "At very high substrate concentration, the Michaelis-Menten rate approaches what?"
+explanation = "The rate plateaus at the maximum velocity Vmax."
+options = [
+  { text = "Vmax (saturation)", correct = true },
+  { text = "Zero" },
+  { text = "Infinity" },
+  { text = "Km" },
+]
+
+[[lessons]]
+title = "Feedback, robustness and homeostasis"
+type = "text"
+duration = "10 min"
+body = "10-feedback-robustness-and-homeostasis.md"
+
+[[lessons]]
+title = "Quiz: Feedback, robustness and homeostasis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does negative feedback typically produce in a network?"
+explanation = "Negative feedback suppresses deviations, stabilising the output."
+options = [
+  { text = "Stability and homeostasis", correct = true },
+  { text = "Runaway amplification" },
+  { text = "Permanent bistability" },
+  { text = "Complete loss of regulation" },
+]
+
+[[lessons.quiz]]
+prompt = "Bacterial chemotaxis is a classic example of what behaviour?"
+explanation = "Chemotaxis adapts to absolute level, sensing only changes."
+options = [
+  { text = "Exact adaptation: return to baseline regardless of stimulus level", correct = true },
+  { text = "Irreversible commitment" },
+  { text = "Sustained oscillation forever" },
+  { text = "No response to stimuli" },
+]
+
+[[lessons.quiz]]
+prompt = "Robustness in systems biology is best described as what?"
+explanation = "Robustness arises from network structure, not any one part."
+options = [
+  { text = "A system-level insensitivity to parameter or environmental variation", correct = true },
+  { text = "A property of a single molecule" },
+  { text = "The speed of DNA replication" },
+  { text = "The molecular weight of an enzyme" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which phrase best captures the core idea of systems biology?"
+explanation = "Emergent behaviour arises from interactions among many components."
+options = [
+  { text = "The whole is more than the sum of its parts", correct = true },
+  { text = "Only one gene matters at a time" },
+  { text = "Models should never be tested against data" },
+  { text = "Networks are irrelevant to cell function" },
+]
+
+[[lessons.quiz]]
+prompt = "Which network type uses directed activate/repress edges from regulators to targets?"
+explanation = "GRNs are directed: transcription factors act on target genes."
+options = [
+  { text = "Gene regulatory network", correct = true },
+  { text = "Undirected PPI network" },
+  { text = "A pie chart" },
+  { text = "A random unweighted graph" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the defining feature of a scale-free network?"
+explanation = "Most nodes have few links; a few hubs dominate connectivity."
+options = [
+  { text = "A power-law degree distribution with rare high-degree hubs", correct = true },
+  { text = "Every node has the same degree" },
+  { text = "No node has more than two edges" },
+  { text = "All edges are directed cycles" },
+]
+
+[[lessons.quiz]]
+prompt = "What kind of response do cooperative (Hill, n>1) interactions create?"
+explanation = "Cooperativity steepens the input-output curve."
+options = [
+  { text = "A steep, switch-like dose response", correct = true },
+  { text = "A flat, constant response" },
+  { text = "A strictly linear response" },
+  { text = "No response at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Which feedback type underlies bistability and cellular memory?"
+explanation = "Positive feedback amplifies and can create two stable states."
+options = [
+  { text = "Positive feedback", correct = true },
+  { text = "Negative feedback only" },
+  { text = "No feedback" },
+  { text = "Random diffusion only" },
+]
+
+[[lessons.quiz]]
+prompt = "A feed-forward loop is an example of what?"
+explanation = "The FFL is the most studied network motif."
+options = [
+  { text = "A recurring network motif with a computational function", correct = true },
+  { text = "A single isolated metabolite" },
+  { text = "A sequencing error" },
+  { text = "A type of chromosome" },
+]

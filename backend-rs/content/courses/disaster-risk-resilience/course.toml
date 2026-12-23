@@ -1,0 +1,467 @@
+title = "Environmental Disaster Management and Resilience"
+description = "Preparing for and responding to environmental disasters - floods, landslides, droughts, wildfires, industrial spills and dam or tailings failures. You learn how each hazard works, how risk is quantified, how early warning and emergency plans limit harm, and how to rebuild resiliently - grounded in the Sendai Framework, CONAMA/ABNT NBR and WHO/EPA practice, with a worked calculation and a diagram in every lesson."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When does a natural hazard become a 'disaster'?"
+explanation = "Disaster = hazard x exposure x vulnerability; a huge hazard in an empty desert harms no one."
+options = [
+  { text = "Whenever the hazard is physically large" },
+  { text = "When a hazard meets exposed and vulnerable people and assets, overwhelming their capacity to cope", correct = true },
+  { text = "Only when it is reported in the news" },
+  { text = "Only when it happens at night" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the practical hope in disaster risk management?"
+explanation = "You rarely stop an earthquake or a storm, but you can move people out of harm's way and strengthen what remains."
+options = [
+  { text = "We can usually prevent the hazard itself" },
+  { text = "We can reduce exposure and vulnerability even when we cannot stop the hazard", correct = true },
+  { text = "Disasters are random and nothing helps" },
+  { text = "Only insurance matters" },
+]
+
+[[lessons]]
+title = "Natural and technological hazards"
+type = "text"
+duration = "10 min"
+body = "02-natural-and-technological-hazards.md"
+
+[[lessons]]
+title = "Quiz: Natural and technological hazards"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the three factors in the standard risk relation?"
+explanation = "Risk = Hazard x Exposure x Vulnerability; capacity reduces vulnerability."
+options = [
+  { text = "Wind, water, and fire" },
+  { text = "Hazard, exposure, and vulnerability", correct = true },
+  { text = "Cost, schedule, and scope" },
+  { text = "Prevention, response, and recovery" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a 'na-tech' (technological) hazard?"
+explanation = "Na-tech = natural-hazard-triggered technological accidents; spills, explosions and dam breaches belong here."
+options = [
+  { text = "A purely natural event with no human involvement" },
+  { text = "A failure of a human-made system, often cascading from a natural trigger - like a flood rupturing a chemical tank", correct = true },
+  { text = "A software bug in a weather model" },
+  { text = "A hazard that only affects technology companies" },
+]
+
+[[lessons.quiz]]
+prompt = "With P(event)=0.02/yr, R$20M at risk and a 0.30 damage fraction, what is the expected annual loss?"
+explanation = "0.02 x 20,000,000 x 0.30 = R$ 120,000 - the annualised risk cost."
+options = [
+  { text = "R$ 600,000" },
+  { text = "R$ 120,000", correct = true },
+  { text = "R$ 20,000,000" },
+  { text = "R$ 6,000" },
+]
+
+[[lessons]]
+title = "Floods and flood risk"
+type = "text"
+duration = "11 min"
+body = "04-floods-and-flood-risk.md"
+
+[[lessons]]
+title = "Quiz: Floods and flood risk"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the annual exceedance probability of a 100-year flood?"
+explanation = "P = 1/T = 1/100 = 0.01; the return period is a long-run average, not a fixed calendar."
+options = [
+  { text = "100 percent - it happens every year" },
+  { text = "1 percent in any given year (P = 1/T)", correct = true },
+  { text = "It cannot happen twice in a century" },
+  { text = "50 percent" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does urbanisation increase flood peaks?"
+explanation = "In Q = C x i x A / 360, a higher C directly scales up the peak discharge for the same rainfall."
+options = [
+  { text = "Cities attract more rain" },
+  { text = "Paving raises the runoff coefficient - rain runs off fast instead of soaking in, increasing peak flow", correct = true },
+  { text = "Rivers move faster in cities by law" },
+  { text = "It does not - cities flood less" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a NON-structural flood measure?"
+explanation = "Non-structural measures manage exposure through planning and warnings rather than concrete."
+options = [
+  { text = "A concrete levee" },
+  { text = "A detention basin" },
+  { text = "Flood-hazard mapping and zoning that keeps building out of the floodway", correct = true },
+  { text = "A floodwall" },
+]
+
+[[lessons]]
+title = "Landslides and mass movements"
+type = "text"
+duration = "11 min"
+body = "06-landslides-and-mass-movements.md"
+
+[[lessons]]
+title = "Quiz: Landslides and mass movements"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a factor of safety below 1 mean for a slope?"
+explanation = "FS = resisting/driving; FS < 1 means the driving forces win and the slope moves."
+options = [
+  { text = "The slope is extra safe" },
+  { text = "Driving forces exceed resisting forces - the slope fails", correct = true },
+  { text = "The slope is exactly 1 metre high" },
+  { text = "Nothing - FS is only about cost" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do rainfall-triggered slides usually fail during or just after heavy rain?"
+explanation = "Water's main effect is pore pressure, which cuts strength - not the small extra weight it adds."
+options = [
+  { text = "The added weight of the water pushes the slope down" },
+  { text = "Rising pore-water pressure reduces effective stress and frictional strength, dropping the factor of safety", correct = true },
+  { text = "Rain makes the rock heavier than steel" },
+  { text = "Lightning weakens the soil" },
+]
+
+[[lessons.quiz]]
+prompt = "Which control most directly targets the pore-pressure cause of shallow slides?"
+explanation = "Drainage removes the water driving pore pressure; walls and vegetation help too but address it less directly."
+options = [
+  { text = "Painting the slope" },
+  { text = "Adding heavy rock on top" },
+  { text = "Sub-surface drainage to keep pore pressure low", correct = true },
+  { text = "Building houses higher up the slope" },
+]
+
+[[lessons]]
+title = "Droughts and wildfires"
+type = "text"
+duration = "11 min"
+body = "08-droughts-and-wildfires.md"
+
+[[lessons]]
+title = "Quiz: Droughts and wildfires"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are droughts described as 'slow-onset' disasters?"
+explanation = "The creeping, multi-stage nature makes droughts easy to underestimate and hard to declare over."
+options = [
+  { text = "They only happen at night" },
+  { text = "They build over months through meteorological, agricultural and hydrological stages, and end slowly", correct = true },
+  { text = "They are caused by slow rivers" },
+  { text = "They are never actually harmful" },
+]
+
+[[lessons.quiz]]
+prompt = "An SPI value of -2.0 indicates what?"
+explanation = "SPI = (precip - mean)/std; -2.0 or below is classified as extreme drought."
+options = [
+  { text = "Extreme drought - rainfall 2 std below the mean", correct = true },
+  { text = "A very wet period" },
+  { text = "Exactly average rainfall" },
+  { text = "A flood warning" },
+]
+
+[[lessons.quiz]]
+prompt = "According to fire behaviour, a wildfire generally spreads fastest…"
+explanation = "Upslope spread plus wind and low humidity accelerate fire; the fire triangle (fuel, oxygen, heat) sets the base conditions."
+options = [
+  { text = "downhill, away from the wind" },
+  { text = "uphill, because flames preheat the fuel above", correct = true },
+  { text = "only on flat ground" },
+  { text = "in high humidity" },
+]
+
+[[lessons]]
+title = "Industrial accidents and spills"
+type = "text"
+duration = "11 min"
+body = "10-industrial-accidents-and-spills.md"
+
+[[lessons]]
+title = "Quiz: Industrial accidents and spills"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the 'source term' in a spill assessment?"
+explanation = "Without the release rate and quantity you cannot model where the hazard goes or who is downstream/downwind."
+options = [
+  { text = "The name of the responsible company" },
+  { text = "How much hazardous material is released and how fast - the starting point for predicting spread", correct = true },
+  { text = "The cost of the cleanup" },
+  { text = "The colour of the chemical" },
+]
+
+[[lessons.quiz]]
+prompt = "In the orifice leak model Q = Cd x A x sqrt(2 x g x h), what raises the leak rate?"
+explanation = "Q scales with hole area A and with the square root of head h - a fuller tank and a bigger hole both leak faster."
+options = [
+  { text = "A smaller hole" },
+  { text = "A larger hole area or a greater liquid head above the hole", correct = true },
+  { text = "Lower gravity" },
+  { text = "A colder day only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of secondary containment (a bund) around a tank?"
+explanation = "A bund is a passive barrier sized for the worst single failure plus rain - a core CONAMA/licensing requirement."
+options = [
+  { text = "Decoration" },
+  { text = "To hold the largest tank's contents plus rainfall if the tank fails, stopping the spill from spreading", correct = true },
+  { text = "To increase storage capacity" },
+  { text = "To keep the tank warm" },
+]
+
+[[lessons]]
+title = "Dam and tailings failures"
+type = "text"
+duration = "11 min"
+body = "12-dam-and-tailings-failures.md"
+
+[[lessons]]
+title = "Quiz: Dam and tailings failures"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are tailings-dam failures often deadlier than water-dam floods?"
+explanation = "Static liquefaction turns loose saturated tailings into a fast, heavy flow - as at Mariana and Brumadinho."
+options = [
+  { text = "Tailings dams are always taller" },
+  { text = "The released material is a dense, fast mud that behaves like a debris flow, and can liquefy suddenly", correct = true },
+  { text = "Tailings are lighter than water" },
+  { text = "They only fail in winter" },
+]
+
+[[lessons.quiz]]
+prompt = "The peak-breach and wave-arrival calculations mainly show that…"
+explanation = "A wave travelling ~6 m/s covers 10 km in under half an hour - hence sirens and pre-mapped self-rescue zones."
+options = [
+  { text = "downstream warning time is often only minutes", correct = true },
+  { text = "dams never really fail" },
+  { text = "the wave takes days to arrive" },
+  { text = "volume has no effect on outflow" },
+]
+
+[[lessons.quiz]]
+prompt = "What did Brazil require of tailings dams after Brumadinho?"
+explanation = "ANM regulation now mandates the PAEBM, the ZAS self-rescue zone, and phase-out of upstream dams."
+options = [
+  { text = "Nothing changed" },
+  { text = "Banning the riskiest upstream method and requiring dam-break studies, mapped self-rescue zones, sirens and emergency plans", correct = true },
+  { text = "Only a coat of paint" },
+  { text = "Building homes closer to save land" },
+]
+
+[[lessons]]
+title = "Early warning and emergency planning"
+type = "text"
+duration = "11 min"
+body = "14-early-warning-and-emergency-planning.md"
+
+[[lessons]]
+title = "Quiz: Early warning and emergency planning"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the four elements of a people-centred early warning system?"
+explanation = "The four linked elements form a chain; the system is only as strong as its weakest link."
+options = [
+  { text = "Sirens, radios, phones, and TVs" },
+  { text = "Risk knowledge, monitoring and forecasting, warning dissemination, and response capability", correct = true },
+  { text = "Prevention, response, recovery, and funding" },
+  { text = "Rain, rivers, slopes, and dams" },
+]
+
+[[lessons.quiz]]
+prompt = "A perfect forecast that never reaches households demonstrates that…"
+explanation = "The last-mile human links (getting the message out and rehearsed action) are the common point of failure."
+options = [
+  { text = "forecasting is the only thing that matters" },
+  { text = "the system fails at its weakest link - here, dissemination and response, not the science", correct = true },
+  { text = "early warning systems are pointless" },
+  { text = "sirens are never needed" },
+]
+
+[[lessons.quiz]]
+prompt = "For a warning to be effective, the lead time must exceed…"
+explanation = "Lead time >= detection + dissemination + response time, or people cannot get clear in time."
+options = [
+  { text = "the cost of the sirens" },
+  { text = "the sum of detection delay, dissemination delay and the time people need to reach safety", correct = true },
+  { text = "one full day, always" },
+  { text = "the height of the dam" },
+]
+
+[[lessons]]
+title = "Resilient reconstruction and continuity"
+type = "text"
+duration = "11 min"
+body = "16-resilient-reconstruction-and-continuity.md"
+
+[[lessons]]
+title = "Quiz: Resilient reconstruction and continuity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does 'Build Back Better' mean in recovery?"
+explanation = "Rebuilding identical, exposed structures just resets the clock; BBB lowers vulnerability and exposure while you rebuild."
+options = [
+  { text = "Rebuild exactly what existed, as fast as possible" },
+  { text = "Use reconstruction to reduce future risk - higher standards, relocating the most exposed, restoring natural buffers", correct = true },
+  { text = "Never rebuild anything" },
+  { text = "Build only bigger, more expensive structures" },
+]
+
+[[lessons.quiz]]
+prompt = "Resilience is raised by which two levers?"
+explanation = "A shallower dip and a faster bounce-back both increase the area under the performance curve."
+options = [
+  { text = "Painting and landscaping" },
+  { text = "Reducing the depth of the functionality drop (robustness) and shortening the recovery time", correct = true },
+  { text = "Ignoring the event and hoping" },
+  { text = "Only buying more insurance" },
+]
+
+[[lessons.quiz]]
+prompt = "In a Business Continuity Plan, what is the RTO?"
+explanation = "RTO = how fast a function must be back; RPO = how much data/state loss is tolerable. ISO 22301 governs continuity."
+options = [
+  { text = "The cost of the disaster" },
+  { text = "The recovery time objective - how quickly a function must be restored after disruption", correct = true },
+  { text = "The number of employees" },
+  { text = "The rainfall total" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What is the standard disaster risk relation?"
+explanation = "Reduce any factor - hazard, exposure or vulnerability - and you reduce risk; capacity lowers vulnerability."
+options = [
+  { text = "Risk = Cost + Time" },
+  { text = "Risk = Hazard x Exposure x Vulnerability", correct = true },
+  { text = "Risk = Rain x Wind" },
+  { text = "Risk = Prevention + Recovery" },
+]
+
+[[lessons.quiz]]
+prompt = "A '50-year flood' has what annual chance of being equalled or exceeded?"
+explanation = "P = 1/T; the return period is a long-run average, so two can fall in successive years."
+options = [
+  { text = "50 percent" },
+  { text = "2 percent (P = 1/T = 1/50)", correct = true },
+  { text = "It happens exactly once every 50 years" },
+  { text = "0 percent until year 50" },
+]
+
+[[lessons.quiz]]
+prompt = "During heavy rain, what most reduces a slope's factor of safety?"
+explanation = "Water's dominant effect on stability is pore pressure, not its modest added weight."
+options = [
+  { text = "The weight of the rainwater added on top" },
+  { text = "Rising pore-water pressure cutting effective stress and frictional strength", correct = true },
+  { text = "Cooler air temperature" },
+  { text = "Sunlight on the slope" },
+]
+
+[[lessons.quiz]]
+prompt = "An SPI of -1.7 corresponds to which drought category?"
+explanation = "SPI -1.5 to -1.99 is severe; -2.0 and below is extreme."
+options = [
+  { text = "Wet conditions" },
+  { text = "Severe drought", correct = true },
+  { text = "Extreme drought" },
+  { text = "Normal" },
+]
+
+[[lessons.quiz]]
+prompt = "In a chemical spill, why compute the source term first?"
+explanation = "No source term means no plume, no travel time, no protective action for people downstream."
+options = [
+  { text = "To assign blame" },
+  { text = "The release rate and quantity drive every downstream or downwind prediction of where the hazard goes", correct = true },
+  { text = "It sets the cleanup invoice" },
+  { text = "It is only paperwork" },
+]
+
+[[lessons.quiz]]
+prompt = "Which failure mode is specific to loose, saturated tailings?"
+explanation = "Liquefaction turned Brumadinho's tailings into a fast mud wave that arrived in minutes."
+options = [
+  { text = "Overtopping only" },
+  { text = "Static liquefaction - sudden loss of strength and flow", correct = true },
+  { text = "Freezing solid" },
+  { text = "Evaporation" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the four elements of a people-centred early warning system?"
+explanation = "The system fails at its weakest link, usually the last-mile dissemination and rehearsed response."
+options = [
+  { text = "Radar, siren, radio, TV" },
+  { text = "Risk knowledge, monitoring and forecasting, warning dissemination, response capability", correct = true },
+  { text = "Rain, river, road, roof" },
+  { text = "Plan, build, test, deploy" },
+]
+
+[[lessons.quiz]]
+prompt = "For a warning to save lives, the lead time must be greater than…"
+explanation = "If any of those delays eats the lead time, people cannot get clear before impact."
+options = [
+  { text = "the value of the property at risk" },
+  { text = "detection delay + dissemination delay + the time people need to reach safety", correct = true },
+  { text = "the height of the nearest hill" },
+  { text = "the rainfall depth in millimetres" },
+]
+
+[[lessons.quiz]]
+prompt = "What does 'Build Back Better' aim to achieve in reconstruction?"
+explanation = "Reconstruction is the rare chance to reduce risk instead of resetting the clock to the next disaster."
+options = [
+  { text = "Restore the old, exposed system as-is" },
+  { text = "Use the rebuild to lower future exposure and vulnerability - higher standards, relocation, restored natural buffers", correct = true },
+  { text = "Delay all rebuilding indefinitely" },
+  { text = "Maximise construction cost" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two levers most directly increase a system's resilience?"
+explanation = "A shallower dip and a faster bounce-back both raise the retained performance over the disruption."
+options = [
+  { text = "More meetings and more reports" },
+  { text = "Reducing the depth of the functionality drop (robustness) and shortening the recovery time", correct = true },
+  { text = "Ignoring monitoring and drills" },
+  { text = "Building only on floodplains" },
+]

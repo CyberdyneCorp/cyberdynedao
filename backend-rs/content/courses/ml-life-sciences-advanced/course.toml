@@ -1,0 +1,314 @@
+title = "Machine Learning for Life Sciences — Advanced"
+description = "State-of-the-art and applied ML in biology: handling imbalanced and noisy clinical data, deep learning for sequences and images, transfer learning and foundation models (ESM, scGPT, AlphaFold), model interpretability (SHAP, attention, saliency), calibration and uncertainty for clinical decisions, and the reproducibility and bias pitfalls that undermine ML in the life sciences. Includes interactive plots of class imbalance, learning curves and calibration."
+level = "Advanced"
+
+[[lessons]]
+title = "Imbalanced and noisy data in biology"
+type = "text"
+duration = "13 min"
+body = "00-imbalanced-and-noisy-data-in-biology.md"
+
+[[lessons]]
+title = "Quiz: Imbalanced and noisy data in biology"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is plain accuracy misleading on heavily imbalanced data?"
+explanation = "With rare positives, a trivial classifier scores high accuracy but misses them."
+options = [
+  { text = "Always predicting the majority class can look highly accurate yet be useless", correct = true },
+  { text = "Accuracy cannot be computed" },
+  { text = "It always reports zero" },
+  { text = "It ignores the majority class" },
+]
+
+[[lessons.quiz]]
+prompt = "What does SMOTE do to address class imbalance?"
+explanation = "SMOTE synthesises minority examples between existing ones."
+options = [
+  { text = "Oversamples the minority class by interpolating new examples", correct = true },
+  { text = "Deletes the minority class" },
+  { text = "Removes all features" },
+  { text = "Shuffles the labels randomly" },
+]
+
+[[lessons.quiz]]
+prompt = "To avoid leakage, resampling such as SMOTE must be applied where?"
+explanation = "Resampling before splitting leaks synthetic information into the test set."
+options = [
+  { text = "Inside each cross-validation training fold", correct = true },
+  { text = "On the whole dataset before splitting" },
+  { text = "On the test fold only" },
+  { text = "After deployment" },
+]
+
+[[lessons]]
+title = "Deep learning for sequences and images"
+type = "text"
+duration = "13 min"
+body = "02-deep-learning-for-sequences-and-images.md"
+
+[[lessons]]
+title = "Quiz: Deep learning for sequences and images"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Convolutional neural networks are especially well suited to what data?"
+explanation = "CNNs exploit local spatial/sequential structure with convolutions."
+options = [
+  { text = "Grid-like data such as images and DNA read as a sequence", correct = true },
+  { text = "Only small tabular tables" },
+  { text = "Only categorical labels" },
+  { text = "Data with no structure" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technique halts training at the minimum validation loss?"
+explanation = "Early stopping prevents the network from memorising as validation loss rises."
+options = [
+  { text = "Early stopping", correct = true },
+  { text = "Increasing the learning rate forever" },
+  { text = "Removing the validation set" },
+  { text = "Disabling backpropagation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a regularisation technique for deep networks?"
+explanation = "Dropout, weight decay and augmentation reduce overfitting."
+options = [
+  { text = "Dropout", correct = true },
+  { text = "Increasing parameters without limit" },
+  { text = "Training on the test set" },
+  { text = "Removing all hidden layers" },
+]
+
+[[lessons]]
+title = "Transfer learning and foundation models"
+type = "text"
+duration = "12 min"
+body = "04-transfer-learning-and-foundation-models.md"
+
+[[lessons]]
+title = "Quiz: Transfer learning and foundation models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the core idea of transfer learning?"
+explanation = "Pretrained features transfer to data-scarce downstream tasks."
+options = [
+  { text = "Reuse representations learned on large data, then fine-tune on a small task", correct = true },
+  { text = "Always train from scratch" },
+  { text = "Discard pretrained weights" },
+  { text = "Use only unlabelled test data" },
+]
+
+[[lessons.quiz]]
+prompt = "ESM and similar protein language models are pretrained how?"
+explanation = "They learn from abundant unlabelled protein sequences."
+options = [
+  { text = "Self-supervised on large unlabelled sequence databases", correct = true },
+  { text = "Fully supervised on tiny labelled sets" },
+  { text = "With no data" },
+  { text = "Only on image pixels" },
+]
+
+[[lessons.quiz]]
+prompt = "The main practical benefit of fine-tuning a foundation model is what?"
+explanation = "Pretrained representations give strong sample efficiency."
+options = [
+  { text = "Reaching good accuracy with far fewer labelled examples", correct = true },
+  { text = "Eliminating the need for any validation" },
+  { text = "Guaranteeing no distribution shift" },
+  { text = "Removing the need for a loss function" },
+]
+
+[[lessons]]
+title = "Interpretability: SHAP, attention and saliency"
+type = "text"
+duration = "12 min"
+body = "06-interpretability-shap-attention-and-saliency.md"
+
+[[lessons]]
+title = "Quiz: Interpretability: SHAP, attention and saliency"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "SHAP values are based on what principle?"
+explanation = "SHAP fairly attributes a prediction across features via Shapley values."
+options = [
+  { text = "Shapley values from cooperative game theory", correct = true },
+  { text = "Random guessing" },
+  { text = "Maximising the loss" },
+  { text = "Deleting all features" },
+]
+
+[[lessons.quiz]]
+prompt = "A local interpretability method explains what?"
+explanation = "LIME and SHAP explain single predictions; permutation importance is global."
+options = [
+  { text = "An individual prediction", correct = true },
+  { text = "Only the whole model globally" },
+  { text = "The training schedule" },
+  { text = "The hardware used" },
+]
+
+[[lessons.quiz]]
+prompt = "An important caution about feature importance in biology is that it indicates what?"
+explanation = "Explanations flag associations and must not be read as causal proof."
+options = [
+  { text = "Association, not proven causation", correct = true },
+  { text = "Guaranteed causal mechanism" },
+  { text = "Perfect calibration" },
+  { text = "The true random seed" },
+]
+
+[[lessons]]
+title = "Calibration and uncertainty for clinical decisions"
+type = "text"
+duration = "12 min"
+body = "08-calibration-and-uncertainty-for-clinical-decisions.md"
+
+[[lessons]]
+title = "Quiz: Calibration and uncertainty for clinical decisions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A well-calibrated model means what?"
+explanation = "Among cases given risk 0.8, about 80% should have the outcome."
+options = [
+  { text = "Predicted probabilities match observed outcome frequencies", correct = true },
+  { text = "It has the highest possible AUROC" },
+  { text = "It never makes any error" },
+  { text = "It ignores probabilities entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method recalibrates an overconfident deep network cheaply?"
+explanation = "Temperature scaling rescales logits to fix overconfidence."
+options = [
+  { text = "Temperature scaling", correct = true },
+  { text = "Increasing the number of epochs" },
+  { text = "Adding more raw features" },
+  { text = "Removing the validation set" },
+]
+
+[[lessons.quiz]]
+prompt = "What does conformal prediction provide?"
+explanation = "Conformal methods give calibrated uncertainty and can flag abstention."
+options = [
+  { text = "Prediction sets/intervals with coverage guarantees", correct = true },
+  { text = "Only a single point prediction" },
+  { text = "A faster training loop" },
+  { text = "Automatic feature scaling" },
+]
+
+[[lessons]]
+title = "Pitfalls: reproducibility, bias and validation"
+type = "text"
+duration = "13 min"
+body = "10-pitfalls-reproducibility-bias-and-validation.md"
+
+[[lessons]]
+title = "Quiz: Pitfalls: reproducibility, bias and validation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which is the most common cause of irreproducible biomedical ML results?"
+explanation = "Leakage, including preprocessing before splitting, inflates accuracy."
+options = [
+  { text = "Data leakage", correct = true },
+  { text = "Using too little compute" },
+  { text = "Reporting subgroup metrics" },
+  { text = "External validation" },
+]
+
+[[lessons.quiz]]
+prompt = "Batch effects can cause a model to learn what instead of biology?"
+explanation = "Splitting by batch/site and adjusting confounders mitigates this."
+options = [
+  { text = "The scanner, site or sequencing centre", correct = true },
+  { text = "The true causal pathway" },
+  { text = "Perfectly calibrated probabilities" },
+  { text = "Nothing at all" },
+]
+
+[[lessons.quiz]]
+prompt = "The strongest evidence that a clinical model generalises is what?"
+explanation = "Independent-cohort validation guards against optimistic single-cohort estimates."
+options = [
+  { text = "External validation on an independent cohort", correct = true },
+  { text = "A high internal accuracy on one cohort" },
+  { text = "A large number of features" },
+  { text = "A complex architecture" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "On imbalanced data, which approach helps the minority class?"
+explanation = "Weighting, resampling and threshold tuning address imbalance."
+options = [
+  { text = "Class-weighting the loss or resampling within CV folds", correct = true },
+  { text = "Maximising plain accuracy" },
+  { text = "Deleting the minority class" },
+  { text = "Ignoring the threshold" },
+]
+
+[[lessons.quiz]]
+prompt = "Which prevents a deep network from overfitting as training continues?"
+explanation = "Early stopping (with dropout, augmentation) curbs overfitting."
+options = [
+  { text = "Early stopping at minimum validation loss", correct = true },
+  { text = "Training forever" },
+  { text = "Removing regularisation" },
+  { text = "Using the test set to train" },
+]
+
+[[lessons.quiz]]
+prompt = "Foundation models such as ESM and scGPT are valuable mainly because they enable what?"
+explanation = "They learn general representations transferable to small labelled tasks."
+options = [
+  { text = "High accuracy from few labels via self-supervised pretraining", correct = true },
+  { text = "Training without any data" },
+  { text = "Removal of distribution shift" },
+  { text = "Elimination of validation" },
+]
+
+[[lessons.quiz]]
+prompt = "SHAP and saliency maps are tools for what?"
+explanation = "They attribute predictions to features or input regions."
+options = [
+  { text = "Interpretability of model predictions", correct = true },
+  { text = "Data augmentation" },
+  { text = "Hyperparameter search" },
+  { text = "Class balancing" },
+]
+
+[[lessons.quiz]]
+prompt = "A model with high AUROC but poor calibration is risky because what?"
+explanation = "Good ranking does not guarantee trustworthy probabilities for decisions."
+options = [
+  { text = "Its probabilities do not match real outcome frequencies", correct = true },
+  { text = "It cannot rank cases" },
+  { text = "It has no parameters" },
+  { text = "It always abstains" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pitfall most often inflates reported ML performance in biology?"
+explanation = "Leakage and batch effects, absent external validation, drive optimism."
+options = [
+  { text = "Data leakage and batch confounding", correct = true },
+  { text = "Reporting subgroup metrics" },
+  { text = "Using external validation" },
+  { text = "Fixing the random seed" },
+]

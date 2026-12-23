@@ -1,0 +1,181 @@
+title = "Terraform — Basics"
+description = "Provision cloud infrastructure as code: what IaC and Terraform are, writing resources in HCL with variables and outputs, and the init/plan/apply workflow."
+level = "Beginner"
+
+[[lessons]]
+title = "What is Infrastructure as Code?"
+type = "text"
+duration = "8 min"
+body = "00-what-is-infrastructure-as-code.md"
+
+[[lessons]]
+title = "Quiz: What is Infrastructure as Code?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does Infrastructure as Code describe servers, networks and databases?"
+explanation = "IaC describes infrastructure in text files that you version in git rather than clicking around a console."
+options = [
+  { text = "By clicking around a cloud console and saving screenshots" },
+  { text = "In text files you version in git", correct = true },
+  { text = "In a binary database only the cloud provider can read" },
+  { text = "By emailing change requests to the platform team" },
+]
+
+[[lessons.quiz]]
+prompt = "In Terraform, what is the job of a provider such as aws, gcp or azure?"
+explanation = "A provider (aws, gcp, azure, kubernetes) knows how to talk to a platform."
+options = [
+  { text = "It knows how to talk to a particular platform", correct = true },
+  { text = "It stores the encrypted state file remotely" },
+  { text = "It defines a single piece of infrastructure" },
+  { text = "It formats your HCL files automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Terraform do when you declare the desired state?"
+explanation = "You declare the desired state and Terraform figures out the API calls to make reality match it."
+options = [
+  { text = "It runs the imperative commands you typed in order" },
+  { text = "It figures out the API calls to make reality match", correct = true },
+  { text = "It only validates syntax and never changes anything" },
+  { text = "It deletes all existing infrastructure first" },
+]
+
+[[lessons]]
+title = "Resources, variables & outputs"
+type = "text"
+duration = "9 min"
+body = "02-resources-variables-outputs.md"
+
+[[lessons]]
+title = "Quiz: Resources, variables & outputs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the name of Terraform's configuration language?"
+explanation = "Terraform's language is HCL, the HashiCorp Configuration Language."
+options = [
+  { text = "YAML" },
+  { text = "HCL, the HashiCorp Configuration Language", correct = true },
+  { text = "JSON Schema" },
+  { text = "TOML" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of these is a valid way to set a Terraform variable?"
+explanation = "Variables can be set via -var, a terraform.tfvars file, or the TF_VAR_ environment prefix."
+options = [
+  { text = "A terraform.tfvars file", correct = true },
+  { text = "A terraform.state binary file" },
+  { text = "The provider block region argument" },
+  { text = "An output block value" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does referencing one resource from another matter in Terraform?"
+explanation = "References build a dependency graph that tells Terraform the order to create things, then it parallelises the rest."
+options = [
+  { text = "It hides the resource from the state file" },
+  { text = "It tells Terraform the order to create things by building a graph", correct = true },
+  { text = "It encrypts the referenced value automatically" },
+  { text = "It prevents the resource from ever being destroyed" },
+]
+
+[[lessons]]
+title = "The Terraform workflow"
+type = "text"
+duration = "9 min"
+body = "04-the-terraform-workflow.md"
+
+[[lessons]]
+title = "Quiz: The Terraform workflow"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which command downloads providers and sets up the working directory?"
+explanation = "terraform init downloads providers and sets up the working directory."
+options = [
+  { text = "terraform plan" },
+  { text = "terraform init", correct = true },
+  { text = "terraform apply" },
+  { text = "terraform destroy" },
+]
+
+[[lessons.quiz]]
+prompt = "In a terraform plan diff, what does the + symbol mean?"
+explanation = "In a plan diff + means create, ~ means update, and - means destroy."
+options = [
+  { text = "Create", correct = true },
+  { text = "Update" },
+  { text = "Destroy" },
+  { text = "Ignore" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the advice the lesson gives about the Terraform state file?"
+explanation = "The lesson says never edit state by hand and for teams keep it in a shared remote backend."
+options = [
+  { text = "Edit it by hand to fix drift quickly" },
+  { text = "Never edit state by hand, and use a shared remote backend for teams", correct = true },
+  { text = "Commit it as plaintext to every git branch" },
+  { text = "Delete it after each apply to save space" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "What does the term declarative mean for Terraform as described in this course?"
+explanation = "Terraform is declarative: you declare the desired state and it figures out the API calls to match it."
+options = [
+  { text = "You declare the desired state and Terraform makes reality match", correct = true },
+  { text = "You write step-by-step shell commands to provision each resource" },
+  { text = "You manually click through the cloud console" },
+  { text = "You only describe what to delete, never what to create" },
+]
+
+[[lessons.quiz]]
+prompt = "Which four commands cover day-to-day Terraform use?"
+explanation = "The everyday workflow is terraform init, plan, apply, and destroy."
+options = [
+  { text = "init, plan, apply, destroy", correct = true },
+  { text = "build, test, deploy, rollback" },
+  { text = "clone, commit, push, merge" },
+  { text = "create, read, update, delete" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you reference a variable named instance_type inside HCL?"
+explanation = "Variables are referenced with the var. prefix, for example var.instance_type."
+options = [
+  { text = "var.instance_type", correct = true },
+  { text = "output.instance_type" },
+  { text = "data.instance_type" },
+  { text = "provider.instance_type" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is reviewing the plan before apply called the safety habit?"
+explanation = "plan shows a diff before anything changes, so reviewing it prevents accidents."
+options = [
+  { text = "It shows a diff of what will be created, changed or destroyed before anything changes", correct = true },
+  { text = "It automatically rolls back any failed apply" },
+  { text = "It encrypts the state file before sending it" },
+  { text = "It downloads the providers needed for the run" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an output block used for in Terraform?"
+explanation = "Outputs surface useful values, for example exposing aws_instance.app.public_ip."
+options = [
+  { text = "To surface useful values such as a resource public IP", correct = true },
+  { text = "To download and configure a provider" },
+  { text = "To store the encrypted state remotely" },
+  { text = "To define a reusable input parameter" },
+]

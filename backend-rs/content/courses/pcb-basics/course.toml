@@ -1,0 +1,304 @@
+title = "PCB & Hardware Design -- Basics"
+description = "From schematic to finished board: components, symbols, nets and the BOM; footprints, layers and copper; the EDA flow in KiCad/Altium; stackup and materials; placement, routing and DRC; gerbers, fab tolerances and THT vs SMT assembly - with side-by-side MATLAB and Python, interactive plots, and a runnable IPC-2221 trace-width lab."
+level = "Beginner"
+
+[[lessons]]
+title = "Components, symbols & schematics"
+type = "text"
+duration = "11 min"
+body = "00-components-symbols-schematics.md"
+
+[[lessons]]
+title = "Quiz: Components, symbols & schematics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In EDA terms, what is a net?"
+explanation = "A net is exactly a node from circuit analysis: every pin on the same net is the same voltage."
+options = [
+  { text = "the drawn shape of a part on the schematic" },
+  { text = "a set of pins that are electrically the same node", correct = true },
+  { text = "the part label such as R1 or U2" },
+  { text = "the physical copper pads a part solders to" },
+]
+
+[[lessons.quiz]]
+prompt = "Which reference designator prefix is used for an integrated circuit?"
+explanation = "The convention uses U for an integrated circuit; R is resistor, C is capacitor, J is connector."
+options = [
+  { text = "R" },
+  { text = "C" },
+  { text = "U", correct = true },
+  { text = "J" },
+]
+
+[[lessons.quiz]]
+prompt = "For the SENSE divider with Vin = 3.3 V, R1 = 10k and R2 = 20k, what is Vsense from Vin times R2/(R1+R2)?"
+explanation = "Vsense = 3.3 times 20k/(10k+20k) = 3.3 times 2/3 = 2.2 V, the worked value in the lesson."
+options = [
+  { text = "1.1 V" },
+  { text = "2.2 V", correct = true },
+  { text = "3.3 V" },
+  { text = "0.66 V" },
+]
+
+[[lessons]]
+title = "From schematic to PCB: footprints, layers & the EDA flow"
+type = "text"
+duration = "12 min"
+body = "02-from-schematic-to-pcb-footprints-layers-the-eda-flow.md"
+
+[[lessons]]
+title = "Quiz: From schematic to PCB: footprints, layers & the EDA flow"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between a symbol and a footprint?"
+explanation = "A symbol lives on the schematic and shows pin functions; the footprint is the physical pads, drill holes and silkscreen."
+options = [
+  { text = "the symbol is the electrical shape with pin functions, the footprint is the physical copper pads", correct = true },
+  { text = "the symbol is the copper pads, the footprint is the schematic drawing" },
+  { text = "they are two names for the same schematic shape" },
+  { text = "the symbol is the netlist and the footprint is the BOM" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the netlist provide as the handoff from schematic to layout?"
+explanation = "The netlist exports every net and the footprint pads on it; the layout shows unrouted ones as the ratsnest."
+options = [
+  { text = "the temperature profile for the reflow oven" },
+  { text = "an exported list of every net and which footprint pads sit on it", correct = true },
+  { text = "the relative permittivity of the FR4 substrate" },
+  { text = "the minimum trace width the fab can manufacture" },
+]
+
+[[lessons.quiz]]
+prompt = "Copper weight is specified in ounces per square foot. About how thick is 1 oz copper?"
+explanation = "The lesson states 1 oz copper is about 35 microns thick; thicker copper carries more current for the same width."
+options = [
+  { text = "about 3.5 microns" },
+  { text = "about 35 microns", correct = true },
+  { text = "about 350 microns" },
+  { text = "about 1 micron" },
+]
+
+[[lessons]]
+title = "PCB stackup & materials"
+type = "text"
+duration = "12 min"
+body = "04-pcb-stackup-materials.md"
+
+[[lessons]]
+title = "Quiz: PCB stackup & materials"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the default PCB substrate material described in the lesson?"
+explanation = "FR4 is the default woven glass-epoxy substrate: cheap, sturdy and good to a few GHz."
+options = [
+  { text = "Rogers PTFE laminate" },
+  { text = "FR4 woven glass-epoxy laminate", correct = true },
+  { text = "solid copper foil" },
+  { text = "ceramic" },
+]
+
+[[lessons.quiz]]
+prompt = "In the classic 4-layer workhorse stackup, what sits on the two inner layers?"
+explanation = "The classic 4-layer stack puts signals on the outside and a solid GND plus PWR plane pair in the middle."
+options = [
+  { text = "signals on both inner layers" },
+  { text = "a solid GND plane and a PWR plane", correct = true },
+  { text = "soldermask and silkscreen" },
+  { text = "blind and buried vias only" },
+]
+
+[[lessons.quiz]]
+prompt = "Which type of via connects an inner layer to another inner layer only?"
+explanation = "A buried via connects inner to inner; a blind via goes outer to inner and a through-hole via goes all the way."
+options = [
+  { text = "through-hole via" },
+  { text = "blind via" },
+  { text = "buried via", correct = true },
+  { text = "thermal via" },
+]
+
+[[lessons]]
+title = "Placement & routing basics"
+type = "text"
+duration = "12 min"
+body = "06-placement-routing-basics.md"
+
+[[lessons]]
+title = "Quiz: Placement & routing basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is placement called 80% of the battle?"
+explanation = "The lesson states placement is 80% of the battle because good placement makes routing almost draw itself."
+options = [
+  { text = "good placement makes routing almost draw itself", correct = true },
+  { text = "placement determines the relative permittivity of the board" },
+  { text = "placement sets the reflow oven temperature profile" },
+  { text = "placement replaces the need for a design rule check" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the DRC (Design Rule Check) do?"
+explanation = "The DRC flags every clearance, trace/space, annular ring or drill violation; a clean DRC is the gate before manufacturing files."
+options = [
+  { text = "exports the gerber and drill files" },
+  { text = "flags every violation of the encoded design rules", correct = true },
+  { text = "places parts grouped by function" },
+  { text = "computes the trace impedance" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should you avoid 90-degree corners in routing?"
+explanation = "The lesson recommends 45-degree or curved corners for cleaner etch and less reflection at high speed."
+options = [
+  { text = "they violate the BOM contract with the factory" },
+  { text = "they make the netlist export fail" },
+  { text = "45-degree or curved corners etch cleaner with less reflection at high speed", correct = true },
+  { text = "they increase the relative permittivity of the trace" },
+]
+
+[[lessons]]
+title = "Manufacturing & assembly: gerbers, fab & soldering"
+type = "text"
+duration = "11 min"
+body = "08-manufacturing-assembly-gerbers-fab-soldering.md"
+
+[[lessons]]
+title = "Quiz: Manufacturing & assembly: gerbers, fab & soldering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What do Gerber files (RS-274X) describe?"
+explanation = "Gerbers give one file per layer (copper, soldermask, silkscreen) describing shapes as 2D apertures; the universal fab language."
+options = [
+  { text = "one file per layer, describing shapes as 2D apertures", correct = true },
+  { text = "the X, Y and rotation of each part for the assembly robot" },
+  { text = "hole positions and sizes only" },
+  { text = "the chip junction temperature limits" },
+]
+
+[[lessons.quiz]]
+prompt = "In SMT reflow assembly, how is solder applied before parts are placed?"
+explanation = "SMT reflow uses a stencil to deposit solder paste on the pads, then a robot places parts and a reflow oven melts the paste."
+options = [
+  { text = "leads are pushed through drilled holes and wave soldered" },
+  { text = "a stencil deposits solder paste on the pads", correct = true },
+  { text = "the board is dipped in a reflow oven of molten solder" },
+  { text = "each joint is hand soldered with a ferrite" },
+]
+
+[[lessons.quiz]]
+prompt = "Which assembly method is described as very mechanically strong and used for connectors and power?"
+explanation = "Through-hole mounts leads through drilled holes, is very mechanically strong, and is used for connectors, power and prototyping."
+options = [
+  { text = "through-hole (THT)", correct = true },
+  { text = "surface-mount (SMT)" },
+  { text = "solder paste reflow" },
+  { text = "panelization" },
+]
+
+[[lessons]]
+title = "Lab: trace width vs current (IPC-2221)"
+type = "code"
+duration = "13 min"
+body = "10-lab-trace-width-vs-current-ipc-2221.md"
+
+[[lessons]]
+title = "Quiz: Lab: trace width vs current (IPC-2221)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the IPC-2221 rule I = k times dT^0.44 times A^0.725, what does dT represent?"
+explanation = "dT is the allowed temperature rise in C; A is the cross-sectional area and k is the layer constant."
+options = [
+  { text = "the dielectric thickness in mils" },
+  { text = "the allowed temperature rise in C", correct = true },
+  { text = "the copper weight in ounces" },
+  { text = "the trace length in mm" },
+]
+
+[[lessons.quiz]]
+prompt = "Which value of k does the lab use for an external (outer-layer) trace?"
+explanation = "k = 0.048 for external (outer-layer) copper; internal (buried) traces use k = 0.024 and must be much wider."
+options = [
+  { text = "0.024" },
+  { text = "0.048", correct = true },
+  { text = "0.725" },
+  { text = "1.378" },
+]
+
+[[lessons.quiz]]
+prompt = "If you set oz = 2.0 instead of 1.0, what happens to the trace width needed for the same current?"
+explanation = "Thicker copper has more cross-sectional area per width, so the same current needs a narrower trace, as the try-it-yourself note states."
+options = [
+  { text = "the same current needs a narrower trace", correct = true },
+  { text = "the same current needs a wider trace" },
+  { text = "the width is unchanged" },
+  { text = "the trace can no longer carry that current" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which statement correctly distinguishes a symbol from a footprint?"
+explanation = "The symbol carries pin functions on the schematic; the footprint is the real copper pads, drills and silkscreen the part solders to."
+options = [
+  { text = "a symbol is the schematic electrical shape, a footprint is the physical copper pads", correct = true },
+  { text = "a symbol is the physical pads, a footprint is the schematic drawing" },
+  { text = "both are exported parts of the netlist" },
+  { text = "a symbol is the BOM entry, a footprint is the reference designator" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the dielectric height h, trace width w and FR4 permittivity used to compute in the microstrip formula?"
+explanation = "The Wheeler/IPC microstrip approximation uses w, h and er to give Z0; impedance falls as the trace gets wider relative to the dielectric."
+options = [
+  { text = "the trace characteristic impedance Z0", correct = true },
+  { text = "the reflow oven peak temperature" },
+  { text = "the BOM cost of the board" },
+  { text = "the minimum annular ring" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is the correct order of the EDA flow from capture to manufacturing files?"
+explanation = "The flow captures a schematic, exports the netlist, places footprints in layout, routes copper, runs DRC, then exports gerbers, drill and BOM."
+options = [
+  { text = "schematic, netlist, layout, route, DRC, gerbers", correct = true },
+  { text = "gerbers, DRC, route, layout, netlist, schematic" },
+  { text = "layout, schematic, gerbers, route, netlist, DRC" },
+  { text = "netlist, gerbers, schematic, DRC, route, layout" },
+]
+
+[[lessons.quiz]]
+prompt = "In the IPC-2221 lab, computing the minimum trace width for 3 A at a 20 C rise on 1 oz outer copper requires which two steps?"
+explanation = "The lab inverts I = k dT^0.44 A^0.725 for area in mil^2, then width = area divided by the copper thickness in mils."
+options = [
+  { text = "invert the IPC-2221 equation for area, then divide area by the thickness in mils", correct = true },
+  { text = "multiply current by the dielectric height, then subtract the etch tolerance" },
+  { text = "read Z0 from the microstrip formula, then look up the BOM" },
+  { text = "count the thermal vias, then divide by the copper weight" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the lesson recommend designing with margin rather than at the absolute fab minimums?"
+explanation = "The cheapest reliability win is margin: backing off the fab minimums yields better, assembles faster and reworks easier."
+options = [
+  { text = "margin yields better, assembles faster and reworks easier", correct = true },
+  { text = "margin lowers the relative permittivity of FR4" },
+  { text = "margin removes the need for a netlist" },
+  { text = "margin increases the reflow peak temperature" },
+]

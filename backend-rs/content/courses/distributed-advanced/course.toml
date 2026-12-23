@@ -1,0 +1,116 @@
+title = "Distributed Systems — Advanced"
+description = "Consensus and conflict resolution in depth: Raft log replication, Paxos, distributed transactions (2PC and sagas), CRDTs for conflict-free replication, real-world consistency (Spanner, Dynamo), and failure handling — with runnable 2PC and G-Counter CRDT labs."
+level = "Advanced"
+
+[[lessons]]
+title = "Raft: consensus you can understand"
+type = "text"
+duration = "12 min"
+body = "00-raft-consensus-you-can-understand.md"
+
+[[lessons]]
+title = "Paxos & the consensus landscape"
+type = "text"
+duration = "9 min"
+body = "01-paxos-the-consensus-landscape.md"
+
+[[lessons]]
+title = "Distributed transactions: 2PC & sagas"
+type = "text"
+duration = "10 min"
+body = "02-distributed-transactions-2pc-sagas.md"
+
+[[lessons]]
+title = "Two-phase commit"
+type = "code"
+duration = "12 min"
+body = "03-two-phase-commit.md"
+
+[[lessons]]
+title = "CRDTs: conflict-free replication"
+type = "text"
+duration = "11 min"
+body = "04-crdts-conflict-free-replication.md"
+
+[[lessons]]
+title = "A G-Counter CRDT"
+type = "code"
+duration = "13 min"
+body = "05-a-g-counter-crdt.md"
+
+[[lessons]]
+title = "Consistency in the real world"
+type = "text"
+duration = "10 min"
+body = "06-consistency-in-the-real-world.md"
+
+[[lessons]]
+title = "Failure handling & resilience patterns"
+type = "text"
+duration = "10 min"
+body = "07-failure-handling-resilience-patterns.md"
+
+[[lessons]]
+title = "Quiz: Consensus, Transactions & CRDTs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In Raft, when is a log entry considered committed?"
+explanation = "Majority storage + overlap means any future leader holds all committed entries; the cluster tolerates ⌊N/2⌋ failures."
+options = [
+  { text = "Once a majority of nodes have stored it — guaranteeing a new leader already has it", correct = true },
+  { text = "As soon as the leader writes it locally" },
+  { text = "After every single node acknowledges it" },
+  { text = "When a timeout expires" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is Two-Phase Commit considered fragile?"
+explanation = "2PC blocks while holding locks; coordinator failure after 'yes' votes strands participants — hence sagas at high scale."
+options = [
+  { text = "Participants hold locks between phases, and a coordinator crash can leave them blocked and uncertain", correct = true },
+  { text = "It never achieves atomicity" },
+  { text = "It requires no coordinator" },
+  { text = "It cannot abort transactions" },
+]
+
+[[lessons.quiz]]
+prompt = "What three properties must a CRDT's merge function have to guarantee convergence?"
+explanation = "Those three make merge a join semilattice, so replicas converge regardless of message order or duplication — no coordination needed."
+options = [
+  { text = "Commutative, associative, and idempotent", correct = true },
+  { text = "Fast, small, and encrypted" },
+  { text = "Ordered, timed, and locked" },
+  { text = "Linear, sorted, and unique" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Google Spanner provide global strong consistency?"
+explanation = "Spanner buys tight clocks (GPS/atomic) and waits the uncertainty window ε to make externally-consistent global transactions practical."
+options = [
+  { text = "TrueTime gives clocks bounded uncertainty, and commits wait out that uncertainty so timestamp order matches real order", correct = true },
+  { text = "It uses a single server worldwide" },
+  { text = "It abandons consistency entirely" },
+  { text = "It never replicates data" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the CALM theorem state?"
+explanation = "Monotonic logic (grow-only sets/counters) needs no coordination; non-monotonic logic (uniqueness, 'last seat') does — the basis for CRDTs/gossip."
+options = [
+  { text = "A program can be consistent without coordination if and only if it is monotonic (only adds knowledge)", correct = true },
+  { text = "All programs need consensus" },
+  { text = "Coordination is always free" },
+  { text = "Monotonic programs are impossible" },
+]
+
+[[lessons.quiz]]
+prompt = "Why add random jitter to exponential backoff on retries?"
+explanation = "Jitter spreads retries out so clients don't synchronise and repeatedly overwhelm a recovering service."
+options = [
+  { text = "To prevent a thundering herd where all clients retry in lockstep and create synchronised spikes", correct = true },
+  { text = "To make retries slower for no reason" },
+  { text = "To encrypt the retries" },
+  { text = "To guarantee exactly-once delivery" },
+]

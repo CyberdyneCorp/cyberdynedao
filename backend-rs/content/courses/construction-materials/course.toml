@@ -1,0 +1,477 @@
+title = "Construction Materials"
+description = "The materials civil engineers build with - aggregates, binders, mortars, steel, ceramics and timber - their properties, characterization tests and quality control. Every lesson pairs a direct explanation with a real test procedure, spec table or design formula and a diagram, grounded in ABNT/NBR, ASTM, ACI and Eurocode practice."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the focus of this course?"
+explanation = "The course covers aggregates, binders, mortars, steel, ceramics and timber - properties, testing and quality control."
+options = [
+  { text = "Only the structural analysis of finished buildings" },
+  { text = "The materials civil engineers build with - their properties, characterization tests and quality control", correct = true },
+  { text = "Construction site safety regulations only" },
+  { text = "Architectural drawing conventions" },
+]
+
+[[lessons.quiz]]
+prompt = "What does each content lesson pair its explanation with?"
+explanation = "Direct explanation + one concrete example + a diagram, then a checkpoint quiz."
+options = [
+  { text = "A full building design project" },
+  { text = "A real example - a test procedure, spec table or design formula - plus a diagram", correct = true },
+  { text = "Nothing - it is explanation only" },
+  { text = "A video lecture" },
+]
+
+[[lessons]]
+title = "Aggregates - properties, grading, tests"
+type = "text"
+duration = "10 min"
+body = "02-aggregates-properties-grading-tests.md"
+
+[[lessons]]
+title = "Quiz: Aggregates - properties, grading, tests"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What roughly separates fine from coarse aggregate?"
+explanation = "By NBR NM 248 / ASTM C33, 4.75 mm is the fine-coarse boundary."
+options = [
+  { text = "The 0.075 mm sieve" },
+  { text = "The 4.75 mm sieve - fine passes it, coarse is retained", correct = true },
+  { text = "The 19 mm sieve" },
+  { text = "Colour of the grains" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a well-graded aggregate desirable?"
+explanation = "Small grains fill gaps between large ones - lower void content, less cement paste required."
+options = [
+  { text = "It looks more uniform" },
+  { text = "A smooth spread of sizes fills voids, so less paste is needed and the mix is stronger and cheaper", correct = true },
+  { text = "It weighs less" },
+  { text = "It absorbs more water" },
+]
+
+[[lessons.quiz]]
+prompt = "The fineness modulus is computed how?"
+explanation = "Higher FM means a coarser sand; medium sand is about 2.3-3.1."
+options = [
+  { text = "Maximum grain size divided by minimum grain size" },
+  { text = "Sum of the cumulative percentages retained on the standard sieves, divided by 100", correct = true },
+  { text = "Mass of the sample divided by its volume" },
+  { text = "Percentage of clay in the sample" },
+]
+
+[[lessons]]
+title = "Cements, lime and gypsum"
+type = "text"
+duration = "11 min"
+body = "04-cements-lime-and-gypsum.md"
+
+[[lessons]]
+title = "Quiz: Cements, lime and gypsum"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does 'hydraulic binder' mean, and which of these is one?"
+explanation = "Portland cement hydrates and hardens even submerged; air lime and gypsum do not."
+options = [
+  { text = "A binder that needs no water; gypsum" },
+  { text = "A binder that hardens by reacting with water, even under water; Portland cement", correct = true },
+  { text = "A binder made from water; air lime" },
+  { text = "A binder that only sets in a vacuum; clinker" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is gypsum added when grinding Portland clinker?"
+explanation = "Without gypsum the C3A phase would flash-set within minutes."
+options = [
+  { text = "To colour the cement" },
+  { text = "To make it cheaper" },
+  { text = "As a set retarder, stopping the C3A from flash-setting", correct = true },
+  { text = "To increase the maximum aggregate size" },
+]
+
+[[lessons.quiz]]
+prompt = "In the class 'CP II-32' or 'CEM I 42.5', what does the number mean?"
+explanation = "The number is the characteristic 28-day compressive strength."
+options = [
+  { text = "The bag mass in kilograms" },
+  { text = "The 28-day compressive strength in MPa", correct = true },
+  { text = "The maximum aggregate size in mm" },
+  { text = "The setting time in minutes" },
+]
+
+[[lessons]]
+title = "Mortars and their applications"
+type = "text"
+duration = "10 min"
+body = "06-mortars-and-their-applications.md"
+
+[[lessons]]
+title = "Quiz: Mortars and their applications"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes a mortar from concrete?"
+explanation = "Binder + fine aggregate + water, no gravel - which is why it can be worked in thin coats."
+options = [
+  { text = "Mortar uses no water" },
+  { text = "Mortar has no coarse aggregate, so it spreads in thin layers", correct = true },
+  { text = "Mortar contains no binder" },
+  { text = "Mortar is always stronger than concrete" },
+]
+
+[[lessons.quiz]]
+prompt = "Why add lime to a cement mortar?"
+explanation = "Cement-lime mortar balances strength with plasticity and hairline-crack tolerance."
+options = [
+  { text = "To make it set faster" },
+  { text = "For workability and crack tolerance, while the cement provides strength", correct = true },
+  { text = "To make it waterproof" },
+  { text = "To replace the sand" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should a bedding mortar be no stronger than it needs to be?"
+explanation = "A mortar softer than the units sacrifices the joint, protecting the harder-to-repair bricks."
+options = [
+  { text = "To save money only" },
+  { text = "So cracking occurs in the repairable joints rather than through the masonry units", correct = true },
+  { text = "Because strong mortar is illegal" },
+  { text = "So it sets more slowly" },
+]
+
+[[lessons]]
+title = "Structural steel and reinforcement bars"
+type = "text"
+duration = "11 min"
+body = "08-structural-steel-and-reinforcement-bars.md"
+
+[[lessons]]
+title = "Quiz: Structural steel and reinforcement bars"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is steel used to reinforce concrete?"
+explanation = "Concrete carries compression well; steel is added for the tension it cannot take."
+options = [
+  { text = "Concrete is weak in compression, steel is strong in compression" },
+  { text = "Concrete is weak in tension, and steel supplies the tension capacity", correct = true },
+  { text = "Steel makes the concrete lighter" },
+  { text = "Steel stops the concrete from setting" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the CA-50 designation tell you (NBR 7480)?"
+explanation = "CA-50 is the standard ribbed bar, fy = 500 MPa; CA-25 is smooth at 250 MPa."
+options = [
+  { text = "A smooth bar with 250 MPa strength" },
+  { text = "A ribbed bar with a yield strength of 500 MPa", correct = true },
+  { text = "A bar 50 mm in diameter" },
+  { text = "A bar with 50 percent carbon" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does ductility matter in structural steel?"
+explanation = "Ductile steel deforms visibly before rupture instead of shattering without warning."
+options = [
+  { text = "It makes the steel cheaper" },
+  { text = "It lets the steel yield and stretch, giving warning before failure - vital for seismic design", correct = true },
+  { text = "It increases the modulus of elasticity" },
+  { text = "It prevents the steel from rusting" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly what is the modulus of elasticity of structural steel?"
+explanation = "E is about 200 GPa for all common steel grades; it sets stiffness, not strength."
+options = [
+  { text = "About 20 GPa" },
+  { text = "About 200 GPa, nearly constant across grades", correct = true },
+  { text = "About 2000 GPa" },
+  { text = "It varies with yield strength from 100 to 900 GPa" },
+]
+
+[[lessons]]
+title = "Ceramic materials - bricks, blocks, tiles"
+type = "text"
+duration = "10 min"
+body = "10-ceramic-materials-bricks-blocks-tiles.md"
+
+[[lessons]]
+title = "Quiz: Ceramic materials - bricks, blocks, tiles"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does firing do to shaped clay?"
+explanation = "High-temperature firing drives off water and sinters the grains together."
+options = [
+  { text = "Dissolves it in water" },
+  { text = "Sinters the clay grains into a hard, durable, fire-resistant body", correct = true },
+  { text = "Turns it back into soft mud" },
+  { text = "Adds steel reinforcement" },
+]
+
+[[lessons.quiz]]
+prompt = "Which property is the headline indicator for classifying tiles?"
+explanation = "Lower absorption (e.g. BIa porcelain <= 0.5 percent) means a denser, more weather-resistant tile."
+options = [
+  { text = "Colour" },
+  { text = "Water absorption - it indicates density and durability", correct = true },
+  { text = "Mass per unit" },
+  { text = "Number of perforations" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between a sealing block and a structural block?"
+explanation = "NBR 15270 sets higher minimum compressive strength for structural (load-bearing) blocks."
+options = [
+  { text = "The sealing block is fired, the structural block is not" },
+  { text = "The sealing block is non-load-bearing; the structural block carries load and needs higher strength", correct = true },
+  { text = "They are identical" },
+  { text = "The structural block is only for tiles" },
+]
+
+[[lessons]]
+title = "Timber as a construction material"
+type = "text"
+duration = "10 min"
+body = "12-timber-as-a-construction-material.md"
+
+[[lessons]]
+title = "Quiz: Timber as a construction material"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does 'anisotropic' mean for timber?"
+explanation = "Wood is a bundle of aligned fibres, so it is strong along the grain and weak across it."
+options = [
+  { text = "It has the same strength in every direction" },
+  { text = "Its properties depend on direction - much stronger along the grain than across it", correct = true },
+  { text = "It cannot carry any load" },
+  { text = "It contains no moisture" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is moisture content the most important variable for timber?"
+explanation = "Green timber shrinks and warps as it dries; strength rises as moisture falls toward 12 percent."
+options = [
+  { text = "It changes the colour" },
+  { text = "It drives shrinkage, warping and strength; standards report strength at a reference 12 percent", correct = true },
+  { text = "It has no effect on strength" },
+  { text = "It only matters for hardwoods" },
+]
+
+[[lessons.quiz]]
+prompt = "How is timber protected for exterior use against rot and insects?"
+explanation = "Wood is biodegradable; treatment or a durable species is needed for outdoor exposure."
+options = [
+  { text = "By painting it any colour" },
+  { text = "With preservative treatment (e.g. CCA) or by using naturally durable species", correct = true },
+  { text = "By raising its moisture content" },
+  { text = "By cutting it across the grain" },
+]
+
+[[lessons]]
+title = "Material characterization tests"
+type = "text"
+duration = "11 min"
+body = "14-material-characterization-tests.md"
+
+[[lessons]]
+title = "Quiz: Material characterization tests"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is concrete compressive strength normally determined?"
+explanation = "NBR 5739 / ASTM C39: fc = P / A on standard specimens at 28 days."
+options = [
+  { text = "By eye, from the colour of the surface" },
+  { text = "By crushing standard cured cylinders (or cubes) at 28 days and dividing failure load by area", correct = true },
+  { text = "By weighing the fresh concrete" },
+  { text = "By measuring the slump only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a non-destructive test (NDT), and give an example."
+explanation = "NDT (rebound hammer, ultrasonic pulse, rebar locator) evaluates the material without destroying it."
+options = [
+  { text = "A test that always breaks the specimen; the tensile test" },
+  { text = "A test that assesses the material in place without damaging it; the rebound hammer or ultrasonic pulse velocity", correct = true },
+  { text = "A test done only in a furnace; firing bricks" },
+  { text = "A test of moisture content only; oven drying" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is acceptance based on the characteristic strength (fck) rather than one specimen?"
+explanation = "fck is roughly fcm - 1.65 s, the 5 percent fractile, so it reflects the real variability of the material."
+options = [
+  { text = "Because fck is always the highest single result" },
+  { text = "Because it accounts for scatter - it is a low fractile estimated from the batch mean and standard deviation", correct = true },
+  { text = "Because a single specimen is illegal" },
+  { text = "Because fck ignores the test results" },
+]
+
+[[lessons]]
+title = "Standardization and quality control"
+type = "text"
+duration = "10 min"
+body = "16-standardization-and-quality-control.md"
+
+[[lessons]]
+title = "Quiz: Standardization and quality control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the role of a standards body like ABNT or ASTM?"
+explanation = "Standards make 'C30 concrete' or 'CA-50 steel' objective and shared across supplier, engineer and inspector."
+options = [
+  { text = "To sell the construction materials" },
+  { text = "To define how to test, what the limits are, and how to decide acceptance, so a spec means the same to everyone", correct = true },
+  { text = "To build the structures directly" },
+  { text = "To replace the need for testing" },
+]
+
+[[lessons.quiz]]
+prompt = "Which are the three phases of quality control described here?"
+explanation = "Inspect incoming materials, control the process (slump, curing), and test specimens for acceptance."
+options = [
+  { text = "Design, drawing, billing" },
+  { text = "Reception, process, and acceptance", correct = true },
+  { text = "Excavation, foundation, roofing" },
+  { text = "Tension, compression, bending" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is concrete acceptance based on a statistical criterion?"
+explanation = "fck,est = fcm - 1.65 s accounts for real batch variability rather than one lucky or unlucky specimen."
+options = [
+  { text = "To make the paperwork longer" },
+  { text = "Because materials naturally vary, so acceptance uses the mean and scatter to estimate the characteristic strength", correct = true },
+  { text = "Because only one cylinder is ever cast" },
+  { text = "Because standards forbid testing" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "About what fraction of concrete's volume is aggregate?"
+explanation = "Aggregates make up roughly 70 percent of the volume and carry much of the load."
+options = [
+  { text = "About 10 percent" },
+  { text = "About 70 percent", correct = true },
+  { text = "About 95 percent" },
+  { text = "Aggregate is not used in concrete" },
+]
+
+[[lessons.quiz]]
+prompt = "A higher fineness modulus means the sand is..."
+explanation = "FM is the summed cumulative percentages retained over 100; higher = coarser."
+options = [
+  { text = "finer" },
+  { text = "coarser", correct = true },
+  { text = "cleaner" },
+  { text = "more absorbent" },
+]
+
+[[lessons.quiz]]
+prompt = "Which binder is hydraulic (hardens under water)?"
+explanation = "Portland cement hydrates and hardens even submerged; air lime carbonates and gypsum is an interior material."
+options = [
+  { text = "Air lime" },
+  { text = "Gypsum plaster" },
+  { text = "Portland cement", correct = true },
+  { text = "None of them harden with water" },
+]
+
+[[lessons.quiz]]
+prompt = "Air lime hardens by which mechanism?"
+explanation = "Air lime needs air to carbonate; it does not set under water."
+options = [
+  { text = "Hydration with water" },
+  { text = "Carbonation - reabsorbing CO2 from the air", correct = true },
+  { text = "Melting" },
+  { text = "Electrolysis" },
+]
+
+[[lessons.quiz]]
+prompt = "What mainly distinguishes a mortar from concrete?"
+explanation = "No gravel is what lets mortar be spread in thin, worked layers."
+options = [
+  { text = "Mortar has no binder" },
+  { text = "Mortar has no coarse aggregate", correct = true },
+  { text = "Mortar has no water" },
+  { text = "Mortar is always cement-only" },
+]
+
+[[lessons.quiz]]
+prompt = "For a CA-50 reinforcing bar, what is the yield strength fy?"
+explanation = "CA-50 (NBR 7480) is the standard ribbed bar at fy = 500 MPa."
+options = [
+  { text = "250 MPa" },
+  { text = "500 MPa", correct = true },
+  { text = "50 MPa" },
+  { text = "600 MPa" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do reinforcing bars have ribs (deformations)?"
+explanation = "Ribs let bar and concrete act together; smooth bars rely on friction only."
+options = [
+  { text = "For decoration" },
+  { text = "To create mechanical bond with the concrete", correct = true },
+  { text = "To make them lighter" },
+  { text = "To increase the modulus of elasticity" },
+]
+
+[[lessons.quiz]]
+prompt = "For ceramic tiles, which property is the headline classifier?"
+explanation = "Lower absorption (e.g. BIa porcelain) means a denser, more durable tile; for structural blocks strength governs instead."
+options = [
+  { text = "Compressive strength" },
+  { text = "Water absorption", correct = true },
+  { text = "Colour" },
+  { text = "Firing time" },
+]
+
+[[lessons.quiz]]
+prompt = "Timber is described as anisotropic because..."
+explanation = "Wood is aligned fibres; design along the grain, season to 12 percent moisture."
+options = [
+  { text = "it has no moisture" },
+  { text = "its strength depends on direction - much stronger along the grain than across it", correct = true },
+  { text = "it is equally strong in all directions" },
+  { text = "it cannot carry load" },
+]
+
+[[lessons.quiz]]
+prompt = "How is concrete finally accepted on site?"
+explanation = "fck,est = fcm - 1.65 s must be at least the specified fck, accounting for natural variation (NBR 12655)."
+options = [
+  { text = "If a single cylinder passes" },
+  { text = "By a statistical criterion - the characteristic strength fck,est from the batch must meet the specified fck", correct = true },
+  { text = "By the colour of the hardened surface" },
+  { text = "By weighing the truck" },
+]

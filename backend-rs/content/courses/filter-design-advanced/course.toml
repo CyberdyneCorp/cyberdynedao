@@ -1,0 +1,314 @@
+title = "Filter Design — Advanced"
+description = "The professional toolkit: the classical approximations (Butterworth, Chebyshev I/II, elliptic, Bessel) and their trade-offs, pole-zero placement on the s-plane, switched-capacitor filters, the analog-to-digital bridge via the bilinear transform and IIR filters, a complete worked design example, and practical issues (noise, tolerance, GBW). With interactive magnitude families and a full design walk-through."
+level = "Advanced"
+
+[[lessons]]
+title = "Approximation theory: Butterworth, Chebyshev, elliptic, Bessel"
+type = "text"
+duration = "12 min"
+body = "00-approximation-theory-butterworth-chebyshev-elliptic-bessel.md"
+
+[[lessons]]
+title = "Quiz: Approximation theory: Butterworth, Chebyshev, elliptic, Bessel"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which approximation family has a maximally flat passband and a monotonic response?"
+explanation = "Butterworth is maximally flat in the passband and monotonic, with a gentle knee."
+options = [
+  { text = "Chebyshev I" },
+  { text = "Butterworth", correct = true },
+  { text = "Elliptic" },
+  { text = "Chebyshev II" },
+]
+
+[[lessons.quiz]]
+prompt = "What does an elliptic (Cauer) filter trade to achieve the steepest transition for a given order?"
+explanation = "Elliptic filters allow ripple in both bands (and worse phase) to get the steepest transition per order."
+options = [
+  { text = "A flat stopband only" },
+  { text = "Ripple in both the passband and stopband, plus worse phase", correct = true },
+  { text = "Infinite order" },
+  { text = "Zero gain everywhere" },
+]
+
+[[lessons.quiz]]
+prompt = "Which family is chosen for maximally flat group delay (linear phase) so pulse shapes pass undistorted?"
+explanation = "Bessel sacrifices steepness for maximally flat group delay, preserving pulse shapes."
+options = [
+  { text = "Bessel", correct = true },
+  { text = "Elliptic" },
+  { text = "Chebyshev I" },
+  { text = "Butterworth" },
+]
+
+[[lessons]]
+title = "Pole-zero placement & the s-plane"
+type = "text"
+duration = "12 min"
+body = "02-pole-zero-placement-the-s-plane.md"
+
+[[lessons]]
+title = "Quiz: Pole-zero placement & the s-plane"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "On what locus do the poles of a Butterworth filter lie?"
+explanation = "Butterworth poles lie equally spaced on a circle of radius ωc; that even spacing gives the flat passband."
+options = [
+  { text = "On a straight vertical line" },
+  { text = "On a circle of radius ωc, equally spaced", correct = true },
+  { text = "On the real axis only" },
+  { text = "At the origin" },
+]
+
+[[lessons.quiz]]
+prompt = "What do zeros placed on the jω axis create in a response?"
+explanation = "Zeros on the jω axis create transmission nulls; elliptic filters use finite zeros to crush the stopband."
+options = [
+  { text = "Resonant peaks" },
+  { text = "Transmission nulls (notches)", correct = true },
+  { text = "DC gain" },
+  { text = "Instability" },
+]
+
+[[lessons.quiz]]
+prompt = "How is a conjugate pole pair turned into a circuit?"
+explanation = "Each conjugate pole pair maps to a second-order section, with ω₀ and Q read directly off the pole location."
+options = [
+  { text = "It is discarded" },
+  { text = "It maps to a second-order section whose ω₀ and Q are read from the pole location", correct = true },
+  { text = "It becomes a first-order RC stage" },
+  { text = "It sets only the DC gain" },
+]
+
+[[lessons]]
+title = "Switched-capacitor filters"
+type = "text"
+duration = "11 min"
+body = "04-switched-capacitor-filters.md"
+
+[[lessons]]
+title = "Quiz: Switched-capacitor filters"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the equivalent resistance of a capacitor C switched at clock frequency f_clk?"
+explanation = "A switched capacitor emulates a resistor of value R = 1/(f_clk·C)."
+options = [
+  { text = "R = f_clk·C" },
+  { text = "R = 1/(f_clk·C)", correct = true },
+  { text = "R = C/f_clk" },
+  { text = "R = f_clk/C" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are switched-capacitor filters well suited to integrated circuits?"
+explanation = "Capacitor ratios and clocks are precise on silicon, so the cutoff (∝ f_clk·C1/C2) is accurate and digitally tunable."
+options = [
+  { text = "Because accurate resistors are easy to fabricate on silicon" },
+  { text = "Because the cutoff depends on a precise capacitor ratio and the clock, both good on silicon", correct = true },
+  { text = "Because they need no clock" },
+  { text = "Because they are immune to aliasing" },
+]
+
+[[lessons.quiz]]
+prompt = "What signal-processing caveat comes with switched-capacitor filters?"
+explanation = "Because the signal is sampled, switched-capacitor filters need anti-alias and reconstruction filtering, and have clock noise."
+options = [
+  { text = "They cannot have gain" },
+  { text = "The signal is sampled, so anti-alias and reconstruction filtering are needed", correct = true },
+  { text = "Their cutoff cannot be changed" },
+  { text = "They only work at DC" },
+]
+
+[[lessons]]
+title = "From analog prototype to digital: the bilinear transform & IIR"
+type = "text"
+duration = "12 min"
+body = "06-from-analog-prototype-to-digital-the-bilinear-transform-iir.md"
+
+[[lessons]]
+title = "Quiz: From analog prototype to digital: the bilinear transform & IIR"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the bilinear transform substitute for s?"
+explanation = "The bilinear transform substitutes s ← (2/T)(1 − z⁻¹)/(1 + z⁻¹), mapping the left half-plane into the unit circle."
+options = [
+  { text = "s ← z" },
+  { text = "s ← (2/T)·(1 − z⁻¹)/(1 + z⁻¹)", correct = true },
+  { text = "s ← z²" },
+  { text = "s ← 1/z" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must you pre-warp the critical frequency before applying the bilinear transform?"
+explanation = "The bilinear mapping warps frequencies via a tangent relation, so the critical frequency is pre-warped to land correctly."
+options = [
+  { text = "Because the transform adds noise" },
+  { text = "Because the transform warps frequencies nonlinearly (ω_a = (2/T)tan(ω_d/2))", correct = true },
+  { text = "Because z must be negative" },
+  { text = "Because IIR filters cannot be stable otherwise" },
+]
+
+[[lessons.quiz]]
+prompt = "What kind of digital filter does the bilinear transform of an analog prototype produce?"
+explanation = "Transforming an analog H(s) gives an IIR filter, a recursive difference equation in past inputs and outputs."
+options = [
+  { text = "An FIR filter with linear phase" },
+  { text = "An IIR filter described by a recursive difference equation", correct = true },
+  { text = "A purely analog filter" },
+  { text = "A filter with no feedback" },
+]
+
+[[lessons]]
+title = "A complete design example: spec to components"
+type = "text"
+duration = "12 min"
+body = "08-a-complete-design-example-spec-to-components.md"
+
+[[lessons]]
+title = "Quiz: A complete design example: spec to components"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the worked example, which family is chosen and why?"
+explanation = "With phase uncritical and a clean passband wanted, Butterworth is chosen for the example."
+options = [
+  { text = "Bessel, because steepness is the priority" },
+  { text = "Butterworth, because phase is not critical and a clean passband with a steep-enough edge is wanted", correct = true },
+  { text = "Elliptic, because ripple is desired in the passband" },
+  { text = "Chebyshev II, because stopband ripple is required" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the universal filter-design recipe shown by the example?"
+explanation = "The example follows spec → family → order → topology → components → verify."
+options = [
+  { text = "Components first, then spec" },
+  { text = "Spec → family → order → topology → components → verify", correct = true },
+  { text = "Topology → spec → verify" },
+  { text = "Pick any op-amp and adjust later" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the 4th-order filter realised as two Sallen-Key sections with different Q values?"
+explanation = "The 4th-order Butterworth has two pole pairs with distinct Q values (0.541 and 1.307), one per Sallen-Key section."
+options = [
+  { text = "To make each section identical" },
+  { text = "Because the two Butterworth pole pairs require different Q values (e.g. 0.541 and 1.307)", correct = true },
+  { text = "To reduce the order to 2" },
+  { text = "Because Sallen-Key cannot do low-pass" },
+]
+
+[[lessons]]
+title = "Practical issues: noise, tolerance & GBW limits"
+type = "text"
+duration = "11 min"
+body = "10-practical-issues-noise-tolerance-gbw-limits.md"
+
+[[lessons]]
+title = "Quiz: Practical issues: noise, tolerance & GBW limits"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the dominant source of resistor noise in a filter?"
+explanation = "Resistors add thermal (Johnson) noise proportional to R and bandwidth; high-Q stages amplify it near ω₀."
+options = [
+  { text = "Quantisation noise" },
+  { text = "Thermal (Johnson) noise, proportional to resistance and bandwidth", correct = true },
+  { text = "Clock feedthrough" },
+  { text = "Aliasing" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a real op-amp's finite gain-bandwidth (GBW) affect a filter stage?"
+explanation = "When f₀ becomes a non-negligible fraction of GBW, the stage's actual ω₀ and Q drift away from design."
+options = [
+  { text = "It has no effect at any frequency" },
+  { text = "As f₀ approaches GBW, the realised ω₀ and Q drift from their design values", correct = true },
+  { text = "It increases the order automatically" },
+  { text = "It removes all noise" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a sound rule of thumb for choosing an op-amp for a filter stage?"
+explanation = "A useful guideline is to keep the op-amp GBW well above Q²·f₀ so the stage holds its design values."
+options = [
+  { text = "Keep GBW well above Q²·f₀", correct = true },
+  { text = "Keep GBW below f₀" },
+  { text = "Make GBW exactly equal to f₀" },
+  { text = "GBW does not matter" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which family gives the steepest transition for a given order?"
+explanation = "Elliptic filters achieve the steepest transition per order by allowing ripple in both bands."
+options = [
+  { text = "Butterworth" },
+  { text = "Bessel" },
+  { text = "Elliptic (Cauer), with ripple in both bands", correct = true },
+  { text = "First-order RC" },
+]
+
+[[lessons.quiz]]
+prompt = "Where do Butterworth poles lie in the s-plane?"
+explanation = "Butterworth poles are equally spaced on a circle, in the left half-plane for stability."
+options = [
+  { text = "On the imaginary axis" },
+  { text = "Equally spaced on a circle in the left half-plane", correct = true },
+  { text = "On the real axis at the origin" },
+  { text = "In the right half-plane" },
+]
+
+[[lessons.quiz]]
+prompt = "In a switched-capacitor filter, the cutoff frequency depends mainly on what?"
+explanation = "The cutoff is ωc ∝ f_clk·(C1/C2), depending on a capacitor ratio and the clock, making it digitally tunable."
+options = [
+  { text = "Absolute resistor values" },
+  { text = "A capacitor ratio and the clock frequency", correct = true },
+  { text = "The supply voltage" },
+  { text = "The op-amp offset" },
+]
+
+[[lessons.quiz]]
+prompt = "The bilinear transform maps the stable region of the s-plane to which region of the z-plane?"
+explanation = "It maps the left half s-plane into the inside of the unit circle, so a stable analog filter stays stable."
+options = [
+  { text = "The outside of the unit circle" },
+  { text = "The inside of the unit circle", correct = true },
+  { text = "The real axis only" },
+  { text = "The origin" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct order of the universal filter-design recipe?"
+explanation = "Design proceeds spec → family → order → topology → components → verify."
+options = [
+  { text = "Components → topology → spec → verify" },
+  { text = "Spec → family → order → topology → components → verify", correct = true },
+  { text = "Verify → spec → components" },
+  { text = "Family → components → spec" },
+]
+
+[[lessons.quiz]]
+prompt = "Which practical limit causes a stage's realised ω₀ and Q to drift as its design frequency rises?"
+explanation = "As f₀ approaches the op-amp's GBW, the available loop gain falls and the stage's ω₀ and Q drift."
+options = [
+  { text = "Johnson noise" },
+  { text = "Component tolerance only" },
+  { text = "The op-amp's finite gain-bandwidth (GBW)", correct = true },
+  { text = "Clock feedthrough" },
+]

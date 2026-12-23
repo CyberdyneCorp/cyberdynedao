@@ -1,0 +1,314 @@
+title = "Actuators & Motion Systems — Basics"
+description = "An intuition-first tour of electric actuators and motion systems: what an actuator is, the brushed DC motor and its torque-speed line, servo motors and closed-loop position control, stepper motors and open-loop indexing, BLDC/PMSM machines, and the load-side hardware (gears and screws) that converts a spinning shaft into useful motion. Interactive torque-speed plots and actuator taxonomy diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "What is an actuator?"
+type = "text"
+duration = "10 min"
+body = "00-what-is-an-actuator.md"
+
+[[lessons]]
+title = "Quiz: What is an actuator?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an electric actuator convert?"
+explanation = "An actuator turns a command plus power into controlled mechanical motion or force."
+options = [
+  { text = "A control signal and power source into motion or force", correct = true },
+  { text = "Motion into a control signal only" },
+  { text = "Heat into electrical energy" },
+  { text = "Light into sound" },
+]
+
+[[lessons.quiz]]
+prompt = "In an ideal motor, how do the torque constant kt and back-EMF constant ke compare in SI units?"
+explanation = "For an ideal machine in SI units kt (N*m/A) and ke (V*s/rad) are numerically equal."
+options = [
+  { text = "kt is always 1000 times larger" },
+  { text = "They are numerically equal", correct = true },
+  { text = "ke is zero" },
+  { text = "They have no relationship" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is NOT a standard electric actuator class?"
+explanation = "A hydraulic ram is a fluid-power actuator, not an electric one."
+options = [
+  { text = "Brushed DC" },
+  { text = "Stepper" },
+  { text = "Brushless BLDC/PMSM" },
+  { text = "Hydraulic ram", correct = true },
+]
+
+[[lessons]]
+title = "The brushed DC motor"
+type = "text"
+duration = "11 min"
+body = "02-the-brushed-dc-motor.md"
+
+[[lessons]]
+title = "Quiz: The brushed DC motor"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What component automatically switches current in a brushed DC motor's windings?"
+explanation = "Brushes on a segmented commutator switch current so torque always pushes the rotor forward."
+options = [
+  { text = "An external inverter" },
+  { text = "The mechanical commutator and brushes", correct = true },
+  { text = "A Hall sensor" },
+  { text = "The encoder" },
+]
+
+[[lessons.quiz]]
+prompt = "On the torque-speed line, where does maximum torque occur?"
+explanation = "Stall torque is the maximum and occurs at zero speed; speed is maximum at zero torque."
+options = [
+  { text = "At no-load speed" },
+  { text = "At zero speed (stall)", correct = true },
+  { text = "At half of no-load speed" },
+  { text = "Torque is constant at all speeds" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly where does a DC motor deliver maximum mechanical power?"
+explanation = "Mechanical power peaks near half no-load speed and half stall torque on the linear curve."
+options = [
+  { text = "At stall" },
+  { text = "At no-load speed" },
+  { text = "At about half the no-load speed and half the stall torque", correct = true },
+  { text = "Power is constant everywhere" },
+]
+
+[[lessons]]
+title = "Servo motors and closed-loop control"
+type = "text"
+duration = "11 min"
+body = "04-servo-motors-and-closed-loop-control.md"
+
+[[lessons]]
+title = "Quiz: Servo motors and closed-loop control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What defines a servo motor?"
+explanation = "A servo is any motor wrapped in a feedback loop with a sensor that closes position/velocity/torque."
+options = [
+  { text = "A unique motor winding material" },
+  { text = "A feedback sensor and controller forcing the shaft to track a command", correct = true },
+  { text = "That it has no controller" },
+  { text = "That it can only spin one direction" },
+]
+
+[[lessons.quiz]]
+prompt = "How are servo control loops usually organized?"
+explanation = "Cascaded loops nest a fast inner current loop inside velocity inside position."
+options = [
+  { text = "A single position loop only" },
+  { text = "Cascaded position -> velocity -> current loops", correct = true },
+  { text = "Current loop outside the position loop" },
+  { text = "No loops at all" },
+]
+
+[[lessons.quiz]]
+prompt = "For the cascade to be stable, the inner loops must be:"
+explanation = "Inner loops must be markedly faster so the outer loop sees them as ideal."
+options = [
+  { text = "Much faster than the outer loops", correct = true },
+  { text = "Much slower than the outer loops" },
+  { text = "Exactly the same speed" },
+  { text = "Disabled during motion" },
+]
+
+[[lessons]]
+title = "Stepper motors and open-loop indexing"
+type = "text"
+duration = "10 min"
+body = "06-stepper-motors-and-open-loop-indexing.md"
+
+[[lessons]]
+title = "Quiz: Stepper motors and open-loop indexing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many full steps per revolution does a common 1.8-degree hybrid stepper have?"
+explanation = "360 / 1.8 = 200 full steps per revolution."
+options = [
+  { text = "50" },
+  { text = "100" },
+  { text = "200", correct = true },
+  { text = "400" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the dangerous failure mode of an open-loop stepper?"
+explanation = "If torque is exceeded the stepper loses steps; open loop cannot detect the position error."
+options = [
+  { text = "Overspeeding past no-load" },
+  { text = "Losing steps silently with no way to detect it", correct = true },
+  { text = "Producing too much back-EMF" },
+  { text = "Drawing zero current" },
+]
+
+[[lessons.quiz]]
+prompt = "What does microstepping primarily improve?"
+explanation = "Microstepping smooths motion and adds resolution but does not proportionally raise accuracy or torque."
+options = [
+  { text = "Static positioning accuracy proportionally" },
+  { text = "Smoothness of motion and apparent resolution", correct = true },
+  { text = "Holding torque at standstill" },
+  { text = "Peak torque at high speed" },
+]
+
+[[lessons]]
+title = "BLDC and PMSM machines"
+type = "text"
+duration = "11 min"
+body = "08-bldc-and-pmsm-machines.md"
+
+[[lessons]]
+title = "Quiz: BLDC and PMSM machines"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Where are the permanent magnets in a brushless motor?"
+explanation = "Brushless machines put magnets on the rotor and windings on the stator, commutating electronically."
+options = [
+  { text = "On the stator" },
+  { text = "On the rotor", correct = true },
+  { text = "In the inverter" },
+  { text = "In the encoder" },
+]
+
+[[lessons.quiz]]
+prompt = "Which drive method gives smooth, ripple-free torque for servo-grade PMSM?"
+explanation = "Sinusoidal FOC produces smooth torque; trapezoidal BLDC ripples at commutation transitions."
+options = [
+  { text = "Six-step trapezoidal commutation" },
+  { text = "Sinusoidal currents with field-oriented control", correct = true },
+  { text = "On/off relay switching" },
+  { text = "Brushed commutation" },
+]
+
+[[lessons.quiz]]
+prompt = "By how many electrical degrees are the three phase currents separated?"
+explanation = "A balanced three-phase set is spaced 120 electrical degrees apart."
+options = [
+  { text = "90 degrees" },
+  { text = "120 degrees", correct = true },
+  { text = "180 degrees" },
+  { text = "60 degrees" },
+]
+
+[[lessons]]
+title = "Gears, lead screws and motion conversion"
+type = "text"
+duration = "11 min"
+body = "10-gears-lead-screws-and-motion-conversion.md"
+
+[[lessons]]
+title = "Quiz: Gears, lead screws and motion conversion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A gearbox of ratio N (ideal) multiplies torque by N and does what to speed?"
+explanation = "Torque is multiplied by N and output speed is divided by N."
+options = [
+  { text = "Multiplies speed by N" },
+  { text = "Divides speed by N", correct = true },
+  { text = "Leaves speed unchanged" },
+  { text = "Divides speed by N squared" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a gearbox reflect load inertia back to the motor?"
+explanation = "Reflected load inertia scales by 1/N^2, the basis of inertia matching."
+options = [
+  { text = "Reduced by N" },
+  { text = "Reduced by N squared", correct = true },
+  { text = "Increased by N squared" },
+  { text = "Unchanged" },
+]
+
+[[lessons.quiz]]
+prompt = "For a lead screw with lead L, the linear speed for shaft speed omega is:"
+explanation = "Lead L is travel per revolution, so v = L * omega / (2*pi)."
+options = [
+  { text = "v = L * omega / (2*pi)", correct = true },
+  { text = "v = 2*pi*L*omega" },
+  { text = "v = omega / L" },
+  { text = "v = L / omega" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which constants relate motor torque to current and back-EMF to speed?"
+explanation = "Torque = kt*i and back-EMF = ke*omega; these are the torque and back-EMF constants."
+options = [
+  { text = "kt and ke", correct = true },
+  { text = "R and L" },
+  { text = "J and b" },
+  { text = "N and L" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does stall represent a thermal limit for a brushed DC motor?"
+explanation = "At stall there is no back-EMF, so current is V/R - large enough to overheat the windings."
+options = [
+  { text = "Because back-EMF is maximum at stall" },
+  { text = "Because current V/R is largest and heats the windings", correct = true },
+  { text = "Because speed is maximum" },
+  { text = "Because torque is zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Which actuator can be driven open-loop by counting pulses?"
+explanation = "A stepper snaps to known positions, so counting step pulses gives position without an encoder."
+options = [
+  { text = "Brushed DC" },
+  { text = "Stepper", correct = true },
+  { text = "Sensorless induction motor" },
+  { text = "Hydraulic cylinder" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main advantage of brushless over brushed motors?"
+explanation = "Removing brushes improves life, efficiency and power density, which is why modern servos are brushless."
+options = [
+  { text = "Lower cost always" },
+  { text = "No wearing brushes, higher efficiency and power density", correct = true },
+  { text = "They need no controller" },
+  { text = "They produce no torque ripple ever" },
+]
+
+[[lessons.quiz]]
+prompt = "A ball screw is preferred over a sliding lead screw mainly because it:"
+explanation = "Ball screws roll instead of slide, reaching 90%+ efficiency versus low-efficiency sliding screws."
+options = [
+  { text = "Is always self-locking" },
+  { text = "Reaches much higher efficiency (90%+)", correct = true },
+  { text = "Has zero cost" },
+  { text = "Cannot back-drive" },
+]
+
+[[lessons.quiz]]
+prompt = "A servo differs from simply switching a motor on because it:"
+explanation = "The defining feature of a servo is the feedback loop driving the tracking error to zero."
+options = [
+  { text = "Uses a bigger motor" },
+  { text = "Closes a feedback loop to track a command", correct = true },
+  { text = "Runs straight from mains with no electronics" },
+  { text = "Has no sensor" },
+]

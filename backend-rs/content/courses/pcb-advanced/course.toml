@@ -1,0 +1,345 @@
+title = "PCB & Hardware Design -- Advanced: EMC, High-Speed & Reliability"
+description = "The hard parts: EMC/EMI (emissions, immunity, loop area, filtering, shielding, CISPR/FCC); advanced signal integrity (crosstalk, ISI, eye diagrams, S-parameters); power integrity and PDN analysis (target impedance, decoupling networks); RF and mixed-signal layout; and design for manufacturing, test and reliability (DFM/DFT, panelization, ICT). Dual MATLAB/Python, interactive plots, a runnable eye-diagram lab, and a full board bring-up workflow."
+level = "Advanced"
+
+[[lessons]]
+title = "EMC & EMI design"
+type = "text"
+duration = "13 min"
+body = "00-emc-emi-design.md"
+
+[[lessons]]
+title = "Quiz: EMC & EMI design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the two halves of EMC?"
+explanation = "EMC means a product neither emits too much interference nor is too easily disturbed (immunity)."
+options = [
+  { text = "emissions and immunity", correct = true },
+  { text = "voltage and current" },
+  { text = "loss and reflection" },
+  { text = "DFM and DFT" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lesson, radiated emission rises with what factors?"
+explanation = "Emission is proportional to A times I times f squared, over distance r."
+options = [
+  { text = "loop area, current, and the square of frequency", correct = true },
+  { text = "trace width and copper weight only" },
+  { text = "the inverse of frequency" },
+  { text = "dielectric constant alone" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do fast edges, not the clock rate, dominate emissions?"
+explanation = "A 1 ns edge has energy past 350 MHz regardless of clock rate, and high harmonics radiate with f squared."
+options = [
+  { text = "a fast edge has strong harmonic energy past the knee frequency, and high harmonics radiate hardest", correct = true },
+  { text = "clocks are always filtered out by decoupling caps" },
+  { text = "the clock frequency is too low to radiate" },
+  { text = "edges carry no energy above 1 MHz" },
+]
+
+[[lessons]]
+title = "Advanced signal integrity: crosstalk, ISI, eye diagrams & S-parameters"
+type = "text"
+duration = "13 min"
+body = "02-advanced-signal-integrity-crosstalk-isi-eye-diagrams-s-param.md"
+
+[[lessons]]
+title = "Quiz: Advanced signal integrity: crosstalk, ISI, eye diagrams & S-parameters"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What causes inter-symbol interference (ISI)?"
+explanation = "Loss rising with frequency attenuates highs more, spreading the edge in time into neighbouring bits."
+options = [
+  { text = "frequency-dependent loss spreads a bit edge in time so it bleeds into neighbouring bits", correct = true },
+  { text = "two boards sharing one ground plane" },
+  { text = "too many decoupling capacitors" },
+  { text = "a perfectly lossless transmission line" },
+]
+
+[[lessons.quiz]]
+prompt = "On an eye diagram, what does the vertical gap at the centre represent?"
+explanation = "The vertical gap is eye height; the horizontal span at threshold is eye width."
+options = [
+  { text = "the eye height (voltage margin)", correct = true },
+  { text = "the eye width (timing margin)" },
+  { text = "the return loss" },
+  { text = "the clock period" },
+]
+
+[[lessons.quiz]]
+prompt = "Which S-parameter represents insertion loss, ideally near 0 dB?"
+explanation = "S21 is insertion loss (how much gets through, want near 0 dB); S11 is return loss."
+options = [
+  { text = "S21", correct = true },
+  { text = "S11" },
+  { text = "Sdd21 crosstalk" },
+  { text = "S22 only" },
+]
+
+[[lessons]]
+title = "Power integrity & PDN analysis"
+type = "text"
+duration = "12 min"
+body = "04-power-integrity-pdn-analysis.md"
+
+[[lessons]]
+title = "Quiz: Power integrity & PDN analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is the target impedance defined?"
+explanation = "Z_target equals the allowed ripple delta V divided by the transient current step delta I."
+options = [
+  { text = "delta V divided by delta I", correct = true },
+  { text = "delta I divided by delta V" },
+  { text = "delta V times delta I" },
+  { text = "the VRM output current" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an anti-resonance in a PDN?"
+explanation = "Where two stages overlap, their L and C can form an impedance peak above target that PI design flattens."
+options = [
+  { text = "a peak in impedance where two stages overlap that may poke above target", correct = true },
+  { text = "a dip in impedance that always helps" },
+  { text = "the DC resistance of the VRM" },
+  { text = "the resonance of a single cap only" },
+]
+
+[[lessons.quiz]]
+prompt = "Where should the highest-frequency decoupling caps be placed?"
+explanation = "On-package and on-die caps cover the highest band; put the high-frequency caps closest to the die."
+options = [
+  { text = "closest to the die", correct = true },
+  { text = "near the VRM" },
+  { text = "at the board edge" },
+  { text = "under the antenna" },
+]
+
+[[lessons]]
+title = "RF & mixed-signal layout"
+type = "text"
+duration = "12 min"
+body = "06-rf-mixed-signal-layout.md"
+
+[[lessons]]
+title = "Quiz: RF & mixed-signal layout"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the recommended grounding approach under RF?"
+explanation = "One solid ground plane gives a continuous return and reference; cutting the plane often makes EMC worse."
+options = [
+  { text = "one solid continuous ground plane", correct = true },
+  { text = "cut the plane into many islands" },
+  { text = "no ground plane at all" },
+  { text = "a separate floating ground per trace" },
+]
+
+[[lessons.quiz]]
+prompt = "What system impedance do RF traces typically need to hold?"
+explanation = "RF traces are transmission lines that must hold 50 ohm and connect to impedance-matching networks."
+options = [
+  { text = "50 ohm", correct = true },
+  { text = "1.5 milliohm" },
+  { text = "377 ohm" },
+  { text = "0 ohm" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a PCB antenna require around it?"
+explanation = "A PCB antenna needs a keep-out, board-edge placement, and clearance; stray ground detunes it."
+options = [
+  { text = "a keep-out with no copper or ground under or near it", correct = true },
+  { text = "a dense ground pour directly beneath it" },
+  { text = "placement at the board centre" },
+  { text = "proximity to the battery" },
+]
+
+[[lessons]]
+title = "Design for manufacturing, test & reliability"
+type = "text"
+duration = "12 min"
+body = "08-design-for-manufacturing-test-reliability.md"
+
+[[lessons]]
+title = "Quiz: Design for manufacturing, test & reliability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are fiducials used for in DFM?"
+explanation = "Fiducials are reference marks the assembly camera uses to align the board."
+options = [
+  { text = "reference marks the assembly camera uses to align", correct = true },
+  { text = "test points for in-circuit test" },
+  { text = "thermal relief on plane pads" },
+  { text = "derating semiconductor parts" },
+]
+
+[[lessons.quiz]]
+prompt = "What does boundary scan (JTAG) provide in DFT?"
+explanation = "Boundary scan (JTAG) tests digital interconnects without physical probes."
+options = [
+  { text = "testing digital interconnects without physical probes", correct = true },
+  { text = "panelization of many boards" },
+  { text = "derating of capacitors" },
+  { text = "matching RF antenna impedance" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the reliability bathtub curve describe?"
+explanation = "The bathtub curve has infant mortality, a low-rate useful life, then a wear-out rise."
+options = [
+  { text = "high early failures, a long low-rate useful life, then wear-out", correct = true },
+  { text = "a constant failure rate forever" },
+  { text = "failures that only increase linearly" },
+  { text = "a single failure peak at end of life only" },
+]
+
+[[lessons]]
+title = "Lab: eye diagram from a lossy channel"
+type = "code"
+duration = "14 min"
+body = "10-lab-eye-diagram-from-a-lossy-channel.md"
+
+[[lessons]]
+title = "Quiz: Lab: eye diagram from a lossy channel"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What kind of channel model does the lab use to add frequency-dependent loss?"
+explanation = "The lab uses a first-order IIR low-pass (RC) channel to model frequency-dependent loss."
+options = [
+  { text = "a simple one-pole low-pass (RC) filter", correct = true },
+  { text = "an ideal lossless transmission line" },
+  { text = "a high-pass differentiator" },
+  { text = "a band-stop notch filter" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab, lowering f3db (less channel bandwidth) causes what?"
+explanation = "Lower f3db means less channel bandwidth, so ISI grows and the eye closes."
+options = [
+  { text = "ISI grows and the eye closes", correct = true },
+  { text = "the eye opens wider" },
+  { text = "the bit rate decreases" },
+  { text = "the return loss improves" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the lab overlay to build the eye diagram?"
+explanation = "An eye diagram overlays every bit period of the received waveform, folded two UI wide."
+options = [
+  { text = "every bit period of the received waveform", correct = true },
+  { text = "the transmitter clock harmonics" },
+  { text = "the S-parameter magnitudes" },
+  { text = "the PDN impedance profile" },
+]
+
+[[lessons]]
+title = "Applications & a full board bring-up workflow"
+type = "text"
+duration = "12 min"
+body = "12-applications-a-full-board-bring-up-workflow.md"
+
+[[lessons]]
+title = "Quiz: Applications & a full board bring-up workflow"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why feed a new prototype board from a current-limited bench supply first?"
+explanation = "Current-limited first power reveals a short before damage; you find it before anything cooks."
+options = [
+  { text = "if it slams into the limit you have a short and can power down before anything cooks", correct = true },
+  { text = "to charge the battery faster" },
+  { text = "to increase the clock frequency" },
+  { text = "to test the antenna match" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct early step in a disciplined bring-up sequence?"
+explanation = "Bring-up starts with visual inspection for bridges, tombstones, wrong parts and reversed polarity."
+options = [
+  { text = "inspect for solder bridges, tombstones, wrong parts and reversed polarity", correct = true },
+  { text = "immediately run the full functional test" },
+  { text = "solder a shield can before powering" },
+  { text = "program the firmware before checking rails" },
+]
+
+[[lessons.quiz]]
+prompt = "Which PCB challenge dominates a server / GPU board?"
+explanation = "Server/GPU boards face 12+ layers, multi-gigabit SerDes with equalization, milliohm PDN and dense BGA escape."
+options = [
+  { text = "multi-gigabit SerDes with equalization, milliohm PDN, dense BGA escape routing", correct = true },
+  { text = "integrated antenna and ultra-low-power layout" },
+  { text = "creepage and clearance for a switching supply" },
+  { text = "a tiny 2/4-layer cost-driven board" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the single most powerful EMC fix at layout time?"
+explanation = "Radiated emission rises with loop area, so shrinking loop areas (return-path discipline) is the most powerful fix."
+options = [
+  { text = "shrink loop areas with tight return paths", correct = true },
+  { text = "add more layers to the stackup" },
+  { text = "raise every clock frequency" },
+  { text = "remove the ground plane" },
+]
+
+[[lessons.quiz]]
+prompt = "At high speed, what reopens an eye closed by channel loss?"
+explanation = "Equalization boosts the attenuated high frequencies to reopen the eye at high data rates."
+options = [
+  { text = "equalization: transmitter pre-emphasis and receiver CTLE/DFE", correct = true },
+  { text = "more decoupling capacitors near the die" },
+  { text = "a larger antenna keep-out" },
+  { text = "lowering the supply ripple target" },
+]
+
+[[lessons.quiz]]
+prompt = "A core allowing 30 mV ripple on a 20 A step needs a target impedance near what value?"
+explanation = "Z_target = delta V / delta I = 0.030 / 20 = 0.0015 ohm = 1.5 milliohm."
+options = [
+  { text = "1.5 milliohm", correct = true },
+  { text = "50 ohm" },
+  { text = "1.5 ohm" },
+  { text = "20 milliohm" },
+]
+
+[[lessons.quiz]]
+prompt = "For an RF antenna and matching network, what does the lesson recommend doing first?"
+explanation = "RF physics is unforgiving: copy the vendor reference layout first, and a measured VNA sweep beats any guess."
+options = [
+  { text = "copy the chip vendor's reference layout, then optimise", correct = true },
+  { text = "cut the ground plane under the antenna" },
+  { text = "place the antenna at the board centre" },
+  { text = "skip the VNA measurement and guess" },
+]
+
+[[lessons.quiz]]
+prompt = "When are DFM, DFT and DFR cheapest to address?"
+explanation = "DFM/DFT/DFR are cheapest at design time and ruinous later; add test points, fiducials and derating up front."
+options = [
+  { text = "at design time, before the first build", correct = true },
+  { text = "after a failed CISPR test" },
+  { text = "only during volume production" },
+  { text = "after the first respin" },
+]

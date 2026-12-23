@@ -1,0 +1,116 @@
+title = "Concurrency & Parallelism — Intermediate"
+description = "Patterns and pitfalls: task-based parallelism and thread pools, parallel reduction, the core patterns (map-reduce, fork-join, producer-consumer), deadlock, the scalability laws (Amdahl & Gustafson), and memory models — with runnable reduction, producer-consumer, and deadlock-detection labs."
+level = "Intermediate"
+
+[[lessons]]
+title = "Task-based parallelism & thread pools"
+type = "text"
+duration = "10 min"
+body = "00-task-based-parallelism-thread-pools.md"
+
+[[lessons]]
+title = "Parallel reduction"
+type = "code"
+duration = "12 min"
+body = "01-parallel-reduction.md"
+
+[[lessons]]
+title = "Parallel patterns"
+type = "text"
+duration = "11 min"
+body = "02-parallel-patterns.md"
+
+[[lessons]]
+title = "Producer-consumer with a bounded queue"
+type = "code"
+duration = "13 min"
+body = "03-producer-consumer-with-a-bounded-queue.md"
+
+[[lessons]]
+title = "Deadlock, livelock & starvation"
+type = "text"
+duration = "11 min"
+body = "04-deadlock-livelock-starvation.md"
+
+[[lessons]]
+title = "Detect a deadlock (wait-for graph)"
+type = "code"
+duration = "12 min"
+body = "05-detect-a-deadlock-wait-for-graph.md"
+
+[[lessons]]
+title = "Scalability: Amdahl's & Gustafson's laws"
+type = "text"
+duration = "11 min"
+body = "06-scalability-amdahl-s-gustafson-s-laws.md"
+
+[[lessons]]
+title = "Memory models & ordering"
+type = "text"
+duration = "10 min"
+body = "07-memory-models-ordering.md"
+
+[[lessons]]
+title = "Quiz: Patterns, Deadlock & Scaling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why prefer a thread pool / task-based model over creating one thread per task?"
+explanation = "Pools reuse a fixed set of workers matched to cores; you submit tasks and await futures, and runtimes balance load via work stealing."
+options = [
+  { text = "It right-sizes threads to hardware, reuses workers, and balances load (e.g. work stealing) without oversubscription", correct = true },
+  { text = "Threads are free to create" },
+  { text = "It removes the need for any synchronization" },
+  { text = "It disables parallelism" },
+]
+
+[[lessons.quiz]]
+prompt = "How many steps does a parallel reduction of N values take, versus sequential?"
+explanation = "Combining pairs in parallel halves the count each level → log2(N) depth; the tree pattern underlies parallel sum/max/dot-product."
+options = [
+  { text = "About log2(N) parallel levels vs N−1 sequential adds", correct = true },
+  { text = "N levels vs N levels" },
+  { text = "1 level always" },
+  { text = "N² vs N" },
+]
+
+[[lessons.quiz]]
+prompt = "Which set of conditions must ALL hold for a deadlock to occur?"
+explanation = "Break any one Coffman condition (commonly circular wait, via a global lock order) and deadlock becomes impossible."
+options = [
+  { text = "Mutual exclusion, hold-and-wait, no preemption, and circular wait (the Coffman conditions)", correct = true },
+  { text = "Only high CPU usage" },
+  { text = "Only a single thread" },
+  { text = "Only too much memory" },
+]
+
+[[lessons.quiz]]
+prompt = "According to Amdahl's law, if 5% of a task is serial, the maximum speedup is…"
+explanation = "Speedup → 1/(1−p) as n→∞; with 5% serial that's 1/0.05 = 20× — the serial fraction dominates at scale."
+options = [
+  { text = "20× — capped at 1/(1−p), no matter how many cores", correct = true },
+  { text = "Unlimited" },
+  { text = "Exactly the number of cores" },
+  { text = "5×" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Gustafson's law add to the Amdahl picture?"
+explanation = "Amdahl fixes the problem size (strong scaling, capped); Gustafson scales the problem with the machine (weak scaling, ~linear)."
+options = [
+  { text = "With bigger problems on bigger machines (weak scaling), the parallel part grows and speedup can scale ~linearly", correct = true },
+  { text = "That parallelism never helps" },
+  { text = "That the serial part is always zero" },
+  { text = "That cores slow each other down" },
+]
+
+[[lessons.quiz]]
+prompt = "Why might Thread B print x==0 even after seeing ready==1 (without proper memory ordering)?"
+explanation = "Memory reordering and per-core caches mean writes aren't seen in program order without synchronization; acquire/release (or a mutex) fixes it."
+options = [
+  { text = "Compilers/CPUs reorder writes and caches delay visibility; without acquire/release the writes can appear out of order", correct = true },
+  { text = "Because x is always 0" },
+  { text = "Because Python has a GIL" },
+  { text = "Because the variables are encrypted" },
+]

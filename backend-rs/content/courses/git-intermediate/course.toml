@@ -1,0 +1,110 @@
+title = "Git & Version Control — Intermediate"
+description = "Day-to-day fluency: merge vs rebase, resolving conflicts, history surgery (interactive rebase, stash, cherry-pick, reflog), tags & semver, and the team branching strategies that keep big repos sane."
+level = "Intermediate"
+
+[[lessons]]
+title = "Merge vs rebase"
+type = "text"
+duration = "10 min"
+body = "00-merge-vs-rebase.md"
+
+[[lessons]]
+title = "Resolving conflicts"
+type = "text"
+duration = "9 min"
+body = "01-resolving-conflicts.md"
+
+[[lessons]]
+title = "How diff works: longest common subsequence"
+type = "code"
+duration = "13 min"
+body = "02-how-diff-works-longest-common-subsequence.md"
+
+[[lessons]]
+title = "History surgery: rebase -i, amend, squash"
+type = "text"
+duration = "10 min"
+body = "03-history-surgery-rebase-i-amend-squash.md"
+
+[[lessons]]
+title = "Stash, cherry-pick & the reflog"
+type = "text"
+duration = "9 min"
+body = "04-stash-cherry-pick-the-reflog.md"
+
+[[lessons]]
+title = "Tags, releases & semantic versioning"
+type = "text"
+duration = "8 min"
+body = "05-tags-releases-semantic-versioning.md"
+
+[[lessons]]
+title = "Branching strategies for teams"
+type = "text"
+duration = "9 min"
+body = "06-branching-strategies-for-teams.md"
+
+[[lessons]]
+title = "Quiz: Git in Daily Practice"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does `git rebase` do that `git merge` doesn't?"
+explanation = "Rebase creates new commits on top of the target; merge preserves history with a merge commit."
+options = [
+  { text = "Replays commits onto a new base, rewriting them into a linear history", correct = true },
+  { text = "Uploads commits to the remote" },
+  { text = "Deletes the feature branch" },
+  { text = "Creates a tag" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the golden rule of rebasing?"
+explanation = "Rebasing rewrites history; doing it to shared commits diverges everyone's clones."
+options = [
+  { text = "Never rebase commits that have been pushed and others may depend on", correct = true },
+  { text = "Always rebase before every commit" },
+  { text = "Only rebase the main branch" },
+  { text = "Rebase deletes conflicts automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "Between `=======` and `>>>>>>>` in a conflict, whose changes are shown?"
+explanation = "Top (HEAD…=======) is your side; bottom (=======…>>>>>>>) is the incoming branch."
+options = [
+  { text = "The incoming branch's changes", correct = true },
+  { text = "Your current branch's changes" },
+  { text = "The remote server's configuration" },
+  { text = "The previous commit" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the reflog let you do?"
+explanation = "The reflog records HEAD's recent moves, so 'lost' commits are usually recoverable."
+options = [
+  { text = "Recover commits/positions HEAD has visited, even after a bad reset", correct = true },
+  { text = "Push tags to the remote" },
+  { text = "Ignore files" },
+  { text = "Merge two repositories" },
+]
+
+[[lessons.quiz]]
+prompt = "In SemVer, which part bumps for a backward-incompatible change?"
+explanation = "MAJOR signals breaking changes; MINOR adds compatible features; PATCH fixes bugs."
+options = [
+  { text = "MAJOR (e.g. 1.4.2 → 2.0.0)", correct = true },
+  { text = "MINOR" },
+  { text = "PATCH" },
+  { text = "None — versions never change for breaking changes" },
+]
+
+[[lessons.quiz]]
+prompt = "What does cherry-pick do?"
+explanation = "Cherry-pick copies one commit (e.g. to backport a fix) as a new commit on your branch."
+options = [
+  { text = "Applies a single specific commit onto the current branch", correct = true },
+  { text = "Merges two whole branches" },
+  { text = "Deletes a commit from history" },
+  { text = "Creates a new remote" },
+]

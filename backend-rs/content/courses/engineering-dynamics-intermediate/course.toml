@@ -1,0 +1,314 @@
+title = "Engineering Dynamics — Intermediate"
+description = "The core quantitative toolkit of particle kinetics: equations of motion with friction, the work-energy theorem, conservative forces and energy conservation, linear and angular impulse-momentum, and impact. Numerical integration of the equations of motion with SciPy."
+level = "Intermediate"
+
+[[lessons]]
+title = "Equations of motion with friction"
+type = "text"
+duration = "12 min"
+body = "00-equations-of-motion-with-friction.md"
+
+[[lessons]]
+title = "Quiz: Equations of motion with friction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do static and kinetic Coulomb friction compare?"
+explanation = "Static friction holds up to mu_s N; once sliding, kinetic friction mu_k N applies with mu_k < mu_s."
+options = [
+  { text = "Static can be larger; mu_k is less than mu_s", correct = true },
+  { text = "Kinetic is always larger than static" },
+  { text = "They are always exactly equal" },
+  { text = "Static friction does not exist" },
+]
+
+[[lessons.quiz]]
+prompt = "Pulling a block with an upward-angled force does what to the normal force?"
+explanation = "The upward component lowers N = m g - P sin(phi), so kinetic friction mu_k N drops."
+options = [
+  { text = "Reduces it, which reduces friction", correct = true },
+  { text = "Increases it, which increases friction" },
+  { text = "Leaves it unchanged" },
+  { text = "Makes it negative immediately" },
+]
+
+[[lessons.quiz]]
+prompt = "Kinetic friction force always acts in which direction?"
+explanation = "Kinetic friction opposes relative sliding motion."
+options = [
+  { text = "Opposite to the direction of sliding", correct = true },
+  { text = "In the direction of motion" },
+  { text = "Perpendicular to the surface" },
+  { text = "Toward the center of curvature" },
+]
+
+[[lessons]]
+title = "Work and the work-energy theorem"
+type = "text"
+duration = "12 min"
+body = "02-work-and-the-work-energy-theorem.md"
+
+[[lessons]]
+title = "Quiz: Work and the work-energy theorem"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The work-energy theorem states that net work equals?"
+explanation = "U(1->2) = T2 - T1, the change in kinetic energy."
+options = [
+  { text = "The change in kinetic energy", correct = true },
+  { text = "The change in momentum" },
+  { text = "The total force" },
+  { text = "The impulse applied" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the normal force usually do no work?"
+explanation = "Work is force dotted with displacement; a perpendicular force contributes nothing."
+options = [
+  { text = "It is perpendicular to the displacement", correct = true },
+  { text = "It is always zero" },
+  { text = "It is a conservative force" },
+  { text = "It acts only at the start" },
+]
+
+[[lessons.quiz]]
+prompt = "An ideal spring compressed by x stores how much energy?"
+explanation = "Spring potential energy is (1/2) k x^2."
+options = [
+  { text = "(1/2) k x^2", correct = true },
+  { text = "k x" },
+  { text = "(1/2) k x" },
+  { text = "k x^2" },
+]
+
+[[lessons]]
+title = "Conservative forces and energy conservation"
+type = "text"
+duration = "12 min"
+body = "04-conservative-forces-and-energy-conservation.md"
+
+[[lessons]]
+title = "Quiz: Conservative forces and energy conservation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which force is conservative?"
+explanation = "Gravity (and ideal springs) are conservative; friction and drag dissipate energy."
+options = [
+  { text = "Gravity", correct = true },
+  { text = "Kinetic friction" },
+  { text = "Air drag" },
+  { text = "A time-varying applied force" },
+]
+
+[[lessons.quiz]]
+prompt = "A pendulum of length L released from rest at angle theta0 reaches what speed at the bottom?"
+explanation = "Energy conservation: (1/2) m v^2 = m g L (1 - cos theta0)."
+options = [
+  { text = "sqrt(2 g L (1 - cos theta0))", correct = true },
+  { text = "sqrt(2 g L cos theta0)" },
+  { text = "g L theta0" },
+  { text = "sqrt(g / L)" },
+]
+
+[[lessons.quiz]]
+prompt = "When non-conservative forces act, energy bookkeeping becomes?"
+explanation = "Add the non-conservative work term U_nc (negative for friction/drag)."
+options = [
+  { text = "T1 + V1 + U_nc = T2 + V2", correct = true },
+  { text = "T1 + V1 = T2 + V2 still holds exactly" },
+  { text = "Energy can be ignored entirely" },
+  { text = "Momentum replaces energy" },
+]
+
+[[lessons]]
+title = "Linear impulse and momentum"
+type = "text"
+duration = "11 min"
+body = "06-linear-impulse-and-momentum.md"
+
+[[lessons]]
+title = "Quiz: Linear impulse and momentum"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The impulse-momentum principle equates impulse to?"
+explanation = "Integral of net force over time equals m v2 - m v1."
+options = [
+  { text = "The change in linear momentum", correct = true },
+  { text = "The change in kinetic energy" },
+  { text = "The change in potential energy" },
+  { text = "The change in position" },
+]
+
+[[lessons.quiz]]
+prompt = "When is linear momentum conserved?"
+explanation = "Zero net external impulse means momentum is unchanged."
+options = [
+  { text = "When the net external impulse is zero", correct = true },
+  { text = "Whenever kinetic energy is conserved" },
+  { text = "Only in elastic collisions" },
+  { text = "Always, without exception" },
+]
+
+[[lessons.quiz]]
+prompt = "A 0.15 kg ball hits a wall at 20 m/s and rebounds at 15 m/s. The impulse magnitude is?"
+explanation = "J = m (v2 - v1) = 0.15 * (15 - (-20)) = 5.25 N s."
+options = [
+  { text = "About 5.25 N s", correct = true },
+  { text = "About 0.75 N s" },
+  { text = "About 3.0 N s" },
+  { text = "About 35 N s" },
+]
+
+[[lessons]]
+title = "Angular momentum and impact"
+type = "text"
+duration = "12 min"
+body = "08-angular-momentum-and-impact.md"
+
+[[lessons]]
+title = "Quiz: Angular momentum and impact"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Angular momentum of a particle about O is defined as?"
+explanation = "H_O = r x m v; its rate of change equals the net moment about O."
+options = [
+  { text = "r cross m v", correct = true },
+  { text = "m v only" },
+  { text = "I alpha" },
+  { text = "(1/2) m v^2" },
+]
+
+[[lessons.quiz]]
+prompt = "The coefficient of restitution e = 1 corresponds to?"
+explanation = "e = 1 is fully elastic; e = 0 is fully plastic where bodies move together."
+options = [
+  { text = "A perfectly elastic impact (kinetic energy conserved)", correct = true },
+  { text = "A perfectly plastic impact (bodies stick)" },
+  { text = "Zero relative velocity before impact" },
+  { text = "Infinite contact force" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a skater spin faster when pulling in their arms?"
+explanation = "With no external moment H = I omega is constant; lowering I raises omega."
+options = [
+  { text = "Angular momentum is conserved while moment of inertia decreases", correct = true },
+  { text = "Their kinetic energy is conserved" },
+  { text = "Their linear momentum increases" },
+  { text = "An external torque speeds them up" },
+]
+
+[[lessons]]
+title = "Numerical integration of the equations of motion"
+type = "text"
+duration = "13 min"
+body = "10-numerical-integration-of-the-equations-of-motion.md"
+
+[[lessons]]
+title = "Quiz: Numerical integration of the equations of motion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "To integrate m x'' = F, you first recast it as?"
+explanation = "Define y = [x, v] so y' = [v, F/m], a first-order system for solve_ivp."
+options = [
+  { text = "A first-order state system in [x, v]", correct = true },
+  { text = "A single algebraic equation" },
+  { text = "A purely static balance" },
+  { text = "A frequency-domain transfer function" },
+]
+
+[[lessons.quiz]]
+prompt = "Which SciPy method suits a stiff system with widely separated time constants?"
+explanation = "Implicit methods like Radau/BDF handle stiffness; RK45 is the default for non-stiff problems."
+options = [
+  { text = "Radau or BDF", correct = true },
+  { text = "RK45 always" },
+  { text = "Forward Euler with a huge step" },
+  { text = "A frequency sweep" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does quadratic drag prevent a closed-form projectile solution?"
+explanation = "Quadratic drag couples the components through |v|, so the equations are nonlinear and need numerics."
+options = [
+  { text = "Drag depends on the speed |v|, coupling the x and y motions nonlinearly", correct = true },
+  { text = "Drag removes gravity" },
+  { text = "Drag is perpendicular to velocity" },
+  { text = "Drag makes the path a perfect parabola" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "For a block pushed at angle phi, the kinetic-friction normal force is?"
+explanation = "An upward force component reduces N to m g - P sin(phi)."
+options = [
+  { text = "N = m g - P sin(phi) for an upward-angled push", correct = true },
+  { text = "N = m g + P always" },
+  { text = "N = P cos(phi)" },
+  { text = "N = mu_k m g regardless of P" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method most directly gives a speed as a function of position?"
+explanation = "Work integrates force over distance, relating speed to position via T2 - T1."
+options = [
+  { text = "Work-energy theorem", correct = true },
+  { text = "Impulse-momentum" },
+  { text = "Coefficient of restitution" },
+  { text = "Free-body diagram alone" },
+]
+
+[[lessons.quiz]]
+prompt = "Mechanical energy is conserved when?"
+explanation = "T + V is constant when no non-conservative force does work."
+options = [
+  { text = "Only conservative forces do work", correct = true },
+  { text = "Friction is present" },
+  { text = "An external impulse acts" },
+  { text = "The body is at rest" },
+]
+
+[[lessons.quiz]]
+prompt = "Two particles collide with no external force. What is conserved?"
+explanation = "Momentum is always conserved in an isolated collision; kinetic energy only when e = 1."
+options = [
+  { text = "Total linear momentum", correct = true },
+  { text = "Total kinetic energy in all cases" },
+  { text = "Each particle's individual velocity" },
+  { text = "The coefficient of restitution only" },
+]
+
+[[lessons.quiz]]
+prompt = "The coefficient of restitution relates which speeds?"
+explanation = "e = (separation speed)/(approach speed), between 0 and 1."
+options = [
+  { text = "Separation speed to approach speed along the line of impact", correct = true },
+  { text = "Total momentum to total energy" },
+  { text = "Angular to linear momentum" },
+  { text = "Static to kinetic friction" },
+]
+
+[[lessons.quiz]]
+prompt = "When numerically integrating dynamics, an event function is used to?"
+explanation = "An event with terminal=True halts solve_ivp when a condition (e.g. height = 0) is met."
+options = [
+  { text = "Stop integration at a condition such as ground impact", correct = true },
+  { text = "Increase the order of the method" },
+  { text = "Convert the problem to static equilibrium" },
+  { text = "Remove gravity from the model" },
+]

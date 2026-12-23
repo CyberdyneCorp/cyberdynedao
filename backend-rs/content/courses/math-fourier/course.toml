@@ -1,0 +1,304 @@
+title = "Mathematics — Fourier & Signals"
+description = "How signals are built, transformed and filtered: sinusoids and complex exponentials, Fourier series, the Fourier transform and the frequency domain, sampling and aliasing (Nyquist/DFT), and filtering by convolution — the math behind audio, communications, control and image processing, with a pure-Python signals lab."
+level = "Advanced"
+
+[[lessons]]
+title = "Signals, sinusoids & complex exponentials"
+type = "text"
+duration = "12 min"
+body = "00-signals-sinusoids-complex-exponentials.md"
+
+[[lessons]]
+title = "Quiz: Signals, sinusoids & complex exponentials"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the sinusoid x(t) = A cos(wt + phi), what does the symbol A represent?"
+explanation = "In x(t) = A cos(wt + phi), A is the amplitude of the sinusoid."
+options = [
+  { text = "The phase" },
+  { text = "The amplitude", correct = true },
+  { text = "The angular frequency" },
+  { text = "The period" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Euler's formula e^(i*theta) equal?"
+explanation = "Euler's formula states e^(i*theta) = cos(theta) + i sin(theta)."
+options = [
+  { text = "cos(theta) - i sin(theta)" },
+  { text = "sin(theta) + i cos(theta)" },
+  { text = "cos(theta) + i sin(theta)", correct = true },
+  { text = "i cos(theta) - sin(theta)" },
+]
+
+[[lessons.quiz]]
+prompt = "The lesson describes a sinusoid as the shadow of a spinning phasor. Which part of the rotating complex exponential gives the cosine?"
+explanation = "A sinusoid is the real part (the horizontal shadow) of the rotating phasor, tracing a cosine."
+options = [
+  { text = "The imaginary part" },
+  { text = "The magnitude" },
+  { text = "The real (horizontal) part", correct = true },
+  { text = "The phase angle" },
+]
+
+[[lessons]]
+title = "Fourier series: building waves from sinusoids"
+type = "text"
+duration = "13 min"
+body = "02-fourier-series-building-waves-from-sinusoids.md"
+
+[[lessons]]
+title = "Quiz: Fourier series: building waves from sinusoids"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to Fourier's idea, any periodic signal can be written as a sum of what?"
+explanation = "Fourier's idea is that any periodic signal is a sum of sinusoids, a fundamental plus its harmonics."
+options = [
+  { text = "Sinusoids: a fundamental plus its harmonics", correct = true },
+  { text = "Random noise samples" },
+  { text = "Exponentially decaying pulses" },
+  { text = "Straight line segments" },
+]
+
+[[lessons.quiz]]
+prompt = "A square wave is built from which harmonics?"
+explanation = "The lesson shows a square wave is built from the odd harmonics (sin t, sin 3t, sin 5t, ...)."
+options = [
+  { text = "Only the fundamental" },
+  { text = "The even harmonics" },
+  { text = "The odd harmonics", correct = true },
+  { text = "All harmonics with equal weight" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the name of the little overshoot at the edges that never quite goes away as harmonics are added?"
+explanation = "The persistent overshoot at the corners of the partial sums is called the Gibbs phenomenon."
+options = [
+  { text = "The Nyquist effect" },
+  { text = "The Gibbs phenomenon", correct = true },
+  { text = "Aliasing" },
+  { text = "The Euler ripple" },
+]
+
+[[lessons]]
+title = "The Fourier transform & the frequency domain"
+type = "text"
+duration = "13 min"
+body = "04-the-fourier-transform-the-frequency-domain.md"
+
+[[lessons]]
+title = "Quiz: The Fourier transform & the frequency domain"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Fourier transform do to a signal?"
+explanation = "The Fourier transform rewrites a function of time as a function of frequency, revealing which frequencies it contains."
+options = [
+  { text = "It rewrites a function of time as a function of frequency", correct = true },
+  { text = "It removes all high frequencies from the signal" },
+  { text = "It converts a frequency spectrum back into samples" },
+  { text = "It doubles the amplitude of every harmonic" },
+]
+
+[[lessons.quiz]]
+prompt = "For a signal that is the sum of two tones, what does its spectrum look like?"
+explanation = "The spectrum of a two-tone signal shows exactly two spikes at those frequencies, with heights equal to the amplitudes."
+options = [
+  { text = "A single broad hump" },
+  { text = "Two spikes at those frequencies with heights equal to the amplitudes", correct = true },
+  { text = "A flat line at zero" },
+  { text = "A smooth rising ramp" },
+]
+
+[[lessons.quiz]]
+prompt = "Which application is given as an example of using the frequency domain?"
+explanation = "The frequency domain powers JPEG/MP3 compression, which drops the inaudible or invisible frequencies."
+options = [
+  { text = "Sorting a list of numbers" },
+  { text = "Allocating memory on a heap" },
+  { text = "JPEG/MP3 compression by dropping inaudible or invisible frequencies", correct = true },
+  { text = "Encrypting a password hash" },
+]
+
+[[lessons]]
+title = "Sampling, the DFT & aliasing"
+type = "text"
+duration = "13 min"
+body = "06-sampling-the-dft-aliasing.md"
+
+[[lessons]]
+title = "Quiz: Sampling, the DFT & aliasing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do computers store signals according to the lesson?"
+explanation = "Computers store signals as samples taken every Ts seconds, where the sample rate is fs = 1/Ts."
+options = [
+  { text = "As continuous analog waveforms" },
+  { text = "As samples taken every Ts seconds", correct = true },
+  { text = "As a single average value" },
+  { text = "As Fourier coefficients only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the Nyquist frequency, the highest frequency you can faithfully capture?"
+explanation = "You can only faithfully capture frequencies below half the sample rate (fs/2), the Nyquist frequency."
+options = [
+  { text = "Twice the sample rate" },
+  { text = "The full sample rate fs" },
+  { text = "Half the sample rate, fs/2", correct = true },
+  { text = "One quarter of the sample rate" },
+]
+
+[[lessons.quiz]]
+prompt = "How much faster is the FFT than the naive DFT computation?"
+explanation = "The FFT computes the DFT in O(N log N) instead of O(N^2)."
+options = [
+  { text = "It runs in O(N log N) instead of O(N^2)", correct = true },
+  { text = "It runs in O(N) instead of O(N log N)" },
+  { text = "It runs in O(N^2) instead of O(N^3)" },
+  { text = "It runs in O(1) instead of O(N)" },
+]
+
+[[lessons]]
+title = "Filtering & convolution"
+type = "text"
+duration = "12 min"
+body = "08-filtering-convolution.md"
+
+[[lessons]]
+title = "Quiz: Filtering & convolution"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a low-pass filter do?"
+explanation = "A low-pass filter smooths a signal by removing high-frequency noise."
+options = [
+  { text = "Sharpens by removing slow drift" },
+  { text = "Smooths by removing high-frequency noise", correct = true },
+  { text = "Isolates a narrow band of frequencies" },
+  { text = "Amplifies every frequency equally" },
+]
+
+[[lessons.quiz]]
+prompt = "In the time domain, a linear time-invariant filter is described as which operation?"
+explanation = "In the time domain an LTI filter is convolution with the filter's impulse response h."
+options = [
+  { text = "Convolution with the filter's impulse response", correct = true },
+  { text = "Differentiation of the signal" },
+  { text = "Multiplication by a constant gain" },
+  { text = "Addition of white noise" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the central theorem stated to tie the course together?"
+explanation = "The central theorem is that convolution in time equals multiplication in frequency."
+options = [
+  { text = "Multiplication in time equals addition in frequency" },
+  { text = "Convolution in time equals multiplication in frequency", correct = true },
+  { text = "Sampling in time equals filtering in frequency" },
+  { text = "Convolution in frequency equals addition in time" },
+]
+
+[[lessons]]
+title = "Signals lab: filter a signal & find its period"
+type = "code"
+duration = "12 min"
+body = "10-signals-lab-filter-a-signal-find-its-period.md"
+
+[[lessons]]
+title = "Quiz: Signals lab: filter a signal & find its period"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which filter does the lab use to smooth the signal as a low-pass filter?"
+explanation = "The lab uses a moving-average low-pass filter with window 3, a convolution with [1/3, 1/3, 1/3]."
+options = [
+  { text = "A moving average over a window of 3 samples", correct = true },
+  { text = "A high-pass differencing filter" },
+  { text = "A median filter over 5 samples" },
+  { text = "An exponential decay filter" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lab find the period of the signal?"
+explanation = "The lag that best matches the signal to a shifted copy of itself, via the average squared difference, is the period."
+options = [
+  { text = "By counting zero crossings" },
+  { text = "By finding the lag that best matches the signal to a shifted copy of itself", correct = true },
+  { text = "By taking the maximum sample value" },
+  { text = "By summing all the samples" },
+]
+
+[[lessons.quiz]]
+prompt = "Before the period analysis, what does the lab do to the signal?"
+explanation = "The lab centers the signal by subtracting its mean before running the period analysis."
+options = [
+  { text = "Normalises it to unit amplitude" },
+  { text = "Centers it by subtracting its mean", correct = true },
+  { text = "Squares every sample" },
+  { text = "Reverses the sample order" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is Euler's formula, the basis for representing sinusoids as phasors?"
+explanation = "Euler's formula e^(i*theta) = cos(theta) + i sin(theta) packs cosine and sine into one rotating exponential."
+options = [
+  { text = "e^(i*theta) = cos(theta) + i sin(theta)", correct = true },
+  { text = "e^(i*theta) = sin(theta) + i cos(theta)" },
+  { text = "e^(i*theta) = cos(theta) - i sin(theta)" },
+  { text = "e^(i*theta) = i cos(theta) + sin(theta)" },
+]
+
+[[lessons.quiz]]
+prompt = "A Fourier series builds a periodic signal from a fundamental plus its harmonics. What are harmonics?"
+explanation = "Harmonics are integer multiples of the base (fundamental) frequency."
+options = [
+  { text = "Random frequencies unrelated to the base" },
+  { text = "Integer multiples of the base frequency", correct = true },
+  { text = "Half the base frequency" },
+  { text = "The decaying envelope of the signal" },
+]
+
+[[lessons.quiz]]
+prompt = "Sampling a high frequency too slowly makes it masquerade as a low one. What is this called?"
+explanation = "Sampling below the Nyquist rate causes aliasing, where a high frequency masquerades as a low one."
+options = [
+  { text = "The Gibbs phenomenon" },
+  { text = "Convolution" },
+  { text = "Aliasing", correct = true },
+  { text = "Quantization" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement is the central theorem connecting filtering, convolution and the frequency domain?"
+explanation = "Convolution in time equals multiplication in frequency, the theorem that ties the course together."
+options = [
+  { text = "Convolution in time equals multiplication in frequency", correct = true },
+  { text = "The FFT is O(N^2)" },
+  { text = "Entropy is the limit of lossless compression" },
+  { text = "Amplitude equals angular frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "The Fourier transform reveals what about a signal?"
+explanation = "The Fourier transform rewrites a time signal as a function of frequency, revealing which frequencies it contains."
+options = [
+  { text = "Its total duration in seconds" },
+  { text = "Which frequencies it contains", correct = true },
+  { text = "Its average sample value" },
+  { text = "The number of samples stored" },
+]

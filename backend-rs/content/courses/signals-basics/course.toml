@@ -1,0 +1,263 @@
+title = "Signals & Systems — Basics"
+description = "What signals are and how to describe them: continuous vs. discrete time, the elementary signals every engineer reuses, signal operations, and sampling — with side-by-side MATLAB and Python, interactive plots, and a runnable synthesis lab."
+level = "Beginner"
+
+[[lessons]]
+title = "What is a signal?"
+type = "text"
+duration = "8 min"
+body = "00-what-is-a-signal.md"
+
+[[lessons]]
+title = "Quiz: What is a signal?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a signal, as defined in this lesson?"
+explanation = "A signal is a function carrying information by varying with an independent variable, usually time."
+options = [
+  { text = "A circuit that amplifies voltage" },
+  { text = "A function that carries information by varying with an independent variable, almost always time", correct = true },
+  { text = "A constant value that never changes over time" },
+  { text = "A purely random sequence with no information" },
+]
+
+[[lessons.quiz]]
+prompt = "How is a discrete-time signal usually obtained from a continuous-time one?"
+explanation = "A discrete-time signal x[n] is usually obtained by sampling a continuous-time signal x(t)."
+options = [
+  { text = "By integrating it over all time" },
+  { text = "By sampling the continuous-time signal", correct = true },
+  { text = "By reversing its time axis" },
+  { text = "By adding random noise to it" },
+]
+
+[[lessons.quiz]]
+prompt = "In the sinusoid x(t) = A cos(2 pi f t + phi), what does f represent?"
+explanation = "In A cos(2 pi f t + phi), f is the frequency in Hz, A is amplitude, and phi is the phase."
+options = [
+  { text = "The amplitude of the wave" },
+  { text = "The phase offset in radians" },
+  { text = "The frequency in Hz", correct = true },
+  { text = "The time index" },
+]
+
+[[lessons]]
+title = "Elementary signals"
+type = "text"
+duration = "11 min"
+body = "02-elementary-signals.md"
+
+[[lessons]]
+title = "Quiz: Elementary signals"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For the real exponential x(t) = e^(a t), what happens when a is negative?"
+explanation = "A negative rate a makes e^(a t) decay, like an RC circuit discharging."
+options = [
+  { text = "The signal decays toward zero", correct = true },
+  { text = "The signal grows without bound" },
+  { text = "The signal oscillates forever" },
+  { text = "The signal stays constant at 1" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the unit step u(t) model?"
+explanation = "The unit step u(t) jumps from 0 to 1 at t=0, modeling a switch turning on."
+options = [
+  { text = "An instantaneous kick of unit area" },
+  { text = "A steadily rising input" },
+  { text = "A switch turning on, jumping from 0 to 1 at t=0", correct = true },
+  { text = "A pure oscillation" },
+]
+
+[[lessons.quiz]]
+prompt = "In discrete time, the unit impulse delta[n] equals what?"
+explanation = "The discrete unit impulse delta[n] is 1 at n=0 and 0 elsewhere."
+options = [
+  { text = "1 for all n greater than or equal to 0" },
+  { text = "1 at n=0 and 0 everywhere else", correct = true },
+  { text = "n times u[n]" },
+  { text = "e raised to the power a n" },
+]
+
+[[lessons]]
+title = "Signal operations"
+type = "text"
+duration = "10 min"
+body = "04-signal-operations.md"
+
+[[lessons]]
+title = "Quiz: Signal operations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which operation produces y(t) = x(t - t0) with t0 greater than 0?"
+explanation = "x(t - t0) with t0 greater than 0 shifts the signal right, which is a delay."
+options = [
+  { text = "A time reversal" },
+  { text = "An amplitude scaling" },
+  { text = "A shift to the right, a delay", correct = true },
+  { text = "A time compression" },
+]
+
+[[lessons.quiz]]
+prompt = "What does time reversal y(t) = x(-t) do to a signal?"
+explanation = "Time reversal y(t) = x(-t) flips the time axis, playing the signal backwards."
+options = [
+  { text = "Plays it backwards", correct = true },
+  { text = "Doubles its amplitude" },
+  { text = "Delays it by one second" },
+  { text = "Compresses it in time" },
+]
+
+[[lessons.quiz]]
+prompt = "For y(t) = x(a t - t0), what is the correct order of operations?"
+explanation = "For x(a t - t0) you shift then scale, since it equals x(a(t - t0/a))."
+options = [
+  { text = "Scale then shift" },
+  { text = "Shift then scale", correct = true },
+  { text = "Only scale, never shift" },
+  { text = "Reverse then scale" },
+]
+
+[[lessons]]
+title = "Sampling & the discrete world"
+type = "text"
+duration = "11 min"
+body = "06-sampling-the-discrete-world.md"
+
+[[lessons]]
+title = "Quiz: Sampling & the discrete world"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the relation x[n] = x(n Ts) describe?"
+explanation = "x[n] = x(n Ts) means taking samples of x(t) every Ts seconds."
+options = [
+  { text = "Sampling a continuous signal every Ts seconds", correct = true },
+  { text = "Reversing the time axis of a signal" },
+  { text = "Convolving a signal with an impulse" },
+  { text = "Amplifying the signal by a factor Ts" },
+]
+
+[[lessons.quiz]]
+prompt = "By the Nyquist-Shannon theorem, how fast must you sample a signal whose highest frequency is fmax?"
+explanation = "Nyquist-Shannon requires fs greater than 2 fmax to capture the signal."
+options = [
+  { text = "At fs greater than fmax" },
+  { text = "At fs greater than 2 fmax", correct = true },
+  { text = "At fs equal to fmax divided by 2" },
+  { text = "At any rate, sampling rate does not matter" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens when a signal is sampled too slowly?"
+explanation = "Sampling too slowly causes aliasing, where high frequencies appear as lower ones."
+options = [
+  { text = "The signal is amplified" },
+  { text = "Nothing changes, it is always safe" },
+  { text = "High frequencies masquerade as low ones, called aliasing", correct = true },
+  { text = "The signal is delayed by Ts" },
+]
+
+[[lessons]]
+title = "Lab: synthesize & plot a signal"
+type = "code"
+duration = "10 min"
+body = "08-lab-synthesize-plot-a-signal.md"
+
+[[lessons]]
+title = "Quiz: Lab: synthesize & plot a signal"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what does np.arange(0, 1, 1/fs) create?"
+explanation = "np.arange(0, 1, 1/fs) builds a 1 second time vector sampled at rate fs."
+options = [
+  { text = "A time vector of 1 second at sampling rate fs", correct = true },
+  { text = "A frequency axis in Hz" },
+  { text = "A single scalar value" },
+  { text = "The magnitude spectrum of the signal" },
+]
+
+[[lessons.quiz]]
+prompt = "The lab signal combines two sinusoids at which frequencies?"
+explanation = "The lab builds x = sin(2 pi 5 t) + 0.5 sin(2 pi 20 t), so 5 Hz and 20 Hz."
+options = [
+  { text = "3 Hz and 12 Hz" },
+  { text = "5 Hz and 20 Hz", correct = true },
+  { text = "50 Hz and 60 Hz" },
+  { text = "4 Hz and 80 Hz" },
+]
+
+[[lessons.quiz]]
+prompt = "What is added to the two-tone signal in the lab?"
+explanation = "The lab adds 0.2 times random noise via np.random.randn to the two tones."
+options = [
+  { text = "A constant DC offset" },
+  { text = "A small amount of random noise", correct = true },
+  { text = "A third sinusoid at 60 Hz" },
+  { text = "An exponential decay" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which statement best distinguishes continuous-time from discrete-time signals?"
+explanation = "CT signals x(t) are defined at every instant; DT signals x[n] only at integer indices."
+options = [
+  { text = "CT signals are random while DT signals are deterministic" },
+  { text = "CT signals are defined for every instant x(t); DT signals only at integer indices x[n]", correct = true },
+  { text = "CT signals carry no information but DT signals do" },
+  { text = "CT signals have no frequency, DT signals do" },
+]
+
+[[lessons.quiz]]
+prompt = "A signal that is infinitely narrow with unit area, the idealized tap, is the:"
+explanation = "The unit impulse delta(t) is infinitely narrow with unit area, the idealized tap."
+options = [
+  { text = "unit step" },
+  { text = "ramp" },
+  { text = "unit impulse", correct = true },
+  { text = "real exponential" },
+]
+
+[[lessons.quiz]]
+prompt = "To capture a 20 kHz audio signal, why does CD audio sample at 44.1 kHz?"
+explanation = "44.1 kHz is greater than 2 times the roughly 20 kHz hearing limit, satisfying Nyquist."
+options = [
+  { text = "Because 44.1 kHz is below the audio band" },
+  { text = "Because it exceeds twice the 20 kHz limit, satisfying Nyquist", correct = true },
+  { text = "Because sampling rate has no effect on quality" },
+  { text = "Because it equals exactly the highest frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Which expression correctly delays a signal by t0 seconds, with t0 greater than 0?"
+explanation = "A delay shifts right, given by y(t) = x(t - t0) for t0 greater than 0."
+options = [
+  { text = "y(t) = x(-t)" },
+  { text = "y(t) = x(t + t0)" },
+  { text = "y(t) = x(t - t0)", correct = true },
+  { text = "y(t) = c x(t)" },
+]
+
+[[lessons.quiz]]
+prompt = "The two languages used side by side throughout this track are:"
+explanation = "The track presents every concept in both MATLAB and Python side by side."
+options = [
+  { text = "C and Rust" },
+  { text = "MATLAB and Python", correct = true },
+  { text = "Java and JavaScript" },
+  { text = "Fortran and Julia" },
+]

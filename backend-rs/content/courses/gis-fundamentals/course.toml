@@ -1,0 +1,466 @@
+title = "GIS Fundamentals"
+description = "The core of Geographic Information Systems - vector and raster data, spatial analysis and geoprocessing (buffers, overlay, spatial joins, raster algebra) in QGIS, ArcGIS and Python. Every lesson pairs a direct explanation with a geopandas, PostGIS or coordinate example and a diagram."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What fundamentally distinguishes GIS data from ordinary data?"
+explanation = "GIS ties data to geography, enabling spatial analysis - not just cartography."
+options = [
+  { text = "It is always stored as images" },
+  { text = "It can only be opened in ArcGIS" },
+  { text = "Every record has a location on Earth, so you can ask spatial questions like what is near or inside what", correct = true },
+  { text = "It never has attributes attached" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the teaching approach of this course?"
+options = [
+  { text = "Pure theory with no examples" },
+  { text = "Each lesson: a direct explanation, a concrete code or coordinate example, and a diagram, then a short quiz", correct = true },
+  { text = "Only video, no reading" },
+  { text = "Memorising every EPSG code" },
+]
+
+[[lessons]]
+title = "The vector data model"
+type = "text"
+duration = "10 min"
+body = "02-the-vector-data-model.md"
+
+[[lessons]]
+title = "Quiz: The vector data model"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the three basic vector geometry types?"
+explanation = "Point (one coordinate), line (ordered points), polygon (closed ring bounding an area)."
+options = [
+  { text = "Grid, band, pixel" },
+  { text = "Point, line, and polygon", correct = true },
+  { text = "Raster, vector, and tile" },
+  { text = "Row, column, and cell" },
+]
+
+[[lessons.quiz]]
+prompt = "In a vector layer, what do the attributes represent?"
+explanation = "A vector layer is a table: one geometry column plus attribute columns describing each feature."
+options = [
+  { text = "The pixel brightness values" },
+  { text = "The non-spatial descriptive columns - name, owner, population - attached to each geometry", correct = true },
+  { text = "The screen colour of the feature" },
+  { text = "The file size on disk" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a coordinate pair need a CRS to be meaningful?"
+explanation = "WGS84 (EPSG:4326) is degrees lon/lat; projected systems like UTM give metres for correct distance and area."
+options = [
+  { text = "Because files require a header" },
+  { text = "The CRS defines how the numbers map to real positions on Earth; without it -46.63, -23.55 is ambiguous", correct = true },
+  { text = "Because geometry cannot be stored otherwise" },
+  { text = "Only rasters need a CRS" },
+]
+
+[[lessons]]
+title = "The raster data model"
+type = "text"
+duration = "10 min"
+body = "04-the-raster-data-model.md"
+
+[[lessons]]
+title = "Quiz: The raster data model"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does the raster model represent the world?"
+explanation = "Rasters suit continuous phenomena like elevation, temperature and reflectance."
+options = [
+  { text = "As points, lines and polygons" },
+  { text = "As a grid of cells (pixels), each holding a value, covering space continuously", correct = true },
+  { text = "As a table of attributes only" },
+  { text = "As a list of coordinates" },
+]
+
+[[lessons.quiz]]
+prompt = "What does raster 'resolution' mean?"
+explanation = "Smaller cells mean more detail and larger files."
+options = [
+  { text = "The number of colours on screen" },
+  { text = "The ground size covered by one cell - e.g. a 10 m cell spans a 10 by 10 m patch", correct = true },
+  { text = "The number of files in the dataset" },
+  { text = "The compression ratio" },
+]
+
+[[lessons.quiz]]
+prompt = "What are raster 'bands'?"
+explanation = "Satellite imagery stacks many spectral bands over one grid."
+options = [
+  { text = "The edges of the image" },
+  { text = "Rows that contain NoData" },
+  { text = "Multiple stacked layers of values on the same grid, e.g. red, green, blue and near-infrared", correct = true },
+  { text = "The file format version" },
+]
+
+[[lessons]]
+title = "GIS software and the geospatial stack"
+type = "text"
+duration = "10 min"
+body = "06-gis-software-and-the-geospatial-stack.md"
+
+[[lessons]]
+title = "Quiz: GIS software and the geospatial stack"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is GDAL/OGR's role in the geospatial stack?"
+explanation = "gdalinfo, ogr2ogr and gdalwarp are its ubiquitous command-line tools."
+options = [
+  { text = "It is a web map viewer only" },
+  { text = "The workhorse translation library - GDAL for raster, OGR for vector formats - that most tools read and write through", correct = true },
+  { text = "It is a proprietary Esri format" },
+  { text = "It stores user passwords" },
+]
+
+[[lessons.quiz]]
+prompt = "How do QGIS, ArcGIS Pro and PostGIS relate?"
+explanation = "Shared libraries and OGC standards make files portable between tools."
+options = [
+  { text = "They cannot share any data" },
+  { text = "They are different front doors sitting on the same core engines (GDAL, PROJ, GEOS) and open formats", correct = true },
+  { text = "Only ArcGIS can open GeoTIFFs" },
+  { text = "PostGIS replaces the need for any file format" },
+]
+
+[[lessons.quiz]]
+prompt = "What is PostGIS?"
+explanation = "PostGIS adds geometry types and spatial functions to Postgres, built on GEOS and PROJ."
+options = [
+  { text = "A raster image format" },
+  { text = "A QGIS plugin for printing maps" },
+  { text = "The spatial extension for PostgreSQL that runs spatial SQL, turning the database into a GIS engine", correct = true },
+  { text = "A satellite constellation" },
+]
+
+[[lessons]]
+title = "Spatial relationships and topology"
+type = "text"
+duration = "10 min"
+body = "08-spatial-relationships-and-topology.md"
+
+[[lessons]]
+title = "Quiz: Spatial relationships and topology"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the 'intersects' predicate test?"
+explanation = "Intersects is the most general predicate: true if the geometries share anything. Disjoint is its opposite."
+options = [
+  { text = "Whether two geometries share any point at all", correct = true },
+  { text = "Whether two geometries are exactly equal" },
+  { text = "Whether a raster has NoData" },
+  { text = "Whether the file is valid" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the DE-9IM model formalise?"
+explanation = "DE-9IM underlies predicates like contains, touches and overlaps."
+options = [
+  { text = "The compression of GeoTIFFs" },
+  { text = "The classification of spatial relationships via the intersection of two geometries' interiors, boundaries and exteriors", correct = true },
+  { text = "The number of bands in a raster" },
+  { text = "The projection maths" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a 'sliver' in topological editing?"
+explanation = "Topology rules (must not overlap, must not have gaps) prevent slivers and keep shared boundaries clean."
+options = [
+  { text = "A type of satellite band" },
+  { text = "A very fast query" },
+  { text = "A thin gap or overlap where adjacent polygon borders fail to line up exactly", correct = true },
+  { text = "A NoData cell in a raster" },
+]
+
+[[lessons]]
+title = "Vector geoprocessing"
+type = "text"
+duration = "11 min"
+body = "10-vector-geoprocessing.md"
+
+[[lessons]]
+title = "Quiz: Vector geoprocessing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a buffer operation produce?"
+explanation = "Buffer measures distance in CRS units, so use a projected (metric) CRS."
+options = [
+  { text = "A reprojected raster" },
+  { text = "A zone of a given distance around features - e.g. a 500 m proximity zone around each school", correct = true },
+  { text = "A merged single polygon per attribute" },
+  { text = "A table with no geometry" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between clip and dissolve?"
+explanation = "Clip is a cookie cutter; dissolve aggregates by attribute (counties into states)."
+options = [
+  { text = "They are the same operation" },
+  { text = "Clip cuts a layer to another's boundary; dissolve merges features sharing an attribute value into one geometry", correct = true },
+  { text = "Clip merges polygons; dissolve cuts them" },
+  { text = "Both only apply to rasters" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a spatial join differ from a normal table join?"
+explanation = "Spatial join transfers attributes based on location, using predicates like within or intersects."
+options = [
+  { text = "It requires a shared ID column" },
+  { text = "It matches records by a spatial predicate (e.g. which polygon a point falls within) instead of a shared key", correct = true },
+  { text = "It only works on raster bands" },
+  { text = "It deletes the geometry column" },
+]
+
+[[lessons]]
+title = "Overlay analysis and map algebra"
+type = "text"
+duration = "11 min"
+body = "12-overlay-analysis-and-map-algebra.md"
+
+[[lessons]]
+title = "Quiz: Overlay analysis and map algebra"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a vector 'intersection' overlay return?"
+explanation = "Intersection is the AND of two layers; union keeps everything, difference erases."
+options = [
+  { text = "All area from both layers" },
+  { text = "Only the area common to both layers, carrying attributes from both inputs", correct = true },
+  { text = "The part of A not covered by B" },
+  { text = "The raster cell values" },
+]
+
+[[lessons.quiz]]
+prompt = "What is raster 'map algebra'?"
+explanation = "For example (rainfall > 800) & (temperature > 15) yields a boolean suitability grid."
+options = [
+  { text = "Renaming raster files" },
+  { text = "Applying arithmetic or logical expressions cell by cell across aligned rasters", correct = true },
+  { text = "Converting a raster to points" },
+  { text = "Compressing a GeoTIFF" },
+]
+
+[[lessons.quiz]]
+prompt = "In weighted overlay for suitability analysis, what do you do?"
+explanation = "Weighted overlay is the standard site-selection method: normalise, weight, sum."
+options = [
+  { text = "Delete all but one layer" },
+  { text = "Reclassify each factor to a common scale, weight the factors by importance, and sum them into a score", correct = true },
+  { text = "Buffer every layer by the same distance" },
+  { text = "Reproject to EPSG:4326 only" },
+]
+
+[[lessons]]
+title = "Raster analysis - reclassify, zonal stats, terrain"
+type = "text"
+duration = "11 min"
+body = "14-raster-analysis-reclassify-zonal-stats-terrain.md"
+
+[[lessons]]
+title = "Quiz: Raster analysis - reclassify, zonal stats, terrain"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does 'reclassify' do to a raster?"
+explanation = "Reclassify turns continuous values into meaningful categories."
+options = [
+  { text = "Changes its file format" },
+  { text = "Maps input cell values to new classes - e.g. continuous elevation into low, medium and high", correct = true },
+  { text = "Reprojects it to a new CRS" },
+  { text = "Removes all its bands" },
+]
+
+[[lessons.quiz]]
+prompt = "What do zonal statistics compute?"
+explanation = "Zonal statistics bridge raster values back into a vector attribute table, one row per zone."
+options = [
+  { text = "The file size of each band" },
+  { text = "Summaries of a value raster within the zones of another layer - e.g. mean elevation per watershed", correct = true },
+  { text = "The projection parameters" },
+  { text = "The colour ramp of a map" },
+]
+
+[[lessons.quiz]]
+prompt = "Which products are derived from a Digital Elevation Model?"
+explanation = "Terrain analysis reads a DEM to describe steepness, orientation, shading and drainage."
+options = [
+  { text = "Land ownership and parcel IDs" },
+  { text = "Slope, aspect, hillshade, and flow direction and accumulation", correct = true },
+  { text = "Road names and speed limits" },
+  { text = "Only the CRS" },
+]
+
+[[lessons]]
+title = "Geoprocessing workflows and automation"
+type = "text"
+duration = "10 min"
+body = "16-geoprocessing-workflows-and-automation.md"
+
+[[lessons]]
+title = "Quiz: Geoprocessing workflows and automation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why automate a geoprocessing workflow as a script?"
+explanation = "Clicking once is fine; a scripted workflow scales to many datasets reliably."
+options = [
+  { text = "Scripts look more impressive" },
+  { text = "It makes the chain of steps reproducible, reviewable and fast to re-run on new data", correct = true },
+  { text = "Because GIS cannot be done by clicking" },
+  { text = "To avoid ever using a CRS" },
+]
+
+[[lessons.quiz]]
+prompt = "Which library represents vector layers as GeoDataFrames?"
+explanation = "geopandas builds on Shapely, GDAL and pandas; rasterio handles rasters as arrays."
+options = [
+  { text = "rasterio" },
+  { text = "geopandas", correct = true },
+  { text = "matplotlib" },
+  { text = "NumPy alone" },
+]
+
+[[lessons.quiz]]
+prompt = "What critical step must come before distance or area analysis in a workflow?"
+explanation = "Distances and areas are wrong in degrees; reproject to a metric CRS first."
+options = [
+  { text = "Deleting the attributes" },
+  { text = "Converting to a Shapefile" },
+  { text = "Aligning the layers to a projected (metric) CRS, e.g. UTM, so measurements are correct", correct = true },
+  { text = "Removing the geometry column" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "When is the vector model preferable to the raster model?"
+explanation = "Vector = discrete features plus attributes; raster = a grid for continuous surfaces."
+options = [
+  { text = "Always - raster is obsolete" },
+  { text = "For discrete features with identities and sharp boundaries (roads, parcels, wells); raster suits continuous phenomena", correct = true },
+  { text = "Only for satellite imagery" },
+  { text = "Only when there is no CRS" },
+]
+
+[[lessons.quiz]]
+prompt = "What three properties define a raster besides its cell values?"
+explanation = "The geotransform maps cell (row, col) to real coordinates."
+options = [
+  { text = "Owner, name and colour" },
+  { text = "Resolution (cell size), extent, and bands - plus a geotransform and CRS to georeference it", correct = true },
+  { text = "Points, lines and polygons" },
+  { text = "Buffer, clip and dissolve" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the shared foundation under QGIS, ArcGIS and PostGIS?"
+explanation = "This shared core is why a GeoPackage made in QGIS opens in ArcGIS and PostGIS."
+options = [
+  { text = "A single proprietary file" },
+  { text = "Common engines and libraries - GDAL/OGR, PROJ, GEOS - and open OGC standards and formats", correct = true },
+  { text = "They share nothing" },
+  { text = "Only a web browser" },
+]
+
+[[lessons.quiz]]
+prompt = "Which spatial predicate is true when two geometries share any point?"
+explanation = "Intersects is the most general predicate; disjoint is its opposite."
+options = [
+  { text = "Disjoint" },
+  { text = "Equals" },
+  { text = "Intersects", correct = true },
+  { text = "NoData" },
+]
+
+[[lessons.quiz]]
+prompt = "A 500 m buffer around features requires what for a correct distance?"
+explanation = "Buffer distance is in CRS units; in EPSG:4326 that would be 500 degrees, which is meaningless."
+options = [
+  { text = "Working in a geographic CRS in degrees" },
+  { text = "Working in a projected (metric) CRS such as UTM, so 500 means 500 metres", correct = true },
+  { text = "Removing the CRS entirely" },
+  { text = "Converting to a raster first" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a spatial join differ from an ordinary table join?"
+explanation = "Spatial join transfers attributes by location."
+options = [
+  { text = "It needs a matching ID column" },
+  { text = "It matches records by a spatial predicate, such as which polygon a point falls within, rather than by a shared key", correct = true },
+  { text = "It only works on rasters" },
+  { text = "It always drops geometry" },
+]
+
+[[lessons.quiz]]
+prompt = "In a vector overlay, what does 'difference' (erase) return?"
+explanation = "Intersection is AND, union keeps all, difference erases B from A."
+options = [
+  { text = "Everything in both layers" },
+  { text = "Only the common area of both" },
+  { text = "The part of layer A not covered by layer B - e.g. parcels minus the flood zone", correct = true },
+  { text = "The raster cell values" },
+]
+
+[[lessons.quiz]]
+prompt = "What do zonal statistics produce?"
+explanation = "Zonal statistics give one summary row per zone."
+options = [
+  { text = "A reprojected raster" },
+  { text = "A summary of a value raster within each zone - e.g. mean elevation per watershed - bridging raster to a vector table", correct = true },
+  { text = "A buffer around each polygon" },
+  { text = "A new colour ramp" },
+]
+
+[[lessons.quiz]]
+prompt = "Which products come from terrain analysis of a DEM?"
+explanation = "A DEM yields steepness, orientation, shaded relief and drainage."
+options = [
+  { text = "Population and land value" },
+  { text = "Slope, aspect, hillshade, and flow direction and accumulation", correct = true },
+  { text = "Road names and speed limits" },
+  { text = "The file compression ratio" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the key benefit of scripting a geoprocessing workflow with geopandas and rasterio?"
+explanation = "Automating the chain turns a one-off click-through into a reliable, repeatable pipeline."
+options = [
+  { text = "It hides the results from review" },
+  { text = "Reproducibility, review and scale - the same steps run identically on new data every time", correct = true },
+  { text = "It removes the need for a CRS" },
+  { text = "It converts everything to Shapefiles" },
+]

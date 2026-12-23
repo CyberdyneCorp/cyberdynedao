@@ -1,0 +1,181 @@
+title = "Docker — Basics"
+description = "Containers from zero: what Docker is and how it differs from VMs, working with images and containers, and writing your first Dockerfile."
+level = "Beginner"
+
+[[lessons]]
+title = "Containers vs. virtual machines"
+type = "text"
+duration = "8 min"
+body = "00-containers-vs-virtual-machines.md"
+
+[[lessons]]
+title = "Quiz: Containers vs. virtual machines"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a container differ from a virtual machine?"
+explanation = "A container shares the host kernel and isolates only the process, making it light and fast to start."
+options = [
+  { text = "It virtualises the hardware and ships a whole guest OS" },
+  { text = "It shares the host kernel and isolates just the process", correct = true },
+  { text = "It requires a hypervisor to boot each application" },
+  { text = "It always weighs several gigabytes and boots slowly" },
+]
+
+[[lessons.quiz]]
+prompt = "In Docker terms, what is an image?"
+explanation = "An image is a read-only template containing your app and its dependencies."
+options = [
+  { text = "A running instance of a container" },
+  { text = "A read-only template of your app plus its dependencies", correct = true },
+  { text = "The registry where containers are stored" },
+  { text = "The hypervisor that runs the guest OS" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a registry such as Docker Hub used for?"
+explanation = "A registry like Docker Hub is where images are stored and shared."
+options = [
+  { text = "Running detached containers in the background" },
+  { text = "Storing and sharing images", correct = true },
+  { text = "Virtualising hardware for guest operating systems" },
+  { text = "Mapping host ports to container ports" },
+]
+
+[[lessons]]
+title = "Images & containers"
+type = "text"
+duration = "9 min"
+body = "02-images-containers.md"
+
+[[lessons]]
+title = "Quiz: Images & containers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the -d flag do in docker run?"
+explanation = "The -d flag detaches the container so it runs in the background."
+options = [
+  { text = "Deletes the container after it stops" },
+  { text = "Detaches the container so it runs in the background", correct = true },
+  { text = "Downloads the image from the registry" },
+  { text = "Gives you an interactive terminal" },
+]
+
+[[lessons.quiz]]
+prompt = "In docker run -d -p 8080:80 nginx, what does -p 8080:80 do?"
+explanation = "It maps the host's 8080 to the container's port 80, in host:container order."
+options = [
+  { text = "Exposes the container port 80 on the host port 8080", correct = true },
+  { text = "Exposes the container port 8080 on the host port 80" },
+  { text = "Runs the container with 80 percent of available memory" },
+  { text = "Pulls 8080 layers from the nginx image" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are containers described as ephemeral?"
+explanation = "Containers are ephemeral because removing one loses any changes made inside, unless a volume persists them."
+options = [
+  { text = "They can only run for a few seconds before stopping" },
+  { text = "When one is removed, changes inside it are gone unless a volume is used", correct = true },
+  { text = "They cannot be restarted once stopped" },
+  { text = "They share their filesystem with every other container" },
+]
+
+[[lessons]]
+title = "Your first Dockerfile"
+type = "text"
+duration = "10 min"
+body = "04-your-first-dockerfile.md"
+
+[[lessons]]
+title = "Quiz: Your first Dockerfile"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a Dockerfile?"
+explanation = "A Dockerfile is a recipe that builds an image, layer by layer."
+options = [
+  { text = "A running instance of an image" },
+  { text = "A recipe that builds an image layer by layer", correct = true },
+  { text = "The registry that stores built images" },
+  { text = "The interactive shell inside a container" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is package*.json copied before the rest of the source?"
+explanation = "Copying the manifests first lets Docker reuse the cached npm install layer until dependencies change."
+options = [
+  { text = "Because COPY can only run once per Dockerfile" },
+  { text = "So npm install only re-runs when dependencies change, reusing cached layers", correct = true },
+  { text = "Because the source files would otherwise overwrite it" },
+  { text = "Because EXPOSE requires the manifest to be present first" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between RUN and CMD in a Dockerfile?"
+explanation = "RUN executes at build time while CMD defines the default command run when the container starts."
+options = [
+  { text = "RUN sets the working directory; CMD copies files" },
+  { text = "RUN executes at build time; CMD is the default command run on start", correct = true },
+  { text = "RUN exposes a port; CMD installs dependencies" },
+  { text = "RUN is the default start command; CMD runs during the build" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "What core advantage do containers have over virtual machines?"
+explanation = "Containers share the host kernel and isolate just the process, so they are far lighter and faster than VMs."
+options = [
+  { text = "They run a full guest OS for stronger isolation" },
+  { text = "They share the host kernel, so they are light and start in milliseconds", correct = true },
+  { text = "They require a hypervisor to schedule each process" },
+  { text = "They store all data permanently by default" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command both pulls (if needed), creates, and starts a container in one step?"
+explanation = "docker run combines pull (if needed), create, and start in a single command."
+options = [
+  { text = "docker images" },
+  { text = "docker run", correct = true },
+  { text = "docker build" },
+  { text = "docker ps -a" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you build an image named myapp:1.0 from the current directory?"
+explanation = "docker build -t myapp:1.0 . builds and tags the image from the current directory."
+options = [
+  { text = "docker run -t myapp:1.0 ." },
+  { text = "docker build -t myapp:1.0 .", correct = true },
+  { text = "docker pull myapp:1.0 ." },
+  { text = "docker exec -t myapp:1.0 ." },
+]
+
+[[lessons.quiz]]
+prompt = "What does the -it flag combination give you when running a container?"
+explanation = "The -it flags give you an interactive terminal in the container."
+options = [
+  { text = "An interactive terminal", correct = true },
+  { text = "A detached background process" },
+  { text = "An immutable image tag" },
+  { text = "A persistent volume mount" },
+]
+
+[[lessons.quiz]]
+prompt = "Which three core ideas does the course define for Docker?"
+explanation = "The three core ideas are the image (template), the container (running instance), and the registry (where images live)."
+options = [
+  { text = "Hypervisor, guest OS, and host OS" },
+  { text = "Image, container, and registry", correct = true },
+  { text = "Layer, volume, and network" },
+  { text = "Build, run, and push" },
+]

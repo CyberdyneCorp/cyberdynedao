@@ -1,0 +1,314 @@
+title = "Engineering Graphics, GD&T & CAD — Intermediate"
+description = "The quantitative core of tolerancing and GD&T. Covers limits, fits and the ISO IT-grade system, the 14 geometric characteristics of ASME Y14.5, datum reference frames, material condition modifiers and bonus tolerance, and statistical tolerance stack-up analysis. Worked examples with plots, diagrams and Python."
+level = "Intermediate"
+
+[[lessons]]
+title = "Limits, fits and tolerances"
+type = "text"
+duration = "12 min"
+body = "00-limits-fits-and-tolerances.md"
+
+[[lessons]]
+title = "Quiz: Limits, fits and tolerances"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The tolerance of a dimension is defined as:"
+explanation = "Tolerance T = D_max - D_min, the permissible range of size."
+options = [
+  { text = "the difference between the maximum and minimum limits", correct = true },
+  { text = "the nominal size" },
+  { text = "the sum of the limits" },
+  { text = "the average of the limits" },
+]
+
+[[lessons.quiz]]
+prompt = "A fit that always leaves a gap between hole and shaft is a:"
+explanation = "Clearance fits always have a gap; interference always overlaps; transition may do either."
+options = [
+  { text = "clearance fit", correct = true },
+  { text = "interference fit" },
+  { text = "transition fit" },
+  { text = "press fit" },
+]
+
+[[lessons.quiz]]
+prompt = "In the hole-basis system, the reference whose size is held fixed at nominal is the:"
+explanation = "Hole-basis fixes the hole's lower limit at nominal and varies the shaft to set the fit."
+options = [
+  { text = "hole", correct = true },
+  { text = "shaft" },
+  { text = "keyway" },
+  { text = "fillet" },
+]
+
+[[lessons]]
+title = "Why GD&T: from coordinate tolerancing to function"
+type = "text"
+duration = "11 min"
+body = "02-why-gd-t-from-coordinate-tolerancing-to-function.md"
+
+[[lessons]]
+title = "Quiz: Why GD&T: from coordinate tolerancing to function"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Plus/minus coordinate tolerancing of a hole's x and y position produces a tolerance zone that is:"
+explanation = "A +/- box is square; function depends on radial distance, so the diagonal over-permits and the sides under-permit."
+options = [
+  { text = "square, which mismatches the round functional requirement", correct = true },
+  { text = "circular, matching function exactly" },
+  { text = "triangular" },
+  { text = "nonexistent" },
+]
+
+[[lessons.quiz]]
+prompt = "Switching from a square zone to a round true-position zone of the same side gains roughly:"
+explanation = "The round zone area is pi/2 ~ 1.57 times the square, about 57% more good parts accepted."
+options = [
+  { text = "57% more usable area", correct = true },
+  { text = "no additional area" },
+  { text = "90% less area" },
+  { text = "exactly double the area" },
+]
+
+[[lessons.quiz]]
+prompt = "A primary advantage of GD&T over coordinate tolerancing is that it:"
+explanation = "GD&T controls geometry relative to datums, enabling functional gaging and bonus tolerance."
+options = [
+  { text = "references functional datums and captures design intent", correct = true },
+  { text = "removes the need for any tolerances" },
+  { text = "makes all features the same size" },
+  { text = "eliminates the title block" },
+]
+
+[[lessons]]
+title = "Geometric characteristics and feature control frames"
+type = "text"
+duration = "12 min"
+body = "04-geometric-characteristics-and-feature-control-frames.md"
+
+[[lessons]]
+title = "Quiz: Geometric characteristics and feature control frames"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many geometric characteristic symbols does ASME Y14.5 define?"
+explanation = "There are 14 characteristics across form, orientation, location, profile and runout."
+options = [
+  { text = "14", correct = true },
+  { text = "5" },
+  { text = "10" },
+  { text = "20" },
+]
+
+[[lessons.quiz]]
+prompt = "Which family of controls requires NO datum reference?"
+explanation = "Form controls are self-referencing and take no datum; orientation, location and runout require datums."
+options = [
+  { text = "form (flatness, straightness, circularity, cylindricity)", correct = true },
+  { text = "orientation" },
+  { text = "location" },
+  { text = "runout" },
+]
+
+[[lessons.quiz]]
+prompt = "Reading left to right, a feature control frame lists:"
+explanation = "The FCF reads: characteristic symbol | tolerance (and modifiers) | datum references."
+options = [
+  { text = "symbol, then tolerance with modifiers, then datum references", correct = true },
+  { text = "datums, then symbol, then nominal size" },
+  { text = "material, then symbol, then scale" },
+  { text = "title block info only" },
+]
+
+[[lessons]]
+title = "Datums and the datum reference frame"
+type = "text"
+duration = "11 min"
+body = "06-datums-and-the-datum-reference-frame.md"
+
+[[lessons]]
+title = "Quiz: Datums and the datum reference frame"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A rigid part has how many degrees of freedom to be constrained by a datum reference frame?"
+explanation = "Six DOF: three translations and three rotations, fully constrained by the 3-2-1 scheme."
+options = [
+  { text = "six (three translations, three rotations)", correct = true },
+  { text = "three" },
+  { text = "two" },
+  { text = "twelve" },
+]
+
+[[lessons.quiz]]
+prompt = "In the 3-2-1 rule, the primary datum is established with:"
+explanation = "Primary uses 3 points (-3 DOF), secondary 2 points (-2), tertiary 1 point (-1): 3+2+1=6."
+options = [
+  { text = "three points of contact, removing 3 DOF", correct = true },
+  { text = "one point, removing 1 DOF" },
+  { text = "two points, removing 2 DOF" },
+  { text = "six points" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the order of datums (primary, secondary, tertiary) matter?"
+explanation = "Datum precedence controls contact order and seating, so reversing it changes measurements."
+options = [
+  { text = "it determines how the part seats and therefore the measured results", correct = true },
+  { text = "it changes the part material" },
+  { text = "it has no effect on measurement" },
+  { text = "it sets the drawing scale" },
+]
+
+[[lessons]]
+title = "Material condition modifiers and bonus tolerance"
+type = "text"
+duration = "12 min"
+body = "08-material-condition-modifiers-and-bonus-tolerance.md"
+
+[[lessons]]
+title = "Quiz: Material condition modifiers and bonus tolerance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Maximum material condition (MMC) of a hole corresponds to the:"
+explanation = "MMC is the condition with the most material - for a hole that is the smallest diameter."
+options = [
+  { text = "smallest hole (most material)", correct = true },
+  { text = "largest hole" },
+  { text = "nominal hole only" },
+  { text = "hole at its mean size" },
+]
+
+[[lessons.quiz]]
+prompt = "Bonus tolerance is gained when a feature toleranced at MMC:"
+explanation = "Departing from MMC adds the size departure as extra (bonus) geometric tolerance."
+options = [
+  { text = "departs from MMC toward LMC", correct = true },
+  { text = "stays exactly at MMC" },
+  { text = "is referenced regardless of feature size" },
+  { text = "has no datum" },
+]
+
+[[lessons.quiz]]
+prompt = "A hole with MMC = 10.00 mm and position tolerance 0.20 at MMC measures 10.30 mm actual. The total position tolerance is:"
+explanation = "Bonus = |10.30 - 10.00| = 0.30; total = 0.20 + 0.30 = 0.50 mm."
+options = [
+  { text = "0.50 mm", correct = true },
+  { text = "0.20 mm" },
+  { text = "0.30 mm" },
+  { text = "0.10 mm" },
+]
+
+[[lessons]]
+title = "Tolerance stack-up analysis"
+type = "text"
+duration = "12 min"
+body = "10-tolerance-stack-up-analysis.md"
+
+[[lessons]]
+title = "Quiz: Tolerance stack-up analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Worst-case tolerance stack-up combines part tolerances by:"
+explanation = "Worst-case sums all tolerances, assuming every part is at its worst limit simultaneously."
+options = [
+  { text = "summing them", correct = true },
+  { text = "root-sum-square" },
+  { text = "taking the maximum" },
+  { text = "averaging them" },
+]
+
+[[lessons.quiz]]
+prompt = "The statistical (RSS) stack-up of n equal tolerances t grows as:"
+explanation = "RSS = sqrt(sum of t^2); for equal t it is t*sqrt(n), versus n*t for worst-case."
+options = [
+  { text = "t times the square root of n", correct = true },
+  { text = "n times t" },
+  { text = "t divided by n" },
+  { text = "t squared" },
+]
+
+[[lessons.quiz]]
+prompt = "RSS is appropriate primarily for:"
+explanation = "RSS allows looser, cheaper tolerances at a small statistical reject risk - good for volume; worst-case suits safety-critical."
+options = [
+  { text = "high-volume production with an acceptable defined reject rate", correct = true },
+  { text = "safety-critical one-off assemblies needing 100% interchangeability" },
+  { text = "parts with a single dimension" },
+  { text = "drawings without tolerances" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The ISO standard tolerance unit i used to size IT grades increases with:"
+explanation = "i = 0.45 D^(1/3) + 0.001 D, so tolerance grows with nominal size."
+options = [
+  { text = "nominal size", correct = true },
+  { text = "surface roughness" },
+  { text = "material density" },
+  { text = "drawing scale" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared to a square +/- zone, the round true-position zone is preferred because it:"
+explanation = "Function depends on radial distance, which the round zone represents correctly."
+options = [
+  { text = "matches the radial nature of the functional requirement", correct = true },
+  { text = "is easier to draw" },
+  { text = "needs no datum" },
+  { text = "ignores feature size" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a FORM control requiring no datum?"
+explanation = "Flatness is a form control; position, perpendicularity and runout need datums."
+options = [
+  { text = "flatness", correct = true },
+  { text = "position" },
+  { text = "perpendicularity" },
+  { text = "total runout" },
+]
+
+[[lessons.quiz]]
+prompt = "Applying datums in the 3-2-1 sequence constrains a total of how many degrees of freedom?"
+explanation = "3 + 2 + 1 = 6 degrees of freedom fully constrained."
+options = [
+  { text = "six", correct = true },
+  { text = "three" },
+  { text = "five" },
+  { text = "nine" },
+]
+
+[[lessons.quiz]]
+prompt = "A shaft toleranced at MMC earns bonus tolerance when its actual size:"
+explanation = "Bonus equals the departure from MMC, added to the geometric tolerance."
+options = [
+  { text = "departs from MMC toward LMC", correct = true },
+  { text = "equals MMC exactly" },
+  { text = "equals nominal" },
+  { text = "is regardless of feature size" },
+]
+
+[[lessons.quiz]]
+prompt = "For five parts each at +/-0.1 mm, the worst-case and RSS assembly tolerances are about:"
+explanation = "Worst-case = 5*0.1 = 0.50; RSS = 0.1*sqrt(5) ~ 0.22 mm."
+options = [
+  { text = "0.50 mm and 0.22 mm", correct = true },
+  { text = "0.10 mm and 0.10 mm" },
+  { text = "0.50 mm and 0.50 mm" },
+  { text = "0.22 mm and 0.50 mm" },
+]

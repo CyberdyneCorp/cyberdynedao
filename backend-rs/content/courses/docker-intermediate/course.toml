@@ -1,0 +1,181 @@
+title = "Docker — Intermediate"
+description = "Make containers production-ready: persisting data with volumes, container networking, and orchestrating multi-container apps with Docker Compose."
+level = "Intermediate"
+
+[[lessons]]
+title = "Volumes & persistent data"
+type = "text"
+duration = "9 min"
+body = "00-volumes-persistent-data.md"
+
+[[lessons]]
+title = "Quiz: Volumes & persistent data"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do you need volumes for container data?"
+explanation = "Volumes store data outside the container's lifecycle, so it survives deletion."
+options = [
+  { text = "Containers cannot write to their own filesystem at all" },
+  { text = "Containers are ephemeral, so filesystem changes vanish when one is deleted", correct = true },
+  { text = "Volumes make containers start faster" },
+  { text = "Volumes are required before a container can be built" },
+]
+
+[[lessons.quiz]]
+prompt = "Which volume type does the lesson recommend as best for databases?"
+explanation = "A named volume is managed by Docker and is described as best for databases."
+options = [
+  { text = "A bind mount" },
+  { text = "A tmpfs mount" },
+  { text = "A named volume managed by Docker", correct = true },
+  { text = "A read-only mount" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a bind mount good for according to the lesson?"
+explanation = "A bind mount maps a host folder into the container, great for live-reloading source in development."
+options = [
+  { text = "Live-reloading source in development", correct = true },
+  { text = "Encrypting data at rest" },
+  { text = "Sharing data between unrelated registries" },
+  { text = "Replacing the container's base image" },
+]
+
+[[lessons]]
+title = "Networking"
+type = "text"
+duration = "9 min"
+body = "02-networking.md"
+
+[[lessons]]
+title = "Quiz: Networking"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "On a user-defined network, how do containers find each other?"
+explanation = "On a user-defined network, containers resolve each other by container name as a hostname."
+options = [
+  { text = "By their published host port number" },
+  { text = "By their container name used as a hostname", correct = true },
+  { text = "By a fixed IP address you must assign" },
+  { text = "By the image name they were built from" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the flag -p 8080:80 do?"
+explanation = "-p 8080:80 publishes a port to the host, exposing it to the outside world."
+options = [
+  { text = "Connects two containers on the same network" },
+  { text = "Creates a new named volume" },
+  { text = "Publishes a container port to the host so the outside world can reach it", correct = true },
+  { text = "Limits the container to 80 MB of memory" },
+]
+
+[[lessons.quiz]]
+prompt = "What simple security default does the lesson recommend?"
+explanation = "Keeping internal services off published ports, with only the gateway exposed, is a strong security default."
+options = [
+  { text = "Keep internal services off published ports and expose only the gateway", correct = true },
+  { text = "Publish every container port so monitoring is easier" },
+  { text = "Assign each container a static public IP" },
+  { text = "Disable all container networking" },
+]
+
+[[lessons]]
+title = "Docker Compose"
+type = "text"
+duration = "10 min"
+body = "04-docker-compose.md"
+
+[[lessons]]
+title = "Quiz: Docker Compose"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Docker Compose declare in one YAML file?"
+explanation = "Compose declares several containers, such as web plus db plus cache, in one YAML file and runs them together."
+options = [
+  { text = "A single container's build instructions only" },
+  { text = "Multiple containers that run together as one app", correct = true },
+  { text = "The host kernel modules to load" },
+  { text = "The registry credentials for pushing images" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command builds and starts everything in the background?"
+explanation = "docker compose up -d builds and starts everything detached."
+options = [
+  { text = "docker compose logs -f" },
+  { text = "docker compose down" },
+  { text = "docker compose up -d", correct = true },
+  { text = "docker compose build" },
+]
+
+[[lessons.quiz]]
+prompt = "How can the api service reach the db service in Compose?"
+explanation = "Compose creates a shared network automatically, so api reaches db by name."
+options = [
+  { text = "By the db container's fixed IP address" },
+  { text = "By name, because Compose creates a shared network automatically", correct = true },
+  { text = "Only after publishing the db port to the host" },
+  { text = "By exporting an environment file on the host" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "What is the main purpose of a Docker volume?"
+explanation = "Volumes store data outside the container, so it survives restarts and removals."
+options = [
+  { text = "To make images smaller" },
+  { text = "To persist data beyond a container's lifecycle", correct = true },
+  { text = "To publish ports to the host" },
+  { text = "To define multi-container apps" },
+]
+
+[[lessons.quiz]]
+prompt = "How do containers on the same user-defined network communicate?"
+explanation = "On a user-defined network, containers resolve each other by container name, no IPs needed."
+options = [
+  { text = "By container name resolved as a hostname", correct = true },
+  { text = "By manually assigned static IPs" },
+  { text = "Only through published host ports" },
+  { text = "Through a shared bind mount" },
+]
+
+[[lessons.quiz]]
+prompt = "What does docker compose down do?"
+explanation = "docker compose down stops and removes containers; add -v to also drop volumes."
+options = [
+  { text = "Builds and starts all services" },
+  { text = "Streams the logs of all services" },
+  { text = "Stops and removes the containers, with -v to drop volumes", correct = true },
+  { text = "Publishes all container ports to the host" },
+]
+
+[[lessons.quiz]]
+prompt = "Which mount type is best suited for live-reloading source code in development?"
+explanation = "A bind mount maps a host folder into the container, ideal for live-reloading source in development."
+options = [
+  { text = "A named volume" },
+  { text = "A bind mount", correct = true },
+  { text = "A read-only registry layer" },
+  { text = "A published port" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is keeping internal services off published ports a good security default?"
+explanation = "Containers on the same network reach each other without publishing ports, so only the gateway needs exposing."
+options = [
+  { text = "It speeds up image builds" },
+  { text = "Containers on the same network can still reach each other without exposing those services to the outside world", correct = true },
+  { text = "It is required for volumes to work" },
+  { text = "It forces Compose to use a shared network" },
+]

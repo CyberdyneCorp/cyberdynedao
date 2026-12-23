@@ -1,0 +1,314 @@
+title = "Genomics — Advanced"
+description = "State-of-the-art and applied genomics: comparative and evolutionary genomics, functional genomics with RNA-seq and ATAC-seq, single-cell and spatial methods, pangenomes and graph references, clinical genomics, and deep-learning models that predict function from sequence. Quantitative, current and tool-grounded."
+level = "Advanced"
+
+[[lessons]]
+title = "Comparative and evolutionary genomics"
+type = "text"
+duration = "12 min"
+body = "00-comparative-and-evolutionary-genomics.md"
+
+[[lessons]]
+title = "Quiz: Comparative and evolutionary genomics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes orthologs from paralogs?"
+explanation = "Phylogeny separates speciation (ortholog) from duplication (paralog)."
+options = [
+  { text = "Orthologs split by speciation; paralogs by duplication", correct = true },
+  { text = "Orthologs are always non-coding" },
+  { text = "Paralogs occur only across species" },
+  { text = "They are identical concepts" },
+]
+
+[[lessons.quiz]]
+prompt = "A dN/dS (omega) value greater than 1 indicates:"
+explanation = "omega < 1 purifying, = 1 neutral, > 1 positive selection."
+options = [
+  { text = "Positive (diversifying) selection", correct = true },
+  { text = "Purifying selection" },
+  { text = "Neutral evolution" },
+  { text = "No substitutions at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What does conserved synteny across genomes reveal?"
+explanation = "Whole-genome alignment exposes synteny and rearrangements."
+options = [
+  { text = "Preserved gene order, plus rearrangements where broken", correct = true },
+  { text = "The GC content only" },
+  { text = "The sequencing depth" },
+  { text = "The Phred quality" },
+]
+
+[[lessons]]
+title = "Functional genomics: RNA-seq and ATAC-seq"
+type = "text"
+duration = "12 min"
+body = "02-functional-genomics-rna-seq-and-atac-seq.md"
+
+[[lessons]]
+title = "Quiz: Functional genomics: RNA-seq and ATAC-seq"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do RNA-seq differential-expression tools use the negative binomial?"
+explanation = "Biological variance exceeds Poisson; NB adds a dispersion term."
+options = [
+  { text = "To model overdispersion beyond a Poisson", correct = true },
+  { text = "Because counts are always Gaussian" },
+  { text = "To align reads to the genome" },
+  { text = "To mask repeats" },
+]
+
+[[lessons.quiz]]
+prompt = "What does ATAC-seq measure?"
+explanation = "Tn5 inserts adapters into accessible DNA, marking active regions."
+options = [
+  { text = "Open (accessible) chromatin via Tn5 transposase", correct = true },
+  { text = "Total RNA abundance" },
+  { text = "Protein 3D structure" },
+  { text = "DNA methylation only" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool is commonly used to call peaks from ATAC/ChIP data?"
+explanation = "MACS2 identifies enriched peaks; DESeq2 is for expression."
+options = [
+  { text = "MACS2", correct = true },
+  { text = "DESeq2" },
+  { text = "BWA-MEM" },
+  { text = "AUGUSTUS" },
+]
+
+[[lessons]]
+title = "Single-cell and spatial genomics"
+type = "text"
+duration = "12 min"
+body = "04-single-cell-and-spatial-genomics.md"
+
+[[lessons]]
+title = "Quiz: Single-cell and spatial genomics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the role of a UMI in single-cell RNA-seq?"
+explanation = "Unique molecular identifiers count original molecules, not PCR copies."
+options = [
+  { text = "Tag each transcript to remove PCR duplicates", correct = true },
+  { text = "Identify the chromosome" },
+  { text = "Replace the reference genome" },
+  { text = "Call structural variants" },
+]
+
+[[lessons.quiz]]
+prompt = "Which dimensionality-reduction step is standard before clustering cells?"
+explanation = "Counts are normalized, then PCA -> UMAP precedes clustering."
+options = [
+  { text = "PCA followed by UMAP", correct = true },
+  { text = "Smith-Waterman alignment" },
+  { text = "Bonferroni correction" },
+  { text = "Repeat masking" },
+]
+
+[[lessons.quiz]]
+prompt = "What does spatial transcriptomics add over standard scRNA-seq?"
+explanation = "Spatial methods map expression back onto tissue architecture."
+options = [
+  { text = "Physical tissue coordinates for expression", correct = true },
+  { text = "Longer sequencing reads" },
+  { text = "Higher Phred scores" },
+  { text = "Removal of all noise" },
+]
+
+[[lessons]]
+title = "Pangenomes and graph references"
+type = "text"
+duration = "11 min"
+body = "06-pangenomes-and-graph-references.md"
+
+[[lessons]]
+title = "Quiz: Pangenomes and graph references"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What problem does a graph genome reduce relative to a single linear reference?"
+explanation = "Graphs encode alternative alleles as parallel paths, cutting bias."
+options = [
+  { text = "Reference bias against non-reference alleles", correct = true },
+  { text = "The need to sequence at all" },
+  { text = "The existence of genes" },
+  { text = "The Phred score" },
+]
+
+[[lessons.quiz]]
+prompt = "In a pangenome, the core genome is:"
+explanation = "Core = shared by all; accessory = present in only some."
+options = [
+  { text = "The set of genes shared by all individuals", correct = true },
+  { text = "Genes present in only one individual" },
+  { text = "All repeats in the genome" },
+  { text = "The mitochondrial DNA only" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a sequence graph represent an alternative allele?"
+explanation = "vg-style graphs branch into bubbles at variable sites."
+options = [
+  { text = "As a parallel path (bubble) between shared nodes", correct = true },
+  { text = "As a deleted chromosome" },
+  { text = "As a higher Phred score" },
+  { text = "As a separate FASTQ file" },
+]
+
+[[lessons]]
+title = "Clinical genomics"
+type = "text"
+duration = "12 min"
+body = "08-clinical-genomics.md"
+
+[[lessons]]
+title = "Quiz: Clinical genomics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which framework classifies germline variant pathogenicity in the clinic?"
+explanation = "ACMG/AMP grades variants from pathogenic to benign."
+options = [
+  { text = "ACMG/AMP criteria", correct = true },
+  { text = "The N50 standard" },
+  { text = "The BLOSUM matrix" },
+  { text = "The CIGAR convention" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is matched normal tissue used in somatic (cancer) variant calling?"
+explanation = "Tumor-vs-normal subtraction isolates somatic drivers."
+options = [
+  { text = "To separate tumor-specific mutations from germline variants", correct = true },
+  { text = "To increase read length" },
+  { text = "To mask repeats" },
+  { text = "To compute N50" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a rare population frequency contribute to variant interpretation?"
+explanation = "Rarity (low gnomAD frequency) is supporting pathogenic evidence."
+options = [
+  { text = "It raises the prior that the variant is pathogenic", correct = true },
+  { text = "It proves the variant is benign" },
+  { text = "It has no role" },
+  { text = "It sets the sequencing depth" },
+]
+
+[[lessons]]
+title = "Deep learning in genomics"
+type = "text"
+duration = "12 min"
+body = "10-deep-learning-in-genomics.md"
+
+[[lessons]]
+title = "Quiz: Deep learning in genomics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Enformer predict from DNA sequence?"
+explanation = "Enformer is a transformer with a wide receptive field over ~100 kb."
+options = [
+  { text = "Gene expression with long-range regulatory effects", correct = true },
+  { text = "Only the GC content" },
+  { text = "The Phred quality" },
+  { text = "The N50 of an assembly" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem did AlphaFold address?"
+explanation = "AlphaFold predicts structure at near-experimental accuracy."
+options = [
+  { text = "Predicting protein 3D structure from sequence", correct = true },
+  { text = "Calling SNPs from BAM files" },
+  { text = "Assembling genomes from reads" },
+  { text = "Masking repeats" },
+]
+
+[[lessons.quiz]]
+prompt = "What does SpliceAI predict?"
+explanation = "SpliceAI flags splicing-disrupting variants."
+options = [
+  { text = "Whether a variant disrupts splice sites", correct = true },
+  { text = "The chromosome number" },
+  { text = "Read mapping quality" },
+  { text = "The sequencing cost" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A dN/dS ratio well below 1 indicates a gene is under:"
+explanation = "Fewer non-synonymous changes than synonymous implies constraint."
+options = [
+  { text = "Purifying (negative) selection / strong constraint", correct = true },
+  { text = "Positive selection" },
+  { text = "No selection" },
+  { text = "Reference bias" },
+]
+
+[[lessons.quiz]]
+prompt = "DESeq2 and edgeR are used for:"
+explanation = "Both use negative-binomial models for expression testing."
+options = [
+  { text = "Differential gene expression from RNA-seq counts", correct = true },
+  { text = "Genome assembly" },
+  { text = "Variant calling" },
+  { text = "Protein structure prediction" },
+]
+
+[[lessons.quiz]]
+prompt = "Single-cell RNA-seq matrices are characteristically:"
+explanation = "Limited capture per cell leaves most entries zero."
+options = [
+  { text = "Sparse, with many zero entries (dropout)", correct = true },
+  { text = "Completely dense" },
+  { text = "Always perfectly balanced" },
+  { text = "Free of technical noise" },
+]
+
+[[lessons.quiz]]
+prompt = "An 'open' pangenome means that as genomes are added:"
+explanation = "The pangenome grows while the core shrinks toward a plateau."
+options = [
+  { text = "New gene families keep appearing (union grows)", correct = true },
+  { text = "The total gene set stops changing immediately" },
+  { text = "The core genome grows without bound" },
+  { text = "All genomes become identical" },
+]
+
+[[lessons.quiz]]
+prompt = "In clinical genomics, gnomAD is primarily used to provide:"
+explanation = "gnomAD frequencies inform ACMG classification."
+options = [
+  { text = "Population allele frequencies for variant interpretation", correct = true },
+  { text = "Protein 3D structures" },
+  { text = "RNA-seq counts" },
+  { text = "Assembly N50 values" },
+]
+
+[[lessons.quiz]]
+prompt = "Which deep-learning model scores missense variant pathogenicity?"
+explanation = "AlphaMissense predicts pathogenicity of missense substitutions."
+options = [
+  { text = "AlphaMissense", correct = true },
+  { text = "MACS2" },
+  { text = "BWA-MEM" },
+  { text = "SPAdes" },
+]

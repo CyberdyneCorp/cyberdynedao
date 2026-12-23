@@ -1,0 +1,314 @@
+title = "Physics for Life Sciences — Advanced"
+description = "State-of-the-art biophysics: light-matter interaction and fluorescence, spectroscopy and single-molecule methods, structure determination from cryo-EM to AlphaFold, the statistical physics of macromolecules, and molecular-dynamics and AI-driven computational biophysics."
+level = "Advanced"
+
+[[lessons]]
+title = "Light and matter: optics for the life sciences"
+type = "text"
+duration = "13 min"
+body = "00-light-and-matter-optics-for-the-life-sciences.md"
+
+[[lessons]]
+title = "Quiz: Light and matter: optics for the life sciences"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Beer-Lambert law relates absorbance to concentration as:"
+explanation = "Absorbance is proportional to molar absorptivity, concentration and path length."
+options = [
+  { text = "A = epsilon * c * l", correct = true },
+  { text = "A = c / l" },
+  { text = "A = epsilon / c" },
+  { text = "A is independent of concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "The diffraction (Abbe) limit of conventional light microscopy is about:"
+explanation = "d ~ lambda/(2*NA) is roughly 200 nm, the wall super-resolution methods break."
+options = [
+  { text = "200 nm for visible light", correct = true },
+  { text = "2 nm" },
+  { text = "2 micrometers" },
+  { text = "2 mm" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is absorbance, rather than transmittance, the convenient linear quantity?"
+explanation = "I/I0 decays exponentially with concentration, so its log (absorbance) is linear."
+options = [
+  { text = "Transmittance falls exponentially; absorbance is its logarithm and is linear in c", correct = true },
+  { text = "Transmittance is always zero" },
+  { text = "Absorbance does not depend on concentration" },
+  { text = "Transmittance is linear and absorbance is not" },
+]
+
+[[lessons]]
+title = "Fluorescence, FRET and spectroscopy"
+type = "text"
+duration = "13 min"
+body = "02-fluorescence-fret-and-spectroscopy.md"
+
+[[lessons]]
+title = "Quiz: Fluorescence, FRET and spectroscopy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Stokes shift in fluorescence refers to:"
+explanation = "Vibrational energy loss in the excited state shifts emission to longer wavelengths."
+options = [
+  { text = "Emission at a longer wavelength than absorption", correct = true },
+  { text = "Emission at a shorter wavelength" },
+  { text = "Identical absorption and emission wavelengths" },
+  { text = "The absence of any emission" },
+]
+
+[[lessons.quiz]]
+prompt = "FRET efficiency depends on donor-acceptor distance as:"
+explanation = "The sixth-power dependence makes FRET a sensitive nanometre ruler."
+options = [
+  { text = "1/(1 + (r/R0)^6)", correct = true },
+  { text = "1/(1 + r/R0)" },
+  { text = "Linear in r" },
+  { text = "Independent of r" },
+]
+
+[[lessons.quiz]]
+prompt = "FRET is most sensitive as a molecular ruler over distances around:"
+explanation = "FRET reports best near the Forster radius R0, typically a few nanometres."
+options = [
+  { text = "2-8 nm (near R0 ~ 5 nm)", correct = true },
+  { text = "2-8 micrometers" },
+  { text = "2-8 mm" },
+  { text = "0.01-0.1 nm" },
+]
+
+[[lessons]]
+title = "Single-molecule biophysics and force spectroscopy"
+type = "text"
+duration = "13 min"
+body = "04-single-molecule-biophysics-and-force-spectroscopy.md"
+
+[[lessons]]
+title = "Quiz: Single-molecule biophysics and force spectroscopy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Optical tweezers and AFM apply forces on single molecules in the range of:"
+explanation = "Single-molecule force tools operate at piconewton forces and nanometre displacements."
+options = [
+  { text = "Piconewtons", correct = true },
+  { text = "Newtons" },
+  { text = "Kilonewtons" },
+  { text = "Megajoules" },
+]
+
+[[lessons.quiz]]
+prompt = "In Bell's model, an applied force F changes the unfolding off-rate by:"
+explanation = "k(F) = k0 * exp(F*x-dagger/kB*T): force lowers the barrier, raising the off-rate."
+options = [
+  { text = "Increasing it exponentially with force", correct = true },
+  { text = "Decreasing it exponentially" },
+  { text = "Leaving it unchanged" },
+  { text = "Making it independent of temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "What advantage do single-molecule methods have over bulk measurements?"
+explanation = "Bulk reports ensemble averages; single-molecule reveals heterogeneity and dynamics."
+options = [
+  { text = "They reveal rare states and stochastic dynamics hidden in averages", correct = true },
+  { text = "They are always cheaper" },
+  { text = "They require no instrumentation" },
+  { text = "They eliminate thermal noise" },
+]
+
+[[lessons]]
+title = "Structure determination: X-ray, NMR and cryo-EM"
+type = "text"
+duration = "13 min"
+body = "06-structure-determination-x-ray-nmr-and-cryo-em.md"
+
+[[lessons]]
+title = "Quiz: Structure determination: X-ray, NMR and cryo-EM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The 'phase problem' is characteristic of which technique?"
+explanation = "Diffraction gives amplitudes but not phases, solved by molecular replacement or anomalous scattering."
+options = [
+  { text = "X-ray crystallography", correct = true },
+  { text = "Solution NMR" },
+  { text = "Mass spectrometry" },
+  { text = "Light microscopy" },
+]
+
+[[lessons.quiz]]
+prompt = "Cryo-EM resolution improves with the number N of averaged particles roughly as:"
+explanation = "Averaging noisy single-particle images raises SNR as sqrt(N)."
+options = [
+  { text = "SNR proportional to sqrt(N)", correct = true },
+  { text = "SNR proportional to N^2" },
+  { text = "SNR independent of N" },
+  { text = "SNR proportional to 1/N" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method uniquely reports protein dynamics in solution but is limited to smaller proteins?"
+explanation = "Solution NMR captures dynamics but is size-limited compared with crystallography and cryo-EM."
+options = [
+  { text = "NMR spectroscopy", correct = true },
+  { text = "X-ray crystallography" },
+  { text = "Cryo-EM" },
+  { text = "Electron tomography" },
+]
+
+[[lessons]]
+title = "Statistical physics of macromolecules"
+type = "text"
+duration = "13 min"
+body = "08-statistical-physics-of-macromolecules.md"
+
+[[lessons]]
+title = "Quiz: Statistical physics of macromolecules"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An ideal (random-coil) polymer chain has its size scale with N segments as:"
+explanation = "An ideal chain has exponent nu = 1/2; a self-avoiding chain ~ 3/5."
+options = [
+  { text = "R ~ b * N^(1/2)", correct = true },
+  { text = "R ~ b * N" },
+  { text = "R ~ b * N^2" },
+  { text = "R independent of N" },
+]
+
+[[lessons.quiz]]
+prompt = "Levinthal's paradox is resolved by:"
+explanation = "A biased, funnel-shaped landscape guides the chain to the native state quickly."
+options = [
+  { text = "A funnelled free-energy landscape that channels folding", correct = true },
+  { text = "Folding being instantaneous and barrier-free" },
+  { text = "Proteins never folding" },
+  { text = "An exhaustive random search of all conformations" },
+]
+
+[[lessons.quiz]]
+prompt = "Cooperative two-state folding appears as which kind of transition?"
+explanation = "Aggregating many small interactions makes folding nearly all-or-none."
+options = [
+  { text = "A sharp sigmoidal switch with temperature or denaturant", correct = true },
+  { text = "A perfectly linear ramp" },
+  { text = "No transition at all" },
+  { text = "A discontinuous jump to zero" },
+]
+
+[[lessons]]
+title = "Computational and AI biophysics"
+type = "text"
+duration = "13 min"
+body = "10-computational-and-ai-biophysics.md"
+
+[[lessons]]
+title = "Quiz: Computational and AI biophysics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Molecular dynamics simulations integrate which equations with femtosecond timesteps?"
+explanation = "Classical MD integrates Newton's equations using force fields like AMBER or CHARMM."
+options = [
+  { text = "Newton's equations of motion under a force field", correct = true },
+  { text = "Maxwell's equations" },
+  { text = "The Schrodinger equation for every electron" },
+  { text = "The Navier-Stokes equations" },
+]
+
+[[lessons.quiz]]
+prompt = "AlphaFold2 is notable for:"
+explanation = "AlphaFold2 solved a decades-old grand challenge in structure prediction."
+options = [
+  { text = "Predicting protein structure from sequence at near-experimental accuracy", correct = true },
+  { text = "Sequencing genomes faster" },
+  { text = "Replacing all wet-lab experiments" },
+  { text = "Measuring membrane potentials" },
+]
+
+[[lessons.quiz]]
+prompt = "Machine-learned interatomic potentials aim to:"
+explanation = "ML potentials trained on quantum data give accurate forces at far lower cost."
+options = [
+  { text = "Approach quantum accuracy at classical computational cost", correct = true },
+  { text = "Eliminate the need for any force field concept" },
+  { text = "Replace experimental crystallography" },
+  { text = "Slow down simulations for accuracy" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The Beer-Lambert law makes which quantity linear in concentration?"
+explanation = "A = epsilon*c*l; transmittance itself decays exponentially."
+options = [
+  { text = "Absorbance", correct = true },
+  { text = "Transmittance" },
+  { text = "Reflected intensity" },
+  { text = "Wavelength" },
+]
+
+[[lessons.quiz]]
+prompt = "FRET works as a molecular ruler because efficiency varies with distance as:"
+explanation = "The steep sixth-power law gives nanometre sensitivity near R0."
+options = [
+  { text = "1/(1 + (r/R0)^6)", correct = true },
+  { text = "Linearly in r" },
+  { text = "As 1/r^2" },
+  { text = "Independently of r" },
+]
+
+[[lessons.quiz]]
+prompt = "Bell's model predicts that mechanical force on a molecule:"
+explanation = "k(F) = k0 exp(F*x-dagger/kB*T)."
+options = [
+  { text = "Exponentially accelerates unfolding by lowering the barrier", correct = true },
+  { text = "Has no effect on kinetics" },
+  { text = "Always stabilizes the folded state" },
+  { text = "Only matters at zero temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Cryo-EM achieves near-atomic resolution largely by:"
+explanation = "Direct detectors plus particle averaging drove the resolution revolution."
+options = [
+  { text = "Averaging many noisy single-particle images (SNR ~ sqrt(N))", correct = true },
+  { text = "Growing perfect crystals" },
+  { text = "Using radio waves" },
+  { text = "Measuring NMR chemical shifts" },
+]
+
+[[lessons.quiz]]
+prompt = "Levinthal's paradox is resolved by recognizing that the folding landscape is:"
+explanation = "A funnel channels the chain downhill quickly to the native minimum."
+options = [
+  { text = "Funnelled toward the native state", correct = true },
+  { text = "Perfectly flat" },
+  { text = "Infinitely high everywhere" },
+  { text = "Searched exhaustively at random" },
+]
+
+[[lessons.quiz]]
+prompt = "Which AI advance solved the protein structure prediction grand challenge?"
+explanation = "Deep-learning models predict structure from sequence at near-experimental accuracy."
+options = [
+  { text = "AlphaFold2 / AlphaFold3", correct = true },
+  { text = "Classical molecular dynamics alone" },
+  { text = "X-ray crystallography software" },
+  { text = "Faster DNA sequencers" },
+]

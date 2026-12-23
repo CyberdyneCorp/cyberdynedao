@@ -1,0 +1,314 @@
+title = "General & Inorganic Chemistry — Basics"
+description = "The foundations of chemistry: atomic structure and the quantum model, the periodic table and periodic trends, the major types of chemical bonding, the mole concept and stoichiometry, balancing reactions and the states of matter. Built for first-year university students with interactive plots, Mermaid classifications and worked numerical examples."
+level = "Beginner"
+
+[[lessons]]
+title = "Atoms and the quantum model"
+type = "text"
+duration = "12 min"
+body = "00-atoms-and-the-quantum-model.md"
+
+[[lessons]]
+title = "Quiz: Atoms and the quantum model"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the atomic number Z define?"
+explanation = "Z is the proton count; it uniquely identifies the element."
+options = [
+  { text = "The number of protons, which identifies the element", correct = true },
+  { text = "The number of neutrons" },
+  { text = "The total number of electron shells" },
+  { text = "The mass of the atom in grams" },
+]
+
+[[lessons.quiz]]
+prompt = "Two atoms of the same element with different neutron counts are called what?"
+explanation = "Isotopes share Z but differ in neutron number, hence mass number A."
+options = [
+  { text = "Ions" },
+  { text = "Isotopes", correct = true },
+  { text = "Isomers" },
+  { text = "Allotropes" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the Pauli exclusion principle, one orbital holds at most how many electrons?"
+explanation = "An orbital holds two electrons with opposite spin quantum numbers."
+options = [
+  { text = "One" },
+  { text = "Two, with opposite spins", correct = true },
+  { text = "Three" },
+  { text = "Eight" },
+]
+
+[[lessons]]
+title = "The periodic table and trends"
+type = "text"
+duration = "12 min"
+body = "02-the-periodic-table-and-trends.md"
+
+[[lessons]]
+title = "Quiz: The periodic table and trends"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does atomic radius change across a period (left to right)?"
+explanation = "Rising effective nuclear charge across a period contracts the radius."
+options = [
+  { text = "It decreases as nuclear charge pulls electrons in", correct = true },
+  { text = "It increases" },
+  { text = "It stays constant" },
+  { text = "It first increases then disappears" },
+]
+
+[[lessons.quiz]]
+prompt = "Which element has the highest electronegativity on the Pauling scale?"
+explanation = "Fluorine is the most electronegative element at about 3.98."
+options = [
+  { text = "Oxygen" },
+  { text = "Chlorine" },
+  { text = "Fluorine", correct = true },
+  { text = "Francium" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are noble gases chemically inert?"
+explanation = "Full valence shells give noble gases little tendency to react."
+options = [
+  { text = "They have very large atomic radii" },
+  { text = "They have full valence shells, a stable configuration", correct = true },
+  { text = "They have the highest ionisation energy possible" },
+  { text = "They are all radioactive" },
+]
+
+[[lessons]]
+title = "Chemical bonding basics"
+type = "text"
+duration = "13 min"
+body = "04-chemical-bonding-basics.md"
+
+[[lessons]]
+title = "Quiz: Chemical bonding basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A large electronegativity difference between two atoms tends to produce which bond?"
+explanation = "A large difference favours electron transfer and an ionic bond."
+options = [
+  { text = "Nonpolar covalent" },
+  { text = "Ionic", correct = true },
+  { text = "Metallic" },
+  { text = "Hydrogen bond" },
+]
+
+[[lessons.quiz]]
+prompt = "VSEPR theory predicts the geometry of a molecule with four electron domains as what?"
+explanation = "Four domains spread to a tetrahedron at about 109.5 degrees."
+options = [
+  { text = "Linear" },
+  { text = "Trigonal planar" },
+  { text = "Tetrahedral, about 109.5 degrees", correct = true },
+  { text = "Octahedral" },
+]
+
+[[lessons.quiz]]
+prompt = "As bond order increases from single to triple, the bond becomes what?"
+explanation = "Higher bond order means shorter, stronger bonds."
+options = [
+  { text = "Longer and weaker" },
+  { text = "Shorter and stronger", correct = true },
+  { text = "Longer and stronger" },
+  { text = "Unchanged in length and strength" },
+]
+
+[[lessons]]
+title = "The mole and stoichiometry"
+type = "text"
+duration = "12 min"
+body = "06-the-mole-and-stoichiometry.md"
+
+[[lessons]]
+title = "Quiz: The mole and stoichiometry"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many particles are in one mole?"
+explanation = "Avogadro's number is 6.022 x 10^23 per mole."
+options = [
+  { text = "About 6.022 x 10^23", correct = true },
+  { text = "About 3.14 x 10^10" },
+  { text = "Exactly 1000" },
+  { text = "About 9.81 x 10^5" },
+]
+
+[[lessons.quiz]]
+prompt = "In N2 + 3 H2 -> 2 NH3, how many moles of H2 react per mole of N2?"
+explanation = "The balanced ratio requires 3 moles of H2 per mole of N2."
+options = [
+  { text = "One" },
+  { text = "Two" },
+  { text = "Three", correct = true },
+  { text = "Six" },
+]
+
+[[lessons.quiz]]
+prompt = "The limiting reagent in a reaction is the one that does what?"
+explanation = "The limiting reagent is consumed first and limits how much product forms."
+options = [
+  { text = "Is present in the largest amount" },
+  { text = "Runs out first and caps the product yield", correct = true },
+  { text = "Acts as a catalyst" },
+  { text = "Has the highest molar mass" },
+]
+
+[[lessons]]
+title = "Reactions and balancing equations"
+type = "text"
+duration = "11 min"
+body = "08-reactions-and-balancing-equations.md"
+
+[[lessons]]
+title = "Quiz: Reactions and balancing equations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When balancing an equation you may adjust which of the following?"
+explanation = "Only coefficients are changed; changing subscripts would change the substances."
+options = [
+  { text = "Coefficients in front of formulas", correct = true },
+  { text = "Subscripts within formulas" },
+  { text = "The identity of the elements" },
+  { text = "The atomic masses" },
+]
+
+[[lessons.quiz]]
+prompt = "In a redox reaction, oxidation is defined as what?"
+explanation = "Oxidation is loss of electrons (LEO), reduction is gain (GER)."
+options = [
+  { text = "Gain of electrons" },
+  { text = "Loss of electrons", correct = true },
+  { text = "Loss of protons" },
+  { text = "Gain of neutrons" },
+]
+
+[[lessons.quiz]]
+prompt = "Balancing equations is required by which conservation law?"
+explanation = "Equal atoms on both sides reflect conservation of mass."
+options = [
+  { text = "Conservation of momentum" },
+  { text = "Conservation of mass", correct = true },
+  { text = "Conservation of charge only" },
+  { text = "Conservation of volume" },
+]
+
+[[lessons]]
+title = "States of matter and gas laws"
+type = "text"
+duration = "12 min"
+body = "10-states-of-matter-and-gas-laws.md"
+
+[[lessons]]
+title = "Quiz: States of matter and gas laws"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The ideal gas law is written as which expression?"
+explanation = "PV = nRT relates pressure, volume, moles and absolute temperature."
+options = [
+  { text = "PV = nRT", correct = true },
+  { text = "P = mRT" },
+  { text = "PV = nR/T" },
+  { text = "V = PnT" },
+]
+
+[[lessons.quiz]]
+prompt = "Boyle's law states that at fixed temperature and amount, pressure and volume are related how?"
+explanation = "At fixed n and T, P is inversely proportional to V."
+options = [
+  { text = "Directly proportional" },
+  { text = "Inversely proportional", correct = true },
+  { text = "Unrelated" },
+  { text = "Equal in magnitude" },
+]
+
+[[lessons.quiz]]
+prompt = "Which intermolecular force is strongest and explains water's high boiling point?"
+explanation = "Hydrogen bonding between water molecules raises its boiling point."
+options = [
+  { text = "London dispersion only" },
+  { text = "Hydrogen bonding", correct = true },
+  { text = "Ionic bonding between molecules" },
+  { text = "Covalent bonding between molecules" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which quantum number sets the shell and primary energy of an electron?"
+explanation = "n sets the shell and the dominant energy level."
+options = [
+  { text = "The principal quantum number n", correct = true },
+  { text = "The spin quantum number m_s" },
+  { text = "The magnetic quantum number m_l" },
+  { text = "The azimuthal number l alone" },
+]
+
+[[lessons.quiz]]
+prompt = "Ionisation energy generally does what across a period?"
+explanation = "Greater effective nuclear charge across a period raises ionisation energy."
+options = [
+  { text = "Increases", correct = true },
+  { text = "Decreases" },
+  { text = "Stays constant" },
+  { text = "Drops to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Water is a bent molecule with a bond angle near what value?"
+explanation = "Lone-pair repulsion compresses water's angle to about 104.5 degrees."
+options = [
+  { text = "180 degrees" },
+  { text = "120 degrees" },
+  { text = "104.5 degrees", correct = true },
+  { text = "90 degrees" },
+]
+
+[[lessons.quiz]]
+prompt = "Molarity is defined as which ratio?"
+explanation = "Molarity c = n / V in mol per litre."
+options = [
+  { text = "Moles of solute per litre of solution", correct = true },
+  { text = "Grams of solute per litre" },
+  { text = "Moles per kilogram of solvent" },
+  { text = "Litres per mole" },
+]
+
+[[lessons.quiz]]
+prompt = "Percent yield compares which two quantities?"
+explanation = "Percent yield = actual / theoretical times 100 percent."
+options = [
+  { text = "Actual yield to theoretical yield", correct = true },
+  { text = "Theoretical yield to actual yield" },
+  { text = "Reactant mass to product mass" },
+  { text = "Moles to grams" },
+]
+
+[[lessons.quiz]]
+prompt = "Kinetic molecular theory connects temperature most directly to what?"
+explanation = "Absolute temperature is proportional to the average kinetic energy."
+options = [
+  { text = "The average kinetic energy of the particles", correct = true },
+  { text = "The total mass of the gas" },
+  { text = "The colour of the gas" },
+  { text = "The number of moles only" },
+]

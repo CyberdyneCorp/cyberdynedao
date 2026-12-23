@@ -1,0 +1,314 @@
+title = "Physical Chemistry & Thermodynamics — Advanced"
+description = "Quantum chemistry and spectroscopy underlying modern molecular modeling: the Schrödinger equation and particle-in-a-box quantization, the molecular Hamiltonian and Born–Oppenheimer surfaces, electronic structure methods (Hartree–Fock to DFT), statistical thermodynamics from partition functions, molecular spectroscopy, and machine-learning interatomic potentials. State-of-the-art and computational throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "The Schrödinger equation & quantization"
+type = "text"
+duration = "13 min"
+body = "00-the-schr-dinger-equation-quantization.md"
+
+[[lessons]]
+title = "Quiz: The Schrödinger equation & quantization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The time-independent Schrodinger equation is written as:"
+explanation = "It is an eigenvalue equation: the Hamiltonian acting on psi gives E psi."
+options = [
+  { text = "H psi = E psi", correct = true },
+  { text = "H psi = 0" },
+  { text = "E psi = 0" },
+  { text = "H = E psi" },
+]
+
+[[lessons.quiz]]
+prompt = "For a particle in a 1D box, the energy levels scale with quantum number n as:"
+explanation = "E_n is proportional to n^2, so level spacing widens with n."
+options = [
+  { text = "n squared", correct = true },
+  { text = "n" },
+  { text = "1/n" },
+  { text = "the square root of n" },
+]
+
+[[lessons.quiz]]
+prompt = "The physical meaning of the squared wavefunction is:"
+explanation = "|psi|^2 is the probability density."
+options = [
+  { text = "the probability density of finding the particle", correct = true },
+  { text = "the energy of the particle" },
+  { text = "the momentum directly" },
+  { text = "the temperature" },
+]
+
+[[lessons]]
+title = "Molecular Hamiltonian & Born–Oppenheimer"
+type = "text"
+duration = "12 min"
+body = "02-molecular-hamiltonian-born-oppenheimer.md"
+
+[[lessons]]
+title = "Quiz: Molecular Hamiltonian & Born–Oppenheimer"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Born-Oppenheimer approximation is justified because:"
+explanation = "Heavy, slow nuclei can be frozen while solving the electronic problem."
+options = [
+  { text = "nuclei are much heavier and move much slower than electrons", correct = true },
+  { text = "electrons are heavier than nuclei" },
+  { text = "Coulomb forces can be ignored" },
+  { text = "temperature is zero" },
+]
+
+[[lessons.quiz]]
+prompt = "The electronic energy as a function of nuclear coordinates defines:"
+explanation = "E_elec(R) is the potential energy surface (PES)."
+options = [
+  { text = "the potential energy surface", correct = true },
+  { text = "the partition function" },
+  { text = "the entropy" },
+  { text = "the rate constant" },
+]
+
+[[lessons.quiz]]
+prompt = "On a potential energy surface, a transition state is:"
+explanation = "Transition states are first-order saddle points connecting minima."
+options = [
+  { text = "a first-order saddle point", correct = true },
+  { text = "a deep minimum" },
+  { text = "a maximum in every direction" },
+  { text = "any point at high energy" },
+]
+
+[[lessons]]
+title = "Electronic structure: Hartree–Fock to DFT"
+type = "text"
+duration = "13 min"
+body = "04-electronic-structure-hartree-fock-to-dft.md"
+
+[[lessons]]
+title = "Quiz: Electronic structure: Hartree–Fock to DFT"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Hartree-Fock treats electron-electron repulsion as:"
+explanation = "HF uses a mean-field SCF treatment and misses electron correlation."
+options = [
+  { text = "an averaged mean field", correct = true },
+  { text = "exactly, with full correlation" },
+  { text = "zero" },
+  { text = "a random perturbation" },
+]
+
+[[lessons.quiz]]
+prompt = "Density functional theory expresses the energy as a functional of:"
+explanation = "DFT works with the electron density n(r) via Kohn-Sham equations."
+options = [
+  { text = "the electron density", correct = true },
+  { text = "the full many-electron wavefunction" },
+  { text = "the nuclear masses" },
+  { text = "the temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method is often called the gold standard but scales very steeply with size?"
+explanation = "CCSD(T) is highly accurate but scales roughly as N^7."
+options = [
+  { text = "CCSD(T)", correct = true },
+  { text = "Hartree-Fock" },
+  { text = "simple molecular mechanics" },
+  { text = "the particle in a box" },
+]
+
+[[lessons]]
+title = "Statistical thermodynamics & partition functions"
+type = "text"
+duration = "12 min"
+body = "06-statistical-thermodynamics-partition-functions.md"
+
+[[lessons]]
+title = "Quiz: Statistical thermodynamics & partition functions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The partition function counts:"
+explanation = "Q sums g_i exp(-energy/kT) over accessible states."
+options = [
+  { text = "the thermally accessible states weighted by Boltzmann factors", correct = true },
+  { text = "the number of atoms" },
+  { text = "the number of bonds" },
+  { text = "the reaction order" },
+]
+
+[[lessons.quiz]]
+prompt = "Thermodynamic properties such as U, S and A can be derived from:"
+explanation = "Statistical thermodynamics gets all properties from ln Q."
+options = [
+  { text = "the partition function and its temperature derivatives", correct = true },
+  { text = "the equilibrium constant alone" },
+  { text = "the cell potential only" },
+  { text = "the rate law" },
+]
+
+[[lessons.quiz]]
+prompt = "The molecular partition function is typically factored into contributions from:"
+explanation = "q = q_trans q_rot q_vib q_elec."
+options = [
+  { text = "translation, rotation, vibration and electronic states", correct = true },
+  { text = "only translation" },
+  { text = "only electronic states" },
+  { text = "pressure and volume" },
+]
+
+[[lessons]]
+title = "Molecular spectroscopy"
+type = "text"
+duration = "12 min"
+body = "08-molecular-spectroscopy.md"
+
+[[lessons]]
+title = "Quiz: Molecular spectroscopy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The resonance condition for a spectroscopic transition is:"
+explanation = "Absorption or emission occurs when h nu matches dE."
+options = [
+  { text = "the photon energy equals the level spacing, dE = h nu", correct = true },
+  { text = "the photon energy is zero" },
+  { text = "dE = kT" },
+  { text = "dE = -RT ln K" },
+]
+
+[[lessons.quiz]]
+prompt = "Infrared spectroscopy primarily probes:"
+explanation = "IR excites molecular vibrations; UV-Vis probes electronic states."
+options = [
+  { text = "vibrational transitions", correct = true },
+  { text = "nuclear spin transitions" },
+  { text = "rotational transitions only" },
+  { text = "electronic transitions" },
+]
+
+[[lessons.quiz]]
+prompt = "A harmonic-oscillator vibrational transition requires:"
+explanation = "IR-active fundamentals need a changing dipole and obey dv = +/-1."
+options = [
+  { text = "a change in dipole moment, with dv = +/- 1", correct = true },
+  { text = "no change in dipole moment" },
+  { text = "dv = +/- 2 only" },
+  { text = "a magnetic field" },
+]
+
+[[lessons]]
+title = "Machine-learning interatomic potentials"
+type = "text"
+duration = "12 min"
+body = "10-machine-learning-interatomic-potentials.md"
+
+[[lessons]]
+title = "Quiz: Machine-learning interatomic potentials"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Machine-learning interatomic potentials are trained to reproduce:"
+explanation = "MLIPs learn the PES from quantum-computed energies and forces."
+options = [
+  { text = "energies and forces from quantum calculations", correct = true },
+  { text = "experimental spectra only" },
+  { text = "equilibrium constants only" },
+  { text = "random noise" },
+]
+
+[[lessons.quiz]]
+prompt = "The main advantage of an MLIP over direct DFT is:"
+explanation = "MLIPs run orders of magnitude faster while retaining accuracy."
+options = [
+  { text = "near-quantum accuracy at far lower computational cost", correct = true },
+  { text = "it requires no training data" },
+  { text = "it ignores the potential energy surface" },
+  { text = "it is always exact" },
+]
+
+[[lessons.quiz]]
+prompt = "Active learning in an MLIP workflow flags configurations that are:"
+explanation = "Active learning targets uncertain structures to improve the model."
+options = [
+  { text = "high-uncertainty, sending them for new quantum labels", correct = true },
+  { text = "already well predicted" },
+  { text = "at zero temperature" },
+  { text = "chemically identical" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The Schrodinger equation H psi = E psi is an example of:"
+explanation = "psi are eigenfunctions of H with eigenvalues E."
+options = [
+  { text = "an eigenvalue problem", correct = true },
+  { text = "a rate law" },
+  { text = "a thermodynamic state function" },
+  { text = "a spectroscopic selection rule" },
+]
+
+[[lessons.quiz]]
+prompt = "The Born-Oppenheimer approximation produces:"
+explanation = "Freezing nuclei gives E_elec(R), the PES."
+options = [
+  { text = "a potential energy surface for nuclear motion", correct = true },
+  { text = "the partition function directly" },
+  { text = "the Nernst equation" },
+  { text = "the Arrhenius prefactor" },
+]
+
+[[lessons.quiz]]
+prompt = "Which ordering reflects increasing treatment of electron correlation?"
+explanation = "HF lacks correlation; post-HF and DFT recover it, with CCSD(T) most accurate."
+options = [
+  { text = "Hartree-Fock, then DFT or MP2, then CCSD(T)", correct = true },
+  { text = "CCSD(T), then DFT, then Hartree-Fock" },
+  { text = "DFT has no role in correlation" },
+  { text = "all methods are equivalent" },
+]
+
+[[lessons.quiz]]
+prompt = "Statistical thermodynamics connects molecular energy levels to bulk properties via:"
+explanation = "All macroscopic thermodynamics follows from the partition function."
+options = [
+  { text = "the partition function", correct = true },
+  { text = "the equilibrium constant only" },
+  { text = "the rate-determining step" },
+  { text = "the cell potential" },
+]
+
+[[lessons.quiz]]
+prompt = "Microwave, infrared and UV-visible spectroscopy probe, respectively:"
+explanation = "Energy scale increases from rotational to vibrational to electronic."
+options = [
+  { text = "rotational, vibrational and electronic transitions", correct = true },
+  { text = "electronic, rotational and vibrational transitions" },
+  { text = "nuclear spin, vibrational and rotational transitions" },
+  { text = "all probe the same transitions" },
+]
+
+[[lessons.quiz]]
+prompt = "Machine-learning interatomic potentials are valuable because they:"
+explanation = "MLIPs enable large, long simulations at near-quantum accuracy."
+options = [
+  { text = "approximate the quantum PES at greatly reduced cost", correct = true },
+  { text = "eliminate the need for any quantum data" },
+  { text = "replace the Schrodinger equation with thermodynamics" },
+  { text = "only work at zero temperature" },
+]

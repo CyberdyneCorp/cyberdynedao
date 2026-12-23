@@ -1,0 +1,263 @@
+title = "Robotics — Inverse Kinematics & the Jacobian"
+description = "Make the arm go where you want: analytic inverse kinematics (and its multiple solutions), the velocity Jacobian, and singularities & manipulability. Interactive IK animation and manipulability ellipse, with MATLAB and Python (NumPy) code including a Jacobian IK solver."
+level = "Intermediate"
+
+[[lessons]]
+title = "Inverse kinematics: find the joint angles"
+type = "text"
+duration = "14 min"
+body = "00-inverse-kinematics-find-the-joint-angles.md"
+
+[[lessons]]
+title = "Quiz: Inverse kinematics: find the joint angles"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What problem does inverse kinematics (IK) solve for the 2-link arm?"
+explanation = "IK is the direction that finds the joint angles producing a desired hand position (x, y)."
+options = [
+  { text = "Given the joint angles, it computes the hand position" },
+  { text = "Given a desired hand position (x, y), it finds the joint angles that get there", correct = true },
+  { text = "It computes the mass and inertia of each link" },
+  { text = "It plots the workspace boundary of the arm" },
+]
+
+[[lessons.quiz]]
+prompt = "Which mathematical relation gives the closed-form IK solution for the 2-link arm?"
+explanation = "The lesson derives the closed-form IK for the 2-link arm from the law of cosines."
+options = [
+  { text = "The law of cosines", correct = true },
+  { text = "Newton's second law" },
+  { text = "The Pythagorean theorem alone" },
+  { text = "The chain rule" },
+]
+
+[[lessons.quiz]]
+prompt = "In the closed-form solution, how is theta_2 obtained from its cosine?"
+explanation = "The code computes c2 then takes acos(c2) to get theta_2 for the elbow-down pose."
+options = [
+  { text = "Using arccos (acos) of c2", correct = true },
+  { text = "Using atan2 of x and y" },
+  { text = "Using the natural logarithm of c2" },
+  { text = "Using the square root of c2" },
+]
+
+[[lessons]]
+title = "Multiple solutions, reach & singularities"
+type = "text"
+duration = "11 min"
+body = "02-multiple-solutions-reach-singularities.md"
+
+[[lessons]]
+title = "Quiz: Multiple solutions, reach & singularities"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does IK for the 2-link arm typically have two solutions?"
+explanation = "The plus or minus sign on theta_2 from arccos produces the elbow-up and elbow-down poses reaching the same point."
+options = [
+  { text = "Because atan2 always returns two angles" },
+  { text = "Because theta_2 from arccos can be plus or minus, giving elbow-up vs elbow-down", correct = true },
+  { text = "Because the arm has two links of different lengths" },
+  { text = "Because the target can be specified in two coordinate systems" },
+]
+
+[[lessons.quiz]]
+prompt = "How many IK solutions does a typical 6-DOF arm have?"
+explanation = "The lesson states a 6-DOF arm typically has up to 8 IK solutions, from which the controller picks one."
+options = [
+  { text = "Exactly 1" },
+  { text = "Exactly 2" },
+  { text = "Up to 8", correct = true },
+  { text = "Infinitely many always" },
+]
+
+[[lessons.quiz]]
+prompt = "What condition signals that a target point is unreachable?"
+explanation = "If the target is outside the workspace annulus, |cos(theta_2)| > 1 and arccos is undefined, so the point is unreachable."
+options = [
+  { text = "theta_1 equals theta_2" },
+  { text = "The absolute value of cos(theta_2) exceeds 1, so arccos is undefined", correct = true },
+  { text = "The determinant of the Jacobian is positive" },
+  { text = "The target lies exactly on the x-axis" },
+]
+
+[[lessons]]
+title = "Velocity kinematics & the Jacobian"
+type = "text"
+duration = "13 min"
+body = "04-velocity-kinematics-the-jacobian.md"
+
+[[lessons]]
+title = "Quiz: Velocity kinematics & the Jacobian"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Jacobian J(q) map?"
+explanation = "The Jacobian maps joint velocities to end-effector velocity via x-dot = J(q) q-dot."
+options = [
+  { text = "Joint angles to end-effector position" },
+  { text = "Joint velocities to end-effector velocity", correct = true },
+  { text = "End-effector position to joint torques" },
+  { text = "Link masses to joint accelerations" },
+]
+
+[[lessons.quiz]]
+prompt = "What does each column of the Jacobian represent?"
+explanation = "Each column of J is how the tip moves when one joint turns."
+options = [
+  { text = "How the tip moves when one joint turns", correct = true },
+  { text = "The mass of one link" },
+  { text = "The length of one link" },
+  { text = "The angle limit of one joint" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the Jacobian transpose relate end-effector forces to joints?"
+explanation = "The transpose maps end-effector forces to joint torques: tau = J^T F."
+options = [
+  { text = "It maps end-effector forces to joint torques via tau = J^T F", correct = true },
+  { text = "It maps joint torques to link lengths" },
+  { text = "It maps Cartesian position to joint angles" },
+  { text = "It maps joint accelerations to forces" },
+]
+
+[[lessons]]
+title = "Singularities & manipulability"
+type = "text"
+duration = "12 min"
+body = "06-singularities-manipulability.md"
+
+[[lessons]]
+title = "Quiz: Singularities & manipulability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Mathematically, what defines a singularity?"
+explanation = "A singularity is where the Jacobian loses rank and det J = 0."
+options = [
+  { text = "A configuration where the Jacobian loses rank, det J = 0", correct = true },
+  { text = "A configuration where all joint angles are zero" },
+  { text = "A configuration where the arm has maximum reach and full rank" },
+  { text = "A configuration where the manipulability is maximized" },
+]
+
+[[lessons.quiz]]
+prompt = "For the 2-link arm, at which values of theta_2 does a singularity occur?"
+explanation = "For the 2-link arm the singularity happens when theta_2 = 0 or pi, the arm straight or fully folded."
+options = [
+  { text = "theta_2 = 0 or pi (arm straight or fully folded)", correct = true },
+  { text = "theta_2 = pi/2 only" },
+  { text = "theta_2 = pi/4 or 3pi/4" },
+  { text = "Any nonzero theta_2" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the manipulability measure w defined?"
+explanation = "Manipulability is w = sqrt(det(J J^T)), which is the area of the manipulability ellipse."
+options = [
+  { text = "w = sqrt(det(J J^T)), the area of the manipulability ellipse", correct = true },
+  { text = "w = det J only" },
+  { text = "w = the sum of the link lengths" },
+  { text = "w = the trace of the Jacobian" },
+]
+
+[[lessons]]
+title = "Lab: analytic & numerical inverse kinematics"
+type = "code"
+duration = "13 min"
+body = "08-lab-analytic-numerical-inverse-kinematics.md"
+
+[[lessons]]
+title = "Quiz: Lab: analytic & numerical inverse kinematics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how does the analytic IK produce both elbow solutions?"
+explanation = "The lab loops over sign +1 (elbow-down) and -1 (elbow-up) applied to arccos(c2) to get both solutions."
+options = [
+  { text = "By multiplying arccos(c2) by a sign of +1 (elbow-down) or -1 (elbow-up)", correct = true },
+  { text = "By running the loop twice with different link lengths" },
+  { text = "By swapping x and y in the target" },
+  { text = "By increasing the number of iterations" },
+]
+
+[[lessons.quiz]]
+prompt = "What technique does the numerical IK in the lab use to update the guess?"
+explanation = "Numerical IK updates q by adding pinv(J) times the (target - p) position error each iteration."
+options = [
+  { text = "The Jacobian pseudo-inverse applied to the position error", correct = true },
+  { text = "The law of cosines on each iteration" },
+  { text = "Random sampling of joint angles" },
+  { text = "Gradient of the link masses" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lab, what happens if you move the target outside the reach, such as [3, 0]?"
+explanation = "Moving the target outside the reach makes arccos fail, signalling the point is unreachable."
+options = [
+  { text = "arccos fails because the point is unreachable", correct = true },
+  { text = "The arm reaches it with elbow-up only" },
+  { text = "The Jacobian becomes the identity matrix" },
+  { text = "Manipulability becomes infinite" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the core distinction between forward kinematics and inverse kinematics?"
+explanation = "IK finds the joint angles for a desired hand position, the reverse of FK which gives position from angles."
+options = [
+  { text = "FK finds angles from a position; IK finds a position from angles" },
+  { text = "IK finds joint angles for a desired hand position; FK finds the position from angles", correct = true },
+  { text = "Both compute the same thing in different units" },
+  { text = "FK uses the Jacobian; IK never does" },
+]
+
+[[lessons.quiz]]
+prompt = "Which equation correctly relates joint and end-effector velocities?"
+explanation = "The velocity Jacobian gives x-dot = J(q) q-dot, mapping joint velocities to end-effector velocity."
+options = [
+  { text = "x-dot = J(q) q-dot", correct = true },
+  { text = "q-dot = J(q) x-dot" },
+  { text = "tau = J x" },
+  { text = "x = J^T q" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do control schemes try to keep the arm away from singularities?"
+explanation = "At a singularity det J = 0, the arm loses a Cartesian direction and J^-1 blows up, demanding huge joint speeds."
+options = [
+  { text = "Because det J = 0 there, the arm loses a degree of freedom and commanded joint speeds explode", correct = true },
+  { text = "Because the links physically detach at singularities" },
+  { text = "Because the workspace doubles in size there" },
+  { text = "Because the Jacobian becomes the identity there" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a flat, collapsed manipulability ellipse indicate?"
+explanation = "A flat, collapsed ellipse means the arm is near a singularity; a fat round ellipse means it is dexterous."
+options = [
+  { text = "The arm is dexterous in every direction" },
+  { text = "The arm is near a singularity", correct = true },
+  { text = "The arm is at the center of its workspace" },
+  { text = "The Jacobian has full rank and maximal area" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method works as a numerical IK solver for any arm, not just the 2-link closed form?"
+explanation = "Numerical IK via the Jacobian pseudo-inverse generalizes to any arm, unlike the closed-form law of cosines."
+options = [
+  { text = "Iterating with the Jacobian pseudo-inverse on the position error", correct = true },
+  { text = "The law of cosines" },
+  { text = "Taking atan2 of the link lengths" },
+  { text = "Computing det(J J^T) once" },
+]

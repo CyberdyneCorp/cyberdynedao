@@ -1,0 +1,314 @@
+title = "Next-Generation Sequencing Analysis — Basics"
+description = "How modern sequencers turn DNA into data, and how to judge that data. Sequencing chemistries (Illumina, PacBio, Nanopore), the FASTQ format and Phred quality scores, read QC and trimming, coverage and depth, and the difference between short and long reads. Built on real molecular and computational detail with interactive plots and process diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "From DNA to reads: sequencing technologies"
+type = "text"
+duration = "11 min"
+body = "00-from-dna-to-reads-sequencing-technologies.md"
+
+[[lessons]]
+title = "Quiz: From DNA to reads: sequencing technologies"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does Illumina amplify fragments before sequencing?"
+explanation = "Illumina forms clonal clusters on a flow cell, then sequences by synthesis."
+options = [
+  { text = "Clonal cluster generation by bridge amplification", correct = true },
+  { text = "Threading single strands through a protein pore" },
+  { text = "Circularizing and reading a fragment many times" },
+  { text = "Capillary electrophoresis of labeled fragments" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Oxford Nanopore physically measure?"
+explanation = "Nanopore reads disruptions in ionic current to infer the sequence."
+options = [
+  { text = "Ionic current as a strand passes through a pore", correct = true },
+  { text = "Fluorescence of reversible-terminator bases" },
+  { text = "Mass of each released nucleotide" },
+  { text = "Migration distance in a gel" },
+]
+
+[[lessons.quiz]]
+prompt = "Which platform gives long AND highly accurate reads via circular consensus?"
+explanation = "PacBio HiFi reads a circularized fragment repeatedly for high accuracy."
+options = [
+  { text = "PacBio HiFi", correct = true },
+  { text = "Illumina NovaSeq" },
+  { text = "Sanger capillary" },
+  { text = "Early Nanopore R7" },
+]
+
+[[lessons]]
+title = "FASTQ and Phred quality scores"
+type = "text"
+duration = "11 min"
+body = "02-fastq-and-phred-quality-scores.md"
+
+[[lessons]]
+title = "Quiz: FASTQ and Phred quality scores"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many lines describe one read in a FASTQ file?"
+explanation = "FASTQ stores each read as @id, sequence, +, and a quality string."
+options = [
+  { text = "Four: identifier, sequence, separator, quality", correct = true },
+  { text = "Two: identifier and sequence" },
+  { text = "One tab-delimited line" },
+  { text = "Eight fixed columns" },
+]
+
+[[lessons.quiz]]
+prompt = "A Phred Q30 base corresponds to what error probability?"
+explanation = "Q = -10 log10(P), so Q30 means P = 10^-3."
+options = [
+  { text = "1 in 1000", correct = true },
+  { text = "1 in 100" },
+  { text = "1 in 10" },
+  { text = "1 in 30" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Phred+33 encoding mean?"
+explanation = "Each quality character's ASCII value minus 33 gives the Phred score."
+options = [
+  { text = "Subtract 33 from the ASCII value to get Q", correct = true },
+  { text = "Add 33 to the read length" },
+  { text = "Multiply the base count by 33" },
+  { text = "The genome is offset by 33 bp" },
+]
+
+[[lessons]]
+title = "Read quality control"
+type = "text"
+duration = "11 min"
+body = "04-read-quality-control.md"
+
+[[lessons]]
+title = "Quiz: Read quality control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which tool is the standard first-pass QC report for a FASTQ file?"
+explanation = "FastQC summarizes per-base quality, GC, adapters and duplication."
+options = [
+  { text = "FastQC", correct = true },
+  { text = "BWA-MEM" },
+  { text = "GATK HaplotypeCaller" },
+  { text = "samtools sort" },
+]
+
+[[lessons.quiz]]
+prompt = "Where does per-base quality typically fall on an Illumina read?"
+explanation = "Signal decay and phasing degrade quality at the 3' end."
+options = [
+  { text = "Toward the 3' end as cycles accumulate", correct = true },
+  { text = "Only at the very first base" },
+  { text = "Uniformly across all positions" },
+  { text = "It rises along the read" },
+]
+
+[[lessons.quiz]]
+prompt = "What does MultiQC add over FastQC?"
+explanation = "MultiQC merges per-sample reports into a single overview."
+options = [
+  { text = "It aggregates many samples into one combined report", correct = true },
+  { text = "It calls variants from the reads" },
+  { text = "It aligns reads to a reference" },
+  { text = "It synthesizes new DNA" },
+]
+
+[[lessons]]
+title = "Trimming and filtering reads"
+type = "text"
+duration = "10 min"
+body = "06-trimming-and-filtering-reads.md"
+
+[[lessons]]
+title = "Quiz: Trimming and filtering reads"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which is a common read-trimming/adapter-removal tool?"
+explanation = "fastp, Trimmomatic and cutadapt trim adapters and low-quality bases."
+options = [
+  { text = "fastp", correct = true },
+  { text = "samtools" },
+  { text = "bcftools" },
+  { text = "VEP" },
+]
+
+[[lessons.quiz]]
+prompt = "How does sliding-window quality trimming decide where to cut?"
+explanation = "A window is scanned and trimmed once its mean quality falls too low."
+options = [
+  { text = "It cuts when a window's mean Phred drops below a threshold", correct = true },
+  { text = "It removes every other base" },
+  { text = "It trims a fixed 50% of every read" },
+  { text = "It deletes reads with any mismatch" },
+]
+
+[[lessons.quiz]]
+prompt = "Why keep R1 and R2 synchronized when trimming paired-end data?"
+explanation = "Aligners expect matched pairs; lone mates must be handled separately."
+options = [
+  { text = "Dropping one mate leaves an orphan that breaks pairing", correct = true },
+  { text = "Because R2 is always discarded" },
+  { text = "To double the read length" },
+  { text = "Pairing is irrelevant after trimming" },
+]
+
+[[lessons]]
+title = "Coverage and sequencing depth"
+type = "text"
+duration = "11 min"
+body = "08-coverage-and-sequencing-depth.md"
+
+[[lessons]]
+title = "Quiz: Coverage and sequencing depth"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Lander-Waterman formula C = N*L/G give?"
+explanation = "C is mean depth from N reads of length L over a genome of size G."
+options = [
+  { text = "Expected average coverage depth", correct = true },
+  { text = "The number of chromosomes" },
+  { text = "The Phred score of a base" },
+  { text = "The adapter sequence length" },
+]
+
+[[lessons.quiz]]
+prompt = "Under a Poisson model, what is the chance a base gets zero reads?"
+explanation = "P(0 reads) = e^-C, falling fast as depth rises."
+options = [
+  { text = "exp(-C), where C is mean depth", correct = true },
+  { text = "1 - C" },
+  { text = "C squared" },
+  { text = "Always zero above 1x" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does higher depth improve variant calling?"
+explanation = "More overlapping reads give independent evidence per site."
+options = [
+  { text = "Random errors are outvoted by consensus across reads", correct = true },
+  { text = "It lengthens each individual read" },
+  { text = "It removes the need for a reference" },
+  { text = "It changes the genome size" },
+]
+
+[[lessons]]
+title = "Short reads vs long reads"
+type = "text"
+duration = "10 min"
+body = "10-short-reads-vs-long-reads.md"
+
+[[lessons]]
+title = "Quiz: Short reads vs long reads"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For what task are short Illumina reads especially well suited?"
+explanation = "Short reads are cheap and accurate for reference-mappable tasks."
+options = [
+  { text = "Accurate SNV/indel calling and expression counting", correct = true },
+  { text = "Spanning long repeats in one read" },
+  { text = "Reading base modifications directly" },
+  { text = "Resolving large inversions alone" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a key strength of long reads?"
+explanation = "Long reads span repeats, resolve SVs, phase and enable assembly."
+options = [
+  { text = "Spanning repeats and resolving structural variants", correct = true },
+  { text = "Lowest possible cost per gigabase" },
+  { text = "Zero sequencing error" },
+  { text = "Inability to phase haplotypes" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a hybrid sequencing strategy do?"
+explanation = "Long reads provide structure; short reads correct base errors."
+options = [
+  { text = "Uses long reads for scaffold/SVs and short reads to polish accuracy", correct = true },
+  { text = "Uses only Sanger sequencing" },
+  { text = "Avoids alignment entirely" },
+  { text = "Sequences without any library prep" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which chemistry describes Illumina sequencing?"
+explanation = "Illumina images one reversible-terminator base per cycle."
+options = [
+  { text = "Sequencing-by-synthesis with reversible terminators", correct = true },
+  { text = "Ionic current through a nanopore" },
+  { text = "Chain termination with ddNTPs" },
+  { text = "Mass spectrometry of nucleotides" },
+]
+
+[[lessons.quiz]]
+prompt = "A Phred score of 20 means the error probability is:"
+explanation = "Q20 -> P = 10^-2 = 0.01."
+options = [
+  { text = "1 in 100", correct = true },
+  { text = "1 in 1000" },
+  { text = "1 in 10" },
+  { text = "1 in 20" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main purpose of read QC with FastQC/MultiQC?"
+explanation = "QC inspects quality, adapters, GC and duplication up front."
+options = [
+  { text = "Assess read quality before downstream analysis", correct = true },
+  { text = "Call variants directly" },
+  { text = "Assemble the genome" },
+  { text = "Annotate gene function" },
+]
+
+[[lessons.quiz]]
+prompt = "Coverage (depth) at a position is:"
+explanation = "Depth is how many reads cover a given base."
+options = [
+  { text = "The number of reads overlapping that position", correct = true },
+  { text = "The length of a single read" },
+  { text = "The GC content of the genome" },
+  { text = "The number of chromosomes" },
+]
+
+[[lessons.quiz]]
+prompt = "Which platform best resolves large structural variants and repeats?"
+explanation = "Long reads can span breakpoints and repeats that short reads cannot."
+options = [
+  { text = "Long-read (PacBio / Nanopore)", correct = true },
+  { text = "Short-read Illumina alone" },
+  { text = "Sanger capillary" },
+  { text = "None can detect SVs" },
+]
+
+[[lessons.quiz]]
+prompt = "Why trim reads before alignment?"
+explanation = "Trimming cleans contaminating adapters and poor 3' bases."
+options = [
+  { text = "Remove adapters and low-quality bases that hurt mapping", correct = true },
+  { text = "To increase the genome size" },
+  { text = "To convert FASTQ into BAM" },
+  { text = "To add new sequence to reads" },
+]

@@ -1,0 +1,314 @@
+title = "Hydraulics & Pneumatics — Advanced"
+description = "Applied and state-of-the-art fluid power: proportional and servo valves, dynamic modelling of the valve-cylinder-load system, closed-loop position and force control, energy-efficient architectures (load sensing, digital hydraulics), accumulators and transient analysis, and simulation, model-based design and ML/optimisation. Plots, code and workflows."
+level = "Advanced"
+
+[[lessons]]
+title = "Proportional and servo valves"
+type = "text"
+duration = "14 min"
+body = "00-proportional-and-servo-valves.md"
+
+[[lessons]]
+title = "Quiz: Proportional and servo valves"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Compared with a proportional valve, a servo valve typically has:"
+explanation = "Servo valves use a pilot stage for near-zero lap and high bandwidth, at the cost of leakage."
+options = [
+  { text = "near-zero deadband and higher bandwidth", correct = true },
+  { text = "a larger overlap and deadband" },
+  { text = "no electrical command" },
+  { text = "lower precision" },
+]
+
+[[lessons.quiz]]
+prompt = "A servo valve's spool-to-command dynamics are commonly modelled as:"
+explanation = "x_v/u = wn^2 / (s^2 + 2 zeta wn s + wn^2)."
+options = [
+  { text = "a second-order system with natural frequency and damping", correct = true },
+  { text = "a pure time delay only" },
+  { text = "a constant gain" },
+  { text = "a first-order integrator" },
+]
+
+[[lessons.quiz]]
+prompt = "Rated flow of a valve at a different pressure drop scales with:"
+explanation = "Q = Q_R sqrt(dp/dp_R), the orifice law."
+options = [
+  { text = "the square root of the drop ratio", correct = true },
+  { text = "the drop ratio directly" },
+  { text = "the square of the drop ratio" },
+  { text = "the inverse of the drop ratio" },
+]
+
+[[lessons]]
+title = "Dynamic modelling of the valve-cylinder-load system"
+type = "text"
+duration = "15 min"
+body = "02-dynamic-modelling-of-the-valve-cylinder-load-system.md"
+
+[[lessons]]
+title = "Quiz: Dynamic modelling of the valve-cylinder-load system"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The hydraulic natural frequency omega_h increases when:"
+explanation = "omega_h = sqrt(4 beta A^2 / (Vt m)): higher beta and A raise it; larger Vt and m lower it."
+options = [
+  { text = "oil bulk modulus or piston area increases", correct = true },
+  { text = "trapped volume or load mass increases" },
+  { text = "hose compliance increases" },
+  { text = "entrained air increases" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the hydraulic natural frequency the key dynamic limit of a servo axis?"
+explanation = "Loop gain must stay below omega_h to avoid exciting the oil-column resonance."
+options = [
+  { text = "it caps the achievable closed-loop bandwidth", correct = true },
+  { text = "it sets the steady-state force" },
+  { text = "it determines the reservoir size" },
+  { text = "it fixes the pump displacement" },
+]
+
+[[lessons.quiz]]
+prompt = "Entrained air or compliant hoses harm performance because they:"
+explanation = "They soften the oil column, dropping beta and the resonance frequency."
+options = [
+  { text = "lower the effective bulk modulus and omega_h", correct = true },
+  { text = "raise the bulk modulus" },
+  { text = "increase the piston area" },
+  { text = "remove the load mass" },
+]
+
+[[lessons]]
+title = "Closed-loop position and force control"
+type = "text"
+duration = "14 min"
+body = "04-closed-loop-position-and-force-control.md"
+
+[[lessons]]
+title = "Quiz: Closed-loop position and force control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a position servo, raising the loop gain Kv tends to:"
+explanation = "Higher Kv is faster but more oscillatory as it approaches omega_h."
+options = [
+  { text = "increase bandwidth but reduce damping", correct = true },
+  { text = "increase both bandwidth and damping" },
+  { text = "reduce both bandwidth and steady error" },
+  { text = "have no effect on response" },
+]
+
+[[lessons.quiz]]
+prompt = "Velocity/acceleration feedforward is added mainly to:"
+explanation = "Feedforward cuts tracking lag without raising feedback gain."
+options = [
+  { text = "reduce following error during motion", correct = true },
+  { text = "increase the deadband" },
+  { text = "lower the bulk modulus" },
+  { text = "disable the relief valve" },
+]
+
+[[lessons.quiz]]
+prompt = "For contact tasks, the appropriate control strategy is often:"
+explanation = "Contact tasks regulate force or impedance rather than position alone."
+options = [
+  { text = "force or impedance / hybrid position-force control", correct = true },
+  { text = "pure open-loop position" },
+  { text = "constant pump speed only" },
+  { text = "relief-valve cracking control" },
+]
+
+[[lessons]]
+title = "Energy-efficient hydraulics: load sensing and digital"
+type = "text"
+duration = "14 min"
+body = "06-energy-efficient-hydraulics-load-sensing-and-digital.md"
+
+[[lessons]]
+title = "Quiz: Energy-efficient hydraulics: load sensing and digital"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A load-sensing pump delivers a pressure equal to:"
+explanation = "LS holds p_load + delta_p_margin, so output tracks demand."
+options = [
+  { text = "the highest load pressure plus a small margin", correct = true },
+  { text = "the maximum relief setting at all times" },
+  { text = "atmospheric pressure" },
+  { text = "zero until the actuator stalls" },
+]
+
+[[lessons.quiz]]
+prompt = "Digital hydraulics achieves near-proportional control by:"
+explanation = "Parallel on/off valves switched digitally approximate proportional flow with binary efficiency."
+options = [
+  { text = "switching banks of fast on/off valves in PWM/PCM patterns", correct = true },
+  { text = "using a single throttling orifice" },
+  { text = "varying the oil temperature" },
+  { text = "changing the reservoir level" },
+]
+
+[[lessons.quiz]]
+prompt = "The efficiency advantage of load sensing is largest at:"
+explanation = "Fixed systems waste most at partial load; LS tracks demand there."
+options = [
+  { text = "partial load, where throttling waste is worst", correct = true },
+  { text = "full load only" },
+  { text = "zero flow" },
+  { text = "the relief setting" },
+]
+
+[[lessons]]
+title = "Accumulators and transient analysis"
+type = "text"
+duration = "13 min"
+body = "08-accumulators-and-transient-analysis.md"
+
+[[lessons]]
+title = "Quiz: Accumulators and transient analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The gas side of an accumulator follows:"
+explanation = "Gas behaviour is polytropic, n from ~1 (slow) to 1.4 (fast)."
+options = [
+  { text = "a polytropic law p V^n = const", correct = true },
+  { text = "a linear pressure-volume relation" },
+  { text = "Pascal's law" },
+  { text = "the orifice equation" },
+]
+
+[[lessons.quiz]]
+prompt = "The Joukowsky pressure surge from sudden valve closure is:"
+explanation = "dp = rho a dv, with a = sqrt(beta/rho)."
+options = [
+  { text = "rho times wave speed times velocity change", correct = true },
+  { text = "rho times velocity squared" },
+  { text = "bulk modulus times area" },
+  { text = "flow divided by area" },
+]
+
+[[lessons.quiz]]
+prompt = "Water-hammer surges are severe in hydraulics mainly because oil is:"
+explanation = "Low compressibility gives a wave speed of ~1200-1400 m/s, so abrupt stops spike pressure."
+options = [
+  { text = "nearly incompressible with a high wave speed", correct = true },
+  { text = "highly compressible like air" },
+  { text = "very low density" },
+  { text = "a perfect insulator" },
+]
+
+[[lessons]]
+title = "Simulation, model-based design and optimisation"
+type = "text"
+duration = "15 min"
+body = "10-simulation-model-based-design-and-optimisation.md"
+
+[[lessons]]
+title = "Quiz: Simulation, model-based design and optimisation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "System simulators such as Simscape Fluids or Amesim solve:"
+explanation = "They integrate the coupled component DAEs, capturing compressibility and dynamics."
+options = [
+  { text = "the coupled stiff ODE/DAE for pressures and flows", correct = true },
+  { text = "only steady-state algebraic balances" },
+  { text = "electrical circuits exclusively" },
+  { text = "structural finite-element meshes" },
+]
+
+[[lessons.quiz]]
+prompt = "Which optimisation method suits a black-box fluid-power simulator?"
+explanation = "Gradient-free GA/BO methods handle non-differentiable simulator objectives."
+options = [
+  { text = "genetic algorithms or Bayesian optimisation", correct = true },
+  { text = "hand tuning only" },
+  { text = "closed-form linear least squares" },
+  { text = "Gaussian elimination" },
+]
+
+[[lessons.quiz]]
+prompt = "Validating a system model before building hardware lets engineers:"
+explanation = "Model-based design exposes problems before metal is cut."
+options = [
+  { text = "catch cavitation, instability and sizing errors early", correct = true },
+  { text = "eliminate the need for any testing" },
+  { text = "remove the relief valve" },
+  { text = "ignore compressibility" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The main difference between a servo and a proportional valve is:"
+explanation = "Servo valves use a torque-motor pilot for precise, fast, low-lap control."
+options = [
+  { text = "the servo's pilot stage gives near-zero deadband and higher bandwidth", correct = true },
+  { text = "the servo has no electrical input" },
+  { text = "the proportional valve has higher bandwidth" },
+  { text = "the servo cannot meter flow" },
+]
+
+[[lessons.quiz]]
+prompt = "The hydraulic natural frequency is given by:"
+explanation = "omega_h = sqrt(4 beta A^2 / (Vt m)) sets the bandwidth limit."
+options = [
+  { text = "sqrt(4 beta A^2 / (Vt m))", correct = true },
+  { text = "sqrt(Vt m / (4 beta A^2))" },
+  { text = "beta A / (Vt m)" },
+  { text = "4 beta / (A Vt)" },
+]
+
+[[lessons.quiz]]
+prompt = "Raising the position-loop gain Kv generally makes the response:"
+explanation = "Higher Kv increases bandwidth toward omega_h, reducing damping."
+options = [
+  { text = "faster but less damped", correct = true },
+  { text = "slower and more damped" },
+  { text = "unchanged" },
+  { text = "perfectly critically damped" },
+]
+
+[[lessons.quiz]]
+prompt = "A load-sensing system saves energy by:"
+explanation = "LS matches pump output to demand, cutting throttling loss."
+options = [
+  { text = "supplying only the load pressure plus a small margin", correct = true },
+  { text = "running the pump at full pressure always" },
+  { text = "throttling all surplus flow to tank" },
+  { text = "increasing the relief setting" },
+]
+
+[[lessons.quiz]]
+prompt = "The Joukowsky surge from abrupt valve closure equals:"
+explanation = "dp = rho a dv, the pressure wave from stopping flow."
+options = [
+  { text = "rho a dv", correct = true },
+  { text = "rho dv^2" },
+  { text = "beta / a" },
+  { text = "a / dv" },
+]
+
+[[lessons.quiz]]
+prompt = "Model-based design with system simulators is valuable because it:"
+explanation = "Simulation captures coupled dynamics and supports optimisation pre-build."
+options = [
+  { text = "predicts dynamics and faults before hardware is built", correct = true },
+  { text = "replaces all physical components" },
+  { text = "eliminates the need for sensors" },
+  { text = "guarantees zero pressure loss" },
+]

@@ -1,0 +1,467 @@
+title = "Remote Sensing Analysis"
+description = "Turn satellite imagery into information: spectral bands and band math, vegetation, water and burn indices (NDVI, NDWI, NBR, SAVI, EVI), unsupervised and supervised image classification, change detection, and hands-on raster processing with GDAL and rasterio - grounded in Sentinel-2 and Landsat data with a formula, a code example and a diagram in every lesson."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a multispectral satellite image, fundamentally?"
+explanation = "Each pixel stores how much light the surface reflected in each band; analysis turns those numbers into information."
+options = [
+  { text = "A single ordinary color photograph" },
+  { text = "A stack of per-pixel reflectance measurements across several wavelength bands", correct = true },
+  { text = "A vector map of roads and buildings" },
+  { text = "A text file of coordinates" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two open sensors are the running examples in this course?"
+explanation = "Sentinel-2 (10-20 m) and Landsat 8/9 (30 m) are the workhorses of open optical imagery."
+options = [
+  { text = "Only webcams and drones" },
+  { text = "Sentinel-2 and Landsat 8/9", correct = true },
+  { text = "GPS and GLONASS" },
+  { text = "Radar altimeters only" },
+]
+
+[[lessons]]
+title = "Spectral bands and band math"
+type = "text"
+duration = "10 min"
+body = "02-spectral-bands-and-band-math.md"
+
+[[lessons]]
+title = "Quiz: Spectral bands and band math"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a 'spectral signature'?"
+explanation = "Each material reflects differently per wavelength; sampling that pattern into bands is what a multispectral sensor does."
+options = [
+  { text = "The name of the satellite that took the image" },
+  { text = "The pattern of how a surface reflects light across different wavelengths", correct = true },
+  { text = "A digital watermark in the file" },
+  { text = "The compression format of the raster" },
+]
+
+[[lessons.quiz]]
+prompt = "Why convert Digital Numbers (DN) to surface reflectance before applying index formulas?"
+explanation = "reflectance = DN * scale + offset gives a physical value; raw DN differs by scene and is not directly comparable."
+options = [
+  { text = "To make the file smaller" },
+  { text = "To get a physical 0 to 1 quantity that is comparable across images and valid for the formulas", correct = true },
+  { text = "Because DN cannot be stored on disk" },
+  { text = "It is only needed for radar data" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are indices written as ratios or normalized differences rather than raw band differences?"
+explanation = "Normalizing by the sum removes common brightness factors, so the index reflects surface type rather than lighting."
+options = [
+  { text = "Ratios look nicer on a chart" },
+  { text = "A ratio cancels much of the scene-wide brightness variation from illumination and slope", correct = true },
+  { text = "Because subtraction is not allowed in NumPy" },
+  { text = "To force the result to be an integer" },
+]
+
+[[lessons]]
+title = "Vegetation indices (NDVI, SAVI, EVI)"
+type = "text"
+duration = "11 min"
+body = "04-vegetation-indices-ndvi-savi-evi.md"
+
+[[lessons]]
+title = "Quiz: Vegetation indices (NDVI, SAVI, EVI)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the NDVI formula?"
+explanation = "NDVI normalizes the NIR-minus-red difference by their sum, giving a value in -1 to +1."
+options = [
+  { text = "(Red - NIR) / (Red * NIR)" },
+  { text = "(NIR - Red) / (NIR + Red)", correct = true },
+  { text = "NIR / Red only" },
+  { text = "(Blue - Green) / (Blue + Green)" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem does the L term in SAVI address?"
+explanation = "SAVI adds a soil-adjustment factor (about 0.5) so bare-soil reflectance does not inflate the index in thin vegetation."
+options = [
+  { text = "Cloud shadows" },
+  { text = "Soil brightness showing through a sparse canopy", correct = true },
+  { text = "Sensor read noise" },
+  { text = "Map projection distortion" },
+]
+
+[[lessons.quiz]]
+prompt = "Why might you choose EVI over NDVI for a dense tropical canopy?"
+explanation = "NDVI saturates in high-biomass canopies; EVI stays sensitive and corrects for aerosols with the blue term."
+options = [
+  { text = "EVI is faster to compute" },
+  { text = "EVI uses the blue band and coefficients to reduce atmospheric and saturation effects where NDVI flattens", correct = true },
+  { text = "EVI needs only one band" },
+  { text = "NDVI cannot be computed over forests" },
+]
+
+[[lessons]]
+title = "Water and burn indices (NDWI, NBR)"
+type = "text"
+duration = "10 min"
+body = "06-water-and-burn-indices-ndwi-nbr.md"
+
+[[lessons]]
+title = "Quiz: Water and burn indices (NDWI, NBR)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which NDWI variant is used to delineate open water bodies?"
+explanation = "McFeeters NDWI uses green and NIR to separate open water; the Gao version (NDMI) uses NIR and SWIR for moisture."
+options = [
+  { text = "McFeeters NDWI: (Green - NIR) / (Green + NIR)", correct = true },
+  { text = "Gao NDWI: (NIR - SWIR) / (NIR + SWIR)" },
+  { text = "(Red - Blue) / (Red + Blue)" },
+  { text = "NDVI" },
+]
+
+[[lessons.quiz]]
+prompt = "What bands does the Normalized Burn Ratio (NBR) combine?"
+explanation = "NBR = (NIR - SWIR) / (NIR + SWIR); healthy vegetation is high NIR, charred ground is high SWIR."
+options = [
+  { text = "Blue and green" },
+  { text = "Red and green" },
+  { text = "NIR and SWIR", correct = true },
+  { text = "Blue and red" },
+]
+
+[[lessons.quiz]]
+prompt = "How is dNBR computed to assess burn severity?"
+explanation = "dNBR is the before/after difference of NBR - a change-detection index tuned for fire; higher dNBR means more severe burn."
+options = [
+  { text = "NBR of a single post-fire image" },
+  { text = "Pre-fire NBR minus post-fire NBR", correct = true },
+  { text = "The average NBR over a year" },
+  { text = "NBR divided by NDVI" },
+]
+
+[[lessons]]
+title = "Image enhancement and band composites"
+type = "text"
+duration = "10 min"
+body = "08-image-enhancement-and-band-composites.md"
+
+[[lessons]]
+title = "Quiz: Image enhancement and band composites"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a standard NIR false-color composite, why does vegetation appear bright red?"
+explanation = "False color puts NIR in the red channel; high NIR reflectance from vegetation therefore glows red."
+options = [
+  { text = "Because leaves are physically red" },
+  { text = "NIR is mapped to the red channel and vegetation reflects NIR strongly", correct = true },
+  { text = "Because of a rendering bug" },
+  { text = "Because red light is absorbed by the sensor" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a 2-98 percentile contrast stretch do?"
+explanation = "It spreads the central 96 percent of values across the display, clipping extremes so the scene is not washed out by outliers."
+options = [
+  { text = "Deletes the darkest and brightest pixels" },
+  { text = "Maps the 2nd and 98th percentile values to the display range and clips the outlier tails", correct = true },
+  { text = "Changes the map projection" },
+  { text = "Converts the image to a single band" },
+]
+
+[[lessons.quiz]]
+prompt = "What is pan-sharpening?"
+explanation = "The sharp panchromatic detail (e.g. Landsat 15 m B8) is combined with the 30 m color bands to raise apparent resolution."
+options = [
+  { text = "Deleting the panchromatic band" },
+  { text = "Fusing a high-resolution panchromatic band with lower-resolution color bands to sharpen the image", correct = true },
+  { text = "Averaging every band into one" },
+  { text = "A type of vegetation index" },
+]
+
+[[lessons]]
+title = "Unsupervised classification (k-means, ISODATA)"
+type = "text"
+duration = "11 min"
+body = "10-unsupervised-classification-k-means-isodata.md"
+
+[[lessons]]
+title = "Quiz: Unsupervised classification (k-means, ISODATA)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What defines an unsupervised classification?"
+explanation = "No training labels go in; clustering finds natural groups and the analyst assigns meaning to them."
+options = [
+  { text = "It uses many labeled training pixels" },
+  { text = "It groups pixels by spectral similarity with no labeled examples; the analyst names the clusters afterward", correct = true },
+  { text = "It requires a neural network" },
+  { text = "It only works on a single band" },
+]
+
+[[lessons.quiz]]
+prompt = "In k-means, how is a pixel assigned to a cluster each iteration?"
+explanation = "Each pixel joins the closest center (Euclidean distance across bands); centers then move to the mean of their pixels."
+options = [
+  { text = "Randomly" },
+  { text = "By its row and column position" },
+  { text = "To the nearest cluster center by distance in band space", correct = true },
+  { text = "By file order" },
+]
+
+[[lessons.quiz]]
+prompt = "How does ISODATA differ from plain k-means?"
+explanation = "ISODATA adds split/merge rules on top of k-means so k is not fixed up front."
+options = [
+  { text = "It needs labeled training data" },
+  { text = "It can split over-dispersed clusters and merge close ones, so the class count adapts within a range", correct = true },
+  { text = "It ignores the spectral bands" },
+  { text = "It always produces exactly two classes" },
+]
+
+[[lessons]]
+title = "Supervised classification (maximum likelihood, random forest)"
+type = "text"
+duration = "11 min"
+body = "12-supervised-classification-maximum-likelihood-random-forest.md"
+
+[[lessons]]
+title = "Quiz: Supervised classification (maximum likelihood, random forest)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes supervised from unsupervised classification?"
+explanation = "You provide training pixels of known classes; the model learns their patterns and predicts the rest."
+options = [
+  { text = "Supervised uses no bands" },
+  { text = "Supervised learns from labeled training samples of known classes, then labels the whole scene", correct = true },
+  { text = "Supervised runs only on radar" },
+  { text = "Supervised cannot be validated" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a random forest assign a pixel's class?"
+explanation = "RF is an ensemble; each tree votes and the majority wins, which handles nonlinear class boundaries and resists overfitting."
+options = [
+  { text = "By the single deepest decision tree" },
+  { text = "By majority vote across many decision trees trained on random subsets of data and features", correct = true },
+  { text = "By the pixel's row number" },
+  { text = "By nearest cluster center" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a confusion matrix used for?"
+explanation = "It cross-tabulates predicted against reference labels; overall accuracy and kappa summarize how good the map is."
+options = [
+  { text = "Stretching the image contrast" },
+  { text = "Choosing the map projection" },
+  { text = "Comparing predicted vs true classes on held-out pixels to compute accuracy", correct = true },
+  { text = "Compressing the GeoTIFF" },
+]
+
+[[lessons]]
+title = "Change detection"
+type = "text"
+duration = "10 min"
+body = "14-change-detection.md"
+
+[[lessons]]
+title = "Quiz: Change detection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What must be true of the two images before change detection?"
+explanation = "Misalignment or differing radiometry creates false change; co-registration and reflectance matching come first."
+options = [
+  { text = "They must be from different satellites" },
+  { text = "They must be co-registered to the same grid and CRS and be radiometrically comparable", correct = true },
+  { text = "They must be in true color only" },
+  { text = "They must be exactly one year apart" },
+]
+
+[[lessons.quiz]]
+prompt = "What does post-classification comparison produce?"
+explanation = "Each date is classified, then the class maps are compared to get class transitions - interpretable but sensitive to map errors."
+options = [
+  { text = "A single stretched RGB image" },
+  { text = "A from-to change matrix by comparing independently classified maps of each date", correct = true },
+  { text = "A pan-sharpened composite" },
+  { text = "A cluster ID map with no dates" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the change threshold on an image difference matter?"
+explanation = "The threshold separates real change from noise; a few standard deviations of the difference is a common starting point."
+options = [
+  { text = "It sets the map projection" },
+  { text = "Too low flags noise as change, too high misses real change", correct = true },
+  { text = "It controls the file compression" },
+  { text = "It has no effect on the result" },
+]
+
+[[lessons]]
+title = "Processing rasters with GDAL and rasterio"
+type = "text"
+duration = "11 min"
+body = "16-processing-rasters-with-gdal-and-rasterio.md"
+
+[[lessons]]
+title = "Quiz: Processing rasters with GDAL and rasterio"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What role does GDAL play in the raster ecosystem?"
+explanation = "GDAL is the engine beneath rasterio, QGIS and many pipelines - GeoTIFF and hundreds of formats plus warp and mosaic."
+options = [
+  { text = "It is a web mapping front end" },
+  { text = "It is the underlying library that reads, writes and reprojects geospatial raster formats for most tools", correct = true },
+  { text = "It is a vegetation index" },
+  { text = "It is a satellite constellation" },
+]
+
+[[lessons.quiz]]
+prompt = "When you write an index result with rasterio, why reuse the source profile?"
+explanation = "The profile holds CRS, transform and dtype; updating and reusing it keeps the new GeoTIFF aligned to the ground."
+options = [
+  { text = "To make the file larger" },
+  { text = "To carry the CRS and geotransform through so the output stays correctly georeferenced", correct = true },
+  { text = "It is required to open the file" },
+  { text = "To change the pixel values" },
+]
+
+[[lessons.quiz]]
+prompt = "Why process a very large raster with windowed (block) reads?"
+explanation = "Windowed reads stream the raster in blocks so memory stays bounded on scenes too big to fit in RAM."
+options = [
+  { text = "To change its projection automatically" },
+  { text = "To handle it in tiles instead of loading the whole scene into memory at once", correct = true },
+  { text = "Because rasterio cannot read whole bands" },
+  { text = "To convert it to a vector" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What does converting Digital Numbers to surface reflectance give you?"
+explanation = "reflectance = DN * scale + offset; raw DN is not directly comparable between scenes."
+options = [
+  { text = "A smaller file" },
+  { text = "A physical 0 to 1 quantity that is comparable across images and valid for index formulas", correct = true },
+  { text = "A vector layer" },
+  { text = "A change mask" },
+]
+
+[[lessons.quiz]]
+prompt = "Which formula is NDVI?"
+explanation = "NDVI normalizes NIR minus red; the green/NIR form is NDWI and the NIR/SWIR form is NBR or NDMI."
+options = [
+  { text = "(NIR - Red) / (NIR + Red)", correct = true },
+  { text = "(Green - NIR) / (Green + NIR)" },
+  { text = "(NIR - SWIR) / (NIR + SWIR)" },
+  { text = "(Red - Blue) / (Red + Blue)" },
+]
+
+[[lessons.quiz]]
+prompt = "When is SAVI preferred over NDVI?"
+explanation = "SAVI adds a soil factor L to suppress background soil in thin canopies."
+options = [
+  { text = "Over deep open water" },
+  { text = "Where sparse vegetation lets soil brightness affect the index", correct = true },
+  { text = "Only for nighttime imagery" },
+  { text = "When there are no NIR bands" },
+]
+
+[[lessons.quiz]]
+prompt = "The McFeeters NDWI is designed to map what?"
+explanation = "McFeeters NDWI = (Green - NIR) / (Green + NIR) delineates open water; the Gao NDWI/NDMI tracks moisture."
+options = [
+  { text = "Burn severity" },
+  { text = "Open water bodies", correct = true },
+  { text = "Urban rooftops" },
+  { text = "Cloud height" },
+]
+
+[[lessons.quiz]]
+prompt = "How is burn severity graded with NBR?"
+explanation = "dNBR is the before/after difference of NBR; larger values mean more severe burns."
+options = [
+  { text = "A single post-fire NDVI" },
+  { text = "dNBR, the pre-fire NBR minus the post-fire NBR", correct = true },
+  { text = "The average blue reflectance" },
+  { text = "The image histogram" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the key difference between unsupervised and supervised classification?"
+explanation = "No training data goes into clustering; supervised methods learn the classes you provide as training pixels."
+options = [
+  { text = "Unsupervised needs more bands" },
+  { text = "Unsupervised clusters with no labels and the analyst names the groups; supervised learns from labeled training samples", correct = true },
+  { text = "Supervised cannot be validated" },
+  { text = "They produce identical maps" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a random forest classify a pixel?"
+explanation = "RF is an ensemble of trees that vote; it handles nonlinear boundaries and resists overfitting."
+options = [
+  { text = "By nearest cluster center" },
+  { text = "By majority vote of many decision trees trained on random subsets of the data and features", correct = true },
+  { text = "By the pixel row index" },
+  { text = "By the largest single band value" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a confusion matrix measure?"
+explanation = "It cross-tabulates predictions against reference labels; overall accuracy and kappa summarize map quality."
+options = [
+  { text = "Image contrast" },
+  { text = "File size" },
+  { text = "Classification accuracy by comparing predicted vs true classes on held-out pixels", correct = true },
+  { text = "Pixel resolution" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the essential prerequisite for change detection between two dates?"
+explanation = "Alignment and comparable radiometry ensure the difference reflects real surface change, not geometry or atmosphere."
+options = [
+  { text = "The images must be from different sensors" },
+  { text = "They must be co-registered to the same grid and CRS and be radiometrically comparable", correct = true },
+  { text = "They must be pan-sharpened" },
+  { text = "They must be in false color" },
+]
+
+[[lessons.quiz]]
+prompt = "In rasterio, why update and reuse the source profile when writing an output raster?"
+explanation = "The profile holds CRS, transform and dtype; reusing it keeps the new GeoTIFF aligned to the ground."
+options = [
+  { text = "To compress the file" },
+  { text = "To carry the CRS and geotransform through so the output stays correctly georeferenced", correct = true },
+  { text = "To convert it to vectors" },
+  { text = "To change the band math" },
+]

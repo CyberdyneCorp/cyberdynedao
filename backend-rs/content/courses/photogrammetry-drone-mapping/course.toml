@@ -1,0 +1,477 @@
+title = "Photogrammetry & Drone Mapping"
+description = "Reconstructing 3D reality from photographs - camera geometry, stereoscopy, structure from motion, and drone mapping workflows that produce orthomosaics, DSMs and DTMs. Every lesson pairs a direct explanation with a real formula or code example and a diagram, from the pinhole model through bundle adjustment to Pix4D and OpenDroneMap."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is photogrammetry, fundamentally?"
+explanation = "If you know how the camera behaves and where it was, overlapping photos let you recover 3D coordinates."
+options = [
+  { text = "A way to compress photographs for storage" },
+  { text = "The science of making reliable measurements of the 3D world from photographs taken from different positions", correct = true },
+  { text = "A photo-editing technique for removing lens blur" },
+  { text = "A method for colour-correcting drone imagery" },
+]
+
+[[lessons.quiz]]
+prompt = "What does this course say a single image pixel represents in space?"
+explanation = "One pixel fixes a direction, not a distance; two or more rays intersect to fix a 3D point."
+options = [
+  { text = "A fixed 3D point at a known distance" },
+  { text = "A colour value only, with no geometric meaning" },
+  { text = "A ray - a direction in space; 3D structure comes from intersecting rays from multiple views", correct = true },
+  { text = "A pixel is always exactly one metre on the ground" },
+]
+
+[[lessons]]
+title = "Camera geometry and the pinhole model"
+type = "text"
+duration = "10 min"
+body = "02-camera-geometry-and-the-pinhole-model.md"
+
+[[lessons]]
+title = "Quiz: Camera geometry and the pinhole model"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the pinhole model, why does a distant object appear smaller in the image?"
+explanation = "The perspective division by Z is exactly what shrinks distant objects and makes projection non-linear."
+options = [
+  { text = "Because the sensor loses resolution with distance" },
+  { text = "Because projection divides by depth Z (x = f X / Z), so larger Z yields smaller image coordinates", correct = true },
+  { text = "Because focal length decreases with distance" },
+  { text = "Because the lens blurs faraway points" },
+]
+
+[[lessons.quiz]]
+prompt = "What do the entries cx and cy in the intrinsic matrix K represent?"
+explanation = "K holds the intrinsics: fx, fy (focal length in pixels) and cx, cy (the principal point)."
+options = [
+  { text = "The camera position in world coordinates" },
+  { text = "The principal point - where the optical axis meets the sensor, near the image centre", correct = true },
+  { text = "The rotation of the camera" },
+  { text = "The pixel size in millimetres" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the full projection matrix P = K [R | t] combine?"
+explanation = "P encodes both where the camera is (R, t = exterior) and how it images (K = interior)."
+options = [
+  { text = "Two images into one panorama" },
+  { text = "The intrinsics K with the camera's world orientation R and position t, mapping a world point to a pixel", correct = true },
+  { text = "The red, green and blue channels" },
+  { text = "The GPS log with the exposure time" },
+]
+
+[[lessons]]
+title = "Interior and exterior orientation"
+type = "text"
+duration = "10 min"
+body = "04-interior-and-exterior-orientation.md"
+
+[[lessons]]
+title = "Quiz: Interior and exterior orientation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which parameters belong to interior orientation?"
+explanation = "Interior orientation is intrinsic to the camera/lens and is found by calibration."
+options = [
+  { text = "The camera's GPS position and heading" },
+  { text = "Focal length, principal point, and lens distortion - the camera's own geometry", correct = true },
+  { text = "The three rotation angles omega, phi, kappa" },
+  { text = "The altitude the drone flew at" },
+]
+
+[[lessons.quiz]]
+prompt = "How many exterior-orientation unknowns does each photograph have?"
+explanation = "Pose = 3 position + 3 attitude = 6 EO unknowns per image; GNSS/IMU give a starting guess."
+options = [
+  { text = "Two - just latitude and longitude" },
+  { text = "Nine - the full rotation matrix entries" },
+  { text = "Six - three position (Xo, Yo, Zo) and three rotation (omega, phi, kappa)", correct = true },
+  { text = "Zero - the drone measures them exactly" },
+]
+
+[[lessons.quiz]]
+prompt = "What does radial lens distortion cause, and how is it modelled?"
+explanation = "Radial distortion is a function of r; the k1 r^2 + k2 r^4 + k3 r^6 terms undo the bending."
+options = [
+  { text = "It shifts colours; corrected with a white balance" },
+  { text = "It bends straight lines; modelled with coefficients k1, k2, k3 as a polynomial in radius from the principal point", correct = true },
+  { text = "It blurs the image; corrected by sharpening" },
+  { text = "It changes exposure; corrected with the histogram" },
+]
+
+[[lessons]]
+title = "Stereoscopy and the collinearity equations"
+type = "text"
+duration = "11 min"
+body = "06-stereoscopy-and-the-collinearity-equations.md"
+
+[[lessons]]
+title = "Quiz: Stereoscopy and the collinearity equations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In normal-case stereo, Z = f * B / d. What happens to depth as disparity d gets smaller?"
+explanation = "Depth is inversely proportional to disparity: small parallax means a distant point."
+options = [
+  { text = "Depth gets smaller - the point is closer" },
+  { text = "Depth gets larger - the point is farther away", correct = true },
+  { text = "Depth is unaffected by disparity" },
+  { text = "The point moves sideways, not in depth" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the collinearity condition state?"
+explanation = "Collinearity = the ray from the world point through the lens centre hits the image point; it is the exact projection statement."
+options = [
+  { text = "That all cameras must share the same focal length" },
+  { text = "That the object point, the projective centre, and the image point lie on one straight line (one ray)", correct = true },
+  { text = "That two images must be perfectly parallel" },
+  { text = "That colours must be consistent between photos" },
+]
+
+[[lessons.quiz]]
+prompt = "Intersecting the rays from two images to find a ground point's X, Y, Z is called what?"
+explanation = "Space intersection recovers the 3D point from known poses; the inverse (pose from known points) is space resection."
+options = [
+  { text = "Space resection" },
+  { text = "Space intersection (triangulation)", correct = true },
+  { text = "Radiometric calibration" },
+  { text = "Orthorectification" },
+]
+
+[[lessons]]
+title = "Structure from motion and bundle adjustment"
+type = "text"
+duration = "11 min"
+body = "08-structure-from-motion-and-bundle-adjustment.md"
+
+[[lessons]]
+title = "Quiz: Structure from motion and bundle adjustment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Structure from Motion solve for?"
+explanation = "SfM jointly recovers structure and motion, which is why it works from an unordered drone image set."
+options = [
+  { text = "Only the camera poses, given a known 3D model" },
+  { text = "Both the 3D scene structure and the camera motion (poses) simultaneously, from overlapping photos", correct = true },
+  { text = "Only the 3D structure, given known poses" },
+  { text = "The colour balance across the image set" },
+]
+
+[[lessons.quiz]]
+prompt = "What quantity does bundle adjustment minimise?"
+explanation = "BA adjusts all cameras and points together to minimise the summed reprojection error."
+options = [
+  { text = "The number of images in the block" },
+  { text = "The GPS error of the drone" },
+  { text = "Reprojection error - the pixel distance between observed image points and where the 3D points reproject", correct = true },
+  { text = "The file size of the point cloud" },
+]
+
+[[lessons.quiz]]
+prompt = "A real-world point matched across several overlapping images is called a what?"
+explanation = "Tie points link images together in the bundle; GCPs are different (surveyed real-world references)."
+options = [
+  { text = "A ground control point" },
+  { text = "A tie point", correct = true },
+  { text = "A vertex" },
+  { text = "A voxel" },
+]
+
+[[lessons]]
+title = "Ground control points and georeferencing"
+type = "text"
+duration = "10 min"
+body = "10-ground-control-points-and-georeferencing.md"
+
+[[lessons]]
+title = "Quiz: Ground control points and georeferencing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is a raw SfM/bundle-adjustment result not yet usable for real-world measurement?"
+explanation = "The block is internally consistent but not georeferenced; GCPs or RTK positions fix scale, position and orientation."
+options = [
+  { text = "It has the wrong colours" },
+  { text = "It sits in an arbitrary frame with arbitrary scale and orientation - it must be tied to a real CRS", correct = true },
+  { text = "It contains too many points" },
+  { text = "It is always upside down" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of a check point (as opposed to a control point)?"
+explanation = "GCPs go into the solution; check points stay out so their residuals are an honest accuracy estimate."
+options = [
+  { text = "It is used to constrain the bundle adjustment" },
+  { text = "It is held out of the solution and used only to measure the final accuracy independently", correct = true },
+  { text = "It marks the drone's takeoff location" },
+  { text = "It sets the image exposure" },
+]
+
+[[lessons.quiz]]
+prompt = "Why project to a UTM CRS such as EPSG:32633 rather than measuring in EPSG:4326?"
+explanation = "Projected CRSs (UTM) give metric coordinates; geographic degrees are not a linear distance unit."
+options = [
+  { text = "Because EPSG:4326 cannot store elevation" },
+  { text = "UTM coordinates are in metres, so distances and areas are measured directly; EPSG:4326 is in degrees", correct = true },
+  { text = "Because EPSG:4326 is not supported by drones" },
+  { text = "Because UTM has no distortion anywhere on Earth" },
+]
+
+[[lessons]]
+title = "Dense matching and point clouds"
+type = "text"
+duration = "10 min"
+body = "12-dense-matching-and-point-clouds.md"
+
+[[lessons]]
+title = "Quiz: Dense matching and point clouds"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does dense matching (MVS) differ from the sparse SfM result?"
+explanation = "Sparse = tie points from BA; dense = per-pixel depth using the known poses."
+options = [
+  { text = "It removes the camera poses" },
+  { text = "It uses the already-solved poses to compute depth for many pixels, producing a dense cloud of millions of points", correct = true },
+  { text = "It only keeps the tie points" },
+  { text = "It converts the cloud to 2D" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does knowing the camera poses make dense matching efficient?"
+explanation = "Known poses fix the epipolar lines, reducing correspondence to a 1D search."
+options = [
+  { text = "It removes the need for overlapping images" },
+  { text = "Epipolar geometry is fixed, so a pixel's match lies on a single line - a 1D instead of 2D search", correct = true },
+  { text = "It lets the algorithm skip texture entirely" },
+  { text = "It makes all pixels the same depth" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Ground Sample Distance (GSD) determine, and how does lower flying height affect it?"
+explanation = "GSD = pixel_size * height / focal_length; fly lower (or use a longer lens) for finer resolution."
+options = [
+  { text = "Battery life; lower flight uses more battery" },
+  { text = "The ground size of one pixel and thus the finest detail; lower flying height gives a smaller GSD (finer detail)", correct = true },
+  { text = "The colour depth; height has no effect" },
+  { text = "The number of GCPs required; it has no relation to height" },
+]
+
+[[lessons]]
+title = "Digital surface and terrain models (DSM, DTM)"
+type = "text"
+duration = "10 min"
+body = "14-digital-surface-and-terrain-models-dsm-dtm.md"
+
+[[lessons]]
+title = "Quiz: Digital surface and terrain models (DSM, DTM)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between a DSM and a DTM?"
+explanation = "DSM = as-seen top surface; DTM = bare ground after filtering out objects."
+options = [
+  { text = "A DSM is 2D and a DTM is 3D" },
+  { text = "A DSM is the top of everything (buildings, canopy, ground); a DTM is the bare-earth surface with objects removed", correct = true },
+  { text = "A DSM has colour and a DTM does not" },
+  { text = "They are two names for the same raster" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the normalised DSM (nDSM = DSM - DTM) give you?"
+explanation = "Subtracting bare earth from the top surface leaves the height of whatever stands on the ground."
+options = [
+  { text = "The colour of each pixel" },
+  { text = "The camera positions" },
+  { text = "The height of objects above the ground, such as tree or building heights", correct = true },
+  { text = "The slope of the terrain in degrees" },
+]
+
+[[lessons.quiz]]
+prompt = "How is a DTM typically derived from a point cloud or DSM?"
+explanation = "Ground filtering separates bare-earth points; interpolation (TIN, IDW, kriging) grids them into the DTM."
+options = [
+  { text = "By increasing the image contrast" },
+  { text = "By ground filtering - classifying ground points and interpolating a surface through only those", correct = true },
+  { text = "By deleting every point with colour" },
+  { text = "By flying the drone a second time" },
+]
+
+[[lessons]]
+title = "Orthomosaics and drone mapping workflows (Pix4D, OpenDroneMap)"
+type = "text"
+duration = "11 min"
+body = "16-orthomosaics-and-drone-mapping-workflows-pix4d-opendronemap.md"
+
+[[lessons]]
+title = "Quiz: Orthomosaics and drone mapping workflows (Pix4D, OpenDroneMap)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why can you not measure distances directly on a single raw aerial photo?"
+explanation = "Perspective distortion means non-constant scale; orthorectification fixes it to a true orthographic projection."
+options = [
+  { text = "Because the photo is in black and white" },
+  { text = "It is a central perspective projection - tall objects lean and scale varies across the frame", correct = true },
+  { text = "Because the file is compressed" },
+  { text = "Because it lacks GPS metadata" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes an orthomosaic measurable where a raw photo is not?"
+explanation = "Orthorectification with the DSM and poses gives every pixel correct, constant scale."
+options = [
+  { text = "It is printed at higher resolution" },
+  { text = "Each pixel is orthorectified against the DSM to a constant map scale, then mosaicked into a seamless georeferenced map", correct = true },
+  { text = "It removes all colour to reduce distortion" },
+  { text = "It averages several unrelated flights together" },
+]
+
+[[lessons.quiz]]
+prompt = "How do Pix4D and OpenDroneMap relate?"
+explanation = "Both output georeferenced ortho, DSM, DTM, cloud and mesh; the difference is commercial vs open-source/scriptable."
+options = [
+  { text = "They are unrelated tools for different industries" },
+  { text = "Both automate the same photogrammetry pipeline (SfM, BA, dense matching, DSM/DTM, ortho); Pix4D is commercial and ODM is open source", correct = true },
+  { text = "Pix4D only plans flights; ODM only edits photos" },
+  { text = "OpenDroneMap requires Pix4D to run" },
+]
+
+[[lessons.quiz]]
+prompt = "In the end-to-end workflow, which step must precede orthomosaic generation?"
+explanation = "The ortho is rectified against the DSM, so the surface model must exist first."
+options = [
+  { text = "Deleting the GCPs" },
+  { text = "Producing the DSM, because orthorectification reprojects pixels using the surface model", correct = true },
+  { text = "Compressing the images to JPEG" },
+  { text = "Turning off the GNSS log" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "In the pinhole model, what causes distant objects to appear smaller?"
+explanation = "Dividing by Z is the non-linear heart of perspective projection."
+options = [
+  { text = "Lens distortion coefficients" },
+  { text = "The perspective division by depth Z in x = f X / Z", correct = true },
+  { text = "The principal point offset" },
+  { text = "The rotation matrix R" },
+]
+
+[[lessons.quiz]]
+prompt = "Which parameters are interior orientation versus exterior orientation?"
+explanation = "IO is the camera's own geometry; EO is where each photo was taken."
+options = [
+  { text = "Interior = position and attitude; exterior = focal length" },
+  { text = "Interior = focal length, principal point, distortion; exterior = position (Xo, Yo, Zo) and attitude (omega, phi, kappa)", correct = true },
+  { text = "Both describe only the lens" },
+  { text = "Interior = GNSS; exterior = IMU only" },
+]
+
+[[lessons.quiz]]
+prompt = "The collinearity equations express which condition?"
+explanation = "Collinearity is the exact, rotation-aware statement of projection."
+options = [
+  { text = "That two images have equal exposure" },
+  { text = "That the object point, the projective centre, and the image point are collinear (on one ray)", correct = true },
+  { text = "That the drone flew in a straight line" },
+  { text = "That focal length equals baseline" },
+]
+
+[[lessons.quiz]]
+prompt = "For a normal-case stereo pair, depth relates to disparity how?"
+explanation = "Small disparity means a far point; depth is inversely proportional to disparity."
+options = [
+  { text = "Z = f * B * d (proportional to disparity)" },
+  { text = "Z = f * B / d (inversely proportional to disparity)", correct = true },
+  { text = "Z = d / (f * B)" },
+  { text = "Depth is independent of disparity" },
+]
+
+[[lessons.quiz]]
+prompt = "What does bundle adjustment minimise, and over what does it optimise?"
+explanation = "BA is the least-squares core adjusting cameras and points together to minimise reprojection error."
+options = [
+  { text = "File size, over the image list" },
+  { text = "Reprojection error, jointly over all camera parameters and all 3D point coordinates", correct = true },
+  { text = "GPS drift, over the flight log only" },
+  { text = "Colour difference, over the pixels only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are ground control points needed after bundle adjustment?"
+explanation = "SfM gives shape; GCPs give georeferenced scale, position and orientation - with check points to prove accuracy."
+options = [
+  { text = "To make the images sharper" },
+  { text = "The block is in an arbitrary frame; GCPs tie it to a real CRS, fixing scale, position and orientation on Earth", correct = true },
+  { text = "To reduce the number of tie points" },
+  { text = "To speed up feature matching" },
+]
+
+[[lessons.quiz]]
+prompt = "What does dense matching (MVS) produce, and what does it exploit to do so efficiently?"
+explanation = "Known poses fix epipolar geometry, enabling per-pixel depth and a dense cloud."
+options = [
+  { text = "A sparse cloud, by ignoring the poses" },
+  { text = "A dense point cloud, by using the known poses so matches lie on epipolar lines (a 1D search)", correct = true },
+  { text = "A 2D histogram, by averaging colours" },
+  { text = "A textured mesh, by skipping depth estimation" },
+]
+
+[[lessons.quiz]]
+prompt = "The normalised DSM (nDSM = DSM - DTM) represents what?"
+explanation = "DSM minus DTM leaves how tall the objects standing on the ground are."
+options = [
+  { text = "The bare-earth elevation" },
+  { text = "The top-of-canopy elevation" },
+  { text = "The height of objects above the ground (e.g. tree or building height)", correct = true },
+  { text = "The slope of the terrain" },
+]
+
+[[lessons.quiz]]
+prompt = "What is orthorectification, in the context of building an orthomosaic?"
+explanation = "Orthorectification removes perspective distortion so every pixel has correct, constant scale and is measurable."
+options = [
+  { text = "Colour-balancing the images before stitching" },
+  { text = "Reprojecting each image pixel using the DSM and camera pose to a true orthographic projection of constant scale", correct = true },
+  { text = "Compressing the mosaic to a smaller file" },
+  { text = "Detecting features for the bundle adjustment" },
+]
+
+[[lessons.quiz]]
+prompt = "How do Pix4D and OpenDroneMap fit into the drone mapping workflow?"
+explanation = "Both turn a folder of photos into survey-grade ortho, DSM, DTM, cloud and mesh through the same photogrammetric chain."
+options = [
+  { text = "They only plan the flight path" },
+  { text = "They automate the full pipeline - SfM, bundle adjustment, georeferencing, dense matching, DSM/DTM, and orthomosaic - Pix4D commercial, ODM open source", correct = true },
+  { text = "They replace the need for any camera geometry" },
+  { text = "They only convert coordinate systems" },
+]

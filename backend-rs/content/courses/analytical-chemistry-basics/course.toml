@@ -1,0 +1,314 @@
+title = "Analytical & Instrumental Chemistry — Basics"
+description = "The measurement foundations of analytical chemistry: significant figures and the analytical process, random vs systematic error and uncertainty, calibration with the least-squares line, the mole and solution concentration, acid-base equilibria and buffers, and the partition principle behind every separation. Interactive plots and process diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "The analytical process & significant figures"
+type = "text"
+duration = "10 min"
+body = "00-the-analytical-process-significant-figures.md"
+
+[[lessons]]
+title = "Quiz: The analytical process & significant figures"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many significant figures does the value 0.0042 have?"
+explanation = "Leading zeros are placeholders and not significant; only the 4 and 2 count."
+options = [
+  { text = "two", correct = true },
+  { text = "four" },
+  { text = "five" },
+  { text = "one" },
+]
+
+[[lessons.quiz]]
+prompt = "In a multiplication, how many significant figures should the result keep?"
+explanation = "Multiplication/division keep the fewest significant figures of the inputs."
+options = [
+  { text = "the fewest significant figures of any factor", correct = true },
+  { text = "the most significant figures of any factor" },
+  { text = "the fewest decimal places of any factor" },
+  { text = "always three" },
+]
+
+[[lessons.quiz]]
+prompt = "Which step is NOT part of the analytical process pipeline?"
+explanation = "The pipeline is sampling, prep, measurement, calibration/statistics, then result."
+options = [
+  { text = "Marketing the instrument", correct = true },
+  { text = "Sampling" },
+  { text = "Sample preparation" },
+  { text = "Calibration and statistics" },
+]
+
+[[lessons]]
+title = "Error, precision & uncertainty"
+type = "text"
+duration = "11 min"
+body = "02-error-precision-uncertainty.md"
+
+[[lessons]]
+title = "Quiz: Error, precision & uncertainty"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A miscalibrated pipette that shifts every reading the same way introduces:"
+explanation = "A consistent offset is systematic error; it harms accuracy, not precision."
+options = [
+  { text = "systematic error (bias)", correct = true },
+  { text = "random error" },
+  { text = "improved precision" },
+  { text = "no error" },
+]
+
+[[lessons.quiz]]
+prompt = "For a product y = a*b, how do relative uncertainties combine?"
+explanation = "For products, relative uncertainties add in quadrature."
+options = [
+  { text = "in quadrature: (uy/y)^2 = (ua/a)^2 + (ub/b)^2", correct = true },
+  { text = "they simply add: uy = ua + ub" },
+  { text = "the larger one is used alone" },
+  { text = "they cancel out" },
+]
+
+[[lessons.quiz]]
+prompt = "Random error primarily limits which quality of a measurement?"
+explanation = "Random scatter limits precision; bias limits accuracy."
+options = [
+  { text = "precision", correct = true },
+  { text = "accuracy" },
+  { text = "the number of significant figures allowed" },
+  { text = "the molar mass" },
+]
+
+[[lessons]]
+title = "Calibration & the standard curve"
+type = "text"
+duration = "11 min"
+body = "04-calibration-the-standard-curve.md"
+
+[[lessons]]
+title = "Quiz: Calibration & the standard curve"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the calibration line y = m*c + b, what does the slope m represent?"
+explanation = "Slope is sensitivity; the intercept b is the blank/offset."
+options = [
+  { text = "the sensitivity (signal per unit concentration)", correct = true },
+  { text = "the blank signal" },
+  { text = "the detection limit" },
+  { text = "the correlation coefficient" },
+]
+
+[[lessons.quiz]]
+prompt = "Standard addition is most useful when:"
+explanation = "Spiking into the sample corrects for matrix effects on sensitivity."
+options = [
+  { text = "the sample matrix changes the slope (matrix effects)", correct = true },
+  { text = "the blank is exactly zero" },
+  { text = "only one standard is available" },
+  { text = "the analyte is volatile" },
+]
+
+[[lessons.quiz]]
+prompt = "The limit of detection is conventionally defined as:"
+explanation = "LOD = 3*sigma_blank/m; LOQ uses a factor of 10."
+options = [
+  { text = "3 sigma of the blank divided by the slope", correct = true },
+  { text = "the highest standard concentration" },
+  { text = "the slope times the intercept" },
+  { text = "10 times the mean signal" },
+]
+
+[[lessons]]
+title = "Moles, concentration & solutions"
+type = "text"
+duration = "10 min"
+body = "06-moles-concentration-solutions.md"
+
+[[lessons]]
+title = "Quiz: Moles, concentration & solutions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The dilution relation c1*V1 = c2*V2 expresses conservation of:"
+explanation = "Diluting adds solvent but does not change the number of moles of solute."
+options = [
+  { text = "moles of solute", correct = true },
+  { text = "mass of solvent" },
+  { text = "temperature" },
+  { text = "absorbance" },
+]
+
+[[lessons.quiz]]
+prompt = "Molarity is defined as:"
+explanation = "Molarity c = n/V in mol/L; molality uses kg of solvent."
+options = [
+  { text = "moles of solute per litre of solution", correct = true },
+  { text = "grams of solute per litre of solvent" },
+  { text = "moles per kilogram of solvent" },
+  { text = "mass divided by molar mass" },
+]
+
+[[lessons.quiz]]
+prompt = "Given mass m and molar mass M, the number of moles is:"
+explanation = "Amount of substance n equals mass divided by molar mass."
+options = [
+  { text = "n = m / M", correct = true },
+  { text = "n = m * M" },
+  { text = "n = M / m" },
+  { text = "n = m / Na" },
+]
+
+[[lessons]]
+title = "Acid-base equilibria & buffers"
+type = "text"
+duration = "11 min"
+body = "08-acid-base-equilibria-buffers.md"
+
+[[lessons]]
+title = "Quiz: Acid-base equilibria & buffers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Henderson-Hasselbalch equation gives buffer pH as:"
+explanation = "pH = pKa + log([base]/[acid]); buffering peaks when [A-] = [HA]."
+options = [
+  { text = "pH = pKa + log([A-]/[HA])", correct = true },
+  { text = "pH = pKa - log([HA]/[A-]) only at pH 7" },
+  { text = "pH = Ka * [A-]/[HA]" },
+  { text = "pH = -log(Kw)" },
+]
+
+[[lessons.quiz]]
+prompt = "A buffer resists pH change most effectively when:"
+explanation = "Maximum buffer capacity occurs at pH = pKa."
+options = [
+  { text = "pH is near the pKa of the weak acid", correct = true },
+  { text = "the acid is fully dissociated" },
+  { text = "only strong acid is present" },
+  { text = "the concentration is extremely low" },
+]
+
+[[lessons.quiz]]
+prompt = "At 25 C the ion product of water Kw equals:"
+explanation = "Kw = [H+][OH-] = 1.0e-14 at 25 C, so neutral pH is 7."
+options = [
+  { text = "1.0e-14", correct = true },
+  { text = "1.0e-7" },
+  { text = "7.0" },
+  { text = "6.022e23" },
+]
+
+[[lessons]]
+title = "Separations & the partition principle"
+type = "text"
+duration = "10 min"
+body = "10-separations-the-partition-principle.md"
+
+[[lessons]]
+title = "Quiz: Separations & the partition principle"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The partition (distribution) coefficient K_D is the ratio of analyte in:"
+explanation = "K_D = [A]_stationary / [A]_mobile drives every chromatographic separation."
+options = [
+  { text = "the stationary phase to the mobile phase", correct = true },
+  { text = "the solid to the gas at the detector" },
+  { text = "the blank to the standard" },
+  { text = "the product to the precursor ion" },
+]
+
+[[lessons.quiz]]
+prompt = "Two species are separated by chromatography because they have different:"
+explanation = "Differing K_D makes species travel at different effective speeds."
+options = [
+  { text = "partition coefficients K_D", correct = true },
+  { text = "molar masses only" },
+  { text = "colours" },
+  { text = "boiling points only" },
+]
+
+[[lessons.quiz]]
+prompt = "For a fixed total solvent volume, liquid-liquid extraction is most efficient when done as:"
+explanation = "Multiple small extractions remove more analyte than one large one."
+options = [
+  { text = "several small portions rather than one large portion", correct = true },
+  { text = "a single large portion" },
+  { text = "one extraction at high temperature" },
+  { text = "no extraction at all" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A result reported with more significant figures than the method supports is:"
+explanation = "Significant figures are a claim about precision; do not exceed what the method gives."
+options = [
+  { text = "overstating the precision actually achieved", correct = true },
+  { text = "always more accurate" },
+  { text = "required by SI units" },
+  { text = "a way to reduce systematic error" },
+]
+
+[[lessons.quiz]]
+prompt = "The relative standard deviation (RSD) is used to:"
+explanation = "RSD = s/x-bar lets you compare scatter regardless of magnitude."
+options = [
+  { text = "compare precision across methods or measurements", correct = true },
+  { text = "measure systematic bias" },
+  { text = "determine molar mass" },
+  { text = "set the pH of a buffer" },
+]
+
+[[lessons.quiz]]
+prompt = "A correlation coefficient r above about 0.995 on a calibration line indicates:"
+explanation = "High |r| signals a good linear fit, though residuals are a stronger check."
+options = [
+  { text = "a good linear fit to the standards", correct = true },
+  { text = "a high detection limit" },
+  { text = "a large systematic error" },
+  { text = "the analyte is volatile" },
+]
+
+[[lessons.quiz]]
+prompt = "To dilute a stock 10-fold you would:"
+explanation = "c1*V1 = c2*V2: 1 volume of stock made up to 10 gives a 10-fold dilution."
+options = [
+  { text = "take 1 part stock and add solvent to 10 parts total", correct = true },
+  { text = "add 10 parts stock to 1 part solvent" },
+  { text = "evaporate to one tenth the volume" },
+  { text = "double the concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "An internal standard improves quantitation by:"
+explanation = "Ratioing to an added reference cancels run-to-run variation."
+options = [
+  { text = "ratioing the analyte signal to a fixed added reference", correct = true },
+  { text = "removing the need for any calibration" },
+  { text = "increasing the molar mass" },
+  { text = "lowering the pH" },
+]
+
+[[lessons.quiz]]
+prompt = "Repeating partition continuously along a packed column is the basis of:"
+explanation = "A column turns one partition equilibrium into thousands of stages."
+options = [
+  { text = "chromatography", correct = true },
+  { text = "potentiometry" },
+  { text = "the Beer-Lambert law" },
+  { text = "Avogadro's number" },
+]

@@ -1,0 +1,345 @@
+title = "FPGA & Reconfigurable Computing -- Advanced: Soft Cores, HLS & Acceleration"
+description = "Soft processors and the embedded SoC (RISC-V, MicroBlaze, bare-metal), high-level synthesis (C-to-RTL, pipeline/unroll pragmas, tradeoffs), hardware acceleration (parallelism, dataflow, the roofline, DSP/ML), partial reconfiguration and reliability (SEU, multi-die), verification and on-chip debug (ILA, coverage), with a runnable accelerator-speedup lab and a real-world applications finale - dual SystemVerilog/Python."
+level = "Advanced"
+
+[[lessons]]
+title = "Soft processors & the embedded FPGA SoC"
+type = "text"
+duration = "12 min"
+body = "00-soft-processors-the-embedded-fpga-soc.md"
+
+[[lessons]]
+title = "Quiz: Soft processors & the embedded FPGA SoC"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a soft processor on an FPGA?"
+explanation = "A soft processor is an entire CPU built out of FPGA fabric, costing only LUTs."
+options = [
+  { text = "A hardened ARM core fabricated in the silicon" },
+  { text = "An entire CPU built out of FPGA fabric (LUTs)", correct = true },
+  { text = "A software emulator running on a host PC" },
+  { text = "A DSP slice configured as a multiplier" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is RISC-V described as the momentum pick for soft cores?"
+explanation = "RISC-V is an open ISA you can extend with custom instructions dropped into the fabric."
+options = [
+  { text = "It is the fastest core, running at 1 GHz on fabric" },
+  { text = "It is the only core with a UART peripheral" },
+  { text = "It is an open instruction set you can extend with custom instructions", correct = true },
+  { text = "It requires a per-unit license fee from AMD" },
+]
+
+[[lessons.quiz]]
+prompt = "When does a bare-metal approach (no OS) fit best?"
+explanation = "Bare-metal gives lowest latency and full determinism, ideal for tight control loops."
+options = [
+  { text = "When you need full networking and filesystems" },
+  { text = "When you want tasks and scheduling for complex firmware" },
+  { text = "For tight, deterministic, lowest-latency control loops", correct = true },
+  { text = "When running on a hard Zynq PS core only" },
+]
+
+[[lessons]]
+title = "High-level synthesis: from C to RTL"
+type = "text"
+duration = "12 min"
+body = "02-high-level-synthesis-from-c-to-rtl.md"
+
+[[lessons]]
+title = "Quiz: High-level synthesis: from C to RTL"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does high-level synthesis (HLS) do?"
+explanation = "HLS describes the algorithm in C/C++ and generates RTL, scheduling ops into cycles."
+options = [
+  { text = "Converts RTL back into a C/C++ algorithm" },
+  { text = "Generates RTL from a C/C++ algorithm, scheduling operations into cycles", correct = true },
+  { text = "Replaces place-and-route with manual floorplanning" },
+  { text = "Runs the C code on a soft core instead of building hardware" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the PIPELINE pragma control?"
+explanation = "PIPELINE overlaps iterations so a new one starts every II cycles; II=1 is one result per cycle."
+options = [
+  { text = "It replicates the loop body K times to run in parallel" },
+  { text = "It infers the on-chip memories for arrays" },
+  { text = "The initiation interval II, how often a new loop iteration starts", correct = true },
+  { text = "The clock frequency of the generated datapath" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the central tradeoff when unrolling a loop by K?"
+explanation = "Unrolling by K cuts the iteration count by K but costs K copies of the datapath."
+options = [
+  { text = "It reduces latency but cannot change the clock" },
+  { text = "It cuts iteration count by K but uses K copies of the datapath", correct = true },
+  { text = "It always reduces hardware while increasing speed" },
+  { text = "It only works for fixed-point types" },
+]
+
+[[lessons]]
+title = "Hardware acceleration: parallelism, dataflow & the roofline"
+type = "text"
+duration = "13 min"
+body = "04-hardware-acceleration-parallelism-dataflow-the-roofline.md"
+
+[[lessons]]
+title = "Quiz: Hardware acceleration: parallelism, dataflow & the roofline"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In task/dataflow parallelism, what passes data between concurrent kernels?"
+explanation = "Dataflow kernels run concurrently and pass data through FIFOs (AXI-Stream)."
+options = [
+  { text = "A shared cache hierarchy" },
+  { text = "FIFOs such as AXI-Stream", correct = true },
+  { text = "The instruction fetch unit" },
+  { text = "A single global register file" },
+]
+
+[[lessons.quiz]]
+prompt = "According to Amdahl's law, what caps the overall speedup?"
+explanation = "The serial fraction (1-p) caps everything no matter how fast you accelerate the parallel part."
+options = [
+  { text = "The serial remainder (1 - p) of the work", correct = true },
+  { text = "The clock frequency of the accelerator" },
+  { text = "The number of DSP slices available" },
+  { text = "The size of the configuration bitstream" },
+]
+
+[[lessons.quiz]]
+prompt = "On the roofline, when is a kernel memory-bound?"
+explanation = "Below the ridge intensity you are memory-bound on the slanted roof (BW times intensity)."
+options = [
+  { text = "When operational intensity is above the ridge point" },
+  { text = "When performance equals peak compute" },
+  { text = "Below the ridge intensity, where bandwidth times intensity caps performance", correct = true },
+  { text = "Only when the kernel uses no external memory" },
+]
+
+[[lessons]]
+title = "Partial reconfiguration, reliability & multi-die"
+type = "text"
+duration = "11 min"
+body = "06-partial-reconfiguration-reliability-multi-die.md"
+
+[[lessons]]
+title = "Quiz: Partial reconfiguration, reliability & multi-die"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does dynamic/partial reconfiguration (DPR) allow?"
+explanation = "DPR swaps logic in a reconfigurable partition at runtime while the static region operates."
+options = [
+  { text = "Reprogramming part of the chip while the static region keeps running", correct = true },
+  { text = "Running two clocks in the same domain" },
+  { text = "Converting BRAM into LUTs at runtime" },
+  { text = "Permanently fusing the bitstream into the die" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a single-event upset (SEU)?"
+explanation = "A cosmic ray or particle can flip a config bit; since the bitstream is the circuit, the logic changes."
+options = [
+  { text = "A timing violation on a critical path" },
+  { text = "A particle flipping a configuration bit, silently changing the logic", correct = true },
+  { text = "A failure to meet the initiation interval" },
+  { text = "A crossing delay between two SLRs" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does TMR (triple modular redundancy) improve reliability at low p?"
+explanation = "TMR triples critical logic and votes; one upset is outvoted, so it only fails on two or three hits."
+options = [
+  { text = "It removes the need for configuration scrubbing" },
+  { text = "It triples the clock frequency of critical logic" },
+  { text = "The majority voter only fails if two or three of the three copies are hit", correct = true },
+  { text = "It guarantees no upset can ever occur" },
+]
+
+[[lessons]]
+title = "Verification & debug on FPGA: simulation, ILA & coverage"
+type = "text"
+duration = "12 min"
+body = "08-verification-debug-on-fpga-simulation-ila-coverage.md"
+
+[[lessons]]
+title = "Quiz: Verification & debug on FPGA: simulation, ILA & coverage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a testbench in a simulator do?"
+explanation = "A testbench drives inputs and checks outputs in a simulator, fast and fully visible."
+options = [
+  { text = "Loads the bitstream onto the physical FPGA" },
+  { text = "Drives inputs to the RTL and checks its outputs", correct = true },
+  { text = "Measures BRAM usage of the debug core" },
+  { text = "Floorplans logic to keep paths within one SLR" },
+]
+
+[[lessons.quiz]]
+prompt = "What does coverage measure in verification?"
+explanation = "Coverage measures how much of the design's behaviour your tests actually exercised."
+options = [
+  { text = "How fast the simulator runs per cycle" },
+  { text = "How much of the design's behaviour your tests exercised", correct = true },
+  { text = "The number of LUTs the design consumes" },
+  { text = "The reliability of the design under radiation" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an Integrated Logic Analyzer (ILA / SignalTap)?"
+explanation = "An ILA is an on-chip oscilloscope: it uses BRAM to capture signals on a trigger and streams them over JTAG."
+options = [
+  { text = "A simulator that runs before hardware" },
+  { text = "A pragma that pipelines a loop" },
+  { text = "A debug core that captures chosen signals into BRAM, triggered then streamed over JTAG", correct = true },
+  { text = "A voter circuit for triplicated logic" },
+]
+
+[[lessons]]
+title = "Lab: accelerator throughput & parallel speedup"
+type = "code"
+duration = "14 min"
+body = "10-lab-accelerator-throughput-parallel-speedup.md"
+
+[[lessons]]
+title = "Quiz: Lab: accelerator throughput & parallel speedup"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what caps the overall speedup as the accelerator speedup grows?"
+explanation = "Amdahl: at p=0.99 even infinite hardware caps overall speedup at 1/(1-0.99) = 100x."
+options = [
+  { text = "The number of MAC lanes" },
+  { text = "The serial fraction, so even infinite hardware at p=0.99 caps at 100x", correct = true },
+  { text = "The matplotlib figure size" },
+  { text = "The 300 MHz fabric clock alone" },
+]
+
+[[lessons.quiz]]
+prompt = "In the roofline part of the lab, what happens when you add MAC lanes past the ridge?"
+explanation = "Past the ridge the kernel is memory-bound, so extra lanes waste silicon at the memory roof."
+options = [
+  { text = "Attainable performance keeps rising linearly" },
+  { text = "The memory roof rises with each lane" },
+  { text = "Adding lanes wastes silicon because the kernel is memory-bound", correct = true },
+  { text = "The fabric clock drops to compensate" },
+]
+
+[[lessons.quiz]]
+prompt = "Per the lab, how do you lift the memory roof so more lanes pay off?"
+explanation = "Raising bw_gbs (HBM) or operational intensity (more reuse per byte) lifts the memory roof."
+options = [
+  { text = "Reduce the number of parallel MAC lanes" },
+  { text = "Raise bandwidth (e.g. HBM) or raise operational intensity by keeping data on-chip", correct = true },
+  { text = "Lower the fabric clock below 300 MHz" },
+  { text = "Increase the serial fraction of the workload" },
+]
+
+[[lessons]]
+title = "Applications & the throughline: data centers, SDR & vision"
+type = "text"
+duration = "11 min"
+body = "12-applications-the-throughline-data-centers-sdr-vision.md"
+
+[[lessons]]
+title = "Quiz: Applications & the throughline: data centers, SDR & vision"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do high-frequency trading systems use FPGAs?"
+explanation = "HFT uses FPGAs for low, deterministic latency, reacting in nanoseconds below any software path."
+options = [
+  { text = "They are the cheapest option at every volume" },
+  { text = "They react with low, deterministic latency, in nanoseconds", correct = true },
+  { text = "They run a full Linux networking stack fastest" },
+  { text = "They require no bitstream to operate" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is software-defined radio a good fit for FPGAs?"
+explanation = "The radio physical layer (filters, FFTs, modulation) is the fixed-rate, parallel streaming DSP FPGAs excel at."
+options = [
+  { text = "The physical layer math is fixed-rate, parallel, and deterministic streaming DSP", correct = true },
+  { text = "Radio processing is mostly serial control code" },
+  { text = "FPGAs are the only chips with floating-point units" },
+  { text = "SDR needs no real-time guarantees" },
+]
+
+[[lessons.quiz]]
+prompt = "In the FPGA-vs-ASIC cost model, what mainly decides the crossover?"
+explanation = "Cost = NRE + c_unit * V; below the crossover volume the FPGA's near-zero NRE wins, above it the ASIC's low per-unit cost wins."
+options = [
+  { text = "The clock frequency of the design" },
+  { text = "Production volume balancing NRE against per-unit cost", correct = true },
+  { text = "The number of SLRs in the package" },
+  { text = "The coverage achieved in simulation" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which statement about soft cores versus a hard core is correct?"
+explanation = "A soft RISC-V runs ~100-200 MHz but costs only LUTs, so you can instantiate several for parallel work."
+options = [
+  { text = "Soft cores run faster single-thread than a 1 GHz hard core" },
+  { text = "Soft cores cost only LUTs and win on parallel, customizable, deterministic work", correct = true },
+  { text = "Hard cores cannot run Linux" },
+  { text = "Soft cores cannot be extended with custom instructions" },
+]
+
+[[lessons.quiz]]
+prompt = "For an HLS loop pipelined at initiation interval II over N iterations with latency L, the total cycles are about?"
+explanation = "Total cycles approximate (N-1)*II + L, so driving II to 1 dominates throughput as N grows."
+options = [
+  { text = "N * L" },
+  { text = "(N - 1) * II + L", correct = true },
+  { text = "II / N + L" },
+  { text = "L - (N - 1) * II" },
+]
+
+[[lessons.quiz]]
+prompt = "How do FPGAs raise operational intensity to beat the memory roof?"
+explanation = "FPGAs keep data on-chip via BRAM and streaming to raise operational intensity instead of thrashing memory."
+options = [
+  { text = "By adding more external memory channels only" },
+  { text = "By keeping data on-chip (BRAM, streaming) instead of thrashing external memory", correct = true },
+  { text = "By lowering the fabric clock" },
+  { text = "By using bare-metal firmware on a soft core" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pair of defenses protects FPGA configuration against single-event upsets?"
+explanation = "Scrubbing reads back and corrects config memory via ECC; TMR triplicates and votes so one upset is outvoted."
+options = [
+  { text = "Pipelining and unrolling" },
+  { text = "Configuration scrubbing and triple modular redundancy (TMR)", correct = true },
+  { text = "Constrained-random tests and assertions" },
+  { text = "Floorplanning and HBM in package" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the ILA debug core trade off when capturing signals?"
+explanation = "Capturing W bits at depth D uses about W*D bits of BRAM, so there is always a width-vs-depth budget."
+options = [
+  { text = "Clock frequency against the number of soft cores" },
+  { text = "Capture width against depth, since W x D bits of BRAM are used", correct = true },
+  { text = "NRE against per-unit cost" },
+  { text = "Parallel fraction p against accelerator speedup s" },
+]

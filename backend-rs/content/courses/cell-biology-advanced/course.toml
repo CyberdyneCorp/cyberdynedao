@@ -1,0 +1,314 @@
+title = "Cell Biology — Advanced"
+description = "State-of-the-art and applied cell biology: cell-cycle control and its checkpoints, apoptosis and programmed death, the hallmarks of cancer and its kinetics, super-resolution and live imaging, single-cell omics and CRISPR, and deep-learning image analysis. Connects mechanism to modern computational and imaging methods with interactive plots."
+level = "Advanced"
+
+[[lessons]]
+title = "Cell-cycle control and checkpoints"
+type = "text"
+duration = "13 min"
+body = "00-cell-cycle-control-and-checkpoints.md"
+
+[[lessons]]
+title = "Quiz: Cell-cycle control and checkpoints"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What complexes drive transitions through the cell cycle?"
+explanation = "Oscillating cyclins activate constitutive CDKs to time each transition."
+options = [
+  { text = "Cyclin-CDK complexes", correct = true },
+  { text = "Histone-DNA complexes" },
+  { text = "Ribosome-tRNA complexes" },
+  { text = "Bcl-2-Bax complexes" },
+]
+
+[[lessons.quiz]]
+prompt = "The spindle assembly checkpoint prevents what until chromosomes are attached?"
+explanation = "The SAC holds the APC/C inactive until all kinetochores are properly bioriented."
+options = [
+  { text = "Activation of the APC/C and the onset of anaphase", correct = true },
+  { text = "DNA replication in S phase" },
+  { text = "Translation of mRNA" },
+  { text = "Entry into G1" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is M-CDK activation described as switch-like (bistable)?"
+explanation = "Positive feedback (Cdc25/Wee1) creates an ultrasensitive switch for irreversible commitment."
+options = [
+  { text = "Feedback makes activation steep and all-or-none, committing to mitosis", correct = true },
+  { text = "It rises linearly with cyclin" },
+  { text = "It never changes" },
+  { text = "It is purely random" },
+]
+
+[[lessons]]
+title = "Apoptosis and programmed cell death"
+type = "text"
+duration = "12 min"
+body = "02-apoptosis-and-programmed-cell-death.md"
+
+[[lessons]]
+title = "Quiz: Apoptosis and programmed cell death"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which enzymes execute apoptosis?"
+explanation = "Caspases are cysteine proteases that drive the apoptotic cascade."
+options = [
+  { text = "Caspases", correct = true },
+  { text = "DNA polymerases" },
+  { text = "ATP synthases" },
+  { text = "Kinesins" },
+]
+
+[[lessons.quiz]]
+prompt = "The intrinsic apoptotic pathway is gated at which organelle?"
+explanation = "Bax/Bak permeabilize the mitochondrial outer membrane, releasing cytochrome c."
+options = [
+  { text = "The mitochondrion (MOMP, cytochrome c release)", correct = true },
+  { text = "The nucleus" },
+  { text = "The Golgi apparatus" },
+  { text = "The lysosome" },
+]
+
+[[lessons.quiz]]
+prompt = "How do anti-apoptotic Bcl-2 family members act?"
+explanation = "Bcl-2 and Bcl-xL inhibit the pore-forming Bax/Bak, raising the death threshold."
+options = [
+  { text = "They restrain Bax/Bak to prevent membrane permeabilization", correct = true },
+  { text = "They directly cut DNA" },
+  { text = "They synthesize ATP" },
+  { text = "They activate executioner caspases directly" },
+]
+
+[[lessons]]
+title = "Cancer: hallmarks and growth kinetics"
+type = "text"
+duration = "13 min"
+body = "04-cancer-hallmarks-and-growth-kinetics.md"
+
+[[lessons]]
+title = "Quiz: Cancer: hallmarks and growth kinetics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which is a hallmark of cancer?"
+explanation = "Evading apoptosis is a classic Hanahan-Weinberg hallmark."
+options = [
+  { text = "Resisting apoptosis (cell death)", correct = true },
+  { text = "Reduced proliferation" },
+  { text = "Increased dependence on growth signals" },
+  { text = "Loss of genome instability" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does real tumor growth deviate from pure exponential growth?"
+explanation = "Resource limitation decelerates growth, giving a saturating Gompertzian curve."
+options = [
+  { text = "Nutrient and oxygen limits slow growth as the tumor enlarges (Gompertzian)", correct = true },
+  { text = "Tumors stop dividing immediately" },
+  { text = "Cells shrink over time" },
+  { text = "Mutations stop accumulating" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a 'driver' mutation?"
+explanation = "Drivers promote cancer; passengers ride along without conferring advantage."
+options = [
+  { text = "A mutation that confers a selective growth advantage", correct = true },
+  { text = "A mutation with no effect on fitness" },
+  { text = "A mutation that always reverts" },
+  { text = "A mutation only found in normal cells" },
+]
+
+[[lessons]]
+title = "Super-resolution and live-cell imaging"
+type = "text"
+duration = "12 min"
+body = "06-super-resolution-and-live-cell-imaging.md"
+
+[[lessons]]
+title = "Quiz: Super-resolution and live-cell imaging"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Roughly what is the diffraction limit of conventional light microscopy?"
+explanation = "d is about lambda/(2 NA), roughly 200 nm for visible light."
+options = [
+  { text = "About 200 nm", correct = true },
+  { text = "About 2 nm" },
+  { text = "About 2 micrometers" },
+  { text = "About 200 micrometers" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technique localizes single blinking molecules to beat the diffraction limit?"
+explanation = "PALM/STORM precisely localize sparse, blinking emitters to reach ~10-30 nm."
+options = [
+  { text = "PALM/STORM", correct = true },
+  { text = "Brightfield microscopy" },
+  { text = "Conventional confocal microscopy" },
+  { text = "X-ray crystallography" },
+]
+
+[[lessons.quiz]]
+prompt = "How does localization precision scale with detected photons N?"
+explanation = "More photons sharpen localization, with sigma about s/sqrt(N)."
+options = [
+  { text = "It improves roughly as 1/sqrt(N)", correct = true },
+  { text = "It worsens as N increases" },
+  { text = "It is independent of N" },
+  { text = "It improves linearly with N" },
+]
+
+[[lessons]]
+title = "Single-cell omics and CRISPR"
+type = "text"
+duration = "13 min"
+body = "08-single-cell-omics-and-crispr.md"
+
+[[lessons]]
+title = "Quiz: Single-cell omics and CRISPR"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the purpose of UMIs in single-cell RNA sequencing?"
+explanation = "Unique molecular identifiers tag each original transcript so PCR duplicates are collapsed."
+options = [
+  { text = "To count individual molecules rather than amplified reads", correct = true },
+  { text = "To cut the genome" },
+  { text = "To stain the cell membrane" },
+  { text = "To measure pH" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method is commonly used to visualize scRNA-seq clusters in 2D?"
+explanation = "Nonlinear embeddings like UMAP/t-SNE project high-dimensional cell profiles to 2D."
+options = [
+  { text = "UMAP (or t-SNE) after PCA", correct = true },
+  { text = "Gel electrophoresis" },
+  { text = "Mass spectrometry" },
+  { text = "Northern blotting" },
+]
+
+[[lessons.quiz]]
+prompt = "How does catalytically dead Cas9 (dCas9) modulate genes without cutting?"
+explanation = "dCas9 binds the target and, via fused effectors, represses or activates expression."
+options = [
+  { text = "Fused to repressor or activator domains, it tunes transcription (CRISPRi/a)", correct = true },
+  { text = "It still makes double-strand breaks" },
+  { text = "It deletes whole chromosomes" },
+  { text = "It only edits RNA" },
+]
+
+[[lessons]]
+title = "Deep learning for cellular image analysis"
+type = "text"
+duration = "12 min"
+body = "10-deep-learning-for-cellular-image-analysis.md"
+
+[[lessons]]
+title = "Quiz: Deep learning for cellular image analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which architecture is widely used for cell and nucleus segmentation?"
+explanation = "U-Net and tools like Cellpose/StarDist excel at biomedical instance segmentation."
+options = [
+  { text = "U-Net (encoder-decoder with skip connections)", correct = true },
+  { text = "A linear regression model" },
+  { text = "A single decision tree" },
+  { text = "A Fourier transform" },
+]
+
+[[lessons.quiz]]
+prompt = "What is 'virtual staining' in microscopy deep learning?"
+explanation = "Networks learn to infer fluorescence signals from unstained inputs, reducing labeling."
+options = [
+  { text = "Predicting fluorescence labels from label-free (e.g. brightfield) images", correct = true },
+  { text = "Physically swelling the sample" },
+  { text = "Adding more antibodies" },
+  { text = "Increasing laser power" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is held-out-plate validation important for these models?"
+explanation = "Validating across separate plates/instruments exposes batch effects that per-cell splits hide."
+options = [
+  { text = "To detect batch effects and domain shift, avoiding overstated performance", correct = true },
+  { text = "Because it speeds up training" },
+  { text = "Because it removes the need for labels" },
+  { text = "Because it increases image resolution" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which checkpoint guards against entering mitosis with damaged DNA?"
+explanation = "The G2/M checkpoint halts cells with DNA damage before mitosis."
+options = [
+  { text = "The G2/M DNA-damage checkpoint (ATM/ATR -> Chk -> p53)", correct = true },
+  { text = "The G1 restriction point only" },
+  { text = "The spindle assembly checkpoint" },
+  { text = "There is no such checkpoint" },
+]
+
+[[lessons.quiz]]
+prompt = "After MOMP, caspase activation is best described as what?"
+explanation = "Once the mitochondrion is permeabilized, the caspase cascade commits the cell to death."
+options = [
+  { text = "An irreversible, self-amplifying switch (point of no return)", correct = true },
+  { text = "Easily reversible" },
+  { text = "Linear and slow" },
+  { text = "Completely random" },
+]
+
+[[lessons.quiz]]
+prompt = "Synthetic lethality is exploited therapeutically by which drug class in BRCA-mutant tumors?"
+explanation = "PARP inhibition is synthetically lethal with BRCA deficiency in homologous recombination."
+options = [
+  { text = "PARP inhibitors", correct = true },
+  { text = "Antihistamines" },
+  { text = "Statins" },
+  { text = "Beta-blockers" },
+]
+
+[[lessons.quiz]]
+prompt = "Which microscopy approach minimizes phototoxicity for long volumetric live imaging?"
+explanation = "Light-sheet illuminates only the focal plane, greatly reducing phototoxicity."
+options = [
+  { text = "Light-sheet microscopy", correct = true },
+  { text = "Electron microscopy" },
+  { text = "X-ray diffraction" },
+  { text = "Standard widefield with continuous illumination" },
+]
+
+[[lessons.quiz]]
+prompt = "A pooled CRISPR screen read out by single-cell sequencing is called what?"
+explanation = "Perturb-seq couples pooled CRISPR perturbations with single-cell transcriptomic readout."
+options = [
+  { text = "Perturb-seq", correct = true },
+  { text = "Sanger sequencing" },
+  { text = "Western blotting" },
+  { text = "FRAP" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does self-supervised pretraining help cellular image models?"
+explanation = "Diminishing returns on labeled data motivate pretraining on large unlabeled corpora."
+options = [
+  { text = "Labeled-data learning curves saturate, so pretraining reduces labeling needs", correct = true },
+  { text = "Because labels are never useful" },
+  { text = "Because it removes the need for any images" },
+  { text = "Because it eliminates batch effects automatically" },
+]

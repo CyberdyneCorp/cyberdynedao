@@ -1,0 +1,314 @@
+title = "Machine Design & Elements — Intermediate"
+description = "The core quantitative methods of machine design: building the corrected endurance limit with Marin factors, the mean-stress fatigue criteria (Goodman, Gerber, Soderberg), shaft design under combined fluctuating loads (ASME/DE-Goodman), rolling-element bearing selection by L10 life, spur-gear bending and contact stress, and bolted-joint preload analysis. Worked equations, plots and Python computations throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Endurance limit and Marin factors"
+type = "text"
+duration = "12 min"
+body = "00-endurance-limit-and-marin-factors.md"
+
+[[lessons]]
+title = "Quiz: Endurance limit and Marin factors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The uncorrected endurance limit is commonly estimated as:"
+explanation = "Se' is roughly 0.5 Sut for steels up to about 1400 MPa."
+options = [
+  { text = "about half the ultimate tensile strength", correct = true },
+  { text = "twice the ultimate strength" },
+  { text = "equal to the yield strength" },
+  { text = "zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Marin factors are used to:"
+explanation = "ka..ke account for surface, size, load, temperature and reliability."
+options = [
+  { text = "derate the lab endurance limit for real-part conditions", correct = true },
+  { text = "increase the endurance limit above the lab value" },
+  { text = "compute the static factor of safety" },
+  { text = "find the bearing life" },
+]
+
+[[lessons.quiz]]
+prompt = "Each Marin factor is generally:"
+explanation = "Real conditions only lower the endurance limit, so factors are <= 1."
+options = [
+  { text = "less than or equal to 1, reducing Se", correct = true },
+  { text = "greater than 1, raising Se" },
+  { text = "always exactly 1" },
+  { text = "negative" },
+]
+
+[[lessons]]
+title = "Mean stress: Goodman, Gerber, Soderberg"
+type = "text"
+duration = "12 min"
+body = "02-mean-stress-goodman-gerber-soderberg.md"
+
+[[lessons]]
+title = "Quiz: Mean stress: Goodman, Gerber, Soderberg"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A positive (tensile) mean stress generally:"
+explanation = "Tensile mean stress shifts the operating point toward failure."
+options = [
+  { text = "reduces fatigue life", correct = true },
+  { text = "increases fatigue life" },
+  { text = "has no effect on fatigue" },
+  { text = "eliminates the alternating stress" },
+]
+
+[[lessons.quiz]]
+prompt = "The Goodman criterion draws a straight line between:"
+explanation = "Goodman connects Se (sigma_a axis) to Sut (sigma_m axis)."
+options = [
+  { text = "Se on the alternating axis and Sut on the mean axis", correct = true },
+  { text = "Se and Sy" },
+  { text = "Sut and zero" },
+  { text = "two yield points" },
+]
+
+[[lessons.quiz]]
+prompt = "Among the three criteria, the most conservative is usually:"
+explanation = "Soderberg goes to the yield strength, giving the smallest safe region."
+options = [
+  { text = "Soderberg (uses Sy on the mean axis)", correct = true },
+  { text = "Gerber" },
+  { text = "Goodman" },
+  { text = "none are conservative" },
+]
+
+[[lessons]]
+title = "Shaft design under combined loading"
+type = "text"
+duration = "13 min"
+body = "04-shaft-design-under-combined-loading.md"
+
+[[lessons]]
+title = "Quiz: Shaft design under combined loading"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A rotating shaft with a steady transverse load experiences:"
+explanation = "Rotation turns a constant bending moment into reversed bending."
+options = [
+  { text = "fully reversed bending plus steady torsion", correct = true },
+  { text = "steady bending only" },
+  { text = "no fatigue loading" },
+  { text = "pure axial load" },
+]
+
+[[lessons.quiz]]
+prompt = "The DE-Goodman shaft equation solves directly for the:"
+explanation = "It combines distortion-energy stresses with Goodman and is solved for d."
+options = [
+  { text = "required shaft diameter d", correct = true },
+  { text = "bearing L10 life" },
+  { text = "gear module" },
+  { text = "weld FAT class" },
+]
+
+[[lessons.quiz]]
+prompt = "After sizing a shaft for strength, the next checks are typically:"
+explanation = "Shafts often fail serviceability before fatigue, so check stiffness and whirl."
+options = [
+  { text = "deflection and critical speed (whirl)", correct = true },
+  { text = "paint thickness" },
+  { text = "bolt preload only" },
+  { text = "none are needed" },
+]
+
+[[lessons]]
+title = "Rolling-element bearing life"
+type = "text"
+duration = "12 min"
+body = "06-rolling-element-bearing-life.md"
+
+[[lessons]]
+title = "Quiz: Rolling-element bearing life"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The L10 life of a rolling-element bearing follows:"
+explanation = "L10 = (C/P)^a, with a = 3 for ball bearings."
+options = [
+  { text = "(C/P) raised to a power a (3 for balls)", correct = true },
+  { text = "C times P" },
+  { text = "P divided by C only" },
+  { text = "the square root of C" },
+]
+
+[[lessons.quiz]]
+prompt = "The basic dynamic load rating C corresponds to a life of:"
+explanation = "C is the load giving 1e6 revolutions at 90 percent reliability."
+options = [
+  { text = "one million revolutions for 90 percent of bearings", correct = true },
+  { text = "one revolution" },
+  { text = "infinite life for all bearings" },
+  { text = "one hour at any speed" },
+]
+
+[[lessons.quiz]]
+prompt = "Doubling the load on a ball bearing reduces its L10 life by about:"
+explanation = "Life scales as (C/P)^3, so 2x load cuts life by 2^3 = 8."
+options = [
+  { text = "a factor of eight", correct = true },
+  { text = "a factor of two" },
+  { text = "no change" },
+  { text = "a factor of sixteen" },
+]
+
+[[lessons]]
+title = "Spur gear bending and contact stress"
+type = "text"
+duration = "13 min"
+body = "08-spur-gear-bending-and-contact-stress.md"
+
+[[lessons]]
+title = "Quiz: Spur gear bending and contact stress"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Spur gear teeth are designed against:"
+explanation = "The Lewis/AGMA bending check and the Hertzian contact check both apply."
+options = [
+  { text = "root bending stress and surface contact stress", correct = true },
+  { text = "hoop stress and longitudinal stress" },
+  { text = "buckling and torsion only" },
+  { text = "preload and surge" },
+]
+
+[[lessons.quiz]]
+prompt = "The tangential tooth load Wt is obtained from:"
+explanation = "Wt = P / V, where V is the pitch-line velocity."
+options = [
+  { text = "transmitted power divided by pitch-line velocity", correct = true },
+  { text = "the module times the face width" },
+  { text = "the Lewis form factor" },
+  { text = "the bearing rating C" },
+]
+
+[[lessons.quiz]]
+prompt = "Surface (contact) fatigue in gears manifests as:"
+explanation = "Hertzian contact stress causes pitting, often governing hardened gears."
+options = [
+  { text = "pitting of the tooth flank", correct = true },
+  { text = "buckling of the rim" },
+  { text = "thread stripping" },
+  { text = "weld toe cracking" },
+]
+
+[[lessons]]
+title = "Bolted joints and preload"
+type = "text"
+duration = "12 min"
+body = "10-bolted-joints-and-preload.md"
+
+[[lessons]]
+title = "Quiz: Bolted joints and preload"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The joint stiffness constant C is defined as:"
+explanation = "C is the fraction of external load taken by the bolt."
+options = [
+  { text = "kb / (kb + km)", correct = true },
+  { text = "km / (kb + km)" },
+  { text = "kb times km" },
+  { text = "kb - km" },
+]
+
+[[lessons.quiz]]
+prompt = "Because members are much stiffer than the bolt, C is typically:"
+explanation = "A small C means the bolt sees only a fraction of the external load."
+options = [
+  { text = "about 0.2 to 0.3", correct = true },
+  { text = "about 0.9" },
+  { text = "exactly 1" },
+  { text = "negative" },
+]
+
+[[lessons.quiz]]
+prompt = "Recommended preload for a reusable connection is about:"
+explanation = "Fi = 0.75 Fp for reusable, 0.90 Fp for permanent joints."
+options = [
+  { text = "0.75 of the proof load", correct = true },
+  { text = "0.10 of the proof load" },
+  { text = "zero" },
+  { text = "twice the proof load" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The corrected endurance limit Se is the lab value multiplied by:"
+explanation = "Se = ka kb kc kd ke times Se', each Marin factor reducing it."
+options = [
+  { text = "the Marin factors (each <= 1)", correct = true },
+  { text = "the factor of safety" },
+  { text = "the bearing rating C" },
+  { text = "the gear module" },
+]
+
+[[lessons.quiz]]
+prompt = "On the mean-stress diagram, a point inside the Goodman line is:"
+explanation = "Inside the line n > 1; on the line n = 1."
+options = [
+  { text = "safe against fatigue (n greater than 1)", correct = true },
+  { text = "at the point of failure" },
+  { text = "always yielding" },
+  { text = "impossible" },
+]
+
+[[lessons.quiz]]
+prompt = "A rotating shaft converts a constant bending moment into:"
+explanation = "Rotation makes each fibre alternate between tension and compression."
+options = [
+  { text = "fully reversed (alternating) bending stress", correct = true },
+  { text = "steady stress" },
+  { text = "pure torsion" },
+  { text = "zero stress" },
+]
+
+[[lessons.quiz]]
+prompt = "Ball-bearing L10 life varies with load as:"
+explanation = "For ball bearings a = 3, so life = (C/P)^3."
+options = [
+  { text = "(C/P) cubed", correct = true },
+  { text = "C/P linear" },
+  { text = "(C/P) squared" },
+  { text = "the log of C/P" },
+]
+
+[[lessons.quiz]]
+prompt = "Gear tooth bending stress (Lewis/AGMA) decreases when you:"
+explanation = "sigma_b ~ Wt/(F m Y), so wider face reduces bending stress."
+options = [
+  { text = "increase the face width F", correct = true },
+  { text = "decrease the module" },
+  { text = "increase the transmitted load" },
+  { text = "reduce the face width" },
+]
+
+[[lessons.quiz]]
+prompt = "In a preloaded bolted joint, separation occurs when the external load reaches:"
+explanation = "Separation load P0 = Fi/(1-C); keep working load well below it."
+options = [
+  { text = "Fi / (1 - C)", correct = true },
+  { text = "Fi times C" },
+  { text = "zero" },
+  { text = "the proof load times 10" },
+]

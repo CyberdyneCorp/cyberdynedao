@@ -1,0 +1,314 @@
+title = "Computational Target Identification — Basics"
+description = "What a drug target is and why we look for one. The intuition behind target identification: disease as perturbed biology, the central dogma as a chain of interventable steps, the major target classes, and the first lines of computational evidence — differential expression, pathways and the basics of binding. Built on real molecular detail with interactive plots and pathway diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "What is a drug target?"
+type = "text"
+duration = "10 min"
+body = "00-what-is-a-drug-target.md"
+
+[[lessons]]
+title = "Quiz: What is a drug target?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a drug target?"
+explanation = "A target is usually a protein whose activity a drug modulates therapeutically."
+options = [
+  { text = "A biomolecule whose modulation changes the course of a disease", correct = true },
+  { text = "The disease symptom itself" },
+  { text = "The patient population in a trial" },
+  { text = "A laboratory reagent used for staining" },
+]
+
+[[lessons.quiz]]
+prompt = "Which two axes run through all of target identification?"
+explanation = "A useful target must be biologically relevant and pharmacologically tractable."
+options = [
+  { text = "Disease relevance and druggability", correct = true },
+  { text = "Cost and marketing" },
+  { text = "Color and solubility" },
+  { text = "Patent length and branding" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a good target usually upstream in disease causation?"
+explanation = "Causality upstream means modulation propagates a therapeutic change."
+options = [
+  { text = "Perturbing it can shift the phenotype toward health", correct = true },
+  { text = "Upstream molecules are always cheaper to make" },
+  { text = "It guarantees zero side effects" },
+  { text = "Downstream molecules cannot be measured" },
+]
+
+[[lessons]]
+title = "Disease biology as perturbed networks"
+type = "text"
+duration = "11 min"
+body = "02-disease-biology-as-perturbed-networks.md"
+
+[[lessons]]
+title = "Quiz: Disease biology as perturbed networks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is disease best described in systems terms?"
+explanation = "The phenotype emerges from many altered genes and proteins."
+options = [
+  { text = "A perturbation of a biological network, not one isolated broken gene", correct = true },
+  { text = "Always a single point mutation acting alone" },
+  { text = "A purely random measurement" },
+  { text = "Only an environmental effect with no molecular basis" },
+]
+
+[[lessons.quiz]]
+prompt = "Which intervention level matches an antisense or siRNA modality?"
+explanation = "Antisense and siRNA silence the transcript before translation."
+options = [
+  { text = "The mRNA (transcript) level", correct = true },
+  { text = "The DNA replication origin" },
+  { text = "The protein active site directly" },
+  { text = "The cell membrane lipid" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the midpoint (EC50/IC50) of a dose-response curve tell you?"
+explanation = "The midpoint marks half-maximal response; steepness marks switch-like behaviour."
+options = [
+  { text = "The potency: the intervention strength giving half-maximal effect", correct = true },
+  { text = "The maximum possible effect" },
+  { text = "The number of genes mutated" },
+  { text = "The molecular weight of the drug" },
+]
+
+[[lessons]]
+title = "Target classes and modalities"
+type = "text"
+duration = "11 min"
+body = "04-target-classes-and-modalities.md"
+
+[[lessons]]
+title = "Quiz: Target classes and modalities"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which target class is the single largest for small-molecule drugs?"
+explanation = "GPCRs are the largest small-molecule drug target class."
+options = [
+  { text = "G-protein-coupled receptors (GPCRs)", correct = true },
+  { text = "Histones" },
+  { text = "Ribosomal RNAs" },
+  { text = "Lipid droplets" },
+]
+
+[[lessons.quiz]]
+prompt = "Which modality is the natural choice for a secreted cytokine?"
+explanation = "Secreted and surface proteins are well suited to antibody neutralisation."
+options = [
+  { text = "An antibody / biologic", correct = true },
+  { text = "A competitive active-site inhibitor" },
+  { text = "An ion-channel blocker" },
+  { text = "A DNA intercalator" },
+]
+
+[[lessons.quiz]]
+prompt = "In Michaelis-Menten kinetics, what does a competitive inhibitor do?"
+explanation = "Competitive inhibition increases apparent Km, shifting the saturation curve right."
+options = [
+  { text = "Raises the apparent Km so more substrate is needed for the same velocity", correct = true },
+  { text = "Lowers Vmax to zero permanently" },
+  { text = "Changes the substrate's molecular formula" },
+  { text = "Has no effect on enzyme velocity" },
+]
+
+[[lessons]]
+title = "Differential expression as a first signal"
+type = "text"
+duration = "11 min"
+body = "06-differential-expression-as-a-first-signal.md"
+
+[[lessons]]
+title = "Quiz: Differential expression as a first signal"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does log2 fold-change measure?"
+explanation = "log2FC summarises how much a gene's expression changes between groups."
+options = [
+  { text = "The ratio of disease to control mean expression on a log2 scale", correct = true },
+  { text = "The absolute number of cells sequenced" },
+  { text = "The p-value of a test" },
+  { text = "The length of the gene in base pairs" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must we control the false discovery rate in differential expression?"
+explanation = "Multiple testing inflates false positives; BH FDR controls them."
+options = [
+  { text = "Thousands of genes are tested, so some look extreme by chance", correct = true },
+  { text = "Genes never change by chance" },
+  { text = "FDR makes fold-changes larger" },
+  { text = "It removes the need for normalisation" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is differential expression only correlative evidence?"
+explanation = "DE cannot distinguish driver from passenger on its own."
+options = [
+  { text = "A gene may change because it drives disease or merely responds to it", correct = true },
+  { text = "Because expression cannot be measured accurately" },
+  { text = "Because fold-changes are always wrong" },
+  { text = "Because it proves causation directly" },
+]
+
+[[lessons]]
+title = "Pathways and biological context"
+type = "text"
+duration = "10 min"
+body = "08-pathways-and-biological-context.md"
+
+[[lessons]]
+title = "Quiz: Pathways and biological context"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is a coordinated pathway change more convincing than one gene?"
+explanation = "Concordant changes across a pathway implicate a mechanism."
+options = [
+  { text = "It points to a coherent mechanism rather than an isolated signal", correct = true },
+  { text = "Single genes can never be measured" },
+  { text = "Pathways ignore statistics" },
+  { text = "It guarantees the gene is druggable" },
+]
+
+[[lessons.quiz]]
+prompt = "Which resources curate biological pathways and gene sets?"
+explanation = "KEGG, Reactome and GO encode pathway and functional annotations."
+options = [
+  { text = "KEGG, Reactome and the Gene Ontology", correct = true },
+  { text = "PubMed and arXiv only" },
+  { text = "BLAST and Bowtie" },
+  { text = "Excel and PowerPoint" },
+]
+
+[[lessons.quiz]]
+prompt = "What statistical test underlies over-representation (enrichment) analysis?"
+explanation = "Enrichment compares observed overlap to chance via the hypergeometric test."
+options = [
+  { text = "A hypergeometric / Fisher's exact test on the overlap", correct = true },
+  { text = "A simple average of expression" },
+  { text = "A Fourier transform" },
+  { text = "A linear regression of sample order" },
+]
+
+[[lessons]]
+title = "Binding, affinity and the dose-response idea"
+type = "text"
+duration = "10 min"
+body = "10-binding-affinity-and-the-dose-response-idea.md"
+
+[[lessons]]
+title = "Quiz: Binding, affinity and the dose-response idea"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the dissociation constant Kd represent?"
+explanation = "Kd is the half-occupancy concentration; smaller Kd means tighter binding."
+options = [
+  { text = "The drug concentration at which half the target is occupied", correct = true },
+  { text = "The molecular weight of the target" },
+  { text = "The number of binding sites total" },
+  { text = "The speed of diffusion in water" },
+]
+
+[[lessons.quiz]]
+prompt = "A smaller Kd corresponds to what?"
+explanation = "Affinity is inversely related to Kd."
+options = [
+  { text = "Higher affinity (tighter binding)", correct = true },
+  { text = "Lower affinity (weaker binding)" },
+  { text = "A larger protein" },
+  { text = "No binding at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Hill coefficient greater than 1 indicate?"
+explanation = "Hill coefficients above 1 reflect positive cooperativity and steeper curves."
+options = [
+  { text = "Cooperative, switch-like dose-response behaviour", correct = true },
+  { text = "No binding occurs" },
+  { text = "The drug is insoluble" },
+  { text = "A purely linear response" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which best defines target identification?"
+explanation = "It pairs disease relevance with druggability."
+options = [
+  { text = "Proposing a biomolecule and assembling evidence it is disease-relevant and tractable", correct = true },
+  { text = "Choosing a clinical trial endpoint" },
+  { text = "Naming a marketed drug" },
+  { text = "Selecting a cell-staining dye" },
+]
+
+[[lessons.quiz]]
+prompt = "Which sequence describes the central dogma as interventable steps?"
+explanation = "Different modalities act at the transcript or protein level."
+options = [
+  { text = "DNA -> mRNA -> protein, each blockable by a different modality", correct = true },
+  { text = "Protein -> DNA -> mRNA" },
+  { text = "mRNA -> DNA -> lipid" },
+  { text = "Protein -> lipid -> DNA" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pairing of target class and modality is correct?"
+explanation = "Secreted proteins are classic antibody targets."
+options = [
+  { text = "Secreted cytokine -> antibody", correct = true },
+  { text = "Cytosolic enzyme -> antibody" },
+  { text = "GPCR -> DNA intercalator" },
+  { text = "Ion channel -> antisense to a lipid" },
+]
+
+[[lessons.quiz]]
+prompt = "On a volcano plot, where do the most compelling genes sit?"
+explanation = "Large, confident changes appear in the upper corners."
+options = [
+  { text = "Upper corners: large fold-change and high significance", correct = true },
+  { text = "Exactly at the origin" },
+  { text = "Along the bottom edge" },
+  { text = "Only on the left axis" },
+]
+
+[[lessons.quiz]]
+prompt = "What does enrichment analysis add to a flat gene list?"
+explanation = "Enrichment maps genes onto coherent pathways and mechanisms."
+options = [
+  { text = "Biological mechanism by finding over-represented pathways", correct = true },
+  { text = "A higher sequencing depth" },
+  { text = "A lower molecular weight" },
+  { text = "A guaranteed causal proof" },
+]
+
+[[lessons.quiz]]
+prompt = "The fraction of target bound versus drug concentration has what shape?"
+explanation = "Occupancy saturates as concentration rises, like enzyme and receptor curves."
+options = [
+  { text = "A saturating hyperbola approaching full occupancy", correct = true },
+  { text = "A straight line with no limit" },
+  { text = "A decaying exponential to zero" },
+  { text = "A flat horizontal line" },
+]

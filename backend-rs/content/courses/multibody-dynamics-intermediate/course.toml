@@ -1,0 +1,314 @@
+title = "Multibody Dynamics & Simulation — Intermediate"
+description = "The core quantitative methods: constraint equations and the Jacobian, Newton-Euler and Lagrangian formulations, the descriptor (DAE) form with Lagrange multipliers, constraint stabilization, and explicit/implicit numerical integration. Worked code in SciPy and MATLAB."
+level = "Intermediate"
+
+[[lessons]]
+title = "Generalized coordinates and constraint equations"
+type = "text"
+duration = "13 min"
+body = "00-generalized-coordinates-and-constraint-equations.md"
+
+[[lessons]]
+title = "Quiz: Generalized coordinates and constraint equations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A holonomic constraint is written at which level?"
+explanation = "Holonomic constraints are algebraic relations among positions."
+options = [
+  { text = "Position: Phi(q, t) = 0", correct = true },
+  { text = "Force level only" },
+  { text = "Acceleration level only" },
+  { text = "It cannot be written algebraically" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the constraint Jacobian?"
+explanation = "Phi_q maps coordinate rates to constraint rates and is central to the dynamics."
+options = [
+  { text = "The partial derivative of Phi with respect to q", correct = true },
+  { text = "The total system mass" },
+  { text = "The integral of the forces" },
+  { text = "The inverse of the inertia tensor" },
+]
+
+[[lessons.quiz]]
+prompt = "Rolling without slipping (xdot = R thetadot) is an example of a"
+explanation = "It constrains velocities and cannot be integrated to a position relation."
+options = [
+  { text = "nonholonomic constraint", correct = true },
+  { text = "holonomic position constraint" },
+  { text = "force constraint" },
+  { text = "redundant constraint that can be dropped" },
+]
+
+[[lessons]]
+title = "Newton-Euler equations of motion"
+type = "text"
+duration = "13 min"
+body = "02-newton-euler-equations-of-motion.md"
+
+[[lessons]]
+title = "Quiz: Newton-Euler equations of motion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In M qddot + Phi_q^T lambda = Q, what do the multipliers lambda represent?"
+explanation = "Lagrange multipliers are the constraint forces enforcing the joints."
+options = [
+  { text = "The joint constraint (reaction) forces", correct = true },
+  { text = "The applied external torques" },
+  { text = "The body masses" },
+  { text = "The integration time step" },
+]
+
+[[lessons.quiz]]
+prompt = "The augmented KKT system is solved simultaneously for"
+explanation = "The block system yields both accelerations and reaction forces."
+options = [
+  { text = "accelerations qddot and multipliers lambda", correct = true },
+  { text = "only the positions" },
+  { text = "only the velocities" },
+  { text = "only the masses" },
+]
+
+[[lessons.quiz]]
+prompt = "For a planar rigid body, the mass block is"
+explanation = "Two translational masses and one rotational inertia about G."
+options = [
+  { text = "diag(m, m, I_G)", correct = true },
+  { text = "diag(m, m, m)" },
+  { text = "diag(I_G, I_G, I_G)" },
+  { text = "a full dense 6x6 matrix" },
+]
+
+[[lessons]]
+title = "Lagrangian formulation"
+type = "text"
+duration = "13 min"
+body = "04-lagrangian-formulation.md"
+
+[[lessons]]
+title = "Quiz: Lagrangian formulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Lagrangian is defined as"
+explanation = "The Lagrangian is kinetic energy minus potential energy."
+options = [
+  { text = "L = T - V (kinetic minus potential energy)", correct = true },
+  { text = "L = T + V" },
+  { text = "L = V - T" },
+  { text = "L = m a" },
+]
+
+[[lessons.quiz]]
+prompt = "An advantage of using minimal generalized coordinates is that"
+explanation = "Workless constraint forces drop out in minimal coordinates."
+options = [
+  { text = "ideal joint reactions doing no work never appear", correct = true },
+  { text = "the mass matrix is always the identity" },
+  { text = "no energy needs to be computed" },
+  { text = "the system becomes static" },
+]
+
+[[lessons.quiz]]
+prompt = "Non-conservative generalized forces Q_nc model"
+explanation = "Conservative effects sit in V; motors and damping are non-conservative."
+options = [
+  { text = "motors and dampers", correct = true },
+  { text = "gravity" },
+  { text = "ideal spring potential energy" },
+  { text = "the mass distribution" },
+]
+
+[[lessons]]
+title = "The descriptor form: differential-algebraic equations"
+type = "text"
+duration = "12 min"
+body = "06-the-descriptor-form-differential-algebraic-equations.md"
+
+[[lessons]]
+title = "Quiz: The descriptor form: differential-algebraic equations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are the descriptor equations of motion a DAE rather than an ODE?"
+explanation = "The algebraic constraint coupled to the ODE makes the system a DAE."
+options = [
+  { text = "They include an algebraic constraint Phi = 0 with no lambda derivative", correct = true },
+  { text = "They contain no derivatives at all" },
+  { text = "They are linear" },
+  { text = "They have no constraints" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the differentiation index of the standard index-3 multibody DAE?"
+explanation = "Phi must be differentiated three times to recover an ODE for lambda."
+options = [
+  { text = "3", correct = true },
+  { text = "0" },
+  { text = "1" },
+  { text = "5" },
+]
+
+[[lessons.quiz]]
+prompt = "Reducing the index by solving at the acceleration level causes"
+explanation = "Only Phi-doubledot is enforced, so Phi and Phidot slowly drift."
+options = [
+  { text = "drift of the position and velocity constraints", correct = true },
+  { text = "perfect satisfaction of all constraints forever" },
+  { text = "the mass matrix to vanish" },
+  { text = "the system to become static" },
+]
+
+[[lessons]]
+title = "Constraint stabilization and drift"
+type = "text"
+duration = "12 min"
+body = "08-constraint-stabilization-and-drift.md"
+
+[[lessons]]
+title = "Quiz: Constraint stabilization and drift"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Baumgarte stabilization works by"
+explanation = "It adds 2 alpha Phidot + beta^2 Phi terms to drive errors to zero."
+options = [
+  { text = "feeding back position and velocity constraint error like a PD controller", correct = true },
+  { text = "ignoring the constraints entirely" },
+  { text = "increasing the body masses" },
+  { text = "switching to an explicit integrator" },
+]
+
+[[lessons.quiz]]
+prompt = "Coordinate projection corrects drift by"
+explanation = "A few Newton iterations restore the constraint manifold each step."
+options = [
+  { text = "projecting q back onto Phi(q) = 0 after each step", correct = true },
+  { text = "doubling the time step" },
+  { text = "removing all joints" },
+  { text = "setting all velocities to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Without stabilization, a simulated pendulum tends to"
+explanation = "Truncation and rounding accumulate as constraint drift."
+options = [
+  { text = "slowly violate its length constraint (drift)", correct = true },
+  { text = "conserve its length exactly to machine precision" },
+  { text = "stop moving immediately" },
+  { text = "gain infinite energy on step one" },
+]
+
+[[lessons]]
+title = "Numerical integration of multibody systems"
+type = "text"
+duration = "13 min"
+body = "10-numerical-integration-of-multibody-systems.md"
+
+[[lessons]]
+title = "Quiz: Numerical integration of multibody systems"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When are implicit integrators (BDF, Radau, generalized-alpha) preferred?"
+explanation = "Implicit methods take large stable steps despite stiffness."
+options = [
+  { text = "For stiff systems with fast time constants", correct = true },
+  { text = "Only for perfectly rigid frictionless systems" },
+  { text = "Never, explicit is always better" },
+  { text = "Only when there are no forces" },
+]
+
+[[lessons.quiz]]
+prompt = "A drawback of explicit Runge-Kutta methods on stiff systems is"
+explanation = "Explicit stability ties the step to the fastest time constant."
+options = [
+  { text = "the stable step size shrinks dramatically", correct = true },
+  { text = "they cannot represent any oscillation" },
+  { text = "they require no function evaluations" },
+  { text = "they always diverge even when non-stiff" },
+]
+
+[[lessons.quiz]]
+prompt = "Symplectic / variational integrators are valued because they"
+explanation = "They preserve geometric structure, ideal for conservative systems."
+options = [
+  { text = "conserve energy well over long horizons", correct = true },
+  { text = "are the fastest possible methods" },
+  { text = "eliminate the need for a mass matrix" },
+  { text = "only work for static problems" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Holonomic constraints relate which quantities directly?"
+explanation = "Holonomic constraints are algebraic position relations Phi(q,t) = 0."
+options = [
+  { text = "Positions (and possibly time)", correct = true },
+  { text = "Only accelerations" },
+  { text = "Only forces" },
+  { text = "Only temperatures" },
+]
+
+[[lessons.quiz]]
+prompt = "In the augmented system, the term Phi_q^T lambda represents"
+explanation = "Multipliers projected by the Jacobian transpose are the reactions."
+options = [
+  { text = "the constraint (joint reaction) forces", correct = true },
+  { text = "the gravity load only" },
+  { text = "the kinetic energy" },
+  { text = "the time derivative of mass" },
+]
+
+[[lessons.quiz]]
+prompt = "Both Newton-Euler and Lagrangian formulations ultimately lead to"
+explanation = "The two routes converge on the same constrained equations of motion."
+options = [
+  { text = "the same descriptor (DAE) equations of motion", correct = true },
+  { text = "completely unrelated equations" },
+  { text = "a purely static balance" },
+  { text = "an algebraic equation with no dynamics" },
+]
+
+[[lessons.quiz]]
+prompt = "The standard index-3 multibody DAE is challenging because"
+explanation = "High index demands index reduction plus stabilization."
+options = [
+  { text = "naive integration is unstable and constraints drift", correct = true },
+  { text = "it has a closed-form solution always" },
+  { text = "it contains no derivatives" },
+  { text = "it never involves the mass matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technique drives accumulated constraint error back toward zero each step?"
+explanation = "Projection and Baumgarte both correct constraint drift."
+options = [
+  { text = "Coordinate projection or Baumgarte stabilization", correct = true },
+  { text = "Increasing the body masses" },
+  { text = "Removing the joints" },
+  { text = "Using a larger time step" },
+]
+
+[[lessons.quiz]]
+prompt = "For a system with very stiff contact springs, the best integrator choice is"
+explanation = "Implicit methods handle stiffness without vanishingly small steps."
+options = [
+  { text = "an implicit method such as Radau or BDF", correct = true },
+  { text = "a low-order explicit method with a tiny step" },
+  { text = "no integration at all" },
+  { text = "a static solver" },
+]

@@ -1,0 +1,273 @@
+title = "Introduction to Bioinformatics — Basics"
+description = "What bioinformatics is and the biological data it works with: DNA, RNA and proteins as sequences; the central dogma; genomes and the cost of sequencing; the central computational problems (search, alignment, assembly, annotation); and the file formats and public databases that hold life-science data. Built on real biological detail with interactive plots and pipeline diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "What is bioinformatics and why it exists"
+type = "text"
+duration = "10 min"
+body = "00-what-is-bioinformatics-and-why-it-exists.md"
+
+[[lessons]]
+title = "Quiz: What is bioinformatics and why it exists"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Bioinformatics is best described as the science of what?"
+explanation = "It applies computation and statistics to biological data."
+options = [
+  { text = "Storing, searching and analysing biological data with computers", correct = true },
+  { text = "Breeding organisms for desirable traits" },
+  { text = "Designing laboratory glassware" },
+  { text = "Manufacturing pharmaceutical drugs" },
+]
+
+[[lessons.quiz]]
+prompt = "Which three fields most directly intersect in bioinformatics?"
+explanation = "It sits at the intersection of biology, computing and statistics."
+options = [
+  { text = "Biology, computer science and statistics", correct = true },
+  { text = "Chemistry, geology and astronomy" },
+  { text = "Economics, law and history" },
+  { text = "Mechanical, civil and electrical engineering" },
+]
+
+[[lessons.quiz]]
+prompt = "Why has computation become the bottleneck in modern biology?"
+explanation = "Cost per genome dropped faster than Moore's law, creating a data deluge."
+options = [
+  { text = "Sequencing cost fell faster than computing cost, so data volume exploded", correct = true },
+  { text = "Microscopes stopped improving" },
+  { text = "Biologists stopped collecting data" },
+  { text = "Computers became slower over time" },
+]
+
+[[lessons]]
+title = "Biological sequences: DNA, RNA and protein"
+type = "text"
+duration = "11 min"
+body = "02-biological-sequences-dna-rna-and-protein.md"
+
+[[lessons]]
+title = "Quiz: Biological sequences: DNA, RNA and protein"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which alphabet does DNA use?"
+explanation = "DNA uses A, C, G, T; RNA replaces T with U; protein uses 20 amino acids."
+options = [
+  { text = "A, C, G, T", correct = true },
+  { text = "A, C, G, U" },
+  { text = "20 amino-acid letters" },
+  { text = "0 and 1" },
+]
+
+[[lessons.quiz]]
+prompt = "The central dogma describes information flow in which order?"
+explanation = "DNA is transcribed to mRNA, which is translated to protein."
+options = [
+  { text = "DNA to RNA to protein", correct = true },
+  { text = "Protein to RNA to DNA" },
+  { text = "RNA to protein to DNA" },
+  { text = "Protein to DNA to RNA" },
+]
+
+[[lessons.quiz]]
+prompt = "How many distinct DNA k-mers of length k exist?"
+explanation = "With a 4-letter alphabet there are 4^k possible k-mers."
+options = [
+  { text = "4^k", correct = true },
+  { text = "k^4" },
+  { text = "4*k" },
+  { text = "2^k" },
+]
+
+[[lessons]]
+title = "The central computational problems"
+type = "text"
+duration = "12 min"
+body = "04-the-central-computational-problems.md"
+
+[[lessons]]
+title = "Quiz: The central computational problems"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Reconstructing a genome from many short overlapping reads is called what?"
+explanation = "Assembly stitches reads back into the original sequence."
+options = [
+  { text = "Assembly", correct = true },
+  { text = "Annotation" },
+  { text = "Translation" },
+  { text = "Bootstrapping" },
+]
+
+[[lessons.quiz]]
+prompt = "Labelling a genome with genes and regulatory features is called what?"
+explanation = "Annotation assigns biological meaning to genomic positions."
+options = [
+  { text = "Annotation", correct = true },
+  { text = "Alignment" },
+  { text = "Assembly" },
+  { text = "Replication" },
+]
+
+[[lessons.quiz]]
+prompt = "A naive all-against-all comparison of n sequences scales roughly as what?"
+explanation = "Pairwise comparison of n items is about n(n-1)/2, i.e. order n^2."
+options = [
+  { text = "n^2", correct = true },
+  { text = "log n" },
+  { text = "n" },
+  { text = "constant time" },
+]
+
+[[lessons]]
+title = "File formats: FASTA, FASTQ and beyond"
+type = "text"
+duration = "11 min"
+body = "06-file-formats-fasta-fastq-and-beyond.md"
+
+[[lessons]]
+title = "Quiz: File formats: FASTA, FASTQ and beyond"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does FASTQ add compared with FASTA?"
+explanation = "FASTQ stores reads plus a Phred quality line."
+options = [
+  { text = "Per-base quality scores", correct = true },
+  { text = "3D structure coordinates" },
+  { text = "Phylogenetic trees" },
+  { text = "Gene ontology terms" },
+]
+
+[[lessons.quiz]]
+prompt = "A Phred quality score of Q=30 corresponds to what error probability?"
+explanation = "Q = -10 log10(P), so Q=30 means P=10^-3 = 0.1%."
+options = [
+  { text = "0.001 (0.1%)", correct = true },
+  { text = "0.5 (50%)" },
+  { text = "0.1 (10%)" },
+  { text = "0.0 (never wrong)" },
+]
+
+[[lessons.quiz]]
+prompt = "Which format stores called genetic variants?"
+explanation = "VCF (Variant Call Format) records variants; BAM stores alignments."
+options = [
+  { text = "VCF", correct = true },
+  { text = "FASTA" },
+  { text = "PDB" },
+  { text = "FASTQ" },
+]
+
+[[lessons]]
+title = "Biological databases and resources"
+type = "text"
+duration = "11 min"
+body = "08-biological-databases-and-resources.md"
+
+[[lessons]]
+title = "Quiz: Biological databases and resources"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which database stores experimentally determined 3D protein structures?"
+explanation = "The Protein Data Bank (PDB) holds 3D structures."
+options = [
+  { text = "PDB", correct = true },
+  { text = "UniProt" },
+  { text = "SRA" },
+  { text = "GenBank" },
+]
+
+[[lessons.quiz]]
+prompt = "Which resource holds raw sequencing reads from experiments?"
+explanation = "The Sequence Read Archive (SRA) stores raw reads."
+options = [
+  { text = "SRA", correct = true },
+  { text = "PDB" },
+  { text = "RefSeq" },
+  { text = "Pfam" },
+]
+
+[[lessons.quiz]]
+prompt = "RefSeq is best described as which kind of resource?"
+explanation = "RefSeq provides curated reference sequences derived from GenBank."
+options = [
+  { text = "Curated, non-redundant reference sequences", correct = true },
+  { text = "A 3D structure archive" },
+  { text = "A raw-reads archive" },
+  { text = "A literature database" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the core aim of bioinformatics?"
+explanation = "It analyses biological data computationally to extract meaning."
+options = [
+  { text = "Apply computation and statistics to biological data", correct = true },
+  { text = "Replace all wet-lab experiments" },
+  { text = "Manufacture proteins industrially" },
+  { text = "Build microscopes" },
+]
+
+[[lessons.quiz]]
+prompt = "Which base pairs with adenine (A) in DNA?"
+explanation = "A pairs with T, and C pairs with G in double-stranded DNA."
+options = [
+  { text = "Thymine (T)", correct = true },
+  { text = "Guanine (G)" },
+  { text = "Cytosine (C)" },
+  { text = "Uracil in DNA" },
+]
+
+[[lessons.quiz]]
+prompt = "Translation reads mRNA in units of how many nucleotides?"
+explanation = "Codons are triplets; 64 codons encode 20 amino acids plus stops."
+options = [
+  { text = "Three (codons)", correct = true },
+  { text = "One" },
+  { text = "Two" },
+  { text = "Four" },
+]
+
+[[lessons.quiz]]
+prompt = "Which problem matches a query sequence against a large database?"
+explanation = "Database search finds where a query occurs among many sequences."
+options = [
+  { text = "Search (e.g. BLAST)", correct = true },
+  { text = "Assembly" },
+  { text = "Translation" },
+  { text = "Replication" },
+]
+
+[[lessons.quiz]]
+prompt = "On the Phred scale, higher quality scores mean what?"
+explanation = "P = 10^(-Q/10), so error falls steeply as Q rises."
+options = [
+  { text = "Exponentially lower error probability", correct = true },
+  { text = "Higher error probability" },
+  { text = "No relationship to error" },
+  { text = "Linearly higher error" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a primary nucleotide sequence archive?"
+explanation = "GenBank/ENA/DDBJ are the mirrored nucleotide archives."
+options = [
+  { text = "GenBank", correct = true },
+  { text = "PDB" },
+  { text = "Pfam" },
+  { text = "UniProt (proteins)" },
+]

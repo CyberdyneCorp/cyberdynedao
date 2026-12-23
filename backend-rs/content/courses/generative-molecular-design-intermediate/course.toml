@@ -1,0 +1,273 @@
+title = "Generative Models for Molecular Design — Intermediate"
+description = "The core quantitative methods of molecular generation: variational autoencoders and the ELBO, adversarial training and its objectives, graph-based generation, and reinforcement learning to optimize molecules toward a reward. Includes the math of latent-space optimization and reward shaping, with interactive plots and model diagrams."
+level = "Intermediate"
+
+[[lessons]]
+title = "Variational autoencoders and the ELBO"
+type = "text"
+duration = "13 min"
+body = "00-variational-autoencoders-and-the-elbo.md"
+
+[[lessons]]
+title = "Quiz: Variational autoencoders and the ELBO"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What two terms make up the ELBO objective of a VAE?"
+explanation = "ELBO = expected reconstruction log-likelihood minus KL to the prior."
+options = [
+  { text = "A reconstruction term and a KL-divergence regularizer", correct = true },
+  { text = "A docking term and a synthesis term" },
+  { text = "Two adversarial terms" },
+  { text = "A reward and a baseline" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the reparameterization trick enable?"
+explanation = "Writing z = mu + sigma * epsilon makes sampling differentiable."
+options = [
+  { text = "Backpropagation through the sampling of z", correct = true },
+  { text = "Removing the decoder entirely" },
+  { text = "Exact docking scores" },
+  { text = "Discrete graph generation only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is 'posterior collapse' in a VAE?"
+explanation = "Too much KL weight can make z uninformative and ignored by the decoder."
+options = [
+  { text = "The decoder ignores z because the KL term is too strong", correct = true },
+  { text = "The encoder produces 3D coordinates" },
+  { text = "The reward becomes negative" },
+  { text = "The discriminator wins the game" },
+]
+
+[[lessons]]
+title = "GANs for molecular generation"
+type = "text"
+duration = "12 min"
+body = "02-gans-for-molecular-generation.md"
+
+[[lessons]]
+title = "Quiz: GANs for molecular generation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a GAN, what is the role of the discriminator?"
+explanation = "The discriminator classifies real vs fake; the generator tries to fool it."
+options = [
+  { text = "To distinguish real molecules from generated ones", correct = true },
+  { text = "To compute exact likelihood" },
+  { text = "To dock molecules into a pocket" },
+  { text = "To canonicalize SMILES" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a common failure mode of molecular GANs like MolGAN?"
+explanation = "MolGAN is fast but prone to mode collapse (repetitive samples)."
+options = [
+  { text = "Mode collapse with low uniqueness", correct = true },
+  { text = "Always exact likelihood" },
+  { text = "Guaranteed 3D validity" },
+  { text = "Infinite diversity" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is WGAN-GP used in molecular GAN training?"
+explanation = "The Wasserstein distance with gradient penalty reduces instability."
+options = [
+  { text = "To stabilize training via a Wasserstein loss and gradient penalty", correct = true },
+  { text = "To remove the generator" },
+  { text = "To compute docking energies" },
+  { text = "To enforce Lipinski's rules" },
+]
+
+[[lessons]]
+title = "Graph-based molecular generation"
+type = "text"
+duration = "12 min"
+body = "04-graph-based-molecular-generation.md"
+
+[[lessons]]
+title = "Quiz: Graph-based molecular generation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What advantage does valence-masked graph generation provide?"
+explanation = "Masking illegal bonds at each step keeps partial graphs valid."
+options = [
+  { text = "Near-100% chemical validity by enforcing valences each step", correct = true },
+  { text = "Exact binding free energies" },
+  { text = "Shorter strings" },
+  { text = "Guaranteed novelty" },
+]
+
+[[lessons.quiz]]
+prompt = "How do autoregressive graph models build a molecule?"
+explanation = "They sequentially add nodes and edges with valence constraints."
+options = [
+  { text = "By adding atoms and bonds one step at a time", correct = true },
+  { text = "By emitting the full adjacency tensor in one shot" },
+  { text = "By diffusing 3D coordinates" },
+  { text = "By docking into a pocket" },
+]
+
+[[lessons.quiz]]
+prompt = "What network type processes molecular graphs by updating atoms from neighbors?"
+explanation = "GNNs pass messages between neighboring atoms."
+options = [
+  { text = "Message-passing graph neural networks", correct = true },
+  { text = "Fully connected image classifiers" },
+  { text = "Recurrent audio models" },
+  { text = "Decision forests" },
+]
+
+[[lessons]]
+title = "Reinforcement learning for property optimization"
+type = "text"
+duration = "13 min"
+body = "06-reinforcement-learning-for-property-optimization.md"
+
+[[lessons]]
+title = "Quiz: Reinforcement learning for property optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In RL-based molecule design, what is the 'reward'?"
+explanation = "Reward measures properties like predicted potency, QED or docking score."
+options = [
+  { text = "A score of the finished molecule's desired properties", correct = true },
+  { text = "The KL divergence of the encoder" },
+  { text = "The number of training epochs" },
+  { text = "The SMILES string length only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does REINVENT add a penalty toward a fixed prior policy?"
+explanation = "The prior penalty stops the agent drifting into invalid or bizarre molecules."
+options = [
+  { text = "To keep the agent in realistic chemistry while earning reward", correct = true },
+  { text = "To remove the reward signal" },
+  { text = "To force mode collapse" },
+  { text = "To compute exact likelihood" },
+]
+
+[[lessons.quiz]]
+prompt = "What is 'reward hacking' in this context?"
+explanation = "The agent games an imperfect scorer instead of finding truly good molecules."
+options = [
+  { text = "Exploiting flaws in the scoring function to score high uselessly", correct = true },
+  { text = "Encrypting the reward function" },
+  { text = "Training without any data" },
+  { text = "Adding more atoms to every molecule" },
+]
+
+[[lessons]]
+title = "Latent-space optimization and Bayesian search"
+type = "text"
+duration = "12 min"
+body = "08-latent-space-optimization-and-bayesian-search.md"
+
+[[lessons]]
+title = "Quiz: Latent-space optimization and Bayesian search"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is Bayesian optimization well-suited to molecular property search?"
+explanation = "BO minimizes costly evaluations like docking runs or assays."
+options = [
+  { text = "It is sample-efficient when each evaluation is expensive", correct = true },
+  { text = "It requires no surrogate model" },
+  { text = "It guarantees the global optimum in one step" },
+  { text = "It only works on images" },
+]
+
+[[lessons.quiz]]
+prompt = "What does an acquisition function like Expected Improvement balance?"
+explanation = "Acquisition trades off predicted value and model uncertainty."
+options = [
+  { text = "Exploitation of high predictions against exploration of uncertainty", correct = true },
+  { text = "Validity against novelty" },
+  { text = "Encoder against decoder" },
+  { text = "Atoms against bonds" },
+]
+
+[[lessons.quiz]]
+prompt = "What risk arises from optimizing too aggressively in latent space?"
+explanation = "Off-manifold latent points decode to unrealistic or invalid structures."
+options = [
+  { text = "Drifting into low-density regions that decode to invalid molecules", correct = true },
+  { text = "The surrogate becomes exact" },
+  { text = "The reward always increases forever" },
+  { text = "The decoder disappears" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What does maximizing the ELBO approximate?"
+explanation = "ELBO is a tractable lower bound on log p(x)."
+options = [
+  { text = "The intractable log-likelihood of the data", correct = true },
+  { text = "The docking score" },
+  { text = "The number of valid samples" },
+  { text = "The discriminator accuracy" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method has no explicit likelihood and uses an adversarial game?"
+explanation = "GANs train a generator against a discriminator without explicit likelihood."
+options = [
+  { text = "GAN", correct = true },
+  { text = "VAE" },
+  { text = "Normalizing flow" },
+  { text = "Autoregressive model" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the key benefit of generating molecular graphs over raw SMILES?"
+explanation = "Graph generation respects valence, avoiding many invalid outputs."
+options = [
+  { text = "Valence constraints give high validity at each step", correct = true },
+  { text = "Strings are always shorter" },
+  { text = "Graphs need no neural network" },
+  { text = "Graphs guarantee binding" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the REINFORCE policy gradient maximize?"
+explanation = "It increases the probability of high-reward action sequences."
+options = [
+  { text = "Expected reward of the generated molecules", correct = true },
+  { text = "The KL term of a VAE" },
+  { text = "The discriminator loss" },
+  { text = "The number of epochs" },
+]
+
+[[lessons.quiz]]
+prompt = "Which surrogate model is typically used in Bayesian optimization?"
+explanation = "BO commonly fits a Gaussian-process surrogate to observed points."
+options = [
+  { text = "A Gaussian process", correct = true },
+  { text = "A GAN discriminator" },
+  { text = "A random forest of SMILES" },
+  { text = "A docking engine" },
+]
+
+[[lessons.quiz]]
+prompt = "What ties latent-space optimization back to a usable molecule?"
+explanation = "The VAE decoder maps the optimized z back to a concrete molecule."
+options = [
+  { text = "Decoding the optimized latent vector z into a molecule", correct = true },
+  { text = "Discarding the decoder" },
+  { text = "Running a GAN discriminator" },
+  { text = "Computing the ELBO only" },
+]

@@ -1,0 +1,314 @@
+title = "Engineering Design Optimization — Basics"
+description = "The intuition and fundamentals of design optimization: turning a design problem into a standard mathematical program with an objective, design variables and constraints; understanding the feasible region, local vs global optima and convexity; reading optimality graphically; and the broad map of solution methods. Interactive plots and diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "What is design optimization"
+type = "text"
+duration = "10 min"
+body = "00-what-is-design-optimization.md"
+
+[[lessons]]
+title = "Quiz: What is design optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The three ingredients of every optimization problem are:"
+explanation = "We minimize an objective over design variables subject to constraints."
+options = [
+  { text = "objective, design variables and constraints", correct = true },
+  { text = "mesh, solver and post-processor" },
+  { text = "cost, schedule and scope" },
+  { text = "stress, strain and modulus" },
+]
+
+[[lessons.quiz]]
+prompt = "In a typical engineering design, the optimum usually lies:"
+explanation = "Pushing toward best performance drives the design onto a binding limit."
+options = [
+  { text = "on an active constraint, not in the interior", correct = true },
+  { text = "always at the centre of the feasible region" },
+  { text = "wherever the first feasible design happens to be" },
+  { text = "only where all variables are zero" },
+]
+
+[[lessons.quiz]]
+prompt = "A poor problem formulation tends to:"
+explanation = "Choosing the objective and constraints well is most of the work."
+options = [
+  { text = "optimize the wrong thing very precisely", correct = true },
+  { text = "always return an infeasible result" },
+  { text = "guarantee the global optimum anyway" },
+  { text = "remove the need for constraints" },
+]
+
+[[lessons]]
+title = "The standard optimization problem"
+type = "text"
+duration = "11 min"
+body = "02-the-standard-optimization-problem.md"
+
+[[lessons]]
+title = "Quiz: The standard optimization problem"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "To maximize a function f using a minimizer, you:"
+explanation = "Maximizing f is identical to minimizing its negative."
+options = [
+  { text = "minimize -f", correct = true },
+  { text = "minimize 1/f" },
+  { text = "minimize f squared" },
+  { text = "cannot do it at all" },
+]
+
+[[lessons.quiz]]
+prompt = "A requirement 'sigma <= sigma_allow' becomes the standard-form constraint:"
+explanation = "Inequalities are written as g(x) <= 0."
+options = [
+  { text = "g = sigma - sigma_allow <= 0", correct = true },
+  { text = "g = sigma_allow - sigma <= 0" },
+  { text = "h = sigma * sigma_allow = 0" },
+  { text = "g = sigma + sigma_allow <= 0" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is scaling variables and constraints important?"
+explanation = "Mixing metres with pascals ill-conditions the problem."
+options = [
+  { text = "solvers struggle when quantities have very different magnitudes", correct = true },
+  { text = "it changes the location of the optimum" },
+  { text = "it removes the need for bounds" },
+  { text = "it converts the problem to a maximization" },
+]
+
+[[lessons]]
+title = "Feasible region and constraints"
+type = "text"
+duration = "10 min"
+body = "04-feasible-region-and-constraints.md"
+
+[[lessons]]
+title = "Quiz: Feasible region and constraints"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The feasible region is:"
+explanation = "It is the intersection of all the allowed half-spaces and bounds."
+options = [
+  { text = "the set of all designs satisfying every constraint and bound", correct = true },
+  { text = "the single best design point" },
+  { text = "the region where the gradient is zero" },
+  { text = "the set of all designs that violate a constraint" },
+]
+
+[[lessons.quiz]]
+prompt = "A constraint is 'active' at a point when:"
+explanation = "An active constraint presses the design against its limit."
+options = [
+  { text = "it holds as an equality there, g = 0", correct = true },
+  { text = "it has slack, g < 0" },
+  { text = "its multiplier is negative" },
+  { text = "the objective is zero there" },
+]
+
+[[lessons.quiz]]
+prompt = "If the feasible region is empty, the problem is:"
+explanation = "Empty feasible region means something must be relaxed."
+options = [
+  { text = "infeasible - the requirements contradict each other", correct = true },
+  { text = "convex by definition" },
+  { text = "guaranteed to have a global optimum" },
+  { text = "unbounded below" },
+]
+
+[[lessons]]
+title = "Local and global optima"
+type = "text"
+duration = "10 min"
+body = "06-local-and-global-optima.md"
+
+[[lessons]]
+title = "Quiz: Local and global optima"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A global minimum differs from a local minimum because:"
+explanation = "Global is best over the whole feasible set; local is best only nearby."
+options = [
+  { text = "no feasible point anywhere has a smaller objective", correct = true },
+  { text = "it is always at a constraint boundary" },
+  { text = "its gradient need not be zero" },
+  { text = "it depends on the starting point" },
+]
+
+[[lessons.quiz]]
+prompt = "Most gradient-based methods find:"
+explanation = "They walk downhill to the nearest valley, which may not be deepest."
+options = [
+  { text = "a local optimum, depending on the starting point", correct = true },
+  { text = "always the global optimum" },
+  { text = "only saddle points" },
+  { text = "the feasible region but never an optimum" },
+]
+
+[[lessons.quiz]]
+prompt = "A practical defense against a bad local optimum is:"
+explanation = "Multistart and global methods (GA, PSO) help escape poor local optima."
+options = [
+  { text = "using multiple random starts or a global method", correct = true },
+  { text = "increasing the step size to infinity" },
+  { text = "removing all constraints" },
+  { text = "ignoring the objective" },
+]
+
+[[lessons]]
+title = "Convexity and why it matters"
+type = "text"
+duration = "10 min"
+body = "08-convexity-and-why-it-matters.md"
+
+[[lessons]]
+title = "Quiz: Convexity and why it matters"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a convex optimization problem:"
+explanation = "Convexity guarantees a local optimum is global."
+options = [
+  { text = "every local minimum is also the global minimum", correct = true },
+  { text = "there are always many global minima" },
+  { text = "gradients cannot be used" },
+  { text = "the feasible region must be empty" },
+]
+
+[[lessons.quiz]]
+prompt = "A twice-differentiable function is convex when its Hessian is:"
+explanation = "Positive semidefinite curvature means the graph never bows above its chords."
+options = [
+  { text = "positive semidefinite everywhere", correct = true },
+  { text = "negative definite everywhere" },
+  { text = "always zero" },
+  { text = "indefinite at the optimum" },
+]
+
+[[lessons.quiz]]
+prompt = "Real mechanical designs with stress, contact and buckling are usually:"
+explanation = "Such physics typically yields nonconvex landscapes."
+options = [
+  { text = "nonconvex", correct = true },
+  { text = "always convex" },
+  { text = "always linear" },
+  { text = "free of any constraints" },
+]
+
+[[lessons]]
+title = "A map of optimization methods"
+type = "text"
+duration = "10 min"
+body = "10-a-map-of-optimization-methods.md"
+
+[[lessons]]
+title = "Quiz: A map of optimization methods"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The first big split in choosing an optimizer is whether:"
+explanation = "Derivative availability decides gradient-based vs gradient-free."
+options = [
+  { text = "derivatives are available and cheap", correct = true },
+  { text = "the design is painted or unpainted" },
+  { text = "the company uses metric or imperial units" },
+  { text = "the part is made of steel" },
+]
+
+[[lessons.quiz]]
+prompt = "Gradient-free methods such as GA and PSO are preferred when:"
+explanation = "They need only function values and tolerate ruggedness."
+options = [
+  { text = "the function is noisy, discrete or a black box", correct = true },
+  { text = "smooth analytic gradients are cheap to compute" },
+  { text = "the problem has millions of smooth variables" },
+  { text = "only one function evaluation is allowed" },
+]
+
+[[lessons.quiz]]
+prompt = "A healthy convergence history typically shows the objective:"
+explanation = "The gap to the optimum decays and levels off as it converges."
+options = [
+  { text = "dropping quickly then flattening near a stationary point", correct = true },
+  { text = "increasing without bound" },
+  { text = "oscillating forever with no trend" },
+  { text = "staying exactly constant from the start" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which trio defines a standard optimization problem?"
+explanation = "Minimize an objective over variables subject to constraints."
+options = [
+  { text = "objective, design variables, constraints", correct = true },
+  { text = "mean, variance, skew" },
+  { text = "force, area, stress" },
+  { text = "cost, mass, color" },
+]
+
+[[lessons.quiz]]
+prompt = "An inequality constraint in standard form is written as:"
+explanation = "Standard form uses g(x) <= 0 and h(x) = 0."
+options = [
+  { text = "g(x) <= 0", correct = true },
+  { text = "g(x) = 1" },
+  { text = "g(x) >= 100" },
+  { text = "g(x) is undefined" },
+]
+
+[[lessons.quiz]]
+prompt = "A constraint with no slack at the optimum is called:"
+explanation = "Active means g = 0 there."
+options = [
+  { text = "active", correct = true },
+  { text = "inactive" },
+  { text = "convex" },
+  { text = "unbounded" },
+]
+
+[[lessons.quiz]]
+prompt = "Convexity is valued because it guarantees:"
+explanation = "Convex programs let a fast local solver be trusted globally."
+options = [
+  { text = "a local optimum is the global optimum", correct = true },
+  { text = "the problem has no constraints" },
+  { text = "gradients are never needed" },
+  { text = "multiple global optima always exist" },
+]
+
+[[lessons.quiz]]
+prompt = "To escape a poor local optimum on a multimodal problem you can:"
+explanation = "Multistart and global search explore beyond one basin."
+options = [
+  { text = "use multistart or a global method like PSO/GA", correct = true },
+  { text = "set the gradient to a large constant" },
+  { text = "delete the objective function" },
+  { text = "require the feasible region to be empty" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with gradient-based methods, gradient-free methods generally:"
+explanation = "They trade extra evaluations for robustness and no derivative need."
+options = [
+  { text = "need many more evaluations but tolerate black boxes and multimodality", correct = true },
+  { text = "always converge faster on smooth problems" },
+  { text = "require exact second derivatives" },
+  { text = "cannot handle discrete variables" },
+]

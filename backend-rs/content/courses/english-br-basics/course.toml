@@ -1,0 +1,314 @@
+title = "English for Brazilians — Basics"
+description = "English built for Brazilians, using engineering and programming examples. Start with the traps that catch Portuguese speakers first: false cognates ('falsos cognatos'), the sounds that don't exist in Portuguese, articles and plurals, English word order, the third-person -s we always forget, and the survival phrases you need on day one of a tech job."
+level = "Beginner"
+
+[[lessons]]
+title = "Falsos cognatos: the words that trick Brazilians"
+type = "text"
+duration = "10 min"
+body = "00-falsos-cognatos-the-words-that-trick-brazilians.md"
+
+[[lessons]]
+title = "Quiz: Falsos cognatos: the words that trick Brazilians"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In English, the verb \"to push\" means:"
+explanation = "push = empurrar (the opposite of puxar, which is 'pull')."
+options = [
+  { text = "[[keep]]puxar[[/keep]]" },
+  { text = "[[keep]]empurrar[[/keep]]", correct = true },
+  { text = "[[keep]]fingir[[/keep]]" },
+  { text = "[[keep]]perceber[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a code \"library\" in Portuguese?"
+explanation = "library = biblioteca; a bookstore (livraria) is a 'bookstore'."
+options = [
+  { text = "[[keep]]livraria[[/keep]]" },
+  { text = "[[keep]]biblioteca[[/keep]]", correct = true },
+  { text = "[[keep]]biblioteconomia[[/keep]]" },
+  { text = "[[keep]]bibliografia[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "The English word \"actually\" means:"
+explanation = "actually = na verdade; 'currently' = atualmente."
+options = [
+  { text = "[[keep]]atualmente[[/keep]]" },
+  { text = "[[keep]]na verdade[[/keep]]", correct = true },
+  { text = "[[keep]]eventualmente[[/keep]]" },
+  { text = "[[keep]]realmente agora[[/keep]]" },
+]
+
+[[lessons]]
+title = "Sounds that don't exist in Portuguese (TH, H, final consonants)"
+type = "text"
+duration = "10 min"
+body = "02-sounds-that-don-t-exist-in-portuguese-th-h-final-consonants.md"
+
+[[lessons]]
+title = "Quiz: Sounds that don't exist in Portuguese (TH, H, final consonants)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How should the word \"host\" be pronounced by a Brazilian who wants to be clear?"
+explanation = "In English the h is pronounced (a puff of air); it is not silent like in Portuguese."
+options = [
+  { text = "with a silent h, like the Portuguese [[keep]]hora[[/keep]]" },
+  { text = "with a real puff of air on the [[keep]]h[[/keep]]", correct = true },
+  { text = "as [[keep]]oste[[/keep]] with an extra vowel" },
+  { text = "with a [[keep]]r[[/keep]] sound instead of h" },
+]
+
+[[lessons.quiz]]
+prompt = "A common Brazilian mistake is to pronounce \"start\" as:"
+explanation = "Portuguese adds an 'e' before s+consonant; English begins directly on the s."
+options = [
+  { text = "[[keep]]e-start[[/keep]] (adding an 'e' at the beginning)", correct = true },
+  { text = "[[keep]]start[[/keep]] (correct)" },
+  { text = "[[keep]]sta[[/keep]] (dropping the t)" },
+  { text = "[[keep]]tart[[/keep]] (dropping the s)" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do Brazilians often say \"bug-ee\" instead of \"bug\"?"
+explanation = "Stop the word on the final consonant — no extra 'i' sound at the end."
+options = [
+  { text = "Portuguese words rarely end in a hard consonant, so we add a vowel", correct = true },
+  { text = "[[keep]]bug[[/keep]] has two syllables in English" },
+  { text = "the [[keep]]g[[/keep]] is silent in English" },
+  { text = "it is the correct American pronunciation" },
+]
+
+[[lessons]]
+title = "Articles, plurals & uncountables (a / an / the)"
+type = "text"
+duration = "9 min"
+body = "04-articles-plurals-uncountables-a-an-the.md"
+
+[[lessons]]
+title = "Quiz: Articles, plurals & uncountables (a / an / the)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which is correct?"
+explanation = "'information' is uncountable: no plural and no 'a/an'. Use 'some information'."
+options = [
+  { text = "[[keep]]I need more informations.[[/keep]]" },
+  { text = "[[keep]]I need more information.[[/keep]]", correct = true },
+  { text = "[[keep]]I need a information.[[/keep]]" },
+  { text = "[[keep]]I need an informations.[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Choose the correct article: \"We hit ___ error.\""
+explanation = "'error' begins with a vowel sound, so use 'an error'."
+options = [
+  { text = "[[keep]]a[[/keep]]" },
+  { text = "[[keep]]an[[/keep]]", correct = true },
+  { text = "[[keep]]the[[/keep]] (always)" },
+  { text = "(no article needed)" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you give feedback correctly?"
+explanation = "'feedback' is uncountable: 'some feedback', never 'a feedback' or 'feedbacks'."
+options = [
+  { text = "[[keep]]I have some feedback on your PR.[[/keep]]", correct = true },
+  { text = "[[keep]]I have a feedback on your PR.[[/keep]]" },
+  { text = "[[keep]]I have feedbacks on your PR.[[/keep]]" },
+  { text = "[[keep]]I have an feedbacks on your PR.[[/keep]]" },
+]
+
+[[lessons]]
+title = "Word order: adjectives before nouns, and S-V-O"
+type = "text"
+duration = "9 min"
+body = "06-word-order-adjectives-before-nouns-and-s-v-o.md"
+
+[[lessons]]
+title = "Quiz: Word order: adjectives before nouns, and S-V-O"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do you say \"código limpo\" in English?"
+explanation = "English adjectives go BEFORE the noun: clean code (not 'code clean')."
+options = [
+  { text = "[[keep]]code clean[[/keep]]" },
+  { text = "[[keep]]clean code[[/keep]]", correct = true },
+  { text = "[[keep]]the code clean[[/keep]]" },
+  { text = "[[keep]]cleanly code[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you say there is a bug, translating \"há um bug no código\"?"
+explanation = "English uses 'there is / there are' for 'há / existe', not 'has'."
+options = [
+  { text = "[[keep]]There is a bug in the code.[[/keep]]", correct = true },
+  { text = "[[keep]]Has a bug in the code.[[/keep]]" },
+  { text = "[[keep]]Have a bug in the code.[[/keep]]" },
+  { text = "[[keep]]It has a bug in the code.[[/keep]] (for 'há')" },
+]
+
+[[lessons.quiz]]
+prompt = "Which sentence keeps the required subject?"
+explanation = "English rarely drops the subject; use a dummy 'it': 'It is working.'"
+options = [
+  { text = "[[keep]]It is working.[[/keep]]", correct = true },
+  { text = "[[keep]]Is working.[[/keep]]" },
+  { text = "[[keep]]Working now.[[/keep]]" },
+  { text = "[[keep]]Are working.[[/keep]]" },
+]
+
+[[lessons]]
+title = "Present simple & the third-person -s we forget"
+type = "text"
+duration = "9 min"
+body = "08-present-simple-the-third-person-s-we-forget.md"
+
+[[lessons]]
+title = "Quiz: Present simple & the third-person -s we forget"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Choose the correct form: \"She ___ tests every morning.\""
+explanation = "With he/she/it, add -s in the present simple: she writes."
+options = [
+  { text = "[[keep]]write[[/keep]]" },
+  { text = "[[keep]]writes[[/keep]]", correct = true },
+  { text = "[[keep]]writing[[/keep]]" },
+  { text = "[[keep]]is write[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which negative is correct?"
+explanation = "After 'does', the verb returns to its base form: 'does not store'."
+options = [
+  { text = "[[keep]]The cache does not store passwords.[[/keep]]", correct = true },
+  { text = "[[keep]]The cache does not stores passwords.[[/keep]]" },
+  { text = "[[keep]]The cache not store passwords.[[/keep]]" },
+  { text = "[[keep]]The cache don't stores passwords.[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which question is correct?"
+explanation = "Use 'does' + base verb: 'Does the function handle...?'"
+options = [
+  { text = "[[keep]]Does the function handle empty input?[[/keep]]", correct = true },
+  { text = "[[keep]]Does the function handles empty input?[[/keep]]" },
+  { text = "[[keep]]Do the function handles empty input?[[/keep]]" },
+  { text = "[[keep]]The function handle empty input?[[/keep]]" },
+]
+
+[[lessons]]
+title = "Survival English for engineers (greetings, numbers, daily phrases)"
+type = "text"
+duration = "9 min"
+body = "10-survival-english-for-engineers-greetings-numbers-daily-phras.md"
+
+[[lessons]]
+title = "Quiz: Survival English for engineers (greetings, numbers, daily phrases)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do you read the number `3.5` aloud in English?"
+explanation = "English uses a point for decimals (Portuguese would write 3,5)."
+options = [
+  { text = "[[keep]]three comma five[[/keep]]" },
+  { text = "[[keep]]three point five[[/keep]]", correct = true },
+  { text = "[[keep]]three and a half point[[/keep]]" },
+  { text = "[[keep]]thirty-five[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "In the US, the date `03/04` means:"
+explanation = "Americans write month/day, so 03/04 = March 4th. Say the month by name to be safe."
+options = [
+  { text = "the 3rd of April" },
+  { text = "the 4th of March", correct = true },
+  { text = "the 3rd of March" },
+  { text = "the 4th of April" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the most polite way to ask a colleague for something?"
+explanation = "'Could you... please?' is polite; bare commands sound rude in English."
+options = [
+  { text = "[[keep]]Could you review my PR, please?[[/keep]]", correct = true },
+  { text = "[[keep]]Review my PR.[[/keep]]" },
+  { text = "[[keep]]You review my PR now.[[/keep]]" },
+  { text = "[[keep]]Review my PR, obligatory.[[/keep]]" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Git command \"push\" means, in Portuguese:"
+explanation = "push = empurrar/enviar; the false friend 'puxar' is actually 'pull'."
+options = [
+  { text = "[[keep]]puxar[[/keep]]" },
+  { text = "[[keep]]empurrar / enviar[[/keep]]", correct = true },
+  { text = "[[keep]]fingir[[/keep]]" },
+  { text = "[[keep]]apagar[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is correct?"
+explanation = "'people' is plural and takes a plural verb: 'People are waiting.'"
+options = [
+  { text = "[[keep]]People are waiting.[[/keep]]", correct = true },
+  { text = "[[keep]]People is waiting.[[/keep]]" },
+  { text = "[[keep]]The people is waiting.[[/keep]]" },
+  { text = "[[keep]]People waiting is.[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you translate \"código rápido\"?"
+explanation = "Adjective before noun: 'fast code'."
+options = [
+  { text = "[[keep]]code fast[[/keep]]" },
+  { text = "[[keep]]fast code[[/keep]]", correct = true },
+  { text = "[[keep]]the fast the code[[/keep]]" },
+  { text = "[[keep]]code fastly[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Choose the correct verb form: \"The server ___ the data.\""
+explanation = "A singular subject (the server / it) takes -s: 'stores'."
+options = [
+  { text = "[[keep]]store[[/keep]]" },
+  { text = "[[keep]]stores[[/keep]]", correct = true },
+  { text = "[[keep]]storing[[/keep]]" },
+  { text = "[[keep]]store's[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which sentence is correct?"
+explanation = "'information' is uncountable: 'some information', no plural, no 'a/an'."
+options = [
+  { text = "[[keep]]I need some information.[[/keep]]", correct = true },
+  { text = "[[keep]]I need an information.[[/keep]]" },
+  { text = "[[keep]]I need informations.[[/keep]]" },
+  { text = "[[keep]]I need a informations.[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "The English word \"library\" most often means, for a developer:"
+explanation = "library = biblioteca; a code library is a reusable code collection."
+options = [
+  { text = "[[keep]]biblioteca[[/keep]] (a collection of reusable code)", correct = true },
+  { text = "[[keep]]livraria[[/keep]] (a shop that sells books)" },
+  { text = "[[keep]]bibliografia[[/keep]]" },
+  { text = "[[keep]]biblioteconomia[[/keep]]" },
+]

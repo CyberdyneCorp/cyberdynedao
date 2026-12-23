@@ -1,0 +1,273 @@
+title = "Engineering Graphics, GD&T & CAD — Advanced"
+description = "State-of-the-art CAD practice. Parametric feature-based solid modelling and design intent, assembly mates and degrees of freedom, the boundary representation and NURBS math behind the kernel, model-based definition, and CAD automation with generative/topology optimization. Worked code in Python and MATLAB."
+level = "Advanced"
+
+[[lessons]]
+title = "Parametric feature-based solid modelling"
+type = "text"
+duration = "12 min"
+body = "00-parametric-feature-based-solid-modelling.md"
+
+[[lessons]]
+title = "Quiz: Parametric feature-based solid modelling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a parametric CAD model, changing a driving dimension causes the model to:"
+explanation = "Parameters drive features; editing one regenerates the model, preserving design intent."
+options = [
+  { text = "regenerate from its feature history", correct = true },
+  { text = "be deleted and redrawn by hand" },
+  { text = "lose all constraints" },
+  { text = "convert to a 2D drawing" },
+]
+
+[[lessons.quiz]]
+prompt = "A 2D sketch is fully defined when its degrees of freedom equal:"
+explanation = "DOF = 2*points - constraints; a fully defined sketch has zero DOF."
+options = [
+  { text = "zero", correct = true },
+  { text = "the number of points" },
+  { text = "twice the number of constraints" },
+  { text = "six" },
+]
+
+[[lessons.quiz]]
+prompt = "An under-constrained sketch will:"
+explanation = "Under-constrained sketches have free DOF and move unpredictably; over-constrained ones conflict."
+options = [
+  { text = "allow geometry to drag unpredictably", correct = true },
+  { text = "throw an over-constrained conflict" },
+  { text = "be impossible to extrude" },
+  { text = "automatically add a fillet" },
+]
+
+[[lessons]]
+title = "Assemblies, mates and degrees of freedom"
+type = "text"
+duration = "12 min"
+body = "02-assemblies-mates-and-degrees-of-freedom.md"
+
+[[lessons]]
+title = "Quiz: Assemblies, mates and degrees of freedom"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Each rigid component placed in an assembly begins with how many degrees of freedom?"
+explanation = "A free rigid body has 6 DOF; mates remove them until fully constrained (0 DOF)."
+options = [
+  { text = "six", correct = true },
+  { text = "three" },
+  { text = "one" },
+  { text = "zero" },
+]
+
+[[lessons.quiz]]
+prompt = "The Kutzbach/Gruebler mobility of a four-bar linkage (n=4, j1=4) is:"
+explanation = "M = 3(n-1) - 2*j1 = 3*3 - 8 = 1, one input drives the mechanism."
+options = [
+  { text = "1", correct = true },
+  { text = "0" },
+  { text = "2" },
+  { text = "3" },
+]
+
+[[lessons.quiz]]
+prompt = "A planar assembly computed to have mobility M = 0 is:"
+explanation = "M = 0 means fully constrained / rigid (e.g. a triangle of links)."
+options = [
+  { text = "a rigid structure with no motion", correct = true },
+  { text = "a single-DOF mechanism" },
+  { text = "an over-constrained error always" },
+  { text = "a two-DOF mechanism" },
+]
+
+[[lessons]]
+title = "The geometric kernel: B-rep and NURBS"
+type = "text"
+duration = "13 min"
+body = "04-the-geometric-kernel-b-rep-and-nurbs.md"
+
+[[lessons]]
+title = "Quiz: The geometric kernel: B-rep and NURBS"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A boundary representation (B-rep) stores a solid as:"
+explanation = "B-rep is a topology graph (V/E/F/shells) linked to geometric points, curves and surfaces."
+options = [
+  { text = "topology (vertices, edges, faces) bound to geometry", correct = true },
+  { text = "only a triangle mesh" },
+  { text = "a set of 2D drawings" },
+  { text = "a list of dimensions" },
+]
+
+[[lessons.quiz]]
+prompt = "Euler's formula for a simple closed polyhedron states:"
+explanation = "V - E + F = 2 for genus 0; generally V - E + F = 2(1 - g)."
+options = [
+  { text = "V - E + F = 2", correct = true },
+  { text = "V + E + F = 0" },
+  { text = "V * E * F = 1" },
+  { text = "V - E - F = 2" },
+]
+
+[[lessons.quiz]]
+prompt = "What capability makes NURBS the CAD standard for free-form geometry?"
+explanation = "Rational weights allow exact conics, which plain polynomial splines cannot represent."
+options = [
+  { text = "weights let them represent conics like circles exactly", correct = true },
+  { text = "they require no control points" },
+  { text = "they are always linear" },
+  { text = "they cannot be trimmed" },
+]
+
+[[lessons]]
+title = "Model-based definition and PMI"
+type = "text"
+duration = "11 min"
+body = "06-model-based-definition-and-pmi.md"
+
+[[lessons]]
+title = "Quiz: Model-based definition and PMI"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In Model-Based Definition (MBD), the authoritative source of design data is the:"
+explanation = "MBD makes the annotated 3D model the single source of truth; the 2D drawing is optional."
+options = [
+  { text = "3D model with semantic PMI", correct = true },
+  { text = "paper drawing" },
+  { text = "title block alone" },
+  { text = "CMM report" },
+]
+
+[[lessons.quiz]]
+prompt = "Which neutral exchange format carries semantic (machine-readable) PMI?"
+explanation = "STEP AP242 carries semantic PMI; QIF handles quality data, 3D PDF is for presentation."
+options = [
+  { text = "STEP AP242", correct = true },
+  { text = "plain DXF" },
+  { text = "JPEG" },
+  { text = "CSV" },
+]
+
+[[lessons.quiz]]
+prompt = "Semantic (representation) PMI differs from presentation PMI because it is:"
+explanation = "Semantic PMI is linked to geometry and machine-readable, unlocking automated CAM and inspection."
+options = [
+  { text = "machine-interpretable and linked to the faces it controls", correct = true },
+  { text = "only human-readable annotation" },
+  { text = "printed on paper only" },
+  { text = "ignored by downstream tools" },
+]
+
+[[lessons]]
+title = "CAD automation and generative design"
+type = "text"
+duration = "13 min"
+body = "08-cad-automation-and-generative-design.md"
+
+[[lessons]]
+title = "Quiz: CAD automation and generative design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Topology optimization by the SIMP method minimizes which objective?"
+explanation = "SIMP minimizes compliance U^T K U subject to a volume fraction, maximizing stiffness."
+options = [
+  { text = "compliance (it maximizes stiffness) under a volume constraint", correct = true },
+  { text = "the number of features" },
+  { text = "the drawing scale" },
+  { text = "the surface roughness" },
+]
+
+[[lessons.quiz]]
+prompt = "In SIMP, the penalization exponent p (around 3) on element density serves to:"
+explanation = "Penalizing E_e = rho^p * E_0 makes intermediate densities inefficient, driving a black-and-white design."
+options = [
+  { text = "push densities toward solid (1) or void (0)", correct = true },
+  { text = "increase the part volume" },
+  { text = "disable the volume constraint" },
+  { text = "convert NURBS to meshes" },
+]
+
+[[lessons.quiz]]
+prompt = "Generative design inverts the traditional workflow by:"
+explanation = "You specify loads, supports and goals; the algorithm generates and evaluates candidate geometries."
+options = [
+  { text = "computing optimal geometry from loads, supports and targets", correct = true },
+  { text = "drawing geometry first and never analyzing it" },
+  { text = "removing all constraints" },
+  { text = "requiring manual sketching of every option" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The defining property of parametric, feature-based CAD is that:"
+explanation = "Editable parameters drive the feature tree and regenerate the model."
+options = [
+  { text = "a history of features is driven by editable parameters", correct = true },
+  { text = "geometry is fixed and cannot be changed" },
+  { text = "only 2D sketches are stored" },
+  { text = "there are no constraints" },
+]
+
+[[lessons.quiz]]
+prompt = "Mates in an assembly are used to:"
+explanation = "Each mate removes DOF; a fully constrained part reaches 0 DOF."
+options = [
+  { text = "remove degrees of freedom between components", correct = true },
+  { text = "add material to a part" },
+  { text = "change the drawing scale" },
+  { text = "delete features" },
+]
+
+[[lessons.quiz]]
+prompt = "A solid stored as a topology graph linked to geometric surfaces is a:"
+explanation = "B-rep binds topology (V/E/F) to geometry and underlies modern kernels."
+options = [
+  { text = "boundary representation (B-rep)", correct = true },
+  { text = "point cloud" },
+  { text = "raster image" },
+  { text = "dimension table" },
+]
+
+[[lessons.quiz]]
+prompt = "NURBS are preferred for free-form CAD geometry because their weights allow:"
+explanation = "Rational weights make conics exact, unlike plain polynomial splines."
+options = [
+  { text = "exact representation of conics such as circles", correct = true },
+  { text = "only straight lines" },
+  { text = "removal of all control points" },
+  { text = "automatic dimensioning" },
+]
+
+[[lessons.quiz]]
+prompt = "Model-Based Definition reduces rework primarily by:"
+explanation = "A single annotated 3D model removes drawing/model mismatch and feeds CAM/CMM directly."
+options = [
+  { text = "providing a single authoritative source consumed downstream", correct = true },
+  { text = "printing more drawings" },
+  { text = "removing all tolerances" },
+  { text = "using only presentation PMI" },
+]
+
+[[lessons.quiz]]
+prompt = "In SIMP topology optimization, the compliance over iterations typically:"
+explanation = "Iterative FE plus sensitivity-driven density updates drive compliance down to a converged optimum."
+options = [
+  { text = "decreases and converges as material is redistributed", correct = true },
+  { text = "increases without bound" },
+  { text = "stays exactly constant" },
+  { text = "oscillates forever and never converges" },
+]

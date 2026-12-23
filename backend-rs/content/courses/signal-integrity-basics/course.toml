@@ -1,0 +1,110 @@
+title = "Signal Integrity — Basics"
+description = "Why fast digital signals misbehave on real boards: when a wire becomes a transmission line, characteristic impedance, reflections from impedance mismatches, termination schemes, and the link between rise time and bandwidth. With runnable reflection and bounce-diagram labs."
+level = "Beginner"
+
+[[lessons]]
+title = "What is signal integrity?"
+type = "text"
+duration = "10 min"
+body = "00-what-is-signal-integrity.md"
+
+[[lessons]]
+title = "Transmission lines & characteristic impedance"
+type = "text"
+duration = "11 min"
+body = "01-transmission-lines-characteristic-impedance.md"
+
+[[lessons]]
+title = "Reflections & the reflection coefficient"
+type = "text"
+duration = "11 min"
+body = "02-reflections-the-reflection-coefficient.md"
+
+[[lessons]]
+title = "Reflection coefficient & VSWR"
+type = "code"
+duration = "12 min"
+body = "03-reflection-coefficient-vswr.md"
+
+[[lessons]]
+title = "Termination schemes"
+type = "text"
+duration = "10 min"
+body = "04-termination-schemes.md"
+
+[[lessons]]
+title = "Bounce (lattice) diagram"
+type = "code"
+duration = "13 min"
+body = "05-bounce-lattice-diagram.md"
+
+[[lessons]]
+title = "Rise time, bandwidth & edges"
+type = "text"
+duration = "9 min"
+body = "06-rise-time-bandwidth-edges.md"
+
+[[lessons]]
+title = "Quiz: Transmission Lines & Reflections"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When must an interconnect be treated as a transmission line rather than a simple wire?"
+explanation = "SI is driven by rise time, not clock rate: once one-way delay approaches ~⅙ of the edge's rise time, distributed effects appear."
+options = [
+  { text = "When its propagation delay is a significant fraction of the signal's rise time", correct = true },
+  { text = "Only above 1 GHz clock frequency" },
+  { text = "Only for power traces" },
+  { text = "Never, for digital signals" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the characteristic impedance Z₀ of a line depend on?"
+explanation = "Z₀ = √(L/C) per unit length, set by trace/dielectric geometry; it's the dynamic impedance a fast edge sees, not a DC resistance."
+options = [
+  { text = "The line's geometry and dielectric (L and C per unit length) — not its length", correct = true },
+  { text = "The line's total length" },
+  { text = "The DC resistance measured with an ohmmeter" },
+  { text = "The clock frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "For a load Z_L on a line of impedance Z₀, when is the reflection coefficient Γ zero?"
+explanation = "Γ = (Z_L−Z₀)/(Z_L+Z₀); a matched load gives Γ=0. Open gives +1, short gives −1 (full reflections)."
+options = [
+  { text = "When Z_L = Z₀ (matched) — all energy absorbed, no reflection", correct = true },
+  { text = "When Z_L = 0 (short)" },
+  { text = "When Z_L = ∞ (open)" },
+  { text = "Never" },
+]
+
+[[lessons.quiz]]
+prompt = "What does series (source) termination do?"
+explanation = "Series termination launches a half-amplitude edge that doubles at the far end; the return reflection is absorbed at the matched source. No DC path."
+options = [
+  { text = "Adds a resistor at the driver so R_series+R_driver=Z₀, absorbing the reflection on its return — low power, point-to-point", correct = true },
+  { text = "Adds a resistor at the load drawing constant DC current" },
+  { text = "Removes the ground plane" },
+  { text = "Increases the clock speed" },
+]
+
+[[lessons.quiz]]
+prompt = "A signal has a 100 ps rise time. Its approximate bandwidth is…"
+explanation = "BW ≈ 0.35/t_r → 0.35/100ps ≈ 3.5 GHz; faster edges carry higher frequencies and cause more SI effects regardless of clock rate."
+options = [
+  { text = "~3.5 GHz (BW ≈ 0.35 / t_r)", correct = true },
+  { text = "~100 MHz" },
+  { text = "~35 MHz" },
+  { text = "Exactly the clock frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a slow 10 MHz clock sometimes still have serious signal-integrity problems?"
+explanation = "Fast edges contain high-frequency content (BW≈0.35/t_r) that excites reflections/crosstalk even when the clock is slow."
+options = [
+  { text = "SI is driven by edge rate (rise time), not clock frequency — fast buffers make fast edges with high bandwidth", correct = true },
+  { text = "10 MHz is actually very high frequency" },
+  { text = "Slow clocks always reflect more" },
+  { text = "It cannot have SI problems" },
+]

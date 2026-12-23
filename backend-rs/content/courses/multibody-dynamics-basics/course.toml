@@ -1,0 +1,314 @@
+title = "Multibody Dynamics & Simulation — Basics"
+description = "Build intuition for systems of connected bodies: rigid bodies and their degrees of freedom, the joints that connect them, the constraints joints impose, and how to count mobility. A first reading of forces, torques and what a multibody simulation actually computes."
+level = "Beginner"
+
+[[lessons]]
+title = "What is a multibody system?"
+type = "text"
+duration = "10 min"
+body = "00-what-is-a-multibody-system.md"
+
+[[lessons]]
+title = "Quiz: What is a multibody system?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a multibody system?"
+explanation = "A multibody system is a collection of rigid or flexible bodies linked by joints under applied forces."
+options = [
+  { text = "A set of bodies connected by joints and acted on by forces", correct = true },
+  { text = "A single particle moving in a straight line" },
+  { text = "A static structure that never moves" },
+  { text = "A purely thermal system with no motion" },
+]
+
+[[lessons.quiz]]
+prompt = "How many degrees of freedom does one free rigid body have in 3D?"
+explanation = "Three translations plus three rotations give 6 DOF in space."
+options = [
+  { text = "6", correct = true },
+  { text = "3" },
+  { text = "1" },
+  { text = "12" },
+]
+
+[[lessons.quiz]]
+prompt = "Besides motion, what important output does a multibody simulation provide?"
+explanation = "Joint reaction forces let engineers size bearings and check loads."
+options = [
+  { text = "Reaction forces in each joint", correct = true },
+  { text = "The chemical composition of the bodies" },
+  { text = "The electrical resistance of the links" },
+  { text = "Nothing beyond the input geometry" },
+]
+
+[[lessons]]
+title = "Rigid bodies, pose and degrees of freedom"
+type = "text"
+duration = "12 min"
+body = "02-rigid-bodies-pose-and-degrees-of-freedom.md"
+
+[[lessons]]
+title = "Quiz: Rigid bodies, pose and degrees of freedom"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many DOF does a single rigid body have in the plane?"
+explanation = "Planar pose is position (x, y) plus one rotation theta."
+options = [
+  { text = "3 (x, y, theta)", correct = true },
+  { text = "2 (x, y)" },
+  { text = "6" },
+  { text = "1" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are quaternions often preferred over Euler angles for orientation?"
+explanation = "A unit quaternion has no orientation singularity, unlike Euler angles."
+options = [
+  { text = "They avoid the gimbal-lock singularity", correct = true },
+  { text = "They use fewer numbers than Euler angles" },
+  { text = "They eliminate the need for a mass matrix" },
+  { text = "They make every body rigid automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the inertia tensor describe?"
+explanation = "The inertia tensor generalizes the moment of inertia to 3D rotation."
+options = [
+  { text = "How mass is distributed about the rotation axes", correct = true },
+  { text = "The total mass only" },
+  { text = "The color of the body" },
+  { text = "The number of joints attached" },
+]
+
+[[lessons]]
+title = "Joints and the constraints they impose"
+type = "text"
+duration = "12 min"
+body = "04-joints-and-the-constraints-they-impose.md"
+
+[[lessons]]
+title = "Quiz: Joints and the constraints they impose"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many DOF does a revolute (pin) joint permit between two spatial bodies?"
+explanation = "A revolute joint allows rotation about one axis only."
+options = [
+  { text = "1", correct = true },
+  { text = "3" },
+  { text = "0" },
+  { text = "6" },
+]
+
+[[lessons.quiz]]
+prompt = "A spherical (ball) joint permits how many DOF?"
+explanation = "A ball joint allows pure rotation in three directions."
+options = [
+  { text = "3 rotations", correct = true },
+  { text = "1 rotation" },
+  { text = "2 translations" },
+  { text = "0" },
+]
+
+[[lessons.quiz]]
+prompt = "Where can a joint carry a reaction force or torque?"
+explanation = "Reactions act exactly where the joint constrains relative motion."
+options = [
+  { text = "In the directions of motion it forbids", correct = true },
+  { text = "Only in the directions it permits" },
+  { text = "Nowhere - ideal joints carry no reactions" },
+  { text = "Only along gravity" },
+]
+
+[[lessons]]
+title = "Mobility and the Gruebler-Kutzbach criterion"
+type = "text"
+duration = "12 min"
+body = "06-mobility-and-the-gruebler-kutzbach-criterion.md"
+
+[[lessons]]
+title = "Quiz: Mobility and the Gruebler-Kutzbach criterion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the planar mobility of a standard four-bar linkage?"
+explanation = "M = 3(4-1) - 2(4) = 1, so a single input crank drives it."
+options = [
+  { text = "1", correct = true },
+  { text = "0" },
+  { text = "2" },
+  { text = "3" },
+]
+
+[[lessons.quiz]]
+prompt = "In the planar Gruebler formula M = 3(n-1) - 2j, what does n include?"
+explanation = "n counts every link, with the ground counted as one link."
+options = [
+  { text = "All links, including the fixed ground", correct = true },
+  { text = "Only the moving links" },
+  { text = "Only the joints" },
+  { text = "Only the input crank" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a computed mobility of M = 0 indicate?"
+explanation = "M = 0 means the assembly is a rigid structure."
+options = [
+  { text = "A structure with no net motion", correct = true },
+  { text = "A mechanism with one input" },
+  { text = "An over-constrained frame" },
+  { text = "A system with infinite motion" },
+]
+
+[[lessons]]
+title = "Forces, torques and free-body thinking"
+type = "text"
+duration = "11 min"
+body = "08-forces-torques-and-free-body-thinking.md"
+
+[[lessons]]
+title = "Quiz: Forces, torques and free-body thinking"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do joint reactions appear across two connected bodies?"
+explanation = "Newton's third law makes joint reactions equal and opposite."
+options = [
+  { text = "As equal and opposite third-law pairs", correct = true },
+  { text = "As identical forces on both bodies" },
+  { text = "Only on the heavier body" },
+  { text = "They are ignored in free-body diagrams" },
+]
+
+[[lessons.quiz]]
+prompt = "A linear spring between two points contributes what force?"
+explanation = "Spring force is -k(l - l0) along its line of action."
+options = [
+  { text = "F = -k times the change in length", correct = true },
+  { text = "A constant force independent of stretch" },
+  { text = "A force proportional to velocity only" },
+  { text = "No force at all" },
+]
+
+[[lessons.quiz]]
+prompt = "In a multibody free-body diagram, joint reactions are treated as"
+explanation = "Reactions are unknowns determined together with the motion."
+options = [
+  { text = "unknowns the simulation solves for", correct = true },
+  { text = "known applied loads given in advance" },
+  { text = "always zero" },
+  { text = "equal to gravity" },
+]
+
+[[lessons]]
+title = "What a multibody simulation computes"
+type = "text"
+duration = "10 min"
+body = "10-what-a-multibody-simulation-computes.md"
+
+[[lessons]]
+title = "Quiz: What a multibody simulation computes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the main output of a multibody simulation?"
+explanation = "The simulator marches the equations of motion to produce trajectories."
+options = [
+  { text = "A time history of positions, velocities and reactions", correct = true },
+  { text = "A single static equilibrium position" },
+  { text = "Only the total system mass" },
+  { text = "A list of material costs" },
+]
+
+[[lessons.quiz]]
+prompt = "Each simulation time step conceptually does which sequence?"
+explanation = "Forces -> constrained accelerations -> integration updates the state."
+options = [
+  { text = "Evaluate forces, solve for accelerations, integrate", correct = true },
+  { text = "Integrate first, then add the bodies" },
+  { text = "Only evaluate forces, never integrate" },
+  { text = "Randomly perturb positions" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a general-purpose or robotics multibody simulation tool?"
+explanation = "These packages formulate and integrate multibody equations of motion."
+options = [
+  { text = "MSC Adams, Simscape Multibody, Pinocchio or MuJoCo", correct = true },
+  { text = "A spreadsheet word processor" },
+  { text = "A relational database engine" },
+  { text = "An image editor" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which best defines a joint in multibody dynamics?"
+explanation = "Joints allow certain relative DOF and impose constraints on the rest."
+options = [
+  { text = "An idealized connection that permits some motion and forbids the rest", correct = true },
+  { text = "A rigid body with mass and inertia" },
+  { text = "An external applied force" },
+  { text = "A numerical integration method" },
+]
+
+[[lessons.quiz]]
+prompt = "A prismatic (slider) joint between two spatial bodies permits how many DOF?"
+explanation = "A slider allows translation along one axis only."
+options = [
+  { text = "1 translation", correct = true },
+  { text = "3 rotations" },
+  { text = "6" },
+  { text = "0" },
+]
+
+[[lessons.quiz]]
+prompt = "Using M = 3(n-1) - 2j, the mobility of a slider-crank (n=4, j=4) is"
+explanation = "3(3) - 2(4) = 1, a single-DOF mechanism."
+options = [
+  { text = "1", correct = true },
+  { text = "0" },
+  { text = "2" },
+  { text = "-1" },
+]
+
+[[lessons.quiz]]
+prompt = "Which orientation representation can suffer gimbal lock?"
+explanation = "Euler angles lose a DOF at certain orientations; quaternions avoid this."
+options = [
+  { text = "Euler angles", correct = true },
+  { text = "Unit quaternions" },
+  { text = "Rotation matrices used with quaternions" },
+  { text = "Cartesian positions" },
+]
+
+[[lessons.quiz]]
+prompt = "What relation gives a linear damper's force between two points?"
+explanation = "A linear damper contributes -c times the relative speed along its axis."
+options = [
+  { text = "Proportional to the rate of change of length", correct = true },
+  { text = "Proportional to the length itself" },
+  { text = "Constant regardless of motion" },
+  { text = "Zero unless the bodies touch" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a multibody simulator solve for at each step besides motion?"
+explanation = "Reactions are produced alongside the accelerations and trajectories."
+options = [
+  { text = "The joint reaction forces", correct = true },
+  { text = "The ambient temperature" },
+  { text = "The manufacturing cost" },
+  { text = "The body colors" },
+]

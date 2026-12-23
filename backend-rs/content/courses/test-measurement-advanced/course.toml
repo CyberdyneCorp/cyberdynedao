@@ -1,0 +1,110 @@
+title = "Test & Measurement — Advanced"
+description = "Precision and automation: the VNA and S-parameter calibration, traceability and calibration methods, jitter and phase-noise measurement, automated test (SCPI/DAQ), and noise reduction by averaging. With runnable calibration-fit and averaging labs."
+level = "Advanced"
+
+[[lessons]]
+title = "The VNA & S-parameter measurement"
+type = "text"
+duration = "10 min"
+body = "00-the-vna-s-parameter-measurement.md"
+
+[[lessons]]
+title = "Calibration & traceability"
+type = "text"
+duration = "10 min"
+body = "01-calibration-traceability.md"
+
+[[lessons]]
+title = "Sensor calibration (least-squares fit)"
+type = "code"
+duration = "13 min"
+body = "02-sensor-calibration-least-squares-fit.md"
+
+[[lessons]]
+title = "Jitter & phase-noise measurement"
+type = "text"
+duration = "10 min"
+body = "03-jitter-phase-noise-measurement.md"
+
+[[lessons]]
+title = "Automated test & data acquisition"
+type = "text"
+duration = "10 min"
+body = "04-automated-test-data-acquisition.md"
+
+[[lessons]]
+title = "Averaging to reduce noise"
+type = "code"
+duration = "12 min"
+body = "05-averaging-to-reduce-noise.md"
+
+[[lessons]]
+title = "Best practices & pitfalls"
+type = "text"
+duration = "9 min"
+body = "06-best-practices-pitfalls.md"
+
+[[lessons]]
+title = "Quiz: Calibration, Timing & Automation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why must a VNA be calibrated (e.g. SOLT) before measuring?"
+explanation = "At GHz the fixture's loss/reflections dwarf the device's; measuring known standards (Short/Open/Load/Thru) lets the VNA correct them."
+options = [
+  { text = "To remove the systematic errors of the cables/fixtures and move the reference plane to the device", correct = true },
+  { text = "To increase the output power" },
+  { text = "To make it sweep faster" },
+  { text = "Calibration is optional for a VNA" },
+]
+
+[[lessons.quiz]]
+prompt = "What does traceability mean for a measurement?"
+explanation = "Traceability backs an accuracy claim; without it, a stated accuracy is unsupported. Each step up to NIST/SI adds uncertainty you account for."
+options = [
+  { text = "An unbroken chain of calibrations linking the instrument to national/SI standards, each adding documented uncertainty", correct = true },
+  { text = "That the instrument is expensive" },
+  { text = "That the result was written down" },
+  { text = "That no calibration is needed" },
+]
+
+[[lessons.quiz]]
+prompt = "How are jitter (time domain) and phase noise (frequency domain) related?"
+explanation = "A clock's timing instability appears as jitter (edges) or phase-noise skirts (dBc/Hz); Fourier links them (∫ phase noise → jitter)."
+options = [
+  { text = "They are two views of the same timing instability — integrating the phase-noise curve over offset gives RMS jitter", correct = true },
+  { text = "They are completely unrelated" },
+  { text = "Jitter is about amplitude, phase noise about frequency error" },
+  { text = "Only one of them is real" },
+]
+
+[[lessons.quiz]]
+prompt = "What is SCPI?"
+explanation = "SCPI standardises instrument commands so automated test code is largely portable across vendors (over GPIB/USB/LAN via VISA)."
+options = [
+  { text = "A standardised text command language for programming instruments (e.g. MEAS:VOLT:DC?)", correct = true },
+  { text = "A type of oscilloscope probe" },
+  { text = "A calibration standard" },
+  { text = "A noise-reduction algorithm" },
+]
+
+[[lessons.quiz]]
+prompt = "Averaging 256 independent noisy readings improves SNR by about…"
+explanation = "Random noise drops as 1/√N (256× → 16× less noise → +24 dB); averaging does nothing for systematic bias, which needs calibration."
+options = [
+  { text = "+24 dB (10·log10(256)); noise falls as 1/√N — but bias is unaffected", correct = true },
+  { text = "+256 dB" },
+  { text = "Nothing" },
+  { text = "It removes systematic bias" },
+]
+
+[[lessons.quiz]]
+prompt = "A ground loop in your measurement setup will…"
+explanation = "Different ground paths form a loop that picks up noise — a measurement EMC problem; cure with single-point grounding, isolation, or differential instruments (never defeat safety ground)."
+options = [
+  { text = "Inject hum/noise into the reading via current flowing between differently-grounded points", correct = true },
+  { text = "Improve accuracy" },
+  { text = "Have no effect" },
+  { text = "Only matter for DC" },
+]

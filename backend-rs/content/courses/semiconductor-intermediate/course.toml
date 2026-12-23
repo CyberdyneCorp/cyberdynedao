@@ -1,0 +1,304 @@
+title = "Semiconductor Device Physics -- Intermediate: Devices"
+description = "From junction to device: the diode I-V and the Shockley equation, BJT physics and current gain, the MOS capacitor and MOSFET (inversion, threshold, channel, I-V), device capacitances and high-frequency limits, and optoelectronics (LED, photodiode, solar cell) -- with dual MATLAB/Python, interactive plots, and a runnable diode/MOSFET I-V lab."
+level = "Intermediate"
+
+[[lessons]]
+title = "PN junction I-V and the diode"
+type = "text"
+duration = "12 min"
+body = "00-pn-junction-i-v-and-the-diode.md"
+
+[[lessons]]
+title = "Quiz: PN junction I-V and the diode"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Shockley diode equation describe?"
+explanation = "The diode is an exponential, one-way current captured by I = Is(exp(V/nVt) - 1)."
+options = [
+  { text = "A linear resistor I-V" },
+  { text = "An exponential, one-way current I = Is(exp(V/nVt) - 1)", correct = true },
+  { text = "A constant current independent of voltage" },
+  { text = "A purely capacitive response" },
+]
+
+[[lessons.quiz]]
+prompt = "Under forward bias of a PN junction, what happens to the depletion region?"
+explanation = "Forward bias opposes the built-in field, shrinking depletion so majority carriers flood across."
+options = [
+  { text = "It widens as the applied field adds to the built-in field" },
+  { text = "It shrinks because the applied voltage opposes the built-in field", correct = true },
+  { text = "It is unchanged" },
+  { text = "It is replaced by an oxide layer" },
+]
+
+[[lessons.quiz]]
+prompt = "Which breakdown mechanism dominates in heavily-doped, thin junctions below about 5 V?"
+explanation = "Zener (tunneling) dominates below about 5 V; avalanche dominates above about 6 V."
+options = [
+  { text = "Avalanche by impact ionisation" },
+  { text = "Zener tunneling, where electrons tunnel straight through", correct = true },
+  { text = "Thermal runaway" },
+  { text = "Punch-through" },
+]
+
+[[lessons]]
+title = "BJT physics: injection & current gain"
+type = "text"
+duration = "12 min"
+body = "02-bjt-physics-injection-current-gain.md"
+
+[[lessons]]
+title = "Quiz: BJT physics: injection & current gain"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the central principle that makes a BJT work?"
+explanation = "The BJT relies on minority-carrier injection across a thin base before recombination."
+options = [
+  { text = "Field-effect control of an inversion channel" },
+  { text = "Minority-carrier injection across a base thin enough to cross before recombining", correct = true },
+  { text = "Tunneling across a thin oxide" },
+  { text = "Photogeneration in a depletion region" },
+]
+
+[[lessons.quiz]]
+prompt = "In an NPN BJT in the active region, how are the two junctions biased?"
+explanation = "In active mode the base-emitter junction is forward biased and the base-collector is reverse biased."
+options = [
+  { text = "Both junctions reverse biased" },
+  { text = "Base-emitter forward, base-collector reverse", correct = true },
+  { text = "Base-emitter reverse, base-collector forward" },
+  { text = "Both junctions forward biased" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the Early effect seen in the BJT output characteristic?"
+explanation = "The Early effect is the gentle upward slope: more Vce thins the effective base, nudging Ic up."
+options = [
+  { text = "A sharp drop of Ic at high Vce" },
+  { text = "The gentle upward slope of Ic as Vce widens the base-collector depletion and thins the base", correct = true },
+  { text = "The exponential rise of Ic with Vbe" },
+  { text = "The fall of beta at low currents" },
+]
+
+[[lessons]]
+title = "The MOS capacitor & MOSFET physics"
+type = "text"
+duration = "13 min"
+body = "04-the-mos-capacitor-mosfet-physics.md"
+
+[[lessons]]
+title = "Quiz: The MOS capacitor & MOSFET physics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Over p-type silicon, what surface state appears at large positive gate voltage above Vth?"
+explanation = "Above threshold the surface inverts: electrons gather to form an n-type channel."
+options = [
+  { text = "Accumulation of holes" },
+  { text = "Inversion, where electrons form an n-type channel", correct = true },
+  { text = "Depletion only" },
+  { text = "Breakdown" },
+]
+
+[[lessons.quiz]]
+prompt = "In MOSFET saturation, the drain current to first order depends on what?"
+explanation = "In saturation the channel pinches off and Id = 0.5 k (Vgs - Vth)^2 depends on the gate."
+options = [
+  { text = "Only on Vds" },
+  { text = "Only on the gate, as Id = 0.5 k (Vgs - Vth)^2", correct = true },
+  { text = "On neither gate nor drain voltage" },
+  { text = "Linearly on Vds like a resistor" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the body effect do to the threshold voltage?"
+explanation = "The body effect: reverse-biasing the body raises Vth."
+options = [
+  { text = "Reverse-biasing the body raises Vth", correct = true },
+  { text = "Reverse-biasing the body lowers Vth" },
+  { text = "It has no effect on Vth" },
+  { text = "It removes the oxide charge" },
+]
+
+[[lessons]]
+title = "Device capacitances & high-frequency limits"
+type = "text"
+duration = "11 min"
+body = "06-device-capacitances-high-frequency-limits.md"
+
+[[lessons]]
+title = "Quiz: Device capacitances & high-frequency limits"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does junction (depletion) capacitance change as reverse bias increases?"
+explanation = "Cj = Cj0/sqrt(1 - V/Vbi) decreases as reverse bias widens the depletion layer."
+options = [
+  { text = "It increases as the depletion layer widens" },
+  { text = "It decreases as the depletion layer widens", correct = true },
+  { text = "It stays constant" },
+  { text = "It becomes negative" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are shorter MOSFET channels dramatically faster, driving Moore's law?"
+explanation = "For a MOSFET fT is about mu(Vgs - Vth)/(2 pi L^2), so the 1/L^2 makes short channels much faster."
+options = [
+  { text = "Because fT scales as 1/L^2", correct = true },
+  { text = "Because fT scales linearly with L" },
+  { text = "Because Cox falls to zero" },
+  { text = "Because beta rises with length" },
+]
+
+[[lessons.quiz]]
+prompt = "What roughly sets a logic gate's delay?"
+explanation = "Gate delay is roughly Ron Cload, and interconnect RC increasingly dominates as devices shrink."
+options = [
+  { text = "tau is about Ron times Cload, the on-resistance charging the next gate's capacitance", correct = true },
+  { text = "Only the supply voltage" },
+  { text = "Only the threshold voltage" },
+  { text = "The bandgap energy" },
+]
+
+[[lessons]]
+title = "Optoelectronic devices: LED, photodiode & solar cell"
+type = "text"
+duration = "12 min"
+body = "08-optoelectronic-devices-led-photodiode-solar-cell.md"
+
+[[lessons]]
+title = "Quiz: Optoelectronic devices: LED, photodiode & solar cell"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are LEDs not made from silicon?"
+explanation = "LEDs need direct-bandgap materials; silicon's indirect gap recombines without light."
+options = [
+  { text = "Silicon has too large a bandgap" },
+  { text = "Silicon is an indirect-gap material that recombines without emitting light", correct = true },
+  { text = "Silicon cannot be doped p-type" },
+  { text = "Silicon has no depletion region" },
+]
+
+[[lessons.quiz]]
+prompt = "How is a solar cell operated relative to a photodiode?"
+explanation = "A solar cell is a large photodiode run without bias in the power-generating quadrant."
+options = [
+  { text = "Reverse biased like a photodiode" },
+  { text = "Without bias, in the power-generating fourth quadrant", correct = true },
+  { text = "Forward biased like an LED" },
+  { text = "In avalanche breakdown" },
+]
+
+[[lessons.quiz]]
+prompt = "The relation lambda(um) is about 1.24/Eg(eV) means what about the bandgap?"
+explanation = "lambda is about 1.24/Eg, so the bandgap sets the colour and a larger gap gives shorter wavelength."
+options = [
+  { text = "Larger bandgap gives longer wavelength" },
+  { text = "The gap sets the colour; larger Eg gives shorter wavelength", correct = true },
+  { text = "Wavelength is independent of the bandgap" },
+  { text = "Only silicon obeys this relation" },
+]
+
+[[lessons]]
+title = "Lab: diode & MOSFET I-V from the device equations"
+type = "code"
+duration = "13 min"
+body = "10-lab-diode-mosfet-i-v-from-the-device-equations.md"
+
+[[lessons]]
+title = "Quiz: Lab: diode & MOSFET I-V from the device equations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which two device equations does the lab plot?"
+explanation = "The lab plots the Shockley diode equation and the MOSFET square-law (triode then saturation)."
+options = [
+  { text = "The Shockley diode equation and the MOSFET square-law (triode plus saturation)", correct = true },
+  { text = "The Early effect and the bandgap relation" },
+  { text = "Junction capacitance and subthreshold swing" },
+  { text = "Only the solar cell I-V" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab, what value is used for the thermal voltage Vt at 300 K?"
+explanation = "The lab sets Vt = 0.02585 V, the thermal voltage at 300 K."
+options = [
+  { text = "0.7 V" },
+  { text = "0.02585 V", correct = true },
+  { text = "1.0 V" },
+  { text = "26 V" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab MOSFET family, raising k (a wider W/L) does what?"
+explanation = "Raising k (wider W/L) produces a steeper triode slope and a higher saturation current."
+options = [
+  { text = "Lowers the saturation current" },
+  { text = "Gives a steeper triode slope and higher saturation current", correct = true },
+  { text = "Has no effect on the curves" },
+  { text = "Shifts the threshold voltage to zero" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which equation governs the PN junction diode I-V?"
+explanation = "The Shockley diode equation is I = Is(exp(V/nVt) - 1)."
+options = [
+  { text = "I = beta Ib" },
+  { text = "I = Is(exp(V/nVt) - 1)", correct = true },
+  { text = "Id = 0.5 k (Vgs - Vth)^2" },
+  { text = "Cj = Cj0/sqrt(1 - V/Vbi)" },
+]
+
+[[lessons.quiz]]
+prompt = "In a BJT, the relation Ic = beta Ib expresses what?"
+explanation = "Ic = beta Ib means a small base current controls a large collector current."
+options = [
+  { text = "A small base current controlling a large collector current", correct = true },
+  { text = "The gate controlling an inversion channel" },
+  { text = "Photocurrent generation under illumination" },
+  { text = "The junction capacitance versus bias" },
+]
+
+[[lessons.quiz]]
+prompt = "A MOSFET enters saturation when the channel does what at the drain?"
+explanation = "In saturation the channel pinches off at the drain and Id = 0.5 k (Vgs - Vth)^2."
+options = [
+  { text = "Accumulates holes" },
+  { text = "Pinches off, so current saturates and depends on the gate", correct = true },
+  { text = "Breaks down by avalanche" },
+  { text = "Becomes a perfect insulator" },
+]
+
+[[lessons.quiz]]
+prompt = "Which figure of merit marks where a device's current gain falls to 1?"
+explanation = "The transition frequency fT is where current gain falls to 1; for a MOSFET it scales as 1/L^2."
+options = [
+  { text = "The breakdown voltage Vbr" },
+  { text = "The transition frequency fT", correct = true },
+  { text = "The fill factor" },
+  { text = "The open-circuit voltage Voc" },
+]
+
+[[lessons.quiz]]
+prompt = "A solar cell's I-V is the diode equation modified how?"
+explanation = "Under illumination I = Is(exp(V/Vt) - 1) - Iph, dipping into the power-generating quadrant."
+options = [
+  { text = "Multiplied by beta" },
+  { text = "Minus the photogenerated current, I = Is(exp(V/Vt) - 1) - Iph", correct = true },
+  { text = "Plus the junction capacitance" },
+  { text = "Divided by the channel length squared" },
+]

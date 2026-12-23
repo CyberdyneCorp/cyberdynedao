@@ -1,0 +1,273 @@
+title = "Cheminformatics — Advanced"
+description = "State-of-the-art and applied cheminformatics: navigating chemical space and dimensionality reduction, clustering large libraries, building RDKit workflows, graph neural networks and learned representations, and generative models for de novo design. Modern methods with worked plots and pipeline diagrams."
+level = "Advanced"
+
+[[lessons]]
+title = "Chemical space and dimensionality reduction"
+type = "text"
+duration = "12 min"
+body = "00-chemical-space-and-dimensionality-reduction.md"
+
+[[lessons]]
+title = "Quiz: Chemical space and dimensionality reduction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is 'chemical space'?"
+explanation = "Each molecule is a point in a feature-defined high-dimensional space."
+options = [
+  { text = "A high-dimensional space whose axes are molecular features, with molecules as points", correct = true },
+  { text = "The physical lab where chemistry is done" },
+  { text = "A single number per molecule" },
+  { text = "A protein binding pocket" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method is a linear dimensionality reduction technique?"
+explanation = "PCA is linear; t-SNE and UMAP are non-linear neighbourhood-preserving."
+options = [
+  { text = "PCA", correct = true },
+  { text = "t-SNE" },
+  { text = "UMAP" },
+  { text = "Taylor-Butina clustering" },
+]
+
+[[lessons.quiz]]
+prompt = "The curse of dimensionality means that in high dimensions:"
+explanation = "Distance contrast shrinks, motivating reduction and careful metrics."
+options = [
+  { text = "Distances concentrate and become less discriminating", correct = true },
+  { text = "Distances become infinitely large and useful" },
+  { text = "Every molecule becomes identical" },
+  { text = "Computation becomes free" },
+]
+
+[[lessons]]
+title = "Clustering chemical libraries"
+type = "text"
+duration = "12 min"
+body = "02-clustering-chemical-libraries.md"
+
+[[lessons]]
+title = "Quiz: Clustering chemical libraries"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why cluster a chemical library?"
+explanation = "Clustering groups similar molecules for selection and summary."
+options = [
+  { text = "To pick diverse representatives, deduplicate series and summarise hits", correct = true },
+  { text = "To compute exact binding energies" },
+  { text = "To synthesise compounds automatically" },
+  { text = "To draw 3D structures" },
+]
+
+[[lessons.quiz]]
+prompt = "The Taylor-Butina algorithm clusters using:"
+explanation = "Butina is deterministic and threshold-based, needing no preset k."
+options = [
+  { text = "A Tanimoto similarity threshold, greedily around the most-connected molecules", correct = true },
+  { text = "A fixed number k chosen in advance" },
+  { text = "Gradient descent on coordinates" },
+  { text = "Random assignment" },
+]
+
+[[lessons.quiz]]
+prompt = "As the similarity threshold is loosened, the number of clusters tends to:"
+explanation = "Looser thresholds merge molecules into fewer, larger clusters."
+options = [
+  { text = "Decrease as clusters merge", correct = true },
+  { text = "Increase without bound" },
+  { text = "Stay exactly constant" },
+  { text = "Become negative" },
+]
+
+[[lessons]]
+title = "RDKit workflows in practice"
+type = "text"
+duration = "12 min"
+body = "04-rdkit-workflows-in-practice.md"
+
+[[lessons]]
+title = "Quiz: RDKit workflows in practice"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "RDKit is best described as:"
+explanation = "RDKit is the standard open-source toolkit for these workflows."
+options = [
+  { text = "A leading open-source cheminformatics toolkit", correct = true },
+  { text = "A commercial-only docking suite" },
+  { text = "A database of genomes" },
+  { text = "A spreadsheet program" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is standardisation (salt stripping, charge/tautomer normalisation) important?"
+explanation = "Without standardisation, duplicate and similarity counts are silently inflated."
+options = [
+  { text = "So the same compound is not counted twice and similarity is accurate", correct = true },
+  { text = "To increase the file size" },
+  { text = "To make SMILES longer" },
+  { text = "It has no practical effect" },
+]
+
+[[lessons.quiz]]
+prompt = "What are PAINS filters used for?"
+explanation = "PAINS substructures flag pan-assay interference compounds."
+options = [
+  { text = "Removing frequent assay-interference false positives", correct = true },
+  { text = "Computing logP" },
+  { text = "Generating 3D conformers" },
+  { text = "Naming molecules" },
+]
+
+[[lessons]]
+title = "Graph neural networks and learned representations"
+type = "text"
+duration = "12 min"
+body = "06-graph-neural-networks-and-learned-representations.md"
+
+[[lessons]]
+title = "Quiz: Graph neural networks and learned representations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do graph neural networks differ from fixed fingerprints?"
+explanation = "GNNs learn differentiable representations from the graph."
+options = [
+  { text = "They learn a representation directly from the molecular graph rather than using predefined features", correct = true },
+  { text = "They ignore the molecular graph entirely" },
+  { text = "They only work on text, not graphs" },
+  { text = "They require no training data ever" },
+]
+
+[[lessons.quiz]]
+prompt = "In a message-passing network, after k rounds an atom's embedding summarises:"
+explanation = "k rounds of message passing aggregate information from k hops away."
+options = [
+  { text = "Its k-hop neighbourhood", correct = true },
+  { text = "The entire periodic table" },
+  { text = "Only its own element" },
+  { text = "A random subset of atoms" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with a simple ECFP + random-forest model, learned GNNs tend to:"
+explanation = "Learned representations show a learning-curve crossover with more data."
+options = [
+  { text = "Overtake it as the amount of training data grows", correct = true },
+  { text = "Always win even with tiny datasets" },
+  { text = "Never be competitive" },
+  { text = "Require no readout step" },
+]
+
+[[lessons]]
+title = "Generative models for de novo design"
+type = "text"
+duration = "12 min"
+body = "08-generative-models-for-de-novo-design.md"
+
+[[lessons]]
+title = "Quiz: Generative models for de novo design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is de novo molecular design?"
+explanation = "Generative models sample novel candidates from a learned distribution."
+options = [
+  { text = "Generating new molecules with desired properties rather than screening existing ones", correct = true },
+  { text = "Renaming known molecules" },
+  { text = "Measuring melting points" },
+  { text = "Storing molecules in a database" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a standard evaluation axis for generative models?"
+explanation = "Validity, uniqueness, novelty and synthetic accessibility are key metrics."
+options = [
+  { text = "Validity, uniqueness and novelty of generated molecules", correct = true },
+  { text = "The font used in the SMILES" },
+  { text = "The number of authors" },
+  { text = "The price of electricity" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is multi-objective optimisation central to de novo design?"
+explanation = "Competing goals require Pareto or weighted-reward balancing."
+options = [
+  { text = "Improving potency often hurts drug-likeness or synthesisability, so goals must be balanced", correct = true },
+  { text = "There is only ever one objective" },
+  { text = "Objectives never conflict" },
+  { text = "It is irrelevant to design" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which technique is a non-linear, neighbourhood-preserving embedding method?"
+explanation = "UMAP and t-SNE are non-linear; PCA is linear."
+options = [
+  { text = "UMAP", correct = true },
+  { text = "PCA" },
+  { text = "Linear regression" },
+  { text = "Tanimoto coefficient" },
+]
+
+[[lessons.quiz]]
+prompt = "The Taylor-Butina clustering algorithm requires:"
+explanation = "Butina is threshold-based and determines clusters automatically."
+options = [
+  { text = "A Tanimoto threshold, but not a preset number of clusters", correct = true },
+  { text = "A fixed k chosen in advance" },
+  { text = "3D coordinates only" },
+  { text = "A neural network" },
+]
+
+[[lessons.quiz]]
+prompt = "Before similarity analysis in RDKit you should:"
+explanation = "Standardisation prevents duplicate inflation and bad similarity scores."
+options = [
+  { text = "Standardise structures (strip salts, normalise charges/tautomers)", correct = true },
+  { text = "Randomly shuffle the atoms" },
+  { text = "Delete all hydrogens permanently" },
+  { text = "Convert everything to images" },
+]
+
+[[lessons.quiz]]
+prompt = "A message-passing GNN's final molecule vector is produced by a:"
+explanation = "Readout pools per-atom embeddings into one molecule representation."
+options = [
+  { text = "Readout / pooling step over atom embeddings", correct = true },
+  { text = "Single matrix inversion" },
+  { text = "Fourier transform" },
+  { text = "Random number generator" },
+]
+
+[[lessons.quiz]]
+prompt = "Which property is NOT typically a generative-model evaluation metric?"
+explanation = "Validity, uniqueness, novelty and SA are standard; reagent price is not."
+options = [
+  { text = "The retail price of the starting reagents", correct = true },
+  { text = "Validity" },
+  { text = "Novelty" },
+  { text = "Synthetic accessibility" },
+]
+
+[[lessons.quiz]]
+prompt = "Frameworks like REINVENT optimise generators using:"
+explanation = "REINVENT couples an RNN generator to RL with a composite reward."
+options = [
+  { text = "Reinforcement learning toward a multi-component scoring function", correct = true },
+  { text = "Manual atom-by-atom drawing only" },
+  { text = "Random SMILES with no scoring" },
+  { text = "Exact enumeration of 10^60 molecules" },
+]

@@ -1,0 +1,345 @@
+title = "C# — Advanced: ASP.NET Core & .NET in Production"
+description = "Build production .NET services: dependency injection and the host, a REST API with ASP.NET Core, data access with Entity Framework Core, the middleware pipeline and auth, advanced async and performance, testing, and the design patterns and modern language features that tie it together."
+level = "Advanced"
+
+[[lessons]]
+title = "Dependency injection & the host"
+type = "text"
+duration = "11 min"
+body = "00-dependency-injection-the-host.md"
+
+[[lessons]]
+title = "Quiz: Dependency injection & the host"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In dependency injection, how does a class obtain the services it needs?"
+explanation = "DI means a class declares the services it needs in its constructor and a container supplies them."
+options = [
+  { text = "It calls new to construct each dependency itself" },
+  { text = "It declares them in its constructor and a container supplies them", correct = true },
+  { text = "It reads them from global static fields" },
+  { text = "It looks them up from a file at startup" },
+]
+
+[[lessons.quiz]]
+prompt = "Which service lifetime creates one instance per web request?"
+explanation = "AddScoped gives one instance per request, which is why DbContext is registered scoped."
+options = [
+  { text = "Singleton" },
+  { text = "Scoped", correct = true },
+  { text = "Transient" },
+  { text = "Instanced" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is injecting a scoped service into a singleton a pitfall?"
+explanation = "A scoped service captured by a singleton would outlive its intended scope, which the container warns about in development."
+options = [
+  { text = "The scoped object would outlive its scope", correct = true },
+  { text = "Singletons cannot accept constructor parameters" },
+  { text = "Scoped services are slower than singletons" },
+  { text = "The container forbids more than one interface per class" },
+]
+
+[[lessons]]
+title = "Building a REST API with ASP.NET Core"
+type = "text"
+duration = "12 min"
+body = "02-building-a-rest-api-with-asp-net-core.md"
+
+[[lessons]]
+title = "Quiz: Building a REST API with ASP.NET Core"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the minimal hosting model, where is the request pipeline and services configured?"
+explanation = "Everything is configured in Program.cs: register services on the builder, then build the app and wire the pipeline."
+options = [
+  { text = "Startup.cs" },
+  { text = "Program.cs", correct = true },
+  { text = "appsettings.json" },
+  { text = "web.config" },
+]
+
+[[lessons.quiz]]
+prompt = "Which helper returns a 201 status with a Location header for a created resource?"
+explanation = "CreatedAtAction returns a 201 response together with a Location header pointing at the new resource."
+options = [
+  { text = "Ok()" },
+  { text = "NotFound()" },
+  { text = "CreatedAtAction()", correct = true },
+  { text = "BadRequest()" },
+]
+
+[[lessons.quiz]]
+prompt = "In a minimal API endpoint, how are dependencies like IUserService supplied?"
+explanation = "With minimal APIs, dependencies are just lambda parameters on the endpoint handler."
+options = [
+  { text = "As lambda parameters", correct = true },
+  { text = "As static class fields" },
+  { text = "Through the [FromBody] attribute" },
+  { text = "By calling BuildServiceProvider in the handler" },
+]
+
+[[lessons]]
+title = "Data access with Entity Framework Core"
+type = "text"
+duration = "12 min"
+body = "04-data-access-with-entity-framework-core.md"
+
+[[lessons]]
+title = "Quiz: Data access with Entity Framework Core"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a DbContext expose for each table in EF Core?"
+explanation = "The DbContext exposes a DbSet<T> per table."
+options = [
+  { text = "A DbSet<T>", correct = true },
+  { text = "A DbTable<T>" },
+  { text = "A Repository<T>" },
+  { text = "A DataReader" },
+]
+
+[[lessons.quiz]]
+prompt = "What does calling SaveChangesAsync do with pending changes?"
+explanation = "SaveChangesAsync writes all pending changes in a single transaction."
+options = [
+  { text = "Writes each change as its own separate transaction" },
+  { text = "Writes all pending changes in a single transaction", correct = true },
+  { text = "Discards tracked changes that were not explicitly committed" },
+  { text = "Only saves inserts, never updates" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you avoid the N+1 query trap when loading related data?"
+explanation = "Using .Include or a .Select projection fetches related data in one round trip instead of one query per row."
+options = [
+  { text = "Lazy-load the navigation property inside a loop" },
+  { text = "Use .Include(...) or a projection with .Select to fetch in one round trip", correct = true },
+  { text = "Call FindAsync once per related row" },
+  { text = "Disable change tracking on the context" },
+]
+
+[[lessons]]
+title = "Middleware, auth & cross-cutting concerns"
+type = "text"
+duration = "11 min"
+body = "06-middleware-auth-cross-cutting-concerns.md"
+
+[[lessons]]
+title = "Quiz: Middleware, auth & cross-cutting concerns"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What can each middleware component do as a request flows through the pipeline?"
+explanation = "Each middleware can inspect the request, short-circuit it, or pass it to the next component and act on the response."
+options = [
+  { text = "Inspect the request, short-circuit it, or pass it to the next component", correct = true },
+  { text = "Only log the request without altering it" },
+  { text = "Run only after the endpoint has produced a response" },
+  { text = "Replace the controller entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between UseAuthentication and UseAuthorization?"
+explanation = "UseAuthentication establishes who the caller is and UseAuthorization enforces what they may do."
+options = [
+  { text = "Authentication establishes who the caller is; authorization enforces what they may do", correct = true },
+  { text = "Authentication enforces permissions; authorization identifies the user" },
+  { text = "They are interchangeable and order does not matter" },
+  { text = "Authentication runs only in development" },
+]
+
+[[lessons.quiz]]
+prompt = "What method must a custom middleware class implement to participate in the pipeline?"
+explanation = "A custom middleware is a class with an InvokeAsync(HttpContext, ...) that calls _next."
+options = [
+  { text = "Handle(HttpContext)" },
+  { text = "InvokeAsync(HttpContext, ...)", correct = true },
+  { text = "Process(HttpRequest)" },
+  { text = "OnRequest(HttpContext)" },
+]
+
+[[lessons]]
+title = "Advanced async & performance"
+type = "text"
+duration = "11 min"
+body = "08-advanced-async-performance.md"
+
+[[lessons]]
+title = "Quiz: Advanced async & performance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why might you return ValueTask<T> instead of Task<T>?"
+explanation = "ValueTask<T> avoids the heap allocation a Task incurs when a method often completes synchronously, such as a cache hit."
+options = [
+  { text = "It avoids a heap allocation when the method often completes synchronously", correct = true },
+  { text = "It always runs work on a background thread" },
+  { text = "It can be awaited any number of times safely" },
+  { text = "It guarantees the result is cached forever" },
+]
+
+[[lessons.quiz]]
+prompt = "What does IAsyncEnumerable<T> consumed with await foreach let you do?"
+explanation = "IAsyncEnumerable<T> streams items as they become available, and await foreach consumes them without buffering everything."
+options = [
+  { text = "Buffer all items in memory before processing them" },
+  { text = "Stream items as they become available without buffering everything", correct = true },
+  { text = "Run synchronous loops on a hot path" },
+  { text = "Replace Task.WhenAll for parallel work" },
+]
+
+[[lessons.quiz]]
+prompt = "What does ConfigureAwait(false) communicate in library code?"
+explanation = "ConfigureAwait(false) says the continuation does not need the original context, avoiding deadlocks and reducing overhead."
+options = [
+  { text = "That the continuation does not need the original context", correct = true },
+  { text = "That the call should block until completion" },
+  { text = "That the task must run on the UI thread" },
+  { text = "That exceptions should be swallowed" },
+]
+
+[[lessons]]
+title = "Testing .NET applications"
+type = "text"
+duration = "10 min"
+body = "10-testing-net-applications.md"
+
+[[lessons]]
+title = "Quiz: Testing .NET applications"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which xUnit attributes run the same test over many inputs?"
+explanation = "[Theory] combined with [InlineData] runs the same test over many inputs, while [Fact] is a single test."
+options = [
+  { text = "[Fact] alone" },
+  { text = "[Theory] with [InlineData]", correct = true },
+  { text = "[Setup] with [Teardown]" },
+  { text = "[Test] with [Repeat]" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a mock created with Moq?"
+explanation = "Mocks replace a class's dependencies with fakes you program and verify so the class can be tested in isolation."
+options = [
+  { text = "To replace a dependency with a fake you program and verify", correct = true },
+  { text = "To compile the code faster" },
+  { text = "To generate random test data automatically" },
+  { text = "To deploy the application to production" },
+]
+
+[[lessons.quiz]]
+prompt = "What does WebApplicationFactory<Program> enable for integration tests?"
+explanation = "WebApplicationFactory<Program> spins up the whole ASP.NET Core pipeline in-memory and lets a real HttpClient hit it with no network or port."
+options = [
+  { text = "Running unit tests without any dependencies" },
+  { text = "Spinning up the whole pipeline in-memory and hitting it with a real HttpClient", correct = true },
+  { text = "Mocking the database layer automatically" },
+  { text = "Generating Swagger documentation" },
+]
+
+[[lessons]]
+title = "Design patterns & modern C#"
+type = "text"
+duration = "10 min"
+body = "12-design-patterns-modern-c.md"
+
+[[lessons]]
+title = "Quiz: Design patterns & modern C#"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Factory pattern centralise?"
+explanation = "The Factory pattern centralises object creation behind a method."
+options = [
+  { text = "Object creation behind a method", correct = true },
+  { text = "Database transactions" },
+  { text = "Request routing" },
+  { text = "Exception logging" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a C# 12 primary constructor provide?"
+explanation = "A primary constructor (C# 12) makes its parameters available across the class."
+options = [
+  { text = "Parameters available across the class", correct = true },
+  { text = "A way to seal a class" },
+  { text = "Automatic JSON serialization" },
+  { text = "A second base class" },
+]
+
+[[lessons.quiz]]
+prompt = "What do nullable reference types make a compile-time conversation?"
+explanation = "Nullable reference types turn 'can this be null?' into a compile-time conversation, the biggest defence against NullReferenceException."
+options = [
+  { text = "Whether a value can be null", correct = true },
+  { text = "Whether a method is async" },
+  { text = "Whether a class is sealed" },
+  { text = "Whether a property is computed" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "How does dependency injection make code more testable?"
+explanation = "Depending on an interface rather than a concrete class lets tests swap in a mock, which is why DI makes code testable."
+options = [
+  { text = "It depends on an interface like IUserRepository instead of a concrete class, so a mock can be swapped in", correct = true },
+  { text = "It compiles tests automatically alongside production code" },
+  { text = "It removes the need for any constructors" },
+  { text = "It forces all services to be singletons" },
+]
+
+[[lessons.quiz]]
+prompt = "Which lifetime should a DbContext use when registered for an ASP.NET Core app?"
+explanation = "DbContext is registered scoped, giving one instance per request."
+options = [
+  { text = "Singleton" },
+  { text = "Scoped", correct = true },
+  { text = "Transient" },
+  { text = "Static" },
+]
+
+[[lessons.quiz]]
+prompt = "What technique fetches related entities in one round trip to avoid N+1 queries?"
+explanation = ".Include eager-loads related data with a JOIN in one round trip, avoiding the N+1 trap."
+options = [
+  { text = "Lazy loading inside a foreach loop" },
+  { text = "Using .Include(...) on the query", correct = true },
+  { text = "Calling SaveChangesAsync more often" },
+  { text = "Disabling migrations" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should you avoid blocking on async code with .Result or .Wait()?"
+explanation = "Blocking on async code can deadlock because the continuation may need a context the blocked thread is holding."
+options = [
+  { text = "It can deadlock when the continuation needs a context the blocked thread holds", correct = true },
+  { text = "It makes the method synchronous and faster" },
+  { text = "It prevents exceptions from being thrown" },
+  { text = "It is required only in unit tests" },
+]
+
+[[lessons.quiz]]
+prompt = "Which test type uses WebApplicationFactory to exercise the full pipeline in-memory?"
+explanation = "Integration tests use WebApplicationFactory<Program> to run the whole pipeline in-memory and hit it with a real HttpClient."
+options = [
+  { text = "Unit tests" },
+  { text = "Integration tests", correct = true },
+  { text = "Load tests" },
+  { text = "Smoke tests run against production" },
+]

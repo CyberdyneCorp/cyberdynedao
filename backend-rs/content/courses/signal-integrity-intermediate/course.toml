@@ -1,0 +1,110 @@
+title = "Signal Integrity — Intermediate"
+description = "The effects that close the eye: line loss and dispersion, near- and far-end crosstalk, the eye diagram and jitter, the power delivery network and decoupling, and differential signaling. With runnable crosstalk and eye-diagram/BER labs."
+level = "Intermediate"
+
+[[lessons]]
+title = "Loss, attenuation & dispersion"
+type = "text"
+duration = "10 min"
+body = "00-loss-attenuation-dispersion.md"
+
+[[lessons]]
+title = "Crosstalk: NEXT & FEXT"
+type = "text"
+duration = "11 min"
+body = "01-crosstalk-next-fext.md"
+
+[[lessons]]
+title = "Estimate crosstalk coupling"
+type = "code"
+duration = "12 min"
+body = "02-estimate-crosstalk-coupling.md"
+
+[[lessons]]
+title = "The eye diagram & jitter"
+type = "text"
+duration = "11 min"
+body = "03-the-eye-diagram-jitter.md"
+
+[[lessons]]
+title = "Eye diagram & BER"
+type = "code"
+duration = "13 min"
+body = "04-eye-diagram-ber.md"
+
+[[lessons]]
+title = "Power delivery & decoupling"
+type = "text"
+duration = "10 min"
+body = "05-power-delivery-decoupling.md"
+
+[[lessons]]
+title = "Differential signaling"
+type = "text"
+duration = "10 min"
+body = "06-differential-signaling.md"
+
+[[lessons]]
+title = "Quiz: Crosstalk, Eyes & Power"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does a lossy channel cause inter-symbol interference (ISI)?"
+explanation = "A real channel is a frequency-dependent low-pass filter; attenuating highs rounds/spreads edges so energy smears into adjacent bits (ISI)."
+options = [
+  { text = "Loss rises with frequency, attenuating the high-frequency edge content more, so bits spread in time into their neighbours", correct = true },
+  { text = "It speeds up the edges" },
+  { text = "It adds DC offset only" },
+  { text = "Loss has no effect on digital signals" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the '3W rule' a remedy for?"
+explanation = "Crosstalk falls quickly with spacing; the 3W guideline (plus a close reference plane) keeps aggressor-to-victim coupling low."
+options = [
+  { text = "Crosstalk — spacing traces ≥3× their width sharply reduces coupling between them", correct = true },
+  { text = "Power supply ripple" },
+  { text = "Clock jitter" },
+  { text = "Via inductance" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the vertical opening of an eye diagram represent?"
+explanation = "Vertical opening = amplitude margin (closed by loss/crosstalk/reflections); horizontal opening = timing margin (closed by jitter)."
+options = [
+  { text = "The voltage/noise margin separating a 1 from a 0 at the sampling instant", correct = true },
+  { text = "The clock frequency" },
+  { text = "The supply voltage" },
+  { text = "The trace length" },
+]
+
+[[lessons.quiz]]
+prompt = "What sets the PDN target impedance?"
+explanation = "Since ΔV = ΔI×Z, keeping ripple under budget for large fast ΔI requires a low PDN impedance across frequency, met by a team of caps + planes."
+options = [
+  { text = "Allowed voltage ripple divided by maximum transient current (Z_target = ΔV/ΔI)", correct = true },
+  { text = "The clock frequency times capacitance" },
+  { text = "The trace width" },
+  { text = "The number of layers" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a signal's reference plane need to be continuous (no splits) beneath it?"
+explanation = "Every signal's return current loops through the nearest plane; a plane gap breaks that path — a major SI/PI/EMC problem."
+options = [
+  { text = "Return current flows in the plane right under the trace; a gap forces a detour that adds inductance, noise, and EMI", correct = true },
+  { text = "Planes are only for mechanical support" },
+  { text = "It changes the clock frequency" },
+  { text = "Splits make signals faster" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the headline benefit of differential signaling?"
+explanation = "Subtracting the pair cancels common noise; it also lowers EMI and allows smaller, faster swings — hence its dominance in fast I/O."
+options = [
+  { text = "Common-mode rejection: noise/crosstalk coupling equally onto both traces cancels when the receiver takes the difference", correct = true },
+  { text = "It uses only one wire" },
+  { text = "It eliminates the need for a clock" },
+  { text = "It requires no termination" },
+]

@@ -1,0 +1,314 @@
+title = "Engineering Design Optimization — Advanced"
+description = "State-of-the-art and applied optimization: trading off competing goals with Pareto fronts and NSGA-II; replacing costly simulations with surrogate models and Bayesian optimization; designing for uncertainty via robust and reliability-based optimization; structural topology optimization; and gradient computation by adjoint and automatic differentiation. Runnable Python throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "Multi-objective optimization and Pareto fronts"
+type = "text"
+duration = "13 min"
+body = "00-multi-objective-optimization-and-pareto-fronts.md"
+
+[[lessons]]
+title = "Quiz: Multi-objective optimization and Pareto fronts"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Design A dominates design B when A is:"
+explanation = "Dominance requires no objective worse and at least one strictly better."
+options = [
+  { text = "at least as good on every objective and strictly better on one", correct = true },
+  { text = "better on exactly one objective and worse on the rest" },
+  { text = "equal to B on all objectives" },
+  { text = "cheaper to manufacture only" },
+]
+
+[[lessons.quiz]]
+prompt = "The Pareto front is the set of:"
+explanation = "On the front you can only improve one objective by worsening another."
+options = [
+  { text = "non-dominated trade-off solutions", correct = true },
+  { text = "all infeasible designs" },
+  { text = "the single global optimum" },
+  { text = "dominated solutions only" },
+]
+
+[[lessons.quiz]]
+prompt = "A weighted-sum scalarization can fail to find:"
+explanation = "Weighted sums miss non-convex regions, motivating dominance-based methods."
+options = [
+  { text = "points on a non-convex part of the Pareto front", correct = true },
+  { text = "any feasible design at all" },
+  { text = "the cheapest design" },
+  { text = "the constraint boundaries" },
+]
+
+[[lessons]]
+title = "Surrogate-based optimization"
+type = "text"
+duration = "13 min"
+body = "02-surrogate-based-optimization.md"
+
+[[lessons]]
+title = "Quiz: Surrogate-based optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Surrogate-based optimization is most useful when:"
+explanation = "It replaces costly simulations with a cheap fitted model."
+options = [
+  { text = "each true objective evaluation is very expensive", correct = true },
+  { text = "the objective is free to evaluate millions of times" },
+  { text = "there are no constraints" },
+  { text = "the function is exactly linear" },
+]
+
+[[lessons.quiz]]
+prompt = "A common choice for the initial sampling plan is a:"
+explanation = "Latin hypercube spreads samples well across the space."
+options = [
+  { text = "Latin-hypercube design of experiments", correct = true },
+  { text = "single point at the origin" },
+  { text = "full gradient evaluation" },
+  { text = "random walk of one step" },
+]
+
+[[lessons.quiz]]
+prompt = "Examples of surrogate models include:"
+explanation = "These fit cheap approximations of the expensive response."
+options = [
+  { text = "response surfaces, radial basis functions and Kriging", correct = true },
+  { text = "Newton steps and line searches" },
+  { text = "crossover and mutation" },
+  { text = "KKT multipliers" },
+]
+
+[[lessons]]
+title = "Bayesian optimization and acquisition functions"
+type = "text"
+duration = "13 min"
+body = "04-bayesian-optimization-and-acquisition-functions.md"
+
+[[lessons]]
+title = "Quiz: Bayesian optimization and acquisition functions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The surrogate at the heart of Bayesian optimization is a:"
+explanation = "A GP predicts both mean and variance at every point."
+options = [
+  { text = "Gaussian process giving a mean and an uncertainty", correct = true },
+  { text = "linear regression with no uncertainty" },
+  { text = "genetic algorithm" },
+  { text = "finite-element model" },
+]
+
+[[lessons.quiz]]
+prompt = "An acquisition function decides where to sample next by balancing:"
+explanation = "It trades sampling where the mean is good against where uncertainty is high."
+options = [
+  { text = "exploitation against exploration", correct = true },
+  { text = "mass against stiffness" },
+  { text = "crossover against mutation" },
+  { text = "primal against dual feasibility" },
+]
+
+[[lessons.quiz]]
+prompt = "Expected Improvement rewards points that are likely to:"
+explanation = "EI measures expected gain over the current best."
+options = [
+  { text = "beat the best objective value seen so far", correct = true },
+  { text = "maximize the model variance only" },
+  { text = "lie exactly at a sampled point" },
+  { text = "violate every constraint" },
+]
+
+[[lessons]]
+title = "Robust and reliability-based design optimization"
+type = "text"
+duration = "13 min"
+body = "06-robust-and-reliability-based-design-optimization.md"
+
+[[lessons]]
+title = "Quiz: Robust and reliability-based design optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Robust Design Optimization (RDO) typically minimizes:"
+explanation = "RDO seeks performance insensitive to variation: mu + k*sigma."
+options = [
+  { text = "a blend of the mean and standard deviation of the response", correct = true },
+  { text = "only the nominal value, ignoring scatter" },
+  { text = "the number of design variables" },
+  { text = "the gradient norm" },
+]
+
+[[lessons.quiz]]
+prompt = "Reliability-Based Design Optimization (RBDO) enforces that:"
+explanation = "RBDO uses chance constraints like P[g>0] <= Pf."
+options = [
+  { text = "the probability of constraint violation stays below a target", correct = true },
+  { text = "all variables are deterministic" },
+  { text = "the objective gradient is zero" },
+  { text = "the front is convex" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with a deterministic optimum on a constraint, a reliable design is:"
+explanation = "The margin reflects the actual uncertainty, not a blanket safety factor."
+options = [
+  { text = "pulled back from the boundary by a margin sized to the scatter", correct = true },
+  { text = "pushed further past the boundary" },
+  { text = "identical in every case" },
+  { text = "always infeasible" },
+]
+
+[[lessons]]
+title = "Topology optimization"
+type = "text"
+duration = "13 min"
+body = "08-topology-optimization.md"
+
+[[lessons]]
+title = "Quiz: Topology optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Topology optimization decides:"
+explanation = "Element densities are driven toward solid or void."
+options = [
+  { text = "where material should exist within a design domain", correct = true },
+  { text = "only the diameter of a fixed rod" },
+  { text = "the color of the part" },
+  { text = "the solver tolerance" },
+]
+
+[[lessons.quiz]]
+prompt = "The SIMP scheme penalizes intermediate densities using:"
+explanation = "The power-law penalty makes grey densities inefficient."
+options = [
+  { text = "E = rho^p * E0 with p around 3", correct = true },
+  { text = "E = rho * E0 strictly linear" },
+  { text = "E independent of rho" },
+  { text = "E = exp(rho)" },
+]
+
+[[lessons.quiz]]
+prompt = "A sensitivity (density) filter is applied mainly to:"
+explanation = "Filtering regularizes the layout for manufacturable results."
+options = [
+  { text = "prevent checkerboarding and mesh dependence", correct = true },
+  { text = "increase the volume budget" },
+  { text = "make the problem convex" },
+  { text = "remove all constraints" },
+]
+
+[[lessons]]
+title = "Adjoint methods and automatic differentiation"
+type = "text"
+duration = "13 min"
+body = "10-adjoint-methods-and-automatic-differentiation.md"
+
+[[lessons]]
+title = "Quiz: Adjoint methods and automatic differentiation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The key advantage of the adjoint method is that the gradient cost is:"
+explanation = "One extra linear solve yields the full gradient regardless of n."
+options = [
+  { text = "essentially independent of the number of design variables", correct = true },
+  { text = "proportional to the number of variables" },
+  { text = "always zero" },
+  { text = "proportional to the number of objectives squared" },
+]
+
+[[lessons.quiz]]
+prompt = "Finite-difference gradients for n variables require about:"
+explanation = "Each variable needs a perturbed run, so cost scales with n."
+options = [
+  { text = "n + 1 solver evaluations and are noisy", correct = true },
+  { text = "a single evaluation, exactly" },
+  { text = "no evaluations at all" },
+  { text = "two evaluations regardless of n" },
+]
+
+[[lessons.quiz]]
+prompt = "Reverse-mode automatic differentiation is the discrete analogue of the:"
+explanation = "One backward sweep gives gradients for all inputs, like the adjoint."
+options = [
+  { text = "adjoint method", correct = true },
+  { text = "finite-difference method" },
+  { text = "genetic algorithm" },
+  { text = "Latin-hypercube design" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The Pareto front consists of:"
+explanation = "Improving one objective on the front costs another."
+options = [
+  { text = "non-dominated trade-off solutions", correct = true },
+  { text = "the single best design" },
+  { text = "all dominated designs" },
+  { text = "only infeasible designs" },
+]
+
+[[lessons.quiz]]
+prompt = "Surrogate-based optimization is motivated by:"
+explanation = "A cheap fitted model stands in for the costly truth."
+options = [
+  { text = "expensive simulations that cannot be evaluated thousands of times", correct = true },
+  { text = "functions that are free to evaluate" },
+  { text = "the absence of any objective" },
+  { text = "strictly linear problems" },
+]
+
+[[lessons.quiz]]
+prompt = "In Bayesian optimization, the next sample is chosen by:"
+explanation = "Acquisition balances exploration and exploitation."
+options = [
+  { text = "maximizing an acquisition function such as Expected Improvement", correct = true },
+  { text = "picking a random feasible point" },
+  { text = "taking a Newton step" },
+  { text = "evaluating the gradient norm" },
+]
+
+[[lessons.quiz]]
+prompt = "RBDO enforces reliability by:"
+explanation = "It uses chance constraints like P[g>0] <= Pf."
+options = [
+  { text = "keeping the probability of constraint violation below a target", correct = true },
+  { text = "ignoring uncertainty entirely" },
+  { text = "minimizing only the mean" },
+  { text = "setting all multipliers to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "SIMP in topology optimization penalizes intermediate densities via:"
+explanation = "The power law pushes densities to solid or void."
+options = [
+  { text = "E = rho^p * E0 with p around 3", correct = true },
+  { text = "a strictly linear E = rho * E0" },
+  { text = "constant stiffness" },
+  { text = "a negative exponent" },
+]
+
+[[lessons.quiz]]
+prompt = "The adjoint method (and reverse-mode AD) computes gradients at a cost that is:"
+explanation = "This is why they scale to thousands of variables."
+options = [
+  { text = "nearly independent of the number of design variables", correct = true },
+  { text = "proportional to the number of variables" },
+  { text = "quadratic in the number of constraints" },
+  { text = "always larger than finite differences" },
+]

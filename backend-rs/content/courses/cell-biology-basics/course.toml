@@ -1,0 +1,273 @@
+title = "Cell Biology — Basics"
+description = "The cell from the ground up: the cell theory and the prokaryote vs eukaryote divide, the plasma membrane as a fluid mosaic, the major organelles and the secretory pathway, the nucleus and the central dogma, and how energy is harvested in mitochondria and chloroplasts. Built on real molecular detail with interactive plots and pathway diagrams."
+level = "Beginner"
+
+[[lessons]]
+title = "The cell and the cell theory"
+type = "text"
+duration = "10 min"
+body = "00-the-cell-and-the-cell-theory.md"
+
+[[lessons]]
+title = "Quiz: The cell and the cell theory"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which statement is part of the cell theory?"
+explanation = "Virchow's 'omnis cellula e cellula' states that cells come from pre-existing cells."
+options = [
+  { text = "Every cell arises from a pre-existing cell", correct = true },
+  { text = "Cells form spontaneously from non-living matter" },
+  { text = "Only plants are made of cells" },
+  { text = "Organelles are the basic unit of life" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the key structural difference between prokaryotes and eukaryotes?"
+explanation = "Eukaryotes compartmentalize DNA in a membrane-bound nucleus; prokaryotes keep it in a nucleoid."
+options = [
+  { text = "Eukaryotes have a membrane-bound nucleus, prokaryotes do not", correct = true },
+  { text = "Prokaryotes are always larger than eukaryotes" },
+  { text = "Only prokaryotes have DNA" },
+  { text = "Eukaryotes have no plasma membrane" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the surface-to-volume ratio limit cell size?"
+explanation = "S/V = 3/r falls as r grows, so large cells cannot supply their volume across their membrane."
+options = [
+  { text = "Volume (demand) grows faster than surface (supply) as radius increases", correct = true },
+  { text = "Surface area grows faster than volume" },
+  { text = "Both grow at exactly the same rate" },
+  { text = "Larger cells always have more membrane than they need" },
+]
+
+[[lessons]]
+title = "The plasma membrane: the fluid mosaic"
+type = "text"
+duration = "11 min"
+body = "02-the-plasma-membrane-the-fluid-mosaic.md"
+
+[[lessons]]
+title = "Quiz: The plasma membrane: the fluid mosaic"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do phospholipids spontaneously form a bilayer in water?"
+explanation = "Amphipathic lipids bury their tails away from water, the lowest free-energy arrangement."
+options = [
+  { text = "They are amphipathic: hydrophilic heads face water, hydrophobic tails hide inward", correct = true },
+  { text = "They are entirely hydrophobic" },
+  { text = "They are entirely hydrophilic" },
+  { text = "They are pumped into shape by ATP" },
+]
+
+[[lessons.quiz]]
+prompt = "What role does cholesterol play in the membrane?"
+explanation = "Cholesterol broadens the transition, moderating membrane fluidity across temperatures."
+options = [
+  { text = "It buffers fluidity, stiffening at warm and fluidizing at cold temperatures", correct = true },
+  { text = "It carries the genetic code" },
+  { text = "It is the main transporter of glucose" },
+  { text = "It blocks all proteins from moving" },
+]
+
+[[lessons.quiz]]
+prompt = "The fluid mosaic model describes the membrane as what?"
+explanation = "Singer-Nicolson modeled the bilayer as a fluid studded with mobile proteins."
+options = [
+  { text = "A two-dimensional fluid with proteins that drift laterally", correct = true },
+  { text = "A rigid crystalline solid" },
+  { text = "A single layer of protein" },
+  { text = "A static wall of cellulose" },
+]
+
+[[lessons]]
+title = "Organelles and the endomembrane system"
+type = "text"
+duration = "12 min"
+body = "04-organelles-and-the-endomembrane-system.md"
+
+[[lessons]]
+title = "Quiz: Organelles and the endomembrane system"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which organelle folds and glycosylates proteins entering the secretory pathway?"
+explanation = "The rough ER, studded with ribosomes, folds and glycosylates secretory and membrane proteins."
+options = [
+  { text = "Rough endoplasmic reticulum", correct = true },
+  { text = "Peroxisome" },
+  { text = "Mitochondrion" },
+  { text = "Nucleolus" },
+]
+
+[[lessons.quiz]]
+prompt = "What maintains the acidic pH inside lysosomes?"
+explanation = "The vacuolar V-ATPase pumps protons in to keep the lysosome near pH 4.5."
+options = [
+  { text = "A V-ATPase proton pump", correct = true },
+  { text = "The Na/K-ATPase" },
+  { text = "Passive diffusion of glucose" },
+  { text = "The nuclear pore complex" },
+]
+
+[[lessons.quiz]]
+prompt = "Which vesicle coat carries cargo outward from the ER toward the Golgi?"
+explanation = "COPII buds anterograde from the ER; COPI is retrograde and clathrin acts at the PM/Golgi."
+options = [
+  { text = "COPII", correct = true },
+  { text = "COPI" },
+  { text = "Clathrin only" },
+  { text = "Lamin" },
+]
+
+[[lessons]]
+title = "The nucleus and the central dogma"
+type = "text"
+duration = "11 min"
+body = "06-the-nucleus-and-the-central-dogma.md"
+
+[[lessons]]
+title = "Quiz: The nucleus and the central dogma"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a nucleosome?"
+explanation = "Nucleosomes are the beads-on-a-string units of DNA wrapped around histones."
+options = [
+  { text = "DNA wound around a histone octamer", correct = true },
+  { text = "A ribosome bound to mRNA" },
+  { text = "A type of mitochondrion" },
+  { text = "A pore in the nuclear envelope" },
+]
+
+[[lessons.quiz]]
+prompt = "In the central dogma, what is the normal direction of information flow?"
+explanation = "Transcription makes RNA from DNA; translation makes protein from RNA."
+options = [
+  { text = "DNA -> RNA -> protein", correct = true },
+  { text = "Protein -> RNA -> DNA" },
+  { text = "RNA -> protein -> DNA" },
+  { text = "DNA -> protein directly, skipping RNA" },
+]
+
+[[lessons.quiz]]
+prompt = "Which processing step removes introns from pre-mRNA?"
+explanation = "Splicing excises introns and joins exons before export."
+options = [
+  { text = "Splicing", correct = true },
+  { text = "Capping" },
+  { text = "Polyadenylation" },
+  { text = "Translation" },
+]
+
+[[lessons]]
+title = "Mitochondria, chloroplasts and cellular energy"
+type = "text"
+duration = "12 min"
+body = "08-mitochondria-chloroplasts-and-cellular-energy.md"
+
+[[lessons]]
+title = "Quiz: Mitochondria, chloroplasts and cellular energy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to the endosymbiotic theory, mitochondria descend from what?"
+explanation = "Their own circular DNA and 70S-type ribosomes support a bacterial endosymbiont origin."
+options = [
+  { text = "Engulfed free-living bacteria", correct = true },
+  { text = "Fragments of the nucleus" },
+  { text = "Pieces of the Golgi apparatus" },
+  { text = "Viral particles" },
+]
+
+[[lessons.quiz]]
+prompt = "What directly powers ATP synthase during oxidative phosphorylation?"
+explanation = "Chemiosmosis: protons flow back through ATP synthase, driving phosphorylation of ADP."
+options = [
+  { text = "A proton gradient across the inner membrane (proton-motive force)", correct = true },
+  { text = "Direct sunlight" },
+  { text = "Glucose binding to the enzyme" },
+  { text = "The Na/K gradient" },
+]
+
+[[lessons.quiz]]
+prompt = "Where does glycolysis occur?"
+explanation = "Glycolysis runs in the cytosol, producing pyruvate and a small ATP yield before the Krebs cycle."
+options = [
+  { text = "In the cytosol", correct = true },
+  { text = "In the mitochondrial matrix" },
+  { text = "Inside the nucleus" },
+  { text = "In the thylakoid membrane" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which is the smallest unit considered alive?"
+explanation = "The cell is the basic unit of life capable of metabolism and reproduction."
+options = [
+  { text = "The cell", correct = true },
+  { text = "The organelle" },
+  { text = "The protein" },
+  { text = "The chromosome" },
+]
+
+[[lessons.quiz]]
+prompt = "The hydrophobic core of the plasma membrane is formed by what?"
+explanation = "Fatty-acid tails point inward to form the hydrophobic interior of the bilayer."
+options = [
+  { text = "The fatty-acid tails of phospholipids", correct = true },
+  { text = "The phosphate head groups" },
+  { text = "Cholesterol crystals only" },
+  { text = "Membrane carbohydrates" },
+]
+
+[[lessons.quiz]]
+prompt = "Which sequence correctly orders the secretory pathway?"
+explanation = "Cargo flows from the ER through the Golgi to vesicles and the cell surface."
+options = [
+  { text = "Rough ER -> Golgi -> secretory vesicle -> plasma membrane", correct = true },
+  { text = "Golgi -> rough ER -> lysosome -> nucleus" },
+  { text = "Plasma membrane -> Golgi -> rough ER" },
+  { text = "Mitochondrion -> Golgi -> ER" },
+]
+
+[[lessons.quiz]]
+prompt = "Nuclear pore complexes primarily do what?"
+explanation = "NPCs control passage of RNA and proteins between nucleus and cytoplasm."
+options = [
+  { text = "Gate macromolecular traffic across the nuclear envelope", correct = true },
+  { text = "Synthesize ATP" },
+  { text = "Replicate mitochondrial DNA" },
+  { text = "Pump protons into lysosomes" },
+]
+
+[[lessons.quiz]]
+prompt = "ATP synthase produces ATP by harnessing what?"
+explanation = "Protons returning through ATP synthase drive its rotation and ATP synthesis."
+options = [
+  { text = "The flow of protons down their electrochemical gradient", correct = true },
+  { text = "The breakdown of DNA" },
+  { text = "Direct absorption of light by every cell" },
+  { text = "Lateral diffusion of membrane proteins" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must cells stay small or have high surface-to-volume ratios?"
+explanation = "Exchange across the membrane scales with surface area, which lags volume as size grows."
+options = [
+  { text = "To exchange enough material across their membrane to supply their volume", correct = true },
+  { text = "To store more DNA" },
+  { text = "To avoid making any proteins" },
+  { text = "Because large cells cannot contain water" },
+]

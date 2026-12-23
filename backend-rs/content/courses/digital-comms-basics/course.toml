@@ -1,0 +1,304 @@
+title = "Digital Communications & Coding Theory -- Basics"
+description = "The digital communication system end to end: source/encoder/modulator/channel, sampling, quantization and PCM, baseband signaling and pulse shaping, digital modulation (ASK/FSK/PSK), and the AWGN channel with matched-filter detection -- dual MATLAB/Python, interactive plots, and a runnable constellation/eye/BER lab."
+level = "Beginner"
+
+[[lessons]]
+title = "The digital communication system"
+type = "text"
+duration = "10 min"
+body = "00-the-digital-communication-system.md"
+
+[[lessons]]
+title = "Quiz: The digital communication system"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the job of the source coder in the communication pipeline?"
+explanation = "The source coder compresses (removes redundancy); examples are JPEG, MP3 and H.264."
+options = [
+  { text = "Add structured redundancy to fight errors" },
+  { text = "Remove redundancy by compressing the source", correct = true },
+  { text = "Map bits to a transmittable waveform" },
+  { text = "Decide which symbol was sent" },
+]
+
+[[lessons.quiz]]
+prompt = "Bandwidth efficiency eta_bw is defined as which ratio?"
+explanation = "Bandwidth efficiency is Rb/B, how many bits per second you pack into each hertz."
+options = [
+  { text = "Rb over B, in bits/s per Hz", correct = true },
+  { text = "B over Rb, in Hz per bit" },
+  { text = "Eb over N0, energy per bit over noise density" },
+  { text = "N0 over Eb, noise density over energy per bit" },
+]
+
+[[lessons.quiz]]
+prompt = "Which block is responsible for adding structured redundancy to correct errors?"
+explanation = "The channel coder adds structured redundancy, like LDPC in 5G or Reed-Solomon on a CD."
+options = [
+  { text = "The modulator" },
+  { text = "The source coder" },
+  { text = "The channel coder", correct = true },
+  { text = "The detector" },
+]
+
+[[lessons]]
+title = "Sampling, quantization & PCM"
+type = "text"
+duration = "11 min"
+body = "02-sampling-quantization-pcm.md"
+
+[[lessons]]
+title = "Quiz: Sampling, quantization & PCM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Nyquist-Shannon theorem requires the sampling rate fs to satisfy what condition for a signal of bandwidth B?"
+explanation = "Perfect recovery requires fs at least twice the bandwidth, fs >= 2B."
+options = [
+  { text = "fs >= 2B", correct = true },
+  { text = "fs >= B" },
+  { text = "fs >= B/2" },
+  { text = "fs >= 4B" },
+]
+
+[[lessons.quiz]]
+prompt = "By the 6 dB per bit rule, what is the approximate SQNR of an n-bit quantizer?"
+explanation = "SQNR_dB is approximately 6.02 n + 1.76, so each added bit buys about 6 dB."
+options = [
+  { text = "6.02 n + 1.76 dB", correct = true },
+  { text = "1.76 n + 6.02 dB" },
+  { text = "6.02 n only" },
+  { text = "2 n + 6.02 dB" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does telephony use mu-law or A-law companding?"
+explanation = "Companding uses a logarithmic step size so quiet and loud speech both get near-constant SNR."
+options = [
+  { text = "To increase the sampling rate above Nyquist" },
+  { text = "To give near-constant SNR across a wide loudness range", correct = true },
+  { text = "To remove the need for an anti-alias filter" },
+  { text = "To double the number of quantization bits" },
+]
+
+[[lessons]]
+title = "Baseband signaling & pulse shaping"
+type = "text"
+duration = "12 min"
+body = "04-baseband-signaling-pulse-shaping.md"
+
+[[lessons]]
+title = "Quiz: Baseband signaling & pulse shaping"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which line code is self-clocking and used in 10BASE-T Ethernet?"
+explanation = "Manchester coding places an edge mid-bit, making it self-clocking, used in 10BASE-T Ethernet."
+options = [
+  { text = "NRZ" },
+  { text = "RZ" },
+  { text = "Manchester", correct = true },
+  { text = "Bipolar/AMI" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Nyquist ISI criterion say about a zero-ISI pulse?"
+explanation = "A pulse causes zero ISI if it is zero at every other symbol sampling instant."
+options = [
+  { text = "It must be zero at every other symbol instant", correct = true },
+  { text = "It must be constant over the whole symbol" },
+  { text = "It must have infinite bandwidth" },
+  { text = "It must alternate polarity each symbol" },
+]
+
+[[lessons.quiz]]
+prompt = "For a raised-cosine pulse, how does the occupied bandwidth depend on the roll-off alpha?"
+explanation = "Bandwidth is B = (Rs/2)(1 + alpha); larger roll-off widens the spectrum."
+options = [
+  { text = "B = (Rs/2)(1 + alpha)", correct = true },
+  { text = "B = (Rs/2)(1 - alpha)" },
+  { text = "B = Rs(1 + alpha)" },
+  { text = "B = (Rs/2) alpha" },
+]
+
+[[lessons]]
+title = "Digital modulation basics"
+type = "text"
+duration = "12 min"
+body = "06-digital-modulation-basics.md"
+
+[[lessons]]
+title = "Quiz: Digital modulation basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In ASK, FSK and PSK, which property of the carrier varies for PSK?"
+explanation = "PSK varies the phase; ASK varies amplitude and FSK varies frequency."
+options = [
+  { text = "Amplitude" },
+  { text = "Frequency" },
+  { text = "Phase", correct = true },
+  { text = "Bandwidth" },
+]
+
+[[lessons.quiz]]
+prompt = "How many bits per symbol does QPSK carry compared with BPSK?"
+explanation = "BPSK uses two antipodal points (1 bit/symbol); QPSK uses four points (2 bits/symbol)."
+options = [
+  { text = "QPSK carries 2 bits/symbol vs BPSK 1 bit/symbol", correct = true },
+  { text = "QPSK carries 1 bit/symbol vs BPSK 2 bits/symbol" },
+  { text = "Both carry 1 bit/symbol" },
+  { text = "QPSK carries 4 bits/symbol vs BPSK 2 bits/symbol" },
+]
+
+[[lessons.quiz]]
+prompt = "On the I/Q plane, a symbol point (I, Q) corresponds to which waveform?"
+explanation = "Any symbol is I cos(2 pi fc t) - Q sin(2 pi fc t), so a point (I, Q) is a waveform."
+options = [
+  { text = "I cos(2 pi fc t) - Q sin(2 pi fc t)", correct = true },
+  { text = "I sin(2 pi fc t) + Q cos(2 pi fc t)" },
+  { text = "I cos(2 pi fc t) + Q cos(2 pi fc t)" },
+  { text = "Q cos(2 pi fc t) - I sin(2 pi fc t)" },
+]
+
+[[lessons]]
+title = "The AWGN channel & detection"
+type = "text"
+duration = "12 min"
+body = "08-the-awgn-channel-detection.md"
+
+[[lessons]]
+title = "Quiz: The AWGN channel & detection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the AWGN model r = s + n, what is the received sample?"
+explanation = "AWGN adds a Gaussian random number to the sent symbol: r = s + n."
+options = [
+  { text = "The sent symbol plus a Gaussian noise sample", correct = true },
+  { text = "The sent symbol multiplied by a fading factor" },
+  { text = "Only the noise, with the symbol removed" },
+  { text = "The sent symbol delayed by one symbol period" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the matched filter maximize, making it the optimal front end for AWGN?"
+explanation = "The matched filter correlates with a time-reversed pulse copy to maximize SNR at the sampling instant."
+options = [
+  { text = "The signal-to-noise ratio at the sampling instant", correct = true },
+  { text = "The occupied bandwidth" },
+  { text = "The number of bits per symbol" },
+  { text = "The roll-off factor of the pulse" },
+]
+
+[[lessons.quiz]]
+prompt = "For equal priors and Gaussian noise, what is the optimal decision rule?"
+explanation = "The minimum-distance rule picks the nearest constellation point; for BPSK that is just r > 0 means 1."
+options = [
+  { text = "Pick the constellation point closest to the received sample", correct = true },
+  { text = "Always pick the highest-energy symbol" },
+  { text = "Pick a symbol at random weighted by prior" },
+  { text = "Pick the point farthest from the received sample" },
+]
+
+[[lessons]]
+title = "Lab: constellation, eye diagram & BER"
+type = "code"
+duration = "13 min"
+body = "10-lab-constellation-eye-diagram-ber.md"
+
+[[lessons]]
+title = "Quiz: Lab: constellation, eye diagram & BER"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many bits per symbol does the QPSK lab map onto each transmitted symbol?"
+explanation = "The lab generates 2*N bits and maps 2 bits per QPSK symbol."
+options = [
+  { text = "1 bit" },
+  { text = "2 bits", correct = true },
+  { text = "4 bits" },
+  { text = "8 bits" },
+]
+
+[[lessons.quiz]]
+prompt = "In the BER sweep, how is each received bit decided per rail?"
+explanation = "QPSK detection slices each rail at zero: bits are (r.real > 0) and (r.imag > 0)."
+options = [
+  { text = "Compare the real and imaginary parts against zero", correct = true },
+  { text = "Compare against the levels -3, -1, 1, 3" },
+  { text = "Take the FFT of the received block" },
+  { text = "Average over a window of 8 samples" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the eye diagram in the lab overlay to form its picture?"
+explanation = "The eye is built by overlaying 2-symbol windows of the smoothed baseband I-rail waveform."
+options = [
+  { text = "Many 2-symbol windows of the pulse-shaped baseband waveform", correct = true },
+  { text = "The BER values at each Eb/N0" },
+  { text = "The noisy constellation cloud points" },
+  { text = "The Shannon capacity bound" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Order the transmit chain in the digital communication system block diagram."
+explanation = "Bits are compressed, then protected with redundancy, modulated, and sent through the channel."
+options = [
+  { text = "source -> source coder -> channel coder -> modulator -> channel", correct = true },
+  { text = "source -> modulator -> channel coder -> source coder -> channel" },
+  { text = "source -> channel coder -> source coder -> modulator -> channel" },
+  { text = "source -> modulator -> channel -> channel coder -> source coder" },
+]
+
+[[lessons.quiz]]
+prompt = "A telephone channel carries 0-4 kHz speech. Why is it sampled at 8 kHz?"
+explanation = "Nyquist requires fs >= 2B = 8 kHz for a 4 kHz bandwidth speech signal."
+options = [
+  { text = "Because 8 kHz meets the Nyquist rate of 2 times 4 kHz", correct = true },
+  { text = "Because 8 kHz is the carrier frequency" },
+  { text = "Because companding requires exactly 8 kHz" },
+  { text = "Because 8 bits per sample forces an 8 kHz rate" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does QPSK double the data rate of BPSK without extra bandwidth or energy per bit?"
+explanation = "QPSK packs four constellation points (2 bits/symbol) in the same bandwidth at the same energy per bit."
+options = [
+  { text = "It uses four I/Q points carrying 2 bits/symbol at the same Eb", correct = true },
+  { text = "It increases the carrier frequency by a factor of two" },
+  { text = "It halves the roll-off factor of the pulse shaping" },
+  { text = "It adds a channel code that doubles the rate" },
+]
+
+[[lessons.quiz]]
+prompt = "For BPSK and QPSK, the bit error rate Pb is given by which expression?"
+explanation = "Pb = Q(sqrt(2 Eb/N0)); the curve plunges as Eb/N0 grows, the waterfall effect."
+options = [
+  { text = "Q(sqrt(2 Eb/N0))", correct = true },
+  { text = "Q(sqrt(Eb/N0))" },
+  { text = "Q(2 Eb/N0)" },
+  { text = "Q(N0/(2 Eb))" },
+]
+
+[[lessons.quiz]]
+prompt = "Which sequence correctly pairs each block with the impairment or job it handles?"
+explanation = "The matched filter maximizes SNR, the channel adds AWGN and fading, and pulse shaping controls bandwidth and ISI."
+options = [
+  { text = "Matched filter maximizes SNR; channel adds noise/fading; pulse shaping limits bandwidth", correct = true },
+  { text = "Matched filter compresses the source; channel coder adds noise; modulator removes ISI" },
+  { text = "Source coder corrects errors; channel decoder compresses; detector adds redundancy" },
+  { text = "Pulse shaping adds noise; matched filter increases bandwidth; channel removes ISI" },
+]

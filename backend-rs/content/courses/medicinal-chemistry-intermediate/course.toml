@@ -1,0 +1,314 @@
+title = "Medicinal Chemistry — Intermediate"
+description = "The quantitative core of drug optimization: structure–activity relationships and QSAR, bioisosterism, enzyme inhibition kinetics and modes, ADME and pharmacokinetics, ligand and lipophilic efficiency metrics, and the strategies of lead optimization. Kinetics plots, binding curves and design-cycle diagrams throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Structure-activity relationships (SAR)"
+type = "text"
+duration = "13 min"
+body = "00-structure-activity-relationships-sar.md"
+
+[[lessons]]
+title = "Quiz: Structure-activity relationships (SAR)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An SAR study reveals:"
+explanation = "SAR maps which structural features the target requires or tolerates."
+options = [
+  { text = "how structural changes alter biological activity", correct = true },
+  { text = "the boiling point of a solvent" },
+  { text = "the cost of synthesis only" },
+  { text = "the color of a crystal" },
+]
+
+[[lessons.quiz]]
+prompt = "A pharmacophore is best described as:"
+explanation = "The pharmacophore is the essential set of features (donors, hydrophobes, charges) for binding."
+options = [
+  { text = "the minimal 3D arrangement of features needed for activity", correct = true },
+  { text = "the full molecular weight of the drug" },
+  { text = "a single carbon atom" },
+  { text = "the manufacturing batch record" },
+]
+
+[[lessons.quiz]]
+prompt = "An 'activity cliff' is:"
+explanation = "Cliffs signal a specific, high-leverage interaction with the target."
+options = [
+  { text = "a small structural change causing a large activity jump", correct = true },
+  { text = "a gradual loss of activity over time" },
+  { text = "a measurement error" },
+  { text = "a synthesis failure" },
+]
+
+[[lessons]]
+title = "Bioisosterism"
+type = "text"
+duration = "12 min"
+body = "02-bioisosterism.md"
+
+[[lessons]]
+title = "Quiz: Bioisosterism"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A bioisostere is a group that replaces another while:"
+explanation = "Bioisosteres share key physical/electronic properties, preserving activity."
+options = [
+  { text = "retaining similar biological activity", correct = true },
+  { text = "always doubling potency" },
+  { text = "removing all functional groups" },
+  { text = "making the molecule radioactive" },
+]
+
+[[lessons.quiz]]
+prompt = "A common non-classical bioisostere for a carboxylic acid is:"
+explanation = "Tetrazoles mimic carboxylic-acid acidity and H-bonding with better permeability."
+options = [
+  { text = "a tetrazole", correct = true },
+  { text = "a methyl group" },
+  { text = "a chlorine atom" },
+  { text = "a benzene ring" },
+]
+
+[[lessons.quiz]]
+prompt = "Replacing a metabolically labile C-H with C-F often:"
+explanation = "Fluorine blocks oxidative metabolism at that site, slowing clearance."
+options = [
+  { text = "extends metabolic half-life", correct = true },
+  { text = "makes the drug instantly toxic" },
+  { text = "removes the need for a target" },
+  { text = "eliminates all hydrogen bonds" },
+]
+
+[[lessons]]
+title = "Enzyme inhibition and kinetics"
+type = "text"
+duration = "14 min"
+body = "04-enzyme-inhibition-and-kinetics.md"
+
+[[lessons]]
+title = "Quiz: Enzyme inhibition and kinetics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In Michaelis-Menten kinetics, Km is the substrate concentration that gives:"
+explanation = "Km is the [S] at which v equals half of Vmax."
+options = [
+  { text = "half of Vmax", correct = true },
+  { text = "zero velocity" },
+  { text = "maximum velocity" },
+  { text = "twice Vmax" },
+]
+
+[[lessons.quiz]]
+prompt = "A competitive inhibitor changes the apparent kinetics how?"
+explanation = "It competes at the active site and can be outcompeted by excess substrate."
+options = [
+  { text = "raises apparent Km, Vmax unchanged", correct = true },
+  { text = "lowers Vmax, Km unchanged" },
+  { text = "lowers both Km and Vmax" },
+  { text = "has no effect on either" },
+]
+
+[[lessons.quiz]]
+prompt = "Irreversible (covalent) inhibitor potency is best described by:"
+explanation = "Covalent inhibition combines reversible recognition (KI) and inactivation rate (kinact)."
+options = [
+  { text = "kinact / KI", correct = true },
+  { text = "a simple Kd alone" },
+  { text = "the molecular weight" },
+  { text = "the boiling point" },
+]
+
+[[lessons]]
+title = "ADME and pharmacokinetics"
+type = "text"
+duration = "14 min"
+body = "06-adme-and-pharmacokinetics.md"
+
+[[lessons]]
+title = "Quiz: ADME and pharmacokinetics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does ADME stand for?"
+explanation = "ADME describes the body's handling of a drug."
+options = [
+  { text = "Absorption, Distribution, Metabolism, Excretion", correct = true },
+  { text = "Activity, Dose, Mass, Energy" },
+  { text = "Affinity, Density, Mobility, Entropy" },
+  { text = "Acid, Base, Metal, Electron" },
+]
+
+[[lessons.quiz]]
+prompt = "Which enzyme family is the main site of Phase I hepatic metabolism?"
+explanation = "CYP3A4, CYP2D6 and others perform oxidative Phase I metabolism."
+options = [
+  { text = "cytochrome P450 (CYP)", correct = true },
+  { text = "DNA polymerase" },
+  { text = "ATP synthase" },
+  { text = "ribosomes" },
+]
+
+[[lessons.quiz]]
+prompt = "After an IV dose, first-order elimination gives a plasma curve that:"
+explanation = "C(t) = C0 exp(-ke t), with half-life ln2/ke."
+options = [
+  { text = "decays exponentially", correct = true },
+  { text = "rises linearly forever" },
+  { text = "stays perfectly flat" },
+  { text = "oscillates sinusoidally" },
+]
+
+[[lessons]]
+title = "Ligand efficiency and optimization metrics"
+type = "text"
+duration = "12 min"
+body = "08-ligand-efficiency-and-optimization-metrics.md"
+
+[[lessons]]
+title = "Quiz: Ligand efficiency and optimization metrics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Ligand efficiency (LE) normalizes binding energy by:"
+explanation = "LE = dG / heavy-atom count, rewarding potency per atom."
+options = [
+  { text = "the number of heavy atoms", correct = true },
+  { text = "the boiling point" },
+  { text = "the number of synthetic steps" },
+  { text = "the price per gram" },
+]
+
+[[lessons.quiz]]
+prompt = "Lipophilic efficiency (LLE) is calculated as:"
+explanation = "LLE = pIC50 - logP rewards potency not driven by lipophilicity."
+options = [
+  { text = "pIC50 minus logP", correct = true },
+  { text = "pIC50 plus molecular weight" },
+  { text = "logP minus pKa" },
+  { text = "Vmax over Km" },
+]
+
+[[lessons.quiz]]
+prompt = "Efficiency metrics help avoid which problem during optimization?"
+explanation = "They keep molecules lean by penalizing potency bought with bulk and grease."
+options = [
+  { text = "molecular obesity (rising MW and logP)", correct = true },
+  { text = "low molecular weight" },
+  { text = "excess aqueous solubility" },
+  { text = "too few synthetic steps" },
+]
+
+[[lessons]]
+title = "Lead optimization strategy"
+type = "text"
+duration = "13 min"
+body = "10-lead-optimization-strategy.md"
+
+[[lessons]]
+title = "Quiz: Lead optimization strategy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The iterative engine of lead optimization is the:"
+explanation = "DMTA loops design, synthesis, assay and analysis to refine the lead."
+options = [
+  { text = "design-make-test-analyze (DMTA) cycle", correct = true },
+  { text = "Carnot cycle" },
+  { text = "citric acid cycle" },
+  { text = "nitrogen cycle" },
+]
+
+[[lessons.quiz]]
+prompt = "Avoiding hERG-channel activity during optimization aims to reduce:"
+explanation = "hERG blockade can cause dangerous cardiac arrhythmias."
+options = [
+  { text = "cardiotoxicity risk", correct = true },
+  { text = "aqueous solubility" },
+  { text = "synthetic yield" },
+  { text = "molecular weight" },
+]
+
+[[lessons.quiz]]
+prompt = "Multi-parameter optimization (MPO) means balancing:"
+explanation = "No single property wins; MPO seeks a balanced sweet spot."
+options = [
+  { text = "potency, selectivity, ADME, safety and developability together", correct = true },
+  { text = "only potency" },
+  { text = "only molecular weight" },
+  { text = "only synthetic cost" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Hansch analysis often shows activity tracking lipophilicity in what way?"
+explanation = "Activity rises to an optimum logP then falls, a parabolic Hansch relationship."
+options = [
+  { text = "parabolically, peaking at an optimum logP", correct = true },
+  { text = "as a flat line" },
+  { text = "increasing without bound" },
+  { text = "as a sharp step at logP zero" },
+]
+
+[[lessons.quiz]]
+prompt = "A classical bioisostere pair would be:"
+explanation = "Classical isosteres share valence and size, such as CH2/O/NH/S swaps."
+options = [
+  { text = "-CH2- replaced by -O-", correct = true },
+  { text = "a carboxylic acid replaced by a tetrazole" },
+  { text = "benzene replaced by a metal atom" },
+  { text = "an amide replaced by a chloride salt" },
+]
+
+[[lessons.quiz]]
+prompt = "A non-competitive inhibitor typically:"
+explanation = "Binding away from the active site reduces Vmax regardless of substrate."
+options = [
+  { text = "lowers Vmax by binding an allosteric site", correct = true },
+  { text = "raises Km only" },
+  { text = "has no effect on the enzyme" },
+  { text = "makes the substrate covalent" },
+]
+
+[[lessons.quiz]]
+prompt = "Bioavailability (F) is the fraction of an oral dose that:"
+explanation = "F accounts for incomplete absorption and first-pass metabolism."
+options = [
+  { text = "reaches the systemic circulation", correct = true },
+  { text = "is excreted unchanged" },
+  { text = "binds the target irreversibly" },
+  { text = "is converted to heat" },
+]
+
+[[lessons.quiz]]
+prompt = "A healthy lead typically has lipophilic efficiency (LLE) of roughly:"
+explanation = "LLE >= 5 indicates potency that is not merely bought with lipophilicity."
+options = [
+  { text = "5 or more", correct = true },
+  { text = "less than zero" },
+  { text = "exactly 1" },
+  { text = "at least 100" },
+]
+
+[[lessons.quiz]]
+prompt = "Drug-drug interactions frequently arise from a compound that:"
+explanation = "CYP inhibition or induction alters the metabolism of co-administered drugs."
+options = [
+  { text = "inhibits or induces cytochrome P450 enzymes", correct = true },
+  { text = "has high aqueous solubility" },
+  { text = "has low molecular weight" },
+  { text = "contains a single fluorine" },
+]

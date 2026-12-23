@@ -1,0 +1,314 @@
+title = "Computational Target Identification — Advanced"
+description = "State-of-the-art and applied target identification: causal perturbation maps and CRISPR dependency screens, single-cell and spatial resolution, machine-learning and graph/representation-learning target prediction, structure-based druggability with deep learning, expanded modalities (PROTACs, molecular glues) and rigorous validation with safety and reverse-translation. Built with quantitative plots and pipeline diagrams."
+level = "Advanced"
+
+[[lessons]]
+title = "CRISPR dependency screens"
+type = "text"
+duration = "12 min"
+body = "00-crispr-dependency-screens.md"
+
+[[lessons]]
+title = "Quiz: CRISPR dependency screens"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a strongly negative gene dependency score (e.g. CERES/Chronos) mean?"
+explanation = "Negative dependency scores reflect dropout of essential-gene knockouts."
+options = [
+  { text = "Knocking out the gene impairs cell survival, i.e. it is essential", correct = true },
+  { text = "The gene is not expressed" },
+  { text = "The gene is on a sex chromosome" },
+  { text = "The gene has no orthologs" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a selective dependency?"
+explanation = "Selective dependencies define a therapeutic window."
+options = [
+  { text = "A gene essential in disease cells but not in normal cells", correct = true },
+  { text = "A gene essential in every cell type" },
+  { text = "A gene never essential anywhere" },
+  { text = "A gene with no guides in the library" },
+]
+
+[[lessons.quiz]]
+prompt = "Synthetic lethality (e.g. PARP in BRCA-mutant tumours) is found how?"
+explanation = "Synthetic lethality is a dependency present only in a specific mutant context."
+options = [
+  { text = "By contrasting dependency across genetic backgrounds", correct = true },
+  { text = "By measuring protein melting temperature" },
+  { text = "By sequencing a single gene" },
+  { text = "By averaging expression over all tissues" },
+]
+
+[[lessons]]
+title = "Single-cell and spatial target discovery"
+type = "text"
+duration = "12 min"
+body = "02-single-cell-and-spatial-target-discovery.md"
+
+[[lessons]]
+title = "Quiz: Single-cell and spatial target discovery"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What advantage does single-cell RNA-seq give over bulk for target finding?"
+explanation = "scRNA-seq resolves cell-type-specific expression hidden by bulk averaging."
+options = [
+  { text = "It pinpoints which cell type or state expresses a candidate target", correct = true },
+  { text = "It measures only the average across all cells" },
+  { text = "It sequences DNA, not RNA" },
+  { text = "It removes the need for clustering" },
+]
+
+[[lessons.quiz]]
+prompt = "What does spatial transcriptomics add to single-cell data?"
+explanation = "Spatial methods restore the coordinates lost in dissociated single-cell assays."
+options = [
+  { text = "Tissue location of expression, e.g. tumour core versus margin", correct = true },
+  { text = "Higher sequencing error" },
+  { text = "The protein crystal structure" },
+  { text = "The patient's age" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is cell-type-restricted expression desirable for a target?"
+explanation = "Restricted expression maps onto therapeutic selectivity."
+options = [
+  { text = "It improves selectivity and lowers on-target toxicity in vital tissues", correct = true },
+  { text = "It guarantees a deep binding pocket" },
+  { text = "It increases sequencing depth" },
+  { text = "It removes the need for validation" },
+]
+
+[[lessons]]
+title = "Machine-learning target prediction"
+type = "text"
+duration = "13 min"
+body = "04-machine-learning-target-prediction.md"
+
+[[lessons]]
+title = "Quiz: Machine-learning target prediction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is target prediction often a positive-unlabelled problem?"
+explanation = "Unlabelled genes cannot be assumed negative, complicating training and evaluation."
+options = [
+  { text = "Known targets are positives, but unlabelled genes mix true negatives and unknown targets", correct = true },
+  { text = "Every gene is a confirmed negative" },
+  { text = "There are no known targets at all" },
+  { text = "All genes are positives" },
+]
+
+[[lessons.quiz]]
+prompt = "What do graph neural networks learn over a biological knowledge graph?"
+explanation = "GNNs/KG embeddings frame target discovery as link prediction."
+options = [
+  { text = "A vector embedding per gene from topology, enabling gene-disease link prediction", correct = true },
+  { text = "The raw DNA sequence only" },
+  { text = "The melting temperature of proteins" },
+  { text = "The cost of each experiment" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use temporal (time-split) validation for target prediction models?"
+explanation = "Temporal holdout mimics prospective discovery and guards against leakage."
+options = [
+  { text = "To prevent leakage by testing on targets discovered after the training cutoff", correct = true },
+  { text = "To make training faster" },
+  { text = "To increase the read length" },
+  { text = "To avoid using any features" },
+]
+
+[[lessons]]
+title = "Structure-based and AI druggability"
+type = "text"
+duration = "12 min"
+body = "06-structure-based-and-ai-druggability.md"
+
+[[lessons]]
+title = "Quiz: Structure-based and AI druggability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How did AlphaFold change structure-based target assessment?"
+explanation = "Proteome-wide models expanded structure-based analysis beyond solved structures."
+options = [
+  { text = "It provided high-quality predicted structures for nearly the whole proteome", correct = true },
+  { text = "It eliminated the need for any pocket detection" },
+  { text = "It replaced all genetic evidence" },
+  { text = "It only works on RNA" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a diffusion model like DiffDock predict?"
+explanation = "DiffDock is a generative model for protein-ligand docking poses."
+options = [
+  { text = "Ligand binding poses in the target", correct = true },
+  { text = "The GWAS p-value of a locus" },
+  { text = "The mRNA half-life" },
+  { text = "The patient's prognosis" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must predicted-structure confidence (pLDDT/PAE) gate downstream use?"
+explanation = "Only high-confidence regions give trustworthy structural signal."
+options = [
+  { text = "Low-confidence or disordered regions mislead pocket detection", correct = true },
+  { text = "Confidence has no bearing on reliability" },
+  { text = "High confidence always means undruggable" },
+  { text = "Confidence only affects file size" },
+]
+
+[[lessons]]
+title = "Expanding the druggable space: new modalities"
+type = "text"
+duration = "12 min"
+body = "08-expanding-the-druggable-space-new-modalities.md"
+
+[[lessons]]
+title = "Quiz: Expanding the druggable space: new modalities"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a PROTAC act on its target?"
+explanation = "PROTACs are bifunctional degraders bridging target and E3 ligase."
+options = [
+  { text = "It recruits an E3 ligase to ubiquitinate and degrade the target", correct = true },
+  { text = "It permanently blocks the active site only" },
+  { text = "It edits the target's DNA" },
+  { text = "It increases the target's transcription" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can targeted degradation reach undruggable proteins lacking active sites?"
+explanation = "Event-driven degradation needs ligandability, not occupancy of a catalytic site."
+options = [
+  { text = "It needs only a binding handle, not a functional active-site inhibitor", correct = true },
+  { text = "It requires a deep catalytic pocket" },
+  { text = "It only works on enzymes" },
+  { text = "It needs no binding at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What does it mean that degraders are catalytic (event-driven)?"
+explanation = "Recycled degraders give sub-stoichiometric, durable target loss."
+options = [
+  { text = "One degrader can destroy many target copies, enabling deep knockdown at low dose", correct = true },
+  { text = "Each degrader binds one target permanently and is consumed" },
+  { text = "Degraders require stoichiometric saturation like inhibitors" },
+  { text = "Degradation only happens once per cell" },
+]
+
+[[lessons]]
+title = "Target validation, safety and reverse translation"
+type = "text"
+duration = "12 min"
+body = "10-target-validation-safety-and-reverse-translation.md"
+
+[[lessons]]
+title = "Quiz: Target validation, safety and reverse translation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes pharmacological from genetic validation?"
+explanation = "Pharmacological validation ties phenotype to measured engagement of the target."
+options = [
+  { text = "It uses tool compounds and confirms effects track target engagement", correct = true },
+  { text = "It only knocks out the gene with CRISPR" },
+  { text = "It avoids any perturbation" },
+  { text = "It measures only mRNA levels" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are human loss-of-function variants in gnomAD reassuring for safety?"
+explanation = "Tolerated human LoF is evidence of an acceptable safety profile."
+options = [
+  { text = "Healthy LoF carriers suggest the target can be inhibited without harm", correct = true },
+  { text = "They prove the target is undruggable" },
+  { text = "They increase off-target binding" },
+  { text = "They raise the molecular weight" },
+]
+
+[[lessons.quiz]]
+prompt = "What does reverse translation contribute?"
+explanation = "Reverse translation closes the loop from clinic back to discovery."
+options = [
+  { text = "Feeding clinical and human data back to refine which evidence predicts success", correct = true },
+  { text = "Translating proteins into RNA" },
+  { text = "Reversing the DNA sequence" },
+  { text = "Removing all validation steps" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A selective CRISPR dependency is most useful because it indicates what?"
+explanation = "Selective dependencies separate disease cells from normal cells."
+options = [
+  { text = "A therapeutic window: essential in disease cells, dispensable in normal cells", correct = true },
+  { text = "The gene is essential everywhere" },
+  { text = "The gene is never essential" },
+  { text = "The gene is on the Y chromosome" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the chief advantage of single-cell over bulk profiling for targets?"
+explanation = "Single-cell resolution exposes the disease-driving cell type."
+options = [
+  { text = "Resolving the specific cell type/state expressing a candidate target", correct = true },
+  { text = "Lower cost per sample only" },
+  { text = "Reading DNA instead of RNA" },
+  { text = "Avoiding any normalisation" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is AUPRC preferred over accuracy for target-prediction models?"
+explanation = "With few positives, precision-recall metrics are the honest choice."
+options = [
+  { text = "Positives are rare, so accuracy is misleading on imbalanced data", correct = true },
+  { text = "AUPRC ignores the predictions" },
+  { text = "Accuracy is impossible to compute" },
+  { text = "AUPRC requires no labels" },
+]
+
+[[lessons.quiz]]
+prompt = "AlphaFold's main impact on target assessment was to provide what?"
+explanation = "Predicted structures expanded structure-based druggability proteome-wide."
+options = [
+  { text = "Proteome-wide predicted structures for previously structure-less targets", correct = true },
+  { text = "A new sequencing chemistry" },
+  { text = "A replacement for genetic evidence" },
+  { text = "A clinical trial design" },
+]
+
+[[lessons.quiz]]
+prompt = "Which property lets PROTACs target proteins lacking a deep active site?"
+explanation = "Event-driven degradation needs ligandability, not occupancy of a functional site."
+options = [
+  { text = "They need only a binding handle and act catalytically via degradation", correct = true },
+  { text = "They require a deep catalytic pocket" },
+  { text = "They edit the genome directly" },
+  { text = "They work only on GPCRs" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the gold standard for target validation?"
+explanation = "Orthogonal validation and safety together de-risk a target."
+options = [
+  { text = "Convergent orthogonal evidence across systems plus a sound safety profile", correct = true },
+  { text = "A single cell-line experiment" },
+  { text = "One literature mention" },
+  { text = "A single GWAS hit alone" },
+]

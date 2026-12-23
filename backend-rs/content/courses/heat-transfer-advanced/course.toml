@@ -1,0 +1,314 @@
+title = "Heat Transfer — Advanced"
+description = "State-of-the-art and applied heat transfer. Designs heat exchangers with the LMTD and effectiveness-NTU methods, treats boiling and condensation, develops the finite-difference / CFD numerical solution of the heat equation, models radiation exchange with view factors, and closes with thermal design optimization and surrogate/ML-assisted methods. Worked Python and MATLAB throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "Heat exchangers and the LMTD method"
+type = "text"
+duration = "13 min"
+body = "00-heat-exchangers-and-the-lmtd-method.md"
+
+[[lessons]]
+title = "Quiz: Heat exchangers and the LMTD method"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The LMTD design equation for a heat exchanger is:"
+explanation = "The log-mean temperature difference method gives q = U A dT_lm."
+options = [
+  { text = "q = U A dT_lm", correct = true },
+  { text = "q = U A (T_h - T_c) average arithmetic" },
+  { text = "q = sigma A T^4" },
+  { text = "q = m cp" },
+]
+
+[[lessons.quiz]]
+prompt = "For the same area and conditions, counterflow versus parallel flow extracts:"
+explanation = "Counterflow maintains a more uniform dT and outperforms parallel flow."
+options = [
+  { text = "more heat", correct = true },
+  { text = "less heat" },
+  { text = "exactly the same heat" },
+  { text = "no heat" },
+]
+
+[[lessons.quiz]]
+prompt = "The overall coefficient U accounts for fouling through a:"
+explanation = "1/(UA) includes a fouling resistance term in series with the films and wall."
+options = [
+  { text = "fouling resistance added in series", correct = true },
+  { text = "multiplier on the area" },
+  { text = "change in fluid density" },
+  { text = "correction to the LMTD only" },
+]
+
+[[lessons]]
+title = "Effectiveness-NTU design method"
+type = "text"
+duration = "13 min"
+body = "02-effectiveness-ntu-design-method.md"
+
+[[lessons]]
+title = "Quiz: Effectiveness-NTU design method"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The number of transfer units NTU is defined as:"
+explanation = "NTU = UA / C_min, where C = m cp is the heat-capacity rate."
+options = [
+  { text = "UA / C_min", correct = true },
+  { text = "C_min / UA" },
+  { text = "U A dT" },
+  { text = "C_min / C_max" },
+]
+
+[[lessons.quiz]]
+prompt = "Effectiveness is the ratio of actual heat transfer to:"
+explanation = "eps = q / q_max with q_max = C_min (T_h,i - T_c,i)."
+options = [
+  { text = "the maximum possible heat transfer q_max", correct = true },
+  { text = "the wall conduction" },
+  { text = "the radiation exchange" },
+  { text = "the pumping power" },
+]
+
+[[lessons.quiz]]
+prompt = "As NTU grows large, effectiveness:"
+explanation = "Past NTU ~ 3-4 added area buys little extra effectiveness."
+options = [
+  { text = "rises with diminishing returns", correct = true },
+  { text = "falls toward zero" },
+  { text = "grows without bound" },
+  { text = "stays exactly constant" },
+]
+
+[[lessons]]
+title = "Boiling and condensation"
+type = "text"
+duration = "12 min"
+body = "04-boiling-and-condensation.md"
+
+[[lessons]]
+title = "Quiz: Boiling and condensation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The high coefficients of boiling and condensation come from:"
+explanation = "Phase change absorbs/releases latent heat with little temperature change, giving huge h."
+options = [
+  { text = "latent heat exchanged at nearly constant temperature", correct = true },
+  { text = "very large temperature differences" },
+  { text = "radiation" },
+  { text = "low fluid conductivity" },
+]
+
+[[lessons.quiz]]
+prompt = "Exceeding the critical heat flux in boiling leads to:"
+explanation = "Past CHF a vapor blanket forms, flux drops and wall temperature can spike to burnout."
+options = [
+  { text = "film boiling and a sharp wall-temperature rise (burnout)", correct = true },
+  { text = "nucleate boiling" },
+  { text = "free-convection boiling" },
+  { text = "condensation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which boiling regime is the high-flux workhorse used in design?"
+explanation = "Nucleate boiling gives very high flux and is the desired operating regime."
+options = [
+  { text = "nucleate boiling", correct = true },
+  { text = "film boiling" },
+  { text = "free-convection boiling" },
+  { text = "transition boiling above CHF" },
+]
+
+[[lessons]]
+title = "Numerical conduction and CFD"
+type = "text"
+duration = "13 min"
+body = "06-numerical-conduction-and-cfd.md"
+
+[[lessons]]
+title = "Quiz: Numerical conduction and CFD"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The five-point finite-difference stencil for 2-D steady conduction sets each interior node to the:"
+explanation = "Central differencing gives T_ij = (sum of 4 neighbours)/4 with no generation."
+options = [
+  { text = "average of its four neighbours", correct = true },
+  { text = "sum of all boundary nodes" },
+  { text = "product of two neighbours" },
+  { text = "fourth power of a neighbour" },
+]
+
+[[lessons.quiz]]
+prompt = "An explicit transient conduction scheme is stable in 1-D only if the Fourier number per step satisfies:"
+explanation = "Explicit schemes have a stability limit (Fo <= 1/2 in 1-D); implicit schemes do not."
+options = [
+  { text = "Fo <= 1/2", correct = true },
+  { text = "Fo >= 1" },
+  { text = "Fo = 1 exactly" },
+  { text = "any value" },
+]
+
+[[lessons.quiz]]
+prompt = "Crank-Nicolson and other implicit schemes are attractive because they are:"
+explanation = "Implicit time stepping is unconditionally stable, allowing larger time steps."
+options = [
+  { text = "unconditionally stable", correct = true },
+  { text = "always explicit" },
+  { text = "free of any matrix solve" },
+  { text = "limited to steady state" },
+]
+
+[[lessons]]
+title = "Radiation exchange and view factors"
+type = "text"
+duration = "12 min"
+body = "08-radiation-exchange-and-view-factors.md"
+
+[[lessons]]
+title = "Quiz: Radiation exchange and view factors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The view factor F_ij is the fraction of radiation that leaves surface i and:"
+explanation = "F_ij is the geometric fraction of i's radiation reaching j."
+options = [
+  { text = "strikes surface j", correct = true },
+  { text = "is absorbed by surface i itself" },
+  { text = "is converted to conduction" },
+  { text = "escapes to space only" },
+]
+
+[[lessons.quiz]]
+prompt = "The reciprocity relation for view factors states:"
+explanation = "Reciprocity: A_i F_ij = A_j F_ji."
+options = [
+  { text = "A_i F_ij = A_j F_ji", correct = true },
+  { text = "F_ij = F_ji always" },
+  { text = "F_ij + F_ji = 1" },
+  { text = "A_i = A_j" },
+]
+
+[[lessons.quiz]]
+prompt = "A radiation shield reduces net exchange by:"
+explanation = "A low-emissivity shield inserts extra resistances in series, cutting net radiation."
+options = [
+  { text = "adding low-emissivity resistances in series", correct = true },
+  { text = "increasing both surface emissivities" },
+  { text = "raising the temperatures" },
+  { text = "removing the vacuum" },
+]
+
+[[lessons]]
+title = "Thermal design optimization and ML"
+type = "text"
+duration = "13 min"
+body = "10-thermal-design-optimization-and-ml.md"
+
+[[lessons]]
+title = "Quiz: Thermal design optimization and ML"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A typical thermal-design optimization minimizes mass or pumping power subject to a:"
+explanation = "The constraint is usually keeping the junction below a temperature limit."
+options = [
+  { text = "junction-temperature constraint", correct = true },
+  { text = "fixed view factor" },
+  { text = "constant Reynolds number" },
+  { text = "zero Biot number" },
+]
+
+[[lessons.quiz]]
+prompt = "A surrogate model is used in optimization because each high-fidelity CFD run is:"
+explanation = "Cheap surrogates approximate the expensive CFD so many designs can be searched."
+options = [
+  { text = "computationally expensive", correct = true },
+  { text = "perfectly accurate and free" },
+  { text = "unnecessary" },
+  { text = "only valid at steady state" },
+]
+
+[[lessons.quiz]]
+prompt = "Physics-informed neural networks (PINNs) can be used to:"
+explanation = "PINNs embed the governing PDE in the loss to learn physically consistent fields."
+options = [
+  { text = "learn temperature fields that satisfy the heat equation", correct = true },
+  { text = "replace thermodynamics entirely" },
+  { text = "eliminate the need for boundary conditions" },
+  { text = "only post-process plots" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Use the effectiveness-NTU method rather than LMTD when:"
+explanation = "Effectiveness-NTU is convenient for rating when outlet temperatures are unknown."
+options = [
+  { text = "outlet temperatures are unknown (a rating problem)", correct = true },
+  { text = "both outlet temperatures are already known" },
+  { text = "there is no fluid flow" },
+  { text = "the exchanger is a single resistor" },
+]
+
+[[lessons.quiz]]
+prompt = "The dominant reason boiling achieves very high heat fluxes is:"
+explanation = "Phase change moves latent heat with minimal temperature change."
+options = [
+  { text = "latent heat transfer at nearly constant temperature", correct = true },
+  { text = "strong radiation" },
+  { text = "very large wall superheats" },
+  { text = "low fluid conductivity" },
+]
+
+[[lessons.quiz]]
+prompt = "For two large parallel gray plates, the net radiative exchange denominator is:"
+explanation = "q = sigma A (T1^4 - T2^4) / (1/eps1 + 1/eps2 - 1)."
+options = [
+  { text = "1/eps1 + 1/eps2 - 1", correct = true },
+  { text = "eps1 + eps2" },
+  { text = "eps1 eps2" },
+  { text = "1 - eps1 - eps2" },
+]
+
+[[lessons.quiz]]
+prompt = "An explicit transient finite-difference scheme can become unstable if the:"
+explanation = "Explicit schemes require the time step to keep Fo within the stability limit."
+options = [
+  { text = "time step is too large (Fo exceeds the stability limit)", correct = true },
+  { text = "grid is too fine" },
+  { text = "conductivity is constant" },
+  { text = "boundary is adiabatic" },
+]
+
+[[lessons.quiz]]
+prompt = "In an enclosure, the view-factor summation rule states that for each surface:"
+explanation = "Summation rule: sum_j F_ij = 1 over an enclosure."
+options = [
+  { text = "the sum of F_ij over all surfaces equals 1", correct = true },
+  { text = "the sum equals zero" },
+  { text = "F_ij is the same for every j" },
+  { text = "only F_ii matters" },
+]
+
+[[lessons.quiz]]
+prompt = "Bayesian / surrogate-based optimization of a heat sink works by:"
+explanation = "A surrogate is fit to sampled designs, optimized cheaply, and the optimum is verified with CFD."
+options = [
+  { text = "optimizing a cheap surrogate then verifying with CFD", correct = true },
+  { text = "running CFD at every candidate without any model" },
+  { text = "ignoring the temperature constraint" },
+  { text = "using only hand calculation" },
+]

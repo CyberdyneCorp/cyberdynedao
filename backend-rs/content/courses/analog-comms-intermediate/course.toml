@@ -1,0 +1,314 @@
+title = "Analog Communications — Intermediate"
+description = "Bandwidth-saving and angle modulation: single- and vestigial-sideband (SSB/VSB), frequency and phase modulation (instantaneous frequency, Carson's rule), FM generation and detection (discriminator, PLL), and the superheterodyne receiver with mixing, image frequency and the IF. Interactive FM waveform plots and receiver block diagrams."
+level = "Intermediate"
+
+[[lessons]]
+title = "SSB & VSB modulation"
+type = "text"
+duration = "11 min"
+body = "00-ssb-vsb-modulation.md"
+
+[[lessons]]
+title = "Quiz: SSB & VSB modulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How much bandwidth does SSB occupy relative to a message of bandwidth B?"
+explanation = "SSB transmits only one sideband, halving occupied bandwidth to the message bandwidth B."
+options = [
+  { text = "2B, like DSB-SC" },
+  { text = "B (the message bandwidth), since one sideband is dropped", correct = true },
+  { text = "4B" },
+  { text = "Half the carrier frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does SSB save bandwidth without losing information?"
+explanation = "The two sidebands of DSB-SC are mirror images, so transmitting just one loses nothing."
+options = [
+  { text = "Because the carrier carries the message" },
+  { text = "Because the two DSB sidebands are mirror images, so one is redundant", correct = true },
+  { text = "Because the noise cancels between sidebands" },
+  { text = "Because SSB is a digital format" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem does VSB solve compared with SSB?"
+explanation = "VSB passes one full sideband plus a vestige of the other, making the filter realizable for near-DC content."
+options = [
+  { text = "It removes the need for a carrier" },
+  { text = "It avoids the impossible sharp filter when the message has energy near DC, by passing a vestige of the second sideband", correct = true },
+  { text = "It halves the bandwidth again" },
+  { text = "It eliminates all channel noise" },
+]
+
+[[lessons]]
+title = "Frequency modulation (FM) & Carson's rule"
+type = "text"
+duration = "12 min"
+body = "02-frequency-modulation-fm-carson-s-rule.md"
+
+[[lessons]]
+title = "Quiz: Frequency modulation (FM) & Carson's rule"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In FM, what does the message control?"
+explanation = "In FM the instantaneous frequency deviates in proportion to the message; amplitude stays constant."
+options = [
+  { text = "The carrier amplitude" },
+  { text = "The instantaneous frequency of the carrier", correct = true },
+  { text = "The carrier's bandwidth directly" },
+  { text = "The number of sidebands only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is Carson's rule for the bandwidth of an FM signal?"
+explanation = "Carson's rule estimates FM bandwidth as 2·(Δf + fm) = 2·(β + 1)·fm."
+options = [
+  { text = "B ≈ 2·fm only" },
+  { text = "B ≈ 2·(Δf + fm) = 2·(β + 1)·fm", correct = true },
+  { text = "B ≈ Δf / fm" },
+  { text = "B ≈ fc + fm" },
+]
+
+[[lessons.quiz]]
+prompt = "Which property of the FM waveform stays constant?"
+explanation = "FM has a constant envelope; information lives in the changing spacing of the zero crossings."
+options = [
+  { text = "Its instantaneous frequency" },
+  { text = "Its amplitude (envelope)", correct = true },
+  { text = "Its phase" },
+  { text = "Its bandwidth as β changes" },
+]
+
+[[lessons]]
+title = "Phase modulation (PM)"
+type = "text"
+duration = "10 min"
+body = "04-phase-modulation-pm.md"
+
+[[lessons]]
+title = "Quiz: Phase modulation (PM)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the relationship between FM and PM?"
+explanation = "FM and PM are both angle modulation; FM = PM of the integral of m, PM = FM of the derivative."
+options = [
+  { text = "They are unrelated modulation families" },
+  { text = "FM is PM of the integral of the message; PM is FM of the derivative", correct = true },
+  { text = "PM varies amplitude while FM varies phase" },
+  { text = "PM is digital and FM is analog" },
+]
+
+[[lessons.quiz]]
+prompt = "What virtue do both FM and PM share?"
+explanation = "Both are angle modulation with constant envelope, allowing efficient saturating amplifiers and amplitude-noise immunity."
+options = [
+  { text = "They occupy only B of bandwidth" },
+  { text = "A constant envelope, so amplitude noise and amplifier nonlinearity barely matter", correct = true },
+  { text = "They need no carrier" },
+  { text = "They are immune to the threshold effect" },
+]
+
+[[lessons.quiz]]
+prompt = "In PM, the instantaneous frequency is proportional to what?"
+explanation = "For PM the instantaneous frequency follows the derivative of the message, so it emphasizes fast changes."
+options = [
+  { text = "The message m(t) itself" },
+  { text = "The integral of the message" },
+  { text = "The derivative of the message m'(t)", correct = true },
+  { text = "A constant" },
+]
+
+[[lessons]]
+title = "FM generation & detection"
+type = "text"
+duration = "11 min"
+body = "06-fm-generation-detection.md"
+
+[[lessons]]
+title = "Quiz: FM generation & detection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a VCO generate FM directly?"
+explanation = "A VCO's frequency tracks its control voltage, so feeding the message produces FM by construction."
+options = [
+  { text = "By multiplying the message by the carrier" },
+  { text = "Its output frequency is a linear function of input voltage, so feeding the message gives fi = fc + kf·m(t)", correct = true },
+  { text = "By sampling the message at the Nyquist rate" },
+  { text = "By filtering out one sideband" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a frequency discriminator need a limiter before it?"
+explanation = "A discriminator converts frequency to amplitude, so a limiter must first remove any amplitude (noise) variation."
+options = [
+  { text = "To increase the bandwidth" },
+  { text = "To strip residual amplitude variation, since the discriminator converts amplitude changes too", correct = true },
+  { text = "To add a carrier back" },
+  { text = "To sample the signal" },
+]
+
+[[lessons.quiz]]
+prompt = "In a PLL FM detector, which signal is the recovered message?"
+explanation = "The loop filter's control voltage that tracks the input frequency is exactly the demodulated message."
+options = [
+  { text = "The phase-detector output before filtering" },
+  { text = "The VCO output frequency" },
+  { text = "The loop-filter (control voltage) that keeps the VCO locked", correct = true },
+  { text = "The incoming RF directly" },
+]
+
+[[lessons]]
+title = "The superheterodyne receiver"
+type = "text"
+duration = "11 min"
+body = "08-the-superheterodyne-receiver.md"
+
+[[lessons]]
+title = "Quiz: The superheterodyne receiver"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the central idea of a superheterodyne receiver?"
+explanation = "The superhet converts every station to a fixed IF, so the high-gain, sharp filter never has to retune."
+options = [
+  { text = "Demodulate every station at its RF frequency" },
+  { text = "Shift every station down to one fixed intermediate frequency where filtering and gain are easy", correct = true },
+  { text = "Use a tunable IF filter for each station" },
+  { text = "Avoid using a local oscillator" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the intermediate frequency produced?"
+explanation = "Mixing RF with the LO gives sum and difference frequencies; the difference is the fixed IF."
+options = [
+  { text = "By amplifying the RF signal directly" },
+  { text = "As the difference frequency from mixing the RF with the local oscillator", correct = true },
+  { text = "By sampling at the Nyquist rate" },
+  { text = "By the antenna preselector alone" },
+]
+
+[[lessons.quiz]]
+prompt = "To tune a different station in a superhet, what is changed?"
+explanation = "Only the LO retunes so the RF–LO difference stays at the fixed IF; the IF stage never changes."
+options = [
+  { text = "The IF filter center frequency" },
+  { text = "The local oscillator frequency, keeping the difference at the IF", correct = true },
+  { text = "The audio amplifier gain" },
+  { text = "The antenna length" },
+]
+
+[[lessons]]
+title = "Mixing, image frequency & IF"
+type = "text"
+duration = "11 min"
+body = "10-mixing-image-frequency-if.md"
+
+[[lessons]]
+title = "Quiz: Mixing, image frequency & IF"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the image frequency in a superheterodyne receiver?"
+explanation = "The image at fRF + 2·fIF mixes to the same IF as the wanted signal and falls into the IF passband."
+options = [
+  { text = "The carrier frequency itself" },
+  { text = "An unwanted frequency at fRF + 2·fIF that also produces the IF", correct = true },
+  { text = "The audio output frequency" },
+  { text = "Twice the local oscillator frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Which defence against the image must act before the mixer?"
+explanation = "An RF preselector before the mixer passes the wanted signal and attenuates the image 2·fIF away."
+options = [
+  { text = "The IF amplifier" },
+  { text = "The RF preselector (front-end band-pass) filter", correct = true },
+  { text = "The audio amplifier" },
+  { text = "The de-emphasis filter" },
+]
+
+[[lessons.quiz]]
+prompt = "Why might a receiver choose a higher IF?"
+explanation = "A higher IF moves the image further away, easing image rejection — but trades against adjacent-channel selectivity."
+options = [
+  { text = "To make the audio louder" },
+  { text = "To push the image further from the wanted signal, easing image rejection", correct = true },
+  { text = "To reduce the local oscillator frequency" },
+  { text = "To eliminate the need for a preselector entirely" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which scheme is the most spectrum- and power-efficient analog amplitude scheme?"
+explanation = "SSB sends only one sideband, occupying B and putting all power into information."
+options = [
+  { text = "Standard AM" },
+  { text = "DSB-SC" },
+  { text = "SSB", correct = true },
+  { text = "VSB" },
+]
+
+[[lessons.quiz]]
+prompt = "FM and PM are collectively known as what?"
+explanation = "FM and PM both vary the carrier's angle (phase/frequency), so they are angle modulation."
+options = [
+  { text = "Amplitude modulation" },
+  { text = "Angle modulation", correct = true },
+  { text = "Pulse modulation" },
+  { text = "Single-sideband modulation" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Carson's rule estimate, and what does broadcast FM's wide bandwidth buy?"
+explanation = "Carson's rule gives FM bandwidth ≈ 2·(Δf + fm); FM trades that bandwidth for an SNR gain."
+options = [
+  { text = "The carrier power; nothing useful" },
+  { text = "The FM bandwidth ≈ 2·(Δf + fm); the wide bandwidth buys a large SNR improvement", correct = true },
+  { text = "The IF frequency; better image rejection" },
+  { text = "The modulation index; lower bandwidth" },
+]
+
+[[lessons.quiz]]
+prompt = "Which detector is the dominant modern FM demodulator?"
+explanation = "The PLL tracks the incoming phase; its control voltage is the demodulated message — robust and integrable."
+options = [
+  { text = "The envelope detector" },
+  { text = "The coherent multiplier" },
+  { text = "The phase-locked loop (PLL)", correct = true },
+  { text = "The anti-alias filter" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the superheterodyne architecture use a fixed IF?"
+explanation = "A fixed IF lets the expensive selective, high-gain stages stay put; only the LO retunes to pick a station."
+options = [
+  { text = "Because the antenna only works at the IF" },
+  { text = "So a sharp, high-gain filter and amplifier can stay fixed while only the LO retunes", correct = true },
+  { text = "To avoid mixing entirely" },
+  { text = "Because the message has no bandwidth at RF" },
+]
+
+[[lessons.quiz]]
+prompt = "What trade-off governs the choice of IF frequency?"
+explanation = "A high IF eases image rejection; a low IF eases adjacent-channel selectivity — hence the IF is a balance."
+options = [
+  { text = "Carrier power versus bandwidth" },
+  { text = "Image rejection (favoured by a high IF) versus adjacent-channel selectivity (favoured by a low IF)", correct = true },
+  { text = "Modulation index versus deviation" },
+  { text = "Sampling rate versus bit depth" },
+]

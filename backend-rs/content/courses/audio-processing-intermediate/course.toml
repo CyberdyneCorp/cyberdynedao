@@ -1,0 +1,314 @@
+title = "Speech, Audio & Acoustics — Intermediate"
+description = "Working with real audio: the short-time Fourier transform and spectrograms; windowing and spectral leakage; designing FIR/IIR digital filters and EQ; reverb, delay and dynamic-range compression; the source-filter model of speech and formants; and pitch / fundamental-frequency estimation — with interactive window and spectrum plots."
+level = "Intermediate"
+
+[[lessons]]
+title = "The short-time Fourier transform & spectrograms"
+type = "text"
+duration = "12 min"
+body = "00-the-short-time-fourier-transform-spectrograms.md"
+
+[[lessons]]
+title = "Quiz: The short-time Fourier transform & spectrograms"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is the STFT used instead of one FFT of the whole signal?"
+explanation = "The STFT FFTs short overlapping frames so you see how frequencies evolve in time."
+options = [
+  { text = "It removes the need for windowing" },
+  { text = "It shows how the frequency content changes over time, in short frames", correct = true },
+  { text = "It increases the sample rate" },
+  { text = "It eliminates quantization noise" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a spectrogram?"
+explanation = "A spectrogram stacks STFT magnitude spectra into a time-frequency-energy image."
+options = [
+  { text = "A plot of pressure versus time" },
+  { text = "An image of frequency vs time with energy shown as colour, built from STFT frames", correct = true },
+  { text = "A single magnitude spectrum" },
+  { text = "A list of filter coefficients" },
+]
+
+[[lessons.quiz]]
+prompt = "What trade-off does the STFT window length control?"
+explanation = "A long window gives fine frequency but coarse time resolution, and vice versa."
+options = [
+  { text = "Loudness versus pitch" },
+  { text = "Bit depth versus sample rate" },
+  { text = "Time resolution versus frequency resolution", correct = true },
+  { text = "Analog versus digital" },
+]
+
+[[lessons]]
+title = "Windowing & spectral leakage"
+type = "text"
+duration = "11 min"
+body = "02-windowing-spectral-leakage.md"
+
+[[lessons]]
+title = "Quiz: Windowing & spectral leakage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What causes spectral leakage?"
+explanation = "Sharp frame edges (rectangular window) spread a tone's energy across frequency as leakage."
+options = [
+  { text = "Sampling above the Nyquist rate" },
+  { text = "Abruptly cutting a frame (a rectangular window) splatters energy across frequency", correct = true },
+  { text = "Using too many bits per sample" },
+  { text = "A perfectly periodic signal" },
+]
+
+[[lessons.quiz]]
+prompt = "How does applying a Hann window reduce leakage?"
+explanation = "Tapering the frame to zero at both ends softens the edges and lowers the side-lobes."
+options = [
+  { text = "By increasing the frame's sample rate" },
+  { text = "By tapering the frame smoothly to zero at both ends", correct = true },
+  { text = "By removing the fundamental frequency" },
+  { text = "By adding noise to mask the side-lobes" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the trade-off when choosing a window like Hann or Blackman?"
+explanation = "Windows trade main-lobe width (frequency resolution) against side-lobe height (leakage)."
+options = [
+  { text = "Sample rate versus bit depth" },
+  { text = "A wider main lobe (worse resolution) for lower side-lobes (less leakage)", correct = true },
+  { text = "Latency versus loudness" },
+  { text = "FIR versus IIR stability" },
+]
+
+[[lessons]]
+title = "Digital filters for audio: FIR, IIR, EQ & shelving"
+type = "text"
+duration = "12 min"
+body = "04-digital-filters-for-audio-fir-iir-eq-shelving.md"
+
+[[lessons]]
+title = "Quiz: Digital filters for audio: FIR, IIR, EQ & shelving"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes an IIR filter from an FIR filter?"
+explanation = "IIR filters use feedback (past outputs); FIR filters use only past inputs."
+options = [
+  { text = "IIR filters use only past inputs" },
+  { text = "IIR filters feed back past outputs as well as inputs", correct = true },
+  { text = "FIR filters are always unstable" },
+  { text = "IIR filters cannot be implemented digitally" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a key advantage of an FIR filter for audio?"
+explanation = "FIR filters are always stable and can be designed with exactly linear phase."
+options = [
+  { text = "It always uses fewer taps than IIR" },
+  { text = "It can have exactly linear phase and is always stable", correct = true },
+  { text = "It never needs windowing" },
+  { text = "It cannot become unstable only because it uses feedback" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a low-shelf filter do?"
+explanation = "A low-shelf boosts or cuts all frequencies below its corner, leaving the highs flat."
+options = [
+  { text = "Boosts or cuts everything below a corner frequency", correct = true },
+  { text = "Removes a single narrow frequency" },
+  { text = "Boosts a band around a centre frequency only" },
+  { text = "Inverts the entire spectrum" },
+]
+
+[[lessons]]
+title = "Reverb, delay & dynamic-range compression"
+type = "text"
+duration = "11 min"
+body = "06-reverb-delay-dynamic-range-compression.md"
+
+[[lessons]]
+title = "Quiz: Reverb, delay & dynamic-range compression"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the parameter RT60 describe?"
+explanation = "RT60 is the reverberation decay time: how long the tail takes to fall 60 dB."
+options = [
+  { text = "The sample rate of the reverb" },
+  { text = "The time for the reverberation tail to drop by 60 dB", correct = true },
+  { text = "The number of taps in the delay line" },
+  { text = "The compressor threshold in dB" },
+]
+
+[[lessons.quiz]]
+prompt = "Above its threshold, what does a compressor with ratio R do to the level?"
+explanation = "Above threshold the compressor applies a 1/R slope, pulling loud parts down."
+options = [
+  { text = "Leaves it unchanged (1:1)" },
+  { text = "Reduces gain so the output rises only 1/R as fast as the input", correct = true },
+  { text = "Mutes the signal entirely" },
+  { text = "Doubles the loud peaks" },
+]
+
+[[lessons.quiz]]
+prompt = "A limiter is essentially a compressor with which setting?"
+explanation = "A limiter is a compressor with an effectively infinite ratio — a brick-wall on peaks."
+options = [
+  { text = "A ratio of 1:1" },
+  { text = "A very high (effectively infinite) ratio", correct = true },
+  { text = "No threshold at all" },
+  { text = "A negative gain below threshold" },
+]
+
+[[lessons]]
+title = "Speech production: the source-filter model & formants"
+type = "text"
+duration = "12 min"
+body = "08-speech-production-the-source-filter-model-formants.md"
+
+[[lessons]]
+title = "Quiz: Speech production: the source-filter model & formants"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the source-filter model, what is the 'source' for a voiced sound?"
+explanation = "For voiced sounds the source is the vocal-fold buzz at f0; the tract filters it."
+options = [
+  { text = "The resonances of the mouth" },
+  { text = "The buzz of the vibrating vocal folds at the fundamental frequency", correct = true },
+  { text = "Turbulent noise at the lips" },
+  { text = "The radiated speech itself" },
+]
+
+[[lessons.quiz]]
+prompt = "What are formants?"
+explanation = "Formants are vocal-tract resonance peaks (F1, F2, ...) that distinguish vowels."
+options = [
+  { text = "The harmonics of the vocal-fold buzz" },
+  { text = "Resonance peaks of the vocal tract that define which vowel you hear", correct = true },
+  { text = "The sample rate of the recording" },
+  { text = "The decay time of a room" },
+]
+
+[[lessons.quiz]]
+prompt = "What plays the role of the 'filter' in the source-filter model?"
+explanation = "The vocal tract is the acoustic filter shaping the source into recognizable speech."
+options = [
+  { text = "The lungs" },
+  { text = "The vocal folds" },
+  { text = "The vocal tract (throat, mouth, nasal cavity)", correct = true },
+  { text = "The eardrum" },
+]
+
+[[lessons]]
+title = "Pitch & fundamental-frequency estimation"
+type = "text"
+duration = "11 min"
+body = "10-pitch-fundamental-frequency-estimation.md"
+
+[[lessons]]
+title = "Quiz: Pitch & fundamental-frequency estimation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the fundamental frequency f0 of a voiced sound correspond to?"
+explanation = "f0 is the vocal-fold vibration rate and drives the perceived pitch."
+options = [
+  { text = "The loudness of the sound" },
+  { text = "The vocal-fold vibration rate, perceived as pitch", correct = true },
+  { text = "The highest formant" },
+  { text = "The sample rate" },
+]
+
+[[lessons.quiz]]
+prompt = "How does an autocorrelation pitch estimator find the period?"
+explanation = "Autocorrelation peaks again at the pitch period; that lag gives T0 = 1/f0."
+options = [
+  { text = "By counting zero crossings only" },
+  { text = "It finds the lag of the first strong correlation peak after lag zero", correct = true },
+  { text = "By measuring the loudest formant" },
+  { text = "By taking the log of the sample rate" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a common failure mode of pitch estimators?"
+explanation = "Octave errors (choosing a harmonic or sub-harmonic) are a classic pitch-tracking mistake."
+options = [
+  { text = "Always reporting zero" },
+  { text = "Octave errors — picking 2*f0 or f0/2", correct = true },
+  { text = "Reversing the time axis" },
+  { text = "Increasing the bit depth" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the core idea of the short-time Fourier transform?"
+explanation = "The STFT analyses short windowed frames so the spectrum can be followed through time."
+options = [
+  { text = "FFT the entire signal once for maximum resolution" },
+  { text = "FFT short, overlapping, windowed frames to track frequencies over time", correct = true },
+  { text = "Replace the FFT with autocorrelation" },
+  { text = "Increase the bit depth before analysis" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do we window each frame before the FFT?"
+explanation = "Tapering windows soften frame edges and cut the leakage caused by hard cuts."
+options = [
+  { text = "To increase the sample rate" },
+  { text = "To reduce spectral leakage from abrupt frame edges", correct = true },
+  { text = "To remove the need for the FFT" },
+  { text = "To convert the signal to analog" },
+]
+
+[[lessons.quiz]]
+prompt = "Which choice correctly contrasts FIR and IIR filters?"
+explanation = "FIR: always stable, can be linear-phase, more taps. IIR: efficient via feedback, possibly unstable."
+options = [
+  { text = "FIR uses feedback; IIR does not" },
+  { text = "FIR is always stable and can be linear-phase; IIR is efficient but can be unstable", correct = true },
+  { text = "IIR can only be analog; FIR only digital" },
+  { text = "FIR always needs fewer taps than IIR" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a dynamic-range compressor do?"
+explanation = "A compressor reduces gain above a threshold by ratio R, narrowing dynamic range."
+options = [
+  { text = "Shapes the spectrum like an EQ" },
+  { text = "Reduces gain above a threshold, narrowing the level range so the whole signal can be louder", correct = true },
+  { text = "Adds reflections to simulate a room" },
+  { text = "Estimates the pitch of speech" },
+]
+
+[[lessons.quiz]]
+prompt = "In the source-filter model, what determines which vowel is heard?"
+explanation = "Vowels are distinguished by their formant (vocal-tract resonance) positions, not by f0."
+options = [
+  { text = "The fundamental frequency f0" },
+  { text = "The positions of the vocal-tract resonances (formants)", correct = true },
+  { text = "The loudness in decibels" },
+  { text = "The sample rate of the recording" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technique estimates the fundamental frequency by exploiting near-periodicity?"
+explanation = "Autocorrelation, cepstrum and YIN exploit the quasi-periodicity of voiced speech to find f0."
+options = [
+  { text = "Quantization" },
+  { text = "Autocorrelation (or the cepstrum / YIN)", correct = true },
+  { text = "Anti-aliasing" },
+  { text = "Shelving EQ" },
+]

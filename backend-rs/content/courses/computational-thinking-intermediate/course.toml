@@ -1,0 +1,314 @@
+title = "Programming Logic & Computational Thinking — Intermediate"
+description = "Give your programs a brain and stamina: choose between paths with if / elif / else, repeat work with for and while loops (and avoid the infinite-loop trap), accumulate results, store many values in lists, vectors and matrices, and organise your logic into reusable functions."
+level = "Intermediate"
+
+[[lessons]]
+title = "Conditionals: if / elif / else"
+type = "text"
+duration = "10 min"
+body = "00-conditionals-if-elif-else.md"
+
+[[lessons]]
+title = "Quiz: Conditionals: if / elif / else"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When does the else branch run?"
+explanation = "else runs when none of the conditions above it were true."
+options = [
+  { text = "Always, after the if" },
+  { text = "Only when every preceding if/elif condition was false", correct = true },
+  { text = "Only when the if condition is true" },
+  { text = "Never; else is optional decoration" },
+]
+
+[[lessons.quiz]]
+prompt = "Given nota = 8.0, what does the if nota >= 7 / elif nota >= 5 / else chain print?"
+explanation = "8.0 satisfies the first test (>= 7), so it prints Pass and skips the rest."
+options = [
+  { text = "Pass", correct = true },
+  { text = "Retake" },
+  { text = "Fail" },
+  { text = "Nothing" },
+]
+
+[[lessons.quiz]]
+prompt = "In Python, what defines which statements belong inside an if block?"
+explanation = "Python uses indentation to delimit blocks."
+options = [
+  { text = "Curly braces { }" },
+  { text = "The indentation (leading spaces)", correct = true },
+  { text = "A semicolon at the end" },
+  { text = "The keyword end" },
+]
+
+[[lessons]]
+title = "CODE LAB: a grading decision"
+type = "code"
+duration = "10 min"
+body = "02-code-lab-a-grading-decision.md"
+
+[[lessons]]
+title = "Quiz: CODE LAB: a grading decision"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab's classify function, what does a grade of exactly 7.0 return?"
+explanation = "The test is grade >= 7, so 7.0 is inclusive and returns Pass."
+options = [
+  { text = "Pass", correct = true },
+  { text = "Retake" },
+  { text = "Fail" },
+  { text = "An error" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the lab test boundary values like 5.0 and 7.0?"
+explanation = "Edge/boundary values catch >= vs > mistakes that typical values miss."
+options = [
+  { text = "To make the code longer" },
+  { text = "Because boundaries are where off-by-one logic errors hide", correct = true },
+  { text = "Because only boundaries can be asserted" },
+  { text = "To increase the grade automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "What would change if >= 7 were rewritten as > 7 ?"
+explanation = "> 7 excludes 7.0, so the boundary grade flips from Pass to Retake."
+options = [
+  { text = "Nothing changes" },
+  { text = "A grade of exactly 7.0 would become Retake instead of Pass", correct = true },
+  { text = "All grades would become Fail" },
+  { text = "The function would crash" },
+]
+
+[[lessons]]
+title = "Loops: for and while"
+type = "text"
+duration = "10 min"
+body = "04-loops-for-and-while.md"
+
+[[lessons]]
+title = "Quiz: Loops: for and while"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which values does range(1, 6) produce?"
+explanation = "range(1, 6) starts at 1 and stops BEFORE 6, giving 1 2 3 4 5."
+options = [
+  { text = "1 2 3 4 5 6" },
+  { text = "1 2 3 4 5", correct = true },
+  { text = "0 1 2 3 4 5" },
+  { text = "1 6" },
+]
+
+[[lessons.quiz]]
+prompt = "When is a while loop the better choice over a for loop?"
+explanation = "for fits a known count; while fits 'repeat until a condition changes'."
+options = [
+  { text = "When you know exactly how many repetitions you need" },
+  { text = "When you repeat as long as a condition stays true, count unknown", correct = true },
+  { text = "When iterating a fixed range of numbers" },
+  { text = "while loops are never useful" },
+]
+
+[[lessons.quiz]]
+prompt = "What causes an infinite loop in a while statement?"
+explanation = "If nothing moves the loop toward its exit condition, it runs forever."
+options = [
+  { text = "Using range() inside it" },
+  { text = "The condition never becoming false (no progress toward the exit)", correct = true },
+  { text = "Printing inside the loop" },
+  { text = "Using a float counter" },
+]
+
+[[lessons]]
+title = "CODE LAB: loops & accumulators (sum 1..n, list average)"
+type = "code"
+duration = "12 min"
+body = "06-code-lab-loops-accumulators-sum-1-n-list-average.md"
+
+[[lessons]]
+title = "Quiz: CODE LAB: loops & accumulators (sum 1..n, list average)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is an accumulator?"
+explanation = "An accumulator (e.g. a running sum) starts neutral and is updated each pass."
+options = [
+  { text = "A variable built up across loop iterations from a neutral start", correct = true },
+  { text = "A function that sorts a list" },
+  { text = "A type of conditional" },
+  { text = "A way to read input" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab, summing 1..5 gives which total?"
+explanation = "1+2+3+4+5 = 15, which also equals n*(n+1)//2 for n = 5."
+options = [
+  { text = "10" },
+  { text = "15", correct = true },
+  { text = "5" },
+  { text = "25" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lab compute an average from a list?"
+explanation = "It accumulates the sum and the count, then divides sum by count."
+options = [
+  { text = "By sorting then taking the middle value" },
+  { text = "By dividing a running sum accumulator by a count accumulator", correct = true },
+  { text = "By multiplying the first and last elements" },
+  { text = "By calling input() repeatedly" },
+]
+
+[[lessons]]
+title = "Lists, vectors & matrices"
+type = "text"
+duration = "10 min"
+body = "08-lists-vectors-matrices.md"
+
+[[lessons]]
+title = "Quiz: Lists, vectors & matrices"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What index accesses the FIRST element of a list named grades?"
+explanation = "List indexing starts at 0, so the first element is grades[0]."
+options = [
+  { text = "grades[1]" },
+  { text = "grades[0]", correct = true },
+  { text = "grades[-1]" },
+  { text = "grades[first]" },
+]
+
+[[lessons.quiz]]
+prompt = "How is a matrix represented in Python?"
+explanation = "A matrix is a list of lists; mat[i][j] is row i, column j."
+options = [
+  { text = "As a single number" },
+  { text = "As a list of lists (rows and columns)", correct = true },
+  { text = "As a string of digits" },
+  { text = "As a boolean" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the usual way to visit every cell of a matrix?"
+explanation = "Nested loops walk rows in the outer loop and columns in the inner loop."
+options = [
+  { text = "A single while loop" },
+  { text = "Nested loops: an outer loop over rows, an inner over columns", correct = true },
+  { text = "Recursion only" },
+  { text = "A conditional" },
+]
+
+[[lessons]]
+title = "CODE LAB: functions — organizing logic"
+type = "code"
+duration = "12 min"
+body = "10-code-lab-functions-organizing-logic.md"
+
+[[lessons]]
+title = "Quiz: CODE LAB: functions — organizing logic"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which keyword defines a function in Python?"
+explanation = "def creates a function."
+options = [
+  { text = "func" },
+  { text = "def", correct = true },
+  { text = "function" },
+  { text = "lambda only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must the lab's fuel_report receive distance and litres as arguments?"
+explanation = "In the sandbox a user function can't read module globals, so values are passed as arguments."
+options = [
+  { text = "To make the call shorter" },
+  { text = "A function cannot see module-level variables; it needs values passed in", correct = true },
+  { text = "Because functions can only take two arguments" },
+  { text = "Because return requires arguments" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the return statement do?"
+explanation = "return hands a value back to the caller; here it returns a (consumption, label) tuple."
+options = [
+  { text = "Prints a value to the screen" },
+  { text = "Sends a value back to where the function was called", correct = true },
+  { text = "Reads input from the user" },
+  { text = "Ends the whole program" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In an if / elif / else chain, how many of the blocks run for a single value?"
+explanation = "The first true condition's block runs; the rest are skipped."
+options = [
+  { text = "All of them" },
+  { text = "Exactly one (the first matching branch)", correct = true },
+  { text = "None" },
+  { text = "At least two" },
+]
+
+[[lessons.quiz]]
+prompt = "Which loop is the safer choice when the number of repetitions is known?"
+explanation = "A for over a range advances the counter automatically, avoiding infinite loops."
+options = [
+  { text = "while, because it never ends" },
+  { text = "for, because it updates the counter for you", correct = true },
+  { text = "Neither can do a known count" },
+  { text = "Both are equally unsafe" },
+]
+
+[[lessons.quiz]]
+prompt = "Summing 1+2+3 with an accumulator that starts at 0 yields what?"
+explanation = "0+1+2+3 = 6."
+options = [
+  { text = "5" },
+  { text = "6", correct = true },
+  { text = "0" },
+  { text = "3" },
+]
+
+[[lessons.quiz]]
+prompt = "What does mat[1][2] refer to in a list-of-lists matrix?"
+explanation = "The first index is the row, the second is the column: row 1, column 2."
+options = [
+  { text = "Row 2, column 1" },
+  { text = "Row 1, column 2", correct = true },
+  { text = "The whole second row" },
+  { text = "The number 12" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main benefit of putting logic in a function?"
+explanation = "Functions avoid repetition and centralise the logic, aiding reuse and maintenance."
+options = [
+  { text = "It makes the program run on more computers" },
+  { text = "Define the logic once and reuse it, with one place to fix bugs", correct = true },
+  { text = "It removes the need for variables" },
+  { text = "It automatically sorts data" },
+]
+
+[[lessons.quiz]]
+prompt = "What must a while loop change each pass to avoid running forever?"
+explanation = "Progress toward the exit condition (e.g. incrementing an index) prevents an infinite loop."
+options = [
+  { text = "The print message" },
+  { text = "Something that moves the condition toward becoming false", correct = true },
+  { text = "The function name" },
+  { text = "The list length only" },
+]

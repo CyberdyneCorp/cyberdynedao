@@ -1,0 +1,273 @@
+title = "Microbiology — Intermediate"
+description = "Quantitative and mechanistic microbiology: chemostat and Monod growth kinetics, microbial metabolism and respiration, regulation of gene expression, horizontal gene transfer and mutation, and the kinetics of sterilisation and disinfection. Emphasis on the core equations and methods — Monod, the decimal reduction time D, mutation rates — with interactive plots."
+level = "Intermediate"
+
+[[lessons]]
+title = "Growth kinetics: Monod and the chemostat"
+type = "text"
+duration = "12 min"
+body = "00-growth-kinetics-monod-and-the-chemostat.md"
+
+[[lessons]]
+title = "Quiz: Growth kinetics: Monod and the chemostat"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "At steady state in a chemostat, the specific growth rate equals:"
+explanation = "Steady state requires mu = D so biomass neither accumulates nor washes out."
+options = [
+  { text = "the dilution rate D", correct = true },
+  { text = "zero" },
+  { text = "the substrate concentration" },
+  { text = "the yield coefficient" },
+]
+
+[[lessons.quiz]]
+prompt = "The Monod equation describes growth rate as a function of:"
+explanation = "mu = mu_max S/(Ks+S) is the microbial analogue of Michaelis-Menten."
+options = [
+  { text = "limiting-substrate concentration, saturating hyperbolically", correct = true },
+  { text = "temperature only" },
+  { text = "a linear function of substrate" },
+  { text = "oxygen exclusively" },
+]
+
+[[lessons.quiz]]
+prompt = "Raising the dilution rate above mu_max causes:"
+explanation = "Cells leave faster than they divide, so the population is washed out."
+options = [
+  { text = "washout of the culture", correct = true },
+  { text = "faster steady-state growth" },
+  { text = "higher biomass yield" },
+  { text = "spore formation" },
+]
+
+[[lessons]]
+title = "Microbial metabolism and respiration"
+type = "text"
+duration = "12 min"
+body = "02-microbial-metabolism-and-respiration.md"
+
+[[lessons]]
+title = "Quiz: Microbial metabolism and respiration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Fermentation differs from respiration in that fermentation:"
+explanation = "Fermentation regenerates NAD+ by reducing an organic intermediate; yield is low."
+options = [
+  { text = "uses an organic molecule, not an electron-transport chain, to regenerate NAD+", correct = true },
+  { text = "requires oxygen as the terminal acceptor" },
+  { text = "yields more ATP than aerobic respiration" },
+  { text = "uses nitrate as the acceptor" },
+]
+
+[[lessons.quiz]]
+prompt = "A chemolithoautotroph obtains energy, electrons and carbon from:"
+explanation = "Chemo = chemical energy, litho = inorganic electron donor, auto = CO2 carbon."
+options = [
+  { text = "inorganic chemicals (energy/electrons) and CO2 (carbon)", correct = true },
+  { text = "light, organics and CO2" },
+  { text = "organic compounds for all three" },
+  { text = "only sunlight" },
+]
+
+[[lessons.quiz]]
+prompt = "In anaerobic respiration the terminal electron acceptor is:"
+explanation = "Acceptors such as nitrate, sulfate or Fe(III) replace O2, giving lower yields."
+options = [
+  { text = "an inorganic molecule other than O2 (e.g. nitrate, sulfate)", correct = true },
+  { text = "always molecular oxygen" },
+  { text = "an organic fermentation product" },
+  { text = "never present" },
+]
+
+[[lessons]]
+title = "Regulation of gene expression"
+type = "text"
+duration = "12 min"
+body = "04-regulation-of-gene-expression.md"
+
+[[lessons]]
+title = "Quiz: Regulation of gene expression"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lac operon, the LacI repressor is released from the operator by:"
+explanation = "Allolactose binds LacI, lifting repression so the operon can be transcribed."
+options = [
+  { text = "allolactose, the inducer", correct = true },
+  { text = "glucose" },
+  { text = "cAMP" },
+  { text = "oxygen" },
+]
+
+[[lessons.quiz]]
+prompt = "Catabolite repression ensures that bacteria preferentially use:"
+explanation = "Low glucose raises cAMP, activating CAP; high glucose suppresses alternative-sugar operons."
+options = [
+  { text = "glucose before alternative sugars like lactose", correct = true },
+  { text = "lactose before glucose" },
+  { text = "all sugars simultaneously" },
+  { text = "no sugars at all" },
+]
+
+[[lessons.quiz]]
+prompt = "A two-component regulatory system consists of:"
+explanation = "The sensor kinase autophosphorylates and transfers phosphate to the response regulator."
+options = [
+  { text = "a sensor kinase and a response regulator", correct = true },
+  { text = "two identical repressors" },
+  { text = "two ribosomes" },
+  { text = "a promoter and a terminator only" },
+]
+
+[[lessons]]
+title = "Mutation and horizontal gene transfer"
+type = "text"
+duration = "12 min"
+body = "06-mutation-and-horizontal-gene-transfer.md"
+
+[[lessons]]
+title = "Quiz: Mutation and horizontal gene transfer"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Transfer of DNA from a donor to a recipient through a pilus-mediated bridge is:"
+explanation = "Conjugation moves plasmids (e.g. the F plasmid) cell-to-cell via a mating bridge."
+options = [
+  { text = "conjugation", correct = true },
+  { text = "transformation" },
+  { text = "transduction" },
+  { text = "transcription" },
+]
+
+[[lessons.quiz]]
+prompt = "Bacteriophage-mediated transfer of host DNA is called:"
+explanation = "A phage accidentally packages host DNA and delivers it to a new cell."
+options = [
+  { text = "transduction", correct = true },
+  { text = "transformation" },
+  { text = "conjugation" },
+  { text = "translation" },
+]
+
+[[lessons.quiz]]
+prompt = "The Luria-Delbruck fluctuation test demonstrated that resistance mutations:"
+explanation = "Fluctuation in mutant numbers showed pre-existing, random mutation (Darwinian)."
+options = [
+  { text = "arise spontaneously before selection, not in response to it", correct = true },
+  { text = "are induced only by the antibiotic" },
+  { text = "never occur in bacteria" },
+  { text = "always revert immediately" },
+]
+
+[[lessons]]
+title = "Sterilisation and disinfection kinetics"
+type = "text"
+duration = "12 min"
+body = "08-sterilisation-and-disinfection-kinetics.md"
+
+[[lessons]]
+title = "Quiz: Sterilisation and disinfection kinetics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Microbial killing by heat or chemicals typically follows:"
+explanation = "A constant fraction of survivors dies per unit time: N = N0 e^(-kt)."
+options = [
+  { text = "first-order (exponential) kinetics", correct = true },
+  { text = "zero-order kinetics with constant numbers killed" },
+  { text = "instantaneous total kill" },
+  { text = "no predictable pattern" },
+]
+
+[[lessons.quiz]]
+prompt = "The decimal reduction time D is the time required to:"
+explanation = "D is the one-log (90%) reduction time at a given temperature."
+options = [
+  { text = "kill 90% (one log) of the population", correct = true },
+  { text = "kill 50% of the population" },
+  { text = "kill 100% instantly" },
+  { text = "double the population" },
+]
+
+[[lessons.quiz]]
+prompt = "Standard autoclave sterilization conditions are:"
+explanation = "Moist heat at 121 C reliably kills vegetative cells and spores."
+options = [
+  { text = "saturated steam at 121 C, ~15 psi, ~15 min", correct = true },
+  { text = "dry air at 37 C for 24 h" },
+  { text = "freezing at -20 C" },
+  { text = "UV light alone for 1 min" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A chemostat is most useful because it:"
+explanation = "Continuous culture fixes mu = D, ideal for studying physiology and evolution."
+options = [
+  { text = "holds cells in a defined, steady physiological state", correct = true },
+  { text = "kills all microbes" },
+  { text = "prevents any growth" },
+  { text = "requires no nutrients" },
+]
+
+[[lessons.quiz]]
+prompt = "Which process yields the most ATP per glucose?"
+explanation = "A full electron-transport chain to O2 generates the largest proton-motive force."
+options = [
+  { text = "Aerobic respiration", correct = true },
+  { text = "Lactic acid fermentation" },
+  { text = "Ethanol fermentation" },
+  { text = "Substrate-level phosphorylation alone" },
+]
+
+[[lessons.quiz]]
+prompt = "The lac operon combines which two control logics?"
+explanation = "LacI represses; CAP-cAMP activates under low glucose."
+options = [
+  { text = "negative control by LacI and positive control by CAP", correct = true },
+  { text = "two repressors and no activator" },
+  { text = "only positive control" },
+  { text = "post-translational control only" },
+]
+
+[[lessons.quiz]]
+prompt = "Antibiotic-resistance genes spread rapidly among bacteria mainly via:"
+explanation = "Mobile elements carry resistance genes across cells and species."
+options = [
+  { text = "horizontal gene transfer on plasmids and transposons", correct = true },
+  { text = "vertical inheritance only" },
+  { text = "spontaneous generation" },
+  { text = "ribosome duplication" },
+]
+
+[[lessons.quiz]]
+prompt = "Filtration (0.22 um membranes) is used to sterilize:"
+explanation = "Filtration physically removes microbes from fluids that heat would damage."
+options = [
+  { text = "heat-sensitive liquids without killing", correct = true },
+  { text = "solid surgical instruments" },
+  { text = "bacterial spores by heat" },
+  { text = "air by chemical fumigation" },
+]
+
+[[lessons.quiz]]
+prompt = "Quorum sensing lets bacteria:"
+explanation = "Accumulating autoinducers signal density and trigger collective behaviors."
+options = [
+  { text = "coordinate gene expression based on population density", correct = true },
+  { text = "kill all neighboring cells" },
+  { text = "replicate their chromosome faster" },
+  { text = "become eukaryotic" },
+]

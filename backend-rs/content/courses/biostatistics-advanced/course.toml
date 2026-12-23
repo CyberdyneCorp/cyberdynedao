@@ -1,0 +1,273 @@
+title = "Statistics & Biostatistics — Advanced"
+description = "State-of-the-art and applied biostatistics: experimental design and power, survival analysis with Kaplan–Meier and Cox models, the multiple-testing problem and FDR control in genomics, generalised mixed models, and Bayesian and machine-learning approaches to high-dimensional biological data, with interactive survival and dose-response plots."
+level = "Advanced"
+
+[[lessons]]
+title = "Experimental design & power analysis"
+type = "text"
+duration = "12 min"
+body = "00-experimental-design-power-analysis.md"
+
+[[lessons]]
+title = "Quiz: Experimental design & power analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Randomisation in an experiment primarily serves to:"
+explanation = "Random assignment balances measured and unmeasured factors across arms."
+options = [
+  { text = "Break confounding by balancing groups on average", correct = true },
+  { text = "Increase the effect size" },
+  { text = "Reduce measurement units" },
+  { text = "Eliminate the need for replication" },
+]
+
+[[lessons.quiz]]
+prompt = "Holding other factors fixed, detecting a smaller effect size requires:"
+explanation = "Required n grows roughly as 1/delta^2, so tiny effects need large studies."
+options = [
+  { text = "A larger sample size", correct = true },
+  { text = "A smaller sample size" },
+  { text = "A larger alpha" },
+  { text = "No change in n" },
+]
+
+[[lessons.quiz]]
+prompt = "An underpowered study tends to produce:"
+explanation = "Low power means real effects are often missed and significant findings are unreliable."
+options = [
+  { text = "Noisy, hard-to-reproduce results", correct = true },
+  { text = "Guaranteed false positives only" },
+  { text = "Perfectly precise estimates" },
+  { text = "Zero Type I error" },
+]
+
+[[lessons]]
+title = "Survival analysis: Kaplan–Meier & Cox"
+type = "text"
+duration = "12 min"
+body = "02-survival-analysis-kaplan-meier-cox.md"
+
+[[lessons]]
+title = "Quiz: Survival analysis: Kaplan–Meier & Cox"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A subject who is followed but has not had the event by study end is:"
+explanation = "Right-censoring means the event time is only known to exceed the follow-up."
+options = [
+  { text = "Censored", correct = true },
+  { text = "An outlier" },
+  { text = "A false positive" },
+  { text = "Excluded from all analysis" },
+]
+
+[[lessons.quiz]]
+prompt = "The Kaplan–Meier estimator produces:"
+explanation = "KM is a non-parametric step curve for S(t) that drops at each event time."
+options = [
+  { text = "A non-parametric step estimate of the survival function", correct = true },
+  { text = "A linear regression line" },
+  { text = "A hazard ratio" },
+  { text = "A p-value only" },
+]
+
+[[lessons.quiz]]
+prompt = "In a Cox proportional-hazards model, exp(beta_j) is interpreted as a:"
+explanation = "Cox coefficients exponentiate to hazard ratios; the baseline hazard is unspecified."
+options = [
+  { text = "Hazard ratio", correct = true },
+  { text = "Odds ratio" },
+  { text = "Relative risk over the whole study" },
+  { text = "Survival probability" },
+]
+
+[[lessons]]
+title = "Multiple testing & FDR in genomics"
+type = "text"
+duration = "12 min"
+body = "04-multiple-testing-fdr-in-genomics.md"
+
+[[lessons]]
+title = "Quiz: Multiple testing & FDR in genomics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Testing 20,000 genes at alpha = 0.05 with no true effects yields about:"
+explanation = "0.05 x 20,000 = 1,000 expected false positives under the null."
+options = [
+  { text = "1,000 false positives by chance", correct = true },
+  { text = "Zero false positives" },
+  { text = "20,000 false positives" },
+  { text = "Exactly 50 false positives" },
+]
+
+[[lessons.quiz]]
+prompt = "The Benjamini–Hochberg procedure controls the:"
+explanation = "BH controls the expected proportion of false positives among rejections (the FDR)."
+options = [
+  { text = "False discovery rate", correct = true },
+  { text = "Family-wise error rate" },
+  { text = "Type II error rate" },
+  { text = "Sample size" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with Bonferroni, FDR control in discovery genomics typically:"
+explanation = "FDR is less strict than FWER, trading a controlled false fraction for far more power."
+options = [
+  { text = "Recovers more true signals at the cost of a small known false fraction", correct = true },
+  { text = "Is always more conservative" },
+  { text = "Guarantees zero false positives" },
+  { text = "Ignores the number of tests" },
+]
+
+[[lessons]]
+title = "Mixed models & generalised linear models"
+type = "text"
+duration = "12 min"
+body = "06-mixed-models-generalised-linear-models.md"
+
+[[lessons]]
+title = "Quiz: Mixed models & generalised linear models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Random effects in a mixed model are added to:"
+explanation = "Random effects model grouping (repeated measures, nesting) for honest standard errors."
+options = [
+  { text = "Account for correlation among observations within a cluster", correct = true },
+  { text = "Increase the effect size" },
+  { text = "Replace the fixed effects entirely" },
+  { text = "Remove the need for a link function" },
+]
+
+[[lessons.quiz]]
+prompt = "Which GLM is the default for overdispersed RNA-seq counts (DESeq2, edgeR)?"
+explanation = "RNA-seq counts are overdispersed, so the negative binomial replaces the Poisson."
+options = [
+  { text = "Negative binomial", correct = true },
+  { text = "Ordinary least squares" },
+  { text = "Logistic regression" },
+  { text = "Standard Poisson" },
+]
+
+[[lessons.quiz]]
+prompt = "Under a log link, the effect of a predictor on the expected count is:"
+explanation = "A log link makes E[y] = exp(linear predictor), so effects multiply the mean."
+options = [
+  { text = "Multiplicative", correct = true },
+  { text = "Additive on the count scale" },
+  { text = "Always zero" },
+  { text = "Defined only for binary outcomes" },
+]
+
+[[lessons]]
+title = "Bayesian & machine-learning methods"
+type = "text"
+duration = "12 min"
+body = "08-bayesian-machine-learning-methods.md"
+
+[[lessons]]
+title = "Quiz: Bayesian & machine-learning methods"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Bayesian inference produces a posterior by combining the likelihood with:"
+explanation = "Posterior is proportional to likelihood times prior."
+options = [
+  { text = "A prior distribution", correct = true },
+  { text = "A p-value" },
+  { text = "A hazard ratio" },
+  { text = "A contingency table" },
+]
+
+[[lessons.quiz]]
+prompt = "LASSO regression is especially useful in p >> n problems because it:"
+explanation = "The L1 penalty performs variable selection, ideal for high-dimensional biomarker discovery."
+options = [
+  { text = "Drives many coefficients to exactly zero, selecting features", correct = true },
+  { text = "Always keeps every predictor" },
+  { text = "Requires no tuning" },
+  { text = "Only works for survival data" },
+]
+
+[[lessons.quiz]]
+prompt = "Cross-validation is used primarily to:"
+explanation = "CV estimates generalisation performance on held-out folds."
+options = [
+  { text = "Estimate out-of-sample error and guard against overfitting", correct = true },
+  { text = "Increase the training error" },
+  { text = "Compute the prior" },
+  { text = "Replace randomisation" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Fisher's core principles of experimental design include:"
+explanation = "Randomisation, replication, blocking (and blinding) are the classic design principles."
+options = [
+  { text = "Randomisation, replication and blocking", correct = true },
+  { text = "Censoring, shrinkage and boosting" },
+  { text = "Bonferroni, BH and q-values" },
+  { text = "Priors, likelihoods and posteriors" },
+]
+
+[[lessons.quiz]]
+prompt = "The log-rank test is used to:"
+explanation = "The log-rank test compares Kaplan–Meier survival between groups."
+options = [
+  { text = "Compare survival curves between groups", correct = true },
+  { text = "Compare two means" },
+  { text = "Control the false discovery rate" },
+  { text = "Fit a logistic model" },
+]
+
+[[lessons.quiz]]
+prompt = "A q-value reported for a gene represents:"
+explanation = "q-values express significance on the FDR scale."
+options = [
+  { text = "The minimum FDR at which that gene is called significant", correct = true },
+  { text = "The raw p-value" },
+  { text = "The hazard ratio" },
+  { text = "The prior probability" },
+]
+
+[[lessons.quiz]]
+prompt = "The key assumption to check in a Cox model is:"
+explanation = "Cox assumes hazard ratios are constant over time (proportional hazards)."
+options = [
+  { text = "Proportional hazards over time", correct = true },
+  { text = "Equal group variances" },
+  { text = "Normality of the raw counts" },
+  { text = "Independence of all genes" },
+]
+
+[[lessons.quiz]]
+prompt = "A generalised linear mixed model (GLMM) is appropriate for data that are:"
+explanation = "GLMMs combine a GLM (non-Normal outcome) with random effects (clustering)."
+options = [
+  { text = "Non-Normal and clustered", correct = true },
+  { text = "Always perfectly Normal and independent" },
+  { text = "Only categorical with two levels" },
+  { text = "Free of any correlation" },
+]
+
+[[lessons.quiz]]
+prompt = "Before claiming a biomarker from high-dimensional omics data, you should:"
+explanation = "Independent validation is essential to avoid overfitting and false discoveries."
+options = [
+  { text = "Validate it on an independent cohort", correct = true },
+  { text = "Report only the training accuracy" },
+  { text = "Skip regularisation" },
+  { text = "Use a single uncorrected p-value" },
+]

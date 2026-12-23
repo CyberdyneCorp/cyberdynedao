@@ -1,0 +1,273 @@
+title = "Manufacturing Processes — Advanced"
+description = "State-of-the-art and applied manufacturing: numerical process simulation (casting and forming FEM), additive manufacturing physics, machining-parameter and cost optimisation, statistical design of experiments and machine-learning surrogates for process windows, and a design-for-manufacturing capstone. Worked Python/MATLAB throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "Process simulation: casting and forming FEM"
+type = "text"
+duration = "14 min"
+body = "00-process-simulation-casting-and-forming-fem.md"
+
+[[lessons]]
+title = "Quiz: Process simulation: casting and forming FEM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The latent-heat source term in the solidification heat equation accounts for:"
+explanation = "Phase change releases latent heat over the freezing range."
+options = [
+  { text = "energy released as liquid metal freezes", correct = true },
+  { text = "friction at the cutting tool" },
+  { text = "the cost of tooling" },
+  { text = "springback in forming" },
+]
+
+[[lessons.quiz]]
+prompt = "An explicit finite-difference heat solver is stable only if:"
+explanation = "The explicit scheme requires the Fourier number r = alpha dt/dx^2 <= 0.5 in 1-D."
+options = [
+  { text = "alpha dt / dx^2 <= 0.5", correct = true },
+  { text = "alpha dt / dx^2 >= 2" },
+  { text = "dt is arbitrarily large" },
+  { text = "dx equals zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Forming FEM commonly predicts which defect or effect?"
+explanation = "Large-deformation elastoplastic FEM predicts forces, folds and springback."
+options = [
+  { text = "springback and fold/lap defects", correct = true },
+  { text = "Taylor tool wear constant" },
+  { text = "assembly efficiency" },
+  { text = "weld arc voltage" },
+]
+
+[[lessons]]
+title = "Additive manufacturing physics"
+type = "text"
+duration = "13 min"
+body = "02-additive-manufacturing-physics.md"
+
+[[lessons]]
+title = "Quiz: Additive manufacturing physics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Volumetric energy density in powder-bed fusion is:"
+explanation = "E_v = laser power over scan speed times hatch spacing times layer thickness."
+options = [
+  { text = "E_v = P / (v h t)", correct = true },
+  { text = "E_v = v h t / P" },
+  { text = "E_v = P v h t" },
+  { text = "E_v = P / v only" },
+]
+
+[[lessons.quiz]]
+prompt = "Too low an energy density typically produces:"
+explanation = "Insufficient energy leaves un-melted, lack-of-fusion porosity."
+options = [
+  { text = "lack-of-fusion voids", correct = true },
+  { text = "keyhole porosity" },
+  { text = "a fully dense part guaranteed" },
+  { text = "excessive melting" },
+]
+
+[[lessons.quiz]]
+prompt = "Steep thermal gradients in AM most directly cause:"
+explanation = "Rapid, uneven cooling builds residual stress that warps parts."
+options = [
+  { text = "residual stress and part distortion", correct = true },
+  { text = "lower material cost" },
+  { text = "zero need for supports" },
+  { text = "faster assembly" },
+]
+
+[[lessons]]
+title = "Machining parameter and cost optimization"
+type = "text"
+duration = "13 min"
+body = "04-machining-parameter-and-cost-optimization.md"
+
+[[lessons]]
+title = "Quiz: Machining parameter and cost optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Cost per part as a function of cutting speed is:"
+explanation = "Machining time falls but tool cost rises, giving a convex cost curve."
+options = [
+  { text = "convex, with a clear minimum-cost speed", correct = true },
+  { text = "strictly decreasing forever" },
+  { text = "constant for all speeds" },
+  { text = "strictly increasing forever" },
+]
+
+[[lessons.quiz]]
+prompt = "The minimum-cost speed and maximum-production speed together:"
+explanation = "The economic operating range lies between these two speeds."
+options = [
+  { text = "bracket a sensible operating window", correct = true },
+  { text = "are always identical" },
+  { text = "require zero tool changes" },
+  { text = "ignore tool life entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "Tool-change time and tooling cost per edge enter the cost model because:"
+explanation = "Higher speed means more frequent, costly tool changes."
+options = [
+  { text = "faster cutting shortens tool life, adding change and tool cost", correct = true },
+  { text = "they reduce machining time" },
+  { text = "they have no effect on cost" },
+  { text = "they only matter for casting" },
+]
+
+[[lessons]]
+title = "Design of experiments and ML process models"
+type = "text"
+duration = "14 min"
+body = "06-design-of-experiments-and-ml-process-models.md"
+
+[[lessons]]
+title = "Quiz: Design of experiments and ML process models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Fractional factorial and response-surface designs aim to:"
+explanation = "DOE structures runs to learn efficiently from limited experiments."
+options = [
+  { text = "extract maximum information from few experimental runs", correct = true },
+  { text = "test every possible combination exhaustively" },
+  { text = "avoid any data collection" },
+  { text = "eliminate the need for a model" },
+]
+
+[[lessons.quiz]]
+prompt = "A second-order response surface model includes:"
+explanation = "It fits beta_0 plus linear, square and cross (interaction) terms."
+options = [
+  { text = "linear, quadratic and interaction terms", correct = true },
+  { text = "only a constant term" },
+  { text = "only linear terms" },
+  { text = "no factors at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Bayesian optimization with an ML surrogate is used to:"
+explanation = "It uses the surrogate's uncertainty to pick informative next runs."
+options = [
+  { text = "choose the next experiment that best improves the model/objective", correct = true },
+  { text = "randomly pick experiments" },
+  { text = "avoid building any model" },
+  { text = "fix the cutting speed permanently" },
+]
+
+[[lessons]]
+title = "Design for manufacturing and assembly"
+type = "text"
+duration = "13 min"
+body = "08-design-for-manufacturing-and-assembly.md"
+
+[[lessons]]
+title = "Quiz: Design for manufacturing and assembly"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "DFMA is impactful because most product cost is:"
+explanation = "70-80% of cost is committed at the design stage."
+options = [
+  { text = "locked in during design", correct = true },
+  { text = "decided only at final inspection" },
+  { text = "set by the shipping method" },
+  { text = "independent of part count" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Boothroyd-Dewhurst method, a part can be combined if it:"
+explanation = "If none of the three criteria apply, the part is a candidate to merge."
+options = [
+  { text = "need not move, be a different material, or be separable for assembly", correct = true },
+  { text = "is the most expensive part" },
+  { text = "is the heaviest part" },
+  { text = "has the tightest tolerance" },
+]
+
+[[lessons.quiz]]
+prompt = "GD&T (ASME Y14.5 / ISO 1101) is used to:"
+explanation = "GD&T conveys functional tolerance requirements for analysis and inspection."
+options = [
+  { text = "communicate functional tolerances and enable stack-up analysis", correct = true },
+  { text = "specify the cutting speed" },
+  { text = "define the weld current" },
+  { text = "set the pouring temperature" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "An explicit transient heat-conduction solver is stable when:"
+explanation = "The Fourier-number stability limit in 1-D is 0.5."
+options = [
+  { text = "alpha dt / dx^2 <= 0.5", correct = true },
+  { text = "alpha dt / dx^2 = 10" },
+  { text = "dt is infinite" },
+  { text = "dx is infinite" },
+]
+
+[[lessons.quiz]]
+prompt = "Keyhole porosity in powder-bed fusion arises from:"
+explanation = "Excess energy causes keyholing and trapped gas porosity."
+options = [
+  { text = "too high a volumetric energy density", correct = true },
+  { text = "too low an energy density" },
+  { text = "perfect process settings" },
+  { text = "the absence of a laser" },
+]
+
+[[lessons.quiz]]
+prompt = "The economically optimal cutting speed minimizes:"
+explanation = "Cost per part is convex, so a minimum-cost speed exists."
+options = [
+  { text = "cost per part (a convex function of speed)", correct = true },
+  { text = "only the tool life" },
+  { text = "only the machining time" },
+  { text = "the rake angle" },
+]
+
+[[lessons.quiz]]
+prompt = "Design of experiments is valuable because it:"
+explanation = "Structured designs maximize information per experiment."
+options = [
+  { text = "learns process behavior from few, well-chosen runs", correct = true },
+  { text = "requires testing all combinations" },
+  { text = "needs no measurements" },
+  { text = "only works for casting" },
+]
+
+[[lessons.quiz]]
+prompt = "A low Boothroyd-Dewhurst assembly efficiency suggests you should:"
+explanation = "Low efficiency flags parts that can be merged to simplify assembly."
+options = [
+  { text = "combine or eliminate parts", correct = true },
+  { text = "add more fasteners" },
+  { text = "increase the part count" },
+  { text = "tighten every tolerance" },
+]
+
+[[lessons.quiz]]
+prompt = "Residual stress in additive manufacturing is primarily driven by:"
+explanation = "Uneven, rapid cooling builds in residual stress and distortion."
+options = [
+  { text = "steep thermal gradients during rapid solidification", correct = true },
+  { text = "the price of the powder" },
+  { text = "the choice of fastener" },
+  { text = "the assembly sequence" },
+]

@@ -1,0 +1,314 @@
+title = "Fluid Mechanics — Intermediate"
+description = "The quantitative core of fluid mechanics: the Reynolds transport theorem and continuity, the momentum and energy equations on a control volume, Bernoulli's equation and its assumptions, the Navier-Stokes equations and exact solutions, and laminar pipe flow with head loss. Worked equations, plots and code throughout."
+level = "Intermediate"
+
+[[lessons]]
+title = "Conservation of mass and the continuity equation"
+type = "text"
+duration = "12 min"
+body = "00-conservation-of-mass-and-the-continuity-equation.md"
+
+[[lessons]]
+title = "Quiz: Conservation of mass and the continuity equation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For steady incompressible flow in a duct, continuity gives:"
+explanation = "Constant volumetric flow Q = A V means A1 V1 = A2 V2."
+options = [
+  { text = "A1 V1 = A2 V2", correct = true },
+  { text = "A1 V1 = A2 / V2" },
+  { text = "A1 / V1 = A2 V2" },
+  { text = "V1 + V2 = constant" },
+]
+
+[[lessons.quiz]]
+prompt = "The Reynolds transport theorem converts a system law into:"
+explanation = "RTT relates the rate of change for the system to storage plus net flux in a control volume."
+options = [
+  { text = "a control-volume statement", correct = true },
+  { text = "a molecular dynamics model" },
+  { text = "a dimensionless group" },
+  { text = "a turbulence closure" },
+]
+
+[[lessons.quiz]]
+prompt = "When the area of a duct decreases at fixed Q, the velocity:"
+explanation = "V = Q/A, so smaller area means higher velocity."
+options = [
+  { text = "increases", correct = true },
+  { text = "decreases" },
+  { text = "stays the same" },
+  { text = "drops to zero" },
+]
+
+[[lessons]]
+title = "Bernoulli's equation and its assumptions"
+type = "text"
+duration = "13 min"
+body = "02-bernoulli-s-equation-and-its-assumptions.md"
+
+[[lessons]]
+title = "Quiz: Bernoulli's equation and its assumptions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Bernoulli's equation requires the flow to be:"
+explanation = "Bernoulli holds for steady, incompressible, inviscid flow with no shaft work."
+options = [
+  { text = "steady, incompressible, frictionless along a streamline", correct = true },
+  { text = "unsteady and viscous" },
+  { text = "compressible with shaft work" },
+  { text = "turbulent with heat addition" },
+]
+
+[[lessons.quiz]]
+prompt = "In Bernoulli's equation, the term (1/2) rho V^2 represents:"
+explanation = "The three terms are static p, dynamic (1/2) rho V^2, and hydrostatic rho g z."
+options = [
+  { text = "dynamic pressure", correct = true },
+  { text = "static pressure" },
+  { text = "hydrostatic pressure" },
+  { text = "shaft work" },
+]
+
+[[lessons.quiz]]
+prompt = "A Pitot tube infers speed from:"
+explanation = "V = sqrt(2 (p0 - p)/rho) from the measured pressure difference."
+options = [
+  { text = "the difference between stagnation and static pressure", correct = true },
+  { text = "the absolute temperature" },
+  { text = "the pipe roughness" },
+  { text = "the fluid density alone" },
+]
+
+[[lessons]]
+title = "The momentum equation on a control volume"
+type = "text"
+duration = "13 min"
+body = "04-the-momentum-equation-on-a-control-volume.md"
+
+[[lessons]]
+title = "Quiz: The momentum equation on a control volume"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For steady flow with one inlet and one outlet, the net force equals:"
+explanation = "Sum F = mdot (V_out - V_in), the momentum flux difference."
+options = [
+  { text = "mdot (V_out - V_in)", correct = true },
+  { text = "mdot (V_out + V_in)" },
+  { text = "rho g h" },
+  { text = "zero always" },
+]
+
+[[lessons.quiz]]
+prompt = "The momentum equation is most directly used to size:"
+explanation = "Reaction/anchoring forces on bends, reducers, nozzles and jets come from momentum balance."
+options = [
+  { text = "anchoring forces on pipe bends and nozzles", correct = true },
+  { text = "the fluid viscosity" },
+  { text = "the Reynolds number" },
+  { text = "surface tension" },
+]
+
+[[lessons.quiz]]
+prompt = "A jet of speed V hitting a fixed plate normally exerts a force of:"
+explanation = "F = mdot V = (rho A V) V = rho A V^2."
+options = [
+  { text = "rho A V^2", correct = true },
+  { text = "rho A V" },
+  { text = "(1/2) rho A V" },
+  { text = "rho A / V" },
+]
+
+[[lessons]]
+title = "The energy equation and head losses"
+type = "text"
+duration = "12 min"
+body = "06-the-energy-equation-and-head-losses.md"
+
+[[lessons]]
+title = "Quiz: The energy equation and head losses"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Compared with Bernoulli, the engineering energy equation adds:"
+explanation = "It restores machines (h_p, h_t) and losses (h_L) that Bernoulli omits."
+options = [
+  { text = "pump head, turbine head and head loss", correct = true },
+  { text = "only the elevation term" },
+  { text = "the Reynolds number" },
+  { text = "surface tension" },
+]
+
+[[lessons.quiz]]
+prompt = "Major head loss in a pipe is given by the Darcy-Weisbach equation as:"
+explanation = "h_L,major = f (L/D) V^2/(2g); fittings add sum K V^2/(2g)."
+options = [
+  { text = "f (L/D) V^2 / (2g)", correct = true },
+  { text = "f (D/L) V / (2g)" },
+  { text = "f L D V^2" },
+  { text = "V^2 / (f L D)" },
+]
+
+[[lessons.quiz]]
+prompt = "The operating point of a pumped system is where:"
+explanation = "The intersection of pump head and required system head sets the delivered flow."
+options = [
+  { text = "the pump curve intersects the system curve", correct = true },
+  { text = "the head loss is zero" },
+  { text = "the flow is zero" },
+  { text = "the Reynolds number equals 2300" },
+]
+
+[[lessons]]
+title = "The Navier-Stokes equations and exact solutions"
+type = "text"
+duration = "14 min"
+body = "08-the-navier-stokes-equations-and-exact-solutions.md"
+
+[[lessons]]
+title = "Quiz: The Navier-Stokes equations and exact solutions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The term that makes the Navier-Stokes equations nonlinear is:"
+explanation = "The convective inertia (u . grad)u is nonlinear and underlies turbulence."
+options = [
+  { text = "the convective term (u . grad) u", correct = true },
+  { text = "the pressure gradient" },
+  { text = "the viscous diffusion term" },
+  { text = "the gravity body force" },
+]
+
+[[lessons.quiz]]
+prompt = "Fully developed laminar pipe flow has a velocity profile that is:"
+explanation = "Hagen-Poiseuille flow is parabolic; the centreline speed is twice the mean."
+options = [
+  { text = "parabolic with u_max = 2 times the mean", correct = true },
+  { text = "uniform (plug) across the pipe" },
+  { text = "linear from wall to centre" },
+  { text = "zero everywhere" },
+]
+
+[[lessons.quiz]]
+prompt = "The viscous term in the incompressible Navier-Stokes equations is:"
+explanation = "Viscous diffusion is mu (grad^2 u)."
+options = [
+  { text = "mu times the Laplacian of velocity", correct = true },
+  { text = "rho times velocity" },
+  { text = "the gradient of pressure" },
+  { text = "rho g" },
+]
+
+[[lessons]]
+title = "Laminar vs turbulent flow and the Reynolds number"
+type = "text"
+duration = "12 min"
+body = "10-laminar-vs-turbulent-flow-and-the-reynolds-number.md"
+
+[[lessons]]
+title = "Quiz: Laminar vs turbulent flow and the Reynolds number"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Reynolds number is the ratio of:"
+explanation = "Re = rho V D / mu compares inertial and viscous forces."
+options = [
+  { text = "inertial to viscous forces", correct = true },
+  { text = "pressure to gravity forces" },
+  { text = "surface tension to inertia" },
+  { text = "density to viscosity only" },
+]
+
+[[lessons.quiz]]
+prompt = "Pipe flow is generally laminar for Reynolds numbers below about:"
+explanation = "Transition begins near Re ~ 2300; flow is turbulent above ~4000."
+options = [
+  { text = "2300", correct = true },
+  { text = "100" },
+  { text = "50000" },
+  { text = "1000000" },
+]
+
+[[lessons.quiz]]
+prompt = "For laminar pipe flow the friction factor is:"
+explanation = "Laminar pipe flow has the exact closed form f = 64/Re."
+options = [
+  { text = "f = 64/Re", correct = true },
+  { text = "f = Re/64" },
+  { text = "f = 0.316 Re" },
+  { text = "f = constant" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Continuity for steady incompressible duct flow states that:"
+explanation = "Q = A V is conserved, so velocity rises where area falls."
+options = [
+  { text = "the volumetric flow Q = A V is constant", correct = true },
+  { text = "the velocity is constant" },
+  { text = "the pressure is constant" },
+  { text = "the area is constant" },
+]
+
+[[lessons.quiz]]
+prompt = "Which assumption is NOT required for Bernoulli's equation?"
+explanation = "Bernoulli requires steady, incompressible, inviscid flow; it does not require turbulence."
+options = [
+  { text = "The flow must be turbulent", correct = true },
+  { text = "The flow is steady" },
+  { text = "The flow is incompressible" },
+  { text = "The flow is frictionless along a streamline" },
+]
+
+[[lessons.quiz]]
+prompt = "The steady control-volume momentum equation gives the net force as:"
+explanation = "Net force equals the momentum-flux difference, mdot (V_out - V_in)."
+options = [
+  { text = "mdot (V_out - V_in)", correct = true },
+  { text = "rho g h" },
+  { text = "f (L/D) V^2/(2g)" },
+  { text = "zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Pump shaft power for a head h_p and efficiency eta is:"
+explanation = "Useful power is rho g Q h_p; dividing by eta gives the shaft power."
+options = [
+  { text = "rho g Q h_p / eta", correct = true },
+  { text = "rho g Q h_p * eta" },
+  { text = "rho g Q / (h_p eta)" },
+  { text = "Q h_p / (rho g)" },
+]
+
+[[lessons.quiz]]
+prompt = "The nonlinearity of the Navier-Stokes equations comes from:"
+explanation = "The (u . grad)u convective term is the nonlinear source of turbulence."
+options = [
+  { text = "the convective inertia term", correct = true },
+  { text = "the body-force term" },
+  { text = "the pressure term" },
+  { text = "the continuity constraint" },
+]
+
+[[lessons.quiz]]
+prompt = "A pipe-flow Reynolds number of 8000 indicates:"
+explanation = "Re = 8000 is well above ~4000, so the flow is turbulent."
+options = [
+  { text = "turbulent flow", correct = true },
+  { text = "laminar flow" },
+  { text = "static fluid" },
+  { text = "supersonic flow" },
+]

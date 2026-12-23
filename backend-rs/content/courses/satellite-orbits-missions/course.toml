@@ -1,0 +1,467 @@
+title = "Satellite Orbits & Missions"
+description = "The space segment of geospatial engineering: orbital mechanics and Kepler's laws, the orbits observation satellites use (LEO, sun-synchronous, GEO), constellations and coverage, and the ground segment that commands the spacecraft and turns downlinks into calibrated data products - with real formulas, orbital-element computations, and a diagram in every lesson."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does the space segment matter for geospatial analysis?"
+explanation = "Where and when a satellite images the Earth is set by its orbit; that shapes the resulting data product."
+options = [
+  { text = "It does not - imagery is imagery" },
+  { text = "The orbit, viewing geometry and acquisition time of a spacecraft determine what every pixel actually measures and when", correct = true },
+  { text = "Only the ground software affects data quality" },
+  { text = "Satellites are chosen at random" },
+]
+
+[[lessons.quiz]]
+prompt = "How does this course relate to the remote-sensing and GIS courses in the track?"
+explanation = "Learn how the product is made (this course), then analyze it (the remote-sensing and GIS courses)."
+options = [
+  { text = "It replaces them" },
+  { text = "It covers the space segment that produces the calibrated product those courses then analyze", correct = true },
+  { text = "It only covers rocket launches" },
+  { text = "It is unrelated to geospatial work" },
+]
+
+[[lessons]]
+title = "Orbital mechanics and Kepler's laws"
+type = "text"
+duration = "11 min"
+body = "02-orbital-mechanics-and-kepler-s-laws.md"
+
+[[lessons]]
+title = "Quiz: Orbital mechanics and Kepler's laws"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does a satellite stay in orbit rather than fall to Earth?"
+explanation = "Orbit is free fall with enough sideways speed to keep missing the ground."
+options = [
+  { text = "There is no gravity in space" },
+  { text = "It is in continuous free fall - gravity pulls it in while its forward velocity carries it past, so it keeps missing the Earth", correct = true },
+  { text = "Its engines fire constantly to hold it up" },
+  { text = "The atmosphere pushes it up" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Kepler's third law relate?"
+explanation = "T^2 is proportional to a^3, so altitude sets the period."
+options = [
+  { text = "Colour and temperature" },
+  { text = "Mass and velocity only" },
+  { text = "Orbital period squared to semi-major axis cubed - bigger orbits have longer periods", correct = true },
+  { text = "Inclination and longitude" },
+]
+
+[[lessons.quiz]]
+prompt = "A circular orbit at 700 km altitude has a period near what value?"
+explanation = "With a = 7078 km, T = 2*pi*sqrt(a^3/mu) is about 99 minutes."
+options = [
+  { text = "About 24 hours" },
+  { text = "About 99 minutes, roughly 14-15 revolutions per day", correct = true },
+  { text = "About 10 minutes" },
+  { text = "Exactly 12 hours" },
+]
+
+[[lessons]]
+title = "Orbital elements and ground tracks"
+type = "text"
+duration = "11 min"
+body = "04-orbital-elements-and-ground-tracks.md"
+
+[[lessons]]
+title = "Quiz: Orbital elements and ground tracks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the inclination element describe?"
+explanation = "Inclination sets the plane's tilt; a 90 deg orbit is polar and reaches the poles."
+options = [
+  { text = "The size of the orbit" },
+  { text = "The tilt of the orbital plane relative to the equator - and the maximum latitude the ground track reaches", correct = true },
+  { text = "The satellite's current position" },
+  { text = "The shape of the ellipse" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a satellite's ground track shift westward each orbit?"
+explanation = "delta_lon = 360 * (T_orbit / T_earth); about 25 deg west per rev for a LEO."
+options = [
+  { text = "The satellite fires thrusters westward" },
+  { text = "The Earth rotates eastward beneath the orbit, so the nadir point of the next pass falls farther west", correct = true },
+  { text = "Because of magnetic fields" },
+  { text = "The orbit itself moves west" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a TLE used for?"
+explanation = "A Two-Line Element set packs the elements for propagation."
+options = [
+  { text = "Storing pixel values" },
+  { text = "Encoding orbital elements so a propagator (SGP4) can compute the satellite's position and velocity over time", correct = true },
+  { text = "Calibrating the camera" },
+  { text = "Naming the ground stations" },
+]
+
+[[lessons]]
+title = "Orbit types for Earth observation (LEO, SSO, GEO)"
+type = "text"
+duration = "11 min"
+body = "06-orbit-types-for-earth-observation-leo-sso-geo.md"
+
+[[lessons]]
+title = "Quiz: Orbit types for Earth observation (LEO, SSO, GEO)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do most high-resolution imaging missions use Low Earth Orbit?"
+explanation = "Closer means sharper; the cost is limited instantaneous coverage."
+options = [
+  { text = "It is cheaper to reach than any other orbit" },
+  { text = "Being close to the surface gives high spatial resolution, accepting a narrow footprint and multi-day revisit", correct = true },
+  { text = "LEO satellites never need station keeping" },
+  { text = "It provides a continuous hemispheric view" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes a geostationary satellite appear fixed over one spot?"
+explanation = "Period equals one sidereal day over the equator, so it hovers relative to the ground."
+options = [
+  { text = "It stops moving entirely" },
+  { text = "Its circular equatorial orbit at 35786 km has a period of one sidereal day, matching Earth's rotation", correct = true },
+  { text = "It is towed by a cable" },
+  { text = "It orbits over the poles" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main trade-off of a GEO weather satellite?"
+explanation = "GEO buys always-on wide coverage at the price of resolution."
+options = [
+  { text = "It has too much resolution to be useful" },
+  { text = "Its great distance gives a continuous hemispheric view but coarse spatial resolution", correct = true },
+  { text = "It can only see the poles" },
+  { text = "It revisits only once per year" },
+]
+
+[[lessons]]
+title = "Sun-synchronous and repeat-cycle orbits"
+type = "text"
+duration = "11 min"
+body = "08-sun-synchronous-and-repeat-cycle-orbits.md"
+
+[[lessons]]
+title = "Quiz: Sun-synchronous and repeat-cycle orbits"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the defining property of a sun-synchronous orbit?"
+explanation = "Same local solar crossing time means comparable lighting across dates - ideal for change detection."
+options = [
+  { text = "It never enters the Earth's shadow" },
+  { text = "It crosses each latitude at the same local solar time on every pass, giving consistent illumination", correct = true },
+  { text = "It stays fixed over one spot like GEO" },
+  { text = "It has zero inclination" },
+]
+
+[[lessons.quiz]]
+prompt = "How is sun-synchronicity achieved?"
+explanation = "The equatorial bulge (J2) precesses the plane; tune it to about 0.9856 deg/day."
+options = [
+  { text = "Continuous thruster firing to rotate the plane" },
+  { text = "By tuning altitude and inclination so the J2 nodal precession equals one full turn per year", correct = true },
+  { text = "By flying at exactly the equator" },
+  { text = "By using a very eccentric orbit" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a sun-synchronous orbit slightly retrograde (i just above 90 deg)?"
+explanation = "For ~700 km the J2 relation gives about 98.2 deg - just past polar."
+options = [
+  { text = "To save fuel on launch" },
+  { text = "The required precession rate is only met at an inclination a bit above 90 degrees for typical LEO altitudes", correct = true },
+  { text = "To avoid other satellites" },
+  { text = "Retrograde orbits are always cheaper" },
+]
+
+[[lessons]]
+title = "Satellite constellations and coverage"
+type = "text"
+duration = "10 min"
+body = "10-satellite-constellations-and-coverage.md"
+
+[[lessons]]
+title = "Quiz: Satellite constellations and coverage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the main benefit of a satellite constellation?"
+explanation = "More phased satellites means more frequent revisit - temporal density."
+options = [
+  { text = "Higher spatial resolution per satellite" },
+  { text = "Shorter revisit time - any point is re-imaged far more often when satellites are well phased", correct = true },
+  { text = "It removes the need for an orbit" },
+  { text = "It eliminates cloud cover" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does phasing matter in a constellation?"
+explanation = "Walker phasing spreads satellites so ground tracks interleave."
+options = [
+  { text = "It makes the satellites lighter" },
+  { text = "Even spacing across planes and within planes fills coverage gaps instead of duplicating the same tracks", correct = true },
+  { text = "It is only about aesthetics" },
+  { text = "It lets satellites share one battery" },
+]
+
+[[lessons.quiz]]
+prompt = "Sentinel-2 has a 10-day repeat per satellite. With two phased satellites, the effective equatorial revisit is about…"
+explanation = "Revisit scales roughly as single/N; two satellites give about 5 days."
+options = [
+  { text = "20 days" },
+  { text = "10 days" },
+  { text = "5 days", correct = true },
+  { text = "1 hour" },
+]
+
+[[lessons]]
+title = "The ground segment and mission operations"
+type = "text"
+duration = "11 min"
+body = "12-the-ground-segment-and-mission-operations.md"
+
+[[lessons]]
+title = "Quiz: The ground segment and mission operations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between the TT&C link and the payload downlink?"
+explanation = "TT&C = command and telemetry; payload downlink = the actual imagery at high rate."
+options = [
+  { text = "They are the same link" },
+  { text = "TT&C is the low-rate, reliable housekeeping link for health and commands; payload downlink is the high-rate science data stream", correct = true },
+  { text = "TT&C carries the imagery, payload carries commands" },
+  { text = "Payload downlink is only used on the ground" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must operators plan contact windows carefully?"
+explanation = "A pass above ~10 deg lasts only about 8-12 minutes; that limits how much data can come down."
+options = [
+  { text = "Ground stations are only on at night" },
+  { text = "A LEO satellite is visible to any one station for only a few minutes per pass, so downlink time is scarce", correct = true },
+  { text = "The satellite chooses when to talk" },
+  { text = "There is unlimited contact time" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a LEO satellite need periodic station-keeping burns?"
+explanation = "Drag decays the orbit; flight dynamics maintains altitude and the repeat ground track."
+options = [
+  { text = "To change its colour" },
+  { text = "Atmospheric drag slowly lowers the orbit, so burns raise it back and keep the repeat cycle on schedule", correct = true },
+  { text = "To spin faster" },
+  { text = "Station-keeping is never needed in LEO" },
+]
+
+[[lessons]]
+title = "Sensor calibration and validation"
+type = "text"
+duration = "11 min"
+body = "14-sensor-calibration-and-validation.md"
+
+[[lessons]]
+title = "Quiz: Sensor calibration and validation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does radiometric calibration do?"
+explanation = "Radiometric cal = DN to physical units; geometric cal handles location."
+options = [
+  { text = "Places pixels at the right map location" },
+  { text = "Converts raw digital numbers into physical radiance or reflectance, correcting detector gain, offset and drift", correct = true },
+  { text = "Renames the spectral bands" },
+  { text = "Compresses the downlink" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of validation in cal/val?"
+explanation = "Validation compares against ground truth or another sensor to prove the numbers."
+options = [
+  { text = "It replaces calibration entirely" },
+  { text = "It confirms the calibrated product against independent in-situ or reference measurements", correct = true },
+  { text = "It only checks file formats" },
+  { text = "It deletes bad pixels at random" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must cal/val continue over a mission's whole life?"
+explanation = "Sensor degradation means a single launch calibration would go stale."
+options = [
+  { text = "The orbit changes the wavelengths" },
+  { text = "Detectors drift and degrade over time, so calibration must be tracked continuously to keep measurements comparable", correct = true },
+  { text = "Ground stations move" },
+  { text = "It is only needed once at launch" },
+]
+
+[[lessons]]
+title = "From downlink to product (ground processing)"
+type = "text"
+duration = "11 min"
+body = "16-from-downlink-to-product-ground-processing.md"
+
+[[lessons]]
+title = "Quiz: From downlink to product (ground processing)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes a Level 0 product from a Level 1 product?"
+explanation = "L0 = raw counts reassembled; L1 = calibrated and georeferenced."
+options = [
+  { text = "L0 is already surface reflectance" },
+  { text = "L0 is raw reconstructed instrument counts; L1 adds radiometric calibration and georeferencing", correct = true },
+  { text = "L1 has no calibration at all" },
+  { text = "They are identical" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Level 2 processing add that Level 1 lacks?"
+explanation = "L2 gives surface reflectance (e.g. Sentinel-2 L2A) or a geophysical quantity."
+options = [
+  { text = "It removes the georeferencing" },
+  { text = "Atmospheric correction to surface reflectance, or a derived geophysical variable - the product most analysts use", correct = true },
+  { text = "It converts back to raw counts" },
+  { text = "Nothing - L2 equals L1" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are products catalogued with STAC and stored as Cloud-Optimized GeoTIFF?"
+explanation = "STAC makes assets discoverable; COG enables partial, cloud-native reads."
+options = [
+  { text = "To make files larger" },
+  { text = "So products are discoverable and tools can read just the needed tiles over HTTP without downloading whole scenes", correct = true },
+  { text = "Because raw downlink cannot be stored otherwise" },
+  { text = "To hide the metadata" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "Why does a satellite stay in orbit?"
+explanation = "Orbit is falling sideways fast enough to keep missing the ground."
+options = [
+  { text = "Space has no gravity" },
+  { text = "It is in continuous free fall with enough forward velocity to keep missing the Earth", correct = true },
+  { text = "Its engines fire nonstop" },
+  { text = "It is held by a tether" },
+]
+
+[[lessons.quiz]]
+prompt = "Kepler's third law lets you compute what from an orbit's altitude?"
+explanation = "T^2 proportional to a^3; altitude sets the period."
+options = [
+  { text = "Its colour" },
+  { text = "Its period - period squared is proportional to semi-major axis cubed", correct = true },
+  { text = "Its cloud cover" },
+  { text = "Its data rate" },
+]
+
+[[lessons.quiz]]
+prompt = "The maximum latitude a ground track reaches equals which orbital element?"
+explanation = "A polar (90 deg) orbit reaches the poles; inclination caps the track latitude."
+options = [
+  { text = "Eccentricity" },
+  { text = "Semi-major axis" },
+  { text = "Inclination", correct = true },
+  { text = "True anomaly" },
+]
+
+[[lessons.quiz]]
+prompt = "Which orbit appears fixed over one point on the equator?"
+explanation = "GEO matches Earth's rotation over the equator, so it hovers."
+options = [
+  { text = "Low Earth orbit" },
+  { text = "Sun-synchronous orbit" },
+  { text = "Geostationary orbit at 35786 km, period one sidereal day", correct = true },
+  { text = "Polar orbit" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes a sun-synchronous orbit valuable for change detection?"
+explanation = "Fixed local crossing time means comparable lighting over time."
+options = [
+  { text = "It never sees clouds" },
+  { text = "It crosses each latitude at the same local solar time, giving consistent illumination across dates", correct = true },
+  { text = "It has the highest resolution possible" },
+  { text = "It stays fixed over one spot" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a constellation improve on a single satellite?"
+explanation = "Revisit scales about as single/N; constellations buy temporal density."
+options = [
+  { text = "It increases the resolution of each pixel" },
+  { text = "Multiple well-phased satellites shorten revisit time, roughly in proportion to their number", correct = true },
+  { text = "It eliminates the need for calibration" },
+  { text = "It removes atmospheric effects" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between the TT&C link and the payload downlink?"
+explanation = "TT&C = health and commands; payload downlink = the science data."
+options = [
+  { text = "They are the same link" },
+  { text = "TT&C is the reliable low-rate housekeeping and command link; payload downlink carries the high-rate imagery", correct = true },
+  { text = "TT&C carries the images" },
+  { text = "Payload downlink sends commands to the satellite" },
+]
+
+[[lessons.quiz]]
+prompt = "What does radiometric calibration produce from raw digital numbers?"
+explanation = "DN times gain plus offset yields radiance, then reflectance."
+options = [
+  { text = "A map projection" },
+  { text = "Physical radiance or reflectance, correcting detector gain, offset and drift", correct = true },
+  { text = "A new orbit" },
+  { text = "A STAC catalog" },
+]
+
+[[lessons.quiz]]
+prompt = "Which processing level gives atmospherically corrected surface reflectance?"
+explanation = "L0 raw counts, L1 calibrated and georeferenced, L2 surface product."
+options = [
+  { text = "Level 0" },
+  { text = "Level 1" },
+  { text = "Level 2 (for example Sentinel-2 L2A)", correct = true },
+  { text = "Raw downlink" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are satellite products catalogued with STAC and stored as COG?"
+explanation = "STAC = discovery, COG = partial cloud-native reads - the handoff to downstream analysis."
+options = [
+  { text = "To make them impossible to search" },
+  { text = "To make them discoverable and allow tools to read only the needed tiles over HTTP, cloud-natively", correct = true },
+  { text = "Because raw bits cannot be archived" },
+  { text = "To increase file size on purpose" },
+]

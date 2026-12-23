@@ -1,0 +1,314 @@
+title = "AI-Driven Organic & Biomimetic Shapes — Basics"
+description = "The intuition behind organic and biomimetic design: why nature's forms — bone, bamboo, leaf veins, shells — are so efficient, and how engineers borrow them. Covers what biomimicry is, scaling laws and allometry, cellular materials and lattices, curvature and minimal surfaces, and how computers represent organic shape. Interactive plots and classification diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "Why nature builds organic shapes"
+type = "text"
+duration = "10 min"
+body = "00-why-nature-builds-organic-shapes.md"
+
+[[lessons]]
+title = "Quiz: Why nature builds organic shapes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do natural structures tend to look organic and porous?"
+explanation = "Natural form is near-optimal for its loads under material, energy and growth constraints."
+options = [
+  { text = "They are shaped by selection toward efficient use of material and energy", correct = true },
+  { text = "Random growth with no constraints" },
+  { text = "Organisms prefer complex shapes for appearance" },
+  { text = "Porous shapes are always the strongest possible" },
+]
+
+[[lessons.quiz]]
+prompt = "Biomimicry differs from bio-inspired optimisation in that biomimicry:"
+explanation = "Biomimicry transfers a natural principle; bio-inspired optimisation lets an algorithm rediscover form."
+options = [
+  { text = "copies a working principle observed in nature", correct = true },
+  { text = "ignores nature entirely" },
+  { text = "only uses neural networks" },
+  { text = "always produces lighter parts" },
+]
+
+[[lessons.quiz]]
+prompt = "Removing under-stressed material from a solid part initially:"
+explanation = "Material only carries load where stress flows, so removing idle material is nearly free in stiffness."
+options = [
+  { text = "cuts mass sharply while barely lowering stiffness", correct = true },
+  { text = "destroys stiffness immediately" },
+  { text = "increases mass" },
+  { text = "has no effect on either mass or stiffness" },
+]
+
+[[lessons]]
+title = "Biomimicry: levels and examples"
+type = "text"
+duration = "11 min"
+body = "02-biomimicry-levels-and-examples.md"
+
+[[lessons]]
+title = "Quiz: Biomimicry: levels and examples"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The three levels of biomimicry are form, process, and:"
+explanation = "Biomimicry works at the level of form, process or whole-system organisation."
+options = [
+  { text = "system", correct = true },
+  { text = "colour" },
+  { text = "material cost" },
+  { text = "temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Shark-skin riblets are a biomimetic example used to:"
+explanation = "Riblets reduce turbulent skin-friction drag, a classic form-level biomimicry case."
+options = [
+  { text = "reduce turbulent drag", correct = true },
+  { text = "increase weight" },
+  { text = "generate electricity" },
+  { text = "store heat" },
+]
+
+[[lessons.quiz]]
+prompt = "A sandwich panel's bending stiffness scales with core thickness as:"
+explanation = "Bending stiffness goes as t^3 but mass as t, so thicker cores give stiffness per weight cheaply."
+options = [
+  { text = "thickness cubed, while mass grows only linearly", correct = true },
+  { text = "thickness squared, mass cubed" },
+  { text = "linearly, same as mass" },
+  { text = "inversely with thickness" },
+]
+
+[[lessons]]
+title = "Scaling laws and allometry"
+type = "text"
+duration = "11 min"
+body = "04-scaling-laws-and-allometry.md"
+
+[[lessons]]
+title = "Quiz: Scaling laws and allometry"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Under the square-cube law, scaling a shape up by a factor L grows weight as:"
+explanation = "Volume (weight) ~ L^3 but cross-section (strength) ~ L^2, so big things are relatively weaker."
+options = [
+  { text = "L cubed, while strength grows as L squared", correct = true },
+  { text = "L squared, strength as L cubed" },
+  { text = "L, strength as L cubed" },
+  { text = "both grow as L" },
+]
+
+[[lessons.quiz]]
+prompt = "Allometry describes a trait Y versus body mass M using:"
+explanation = "Allometric relations are power laws, straight lines on log-log axes with slope b."
+options = [
+  { text = "a power law Y = a * M^b", correct = true },
+  { text = "a straight line Y = a + b*M" },
+  { text = "an exponential Y = a*e^M" },
+  { text = "a constant" },
+]
+
+[[lessons.quiz]]
+prompt = "Doubling the linear scale of a part changes its self-weight stress by roughly:"
+explanation = "Self-weight stress ~ weight/area ~ L^3/L^2 = L, so doubling size doubles the stress."
+options = [
+  { text = "a factor of 2 (stress grows linearly with size)", correct = true },
+  { text = "no change" },
+  { text = "a factor of 4" },
+  { text = "a factor of 8" },
+]
+
+[[lessons]]
+title = "Cellular materials, lattices and foams"
+type = "text"
+duration = "12 min"
+body = "06-cellular-materials-lattices-and-foams.md"
+
+[[lessons]]
+title = "Quiz: Cellular materials, lattices and foams"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The key descriptor of a cellular material in Gibson-Ashby scaling is:"
+explanation = "Relative density rho*/rhos drives the modulus and strength scaling laws."
+options = [
+  { text = "relative density (solid fraction)", correct = true },
+  { text = "absolute temperature" },
+  { text = "colour" },
+  { text = "print speed" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with a bending-dominated foam, a stretching-dominated octet-truss at the same density is:"
+explanation = "Stretching-dominated lattices scale with n~1 versus n~2 for bending, so they are stiffer per weight."
+options = [
+  { text = "stiffer (exponent n closer to 1 instead of 2)", correct = true },
+  { text = "always weaker" },
+  { text = "identical in stiffness" },
+  { text = "only useful for heat exchange" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a periodic surface-based cellular structure rather than a strut lattice?"
+explanation = "Gyroid and Schwarz-P are triply periodic minimal surfaces; BCC and octet-truss are strut lattices."
+options = [
+  { text = "Gyroid (a TPMS)", correct = true },
+  { text = "BCC strut cell" },
+  { text = "Octet-truss" },
+  { text = "Random stochastic foam" },
+]
+
+[[lessons]]
+title = "Curvature and minimal surfaces"
+type = "text"
+duration = "11 min"
+body = "08-curvature-and-minimal-surfaces.md"
+
+[[lessons]]
+title = "Quiz: Curvature and minimal surfaces"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Gaussian curvature K is defined as:"
+explanation = "K = k1*k2; mean curvature H = (k1+k2)/2 is the average instead."
+options = [
+  { text = "the product of the two principal curvatures k1*k2", correct = true },
+  { text = "the average of the principal curvatures" },
+  { text = "the larger principal curvature" },
+  { text = "always zero" },
+]
+
+[[lessons.quiz]]
+prompt = "A minimal surface (like a gyroid wall) is characterised by:"
+explanation = "Minimal surfaces have H = 0 at every point, locally minimising area."
+options = [
+  { text = "zero mean curvature everywhere", correct = true },
+  { text = "zero Gaussian curvature everywhere" },
+  { text = "infinite curvature" },
+  { text = "being perfectly flat" },
+]
+
+[[lessons.quiz]]
+prompt = "Sharp internal corners are avoided in organic forms because high curvature there:"
+explanation = "Sharp corners are stress raisers; smooth fillets spread stress, which is why organic forms are rounded."
+options = [
+  { text = "concentrates stress", correct = true },
+  { text = "reduces weight" },
+  { text = "improves print speed" },
+  { text = "has no mechanical effect" },
+]
+
+[[lessons]]
+title = "How computers represent organic shape"
+type = "text"
+duration = "11 min"
+body = "10-how-computers-represent-organic-shape.md"
+
+[[lessons]]
+title = "Quiz: How computers represent organic shape"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A signed distance field (SDF) stores at each point:"
+explanation = "An SDF is negative inside, zero on the surface, positive outside."
+options = [
+  { text = "the signed distance to the surface (negative inside)", correct = true },
+  { text = "an RGB colour" },
+  { text = "a triangle index" },
+  { text = "the print temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Which representation makes smooth blending and booleans easiest for organic geometry?"
+explanation = "Implicit fields turn booleans and smooth blends into simple algebra on the field."
+options = [
+  { text = "Implicit / signed distance fields", correct = true },
+  { text = "Triangle meshes" },
+  { text = "NURBS B-rep" },
+  { text = "2D drawings" },
+]
+
+[[lessons.quiz]]
+prompt = "Doubling the resolution of a dense voxel grid multiplies memory by about:"
+explanation = "A voxel grid stores n^3 cells, so doubling n along each axis multiplies memory eightfold."
+options = [
+  { text = "8 (memory ~ n^3)", correct = true },
+  { text = "2" },
+  { text = "4" },
+  { text = "no change" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Natural organic forms are efficient mainly because they:"
+explanation = "Selection drives natural form toward material-efficient, near-optimal structures."
+options = [
+  { text = "place material where stress flows, minimising waste", correct = true },
+  { text = "are grown randomly" },
+  { text = "always use the densest possible material" },
+  { text = "ignore mechanical loads" },
+]
+
+[[lessons.quiz]]
+prompt = "Under the square-cube law, larger organisms must be relatively stockier because:"
+explanation = "Stress ~ weight/area ~ L rises with size, forcing thicker proportions at scale."
+options = [
+  { text = "weight grows faster (L^3) than strength (L^2)", correct = true },
+  { text = "strength grows faster than weight" },
+  { text = "both grow at the same rate" },
+  { text = "weight is independent of size" },
+]
+
+[[lessons.quiz]]
+prompt = "In Gibson-Ashby scaling, a stretching-dominated lattice has a modulus exponent n of about:"
+explanation = "Stretching-dominated lattices scale with n~1; bending-dominated foams with n~2."
+options = [
+  { text = "1", correct = true },
+  { text = "2" },
+  { text = "3" },
+  { text = "0" },
+]
+
+[[lessons.quiz]]
+prompt = "A gyroid is an example of a:"
+explanation = "The gyroid is a TPMS with near-zero mean curvature, smooth and self-supporting."
+options = [
+  { text = "triply periodic minimal surface (TPMS)", correct = true },
+  { text = "strut-based BCC lattice" },
+  { text = "solid block" },
+  { text = "2D pattern only" },
+]
+
+[[lessons.quiz]]
+prompt = "Which shape representation is resolution-free and best for smooth booleans?"
+explanation = "SDFs can be queried at any point and make blending and booleans trivial."
+options = [
+  { text = "Implicit signed distance field", correct = true },
+  { text = "Fixed triangle mesh" },
+  { text = "Bitmap image stack" },
+  { text = "G-code" },
+]
+
+[[lessons.quiz]]
+prompt = "Biomimicry is best applied by:"
+explanation = "Good biomimicry abstracts the principle and re-tunes it for the engineering scale and material."
+options = [
+  { text = "abstracting the working principle, not just copying the animal", correct = true },
+  { text = "copying the organism's exact appearance only" },
+  { text = "avoiding any natural inspiration" },
+  { text = "scaling a design up without re-tuning" },
+]

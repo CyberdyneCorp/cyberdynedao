@@ -1,0 +1,467 @@
+title = "Process Equipment Design"
+description = "Sizing and specifying the hardware of a chemical plant - pressure vessels, heat exchangers, columns, tanks, pumps and reactors - to code, with materials and corrosion in mind. Every lesson pairs a direct explanation and a mechanical diagram with a worked design calculation grounded in ASME BPVC, TEMA and API practice."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does 'equipment design' add on top of a process flowsheet?"
+explanation = "The flowsheet says what must happen; equipment design specifies the physical vessel, exchanger, column or pump that does it."
+options = [
+  { text = "Nothing - the flowsheet already specifies the hardware" },
+  { text = "It turns each process duty into real, code-compliant hardware - sized to do the duty and strong and durable enough to do it safely", correct = true },
+  { text = "It only decides the paint colour of the vessels" },
+  { text = "It replaces the need for process simulation" },
+]
+
+[[lessons.quiz]]
+prompt = "What two questions does every equipment design answer?"
+explanation = "Sizing (big enough) and mechanical/materials integrity (strong and durable enough) are the two sides of every design."
+options = [
+  { text = "Who built it and how much it cost" },
+  { text = "Is it big enough for the duty, and is it strong and durable enough to run safely for the plant's life", correct = true },
+  { text = "What colour it is and where it ships from" },
+  { text = "Which vendor is cheapest and which is fastest" },
+]
+
+[[lessons]]
+title = "Pressure vessel design (ASME BPVC)"
+type = "text"
+duration = "11 min"
+body = "02-pressure-vessel-design-asme-bpvc.md"
+
+[[lessons]]
+title = "Quiz: Pressure vessel design (ASME BPVC)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which code section is the workhorse for unfired pressure vessels?"
+explanation = "Section VIII Division 1 of the ASME Boiler and Pressure Vessel Code governs unfired vessel design and stamping."
+options = [
+  { text = "ASME B31.3 Process Piping" },
+  { text = "ASME BPVC Section VIII Division 1", correct = true },
+  { text = "API 650 Welded Tanks" },
+  { text = "TEMA Class R" },
+]
+
+[[lessons.quiz]]
+prompt = "In t = P R / (S E - 0.6 P), what does the joint efficiency E represent?"
+explanation = "E ranges roughly 0.70 (no radiography) to 1.0 (full radiography); better-inspected welds permit thinner walls."
+options = [
+  { text = "The pump efficiency feeding the vessel" },
+  { text = "A factor rewarding weld quality and inspection - full radiography allows a higher E and thus a thinner wall", correct = true },
+  { text = "The thermal efficiency of the process" },
+  { text = "The corrosion rate of the steel" },
+]
+
+[[lessons.quiz]]
+prompt = "How is corrosion allowance handled in the thickness calculation?"
+explanation = "The pressure formula sizes the surviving metal; corrosion allowance is extra thickness you expect to lose over the vessel life."
+options = [
+  { text = "It is subtracted from the design pressure" },
+  { text = "It is ignored because stainless never corrodes" },
+  { text = "It is added on top of the pressure-required thickness, since the formula gives the metal that must remain after corrosion", correct = true },
+  { text = "It replaces the joint efficiency term" },
+]
+
+[[lessons]]
+title = "Shell-and-tube heat exchanger design"
+type = "text"
+duration = "11 min"
+body = "04-shell-and-tube-heat-exchanger-design.md"
+
+[[lessons]]
+title = "Quiz: Shell-and-tube heat exchanger design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In A = Q / (U * LMTD * F), what does the LMTD represent?"
+explanation = "LMTD averages the terminal temperature differences logarithmically; it is the driving force for heat transfer."
+options = [
+  { text = "The pressure drop across the tubes" },
+  { text = "The log-mean temperature difference - the effective temperature driving force between the two fluids", correct = true },
+  { text = "The mechanical design temperature of the shell" },
+  { text = "The fouling factor on the shell side" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the fouling factor important in the overall coefficient U?"
+explanation = "Fouling resistance lowers U; ignoring it leaves an exchanger that underperforms once deposits build up."
+options = [
+  { text = "It has no effect on modern exchangers" },
+  { text = "Fouling adds thermal resistance - often the largest term - so exchangers are sized larger to stay effective as they foul", correct = true },
+  { text = "It only affects the pressure rating" },
+  { text = "It increases the LMTD" },
+]
+
+[[lessons.quiz]]
+prompt = "Which fluid is usually placed on the tube side, and why?"
+explanation = "Tube-side assignment favours the fluid that is dirty, corrosive or high pressure because tubes are cleanable and cheaper to harden."
+options = [
+  { text = "Always the hot fluid, to keep the shell cool" },
+  { text = "The dirtier, more corrosive or higher-pressure fluid - tubes are easier to clean and cheaper to build for tough service", correct = true },
+  { text = "Always the fluid with the larger flow rate" },
+  { text = "It never matters which side a fluid takes" },
+]
+
+[[lessons]]
+title = "Distillation column internals"
+type = "text"
+duration = "11 min"
+body = "06-distillation-column-internals.md"
+
+[[lessons]]
+title = "Quiz: Distillation column internals"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What sets the diameter of a distillation column?"
+explanation = "Too high a vapour velocity floods the column; the diameter is sized for a fraction (say 80 percent) of the flooding velocity."
+options = [
+  { text = "The number of theoretical stages" },
+  { text = "Vapour capacity - the diameter must keep the vapour velocity safely below the flooding limit", correct = true },
+  { text = "The colour of the trays" },
+  { text = "The corrosion allowance alone" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you get the actual number of trays from theoretical stages?"
+explanation = "Actual trays = theoretical stages / tray efficiency; efficiency below 1 means more physical trays than ideal stages."
+options = [
+  { text = "They are always equal" },
+  { text = "Divide theoretical stages by the overall tray efficiency, since real trays are less than a theoretical stage", correct = true },
+  { text = "Multiply theoretical stages by the pressure drop" },
+  { text = "Add the reflux ratio to the stage count" },
+]
+
+[[lessons.quiz]]
+prompt = "What does HETP describe for packed columns?"
+explanation = "Packed height = theoretical stages * HETP; a smaller HETP means a more efficient packing."
+options = [
+  { text = "The pressure rating of the shell" },
+  { text = "Height equivalent to a theoretical plate - the packed depth that achieves one theoretical stage", correct = true },
+  { text = "The heat duty of the reboiler" },
+  { text = "The maximum operating temperature" },
+]
+
+[[lessons]]
+title = "Storage tanks and vessels"
+type = "text"
+duration = "10 min"
+body = "08-storage-tanks-and-vessels.md"
+
+[[lessons]]
+title = "Quiz: Storage tanks and vessels"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which code governs large atmospheric welded steel storage tanks?"
+explanation = "API 650 covers welded flat-bottomed atmospheric tanks; API 620 covers low-pressure tanks, and ASME VIII covers pressure storage."
+options = [
+  { text = "ASME VIII Division 1" },
+  { text = "API 650", correct = true },
+  { text = "TEMA Class C" },
+  { text = "ASME B16.5" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a fixed-roof storage tank need correctly sized venting?"
+explanation = "Breathing from filling, emptying and thermal cycles must be relieved per API 2000; poor vent sizing is a classic tank failure cause."
+options = [
+  { text = "To let operators see inside" },
+  { text = "It breathes as it fills, empties and changes temperature - under-sized vents can burst it on overpressure or collapse it under vacuum", correct = true },
+  { text = "Only to reduce noise" },
+  { text = "Venting is never required on storage tanks" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a floating roof for, on a volatile-liquid tank?"
+explanation = "A floating roof removes the vapour space above the liquid, reducing evaporative and breathing losses."
+options = [
+  { text = "To raise the tank pressure rating" },
+  { text = "It rides on the liquid surface to cut evaporation and breathing losses of volatile product", correct = true },
+  { text = "To act as the containment bund" },
+  { text = "To hold liquefied gas under pressure" },
+]
+
+[[lessons]]
+title = "Piping and pump sizing"
+type = "text"
+duration = "11 min"
+body = "10-piping-and-pump-sizing.md"
+
+[[lessons]]
+title = "Quiz: Piping and pump sizing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Darcy-Weisbach equation give you?"
+explanation = "dP = f (L/D)(rho v^2 / 2) gives pipe friction loss; the friction factor f depends on Reynolds number and roughness."
+options = [
+  { text = "The pump motor efficiency" },
+  { text = "The frictional pressure drop of fluid flowing through a pipe", correct = true },
+  { text = "The tank vent size" },
+  { text = "The heat exchanger area" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must NPSH available exceed NPSH required for a pump?"
+explanation = "If NPSHa falls below NPSHr the liquid boils at the suction, causing cavitation; keep a margin between them."
+options = [
+  { text = "To increase the motor efficiency" },
+  { text = "Otherwise the liquid flashes to vapour at the impeller eye and the pump cavitates, damaging it and losing head", correct = true },
+  { text = "To reduce the pipe diameter" },
+  { text = "NPSH only matters for gases" },
+]
+
+[[lessons.quiz]]
+prompt = "Where does a centrifugal pump actually operate?"
+explanation = "The operating point is the intersection of the pump curve and the system curve; you size for that crossing."
+options = [
+  { text = "At its maximum possible head, always" },
+  { text = "Where its head-vs-flow curve crosses the system curve (static head plus friction rising with flow squared)", correct = true },
+  { text = "At zero flow" },
+  { text = "Wherever the motor nameplate says" },
+]
+
+[[lessons]]
+title = "Reactor vessel design"
+type = "text"
+duration = "11 min"
+body = "12-reactor-vessel-design.md"
+
+[[lessons]]
+title = "Quiz: Reactor vessel design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Arrhenius equation describe in reactor design?"
+explanation = "Arrhenius gives the temperature dependence of the rate constant; it drives both conversion and the heat-generation feedback."
+options = [
+  { text = "The pressure drop through the reactor" },
+  { text = "How the reaction rate constant k rises with temperature, k = A exp(-Ea / R T)", correct = true },
+  { text = "The corrosion rate of the vessel wall" },
+  { text = "The pump head needed to feed the reactor" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is heat removal critical for an exothermic reactor?"
+explanation = "The Arrhenius feedback (hotter -> faster -> hotter) can run away; a jacket or coils plus a sized relief system prevent it."
+options = [
+  { text = "It has no effect on safety" },
+  { text = "Rate rises with temperature, which raises heat release and temperature further - inadequate cooling causes thermal runaway", correct = true },
+  { text = "Because cold reactors always react faster" },
+  { text = "Only to save on pump power" },
+]
+
+[[lessons.quiz]]
+prompt = "In a CSTR, how is the required volume related to the reaction rate?"
+explanation = "The CSTR mole balance gives V = F_A0 X / (-r_A); a slower rate at outlet conditions demands a larger reactor."
+options = [
+  { text = "V = F_A0 * X / (-r_A) - volume rises as the rate falls", correct = true },
+  { text = "Volume is independent of the reaction rate" },
+  { text = "V equals the pump flow rate" },
+  { text = "Volume equals the heat of reaction" },
+]
+
+[[lessons]]
+title = "Materials selection and corrosion"
+type = "text"
+duration = "11 min"
+body = "14-materials-selection-and-corrosion.md"
+
+[[lessons]]
+title = "Quiz: Materials selection and corrosion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is a corrosion allowance related to corrosion rate and design life?"
+explanation = "CA = rate * life; a high rate over a long life demands thick sacrificial metal, often making a better alloy cheaper."
+options = [
+  { text = "It is unrelated to either" },
+  { text = "Allowance = corrosion rate * design life - the sacrificial metal expected to be lost over the vessel's service life", correct = true },
+  { text = "It equals the design pressure times the radius" },
+  { text = "It is always exactly 1 mm" },
+]
+
+[[lessons.quiz]]
+prompt = "Which corrosion mechanism is a particular threat to austenitic stainless steel in chloride service?"
+explanation = "Chlorides drive pitting and stress-corrosion cracking of austenitic stainless; 316 with molybdenum resists better than 304."
+options = [
+  { text = "Uniform corrosion only" },
+  { text = "Chloride stress-corrosion cracking (and pitting) - localized attack under tensile stress in a chloride environment", correct = true },
+  { text = "Galvanic corrosion with itself" },
+  { text = "Erosion by clean water" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does identifying the corrosion mechanism come before picking a material?"
+explanation = "A material resistant to uniform thinning may still fail by pitting or SCC; the mechanism drives the correct selection."
+options = [
+  { text = "It does not - any stainless works everywhere" },
+  { text = "Different mechanisms (uniform, pitting, SCC, galvanic) need different resistances, so the mechanism decides which material actually survives the service", correct = true },
+  { text = "Because the mechanism sets the pump head" },
+  { text = "Only to choose the paint colour" },
+]
+
+[[lessons]]
+title = "Mechanical integrity and codes"
+type = "text"
+duration = "10 min"
+body = "16-mechanical-integrity-and-codes.md"
+
+[[lessons]]
+title = "Quiz: Mechanical integrity and codes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a relief device on a pressure system?"
+explanation = "Relief valves and rupture discs (sized to API 520/521) are the last line of defence when controls fail to hold pressure."
+options = [
+  { text = "To increase the design pressure" },
+  { text = "To protect against overpressure - sized for the worst credible case such as blocked outlet, fire or reaction runaway", correct = true },
+  { text = "To improve heat transfer" },
+  { text = "To reduce the pump NPSH required" },
+]
+
+[[lessons.quiz]]
+prompt = "A new pressure vessel is typically proof-tested by a hydrotest to about…"
+explanation = "ASME VIII specifies a hydrostatic test around 1.3 times design pressure to prove the vessel before service."
+options = [
+  { text = "0.5 times the design pressure" },
+  { text = "exactly the operating pressure" },
+  { text = "about 1.3 times the design pressure", correct = true },
+  { text = "ten times the design pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "Which standard governs in-service inspection of pressure vessels?"
+explanation = "API 510 covers in-service vessel inspection; API 570 covers piping and API 653 covers tanks."
+options = [
+  { text = "API 510", correct = true },
+  { text = "ASME B31.3" },
+  { text = "TEMA Class B" },
+  { text = "API 2000" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "In the ASME shell formula t = P R / (S E - 0.6 P), increasing the joint efficiency E does what to the required wall thickness?"
+explanation = "A higher E (from radiography) raises the denominator, reducing the required thickness."
+options = [
+  { text = "Increases it" },
+  { text = "Decreases it - better-inspected welds allow a thinner wall", correct = true },
+  { text = "Has no effect" },
+  { text = "Sets it to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "For a shell-and-tube exchanger, what does A = Q / (U * LMTD * F) size?"
+explanation = "Duty over (U times LMTD times the pass-correction F) gives the required area, then tube count and TEMA layout."
+options = [
+  { text = "The pump power" },
+  { text = "The heat transfer area needed to move duty Q against the driving force LMTD at coefficient U", correct = true },
+  { text = "The corrosion allowance" },
+  { text = "The relief valve set pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "What sets a distillation column's diameter?"
+explanation = "Vapour capacity (via a flooding-velocity method like Souders-Brown) sets diameter; stages and efficiency set height."
+options = [
+  { text = "Keeping vapour velocity safely below the flooding limit", correct = true },
+  { text = "The number of theoretical stages" },
+  { text = "The reboiler material" },
+  { text = "The corrosion rate of the trays" },
+]
+
+[[lessons.quiz]]
+prompt = "A liquefied gas such as LPG is best stored in what kind of equipment?"
+explanation = "Liquefied gases held under vapour pressure need ASME pressure vessels; atmospheric tanks suit low-vapour-pressure liquids."
+options = [
+  { text = "An open pond" },
+  { text = "An API 650 atmospheric tank" },
+  { text = "An ASME pressure vessel (bullet or sphere) holding it under its own vapour pressure", correct = true },
+  { text = "A fixed cone-roof tank with no venting" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must a pump keep NPSH available above NPSH required?"
+explanation = "If NPSHa drops below NPSHr the liquid boils at the suction and the pump cavitates; keep a margin."
+options = [
+  { text = "To raise the discharge pressure rating" },
+  { text = "To stop the liquid flashing at the impeller eye, which causes cavitation and lost head", correct = true },
+  { text = "To reduce the pipe wall thickness" },
+  { text = "NPSH matters only for gases" },
+]
+
+[[lessons.quiz]]
+prompt = "In a CSTR sized by V = F_A0 X / (-r_A), a slower reaction rate means…"
+explanation = "The rate is in the denominator, so a slower rate at outlet conditions demands more volume for the same conversion."
+options = [
+  { text = "a smaller reactor" },
+  { text = "a larger required reactor volume", correct = true },
+  { text = "no change in volume" },
+  { text = "a higher pump head" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is heat removal a defining concern for an exothermic reactor?"
+explanation = "A jacket or coils plus a sized relief system prevent the temperature-rate-temperature runaway loop."
+options = [
+  { text = "Cooling has no safety role" },
+  { text = "The Arrhenius feedback (hotter means faster means more heat) can cause thermal runaway without adequate cooling and relief", correct = true },
+  { text = "Because cold reactors react faster" },
+  { text = "Only to save pump power" },
+]
+
+[[lessons.quiz]]
+prompt = "A corrosion allowance is calculated as…"
+explanation = "CA = rate * life gives the sacrificial metal; a high value often justifies a more corrosion-resistant alloy."
+options = [
+  { text = "design pressure times radius" },
+  { text = "corrosion rate times design life", correct = true },
+  { text = "the joint efficiency times the thickness" },
+  { text = "the LMTD times the area" },
+]
+
+[[lessons.quiz]]
+prompt = "Which corrosion mechanism especially threatens austenitic stainless steel in chloride service?"
+explanation = "Chlorides drive pitting and SCC of austenitic stainless; the mechanism, not just the rate, must drive material choice."
+options = [
+  { text = "Uniform thinning only" },
+  { text = "Chloride stress-corrosion cracking and pitting", correct = true },
+  { text = "Erosion by clean water" },
+  { text = "Galvanic corrosion with an identical metal" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pairing of equipment and governing code is correct?"
+explanation = "Vessels follow ASME VIII; piping follows B31.3; atmospheric tanks follow API 650; tank venting follows API 2000."
+options = [
+  { text = "Atmospheric storage tank - ASME B31.3" },
+  { text = "Process piping - API 650" },
+  { text = "Unfired pressure vessel - ASME BPVC Section VIII", correct = true },
+  { text = "Heat exchanger tubes - API 2000" },
+]

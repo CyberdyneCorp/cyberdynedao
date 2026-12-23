@@ -1,0 +1,314 @@
+title = "Ruby on Rails — Intermediate"
+description = "Go beyond CRUD: Active Record associations (has_many, belongs_to, has_many :through), validations and callbacks, strong parameters and form_with, views in depth with partials and helpers, building authentication with has_secure_password and sessions, and querying with scopes, where/order, and eager loading - with diagrams and quizzes."
+level = "Intermediate"
+
+[[lessons]]
+title = "Associations: has_many, belongs_to, has_many :through"
+type = "text"
+duration = "12 min"
+body = "00-associations-has-many-belongs-to-has-many-through.md"
+
+[[lessons]]
+title = "Quiz: Associations: has_many, belongs_to, has_many :through"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a one-to-many association, which side holds the foreign key?"
+explanation = "The `belongs_to` side owns the foreign key (e.g. `comments.post_id`); add it with `t.references :post`."
+options = [
+  { text = "The `has_many` side" },
+  { text = "The `belongs_to` side", correct = true },
+  { text = "Neither; the foreign key lives in a join table" },
+  { text = "Both sides hold a copy of it" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `has_many :comments, dependent: :destroy` do?"
+explanation = "`dependent: :destroy` removes the associated comments when the parent post is destroyed, avoiding orphaned rows."
+options = [
+  { text = "Prevents comments from ever being deleted" },
+  { text = "Deletes the post's comments when the post is destroyed", correct = true },
+  { text = "Creates a new comment automatically" },
+  { text = "Makes comments read-only" },
+]
+
+[[lessons.quiz]]
+prompt = "Which construct models a many-to-many relationship through a join model?"
+explanation = "`has_many :through` uses a real join model (e.g. Appointment) so the relationship can carry extra columns."
+options = [
+  { text = "`belongs_to`" },
+  { text = "`has_one`" },
+  { text = "`has_many :through`", correct = true },
+  { text = "`validates :uniqueness`" },
+]
+
+[[lessons]]
+title = "Validations & callbacks"
+type = "text"
+duration = "11 min"
+body = "02-validations-callbacks.md"
+
+[[lessons]]
+title = "Quiz: Validations & callbacks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When do Active Record validations run by default?"
+explanation = "Validations run automatically on `save`, `create`, and `update`, populating `errors` on failure."
+options = [
+  { text = "Only when you call `valid?` manually" },
+  { text = "On `save`, `create`, and `update`", correct = true },
+  { text = "Only in the test environment" },
+  { text = "Never; they must be triggered by a callback" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between `save` and `save!`?"
+explanation = "`save` returns true or false; the bang `save!` raises `ActiveRecord::RecordInvalid` when validation fails."
+options = [
+  { text = "`save` raises on failure; `save!` returns false" },
+  { text = "`save` returns true/false; `save!` raises on failure", correct = true },
+  { text = "They are identical" },
+  { text = "`save!` skips validations entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is `after_commit` often preferred for side effects like sending email?"
+explanation = "`after_commit` runs after the transaction commits, so side effects don't fire if the save is rolled back."
+options = [
+  { text = "It runs before validations, so it is faster" },
+  { text = "It fires only once the transaction actually succeeds", correct = true },
+  { text = "It skips the database write" },
+  { text = "It is the only callback that can access `self`" },
+]
+
+[[lessons]]
+title = "Strong parameters & forms"
+type = "text"
+duration = "11 min"
+body = "04-strong-parameters-forms.md"
+
+[[lessons]]
+title = "Quiz: Strong parameters & forms"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What attack do strong parameters defend against?"
+explanation = "Strong parameters whitelist attributes, preventing mass-assignment of fields a user shouldn't set (like `admin: true`)."
+options = [
+  { text = "SQL injection" },
+  { text = "Cross-site scripting" },
+  { text = "Mass assignment of unintended attributes", correct = true },
+  { text = "Denial of service" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `params.require(:product).permit(:name, :price)` do?"
+explanation = "`require` insists the `product` hash is present; `permit` whitelists the allowed attributes and drops the rest."
+options = [
+  { text = "Creates a product with name and price" },
+  { text = "Insists on a `product` key and allows only `name` and `price`", correct = true },
+  { text = "Validates that name and price are present" },
+  { text = "Renders a form for name and price" },
+]
+
+[[lessons.quiz]]
+prompt = "How does `form_with model: @product` decide between POST and PATCH?"
+explanation = "`form_with` POSTs for a new (unsaved) record and PATCHes for a persisted one, automatically."
+options = [
+  { text = "It always uses POST" },
+  { text = "Based on whether the record is already persisted", correct = true },
+  { text = "Based on the current user's role" },
+  { text = "You must specify the method manually every time" },
+]
+
+[[lessons]]
+title = "Views in depth: partials, helpers & layouts"
+type = "text"
+duration = "10 min"
+body = "06-views-in-depth-partials-helpers-layouts.md"
+
+[[lessons]]
+title = "Quiz: Views in depth: partials, helpers & layouts"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the recommended way to pass data into a partial?"
+explanation = "Passing explicit locals keeps partials self-contained and clearer than relying on instance variables."
+options = [
+  { text = "Global variables" },
+  { text = "Locals (e.g. `render \"card\", product: @product`)", correct = true },
+  { text = "Session storage" },
+  { text = "Database columns" },
+]
+
+[[lessons.quiz]]
+prompt = "Where should non-trivial presentation logic in a view go?"
+explanation = "Helpers move formatting and branching out of templates; views should read like markup with values dropped in."
+options = [
+  { text = "Inline in the ERB template" },
+  { text = "In a helper method under `app/helpers/`", correct = true },
+  { text = "In `config/routes.rb`" },
+  { text = "In a migration" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `content_for :sidebar` paired with `yield :sidebar` enable?"
+explanation = "`content_for` captures markup in the view; `yield :name` injects it into the layout at a chosen spot."
+options = [
+  { text = "Caching the sidebar fragment" },
+  { text = "Capturing content in a view and placing it elsewhere in the layout", correct = true },
+  { text = "Running JavaScript in the layout" },
+  { text = "Validating sidebar data" },
+]
+
+[[lessons]]
+title = "Authentication: has_secure_password & sessions"
+type = "text"
+duration = "12 min"
+body = "08-authentication-has-secure-password-sessions.md"
+
+[[lessons]]
+title = "Quiz: Authentication: has_secure_password & sessions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What column does `has_secure_password` require?"
+explanation = "`has_secure_password` stores the bcrypt hash in a `password_digest` column; the plaintext password is never saved."
+options = [
+  { text = "`password`" },
+  { text = "`encrypted_password`" },
+  { text = "`password_digest`", correct = true },
+  { text = "`password_hash`" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a Rails app remember that a user is logged in across requests?"
+explanation = "Storing `session[:user_id]` keeps the user logged in; the session is held in an encrypted cookie."
+options = [
+  { text = "By storing the user's password in a cookie" },
+  { text = "By storing the user id in the `session`", correct = true },
+  { text = "By saving the request to `db/schema.rb`" },
+  { text = "By keeping a global variable on the server" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `user.authenticate(password)` return on a wrong password?"
+explanation = "`authenticate` returns `false` for a wrong password and the user object (truthy) for the correct one."
+options = [
+  { text = "`nil`" },
+  { text = "`false`", correct = true },
+  { text = "The user record" },
+  { text = "It raises an exception" },
+]
+
+[[lessons]]
+title = "Querying: scopes, where, order & eager loading"
+type = "text"
+duration = "11 min"
+body = "10-querying-scopes-where-order-eager-loading.md"
+
+[[lessons]]
+title = "Quiz: Querying: scopes, where, order & eager loading"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a scope in Active Record?"
+explanation = "A scope packages a common query as a chainable method, e.g. `scope :published, -> { where(published: true) }`."
+options = [
+  { text = "A named, reusable, chainable query defined on the model", correct = true },
+  { text = "A validation rule" },
+  { text = "A type of migration" },
+  { text = "A view helper" },
+]
+
+[[lessons.quiz]]
+prompt = "What is an N+1 query problem?"
+explanation = "N+1 happens when iterating an association fires one extra query per record; preloading with `includes` fixes it."
+options = [
+  { text = "Running one query that returns N+1 rows" },
+  { text = "Firing one query for the parents plus one per child record", correct = true },
+  { text = "A query that exceeds the connection pool" },
+  { text = "A migration applied N+1 times" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method preloads an association to avoid N+1 queries?"
+explanation = "`includes(:comments)` preloads the association in a couple of queries instead of one per record."
+options = [
+  { text = "`select`" },
+  { text = "`where`" },
+  { text = "`includes`", correct = true },
+  { text = "`order`" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which pair of associations models 'a post has many comments'?"
+explanation = "The parent declares `has_many :comments` and each child declares `belongs_to :post`, which owns the foreign key."
+options = [
+  { text = "Post `belongs_to :comments`, Comment `has_many :post`" },
+  { text = "Post `has_many :comments`, Comment `belongs_to :post`", correct = true },
+  { text = "Both use `has_many :through`" },
+  { text = "Post `has_one :comment`, Comment `has_one :post`" },
+]
+
+[[lessons.quiz]]
+prompt = "What populates `record.errors` when a save fails?"
+explanation = "Failing validations add messages to the `errors` object, which the form can then display."
+options = [
+  { text = "Callbacks" },
+  { text = "Validations", correct = true },
+  { text = "Migrations" },
+  { text = "Scopes" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must you use strong parameters instead of passing raw `params` to `Model.new`?"
+explanation = "Strong parameters whitelist attributes, blocking mass-assignment attacks like setting `admin: true`."
+options = [
+  { text = "Raw params are slower to read" },
+  { text = "To prevent mass-assignment of attributes a user shouldn't set", correct = true },
+  { text = "Because `params` is read-only" },
+  { text = "To enable eager loading" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `has_secure_password` use to hash passwords?"
+explanation = "`has_secure_password` hashes passwords with bcrypt and stores only the digest."
+options = [
+  { text = "MD5" },
+  { text = "Base64 encoding" },
+  { text = "bcrypt", correct = true },
+  { text = "Plaintext with a salt column" },
+]
+
+[[lessons.quiz]]
+prompt = "Which writes a reusable, chainable query on a model?"
+explanation = "A scope (`scope :recent, -> { order(created_at: :desc) }`) is a named, chainable query."
+options = [
+  { text = "A callback" },
+  { text = "A scope", correct = true },
+  { text = "A partial" },
+  { text = "A layout" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the single biggest easy win for Rails query performance?"
+explanation = "Preloading associations with `includes` removes N+1 queries, usually the largest easy performance gain."
+options = [
+  { text = "Adding more callbacks" },
+  { text = "Eliminating N+1 queries with eager loading (`includes`)", correct = true },
+  { text = "Using `save!` instead of `save`" },
+  { text = "Rendering more partials" },
+]

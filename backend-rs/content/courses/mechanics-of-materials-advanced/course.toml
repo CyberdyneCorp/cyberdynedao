@@ -1,0 +1,314 @@
+title = "Mechanics of Materials — Advanced"
+description = "State-of-the-art and applied mechanics of materials: beam deflection by integration and energy methods, plane stress transformation and Mohr's circle, combined loading, column buckling, the principal failure theories, fatigue and the S-N curve, and computational solid mechanics with the finite element method and structural optimization."
+level = "Advanced"
+
+[[lessons]]
+title = "Beam deflection: integration and energy methods"
+type = "text"
+duration = "13 min"
+body = "00-beam-deflection-integration-and-energy-methods.md"
+
+[[lessons]]
+title = "Quiz: Beam deflection: integration and energy methods"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Euler-Bernoulli beam equation relates curvature to moment by:"
+explanation = "EI d2v/dx2 = M(x); integrate twice with boundary conditions."
+options = [
+  { text = "E I times the second derivative of v equals M(x)", correct = true },
+  { text = "E I times v equals M(x)" },
+  { text = "E I times the first derivative of v equals M(x)" },
+  { text = "v equals M(x) divided by E I" },
+]
+
+[[lessons.quiz]]
+prompt = "The tip deflection of a cantilever with end load P is:"
+explanation = "delta_tip = PL^3/(3EI); the cubic dependence on L dominates."
+options = [
+  { text = "P L^3 / (3 E I)", correct = true },
+  { text = "P L / (3 E I)" },
+  { text = "P L^2 / (2 E I)" },
+  { text = "P L^4 / (8 E I)" },
+]
+
+[[lessons.quiz]]
+prompt = "Castigliano's second theorem gives a deflection as:"
+explanation = "delta_i = dU/dP_i, with U the strain energy."
+options = [
+  { text = "the partial derivative of strain energy with respect to the load", correct = true },
+  { text = "the integral of stress over area" },
+  { text = "the product of force and length" },
+  { text = "the second derivative of the moment" },
+]
+
+[[lessons]]
+title = "Stress transformation and Mohr's circle"
+type = "text"
+duration = "13 min"
+body = "02-stress-transformation-and-mohr-s-circle.md"
+
+[[lessons]]
+title = "Quiz: Stress transformation and Mohr's circle"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Principal stresses are the normal stresses on the plane where:"
+explanation = "Principal planes carry no shear; they give the extreme normal stresses."
+options = [
+  { text = "the shear stress is zero", correct = true },
+  { text = "the shear stress is maximum" },
+  { text = "the normal stress is zero" },
+  { text = "the area is largest" },
+]
+
+[[lessons.quiz]]
+prompt = "On Mohr's circle, the centre is located at:"
+explanation = "The circle is centred at the average normal stress, with radius equal to tau_max."
+options = [
+  { text = "the average normal stress (sigma_x + sigma_y)/2", correct = true },
+  { text = "the maximum shear stress" },
+  { text = "the origin always" },
+  { text = "sigma_x only" },
+]
+
+[[lessons.quiz]]
+prompt = "The radius of Mohr's circle equals:"
+explanation = "The radius is sqrt(((sx-sy)/2)^2 + txy^2) = tau_max in-plane."
+options = [
+  { text = "the maximum in-plane shear stress", correct = true },
+  { text = "the average normal stress" },
+  { text = "the larger principal stress" },
+  { text = "zero for plane stress" },
+]
+
+[[lessons]]
+title = "Combined loading and pressure vessels"
+type = "text"
+duration = "12 min"
+body = "04-combined-loading-and-pressure-vessels.md"
+
+[[lessons]]
+title = "Quiz: Combined loading and pressure vessels"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Within linear elasticity, stresses from several loads at a point are combined by:"
+explanation = "Linear elasticity allows superposition of axial, bending and torsion stresses."
+options = [
+  { text = "superposition (adding the individual contributions)", correct = true },
+  { text = "multiplying them" },
+  { text = "taking only the largest one" },
+  { text = "averaging them" },
+]
+
+[[lessons.quiz]]
+prompt = "In a thin-walled cylindrical pressure vessel, the hoop stress is:"
+explanation = "sigma_hoop = pr/t is twice sigma_long = pr/2t."
+options = [
+  { text = "twice the longitudinal stress", correct = true },
+  { text = "half the longitudinal stress" },
+  { text = "equal to the longitudinal stress" },
+  { text = "zero" },
+]
+
+[[lessons.quiz]]
+prompt = "For a thin-walled sphere under internal pressure, the wall stress is:"
+explanation = "A sphere has sigma = pr/2t uniformly, lower than a cylinder's hoop stress."
+options = [
+  { text = "p r / (2 t) in all directions", correct = true },
+  { text = "p r / t in all directions" },
+  { text = "2 p r / t" },
+  { text = "zero" },
+]
+
+[[lessons]]
+title = "Column buckling and stability"
+type = "text"
+duration = "12 min"
+body = "06-column-buckling-and-stability.md"
+
+[[lessons]]
+title = "Quiz: Column buckling and stability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Euler critical buckling load for a pin-ended column is:"
+explanation = "P_cr = pi^2 E I / (KL)^2."
+options = [
+  { text = "pi^2 E I / (K L)^2", correct = true },
+  { text = "E I / (K L)" },
+  { text = "pi E I / (K L)" },
+  { text = "E A / L" },
+]
+
+[[lessons.quiz]]
+prompt = "Euler buckling depends primarily on:"
+explanation = "Buckling is a stability phenomenon governed by EI and effective length."
+options = [
+  { text = "stiffness E I and geometry, not material strength", correct = true },
+  { text = "the yield strength only" },
+  { text = "the ultimate tensile strength only" },
+  { text = "Poisson's ratio only" },
+]
+
+[[lessons.quiz]]
+prompt = "As a column's length increases, the Euler critical load:"
+explanation = "P_cr is proportional to 1/(KL)^2, so longer columns are much weaker."
+options = [
+  { text = "decreases with the inverse square of length", correct = true },
+  { text = "increases linearly" },
+  { text = "stays constant" },
+  { text = "increases with the square of length" },
+]
+
+[[lessons]]
+title = "Failure theories and fatigue"
+type = "text"
+duration = "13 min"
+body = "08-failure-theories-and-fatigue.md"
+
+[[lessons]]
+title = "Quiz: Failure theories and fatigue"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The von Mises criterion is most appropriate for:"
+explanation = "Von Mises (distortion energy) predicts yield in ductile metals."
+options = [
+  { text = "yielding of ductile metals", correct = true },
+  { text = "brittle fracture" },
+  { text = "buckling" },
+  { text = "thermal expansion" },
+]
+
+[[lessons.quiz]]
+prompt = "An S-N (Wohler) curve plots:"
+explanation = "The S-N curve shows fatigue life: stress amplitude vs number of cycles."
+options = [
+  { text = "stress amplitude versus cycles to failure", correct = true },
+  { text = "stress versus strain" },
+  { text = "load versus deflection" },
+  { text = "temperature versus time" },
+]
+
+[[lessons.quiz]]
+prompt = "An endurance limit (in steels) is:"
+explanation = "Below the endurance limit, many steels do not fail by fatigue."
+options = [
+  { text = "a stress amplitude below which fatigue life is effectively infinite", correct = true },
+  { text = "the static yield strength" },
+  { text = "the ultimate tensile strength" },
+  { text = "the buckling stress" },
+]
+
+[[lessons]]
+title = "Finite element method and structural optimization"
+type = "text"
+duration = "14 min"
+body = "10-finite-element-method-and-structural-optimization.md"
+
+[[lessons]]
+title = "Quiz: Finite element method and structural optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The core linear system solved in static FEM is:"
+explanation = "Assemble the global stiffness K and solve K u = F for displacements."
+options = [
+  { text = "K u = F (stiffness times displacement equals force)", correct = true },
+  { text = "u = K F" },
+  { text = "F = u / K" },
+  { text = "K = u F" },
+]
+
+[[lessons.quiz]]
+prompt = "Element stiffness matrices are combined into the global system by:"
+explanation = "Global K is assembled by summing element matrices at shared DOFs."
+options = [
+  { text = "assembly (adding contributions at shared degrees of freedom)", correct = true },
+  { text = "multiplying all element matrices" },
+  { text = "taking the inverse of each element" },
+  { text = "averaging the matrices" },
+]
+
+[[lessons.quiz]]
+prompt = "Topology optimization (e.g. the SIMP method) aims to:"
+explanation = "SIMP-based topology optimization grows material where it is structurally useful."
+options = [
+  { text = "place material only where it carries load, minimizing mass", correct = true },
+  { text = "maximize the part's weight" },
+  { text = "remove all boundary conditions" },
+  { text = "increase the factor of safety to infinity" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The cantilever tip deflection PL^3/(3EI) shows deflection scales with length as:"
+explanation = "Tip deflection is proportional to L^3."
+options = [
+  { text = "the cube of the length", correct = true },
+  { text = "the square of the length" },
+  { text = "linearly" },
+  { text = "the inverse of the length" },
+]
+
+[[lessons.quiz]]
+prompt = "Principal stresses occur on planes with:"
+explanation = "Principal planes are shear-free."
+options = [
+  { text = "zero shear stress", correct = true },
+  { text = "maximum shear stress" },
+  { text = "zero normal stress" },
+  { text = "maximum area" },
+]
+
+[[lessons.quiz]]
+prompt = "Hoop stress in a thin cylindrical vessel relative to longitudinal stress is:"
+explanation = "sigma_hoop = 2 * sigma_long."
+options = [
+  { text = "twice as large", correct = true },
+  { text = "half as large" },
+  { text = "equal" },
+  { text = "zero" },
+]
+
+[[lessons.quiz]]
+prompt = "The Euler critical buckling load varies with length as:"
+explanation = "P_cr proportional to 1/(KL)^2."
+options = [
+  { text = "1 / L^2", correct = true },
+  { text = "L^2" },
+  { text = "L" },
+  { text = "constant" },
+]
+
+[[lessons.quiz]]
+prompt = "Which theory is best suited to brittle materials?"
+explanation = "The maximum normal stress theory suits brittle fracture."
+options = [
+  { text = "maximum normal stress (Rankine)", correct = true },
+  { text = "von Mises distortion energy" },
+  { text = "Tresca maximum shear" },
+  { text = "Euler buckling" },
+]
+
+[[lessons.quiz]]
+prompt = "In static FEM, after solving K u = F the next step is to:"
+explanation = "Element strains and stresses are computed from the nodal displacements."
+options = [
+  { text = "recover element strains and stresses from the displacements", correct = true },
+  { text = "re-mesh from scratch every time" },
+  { text = "discard the displacements" },
+  { text = "set all forces to zero" },
+]

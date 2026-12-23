@@ -1,0 +1,314 @@
+title = "RFIC & RF Circuit Design — Advanced"
+description = "The hard problems of an RF chip: power-amplifier classes and the efficiency-vs-linearity trade-off, PA linearization (back-off, predistortion, Doherty), frequency synthesis with integer/fractional-N PLLs, on-chip passives and their Q, RFIC layout/packaging and EM coupling, and a worked RX front-end design example from spec to NF/IP3 budget. Interactive plots and block diagrams."
+level = "Advanced"
+
+[[lessons]]
+title = "Power amplifiers: classes & efficiency"
+type = "text"
+duration = "12 min"
+body = "00-power-amplifiers-classes-efficiency.md"
+
+[[lessons]]
+title = "Quiz: Power amplifiers: classes & efficiency"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the theoretical maximum drain efficiency of a Class A power amplifier?"
+explanation = "Class A conducts the full cycle and is most linear, but its theoretical maximum drain efficiency is only 50%."
+options = [
+  { text = "25%" },
+  { text = "50%", correct = true },
+  { text = "78.5%" },
+  { text = "100%" },
+]
+
+[[lessons.quiz]]
+prompt = "What largely distinguishes one PA class from another?"
+explanation = "The conduction angle sets the class and the linearity-versus-efficiency trade-off."
+options = [
+  { text = "The supply voltage only" },
+  { text = "The conduction angle (how much of each RF cycle the device conducts)", correct = true },
+  { text = "The package material" },
+  { text = "The operating frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "How do switching PAs (Class D/E/F) achieve high efficiency?"
+explanation = "In switching classes the transistor acts as a switch (ideally 100% efficient), with waveform/harmonic shaping, but is non-linear."
+options = [
+  { text = "By conducting for the full 360 degrees" },
+  { text = "By operating the transistor as a switch rather than a linear amplifier", correct = true },
+  { text = "By adding more bias current" },
+  { text = "By lowering the load impedance to zero" },
+]
+
+[[lessons]]
+title = "PA linearization: back-off, predistortion, Doherty"
+type = "text"
+duration = "12 min"
+body = "02-pa-linearization-back-off-predistortion-doherty.md"
+
+[[lessons]]
+title = "Quiz: PA linearization: back-off, predistortion, Doherty"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does a high-PAPR signal force a linear PA into back-off?"
+explanation = "High peak-to-average ratio means peaks must stay below P1dB, so the PA runs backed off and efficiency suffers."
+options = [
+  { text = "To increase its gain" },
+  { text = "To keep the signal peaks below the compression point, at the cost of efficiency", correct = true },
+  { text = "To reduce the operating frequency" },
+  { text = "To eliminate phase noise" },
+]
+
+[[lessons.quiz]]
+prompt = "What does digital predistortion (DPD) do?"
+explanation = "DPD applies the inverse nonlinearity ahead of the PA so their combination is linear."
+options = [
+  { text = "It filters the output spectrum" },
+  { text = "It pre-warps the input with the inverse of the PA's distortion so the cascade is linear", correct = true },
+  { text = "It lowers the supply voltage" },
+  { text = "It adds a second antenna" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a Doherty PA maintain efficiency over back-off?"
+explanation = "The Doherty's peaking stage engages at peaks and modulates the main device's load, keeping efficiency high across back-off."
+options = [
+  { text = "By turning the whole amplifier off at low power" },
+  { text = "A peaking amplifier turns on only for peaks and load-modulates the main amplifier through a combining network", correct = true },
+  { text = "By increasing phase noise" },
+  { text = "By using a single Class A device" },
+]
+
+[[lessons]]
+title = "Frequency synthesis: integer & fractional-N PLLs"
+type = "text"
+duration = "12 min"
+body = "04-frequency-synthesis-integer-fractional-n-plls.md"
+
+[[lessons]]
+title = "Quiz: Frequency synthesis: integer & fractional-N PLLs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In an integer-N PLL, the output frequency is:"
+explanation = "With a divide-by-N in feedback, the loop forces f_out = N * f_ref."
+options = [
+  { text = "f_out = f_ref / N" },
+  { text = "f_out = N * f_ref", correct = true },
+  { text = "f_out = f_ref - N" },
+  { text = "f_out = f_ref * f_ref" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the channel step of an integer-N PLL?"
+explanation = "Integer-N steps in increments of f_ref, so fine resolution forces a small reference (and large N / narrow bandwidth)."
+options = [
+  { text = "Always 1 Hz" },
+  { text = "Equal to the reference frequency f_ref", correct = true },
+  { text = "Equal to the VCO frequency" },
+  { text = "Independent of f_ref" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a fractional-N PLL get fine resolution without a tiny reference?"
+explanation = "Dithering N with a sigma-delta modulator yields a fractional average ratio, decoupling step size from f_ref at the cost of fractional spurs."
+options = [
+  { text = "By using two crystals" },
+  { text = "A sigma-delta modulator dithers N between integers so the average divide ratio is fractional", correct = true },
+  { text = "By removing the divider entirely" },
+  { text = "By increasing the charge-pump current" },
+]
+
+[[lessons]]
+title = "On-chip passives: inductors, Q & transformers"
+type = "text"
+duration = "11 min"
+body = "06-on-chip-passives-inductors-q-transformers.md"
+
+[[lessons]]
+title = "Quiz: On-chip passives: inductors, Q & transformers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is an on-chip spiral inductor usually the worst component on the chip?"
+explanation = "Series resistance, skin effect and substrate losses keep on-chip Q low (about 5-20) versus hundreds for a discrete coil."
+options = [
+  { text = "It consumes the most DC current" },
+  { text = "Metal resistance, skin effect and substrate eddy currents limit its Q to only about 5-20", correct = true },
+  { text = "It cannot store energy" },
+  { text = "It only works at DC" },
+]
+
+[[lessons.quiz]]
+prompt = "What does an on-chip transformer (two coupled spirals) provide?"
+explanation = "Transformers give impedance transformation, single-ended/differential conversion, DC isolation and a bias-injection point."
+options = [
+  { text = "Only DC gain" },
+  { text = "Impedance transformation, single-ended to differential conversion (balun), isolation and bias injection", correct = true },
+  { text = "A reduction in phase noise to zero" },
+  { text = "Digital logic functions" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does an inductor's Q peak and then fall with frequency?"
+explanation = "Q rises with frequency until frequency-dependent losses and parasitic-capacitance self-resonance dominate, so you design the peak in-band."
+options = [
+  { text = "Because the inductance grows without bound" },
+  { text = "Rising reactance helps until losses and self-resonance from parasitic capacitance pull Q back down", correct = true },
+  { text = "Because the substrate becomes a perfect conductor" },
+  { text = "Because Q is constant with frequency" },
+]
+
+[[lessons]]
+title = "RFIC layout, packaging & EM coupling"
+type = "text"
+duration = "11 min"
+body = "08-rfic-layout-packaging-em-coupling.md"
+
+[[lessons]]
+title = "Quiz: RFIC layout, packaging & EM coupling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is the statement 'the layout is the schematic' especially true at RF?"
+explanation = "At RF, traces, parasitics, coupling and substrate effects are circuit elements; poor layout can detune, desensitise or oscillate."
+options = [
+  { text = "Because schematics are not used in RF design" },
+  { text = "Because interconnect parasitics, EM coupling and substrate noise are part of the circuit and can detune or destabilise it", correct = true },
+  { text = "Because RF circuits have no transistors" },
+  { text = "Because layout only affects DC behaviour" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a typical bond-wire inductance, and why does it matter?"
+explanation = "Bond wires add roughly 1 nH/mm of inductance, shifting the match; flip-chip packaging reduces it."
+options = [
+  { text = "About 1 nH/mm; it shifts the impedance match", correct = true },
+  { text = "About 1 F/mm; it shorts the supply" },
+  { text = "Exactly zero; bond wires are ideal" },
+  { text = "About 1 ohm/mm; it only adds DC loss" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technique helps isolate a sensitive RF node from substrate noise?"
+explanation = "Deep n-well, guard rings, ground shields and separate supplies isolate sensitive nodes from substrate and EM coupling."
+options = [
+  { text = "Removing all ground connections" },
+  { text = "Deep n-well isolation, guard rings and separate supplies", correct = true },
+  { text = "Placing aggressor and victim as close as possible" },
+  { text = "Sharing one bond wire for ground" },
+]
+
+[[lessons]]
+title = "Design example: an RX front-end from spec to budget"
+type = "text"
+duration = "12 min"
+body = "10-design-example-an-rx-front-end-from-spec-to-budget.md"
+
+[[lessons]]
+title = "Quiz: Design example: an RX front-end from spec to budget"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Starting from sensitivity, how is the allowed system noise figure found?"
+explanation = "Sensitivity = (-174 dBm/Hz + 10log(BW)) + NF + SNR, so NF is the slack between the floor-plus-SNR and the sensitivity target."
+options = [
+  { text = "Sensitivity minus the thermal floor minus the required SNR" },
+  { text = "Sensitivity = thermal floor + bandwidth + NF + required SNR, solved for NF", correct = true },
+  { text = "It equals the LNA gain" },
+  { text = "It is always 0 dB" },
+]
+
+[[lessons.quiz]]
+prompt = "When budgeting an RX chain, how do gain choices pull noise and linearity?"
+explanation = "Front-end gain suppresses later-stage noise (better NF) but degrades cascade IIP3, so the design point balances both with margin."
+options = [
+  { text = "More front-end gain improves both noise and linearity" },
+  { text = "More front-end gain lowers noise figure but worsens cascade linearity (IIP3)", correct = true },
+  { text = "Gain has no effect on either" },
+  { text = "More gain only changes the package" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the overarching mindset of RFIC design captured by this example?"
+explanation = "RFIC design is budgeting: allocate noise, linearity and gain across blocks, check with Friis and inverse-IP3, then design each block to its slice."
+options = [
+  { text = "Pick the cheapest transistor and simulate once" },
+  { text = "Translate a system spec into a per-block noise/linearity/gain budget, verify with Friis and inverse-IP3, then design each block", correct = true },
+  { text = "Maximise gain everywhere regardless of spec" },
+  { text = "Ignore the mixer and oscillator" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which ordering reflects rising efficiency (and falling linearity) of PA classes?"
+explanation = "Efficiency rises from Class A through AB/B to C and the switching classes, trading off linearity along the way."
+options = [
+  { text = "Class C, then AB, then A" },
+  { text = "Class A, then AB/B, then C, then switching D/E/F", correct = true },
+  { text = "Switching first, then Class A" },
+  { text = "All classes have identical efficiency" },
+]
+
+[[lessons.quiz]]
+prompt = "Which technique recovers PA efficiency across back-off using a peaking amplifier and load modulation?"
+explanation = "The Doherty PA uses a peaking amplifier and a combining network to keep efficiency high over a wide back-off range."
+options = [
+  { text = "Envelope tracking" },
+  { text = "Doherty", correct = true },
+  { text = "Simple back-off" },
+  { text = "Class A biasing" },
+]
+
+[[lessons.quiz]]
+prompt = "What key advantage does a fractional-N PLL have over integer-N?"
+explanation = "Fractional-N dithers the divide ratio so step size is independent of f_ref, enabling a high reference and fine steps (at the cost of fractional spurs)."
+options = [
+  { text = "It removes the VCO" },
+  { text = "It decouples frequency step size from the reference, allowing a high f_ref (fast loop, low N) with fine resolution", correct = true },
+  { text = "It has no phase noise" },
+  { text = "It uses no divider" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is on-chip inductor Q so important?"
+explanation = "Inductor Q (about 5-20 on chip) limits oscillator phase noise via Leeson and tank/filter selectivity."
+options = [
+  { text = "It sets the digital clock speed" },
+  { text = "Low Q directly degrades oscillator phase noise and filter selectivity", correct = true },
+  { text = "It determines the supply voltage" },
+  { text = "It has no effect on RF performance" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a real RFIC layout hazard?"
+explanation = "EM coupling (PA into VCO), bond-wire inductance, and substrate noise into the LNA are all genuine RF layout hazards."
+options = [
+  { text = "The PA coupling into the VCO and pulling it" },
+  { text = "Bond-wire inductance shifting the match" },
+  { text = "Digital switching noise coupling through the substrate into the LNA" },
+  { text = "All of the above", correct = true },
+]
+
+[[lessons.quiz]]
+prompt = "In the RX front-end design flow, what is the correct sequence?"
+explanation = "Top-down: turn the spec into an NF/IP3 budget, allocate it across blocks with Friis and inverse-IP3, then design each block to its slice."
+options = [
+  { text = "Design blocks first, then guess a spec" },
+  { text = "Spec -> noise/linearity (NF & IIP3) budget -> allocate to blocks (Friis, inverse-IP3) -> design each block", correct = true },
+  { text = "Choose a package, then ignore the budget" },
+  { text = "Maximise gain, then check nothing" },
+]

@@ -1,0 +1,477 @@
+title = "Introduction to Civil Engineering"
+description = "An orientation to the profession: what civil engineers do, the lifecycle of a built asset from conception to demolition, the main areas of practice, professional regulation and ethics (the Confea/Crea system and the ART), how to read engineering drawings, and how BIM, data and AI are reshaping the field - with a worked example and a diagram in every lesson."
+level = "Beginner"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does civil engineering fundamentally concern itself with?"
+explanation = "Civil engineering spans the whole built environment, from conception through maintenance, not a single building type."
+options = [
+  { text = "Only the design of tall office buildings" },
+  { text = "Writing software for construction companies" },
+  { text = "Planning, designing, building and maintaining the physical infrastructure society relies on - buildings, bridges, roads, water systems and more", correct = true },
+  { text = "Selling construction materials" },
+]
+
+[[lessons.quiz]]
+prompt = "How is this course meant to relate to the deeper technical courses in the track?"
+explanation = "Learn the map first (this course), then the specialised courses make sense in context."
+options = [
+  { text = "It replaces them" },
+  { text = "It is the big-picture orientation that shows where each subject fits, before the topic-specific deep dives", correct = true },
+  { text = "It only covers construction site safety" },
+  { text = "It is unrelated to the other civil courses" },
+]
+
+[[lessons]]
+title = "History and scope of civil engineering"
+type = "text"
+duration = "9 min"
+body = "02-history-and-scope-of-civil-engineering.md"
+
+[[lessons]]
+title = "Quiz: History and scope of civil engineering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is the discipline called 'civil' engineering?"
+explanation = "'Civil' originally meant non-military - engineering for public and civilian life."
+options = [
+  { text = "Because it is polite work" },
+  { text = "To distinguish civilian and public works (roads, aqueducts, harbours) from military engineering", correct = true },
+  { text = "Because it was invented by a person named Civil" },
+  { text = "Because it only applies to city halls" },
+]
+
+[[lessons.quiz]]
+prompt = "In reinforced concrete, why are steel and concrete combined?"
+explanation = "Concrete handles compression, steel handles tension; together they cover both - the core idea of reinforced concrete."
+options = [
+  { text = "Steel is cheaper than concrete" },
+  { text = "To make the structure heavier" },
+  { text = "Concrete is strong in compression but weak in tension, so steel is added to carry the tension", correct = true },
+  { text = "Concrete cannot resist any load on its own" },
+]
+
+[[lessons.quiz]]
+prompt = "Which best describes the modern scope of civil engineering?"
+explanation = "The scope is the whole built environment, unified by a common method rather than a single structure type."
+options = [
+  { text = "Only the design of skyscrapers" },
+  { text = "The physical systems a society relies on - buildings, transport, water, energy and environmental works", correct = true },
+  { text = "Only road paving" },
+  { text = "Purely theoretical study with no construction" },
+]
+
+[[lessons]]
+title = "The lifecycle of a built asset"
+type = "text"
+duration = "10 min"
+body = "04-the-lifecycle-of-a-built-asset.md"
+
+[[lessons]]
+title = "Quiz: The lifecycle of a built asset"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the correct order of the built-asset lifecycle?"
+explanation = "It starts with the idea (conception) and ends with removal (demolition), with operation and maintenance running longest."
+options = [
+  { text = "Construction, design, conception, operation" },
+  { text = "Conception, design, construction, operation, maintenance, demolition", correct = true },
+  { text = "Design, demolition, construction, operation" },
+  { text = "Operation, conception, maintenance, design" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do early-stage decisions matter so much?"
+explanation = "Conception and design lock in most cost and impact; fixing defects later can cost orders of magnitude more."
+options = [
+  { text = "Because early work is the most fun" },
+  { text = "The cost of correcting a problem rises steeply through the life, so a change on the drawing board is far cheaper than one after construction", correct = true },
+  { text = "Because later stages have no engineers" },
+  { text = "Because codes only apply to conception" },
+]
+
+[[lessons.quiz]]
+prompt = "How does preventive maintenance differ from corrective maintenance?"
+explanation = "Planned, preventive maintenance is generally safer and cheaper than waiting for failure and reacting."
+options = [
+  { text = "They are the same thing" },
+  { text = "Preventive happens only after a failure" },
+  { text = "Preventive is planned upkeep that avoids failures; corrective reacts after something has already failed", correct = true },
+  { text = "Corrective maintenance is always cheaper" },
+]
+
+[[lessons]]
+title = "Areas of practice in civil engineering"
+type = "text"
+duration = "10 min"
+body = "06-areas-of-practice-in-civil-engineering.md"
+
+[[lessons]]
+title = "Quiz: Areas of practice in civil engineering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which area is primarily responsible for foundations, retaining walls and slope stability?"
+explanation = "Geotechnics deals with soil and rock - the ground everything else rests on."
+options = [
+  { text = "Hydraulics and sanitation" },
+  { text = "Transportation" },
+  { text = "Geotechnics", correct = true },
+  { text = "Construction management" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between the ultimate and serviceability limit states in structural design?"
+explanation = "ULS = will it stand up; SLS = is it usable and durable in service. A design must satisfy both."
+options = [
+  { text = "They are the same check" },
+  { text = "The ultimate limit state guards against collapse (strength); serviceability guards against excessive deflection or cracking in normal use", correct = true },
+  { text = "Serviceability is about collapse, ultimate about comfort" },
+  { text = "Both only apply to bridges" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a single bridge a good example of the areas working together?"
+explanation = "The deck (structures), foundations (geotechnics), river (hydraulics), road (transport) and build (management) all meet."
+options = [
+  { text = "Because bridges need only structural engineers" },
+  { text = "It combines structures, geotechnics, hydraulics, transportation and construction management in one project", correct = true },
+  { text = "Because a bridge involves no soil" },
+  { text = "Because bridges are never managed" },
+]
+
+[[lessons]]
+title = "Codes, standards and professional regulation"
+type = "text"
+duration = "10 min"
+body = "08-codes-standards-and-professional-regulation.md"
+
+[[lessons]]
+title = "Quiz: Codes, standards and professional regulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the ART (Anotacao de Responsabilidade Tecnica) do?"
+explanation = "The ART ties a named, licensed professional to a specific work - the backbone of accountability."
+options = [
+  { text = "It is a tax on construction materials" },
+  { text = "It legally records which registered engineer is responsible for a specific technical service", correct = true },
+  { text = "It is a type of concrete test" },
+  { text = "It certifies that a design is patented" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Brazilian system, what is the relationship between Confea and Crea?"
+explanation = "Confea = federal (rules), Crea = regional (registration and licensing of the professional)."
+options = [
+  { text = "They are competing private companies" },
+  { text = "Confea is the federal council setting national rules; Crea is the regional council where engineers register and are licensed", correct = true },
+  { text = "Crea sets the rules and Confea only issues fines" },
+  { text = "They regulate only architects, not engineers" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of a technical code such as ABNT NBR 6118?"
+explanation = "Codes encode agreed, safe minimums so every design starts from a trusted baseline. NBR 6118 covers concrete structures."
+options = [
+  { text = "It lists the prices of building materials" },
+  { text = "It sets the minimum technical requirements a design must meet - here, for concrete structures", correct = true },
+  { text = "It registers the engineer with the council" },
+  { text = "It is optional guidance with no bearing on safety" },
+]
+
+[[lessons]]
+title = "Reading and interpreting engineering drawings"
+type = "text"
+duration = "10 min"
+body = "10-reading-and-interpreting-engineering-drawings.md"
+
+[[lessons]]
+title = "Quiz: Reading and interpreting engineering drawings"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "On a drawing at scale 1:100, how long in reality is a wall drawn 6 cm long?"
+explanation = "6 cm * 100 = 600 cm = 6 m. Real length equals drawing length times the scale factor."
+options = [
+  { text = "6 cm" },
+  { text = "60 cm" },
+  { text = "6 m", correct = true },
+  { text = "600 m" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a 'section' (cut) view show that a plan does not?"
+explanation = "A section is a vertical cut; a plan is a horizontal cut seen from above. Together they describe the 3D reality."
+options = [
+  { text = "Only the exterior colour" },
+  { text = "A vertical slice through the building, revealing what is inside and the heights of elements", correct = true },
+  { text = "The project's budget" },
+  { text = "The name of the client" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should you read the title block and legend before measuring on a sheet?"
+explanation = "Scale and legend are what make the marks on paper mean real, unambiguous quantities."
+options = [
+  { text = "They are decorative only" },
+  { text = "They give the scale, revision, discipline and the meaning of symbols and line types - without them a dimension can be misread", correct = true },
+  { text = "Because measuring is never allowed" },
+  { text = "Because they replace the drawing" },
+]
+
+[[lessons]]
+title = "Professional ethics, responsibility and safety"
+type = "text"
+duration = "10 min"
+body = "12-professional-ethics-responsibility-and-safety.md"
+
+[[lessons]]
+title = "Quiz: Professional ethics, responsibility and safety"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to engineering codes of ethics, what is the engineer's paramount obligation?"
+explanation = "Public safety comes first - this is the top principle in essentially every engineering code of ethics."
+options = [
+  { text = "Maximising the client's profit" },
+  { text = "Finishing as fast as possible" },
+  { text = "The safety, health and welfare of the public, above client convenience or personal interest", correct = true },
+  { text = "Using the newest technology available" },
+]
+
+[[lessons.quiz]]
+prompt = "In the hierarchy of controls, where does personal protective equipment (PPE) rank?"
+explanation = "PPE protects only the individual and is the last line; you design out the hazard first."
+options = [
+  { text = "First - always the primary defence" },
+  { text = "Last - used only after eliminating, substituting and engineering out the hazard", correct = true },
+  { text = "It is not part of the hierarchy" },
+  { text = "Above engineering controls" },
+]
+
+[[lessons.quiz]]
+prompt = "What does it mean to work 'within your competence'?"
+explanation = "Competence means honest limits: qualified work, and a specialist when the problem exceeds your expertise."
+options = [
+  { text = "Never asking anyone for help" },
+  { text = "Only doing the easiest tasks" },
+  { text = "Taking on work only in your area of qualification and bringing in a specialist when a problem falls outside it", correct = true },
+  { text = "Signing any document a client requests" },
+]
+
+[[lessons]]
+title = "Sustainability and resilience in civil works"
+type = "text"
+duration = "10 min"
+body = "14-sustainability-and-resilience-in-civil-works.md"
+
+[[lessons]]
+title = "Quiz: Sustainability and resilience in civil works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the three pillars usually used to balance sustainability?"
+explanation = "Sustainability balances environmental, social and economic considerations together."
+options = [
+  { text = "Steel, concrete and timber" },
+  { text = "Environmental, social and economic", correct = true },
+  { text = "Design, construction and demolition" },
+  { text = "Cost, schedule and scope" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between embodied and operational carbon?"
+explanation = "Whole-life carbon adds the up-front embodied carbon to the operational carbon accrued over the asset's life."
+options = [
+  { text = "They are the same" },
+  { text = "Embodied carbon comes from producing the materials and building; operational carbon comes from energy used while the asset is in service", correct = true },
+  { text = "Embodied carbon only occurs during demolition" },
+  { text = "Operational carbon is emitted before construction" },
+]
+
+[[lessons.quiz]]
+prompt = "What does 'resilience' mean for a civil asset?"
+explanation = "Resilience is graceful degradation and quick recovery from the unexpected, increasingly important under a changing climate."
+options = [
+  { text = "That it is the cheapest option to build" },
+  { text = "Its ability to withstand, absorb and recover from shocks such as floods or earthquakes", correct = true },
+  { text = "That it never needs maintenance" },
+  { text = "That it uses only recycled materials" },
+]
+
+[[lessons]]
+title = "The digital transformation of civil engineering"
+type = "text"
+duration = "10 min"
+body = "16-the-digital-transformation-of-civil-engineering.md"
+
+[[lessons]]
+title = "Quiz: The digital transformation of civil engineering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What makes BIM more than just 3D drawing?"
+explanation = "BIM is an information model - the 'I' is data attached to every element, not just geometry."
+options = [
+  { text = "It uses brighter colours" },
+  { text = "Every element carries structured data (material, cost, schedule) in a shared model coordinated across disciplines", correct = true },
+  { text = "It only works for small houses" },
+  { text = "It removes the need for any engineer" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a digital twin?"
+explanation = "A digital twin mirrors the real asset with live sensor data, enabling monitoring, prediction and 'what if' simulation."
+options = [
+  { text = "A backup copy of the drawings" },
+  { text = "A second identical building nearby" },
+  { text = "A live digital replica of a physical asset, fed by IoT sensors, used to monitor, predict and simulate in real time", correct = true },
+  { text = "A rendering used only for marketing" },
+]
+
+[[lessons.quiz]]
+prompt = "What does IFC (Industry Foundation Classes) provide?"
+explanation = "IFC is the open, vendor-neutral format that lets a BIM model be shared across tools and disciplines."
+options = [
+  { text = "A brand of concrete" },
+  { text = "An open exchange format so BIM models can move between different software tools", correct = true },
+  { text = "A type of drone" },
+  { text = "A safety regulation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is an example of AI applied to civil engineering?"
+explanation = "Computer vision, predictive cost/schedule models and generative design are all AI applications in the field."
+options = [
+  { text = "Pouring concrete by hand" },
+  { text = "Computer vision reading site photos to track progress and flag safety issues", correct = true },
+  { text = "Printing a paper drawing" },
+  { text = "Storing files on a USB stick" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "In one sentence, what is civil engineering?"
+explanation = "It spans the whole built environment across the full lifecycle, unified by a common engineering method."
+options = [
+  { text = "The design of software for builders" },
+  { text = "The profession that plans, designs, builds and maintains the physical infrastructure society relies on", correct = true },
+  { text = "Only the construction of bridges" },
+  { text = "A branch of the military" },
+]
+
+[[lessons.quiz]]
+prompt = "Why did the discipline come to be called 'civil' engineering?"
+explanation = "'Civil' originally meant non-military - engineering for public life."
+options = [
+  { text = "Because it is done politely" },
+  { text = "To distinguish civilian and public works from military engineering", correct = true },
+  { text = "Because it only builds city halls" },
+  { text = "Because it needs no mathematics" },
+]
+
+[[lessons.quiz]]
+prompt = "At which stage of a built asset's lifecycle is the cost of changing a decision lowest?"
+explanation = "Early on, a change costs almost nothing; correcting the same problem after construction can cost orders of magnitude more."
+options = [
+  { text = "Operation" },
+  { text = "Construction" },
+  { text = "Conception and design", correct = true },
+  { text = "Demolition" },
+]
+
+[[lessons.quiz]]
+prompt = "Which area of practice deals mainly with soil, foundations and slope stability?"
+explanation = "Geotechnics covers the ground - the most variable material an engineer works with."
+options = [
+  { text = "Transportation" },
+  { text = "Geotechnics", correct = true },
+  { text = "Hydraulics and sanitation" },
+  { text = "Construction management" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of an ART in the Brazilian Confea/Crea system?"
+explanation = "The ART binds a named, licensed professional to the work - the backbone of technical accountability."
+options = [
+  { text = "To set the price of a project" },
+  { text = "To legally record which registered engineer is responsible for a specific technical service", correct = true },
+  { text = "To certify a material as recyclable" },
+  { text = "To replace the technical drawings" },
+]
+
+[[lessons.quiz]]
+prompt = "On a 1:50 drawing, a beam is drawn 8 cm long. How long is it in reality?"
+explanation = "8 cm * 50 = 400 cm = 4 m. Real length equals drawing length times the scale factor."
+options = [
+  { text = "8 cm" },
+  { text = "0.8 m" },
+  { text = "4 m", correct = true },
+  { text = "40 m" },
+]
+
+[[lessons.quiz]]
+prompt = "In the hierarchy of controls for site safety, what is the least effective (last-resort) measure?"
+explanation = "PPE protects only the individual and comes last; you design out the hazard at the source first."
+options = [
+  { text = "Eliminating the hazard" },
+  { text = "Engineering controls such as guardrails" },
+  { text = "Personal protective equipment (PPE)", correct = true },
+  { text = "Substituting a safer method" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should a design be judged on its whole-life cost rather than its build cost alone?"
+explanation = "Embodied plus operational impact over decades can dwarf the initial build cost - decide on whole-life value."
+options = [
+  { text = "Because build cost is impossible to estimate" },
+  { text = "A cheaper build can waste energy and need repair for decades, making it the more expensive asset over its life", correct = true },
+  { text = "Because operation is always free" },
+  { text = "Because codes forbid measuring build cost" },
+]
+
+[[lessons.quiz]]
+prompt = "What best describes BIM?"
+explanation = "BIM's value is the information attached to a coordinated model, with IFC as the open exchange format."
+options = [
+  { text = "A single 2D floor plan" },
+  { text = "A shared, data-rich model where every element carries information and disciplines coordinate together", correct = true },
+  { text = "A brand of surveying drone" },
+  { text = "A type of reinforcing steel" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pairing correctly matches a digital tool to its use in civil engineering?"
+explanation = "A digital twin is fed by IoT sensors for real-time monitoring and predictive maintenance; drones and GIS capture and locate data."
+options = [
+  { text = "Digital twin - a marketing rendering only" },
+  { text = "IoT sensors feeding a digital twin to monitor an asset's health in real time", correct = true },
+  { text = "Drones - used only to deliver concrete" },
+  { text = "GIS - a brand of cement" },
+]

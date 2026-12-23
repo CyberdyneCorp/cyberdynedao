@@ -1,0 +1,314 @@
+title = "Mathematics for Life Sciences — Advanced"
+description = "State-of-the-art quantitative biology: nonlinear dynamics and stability analysis, predator-prey and epidemic (SIR) systems, enzyme-kinetics parameter estimation, multi-compartment pharmacokinetics, stochastic modelling of molecular noise, and machine-learning / scientific-computing methods for fitting and simulating biological models."
+level = "Advanced"
+
+[[lessons]]
+title = "Nonlinear dynamics, equilibria and stability"
+type = "text"
+duration = "13 min"
+body = "00-nonlinear-dynamics-equilibria-and-stability.md"
+
+[[lessons]]
+title = "Quiz: Nonlinear dynamics, equilibria and stability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "At an equilibrium of a dynamical system, what is true?"
+explanation = "An equilibrium is a steady state where every rate of change vanishes."
+options = [
+  { text = "All the rates of change are zero", correct = true },
+  { text = "All variables are maximal" },
+  { text = "The system is always unstable" },
+  { text = "Time stops" },
+]
+
+[[lessons.quiz]]
+prompt = "For a one-variable system dx/dt = f(x), an equilibrium x* is stable when?"
+explanation = "A negative slope of f at x* makes perturbations decay, so it is stable."
+options = [
+  { text = "f'(x*) < 0", correct = true },
+  { text = "f'(x*) > 0" },
+  { text = "f(x*) > 0" },
+  { text = "f'(x*) = 1" },
+]
+
+[[lessons.quiz]]
+prompt = "A qualitative change in equilibria as a parameter varies is called what?"
+explanation = "A bifurcation is where equilibria appear, vanish or change stability."
+options = [
+  { text = "A bifurcation", correct = true },
+  { text = "A derivative" },
+  { text = "An eigenvector" },
+  { text = "A residual" },
+]
+
+[[lessons]]
+title = "Predator-prey and interacting populations"
+type = "text"
+duration = "13 min"
+body = "02-predator-prey-and-interacting-populations.md"
+
+[[lessons]]
+title = "Quiz: Predator-prey and interacting populations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Lotka-Volterra model, the predation term is proportional to what?"
+explanation = "Encounters scale with N times P, the mass-action predation term."
+options = [
+  { text = "The product of prey and predator densities, N times P", correct = true },
+  { text = "Prey density alone" },
+  { text = "Predator density alone" },
+  { text = "Time" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the hallmark behaviour of the classic Lotka-Volterra system?"
+explanation = "The basic model produces sustained predator-prey cycles."
+options = [
+  { text = "Sustained oscillations of prey and predator", correct = true },
+  { text = "Monotone exponential growth of both" },
+  { text = "Immediate extinction of both" },
+  { text = "A constant steady state always" },
+]
+
+[[lessons.quiz]]
+prompt = "A saturating predator response at high prey density is called what?"
+explanation = "A Holling type-II response saturates, analogous to Michaelis-Menten."
+options = [
+  { text = "A Holling type-II functional response", correct = true },
+  { text = "Linear growth" },
+  { text = "A Poisson process" },
+  { text = "A bifurcation" },
+]
+
+[[lessons]]
+title = "Epidemic modelling: the SIR system and R0"
+type = "text"
+duration = "13 min"
+body = "04-epidemic-modelling-the-sir-system-and-r0.md"
+
+[[lessons]]
+title = "Quiz: Epidemic modelling: the SIR system and R0"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the SIR model, what does R0 represent?"
+explanation = "R0 is the basic reproduction number, the average secondary infections."
+options = [
+  { text = "Expected secondary cases from one infected in a fully susceptible population", correct = true },
+  { text = "The recovery rate" },
+  { text = "The total population size" },
+  { text = "The number recovered at the end" },
+]
+
+[[lessons.quiz]]
+prompt = "An epidemic takes off when which condition holds?"
+explanation = "If R0 exceeds 1, cases grow and an epidemic occurs."
+options = [
+  { text = "R0 > 1", correct = true },
+  { text = "R0 < 1" },
+  { text = "R0 = 0" },
+  { text = "R0 is negative" },
+]
+
+[[lessons.quiz]]
+prompt = "The herd-immunity threshold for an epidemic is which fraction immune?"
+explanation = "Once a fraction 1 - 1/R0 is immune, the epidemic cannot grow."
+options = [
+  { text = "1 - 1/R0", correct = true },
+  { text = "1/R0" },
+  { text = "R0" },
+  { text = "R0 - 1" },
+]
+
+[[lessons]]
+title = "Enzyme kinetics: parameter estimation"
+type = "text"
+duration = "13 min"
+body = "06-enzyme-kinetics-parameter-estimation.md"
+
+[[lessons]]
+title = "Quiz: Enzyme kinetics: parameter estimation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are linearised plots like Lineweaver-Burk discouraged for estimating Km and Vmax?"
+explanation = "Reciprocal transforms inflate low-substrate noise and bias the fit."
+options = [
+  { text = "The reciprocal transform biases estimates by distorting the error structure", correct = true },
+  { text = "They require a supercomputer" },
+  { text = "They cannot be plotted" },
+  { text = "They give Vmax but never Km" },
+]
+
+[[lessons.quiz]]
+prompt = "Which optimiser is commonly used for nonlinear least-squares kinetic fitting?"
+explanation = "Levenberg-Marquardt is the standard nonlinear least-squares optimiser."
+options = [
+  { text = "Levenberg-Marquardt (e.g. via curve_fit)", correct = true },
+  { text = "Bubble sort" },
+  { text = "The Gillespie algorithm" },
+  { text = "Gaussian elimination only" },
+]
+
+[[lessons.quiz]]
+prompt = "What can a global fit across inhibitor concentrations help distinguish?"
+explanation = "Sharing parameters in a global fit distinguishes inhibition mechanisms."
+options = [
+  { text = "Competitive from non-competitive inhibition", correct = true },
+  { text = "The molecular weight of the enzyme" },
+  { text = "The pH of the buffer" },
+  { text = "The color of the assay" },
+]
+
+[[lessons]]
+title = "Pharmacokinetics: compartment models"
+type = "text"
+duration = "13 min"
+body = "08-pharmacokinetics-compartment-models.md"
+
+[[lessons]]
+title = "Quiz: Pharmacokinetics: compartment models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a one-compartment model, clearance CL relates to ke and Vd how?"
+explanation = "Clearance equals the elimination rate constant times the volume of distribution."
+options = [
+  { text = "CL = ke times Vd", correct = true },
+  { text = "CL = ke / Vd" },
+  { text = "CL = Vd / ke" },
+  { text = "CL = ke + Vd" },
+]
+
+[[lessons.quiz]]
+prompt = "A two-compartment model produces what kind of plasma decay?"
+explanation = "Two compartments give a bi-exponential decline."
+options = [
+  { text = "Bi-exponential: a fast distribution phase then a slower elimination phase", correct = true },
+  { text = "A single straight line" },
+  { text = "Pure linear growth" },
+  { text = "A constant level" },
+]
+
+[[lessons.quiz]]
+prompt = "What does population PK (nonlinear mixed-effects modelling) add?"
+explanation = "Population PK models between-subject variability and covariates."
+options = [
+  { text = "Variability across patients and covariate effects like weight and renal function", correct = true },
+  { text = "Only a single patient's curve" },
+  { text = "The enzyme Km" },
+  { text = "The basic reproduction number" },
+]
+
+[[lessons]]
+title = "Stochastic models and computational methods"
+type = "text"
+duration = "13 min"
+body = "10-stochastic-models-and-computational-methods.md"
+
+[[lessons]]
+title = "Quiz: Stochastic models and computational methods"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When is a stochastic model preferred over deterministic ODEs?"
+explanation = "At low copy number, discrete random events matter, so use stochastic models."
+options = [
+  { text = "When molecule numbers are small and randomness drives behaviour", correct = true },
+  { text = "When concentrations are very large" },
+  { text = "Always, ODEs are never useful" },
+  { text = "Only for linear systems" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Gillespie algorithm (SSA) generate?"
+explanation = "The SSA produces exact stochastic trajectories of reaction networks."
+options = [
+  { text = "Exact sample trajectories of a chemical reaction network", correct = true },
+  { text = "The mean of a normal distribution" },
+  { text = "An eigenvalue" },
+  { text = "A least-squares fit" },
+]
+
+[[lessons.quiz]]
+prompt = "Approximate Bayesian computation (ABC) is useful when what is intractable?"
+explanation = "ABC enables Bayesian inference when the likelihood cannot be evaluated."
+options = [
+  { text = "The likelihood function", correct = true },
+  { text = "The prior" },
+  { text = "Addition of numbers" },
+  { text = "The plotting library" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A system's equilibrium is stable when its Jacobian eigenvalues have what property?"
+explanation = "Negative real parts of all eigenvalues mean perturbations decay."
+options = [
+  { text = "All negative real parts", correct = true },
+  { text = "All positive real parts" },
+  { text = "They are all integers" },
+  { text = "They sum to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "The classic Lotka-Volterra predator-prey model exhibits what?"
+explanation = "Lotka-Volterra produces sustained cycles of prey and predator."
+options = [
+  { text = "Sustained population oscillations", correct = true },
+  { text = "Monotone decay to zero" },
+  { text = "A fixed constant for both species" },
+  { text = "Unbounded growth of predators" },
+]
+
+[[lessons.quiz]]
+prompt = "In the SIR model, an epidemic is prevented once the immune fraction exceeds which threshold?"
+explanation = "Herd immunity is reached at a fraction 1 - 1/R0."
+options = [
+  { text = "1 - 1/R0", correct = true },
+  { text = "1/R0" },
+  { text = "R0" },
+  { text = "0.5 always" },
+]
+
+[[lessons.quiz]]
+prompt = "The modern, unbiased way to estimate Km and Vmax from kinetic data is what?"
+explanation = "Direct nonlinear least squares avoids the bias of reciprocal plots."
+options = [
+  { text = "Nonlinear least-squares fitting of the Michaelis-Menten equation", correct = true },
+  { text = "A Lineweaver-Burk double-reciprocal plot" },
+  { text = "Reading values off by eye" },
+  { text = "Assuming Km = Vmax" },
+]
+
+[[lessons.quiz]]
+prompt = "In one-compartment PK, the area under the curve equals what?"
+explanation = "AUC = dose/CL for a single dose with first-order elimination."
+options = [
+  { text = "Dose / clearance", correct = true },
+  { text = "Dose times clearance" },
+  { text = "Clearance / dose" },
+  { text = "Half-life times dose" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method gives exact stochastic trajectories of a reaction network at low copy number?"
+explanation = "The Gillespie SSA simulates exact stochastic reaction trajectories."
+options = [
+  { text = "The Gillespie stochastic simulation algorithm", correct = true },
+  { text = "Linear regression" },
+  { text = "Gaussian elimination" },
+  { text = "The Fundamental Theorem of Calculus" },
+]

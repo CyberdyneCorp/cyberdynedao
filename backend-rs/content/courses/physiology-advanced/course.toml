@@ -1,0 +1,314 @@
+title = "Human Physiology — Advanced"
+description = "State-of-the-art and applied physiology: endocrine feedback and receptor enzyme kinetics, integrative glucose and energy regulation, the immune response, receptor pharmacology and dose–response, pharmacokinetics and clearance, and computational/AI methods such as physiome modelling and ML for physiological signals."
+level = "Advanced"
+
+[[lessons]]
+title = "Endocrine feedback and enzyme kinetics"
+type = "text"
+duration = "12 min"
+body = "00-endocrine-feedback-and-enzyme-kinetics.md"
+
+[[lessons]]
+title = "Quiz: Endocrine feedback and enzyme kinetics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the HPA axis, cortisol regulates its own secretion how?"
+explanation = "Cortisol suppresses both CRH and ACTH, closing the negative-feedback loop."
+options = [
+  { text = "By negative feedback onto the hypothalamus and pituitary", correct = true },
+  { text = "By positive feedback that keeps raising CRH" },
+  { text = "By having no effect upstream" },
+  { text = "By permanently destroying the pituitary" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Michaelis constant K_m represent?"
+explanation = "K_m is the substrate level at which v equals half of Vmax."
+options = [
+  { text = "The substrate concentration giving half-maximal reaction velocity", correct = true },
+  { text = "The maximum possible velocity" },
+  { text = "The total amount of enzyme" },
+  { text = "The concentration that fully inhibits the enzyme" },
+]
+
+[[lessons.quiz]]
+prompt = "A competitive inhibitor of an enzyme typically does what to apparent K_m?"
+explanation = "Competitive inhibitors increase the apparent K_m without changing Vmax."
+options = [
+  { text = "Raises it", correct = true },
+  { text = "Lowers it to zero" },
+  { text = "Has no effect on it" },
+  { text = "Makes velocity negative" },
+]
+
+[[lessons]]
+title = "Integrative glucose and energy regulation"
+type = "text"
+duration = "12 min"
+body = "02-integrative-glucose-and-energy-regulation.md"
+
+[[lessons]]
+title = "Quiz: Integrative glucose and energy regulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do pancreatic beta-cells initiate insulin secretion when glucose rises?"
+explanation = "ATP from glucose closes K_ATP channels, depolarising the cell and admitting Ca2+."
+options = [
+  { text = "Glucose metabolism raises ATP, closing K_ATP channels and allowing Ca2+ entry", correct = true },
+  { text = "Glucose directly binds DNA" },
+  { text = "Glucose opens voltage-gated Na+ channels in neurons" },
+  { text = "Glucose blocks all calcium entry" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is glucose-stimulated insulin secretion described by a Hill function with n>1?"
+explanation = "A Hill coefficient above 1 sharpens the threshold of the secretion curve."
+options = [
+  { text = "The response is cooperative, giving a sharp sigmoidal threshold", correct = true },
+  { text = "The response is perfectly linear" },
+  { text = "Insulin falls as glucose rises" },
+  { text = "There is no threshold at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Which best characterises type 2 diabetes?"
+explanation = "Type 2 diabetes pairs reduced insulin sensitivity with declining beta-cell output."
+options = [
+  { text = "Insulin resistance combined with beta-cell failure", correct = true },
+  { text = "Complete absence of insulin receptors from birth" },
+  { text = "Excessive sensitivity to insulin" },
+  { text = "A pure problem of red blood cells" },
+]
+
+[[lessons]]
+title = "The immune response"
+type = "text"
+duration = "11 min"
+body = "04-the-immune-response.md"
+
+[[lessons]]
+title = "Quiz: The immune response"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which feature distinguishes adaptive from innate immunity?"
+explanation = "Adaptive immunity is slower but specific and remembering, unlike innate defence."
+options = [
+  { text = "Specificity and immunological memory", correct = true },
+  { text = "It is faster and germline-encoded" },
+  { text = "It relies only on physical barriers" },
+  { text = "It cannot recognise any antigen" },
+]
+
+[[lessons.quiz]]
+prompt = "What do innate pattern-recognition receptors such as TLRs detect?"
+explanation = "TLRs recognise conserved pathogen-associated patterns to launch inflammation."
+options = [
+  { text = "Conserved microbial molecular motifs", correct = true },
+  { text = "Self DNA exclusively" },
+  { text = "Only the host's own proteins" },
+  { text = "Plasma glucose levels" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a secondary immune response faster and stronger than the first?"
+explanation = "Memory cells enable a rapid, larger, higher-affinity response on re-exposure."
+options = [
+  { text = "Memory B and T cells persist from the primary response", correct = true },
+  { text = "The pathogen becomes weaker over time" },
+  { text = "Antibodies are made without any cells" },
+  { text = "Innate immunity is permanently disabled" },
+]
+
+[[lessons]]
+title = "Receptor pharmacology and dose–response"
+type = "text"
+duration = "12 min"
+body = "06-receptor-pharmacology-and-dose-response.md"
+
+[[lessons]]
+title = "Quiz: Receptor pharmacology and dose–response"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does EC50 measure?"
+explanation = "EC50 indexes potency: the dose at which effect is half of maximal."
+options = [
+  { text = "The concentration producing half-maximal effect (potency)", correct = true },
+  { text = "The maximum effect a drug can produce" },
+  { text = "The lethal dose in all patients" },
+  { text = "The molecular weight of the drug" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a competitive antagonist alter the agonist dose-response curve?"
+explanation = "Competitive antagonism raises apparent EC50 but the maximum is still reachable."
+options = [
+  { text = "Shifts it rightward without lowering the maximum", correct = true },
+  { text = "Lowers the maximum without shifting it" },
+  { text = "Has no effect at all" },
+  { text = "Converts the agonist into a full agonist" },
+]
+
+[[lessons.quiz]]
+prompt = "A partial agonist differs from a full agonist in that it has lower what?"
+explanation = "A partial agonist produces a submaximal effect even when fully bound."
+options = [
+  { text = "Efficacy (maximal achievable effect)", correct = true },
+  { text = "Molecular weight only" },
+  { text = "Affinity, always" },
+  { text = "Number of atoms" },
+]
+
+[[lessons]]
+title = "Pharmacokinetics and clearance"
+type = "text"
+duration = "12 min"
+body = "08-pharmacokinetics-and-clearance.md"
+
+[[lessons]]
+title = "Quiz: Pharmacokinetics and clearance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "After an IV bolus, a one-compartment drug's plasma concentration falls how?"
+explanation = "First-order elimination gives C(t) = C0 * exp(-ke*t)."
+options = [
+  { text = "Exponentially, by first-order kinetics", correct = true },
+  { text = "Linearly to zero immediately" },
+  { text = "It rises indefinitely" },
+  { text = "It stays perfectly constant" },
+]
+
+[[lessons.quiz]]
+prompt = "Which parameter sets the maintenance dose rate at a target steady-state level?"
+explanation = "Maintenance dose rate equals clearance times the target steady-state concentration."
+options = [
+  { text = "Clearance (Dose rate = CL x Css)", correct = true },
+  { text = "Volume of distribution alone" },
+  { text = "Half-life alone" },
+  { text = "Heart rate" },
+]
+
+[[lessons.quiz]]
+prompt = "About how many half-lives are needed to reach steady state on repeated dosing?"
+explanation = "Plasma levels plateau after about 4-5 half-lives of repeated dosing."
+options = [
+  { text = "Roughly 4 to 5", correct = true },
+  { text = "Exactly 1" },
+  { text = "More than 50" },
+  { text = "Steady state is never reached" },
+]
+
+[[lessons]]
+title = "Computational and AI methods in physiology"
+type = "text"
+duration = "12 min"
+body = "10-computational-and-ai-methods-in-physiology.md"
+
+[[lessons]]
+title = "Quiz: Computational and AI methods in physiology"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a PBPK model represent?"
+explanation = "PBPK chains organ compartments with blood flows to predict pharmacokinetics."
+options = [
+  { text = "Physiologically based compartments linked by organ blood flows to predict drug exposure", correct = true },
+  { text = "A purely random number generator" },
+  { text = "A static anatomical drawing only" },
+  { text = "A model with no physiological basis" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a physiological 'digital twin'?"
+explanation = "A digital twin calibrates a mechanistic model to one patient for prediction."
+options = [
+  { text = "A mechanistic model personalised to an individual patient's data", correct = true },
+  { text = "An identical sibling of the patient" },
+  { text = "A backup copy of an ECG file" },
+  { text = "A purely cosmetic 3D avatar" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a documented clinical use of machine learning on physiological signals?"
+explanation = "Deep networks read ECGs to detect arrhythmias and estimate ejection fraction."
+options = [
+  { text = "Detecting arrhythmias and estimating ejection fraction from the ECG", correct = true },
+  { text = "Replacing the need for any validation" },
+  { text = "Eliminating uncertainty entirely" },
+  { text = "Proving cells are not made of molecules" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The HPA axis is an example of which control architecture?"
+explanation = "CRH -> ACTH -> cortisol, with cortisol suppressing the upstream steps."
+options = [
+  { text = "A hierarchical negative-feedback axis", correct = true },
+  { text = "Pure positive feedback" },
+  { text = "An open loop with no feedback" },
+  { text = "A purely mechanical lever" },
+]
+
+[[lessons.quiz]]
+prompt = "In Michaelis-Menten kinetics, Vmax is reached when what is true?"
+explanation = "At saturating substrate, velocity approaches Vmax."
+options = [
+  { text = "The enzyme is saturated with substrate", correct = true },
+  { text = "Substrate concentration is zero" },
+  { text = "The inhibitor concentration is maximal" },
+  { text = "Temperature is absolute zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Cooperative, sigmoidal physiological responses are well described by which function?"
+explanation = "The Hill equation with n>1 captures cooperative sigmoidal behaviour."
+options = [
+  { text = "The Hill equation", correct = true },
+  { text = "Poiseuille's law" },
+  { text = "The Nernst equation" },
+  { text = "Ohm's law" },
+]
+
+[[lessons.quiz]]
+prompt = "Immunological memory is the physiological basis of what intervention?"
+explanation = "Memory cells let vaccines prime a fast, strong response on later exposure."
+options = [
+  { text = "Vaccination", correct = true },
+  { text = "Dialysis" },
+  { text = "Defibrillation" },
+  { text = "Blood typing" },
+]
+
+[[lessons.quiz]]
+prompt = "A drug's half-life relates to its elimination rate constant by which formula?"
+explanation = "For first-order elimination, t_half equals ln 2 divided by ke."
+options = [
+  { text = "t_half = ln 2 / ke", correct = true },
+  { text = "t_half = ke / ln 2" },
+  { text = "t_half = ke squared" },
+  { text = "t_half = 1 - ke" },
+]
+
+[[lessons.quiz]]
+prompt = "Which describes a physics-informed neural network in physiology?"
+explanation = "Physics-informed neural networks combine governing equations with learned components."
+options = [
+  { text = "A model blending mechanistic equations with data-driven learning", correct = true },
+  { text = "A network that ignores all physical laws" },
+  { text = "A purely analog electronic circuit" },
+  { text = "A spreadsheet with no model" },
+]

@@ -1,0 +1,314 @@
+title = "Analog Communications — Advanced"
+description = "Noise performance and the bridge to digital: SNR and threshold in AM, the FM noise advantage and capture effect, pre-emphasis/de-emphasis, then sampling, PAM, PCM and quantization, and finally multiplexing (FDM/TDM) in a full system case study. Interactive SNR and quantization plots with receiver block diagrams."
+level = "Advanced"
+
+[[lessons]]
+title = "Noise in AM systems"
+type = "text"
+duration = "11 min"
+body = "00-noise-in-am-systems.md"
+
+[[lessons]]
+title = "Quiz: Noise in AM systems"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the detection gain of DSB-SC with coherent detection?"
+explanation = "DSB-SC with coherent detection has detection gain 1 — the same output SNR as sending baseband."
+options = [
+  { text = "About 3 (a 3x improvement)" },
+  { text = "1 (it neither helps nor hurts versus baseband)", correct = true },
+  { text = "Zero" },
+  { text = "It grows with the square of bandwidth" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the threshold effect in an envelope-detected AM receiver?"
+explanation = "Once noise is comparable to the carrier, the envelope detector's output collapses abruptly — the threshold effect."
+options = [
+  { text = "The output SNR rises faster than linearly at all levels" },
+  { text = "Below a certain input SNR the recovered signal collapses abruptly rather than degrading gracefully", correct = true },
+  { text = "The carrier disappears above a certain power" },
+  { text = "The bandwidth doubles at low SNR" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is envelope-detected AM a few dB worse than coherent DSB-SC?"
+explanation = "AM wastes power in the carrier and has a threshold effect, making it worse than coherent DSB-SC."
+options = [
+  { text = "Because it occupies less bandwidth" },
+  { text = "Because power is wasted in the carrier and it suffers a threshold effect", correct = true },
+  { text = "Because it has no sidebands" },
+  { text = "Because it uses a PLL" },
+]
+
+[[lessons]]
+title = "Noise in FM systems & the FM advantage"
+type = "text"
+duration = "12 min"
+body = "02-noise-in-fm-systems-the-fm-advantage.md"
+
+[[lessons]]
+title = "Quiz: Noise in FM systems & the FM advantage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does FM output SNR scale with the modulation index β (above threshold)?"
+explanation = "Above threshold the FM output SNR grows roughly as β², so more bandwidth buys a quadratic SNR gain."
+options = [
+  { text = "Linearly with β" },
+  { text = "With the square of β (∝ β²)", correct = true },
+  { text = "Inversely with β" },
+  { text = "It is independent of β" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the capture effect in FM?"
+explanation = "The capture effect means an FM receiver demodulates the stronger signal and suppresses the weaker one."
+options = [
+  { text = "The receiver locks onto the noise floor" },
+  { text = "When two FM signals share a channel, the stronger is demodulated and the weaker is suppressed", correct = true },
+  { text = "The carrier captures all the message power" },
+  { text = "The IF captures the image frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the fundamental trade FM makes that AM cannot?"
+explanation = "FM spends extra bandwidth (larger β) to gain output SNR — a trade AM cannot make."
+options = [
+  { text = "It trades carrier power for sidebands" },
+  { text = "It trades bandwidth for SNR", correct = true },
+  { text = "It trades amplitude for phase with no benefit" },
+  { text = "It trades sampling rate for bit depth" },
+]
+
+[[lessons]]
+title = "Pre-emphasis & de-emphasis"
+type = "text"
+duration = "10 min"
+body = "04-pre-emphasis-de-emphasis.md"
+
+[[lessons]]
+title = "Quiz: Pre-emphasis & de-emphasis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does FM need pre-emphasis and de-emphasis?"
+explanation = "After the discriminator the noise PSD rises with frequency (parabolic), so the highs need protection."
+options = [
+  { text = "Because the carrier is too weak" },
+  { text = "Because FM noise power density rises with frequency, hurting high-frequency SNR", correct = true },
+  { text = "Because the message has no low frequencies" },
+  { text = "To increase the modulation index" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the de-emphasis filter at the receiver do?"
+explanation = "De-emphasis is the inverse of pre-emphasis; it flattens the message and attenuates the un-boosted high-frequency noise."
+options = [
+  { text = "It boosts the high frequencies further" },
+  { text = "It is the inverse low-pass of pre-emphasis, cutting the highs and the high-frequency noise", correct = true },
+  { text = "It re-inserts the carrier" },
+  { text = "It samples the signal" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the net effect of the matched pre-/de-emphasis pair on the message?"
+explanation = "The two filters are reciprocals, so the message is unchanged (flat) while channel noise meets only the de-emphasis cut."
+options = [
+  { text = "The message high frequencies are permanently boosted" },
+  { text = "The message response is flat, but high-frequency noise is reduced", correct = true },
+  { text = "The message is converted to digital" },
+  { text = "The bandwidth is halved" },
+]
+
+[[lessons]]
+title = "Sampling & pulse-amplitude modulation"
+type = "text"
+duration = "11 min"
+body = "06-sampling-pulse-amplitude-modulation.md"
+
+[[lessons]]
+title = "Quiz: Sampling & pulse-amplitude modulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Nyquist sampling theorem require?"
+explanation = "A signal of bandwidth B can be reconstructed exactly if sampled at fs ≥ 2B."
+options = [
+  { text = "fs ≥ B" },
+  { text = "fs ≥ 2B (at least twice the bandwidth)", correct = true },
+  { text = "fs ≥ fc" },
+  { text = "fs equal to the carrier frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "What is aliasing?"
+explanation = "Sampling too slowly makes high frequencies masquerade as low ones — aliasing — which is irreversible."
+options = [
+  { text = "Noise added by the quantizer" },
+  { text = "High frequencies masquerading as low ones when the sampling rate is too low", correct = true },
+  { text = "The carrier appearing at the image frequency" },
+  { text = "Loss of the DC component" },
+]
+
+[[lessons.quiz]]
+prompt = "What is pulse-amplitude modulation (PAM)?"
+explanation = "PAM is a pulse train with heights equal to the samples — discrete in time but still continuous in amplitude."
+options = [
+  { text = "A fully digital bit stream" },
+  { text = "A pulse train whose heights equal the sample values: discrete in time, still analog in amplitude", correct = true },
+  { text = "Modulation of the carrier phase" },
+  { text = "A method to remove aliasing" },
+]
+
+[[lessons]]
+title = "PCM & the analog-to-digital bridge"
+type = "text"
+duration = "11 min"
+body = "08-pcm-the-analog-to-digital-bridge.md"
+
+[[lessons]]
+title = "Quiz: PCM & the analog-to-digital bridge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What step does PCM add beyond PAM to complete A/D conversion?"
+explanation = "PCM quantizes each PAM sample to 2^n levels and encodes it as n bits, finishing analog-to-digital conversion."
+options = [
+  { text = "It re-modulates onto a carrier" },
+  { text = "It quantizes each sample to one of 2^n levels and encodes it as an n-bit codeword", correct = true },
+  { text = "It applies pre-emphasis" },
+  { text = "It removes the sidebands" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the '6 dB per bit' rule express?"
+explanation = "SNRq ≈ 6.02·n + 1.76 dB, so each added bit roughly doubles the levels and adds about 6 dB."
+options = [
+  { text = "Each extra bit halves the bandwidth" },
+  { text = "Each extra bit adds about 6 dB to the signal-to-quantization-noise ratio", correct = true },
+  { text = "Each extra bit adds 6 dB of carrier power" },
+  { text = "Six bits are needed per sample" },
+]
+
+[[lessons.quiz]]
+prompt = "What is quantization noise?"
+explanation = "Quantization noise is the rounding error to the nearest level, bounded by half a step."
+options = [
+  { text = "Noise from the channel only" },
+  { text = "The unavoidable error from rounding each sample to the nearest discrete level", correct = true },
+  { text = "The same as aliasing" },
+  { text = "Noise added by pre-emphasis" },
+]
+
+[[lessons]]
+title = "Multiplexing (FDM/TDM) & a system case study"
+type = "text"
+duration = "12 min"
+body = "10-multiplexing-fdm-tdm-a-system-case-study.md"
+
+[[lessons]]
+title = "Quiz: Multiplexing (FDM/TDM) & a system case study"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does frequency-division multiplexing (FDM) share a channel?"
+explanation = "FDM gives each signal its own frequency slice (each modulates a different carrier)."
+options = [
+  { text = "By giving each signal its own time slot" },
+  { text = "By giving each signal its own slice of the spectrum", correct = true },
+  { text = "By quantizing each signal to fewer bits" },
+  { text = "By using a single carrier for all signals" },
+]
+
+[[lessons.quiz]]
+prompt = "How does time-division multiplexing (TDM) share a channel?"
+explanation = "TDM interleaves samples in time, giving each signal its own time slot in one fast stream."
+options = [
+  { text = "By giving each signal its own frequency band" },
+  { text = "By interleaving the signals' samples in time, each in its own time slot", correct = true },
+  { text = "By varying the carrier amplitude" },
+  { text = "By using the image frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "In the FM-stereo case study, how is the L−R difference signal carried?"
+explanation = "FM stereo puts L−R on a DSB-SC 38 kHz subcarrier above the mono audio, with a 19 kHz pilot marking the reference."
+options = [
+  { text = "As the mono baseband at audio frequencies" },
+  { text = "DSB-SC-modulated onto a 38 kHz subcarrier (with a 19 kHz pilot reference)", correct = true },
+  { text = "On the 10.7 MHz IF directly" },
+  { text = "As a separate PCM bit stream" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which statement about AM noise performance is correct?"
+explanation = "Coherent DSB-SC has detection gain 1; envelope-detected AM is a few dB worse and adds a threshold effect."
+options = [
+  { text = "AM with envelope detection is always better than baseband" },
+  { text = "Coherent DSB-SC matches baseband (gain 1); envelope AM is worse and has a threshold effect", correct = true },
+  { text = "AM output SNR grows with the square of bandwidth" },
+  { text = "AM has no threshold effect" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does FM outperform AM in noise above threshold?"
+explanation = "FM trades bandwidth for SNR: output SNR rises as β², the advantage AM cannot achieve (FM still has its own threshold)."
+options = [
+  { text = "Because FM uses less bandwidth" },
+  { text = "Because output SNR scales with β², so spending bandwidth buys a quadratic SNR gain", correct = true },
+  { text = "Because FM removes the carrier" },
+  { text = "Because FM is immune to all thresholds" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the pre-/de-emphasis pair improve FM without altering the message?"
+explanation = "The reciprocal filters leave the message flat but the de-emphasis low-pass attenuates the high-frequency noise."
+options = [
+  { text = "It boosts the message highs permanently" },
+  { text = "Pre-emphasis boosts highs at TX, de-emphasis (the inverse) flattens the message and cuts un-boosted high-frequency noise", correct = true },
+  { text = "It quantizes the message to bits" },
+  { text = "It doubles the sampling rate" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Nyquist theorem guarantee, and what corruption occurs if it is violated?"
+explanation = "Nyquist guarantees exact reconstruction at fs ≥ 2B; too-slow sampling causes irreversible aliasing."
+options = [
+  { text = "It guarantees zero quantization noise; violation causes clipping" },
+  { text = "Exact reconstruction when fs ≥ 2B; sampling too slowly causes aliasing", correct = true },
+  { text = "It guarantees image rejection; violation causes capture" },
+  { text = "It guarantees a flat message; violation causes de-emphasis" },
+]
+
+[[lessons.quiz]]
+prompt = "By the '6 dB per bit' rule, why was PCM the decisive step into the digital era?"
+explanation = "PCM gains about 6 dB per bit and, being bits, can be regenerated perfectly at repeaters — the decisive digital advantage."
+options = [
+  { text = "It uses less bandwidth than analog" },
+  { text = "Each bit adds about 6 dB of fidelity, and a bit stream can be regenerated perfectly at each repeater", correct = true },
+  { text = "It removes the need for sampling" },
+  { text = "It eliminates quantization noise entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "Which chain of techniques does the FM-stereo case study combine?"
+explanation = "FM stereo stacks FDM (mono/pilot/subcarrier), DSB-SC, pre-emphasis, FM, superhet + PLL, and de-emphasis."
+options = [
+  { text = "Only FM and sampling" },
+  { text = "FDM, DSB-SC, pre-emphasis, FM, superheterodyne reception, PLL detection and de-emphasis", correct = true },
+  { text = "Only PCM and TDM" },
+  { text = "Only SSB and VSB" },
+]

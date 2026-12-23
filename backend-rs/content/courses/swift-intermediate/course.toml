@@ -1,0 +1,181 @@
+title = "Swift — Intermediate"
+description = "Level up Swift: value vs reference types, protocol-oriented programming with extensions, and modern async/await concurrency."
+level = "Intermediate"
+
+[[lessons]]
+title = "Structs vs classes"
+type = "text"
+duration = "9 min"
+body = "00-structs-vs-classes.md"
+
+[[lessons]]
+title = "Quiz: Structs vs classes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the semantics of a struct in Swift?"
+explanation = "A struct has value semantics, meaning it is copied rather than shared."
+options = [
+  { text = "Reference semantics, so instances are shared" },
+  { text = "Value semantics, so instances are copied", correct = true },
+  { text = "Identity semantics compared with ===" },
+  { text = "Inheritance semantics like a base class" },
+]
+
+[[lessons.quiz]]
+prompt = "After var b = a copies a Point struct, what happens to a.x when b.x is set to 99?"
+explanation = "Because the struct is copied, mutating b leaves a unchanged."
+options = [
+  { text = "a.x stays at its original value 1", correct = true },
+  { text = "a.x also becomes 99 because they are shared" },
+  { text = "a.x becomes nil" },
+  { text = "The assignment is a compile error" },
+]
+
+[[lessons.quiz]]
+prompt = "What keyword must mark a method that changes a struct's own properties?"
+explanation = "A method that mutates a struct's own properties must be marked mutating."
+options = [
+  { text = "override" },
+  { text = "static" },
+  { text = "mutating", correct = true },
+  { text = "shared" },
+]
+
+[[lessons]]
+title = "Protocols & extensions"
+type = "text"
+duration = "9 min"
+body = "02-protocols-extensions.md"
+
+[[lessons]]
+title = "Quiz: Protocols & extensions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a protocol in Swift described as?"
+explanation = "A protocol is a contract of requirements a type can adopt, similar to an interface."
+options = [
+  { text = "A concrete class you must subclass" },
+  { text = "A contract of requirements a type can adopt, like an interface", correct = true },
+  { text = "A way to copy value types" },
+  { text = "A keyword that starts asynchronous work" },
+]
+
+[[lessons.quiz]]
+prompt = "What can extensions do in Swift according to the lesson?"
+explanation = "Extensions add behaviour to existing types, even ones you do not own, and can give protocols default implementations."
+options = [
+  { text = "Add behaviour to existing types, even ones you do not own", correct = true },
+  { text = "Only add stored properties to classes" },
+  { text = "Replace a type's existing methods at runtime" },
+  { text = "Force a type to inherit from a base class" },
+]
+
+[[lessons.quiz]]
+prompt = "Which style does the lesson call idiomatic Swift, preferred over deep class hierarchies?"
+explanation = "Composing with protocols plus extensions is idiomatic Swift, preferred over deep class hierarchies."
+options = [
+  { text = "Composing with protocols and extensions", correct = true },
+  { text = "Subclassing a common base class for every type" },
+  { text = "Using global mutable state" },
+  { text = "Avoiding protocols entirely" },
+]
+
+[[lessons]]
+title = "Concurrency: async/await"
+type = "text"
+duration = "9 min"
+body = "04-concurrency-async-await.md"
+
+[[lessons]]
+title = "Quiz: Concurrency: async/await"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does await do in Swift concurrency?"
+explanation = "await suspends until the result is ready while freeing the thread in the meantime."
+options = [
+  { text = "It blocks the thread until the result is ready" },
+  { text = "It suspends until the result is ready, freeing the thread meanwhile", correct = true },
+  { text = "It starts a new operating system process" },
+  { text = "It cancels the current asynchronous work" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you start asynchronous work from synchronous code?"
+explanation = "Task { } starts asynchronous work from synchronous code."
+options = [
+  { text = "With a Task { } block", correct = true },
+  { text = "With the mutating keyword" },
+  { text = "With an extension on Int" },
+  { text = "With the === identity operator" },
+]
+
+[[lessons.quiz]]
+prompt = "What does async let let you do?"
+explanation = "async let runs independent work in parallel so both tasks run concurrently."
+options = [
+  { text = "Run independent work in parallel concurrently", correct = true },
+  { text = "Declare a constant that cannot change" },
+  { text = "Mark a struct method as mutating" },
+  { text = "Define a protocol requirement" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "Which Swift construct does the course say Swift favours for predictable, no shared-mutable-state code?"
+explanation = "Swift favours structs because they are predictable and avoid shared-mutable-state bugs."
+options = [
+  { text = "Classes" },
+  { text = "Structs", correct = true },
+  { text = "Actors" },
+  { text = "Protocols" },
+]
+
+[[lessons.quiz]]
+prompt = "When should you reach for a class instead of a struct?"
+explanation = "You reach for a class when you need shared identity or inheritance."
+options = [
+  { text = "When you need shared identity or inheritance", correct = true },
+  { text = "Whenever you want value copying" },
+  { text = "Only for asynchronous code" },
+  { text = "Never, classes are not allowed in Swift" },
+]
+
+[[lessons.quiz]]
+prompt = "What can give protocols default implementations that are free for every conformer?"
+explanation = "Extensions can give protocols default implementations available to every conformer."
+options = [
+  { text = "Extensions", correct = true },
+  { text = "The mutating keyword" },
+  { text = "Task blocks" },
+  { text = "The === operator" },
+]
+
+[[lessons.quiz]]
+prompt = "What protects shared mutable state from data races in Swift concurrency?"
+explanation = "Actors protect shared mutable state from data races."
+options = [
+  { text = "Structs" },
+  { text = "Actors", correct = true },
+  { text = "Protocols" },
+  { text = "Extensions" },
+]
+
+[[lessons.quiz]]
+prompt = "In the example, what does try await (a, b) with async let a and async let b achieve?"
+explanation = "Using async let, both fetches run concurrently and try await collects their combined result."
+options = [
+  { text = "It runs fetchA and fetchB sequentially one after another" },
+  { text = "It runs both fetches concurrently and awaits their combined result", correct = true },
+  { text = "It cancels both fetches" },
+  { text = "It converts the values to structs" },
+]

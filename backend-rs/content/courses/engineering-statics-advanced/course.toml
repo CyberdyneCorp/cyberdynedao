@@ -1,0 +1,273 @@
+title = "Engineering Statics — Advanced"
+description = "Applied and state-of-the-art statics: dry friction and its engineering applications, centroids and centers of mass, distributed loads and hydrostatic pressure, the second moment of area with the parallel-axis theorem and Mohr's circle, and a computational closing chapter on matrix structural analysis and design optimization of trusses."
+level = "Advanced"
+
+[[lessons]]
+title = "Dry friction & its applications"
+type = "text"
+duration = "12 min"
+body = "00-dry-friction-its-applications.md"
+
+[[lessons]]
+title = "Quiz: Dry friction & its applications"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The maximum static friction force is:"
+explanation = "F_max = mu_s N caps the static friction available."
+options = [
+  { text = "mu_s times the normal force N", correct = true },
+  { text = "mu_s times the applied force" },
+  { text = "equal to the weight always" },
+  { text = "independent of the normal force" },
+]
+
+[[lessons.quiz]]
+prompt = "The angle of repose for a block on an incline equals:"
+explanation = "The block slides when tan(theta) reaches mu_s."
+options = [
+  { text = "arctan(mu_s)", correct = true },
+  { text = "arcsin(mu_s)" },
+  { text = "mu_s in radians" },
+  { text = "90 degrees minus mu_s" },
+]
+
+[[lessons.quiz]]
+prompt = "The capstan equation T2 = T1 exp(mu beta) shows the tension ratio grows:"
+explanation = "Belt friction amplifies the holding force exponentially with beta."
+options = [
+  { text = "exponentially with wrap angle", correct = true },
+  { text = "linearly with wrap angle" },
+  { text = "inversely with wrap angle" },
+  { text = "independently of wrap angle" },
+]
+
+[[lessons]]
+title = "Centroids & centers of mass"
+type = "text"
+duration = "11 min"
+body = "02-centroids-centers-of-mass.md"
+
+[[lessons]]
+title = "Quiz: Centroids & centers of mass"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In composite-area centroid calculations, a hole is treated as:"
+explanation = "Holes subtract: they enter the sums with negative area."
+options = [
+  { text = "a negative area", correct = true },
+  { text = "a zero area" },
+  { text = "a positive area" },
+  { text = "ignored entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "The centroid x-coordinate of a composite area is:"
+explanation = "It is the area-weighted average of the part centroids."
+options = [
+  { text = "sum(A_i x_i) / sum(A_i)", correct = true },
+  { text = "sum(A_i) / sum(x_i)" },
+  { text = "average of the x_i" },
+  { text = "sum(x_i) / number of parts" },
+]
+
+[[lessons.quiz]]
+prompt = "The centroid of a right triangle lies at what fraction of the base from the vertical edge?"
+explanation = "A triangle's centroid sits at b/3 from the base edge."
+options = [
+  { text = "one third (b/3)", correct = true },
+  { text = "one half (b/2)" },
+  { text = "two thirds (2b/3)" },
+  { text = "one quarter (b/4)" },
+]
+
+[[lessons]]
+title = "Distributed loads & hydrostatic pressure"
+type = "text"
+duration = "12 min"
+body = "04-distributed-loads-hydrostatic-pressure.md"
+
+[[lessons]]
+title = "Quiz: Distributed loads & hydrostatic pressure"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The resultant of a distributed load equals:"
+explanation = "R = integral of w(x) dx is the area under w(x)."
+options = [
+  { text = "the area under the load curve", correct = true },
+  { text = "the peak load intensity" },
+  { text = "the load times the centroid distance" },
+  { text = "half the load length" },
+]
+
+[[lessons.quiz]]
+prompt = "Hydrostatic pressure on a wall varies with depth as:"
+explanation = "Pressure increases linearly with depth h."
+options = [
+  { text = "p = rho g h (linear in depth)", correct = true },
+  { text = "constant with depth" },
+  { text = "proportional to depth squared" },
+  { text = "inversely with depth" },
+]
+
+[[lessons.quiz]]
+prompt = "The resultant of a triangular hydrostatic load on a wall of depth H acts at:"
+explanation = "The centroid of the triangular pressure prism is at 2H/3."
+options = [
+  { text = "2H/3 below the surface", correct = true },
+  { text = "H/2 below the surface" },
+  { text = "H/3 below the surface" },
+  { text = "at the surface" },
+]
+
+[[lessons]]
+title = "Second moment of area & the parallel-axis theorem"
+type = "text"
+duration = "13 min"
+body = "06-second-moment-of-area-the-parallel-axis-theorem.md"
+
+[[lessons]]
+title = "Quiz: Second moment of area & the parallel-axis theorem"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The second moment of area of a rectangle about its centroid is:"
+explanation = "I = b h^3 / 12 about the centroidal axis."
+options = [
+  { text = "b h^3 / 12", correct = true },
+  { text = "b h / 12" },
+  { text = "b h^2 / 6" },
+  { text = "b^3 h / 3" },
+]
+
+[[lessons.quiz]]
+prompt = "The parallel-axis theorem states I about a parallel axis is:"
+explanation = "Shift adds A d^2, the area times the distance squared."
+options = [
+  { text = "I_centroid + A d^2", correct = true },
+  { text = "I_centroid - A d^2" },
+  { text = "I_centroid + A d" },
+  { text = "I_centroid * d^2" },
+]
+
+[[lessons.quiz]]
+prompt = "Doubling a beam's depth increases its bending stiffness (I) by a factor of:"
+explanation = "I scales with h^3, so 2^3 = 8."
+options = [
+  { text = "eight", correct = true },
+  { text = "two" },
+  { text = "four" },
+  { text = "sixteen" },
+]
+
+[[lessons]]
+title = "Computational statics: matrix methods & optimization"
+type = "text"
+duration = "14 min"
+body = "08-computational-statics-matrix-methods-optimization.md"
+
+[[lessons]]
+title = "Quiz: Computational statics: matrix methods & optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The direct stiffness method solves a structure from:"
+explanation = "Global stiffness times displacement equals load: K u = f."
+options = [
+  { text = "K u = f", correct = true },
+  { text = "u = K f" },
+  { text = "f = K + u" },
+  { text = "K = u f" },
+]
+
+[[lessons.quiz]]
+prompt = "A single truss bar contributes an element stiffness matrix of size:"
+explanation = "Two planar DOF at each of two nodes gives a 4x4 matrix."
+options = [
+  { text = "4 by 4 (2 DOF per node)", correct = true },
+  { text = "2 by 2" },
+  { text = "6 by 6" },
+  { text = "3 by 3" },
+]
+
+[[lessons.quiz]]
+prompt = "A typical truss mass-minimization is constrained by:"
+explanation = "Optimizers minimize mass subject to allowable stress/displacement."
+options = [
+  { text = "stress and displacement limits", correct = true },
+  { text = "the number of iterations" },
+  { text = "the color of the members" },
+  { text = "nothing - it is unconstrained" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Kinetic friction compares to static friction as:"
+explanation = "Once sliding starts, kinetic friction is lower than the static limit."
+options = [
+  { text = "mu_k is usually less than mu_s", correct = true },
+  { text = "mu_k is always greater than mu_s" },
+  { text = "they are always equal" },
+  { text = "mu_k is zero" },
+]
+
+[[lessons.quiz]]
+prompt = "The first moment of area is used to locate the:"
+explanation = "Centroid = first moment divided by total area."
+options = [
+  { text = "centroid", correct = true },
+  { text = "second moment of area" },
+  { text = "shear center" },
+  { text = "modulus of elasticity" },
+]
+
+[[lessons.quiz]]
+prompt = "A uniform distributed load w0 over length L has a resultant of:"
+explanation = "Area of the rectangle is w0 L, acting at its center."
+options = [
+  { text = "w0 L at midspan", correct = true },
+  { text = "w0 L / 2 at midspan" },
+  { text = "w0 L at one third" },
+  { text = "w0 at the centroid" },
+]
+
+[[lessons.quiz]]
+prompt = "The product of inertia and axis rotation lead to the concept of:"
+explanation = "Rotating axes to zero I_xy gives the principal axes (Mohr's circle)."
+options = [
+  { text = "principal axes and Mohr's circle", correct = true },
+  { text = "the centroid" },
+  { text = "the angle of repose" },
+  { text = "the capstan equation" },
+]
+
+[[lessons.quiz]]
+prompt = "After solving K u = f, member forces are recovered from:"
+explanation = "Element forces follow from the computed nodal displacements."
+options = [
+  { text = "the element displacements and element stiffness", correct = true },
+  { text = "the global load vector alone" },
+  { text = "the support reactions only" },
+  { text = "the number of DOFs" },
+]
+
+[[lessons.quiz]]
+prompt = "Gradient-based structural optimization typically shows convergence that is:"
+explanation = "Well-behaved optimizers reduce the objective geometrically per iteration."
+options = [
+  { text = "geometric (roughly exponential decay of the objective)", correct = true },
+  { text = "linear growth" },
+  { text = "oscillating without settling" },
+  { text = "instantaneous in one step" },
+]

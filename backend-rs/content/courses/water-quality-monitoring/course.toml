@@ -1,0 +1,467 @@
+title = "Water Quality & Environmental Monitoring"
+description = "Measuring the state of the environment: water quality parameters (physical, chemical, nutrient, microbiological), the indices and standards used to judge them, sampling design and sample preservation, analytical methods and QA/QC, and biomonitoring - with worked formulas, real standards (CONAMA, WHO, EPA, ISO) and a diagram in every lesson."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the core idea of environmental monitoring?"
+explanation = "You cannot manage what you do not measure; monitoring produces the defensible numbers that decisions rely on."
+options = [
+  { text = "Treating water before you measure it" },
+  { text = "Measuring the state of a water body - what is in it, how much, and how reliably - so decisions rest on data", correct = true },
+  { text = "Guessing water quality from its appearance alone" },
+  { text = "Replacing laboratories with opinion" },
+]
+
+[[lessons.quiz]]
+prompt = "How is each lesson structured in this course?"
+explanation = "Explanation + worked example + diagram + checkpoint quiz, closing with a comprehensive final quiz."
+options = [
+  { text = "Only long theory, no examples" },
+  { text = "A direct explanation, a worked formula or calculation, and a diagram, followed by a short quiz", correct = true },
+  { text = "Just a quiz with no teaching" },
+  { text = "Video only, no text" },
+]
+
+[[lessons]]
+title = "Physical parameters - turbidity, temperature, solids"
+type = "text"
+duration = "10 min"
+body = "02-physical-parameters-turbidity-temperature-solids.md"
+
+[[lessons]]
+title = "Quiz: Physical parameters - turbidity, temperature, solids"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does turbidity measure and in what unit?"
+explanation = "Turbidity is nephelometric cloudiness in NTU; high turbidity shelters pathogens from disinfection."
+options = [
+  { text = "Dissolved oxygen, in mg/L" },
+  { text = "Cloudiness from suspended particles scattering light, in NTU", correct = true },
+  { text = "Temperature, in degrees Celsius" },
+  { text = "Acidity, in pH units" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does temperature matter so much to water quality?"
+explanation = "Temperature sets DO saturation (warmer = less oxygen) and drives reaction and metabolic rates."
+options = [
+  { text = "It changes the water color permanently" },
+  { text = "Warmer water holds less dissolved oxygen and speeds up reactions and biological demand", correct = true },
+  { text = "It has no measurable effect" },
+  { text = "It only matters for drinking taste" },
+]
+
+[[lessons.quiz]]
+prompt = "A 200 mL sample gives a clean filter of 1000.0 mg and a dried filter-plus-residue of 1008.0 mg. What is the TSS?"
+explanation = "TSS = (1008.0 - 1000.0) * 1000 / 200 = 8 * 1000 / 200 = 40 mg/L."
+options = [
+  { text = "8 mg/L" },
+  { text = "40 mg/L", correct = true },
+  { text = "400 mg/L" },
+  { text = "80 mg/L" },
+]
+
+[[lessons]]
+title = "Chemical parameters - dissolved oxygen, BOD, COD"
+type = "text"
+duration = "11 min"
+body = "04-chemical-parameters-dissolved-oxygen-bod-cod.md"
+
+[[lessons]]
+title = "Quiz: Chemical parameters - dissolved oxygen, BOD, COD"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does BOD measure that COD does not?"
+explanation = "BOD is the biodegradable demand (microbes over 5 days); COD burns everything oxidizable chemically, so COD >= BOD."
+options = [
+  { text = "All oxidizable matter, biodegradable or not" },
+  { text = "Only the biodegradable organic matter, via microbial oxygen consumption", correct = true },
+  { text = "The dissolved oxygen at saturation" },
+  { text = "The turbidity of the sample" },
+]
+
+[[lessons.quiz]]
+prompt = "A BOD5 test reads DO 9.0 mg/L initially and 4.0 mg/L after 5 days, with a dilution factor of 20. What is the BOD5?"
+explanation = "BOD5 = (9.0 - 4.0) * 20 = 5 * 20 = 100 mg/L."
+options = [
+  { text = "5 mg/L" },
+  { text = "100 mg/L", correct = true },
+  { text = "13 mg/L" },
+  { text = "0.25 mg/L" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Streeter-Phelps oxygen-sag curve describe?"
+explanation = "Deoxygenation from BOD versus reaeration from the atmosphere traces the classic downstream sag and recovery."
+options = [
+  { text = "The rise of turbidity after rain" },
+  { text = "Dissolved oxygen dropping below a discharge as BOD is exerted, then recovering as reaeration outpaces demand", correct = true },
+  { text = "The daily temperature cycle of a lake" },
+  { text = "The pH change during titration" },
+]
+
+[[lessons]]
+title = "Nutrients and eutrophication indicators"
+type = "text"
+duration = "10 min"
+body = "06-nutrients-and-eutrophication-indicators.md"
+
+[[lessons]]
+title = "Quiz: Nutrients and eutrophication indicators"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is eutrophication?"
+explanation = "Excess nitrogen and phosphorus feed blooms; the die-off consumes oxygen, causing hypoxia and fish kills."
+options = [
+  { text = "The natural cooling of a deep lake" },
+  { text = "Nutrient over-enrichment driving algal blooms whose decay depletes oxygen and harms aquatic life", correct = true },
+  { text = "The removal of all nitrogen from water" },
+  { text = "An increase in water clarity" },
+]
+
+[[lessons.quiz]]
+prompt = "Which nutrient is usually the limiting factor in fresh water?"
+explanation = "Phosphorus commonly limits fresh-water growth, so it is the priority control target for blooms."
+options = [
+  { text = "Phosphorus", correct = true },
+  { text = "Chloride" },
+  { text = "Dissolved oxygen" },
+  { text = "Silica" },
+]
+
+[[lessons.quiz]]
+prompt = "A lake has a Carlson TSI of 53. How is it classified?"
+explanation = "TSI 50-70 is eutrophic (nutrient-rich); below 40 oligotrophic, above 70 hypereutrophic."
+options = [
+  { text = "Oligotrophic" },
+  { text = "Mesotrophic" },
+  { text = "Eutrophic", correct = true },
+  { text = "Hypereutrophic" },
+]
+
+[[lessons]]
+title = "Microbiological indicators - coliforms"
+type = "text"
+duration = "10 min"
+body = "08-microbiological-indicators-coliforms.md"
+
+[[lessons]]
+title = "Quiz: Microbiological indicators - coliforms"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do we test for indicator organisms instead of every pathogen?"
+explanation = "A good indicator is present with pathogens, easy to detect, and harmless - E. coli is the preferred fecal indicator."
+options = [
+  { text = "Pathogens are harmless" },
+  { text = "Testing every pathogen is impractical; indicators like E. coli reliably signal fecal contamination and possible pathogens", correct = true },
+  { text = "Indicators are cheaper to grow than water is to collect" },
+  { text = "Indicators cause the disease directly" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the WHO drinking-water guideline for E. coli?"
+explanation = "WHO requires zero E. coli per 100 mL in drinking water; its presence indicates recent fecal contamination."
+options = [
+  { text = "Below 50 per 100 mL" },
+  { text = "Zero per 100 mL", correct = true },
+  { text = "Below 1000 per 100 mL" },
+  { text = "Any level is acceptable" },
+]
+
+[[lessons.quiz]]
+prompt = "Membrane filtration of a 25 mL sample yields 40 coliform colonies. What is the count per 100 mL?"
+explanation = "CFU/100 mL = (40 / 25) * 100 = 160 CFU/100 mL."
+options = [
+  { text = "40 CFU/100 mL" },
+  { text = "160 CFU/100 mL", correct = true },
+  { text = "10 CFU/100 mL" },
+  { text = "1000 CFU/100 mL" },
+]
+
+[[lessons]]
+title = "Water quality indices and standards"
+type = "text"
+duration = "10 min"
+body = "10-water-quality-indices-and-standards.md"
+
+[[lessons]]
+title = "Quiz: Water quality indices and standards"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a Water Quality Index do?"
+explanation = "A WQI aggregates weighted sub-indices into one score; standards, not the index, set the legal line."
+options = [
+  { text = "Replaces the need to measure any parameters" },
+  { text = "Collapses many parameters into a single 0-100 score for easy comparison and communication", correct = true },
+  { text = "Measures only temperature" },
+  { text = "Sets the legal discharge limit" },
+]
+
+[[lessons.quiz]]
+prompt = "On what basis are water quality standards typically set?"
+explanation = "Standards are use-based; e.g. CONAMA 357 classes protect fresh water by intended use, from special to class 4."
+options = [
+  { text = "The color of the water" },
+  { text = "The intended use - drinking, recreation, aquatic life - with stricter uses getting tighter limits", correct = true },
+  { text = "The size of the treatment plant" },
+  { text = "Random thresholds with no basis" },
+]
+
+[[lessons.quiz]]
+prompt = "Using WQI = sum(wi * qi): DO qi 80 wi 0.5, turbidity qi 60 wi 0.5. What is the WQI?"
+explanation = "WQI = 0.5*80 + 0.5*60 = 40 + 30 = 70."
+options = [
+  { text = "140" },
+  { text = "70", correct = true },
+  { text = "40" },
+  { text = "100" },
+]
+
+[[lessons]]
+title = "Sampling design and sample preservation"
+type = "text"
+duration = "11 min"
+body = "12-sampling-design-and-sample-preservation.md"
+
+[[lessons]]
+title = "Quiz: Sampling design and sample preservation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When is a composite sample preferred over a grab sample?"
+explanation = "Composites blend many aliquots for an average; grabs capture one instant, needed for fast-changing parameters like DO."
+options = [
+  { text = "For dissolved oxygen, which changes fast" },
+  { text = "When you want an average load over time or space, such as effluent loading", correct = true },
+  { text = "Never - grabs are always better" },
+  { text = "Only for coliform testing" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are DO, pH and temperature usually measured in the field?"
+explanation = "Volatile parameters shift in transit; a calibrated on-site probe captures the true in-situ value."
+options = [
+  { text = "Field probes are cheaper than any lab" },
+  { text = "They change almost instantly after collection, so bench values would no longer represent the water", correct = true },
+  { text = "The lab cannot measure them at all" },
+  { text = "Regulations forbid lab measurement" },
+]
+
+[[lessons.quiz]]
+prompt = "An effluent at 50 mg/L BOD flows at 4000 m3/day. What is the BOD load?"
+explanation = "Load = 50 * 4000 / 1000 = 200 kg BOD/day."
+options = [
+  { text = "20 kg/day" },
+  { text = "200 kg/day", correct = true },
+  { text = "2000 kg/day" },
+  { text = "2 kg/day" },
+]
+
+[[lessons]]
+title = "Analytical methods and quality control (QA and QC)"
+type = "text"
+duration = "11 min"
+body = "14-analytical-methods-and-quality-control-qa-and-qc.md"
+
+[[lessons]]
+title = "Quiz: Analytical methods and quality control (QA and QC)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between QA and QC?"
+explanation = "QA assures the system (methods, training, ISO 17025); QC catches error per batch with blanks, duplicates and spikes."
+options = [
+  { text = "They are identical terms" },
+  { text = "QA is the overall management system of validated methods and accreditation; QC is the specific field and bench checks in each batch", correct = true },
+  { text = "QA is done only in the field, QC only in the office" },
+  { text = "QC sets the standards, QA analyzes samples" },
+]
+
+[[lessons.quiz]]
+prompt = "A matrix spike adds 10 mg/L; the sample reads 3.0 and the spiked reads 12.0 mg/L. What is the percent recovery?"
+explanation = "Recovery = (12.0 - 3.0) / 10.0 * 100 = 90 percent, within the usual 80-120 percent window."
+options = [
+  { text = "120 percent" },
+  { text = "90 percent", correct = true },
+  { text = "75 percent" },
+  { text = "30 percent" },
+]
+
+[[lessons.quiz]]
+prompt = "How should a result below the method detection limit be reported?"
+explanation = "Below the MDL the method cannot separate the value from zero, so it is reported as not detected, not as a bare zero."
+options = [
+  { text = "As exactly zero" },
+  { text = "As not detected, since below the MDL it cannot be reliably distinguished from zero", correct = true },
+  { text = "As the highest calibration standard" },
+  { text = "As a negative number" },
+]
+
+[[lessons]]
+title = "Biomonitoring and bioindicators"
+type = "text"
+duration = "10 min"
+body = "16-biomonitoring-and-bioindicators.md"
+
+[[lessons]]
+title = "Quiz: Biomonitoring and bioindicators"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What advantage does biomonitoring have over a single chemical grab sample?"
+explanation = "Organisms live in the water continuously, so their community reflects integrated conditions, not just one instant."
+options = [
+  { text = "It is always cheaper and needs no expertise" },
+  { text = "Living communities integrate conditions over weeks and months, capturing pollution pulses a snapshot would miss", correct = true },
+  { text = "It measures exact pollutant concentrations" },
+  { text = "It replaces the need for any chemistry" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a community of only tolerant worms and midge larvae indicate?"
+explanation = "Tolerant taxa persist in polluted, low-oxygen water; the absence of sensitive EPT taxa signals degradation."
+options = [
+  { text = "Clean, well-oxygenated water" },
+  { text = "Organic pollution and degraded, low-oxygen conditions", correct = true },
+  { text = "No possible conclusion" },
+  { text = "High turbidity only" },
+]
+
+[[lessons.quiz]]
+prompt = "A sample has 30 EPT individuals out of 120 total. What is the percent EPT?"
+explanation = "Percent EPT = 30 / 120 * 100 = 25 percent; higher values indicate better ecological quality."
+options = [
+  { text = "30 percent" },
+  { text = "25 percent", correct = true },
+  { text = "4 percent" },
+  { text = "40 percent" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "In one sentence, what is environmental water monitoring for?"
+explanation = "You cannot manage what you do not measure; monitoring produces the trustworthy numbers decisions rely on."
+options = [
+  { text = "Treating water without measuring it" },
+  { text = "Measuring the state of a water body reliably so decisions and standards rest on defensible data", correct = true },
+  { text = "Judging water quality by appearance alone" },
+  { text = "Eliminating the need for laboratories" },
+]
+
+[[lessons.quiz]]
+prompt = "What does turbidity indicate and why does it matter for disinfection?"
+explanation = "High turbidity shields microbes from disinfectant, so WHO advises drinking water below 1 NTU."
+options = [
+  { text = "Oxygen level; it has no disinfection effect" },
+  { text = "Cloudiness from suspended particles that can shelter pathogens from disinfection", correct = true },
+  { text = "Temperature; warmer water disinfects better" },
+  { text = "Nitrate concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is COD always greater than or equal to BOD?"
+explanation = "COD burns everything oxidizable; BOD is the biodegradable subset, so COD >= BOD and the ratio shows treatability."
+options = [
+  { text = "COD ignores oxidizable matter" },
+  { text = "COD chemically oxidizes all oxidizable matter, while BOD only counts the biodegradable fraction", correct = true },
+  { text = "BOD includes metals COD cannot" },
+  { text = "They are unrelated measurements" },
+]
+
+[[lessons.quiz]]
+prompt = "Which nutrient usually limits growth in fresh water, making it the priority target for blooms?"
+explanation = "Phosphorus is commonly the limiting nutrient in fresh water; even small increases can trigger eutrophication."
+options = [
+  { text = "Chloride" },
+  { text = "Phosphorus", correct = true },
+  { text = "Sodium" },
+  { text = "Dissolved oxygen" },
+]
+
+[[lessons.quiz]]
+prompt = "Which organism is the preferred indicator of recent fecal contamination?"
+explanation = "E. coli is a specific fecal indicator; WHO requires zero E. coli per 100 mL in drinking water."
+options = [
+  { text = "Total coliforms" },
+  { text = "Escherichia coli", correct = true },
+  { text = "Blue-green algae" },
+  { text = "Mayfly larvae" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of a Water Quality Index versus a standard?"
+explanation = "A WQI summarizes many parameters; standards like WHO, EPA and CONAMA classes set the enforceable limits."
+options = [
+  { text = "They are the same thing" },
+  { text = "The index gives one comparable 0-100 score for communication; the standard sets the legal pass/fail line by intended use", correct = true },
+  { text = "The index is legally binding, the standard is optional" },
+  { text = "Both only measure temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must DO, pH and temperature be measured in the field?"
+explanation = "Volatile parameters shift in transit; an on-site calibrated probe captures the true in-situ value."
+options = [
+  { text = "Field probes are more accurate than any lab" },
+  { text = "They change almost instantly after collection, so lab values would not represent the water", correct = true },
+  { text = "Labs are legally forbidden from measuring them" },
+  { text = "They cannot be measured at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Which QC sample catches contamination from reagents or glassware?"
+explanation = "A blank should read clean; a signal in it reveals contamination from reagents, glassware or handling."
+options = [
+  { text = "Matrix spike" },
+  { text = "Duplicate" },
+  { text = "Method blank", correct = true },
+  { text = "Calibration standard" },
+]
+
+[[lessons.quiz]]
+prompt = "A spike adds 20 mg/L; sample reads 4.0 and spiked reads 22.0 mg/L. What is the percent recovery?"
+explanation = "Recovery = (22.0 - 4.0) / 20.0 * 100 = 90 percent, inside the 80-120 percent acceptance window."
+options = [
+  { text = "110 percent" },
+  { text = "90 percent", correct = true },
+  { text = "18 percent" },
+  { text = "80 percent" },
+]
+
+[[lessons.quiz]]
+prompt = "What does an abundance of sensitive EPT macroinvertebrates signal?"
+explanation = "Mayflies, stoneflies and caddisflies are intolerant of pollution; their presence indicates healthy, well-oxygenated water."
+options = [
+  { text = "Severe organic pollution" },
+  { text = "Clean, well-oxygenated water of good ecological quality", correct = true },
+  { text = "High nitrate only" },
+  { text = "Nothing measurable" },
+]

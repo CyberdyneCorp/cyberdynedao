@@ -1,0 +1,263 @@
+title = "Physics — Equations of Motion of a Quadrotor"
+description = "The capstone: model a quadrotor and derive its full equations of motion THREE ways — Newton–Euler, Lagrangian, and Hamiltonian — then integrate them in code. Assumes the Basics + Intermediate Physics courses."
+level = "Advanced"
+
+[[lessons]]
+title = "The quadrotor model: frames, state & inputs"
+type = "text"
+duration = "12 min"
+body = "00-the-quadrotor-model-frames-state-inputs.md"
+
+[[lessons]]
+title = "Quiz: The quadrotor model: frames, state & inputs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many numbers make up the quadrotor state vector described in the lesson?"
+explanation = "The state has 12 numbers: position, roll/pitch/yaw, body velocity, and body angular velocity."
+options = [
+  { text = "6" },
+  { text = "12", correct = true },
+  { text = "4" },
+  { text = "9" },
+]
+
+[[lessons.quiz]]
+prompt = "How does each rotor's thrust relate to its spin rate in the model?"
+explanation = "Each rotor makes thrust T_i = kT * Omega_i^2, proportional to the square of its spin rate."
+options = [
+  { text = "Thrust is proportional to the spin rate Omega" },
+  { text = "Thrust is proportional to the square of the spin rate, T = kT * Omega^2", correct = true },
+  { text = "Thrust is inversely proportional to the spin rate" },
+  { text = "Thrust is independent of the spin rate" },
+]
+
+[[lessons.quiz]]
+prompt = "After the mixer is introduced, what does the flight controller treat as its inputs?"
+explanation = "The four motors combine into one thrust and three moments, which are treated as the inputs from then on."
+options = [
+  { text = "The four individual rotor spin rates only" },
+  { text = "One thrust T and three moments tau_phi, tau_theta, tau_psi", correct = true },
+  { text = "The 12 state variables directly" },
+  { text = "Earth-frame position and yaw" },
+]
+
+[[lessons]]
+title = "Newton–Euler equations of motion"
+type = "text"
+duration = "14 min"
+body = "02-newton-euler-equations-of-motion.md"
+
+[[lessons]]
+title = "Quiz: Newton–Euler equations of motion"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In which frame does the lesson apply the two rigid-body equations?"
+explanation = "The Newton-Euler equations are applied in the body frame."
+options = [
+  { text = "The Earth (inertial) frame" },
+  { text = "The body frame", correct = true },
+  { text = "A camera-fixed frame" },
+  { text = "A wind frame" },
+]
+
+[[lessons.quiz]]
+prompt = "What do the omega cross m*v terms in the translational dynamics represent?"
+explanation = "Those terms are the fictitious Coriolis/centripetal forces that appear when writing Newton's law in a rotating frame."
+options = [
+  { text = "Aerodynamic drag forces" },
+  { text = "Fictitious Coriolis and centripetal forces from a rotating frame", correct = true },
+  { text = "The thrust contribution" },
+  { text = "Gravitational potential energy" },
+]
+
+[[lessons.quiz]]
+prompt = "Near hover with small angles, what does the vertical equation decouple to?"
+explanation = "Near hover the model decouples and the vertical equation becomes m * z_ddot = mg - T."
+options = [
+  { text = "m * z_ddot = mg - T", correct = true },
+  { text = "m * z_ddot = T only" },
+  { text = "Ixx * phi_ddot = mg" },
+  { text = "Izz * psi_ddot = T" },
+]
+
+[[lessons]]
+title = "The Lagrangian derivation"
+type = "text"
+duration = "14 min"
+body = "04-the-lagrangian-derivation.md"
+
+[[lessons]]
+title = "Quiz: The Lagrangian derivation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is the Lagrangian defined in the recipe?"
+explanation = "The Lagrangian is formed as L = T_kin - V, kinetic energy minus potential energy."
+options = [
+  { text = "L = T_kin + V (kinetic plus potential)" },
+  { text = "L = T_kin - V (kinetic minus potential)", correct = true },
+  { text = "L = V - T_kin (potential minus kinetic)" },
+  { text = "L = T_kin times V" },
+]
+
+[[lessons.quiz]]
+prompt = "What generalised coordinates does the lesson pick for the quadrotor?"
+explanation = "The generalised coordinates chosen are q = (x, y, z, phi, theta, psi)."
+options = [
+  { text = "Only x, y, z" },
+  { text = "x, y, z, phi, theta, psi", correct = true },
+  { text = "The four rotor spin rates" },
+  { text = "u, v, w, p, q, r" },
+]
+
+[[lessons.quiz]]
+prompt = "What is described as the Lagrangian payoff over Newton-Euler?"
+explanation = "In the Lagrangian method the gyroscopic term that was added by hand in Newton-Euler simply falls out of the derivatives."
+options = [
+  { text = "It needs detailed free-body diagrams" },
+  { text = "The gyroscopic omega cross I*omega term falls out of the derivatives instead of being added by hand", correct = true },
+  { text = "It avoids using any energy at all" },
+  { text = "It only works for linear systems" },
+]
+
+[[lessons]]
+title = "The Hamiltonian derivation"
+type = "text"
+duration = "13 min"
+body = "06-the-hamiltonian-derivation.md"
+
+[[lessons]]
+title = "Quiz: The Hamiltonian derivation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Hamiltonian reformulation use in place of velocities?"
+explanation = "The Hamiltonian reformulates the physics in terms of momenta instead of velocities."
+options = [
+  { text = "Accelerations" },
+  { text = "Momenta", correct = true },
+  { text = "Forces" },
+  { text = "Rotor spin rates" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the Hamiltonian view change the order and count of the equations?"
+explanation = "It converts n second-order equations into 2n first-order ones, exactly the state-space form a simulator wants."
+options = [
+  { text = "It turns n second-order equations into 2n first-order ones", correct = true },
+  { text = "It turns 2n first-order equations into n second-order ones" },
+  { text = "It leaves the equations second-order but halves their number" },
+  { text = "It makes the equations algebraic with no derivatives" },
+]
+
+[[lessons.quiz]]
+prompt = "In the comparison table, which method is described as best for state-space form and numerics?"
+explanation = "The table lists the Hamiltonian as best for state-space form, controls, energy methods, and numerics."
+options = [
+  { text = "Newton-Euler" },
+  { text = "Lagrangian" },
+  { text = "Hamiltonian", correct = true },
+  { text = "All methods are equally poor at it" },
+]
+
+[[lessons]]
+title = "Simulate it: integrate the EOM"
+type = "code"
+duration = "12 min"
+body = "08-simulate-it-integrate-the-eom.md"
+
+[[lessons]]
+title = "Quiz: Simulate it: integrate the EOM"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which integration scheme does the code use to advance the equations of motion?"
+explanation = "The code integrates the decoupled hover model with simple Euler steps."
+options = [
+  { text = "Runge-Kutta 4th order" },
+  { text = "Simple Euler steps", correct = true },
+  { text = "Implicit backward differentiation" },
+  { text = "Symplectic leapfrog" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the code comments, what happens if you set T = m*g exactly?"
+explanation = "Setting thrust equal to weight makes the craft hover, so altitude stays around zero."
+options = [
+  { text = "It climbs steadily" },
+  { text = "It hovers and altitude stays near zero", correct = true },
+  { text = "It descends rapidly" },
+  { text = "It pitches over" },
+]
+
+[[lessons.quiz]]
+prompt = "What effect does raising Ixx have, per the try-it-yourself notes?"
+explanation = "Raising Ixx (the roll/pitch inertia) makes the craft pitch more slowly."
+options = [
+  { text = "It makes the craft pitch slower", correct = true },
+  { text = "It makes the craft pitch faster" },
+  { text = "It changes the climb rate" },
+  { text = "It has no effect on anything" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The course derives the quadrotor equations of motion in how many different ways?"
+explanation = "The capstone derives the equations of motion three ways: Newton-Euler, Lagrangian, and Hamiltonian."
+options = [
+  { text = "Two" },
+  { text = "Three: Newton-Euler, Lagrangian, and Hamiltonian", correct = true },
+  { text = "Four" },
+  { text = "One" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a quadrotor accelerate forward according to the Newton-Euler lesson?"
+explanation = "There is no forward motor; the craft leans, and the tilted thrust gives a sideways force T*sin(theta)."
+options = [
+  { text = "A dedicated forward-facing motor pushes it" },
+  { text = "It pitches so the tilted thrust gains a horizontal component T*sin(theta)", correct = true },
+  { text = "Gravity pulls it forward" },
+  { text = "The yaw moment drives it forward" },
+]
+
+[[lessons.quiz]]
+prompt = "What vertical-axis equation do all three methods agree on?"
+explanation = "Newton, Lagrange, and Hamilton all yield the identical vertical equation m * z_ddot = mg - T."
+options = [
+  { text = "m * z_ddot = mg - T", correct = true },
+  { text = "m * z_ddot = T + mg" },
+  { text = "Ixx * z_ddot = tau" },
+  { text = "m * z_ddot = -mg" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main message about the three derivation methods?"
+explanation = "All three describe the same quadrotor and yield the same equations of motion; they are different languages for one truth."
+options = [
+  { text = "They each describe a different aircraft" },
+  { text = "They are different languages that yield the same equations of motion for one system", correct = true },
+  { text = "Only the Hamiltonian method is physically correct" },
+  { text = "They produce conflicting results that must be averaged" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Hamiltonian phase-space picture, what does a conservative system trace?"
+explanation = "A conservative system holds H constant, so its state endlessly circles a closed constant-energy orbit."
+options = [
+  { text = "A straight line of increasing energy" },
+  { text = "A closed constant-energy orbit", correct = true },
+  { text = "A random scatter of points" },
+  { text = "An ever-expanding spiral" },
+]

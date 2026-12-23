@@ -1,0 +1,345 @@
+title = "Power Electronics — Advanced: Isolation, Inverters & Applications"
+description = "Isolated converters (flyback, forward, bridges), resonant soft-switching (LLC), inverters and sinusoidal PWM, motor drives and VFDs, wide-bandgap (SiC/GaN) devices, thermal and EMI, and applications - dual MATLAB/Python, interactive plots, and a runnable SPWM-inverter lab."
+level = "Advanced"
+
+[[lessons]]
+title = "Isolated converters: flyback, forward & bridges"
+type = "text"
+duration = "12 min"
+body = "00-isolated-converters-flyback-forward-bridges.md"
+
+[[lessons]]
+title = "Quiz: Isolated converters: flyback, forward & bridges"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a transformer provide in an isolated converter?"
+explanation = "The transformer galvanically isolates input from output and its turns ratio n is an extra voltage-scaling knob."
+options = [
+  { text = "galvanic isolation and a voltage-scaling turns ratio n", correct = true },
+  { text = "zero-voltage switching only" },
+  { text = "a fixed duty cycle" },
+  { text = "a feedback loop" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a flyback converter handle energy?"
+explanation = "A flyback stores energy in the transformer (coupled inductors) while on and releases it to the output when off; it is the star of low-power isolated supplies under about 100 W."
+options = [
+  { text = "the transformer stores energy when on and releases it when off", correct = true },
+  { text = "it transfers energy directly while the switch is on" },
+  { text = "it never uses a magnetic component" },
+  { text = "it uses four switches to drive the transformer both ways" },
+]
+
+[[lessons.quiz]]
+prompt = "By power level, which topology takes over above roughly 500 W to kW and beyond?"
+explanation = "Half-bridge and full-bridge topologies use two or four switches to drive the transformer both ways and take over at higher power where a flyback's peak currents become impractical."
+options = [
+  { text = "half-bridge / full-bridge", correct = true },
+  { text = "flyback" },
+  { text = "a single diode" },
+  { text = "a linear regulator" },
+]
+
+[[lessons]]
+title = "Resonant converters & soft switching"
+type = "text"
+duration = "11 min"
+body = "02-resonant-converters-soft-switching.md"
+
+[[lessons]]
+title = "Quiz: Resonant converters & soft switching"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the defining benefit of soft switching in resonant converters?"
+explanation = "An LC tank shapes the waveforms so switching happens at zero voltage or zero current, nearly eliminating the transition (switching) loss."
+options = [
+  { text = "a switch turns on at zero voltage (ZVS) or off at zero current (ZCS), giving near-zero transition loss", correct = true },
+  { text = "the duty cycle is fixed at 50 percent" },
+  { text = "the transformer is removed entirely" },
+  { text = "conduction loss is eliminated" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the LLC resonant converter primarily controlled?"
+explanation = "The LLC is controlled by frequency, not duty cycle: its gain peaks near the resonant frequency and the controller moves around it to regulate."
+options = [
+  { text = "by varying the switching frequency around resonance", correct = true },
+  { text = "by varying the duty cycle" },
+  { text = "by varying the firing angle alpha" },
+  { text = "by varying the turns ratio in real time" },
+]
+
+[[lessons.quiz]]
+prompt = "Which soft-switching mode is favoured for MOSFETs and used by the LLC?"
+explanation = "ZVS turns the switch on when its voltage is already zero, avoiding dumping the output capacitance energy; LLC is a ZVS topology. ZCS is favoured for IGBTs and thyristors with slow turn-off tails."
+options = [
+  { text = "ZVS, zero-voltage switching", correct = true },
+  { text = "ZCS, zero-current switching" },
+  { text = "hard switching" },
+  { text = "phase-angle switching" },
+]
+
+[[lessons]]
+title = "Inverters: DC to AC"
+type = "text"
+duration = "12 min"
+body = "04-inverters-dc-to-ac.md"
+
+[[lessons]]
+title = "Quiz: Inverters: DC to AC"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What conversion does an inverter perform?"
+explanation = "An inverter synthesizes AC from DC, the conversion behind solar systems, UPSs, EV traction, and motor drives."
+options = [
+  { text = "DC to AC", correct = true },
+  { text = "AC to DC" },
+  { text = "DC to DC" },
+  { text = "AC to AC" },
+]
+
+[[lessons.quiz]]
+prompt = "In sinusoidal PWM (SPWM), what two signals are compared to set the switching?"
+explanation = "SPWM switches high when the sine reference is above the triangle carrier and low when below, so the filtered average traces a sine."
+options = [
+  { text = "a low-frequency sine reference and a high-frequency triangle carrier", correct = true },
+  { text = "two triangle carriers" },
+  { text = "a DC level and a square wave" },
+  { text = "a sine reference and the firing angle" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens when the modulation index ma is pushed above 1 (overmodulation)?"
+explanation = "ma is sine amplitude over carrier amplitude; pushing ma above 1 gains output amplitude but adds low-order harmonics (distortion)."
+options = [
+  { text = "amplitude is gained at the cost of added low-order harmonics", correct = true },
+  { text = "the output frequency doubles" },
+  { text = "switching loss falls to zero" },
+  { text = "the inverter becomes a rectifier" },
+]
+
+[[lessons]]
+title = "Motor drives & variable-frequency drives"
+type = "text"
+duration = "11 min"
+body = "06-motor-drives-variable-frequency-drives.md"
+
+[[lessons]]
+title = "Quiz: Motor drives & variable-frequency drives"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What conversion chain does a variable-frequency drive (VFD) use?"
+explanation = "A VFD rectifies the mains to a DC bus, then inverts it to adjustable frequency and voltage: AC to DC to AC."
+options = [
+  { text = "AC to DC to AC", correct = true },
+  { text = "DC to AC to DC" },
+  { text = "AC to AC only" },
+  { text = "DC to DC only" },
+]
+
+[[lessons.quiz]]
+prompt = "How does V/f (scalar) control differ from field-oriented control (FOC)?"
+explanation = "V/f scales voltage with frequency to hold flux roughly constant (fine for pumps and fans); FOC mathematically decouples torque- and flux-producing currents for precise torque and dynamics, the standard for EVs and servos."
+options = [
+  { text = "V/f keeps voltage proportional to frequency (simple, open-loop); FOC decouples torque and flux currents for precise control", correct = true },
+  { text = "V/f gives precise torque control; FOC is open-loop" },
+  { text = "both are identical control methods" },
+  { text = "V/f is used only for DC motors" },
+]
+
+[[lessons.quiz]]
+prompt = "What does regeneration allow in a motor drive?"
+explanation = "Because the bridge is bidirectional, a decelerating motor can feed energy back; regenerative braking in EVs returns energy to the battery instead of burning it in friction brakes."
+options = [
+  { text = "a motor being slowed feeds energy back, e.g. regenerative braking returning energy to the battery", correct = true },
+  { text = "the motor spins only in one direction" },
+  { text = "the DC bus is removed" },
+  { text = "the inverter becomes unidirectional" },
+]
+
+[[lessons]]
+title = "Wide-bandgap devices, thermal & EMI"
+type = "text"
+duration = "11 min"
+body = "08-wide-bandgap-devices-thermal-emi.md"
+
+[[lessons]]
+title = "Quiz: Wide-bandgap devices, thermal & EMI"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a key advantage of wide-bandgap devices (SiC and GaN) over silicon?"
+explanation = "Their wider bandgap blocks more voltage in less material and switches far faster, giving lower losses, higher frequency (smaller magnetics), and higher-temperature operation."
+options = [
+  { text = "lower losses, higher switching frequency, and higher temperature operation", correct = true },
+  { text = "they cannot block high voltage" },
+  { text = "they require larger magnetics" },
+  { text = "they only work at very low frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Which equation gives the junction temperature from loss and thermal resistance?"
+explanation = "Heat flows through a chain of thermal resistances like Ohm's law, so Tj = Tambient + Ploss times (Rth,jc + Rth,cs + Rth,sa)."
+options = [
+  { text = "Tj = Tambient + Ploss times Rth", correct = true },
+  { text = "Tj = Tambient minus Ploss times Rth" },
+  { text = "Tj = Ploss divided by Rth" },
+  { text = "Tj = Tambient times Ploss" },
+]
+
+[[lessons.quiz]]
+prompt = "How do wide-bandgap devices affect EMI?"
+explanation = "Fast dv/dt and di/dt radiate and conduct interference; wide-bandgap's faster edges make EMI harder, requiring input filters, careful layout, and shielding."
+options = [
+  { text = "their faster switching edges make EMI harder to manage, not easier", correct = true },
+  { text = "they eliminate EMI entirely" },
+  { text = "they have no effect on EMI" },
+  { text = "they only reduce conducted EMI" },
+]
+
+[[lessons]]
+title = "Lab: a sinusoidal-PWM inverter"
+type = "code"
+duration = "13 min"
+body = "10-lab-a-sinusoidal-pwm-inverter.md"
+
+[[lessons]]
+title = "Quiz: Lab: a sinusoidal-PWM inverter"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the SPWM lab, what does the modulation index ma represent?"
+explanation = "ma = sine amp / carrier amp; the lab sets ma = 0.8 and the filtered amplitude comes out near ma."
+options = [
+  { text = "sine amplitude divided by carrier amplitude", correct = true },
+  { text = "the carrier frequency divided by the output frequency" },
+  { text = "the DC bus voltage" },
+  { text = "the low-pass filter time constant" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab, what happens when you raise the carrier frequency f_carrier to 8000?"
+explanation = "A higher carrier frequency pushes the switching ripple further from the 50 Hz output, so the low-pass filter recovers a cleaner sine."
+options = [
+  { text = "the filtered sine gets cleaner with fewer ripples", correct = true },
+  { text = "the output frequency changes to 8000 Hz" },
+  { text = "the modulation index doubles" },
+  { text = "the sine reference disappears" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab, what does setting ma = 1.2 (overmodulation) do to the output?"
+explanation = "Overmodulation (ma above 1) flattens the peak and adds distortion, trading clean waveform shape for amplitude."
+options = [
+  { text = "the peak flattens, adding distortion", correct = true },
+  { text = "the output amplitude drops to zero" },
+  { text = "the carrier frequency increases" },
+  { text = "switching loss disappears" },
+]
+
+[[lessons]]
+title = "Applications & the throughline"
+type = "text"
+duration = "9 min"
+body = "12-applications-the-throughline.md"
+
+[[lessons]]
+title = "Quiz: Applications & the throughline"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which device technology powers a modern EV traction inverter?"
+explanation = "SiC dominates high-voltage/high-power applications such as EV traction inverters, solar, and grid."
+options = [
+  { text = "SiC (silicon carbide)", correct = true },
+  { text = "mercury-arc valves" },
+  { text = "linear regulators" },
+  { text = "thyristors only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the throughline shared by every converter in the track?"
+explanation = "Every converter switches a device fully on and off, stores and filters energy with L, C, and transformers, controls the duty cycle or frequency via feedback, and manages the resulting heat and EMI."
+options = [
+  { text = "switch fully on/off, store and filter energy, control duty or frequency with feedback, and manage heat and EMI", correct = true },
+  { text = "drop excess voltage across a resistor as heat" },
+  { text = "avoid using any feedback control" },
+  { text = "use only linear regulators" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are VFDs called the biggest single energy-saving technology in industry?"
+explanation = "Fan and pump power scales with the cube of speed, so a modest speed reduction via a VFD saves a large amount of energy."
+options = [
+  { text = "fan/pump power scales with the cube of speed, so a small speed reduction saves a lot", correct = true },
+  { text = "they convert DC directly to DC" },
+  { text = "they eliminate the need for any motor" },
+  { text = "they run motors only at full speed" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which isolated topology stores energy in its transformer when the switch is on and releases it when off?"
+explanation = "The flyback stores energy in the transformer (coupled inductors) while on and releases it when off; the forward transfers energy directly while on."
+options = [
+  { text = "flyback", correct = true },
+  { text = "forward" },
+  { text = "full-bridge" },
+  { text = "push-pull" },
+]
+
+[[lessons.quiz]]
+prompt = "An LLC resonant converter regulates its output by varying what?"
+explanation = "The LLC is controlled by frequency: its gain peaks near resonance and the controller moves around it. ZVS soft switching lets it run at high frequency and high efficiency at once."
+options = [
+  { text = "the switching frequency around resonance", correct = true },
+  { text = "the duty cycle" },
+  { text = "the turns ratio" },
+  { text = "the ambient temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "In sinusoidal PWM, comparing a sine reference to a triangle carrier and pushing ma above 1 causes what?"
+explanation = "ma is sine amplitude over carrier amplitude; overmodulation (ma above 1) adds amplitude but introduces low-order harmonics."
+options = [
+  { text = "overmodulation, gaining amplitude at the cost of low-order harmonics", correct = true },
+  { text = "a perfect harmonic-free sine" },
+  { text = "a switch to ZCS operation" },
+  { text = "the carrier frequency to double" },
+]
+
+[[lessons.quiz]]
+prompt = "A variable-frequency drive uses an AC-DC-AC chain. Which control method decouples torque and flux currents for precise control?"
+explanation = "FOC uses the Park/Clarke transforms to decouple torque- and flux-producing currents, giving precise torque and dynamics; V/f is the simpler open-loop scalar method."
+options = [
+  { text = "field-oriented control (FOC / vector control)", correct = true },
+  { text = "V/f scalar control" },
+  { text = "phase-angle firing control" },
+  { text = "open-loop duty control" },
+]
+
+[[lessons.quiz]]
+prompt = "With Ploss = 25 W, Rth = 1.5 C/W, and Tamb = 40 C, what is the junction temperature Tj?"
+explanation = "Tj = Tamb + Ploss times Rth = 40 + 25 times 1.5 = 77.5 C. Thermal management like this often limits how much power a converter can deliver."
+options = [
+  { text = "77.5 C", correct = true },
+  { text = "40 C" },
+  { text = "25 C" },
+  { text = "16.7 C" },
+]

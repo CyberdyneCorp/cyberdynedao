@@ -1,0 +1,467 @@
+title = "Satellite Earth Observation"
+description = "The satellites and platforms that watch the planet - Sentinel, Landsat, MODIS, Planet and Maxar - and the catalogues and cloud platforms (Copernicus, Google Earth Engine, STAC) that make their data usable. Every lesson pairs a direct explanation with a real STAC fragment, Earth Engine snippet or data table and a diagram."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the central challenge this course focuses on?"
+explanation = "Taking the picture is solved; discovering and using the right data at scale is the modern skill."
+options = [
+  { text = "Building the rockets that launch satellites" },
+  { text = "Finding, accessing and processing the right scene out of petabytes of imagery - the data plumbing, not the optics", correct = true },
+  { text = "Designing camera lenses for space" },
+  { text = "Selling satellite imagery to governments" },
+]
+
+[[lessons.quiz]]
+prompt = "What concrete example does each content lesson include?"
+explanation = "Every lesson grounds the idea in a real fragment or table and a diagram of the structure or flow."
+options = [
+  { text = "A full satellite hardware schematic" },
+  { text = "A STAC JSON fragment, a Google Earth Engine snippet, or a data table, plus a mermaid diagram", correct = true },
+  { text = "Only a paragraph of prose" },
+  { text = "A video walkthrough" },
+]
+
+[[lessons]]
+title = "Earth observation missions and orbits"
+type = "text"
+duration = "10 min"
+body = "02-earth-observation-missions-and-orbits.md"
+
+[[lessons]]
+title = "Quiz: Earth observation missions and orbits"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do most imaging satellites use a Sun-synchronous orbit?"
+explanation = "SSO precesses with the Sun so shadows and lighting stay comparable between acquisitions."
+options = [
+  { text = "It is the cheapest orbit to reach" },
+  { text = "It keeps a fixed local solar time at every pass, giving consistent illumination for comparing images across dates", correct = true },
+  { text = "It lets the satellite hover over one city" },
+  { text = "It avoids all atmospheric drag" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the key advantage of an active SAR sensor over a passive optical one?"
+explanation = "SAR sends its own microwaves; passive sensors depend on sunlight and are blocked by cloud and darkness."
+options = [
+  { text = "It has higher spectral resolution" },
+  { text = "It is always cheaper to build" },
+  { text = "It provides its own illumination, so it images day or night and sees through cloud", correct = true },
+  { text = "It never needs an orbit" },
+]
+
+[[lessons.quiz]]
+prompt = "In the resolution trade-off, what does a wider swath typically buy?"
+explanation = "Wide swath means more ground per pass and quicker revisit, usually at the cost of pixel detail."
+options = [
+  { text = "Finer spatial resolution" },
+  { text = "More spectral bands" },
+  { text = "Faster revisit - a wide strip covers the same spot again sooner", correct = true },
+  { text = "A geostationary orbit" },
+]
+
+[[lessons]]
+title = "The Copernicus Sentinel constellation"
+type = "text"
+duration = "10 min"
+body = "04-the-copernicus-sentinel-constellation.md"
+
+[[lessons]]
+title = "Quiz: The Copernicus Sentinel constellation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the Copernicus programme's defining data policy?"
+explanation = "Free and open access is the reason Sentinel became the backbone of so many operational and research pipelines."
+options = [
+  { text = "Data is sold per scene to licensed resellers" },
+  { text = "Full, free and open data - anyone can access Sentinel imagery at no cost", correct = true },
+  { text = "Data is available only to EU governments" },
+  { text = "Data is free only for the first year after launch" },
+]
+
+[[lessons.quiz]]
+prompt = "Which Sentinel mission would you choose to map flooding under thick cloud cover?"
+explanation = "Optical Sentinel-2 is blocked by cloud; Sentinel-1 radar sees through it, which is why it is the go-to for flood mapping."
+options = [
+  { text = "Sentinel-2, because it has 13 bands" },
+  { text = "Sentinel-1, because its C-band SAR images through cloud, day or night", correct = true },
+  { text = "Sentinel-5P, because it is daily" },
+  { text = "Sentinel-3, because it is high resolution" },
+]
+
+[[lessons.quiz]]
+prompt = "Using Sentinel-2 bands, how is NDVI computed?"
+explanation = "NDVI contrasts near-infrared (high for healthy leaves) against red (absorbed by chlorophyll)."
+options = [
+  { text = "(Red - Blue) / (Red + Blue)" },
+  { text = "(NIR - Red) / (NIR + Red), i.e. (B08 - B04) / (B08 + B04)", correct = true },
+  { text = "(Green + Red) / 2" },
+  { text = "NIR multiplied by Red" },
+]
+
+[[lessons]]
+title = "Landsat and MODIS heritage missions"
+type = "text"
+duration = "10 min"
+body = "06-landsat-and-modis-heritage-missions.md"
+
+[[lessons]]
+title = "Quiz: Landsat and MODIS heritage missions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is the Landsat archive uniquely valuable for change detection?"
+explanation = "Over 50 years of comparable observations lets you measure decadal change no newer mission can reach back to."
+options = [
+  { text = "It has the highest spatial resolution of any satellite" },
+  { text = "It provides the longest unbroken record of Earth's surface, continuous since 1972 with comparable bands", correct = true },
+  { text = "It images every location every day" },
+  { text = "It is the only free dataset" },
+]
+
+[[lessons.quiz]]
+prompt = "What does MODIS trade to achieve a daily global view?"
+explanation = "MODIS is built for coverage and science products, not fine detail; Landsat or Sentinel-2 supply the detail."
+options = [
+  { text = "Spectral bands - it has only three" },
+  { text = "Spatial resolution - it is coarse (250 m to 1 km) in exchange for daily coverage", correct = true },
+  { text = "It is not free to access" },
+  { text = "It only images the oceans" },
+]
+
+[[lessons.quiz]]
+prompt = "A common fusion strategy combines which strengths?"
+explanation = "Fusion borrows daily temporal richness from MODIS and fine spatial detail from the 10 to 30 m sensors."
+options = [
+  { text = "Two coarse sensors for redundancy" },
+  { text = "MODIS daily cadence with Landsat or Sentinel-2 spatial detail", correct = true },
+  { text = "SAR and geostationary weather only" },
+  { text = "Panchromatic bands from two satellites" },
+]
+
+[[lessons]]
+title = "Commercial constellations (Planet, Maxar)"
+type = "text"
+duration = "10 min"
+body = "08-commercial-constellations-planet-maxar.md"
+
+[[lessons]]
+title = "Quiz: Commercial constellations (Planet, Maxar)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is Planet's core operating philosophy?"
+explanation = "Planet flies many cheap small sats for daily global cadence, a different bet from a few exquisite satellites."
+options = [
+  { text = "A single very large satellite in geostationary orbit" },
+  { text = "Hundreds of small Dove satellites that image the entire land surface every day at medium resolution", correct = true },
+  { text = "Sub-10 cm imagery of a few cities only" },
+  { text = "Radar imaging through cloud" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Maxar specialise in?"
+explanation = "Maxar's WorldView and GeoEye satellites are tasked for sub-30 cm detail, not daily blanket coverage."
+options = [
+  { text = "Daily global coverage at 3 m" },
+  { text = "Free and open medium-resolution data" },
+  { text = "A few very capable satellites delivering the sharpest commercial imagery, under 30 cm", correct = true },
+  { text = "Atmospheric air-quality monitoring" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between archive and tasking?"
+explanation = "Tasking pays for a new, prioritised acquisition; archive sells what has already been imaged."
+options = [
+  { text = "Archive is free; tasking is paid" },
+  { text = "Archive is already-captured imagery you can buy now; tasking requests a fresh capture on a future pass", correct = true },
+  { text = "Archive is radar; tasking is optical" },
+  { text = "They are two names for the same thing" },
+]
+
+[[lessons]]
+title = "Data products and processing levels (L1, L2)"
+type = "text"
+duration = "10 min"
+body = "10-data-products-and-processing-levels-l1-l2.md"
+
+[[lessons]]
+title = "Quiz: Data products and processing levels (L1, L2)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the key difference between Level 1 and Level 2 optical products?"
+explanation = "The L1 to L2 jump removes the atmosphere's effect, giving values that represent the actual ground."
+options = [
+  { text = "Level 2 is lower resolution" },
+  { text = "Level 1 is top-of-atmosphere reflectance; Level 2 is atmospherically corrected to surface reflectance", correct = true },
+  { text = "Level 1 is free and Level 2 is paid" },
+  { text = "Level 2 has fewer spectral bands" },
+]
+
+[[lessons.quiz]]
+prompt = "For a multi-date NDVI time series, which level should you start from and why?"
+explanation = "Atmospheric correction (L2) makes indices comparable over time; L1 values shift with haze and would corrupt the trend."
+options = [
+  { text = "Level 0, because it is the rawest and most accurate" },
+  { text = "Level 2 surface reflectance, so the index is comparable across dates regardless of atmospheric haze", correct = true },
+  { text = "Level 1, because atmosphere adds useful signal" },
+  { text = "Any level works identically" },
+]
+
+[[lessons.quiz]]
+prompt = "In Sentinel-2 terms, which pairing is correct?"
+explanation = "Sentinel-2 L1C = TOA, L2A = atmospherically corrected surface reflectance."
+options = [
+  { text = "L1C is surface reflectance, L2A is top-of-atmosphere" },
+  { text = "L1C is top-of-atmosphere reflectance, L2A is surface (bottom-of-atmosphere) reflectance", correct = true },
+  { text = "L1C and L2A are identical products" },
+  { text = "L2A is the raw Level 0 data" },
+]
+
+[[lessons]]
+title = "The SpatioTemporal Asset Catalog (STAC)"
+type = "text"
+duration = "10 min"
+body = "12-the-spatiotemporal-asset-catalog-stac.md"
+
+[[lessons]]
+title = "Quiz: The SpatioTemporal Asset Catalog (STAC)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What problem does STAC solve?"
+explanation = "Before STAC every provider had a bespoke format and API; STAC unifies discovery across them."
+options = [
+  { text = "It compresses satellite imagery" },
+  { text = "It is one open JSON standard for describing and searching geospatial assets, so a single client works across many archives", correct = true },
+  { text = "It replaces the need for atmospheric correction" },
+  { text = "It launches new satellites" },
+]
+
+[[lessons.quiz]]
+prompt = "In the STAC model, what is an Item?"
+explanation = "An Item is one scene; Collections group Items and a Catalog organises Collections."
+options = [
+  { text = "A whole satellite constellation" },
+  { text = "A single scene - a GeoJSON Feature with a footprint, a datetime, properties and asset links", correct = true },
+  { text = "The company that owns the data" },
+  { text = "A compression codec" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a STAC API /search request typically take?"
+explanation = "You query by space (bbox), time (datetime range) and properties (e.g. eo:cloud_cover), and get matching Items back."
+options = [
+  { text = "Only a filename" },
+  { text = "A bounding box, a datetime range and property filters such as maximum cloud cover", correct = true },
+  { text = "The raw pixel array" },
+  { text = "A satellite serial number only" },
+]
+
+[[lessons]]
+title = "Cloud-native geospatial (COG, Google Earth Engine)"
+type = "text"
+duration = "10 min"
+body = "14-cloud-native-geospatial-cog-google-earth-engine.md"
+
+[[lessons]]
+title = "Quiz: Cloud-native geospatial (COG, Google Earth Engine)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What makes a Cloud Optimized GeoTIFF cloud-optimized?"
+explanation = "Tiling plus overviews plus a known layout enables partial reads - the foundation of streaming geospatial data."
+options = [
+  { text = "It is stored in a proprietary compressed format" },
+  { text = "Its internal tiles and overviews let a client read just the bytes it needs over HTTP range requests, without downloading the whole file", correct = true },
+  { text = "It can only be opened in the cloud, never locally" },
+  { text = "It removes all metadata to shrink the file" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Google Earth Engine differ from the download-then-process model?"
+explanation = "GEE brings the computation to the petabytes; you never download the underlying archive."
+options = [
+  { text = "It emails you the scenes faster" },
+  { text = "You send code to Google's servers where the archive already lives, computing next to the data instead of pulling it", correct = true },
+  { text = "It only works on data already on your laptop" },
+  { text = "It converts imagery to CSV before processing" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are STAC assets overwhelmingly stored as COGs?"
+explanation = "STAC discovery plus COG streaming is the pairing that makes working with huge archives feasible."
+options = [
+  { text = "COGs are the only format satellites can produce" },
+  { text = "Because partial HTTP range reads let clients stream just the window of a search result, making STAC search practical at scale", correct = true },
+  { text = "COGs cannot store georeferencing" },
+  { text = "STAC forbids any other format by law" },
+]
+
+[[lessons]]
+title = "Building an ingestion pipeline"
+type = "text"
+duration = "10 min"
+body = "16-building-an-ingestion-pipeline.md"
+
+[[lessons]]
+title = "Quiz: Building an ingestion pipeline"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the five stages of the ingestion pipeline, in order?"
+explanation = "STAC discovery, streamed access, preparation, analysis, then publishing the result as a new STAC Item."
+options = [
+  { text = "Launch, orbit, image, downlink, archive" },
+  { text = "Discover, access, prepare, analyse, publish", correct = true },
+  { text = "Download, compress, email, print, delete" },
+  { text = "Task, buy, license, resell, bill" },
+]
+
+[[lessons.quiz]]
+prompt = "What is Analysis Ready Data (ARD)?"
+explanation = "ARD is the goal of the pipeline: data prepared so analysis can consume it directly."
+options = [
+  { text = "Raw Level 0 data straight from the sensor" },
+  { text = "Consistently corrected, gridded, cloud-masked imagery you can stack directly without per-scene fiddling", correct = true },
+  { text = "A proprietary format only Maxar can read" },
+  { text = "Imagery that has not yet been georeferenced" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the pipeline lean on STAC and COG rather than bulk downloads?"
+explanation = "At archive scale you cannot download everything; STAC plus COG lets you fetch just what each step needs."
+options = [
+  { text = "Because bulk downloads are illegal" },
+  { text = "So you move code and metadata instead of petabytes - discovering with STAC and streaming only the needed COG windows", correct = true },
+  { text = "Because COGs are smaller than the original scenes" },
+  { text = "Because STAC deletes the original data" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "Which orbit keeps a fixed local solar time for consistent illumination across passes?"
+explanation = "Sun-synchronous orbits precess with the Sun so lighting stays comparable between acquisitions."
+options = [
+  { text = "Geostationary orbit" },
+  { text = "Sun-synchronous low Earth orbit", correct = true },
+  { text = "Highly elliptical Molniya orbit" },
+  { text = "Lunar transfer orbit" },
+]
+
+[[lessons.quiz]]
+prompt = "Which Sentinel mission images through cloud, day or night?"
+explanation = "Radar provides its own illumination and penetrates cloud; optical sensors cannot."
+options = [
+  { text = "Sentinel-2 multispectral" },
+  { text = "Sentinel-1 C-band SAR", correct = true },
+  { text = "Sentinel-3 ocean colour" },
+  { text = "Sentinel-5P atmosphere" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes the Landsat archive irreplaceable?"
+explanation = "Over 50 years of comparable data enables decadal change detection."
+options = [
+  { text = "Its sub-meter resolution" },
+  { text = "The longest unbroken surface record, continuous since 1972 with comparable bands", correct = true },
+  { text = "Its daily global coverage" },
+  { text = "Its geostationary vantage point" },
+]
+
+[[lessons.quiz]]
+prompt = "Planet and Maxar fill which two gaps in public coverage?"
+explanation = "Planet's Doves give daily global cadence; Maxar tasks sub-30 cm detail."
+options = [
+  { text = "Cheaper launches and bigger rockets" },
+  { text = "Daily-everywhere coverage (Planet) and very high resolution on demand (Maxar)", correct = true },
+  { text = "Free data and open licences" },
+  { text = "Atmospheric and ocean science products" },
+]
+
+[[lessons.quiz]]
+prompt = "For a comparable multi-date NDVI time series, which product level do you want?"
+explanation = "L2 surface reflectance removes atmospheric variation so indices are comparable across dates."
+options = [
+  { text = "Level 0 raw" },
+  { text = "Level 1 top-of-atmosphere" },
+  { text = "Level 2 surface reflectance, atmospherically corrected", correct = true },
+  { text = "It does not matter" },
+]
+
+[[lessons.quiz]]
+prompt = "In STAC, what is a Collection?"
+explanation = "Items are scenes; a Collection groups related Items; a Catalog organises Collections."
+options = [
+  { text = "A single scene's footprint" },
+  { text = "A group of related Items sharing a description and licence, such as Sentinel-2 L2A", correct = true },
+  { text = "A compression codec for imagery" },
+  { text = "The HTTP range request itself" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Cloud Optimized GeoTIFF enable?"
+explanation = "Internal tiling plus overviews plus a known layout make partial reads possible."
+options = [
+  { text = "Faster rocket launches" },
+  { text = "Reading just the tiles and zoom level you need over HTTP range requests, without downloading the whole file", correct = true },
+  { text = "Storing imagery without any georeferencing" },
+  { text = "Removing the need for a CRS" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Google Earth Engine change where computation happens?"
+explanation = "GEE brings the code to the data - the opposite of download then process."
+options = [
+  { text = "It downloads the archive to your laptop first" },
+  { text = "You send code to Google's servers, computing beside the petabyte archive instead of pulling the data", correct = true },
+  { text = "It runs only on data you upload yourself" },
+  { text = "It converts everything to spreadsheets" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the five stages of an ingestion pipeline?"
+explanation = "Discover with STAC, stream via COG, prepare, analyse, then publish the result as a new STAC Item."
+options = [
+  { text = "Launch, orbit, image, sell, bill" },
+  { text = "Discover, access, prepare, analyse, publish", correct = true },
+  { text = "Plan, code, build, test, deploy" },
+  { text = "Logs, metrics, traces, alerts, dashboards" },
+]
+
+[[lessons.quiz]]
+prompt = "What is Analysis Ready Data the pipeline aims to produce?"
+explanation = "ARD is prepared so analysis consumes it directly, without per-scene fiddling."
+options = [
+  { text = "Uncorrected raw sensor counts" },
+  { text = "Consistently corrected, gridded, cloud-masked imagery you can stack directly", correct = true },
+  { text = "A proprietary single-vendor format" },
+  { text = "Imagery with the atmosphere still included" },
+]

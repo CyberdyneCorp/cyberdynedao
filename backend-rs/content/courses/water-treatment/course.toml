@@ -1,0 +1,477 @@
+title = "Water Supply and Treatment"
+description = "Turning raw water into safe drinking water: demand and source selection, the conventional treatment train from coagulation to disinfection, advanced processes like membranes and advanced oxidation, and distribution - with worked design calculations, WHO/EPA and ABNT NBR references, and a diagram in every lesson."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a water 'treatment train'?"
+explanation = "Each unit process (coagulation, sedimentation, filtration, disinfection...) does one job and prepares water for the next."
+options = [
+  { text = "A single tank that does everything at once" },
+  { text = "A sequence of physical and chemical unit processes that together turn raw water into safe drinking water", correct = true },
+  { text = "The pipeline that carries water to the city" },
+  { text = "A rail line used to deliver bottled water" },
+]
+
+[[lessons.quiz]]
+prompt = "Which standards does this course ground its examples in?"
+explanation = "Real treatment is driven by health-based limits from bodies like WHO, EPA, and national standards."
+options = [
+  { text = "Only local city bylaws" },
+  { text = "Drinking-water guidelines such as WHO and EPA, plus ABNT NBR and CONAMA in Brazil", correct = true },
+  { text = "Aviation safety standards" },
+  { text = "No standards - just theory" },
+]
+
+[[lessons]]
+title = "Water demand and source selection"
+type = "text"
+duration = "10 min"
+body = "02-water-demand-and-source-selection.md"
+
+[[lessons]]
+title = "Quiz: Water demand and source selection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Average daily demand is estimated primarily from what?"
+explanation = "Q_avg = P * q / 86400; peak factors then scale it to max-day and max-hour flows."
+options = [
+  { text = "Pipe diameter alone" },
+  { text = "Served population multiplied by per-capita consumption, projected to a design horizon", correct = true },
+  { text = "The number of treatment tanks" },
+  { text = "Rainfall only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why apply peaking factors (K1, K2) to average demand?"
+explanation = "Infrastructure is sized for peak flow, not just the daily average."
+options = [
+  { text = "To make the numbers larger for billing" },
+  { text = "Peak-day and peak-hour flows exceed the average, and the plant and pipes must handle those peaks", correct = true },
+  { text = "Because average demand cannot be measured" },
+  { text = "To convert litres to cubic metres" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with surface water, groundwater typically..."
+explanation = "Groundwater is naturally filtered and stable but can need targeted removal of dissolved constituents."
+options = [
+  { text = "is always dirtier and needs more clarification" },
+  { text = "is steadier and often lower in turbidity, but may carry hardness, iron, manganese, nitrate or arsenic", correct = true },
+  { text = "never requires any treatment" },
+  { text = "has higher turbidity after every rainfall" },
+]
+
+[[lessons]]
+title = "Coagulation and flocculation"
+type = "text"
+duration = "11 min"
+body = "04-coagulation-and-flocculation.md"
+
+[[lessons]]
+title = "Quiz: Coagulation and flocculation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do colloidal particles in raw water not settle on their own?"
+explanation = "Coagulation neutralizes those charges so particles can stick together."
+options = [
+  { text = "They are heavier than water" },
+  { text = "They carry like surface charges that make them repel each other, keeping them suspended", correct = true },
+  { text = "They dissolve completely" },
+  { text = "They are always removed by gravity in seconds" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the key difference in mixing between coagulation and flocculation?"
+explanation = "Fast mix disperses the coagulant and neutralizes charge; slow mix grows flocs without shearing them."
+options = [
+  { text = "Both use identical slow mixing" },
+  { text = "Coagulation is rapid high-energy mixing over seconds; flocculation is slow gentle mixing over 20-40 minutes", correct = true },
+  { text = "Coagulation is slow, flocculation is rapid" },
+  { text = "Neither involves any mixing" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a jar test used to determine?"
+explanation = "Bench-scale jars at varying doses reveal the dose that settles best; overdosing can restabilize colloids."
+options = [
+  { text = "The pipe diameter for distribution" },
+  { text = "The chlorine residual at the tap" },
+  { text = "The optimal coagulant dose and conditions for good floc formation at the water's pH", correct = true },
+  { text = "The population to be served" },
+]
+
+[[lessons]]
+title = "Sedimentation and flotation"
+type = "text"
+duration = "11 min"
+body = "06-sedimentation-and-flotation.md"
+
+[[lessons]]
+title = "Quiz: Sedimentation and flotation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The surface overflow rate for a settling basin depends mainly on..."
+explanation = "Ideal settling theory: a particle is captured if its settling velocity is at least Q/A."
+options = [
+  { text = "the depth of the basin" },
+  { text = "the flow divided by the plan surface area (area, not depth)", correct = true },
+  { text = "the chlorine dose" },
+  { text = "the pipe material" },
+]
+
+[[lessons.quiz]]
+prompt = "When is dissolved air flotation (DAF) preferred over sedimentation?"
+explanation = "DAF uses microbubbles to float light flocs that would not sink."
+options = [
+  { text = "When flocs are dense and settle quickly" },
+  { text = "When flocs are light and settle poorly - algae-laden or low-turbidity, highly coloured water", correct = true },
+  { text = "When there is no coagulation step" },
+  { text = "Only for groundwater with high hardness" },
+]
+
+[[lessons.quiz]]
+prompt = "How do inclined plate or tube settlers improve a basin?"
+explanation = "Since capture depends on area, more inclined surface area means higher throughput in the same tank."
+options = [
+  { text = "They add chemicals to the water" },
+  { text = "They heat the water to settle faster" },
+  { text = "They multiply the effective settling area within the same footprint, raising capacity", correct = true },
+  { text = "They remove the need for coagulation" },
+]
+
+[[lessons]]
+title = "Filtration"
+type = "text"
+duration = "11 min"
+body = "08-filtration.md"
+
+[[lessons]]
+title = "Quiz: Filtration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does granular media filtration mainly capture particles?"
+explanation = "That is why filter media has depth; capture happens throughout."
+options = [
+  { text = "Only by straining at the surface" },
+  { text = "By depth filtration - particles adhere onto grains throughout the bed, not just on top", correct = true },
+  { text = "By dissolving them" },
+  { text = "By boiling the water" },
+]
+
+[[lessons.quiz]]
+prompt = "What does backwashing a rapid sand filter do?"
+explanation = "Provide enough filters that demand is met while one backwashes."
+options = [
+  { text = "Adds coagulant to the bed" },
+  { text = "Disinfects the water" },
+  { text = "Reverses flow to fluidize the bed and flush out trapped solids when head loss gets too high", correct = true },
+  { text = "Permanently removes the filter from service" },
+]
+
+[[lessons.quiz]]
+prompt = "What treated-water turbidity target do WHO and EPA push toward?"
+explanation = "Low turbidity signals good particle removal and helps disinfection reach chlorine-resistant pathogens."
+options = [
+  { text = "Below 1 NTU, ideally under 0.3 NTU", correct = true },
+  { text = "Around 50 NTU" },
+  { text = "Turbidity does not matter after filtration" },
+  { text = "Exactly 10 NTU" },
+]
+
+[[lessons]]
+title = "Disinfection - chlorine, UV, ozone"
+type = "text"
+duration = "12 min"
+body = "10-disinfection-chlorine-uv-ozone.md"
+
+[[lessons]]
+title = "Quiz: Disinfection - chlorine, UV, ozone"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the main advantage of chlorine over UV and ozone?"
+explanation = "UV and ozone leave no residual, so they are usually paired with a chlorine dose for the network."
+options = [
+  { text = "It forms no by-products" },
+  { text = "It leaves a lasting residual that protects water through the distribution network to the tap", correct = true },
+  { text = "It requires no contact time" },
+  { text = "It is the weakest oxidant" },
+]
+
+[[lessons.quiz]]
+prompt = "In the CT concept, what do C and t represent?"
+explanation = "CT = C * t; a required CT from tables delivers a target inactivation for a pathogen, temperature and pH."
+options = [
+  { text = "Cost and time" },
+  { text = "Disinfectant residual concentration and contact time - their product sets the log-inactivation achieved", correct = true },
+  { text = "Chlorine and turbidity" },
+  { text = "Capacity and temperature only" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about UV disinfection is correct?"
+explanation = "UV is excellent against chlorine-resistant protozoa but must be paired with chlorine for downstream protection."
+options = [
+  { text = "It leaves a strong chlorine residual" },
+  { text = "It is ineffective against Cryptosporidium" },
+  { text = "It damages microbial DNA and adds no chemicals or DBPs, but leaves no residual for distribution", correct = true },
+  { text = "It generates trihalomethanes" },
+]
+
+[[lessons.quiz]]
+prompt = "A disinfection by-product concern with chlorine is..."
+explanation = "THMs are regulated (EPA limit 80 ug/L); ozone with bromide instead risks bromate."
+options = [
+  { text = "bromate only" },
+  { text = "trihalomethanes and haloacetic acids formed when chlorine reacts with natural organic matter", correct = true },
+  { text = "dissolved oxygen" },
+  { text = "increased turbidity" },
+]
+
+[[lessons]]
+title = "Iron, manganese and hardness removal"
+type = "text"
+duration = "11 min"
+body = "12-iron-manganese-and-hardness-removal.md"
+
+[[lessons]]
+title = "Quiz: Iron, manganese and hardness removal"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the standard way to remove dissolved iron and manganese?"
+explanation = "Fe(II)/Mn(II) are soluble until oxidized; manganese needs a higher pH and oxidizes more slowly than iron."
+options = [
+  { text = "Boil the water" },
+  { text = "Oxidize them (by aeration or an oxidant) to insoluble forms, then filter out the precipitates", correct = true },
+  { text = "Add more coagulant only" },
+  { text = "Raise the turbidity" },
+]
+
+[[lessons.quiz]]
+prompt = "Water hardness is caused by which dissolved ions?"
+explanation = "Hardness scales pipes and wastes soap but is not a health hazard."
+options = [
+  { text = "Sodium and chloride" },
+  { text = "Calcium and magnesium, usually reported as mg/L of CaCO3", correct = true },
+  { text = "Iron and manganese" },
+  { text = "Nitrate and arsenic" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a household ion-exchange softener remove hardness?"
+explanation = "Lime softening is the large-plant alternative: precipitate CaCO3 and Mg(OH)2 at raised pH."
+options = [
+  { text = "It oxidizes calcium into a gas" },
+  { text = "A resin swaps Ca2+ and Mg2+ for Na+, and is regenerated with brine", correct = true },
+  { text = "It filters out dissolved calcium by straining" },
+  { text = "It chlorinates the hardness away" },
+]
+
+[[lessons]]
+title = "Membranes and advanced oxidation"
+type = "text"
+duration = "11 min"
+body = "14-membranes-and-advanced-oxidation.md"
+
+[[lessons]]
+title = "Quiz: Membranes and advanced oxidation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which membrane process is used for seawater desalination?"
+explanation = "RO must apply pressure above the feed's osmotic pressure; seawater RO runs at roughly 55 to 70 bar."
+options = [
+  { text = "Microfiltration" },
+  { text = "Ultrafiltration" },
+  { text = "Reverse osmosis - a dense membrane that rejects monovalent salts under high pressure", correct = true },
+  { text = "Nanofiltration only" },
+]
+
+[[lessons.quiz]]
+prompt = "What do advanced oxidation processes (AOPs) rely on?"
+explanation = "Hydroxyl radicals are a stronger, less selective oxidant than chlorine or ozone and can mineralize micropollutants."
+options = [
+  { text = "Straining by pore size" },
+  { text = "Highly reactive hydroxyl radicals that destroy trace organic pollutants, often from ozone or UV with hydrogen peroxide", correct = true },
+  { text = "Adding calcium to the water" },
+  { text = "Freezing the contaminants" },
+]
+
+[[lessons.quiz]]
+prompt = "A downside of reverse osmosis that must be managed is..."
+explanation = "Recovery r = permeate/feed; the rejected fraction leaves as concentrate that must be handled."
+options = [
+  { text = "it produces no clean water" },
+  { text = "high energy use and a concentrate (brine) stream that needs disposal", correct = true },
+  { text = "it cannot remove any salts" },
+  { text = "it increases turbidity" },
+]
+
+[[lessons]]
+title = "Sludge handling and distribution networks"
+type = "text"
+duration = "11 min"
+body = "16-sludge-handling-and-distribution-networks.md"
+
+[[lessons]]
+title = "Quiz: Sludge handling and distribution networks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Where does most treatment-plant sludge come from?"
+explanation = "Residuals are thickened and dewatered to cut volume before disposal or reuse."
+options = [
+  { text = "The distribution reservoirs" },
+  { text = "The clarifiers (settled coagulant sludge) and filter backwash water", correct = true },
+  { text = "The disinfection contact tank only" },
+  { text = "The consumer taps" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are distribution networks usually built as loops rather than dead-end branches?"
+explanation = "Looped networks are more resilient and have fewer dead-end stagnation zones."
+options = [
+  { text = "To use more pipe for no reason" },
+  { text = "So water can reach any point by multiple paths - improving resilience and reducing stagnation", correct = true },
+  { text = "Because loops need no pumping" },
+  { text = "To avoid maintaining any residual" },
+]
+
+[[lessons.quiz]]
+prompt = "What tool is commonly used to model pressures, flows and residual decay in a distribution network?"
+explanation = "EPANET simulates hydraulics and water quality (like chlorine decay) across a network."
+options = [
+  { text = "AERMOD" },
+  { text = "EPANET", correct = true },
+  { text = "MODFLOW" },
+  { text = "A jar test" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "Average daily water demand is estimated from..."
+explanation = "Q_avg = P * q / 86400; peak factors give max-day and max-hour flows for sizing."
+options = [
+  { text = "the number of tanks in the plant" },
+  { text = "served population times per-capita consumption, then scaled by peak factors", correct = true },
+  { text = "chlorine residual at the tap" },
+  { text = "the pipe material only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct order of the conventional treatment train?"
+explanation = "Destabilize particles, settle them, filter the fines, then disinfect."
+options = [
+  { text = "Disinfection, filtration, coagulation, sedimentation" },
+  { text = "Coagulation and flocculation, sedimentation, filtration, disinfection", correct = true },
+  { text = "Filtration, disinfection, coagulation, sedimentation" },
+  { text = "Sedimentation, disinfection, coagulation, filtration" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the velocity gradient G describe in coagulation and flocculation?"
+explanation = "G = sqrt(P/(mu*V)); rapid mix uses high G, flocculation low G to grow flocs without shearing."
+options = [
+  { text = "The chlorine residual" },
+  { text = "The intensity of mixing - high G for rapid mix, low G for gentle floc growth", correct = true },
+  { text = "The filter loading rate" },
+  { text = "The osmotic pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "The surface overflow rate that sizes a settling basin depends mainly on..."
+explanation = "Ideal settling: a particle is captured if its settling velocity is at least Q/A; inclined plates add area in the same footprint."
+options = [
+  { text = "basin depth" },
+  { text = "flow divided by plan surface area (area, not depth)", correct = true },
+  { text = "chlorine dose" },
+  { text = "pipe diameter" },
+]
+
+[[lessons.quiz]]
+prompt = "Rapid sand filters mainly work by..."
+explanation = "The last particle barrier before disinfection; aim for turbidity under 1 NTU."
+options = [
+  { text = "boiling the water" },
+  { text = "depth filtration - capturing fine particles onto grains throughout the bed, cleaned by backwashing", correct = true },
+  { text = "adding coagulant" },
+  { text = "reverse osmosis" },
+]
+
+[[lessons.quiz]]
+prompt = "In disinfection, the CT concept multiplies..."
+explanation = "A required CT from tables delivers the target log-inactivation for a pathogen at a given temperature and pH."
+options = [
+  { text = "cost times time" },
+  { text = "disinfectant residual concentration times contact time to reach a target inactivation", correct = true },
+  { text = "chlorine times turbidity" },
+  { text = "capacity times temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Which disinfectant leaves a lasting residual to protect the distribution network?"
+explanation = "UV and ozone leave no residual, so they are paired with a chlorine dose for the network."
+options = [
+  { text = "Ultraviolet light" },
+  { text = "Ozone" },
+  { text = "Chlorine (free chlorine)", correct = true },
+  { text = "None of them leave any residual" },
+]
+
+[[lessons.quiz]]
+prompt = "How are dissolved iron and manganese in groundwater removed?"
+explanation = "Manganese oxidizes more slowly and needs a higher pH than iron."
+options = [
+  { text = "Ion exchange for sodium only" },
+  { text = "Oxidize them to insoluble forms (aeration or an oxidant), then filter", correct = true },
+  { text = "Reverse osmosis is the only option" },
+  { text = "They cannot be removed" },
+]
+
+[[lessons.quiz]]
+prompt = "Which membrane process removes monovalent salts for desalination?"
+explanation = "MF/UF remove particles and microbes; NF/RO handle dissolved salts, at an energy and brine cost."
+options = [
+  { text = "Microfiltration" },
+  { text = "Reverse osmosis", correct = true },
+  { text = "Ultrafiltration" },
+  { text = "A rapid sand filter" },
+]
+
+[[lessons.quiz]]
+prompt = "A well-designed distribution network typically features..."
+explanation = "Loops give multiple paths and less stagnation; EPANET models pressures, flows and residual decay."
+options = [
+  { text = "dead-end branches only, with no storage" },
+  { text = "storage reservoirs, adequate pressure, a looped resilient layout, and a maintained disinfectant residual", correct = true },
+  { text = "no pumps and no residual" },
+  { text = "a single pipe with no redundancy" },
+]

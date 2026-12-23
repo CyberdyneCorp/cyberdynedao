@@ -1,0 +1,273 @@
+title = "Engineering Thermodynamics — Advanced"
+description = "State-of-the-art and applied cycles: gas-power cycles (Otto, Diesel, Brayton) with air-standard analysis, refrigeration and heat pumps, exergy (availability) accounting, and computational cycle optimization - with CoolProp-style property code and numeric solvers."
+level = "Advanced"
+
+[[lessons]]
+title = "Gas-power cycles: Otto and Diesel"
+type = "text"
+duration = "13 min"
+body = "00-gas-power-cycles-otto-and-diesel.md"
+
+[[lessons]]
+title = "Quiz: Gas-power cycles: Otto and Diesel"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The air-standard Otto cycle efficiency depends only on:"
+explanation = "eta_Otto = 1 - 1/r^(gamma-1)."
+options = [
+  { text = "Compression ratio r and gamma", correct = true },
+  { text = "Cutoff ratio only" },
+  { text = "Heat added per cycle" },
+  { text = "Pressure ratio" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Diesel cycle, heat is added at constant:"
+explanation = "Diesel adds heat at constant pressure; Otto at constant volume."
+options = [
+  { text = "Pressure", correct = true },
+  { text = "Volume" },
+  { text = "Temperature" },
+  { text = "Entropy" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do diesel engines typically out-efficiency gasoline engines?"
+explanation = "Higher r (14-22) overcomes the constant-pressure cutoff penalty."
+options = [
+  { text = "They run at higher compression ratios", correct = true },
+  { text = "They have lower compression ratios" },
+  { text = "They add heat at constant volume" },
+  { text = "They have no cutoff ratio" },
+]
+
+[[lessons]]
+title = "The Brayton cycle and gas turbines"
+type = "text"
+duration = "13 min"
+body = "02-the-brayton-cycle-and-gas-turbines.md"
+
+[[lessons]]
+title = "Quiz: The Brayton cycle and gas turbines"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Ideal Brayton thermal efficiency depends only on:"
+explanation = "eta = 1 - rp^(-(gamma-1)/gamma)."
+options = [
+  { text = "Pressure ratio rp and gamma", correct = true },
+  { text = "Compression ratio r" },
+  { text = "Cutoff ratio" },
+  { text = "Turbine inlet temperature alone" },
+]
+
+[[lessons.quiz]]
+prompt = "The back-work ratio of a gas turbine is significant because:"
+explanation = "Gas turbines have high back-work ratios (~40-60%), so component efficiencies matter greatly."
+options = [
+  { text = "The compressor consumes a large fraction of turbine work", correct = true },
+  { text = "The turbine produces no work" },
+  { text = "There is no compressor" },
+  { text = "Heat addition is at constant volume" },
+]
+
+[[lessons.quiz]]
+prompt = "Combined-cycle plants reach the highest heat-engine efficiencies by:"
+explanation = "A Rankine bottoming cycle recovers exhaust heat, pushing efficiency past 60%."
+options = [
+  { text = "Using a Rankine bottoming cycle on the Brayton exhaust", correct = true },
+  { text = "Removing the compressor" },
+  { text = "Lowering turbine inlet temperature" },
+  { text = "Using constant-volume combustion" },
+]
+
+[[lessons]]
+title = "Refrigeration and heat pump cycles"
+type = "text"
+duration = "12 min"
+body = "04-refrigeration-and-heat-pump-cycles.md"
+
+[[lessons]]
+title = "Quiz: Refrigeration and heat pump cycles"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In vapour-compression refrigeration, the expansion device is modelled as:"
+explanation = "The expansion valve is isenthalpic: h3 = h4."
+options = [
+  { text = "An isenthalpic throttle", correct = true },
+  { text = "An isentropic turbine" },
+  { text = "An isobaric heater" },
+  { text = "A constant-volume process" },
+]
+
+[[lessons.quiz]]
+prompt = "How are the refrigeration and heat-pump COPs related?"
+explanation = "The heat pump delivers QH = QL + Win, so its COP is one higher."
+options = [
+  { text = "COP_hp = COP_ref + 1", correct = true },
+  { text = "COP_hp = COP_ref - 1" },
+  { text = "COP_hp = COP_ref" },
+  { text = "COP_hp = 1/COP_ref" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to COP as the temperature lift (TH - TL) increases?"
+explanation = "Larger lift means more work per unit heat moved, so COP falls."
+options = [
+  { text = "COP decreases", correct = true },
+  { text = "COP increases" },
+  { text = "COP stays constant" },
+  { text = "COP becomes negative" },
+]
+
+[[lessons]]
+title = "Exergy analysis and the dead state"
+type = "text"
+duration = "13 min"
+body = "06-exergy-analysis-and-the-dead-state.md"
+
+[[lessons]]
+title = "Quiz: Exergy analysis and the dead state"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The dead state used in exergy analysis is:"
+explanation = "Exergy is work available as a system reaches the environmental dead state (T0, p0)."
+options = [
+  { text = "Equilibrium with the environment at T0, p0", correct = true },
+  { text = "Absolute zero" },
+  { text = "The critical point" },
+  { text = "The triple point" },
+]
+
+[[lessons.quiz]]
+prompt = "The Gouy-Stodola relation links exergy destruction to:"
+explanation = "Destroyed exergy equals T0 times entropy generation."
+options = [
+  { text = "Entropy generation: Xdest = T0 * Sgen", correct = true },
+  { text = "Heat added: Xdest = Qin" },
+  { text = "Work output: Xdest = Wnet" },
+  { text = "Pressure ratio" },
+]
+
+[[lessons.quiz]]
+prompt = "Second-law (exergetic) efficiency compares performance against:"
+explanation = "Exergetic efficiency benchmarks against the reversible ideal, exposing real losses."
+options = [
+  { text = "The reversible (ideal) process", correct = true },
+  { text = "Energy input only" },
+  { text = "The dead state pressure" },
+  { text = "The compression ratio" },
+]
+
+[[lessons]]
+title = "Computational cycle optimization"
+type = "text"
+duration = "14 min"
+body = "08-computational-cycle-optimization.md"
+
+[[lessons]]
+title = "Quiz: Computational cycle optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a property library like CoolProp provide in a cycle optimizer?"
+explanation = "CoolProp/REFPROP supply thermophysical properties evaluated each iteration."
+options = [
+  { text = "Accurate fluid state properties (h, s, T, p)", correct = true },
+  { text = "The optimization algorithm itself" },
+  { text = "The mechanical drawings" },
+  { text = "The financial model" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are genetic algorithms or Bayesian optimization used instead of gradient methods for some cycle designs?"
+explanation = "Non-convex, multi-objective design spaces suit GA / Bayesian methods."
+options = [
+  { text = "They handle non-convex, multi-objective trade-offs", correct = true },
+  { text = "They are always faster" },
+  { text = "They need no objective function" },
+  { text = "They ignore constraints" },
+]
+
+[[lessons.quiz]]
+prompt = "A common role for ML surrogate models inside an optimization loop is to:"
+explanation = "Surrogates approximate expensive evaluations, accelerating the search."
+options = [
+  { text = "Replace slow property or simulation calls to speed evaluation", correct = true },
+  { text = "Eliminate the need for design variables" },
+  { text = "Guarantee a global optimum" },
+  { text = "Remove all constraints" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Otto efficiency at compression ratio r = 10 with gamma = 1.4 is about:"
+explanation = "1 - 1/10^0.4 ~ 0.60."
+options = [
+  { text = "0.60", correct = true },
+  { text = "0.40" },
+  { text = "0.25" },
+  { text = "0.90" },
+]
+
+[[lessons.quiz]]
+prompt = "Spark-ignition (gasoline) compression ratio is limited mainly by:"
+explanation = "Knock limits gasoline engines to roughly r = 8-11."
+options = [
+  { text = "Knock / autoignition", correct = true },
+  { text = "Turbine blade stress" },
+  { text = "Condenser pressure" },
+  { text = "Refrigerant GWP" },
+]
+
+[[lessons.quiz]]
+prompt = "Increasing Brayton pressure ratio beyond the optimum:"
+explanation = "Net specific work peaks at an optimum rp; beyond it the compressor erodes net output."
+options = [
+  { text = "Can reduce net specific work as compressor work grows", correct = true },
+  { text = "Always increases net work" },
+  { text = "Has no effect on net work" },
+  { text = "Eliminates the combustor" },
+]
+
+[[lessons.quiz]]
+prompt = "Refrigerant selection (R-134a, R-1234yf, CO2) trades off COP against:"
+explanation = "Modern refrigerant choice balances COP with GWP, safety and operating pressures."
+options = [
+  { text = "Global warming potential, flammability and pressures", correct = true },
+  { text = "Compression ratio only" },
+  { text = "The dead state temperature" },
+  { text = "Turbine inlet temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Exergy destruction in an adiabatic throttle of an ideal gas arises from:"
+explanation = "The irreversible pressure drop generates entropy, destroying exergy (T0 Sgen)."
+options = [
+  { text = "Entropy generation due to the pressure drop", correct = true },
+  { text = "Heat rejection to the environment" },
+  { text = "Shaft work extraction" },
+  { text = "A temperature rise" },
+]
+
+[[lessons.quiz]]
+prompt = "In a well-posed gradient-based cycle optimization, convergence typically looks like:"
+explanation = "Gradient methods on well-posed problems converge quickly and monotonically."
+options = [
+  { text = "A fast, monotone decrease of the objective gap", correct = true },
+  { text = "Random oscillation forever" },
+  { text = "A linear increase" },
+  { text = "No change between iterations" },
+]

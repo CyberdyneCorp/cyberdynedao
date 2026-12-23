@@ -1,0 +1,181 @@
+title = "TypeScript — Intermediate"
+description = "Make the type system work for you: generics, narrowing and type guards, and the built-in utility types — plus classes and enums."
+level = "Intermediate"
+
+[[lessons]]
+title = "Generics"
+type = "text"
+duration = "9 min"
+body = "00-generics.md"
+
+[[lessons]]
+title = "Quiz: Generics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why use generics instead of typing a reusable function with any?"
+explanation = "Generics write reusable code that keeps its types instead of falling back to any."
+options = [
+  { text = "They make the code run faster at runtime" },
+  { text = "They let the function keep its types instead of falling back to any", correct = true },
+  { text = "They disable type checking inside the function body" },
+  { text = "They convert every parameter to a string" },
+]
+
+[[lessons.quiz]]
+prompt = "For function first<T>(arr: T[]): T | undefined, what is T when called with first([1, 2, 3])?"
+explanation = "Calling first([1, 2, 3]) infers T = number, so the return type is number | undefined."
+options = [
+  { text = "string" },
+  { text = "any" },
+  { text = "number", correct = true },
+  { text = "undefined" },
+]
+
+[[lessons.quiz]]
+prompt = "In longest<T extends { length: number }>, what does the extends constraint do?"
+explanation = "extends constrains what T can be, so you can safely use its members such as .length."
+options = [
+  { text = "It limits T so it must have a length member, which can then be used safely", correct = true },
+  { text = "It forces T to always be an array of numbers" },
+  { text = "It makes T optional so the argument can be omitted" },
+  { text = "It copies the length property onto the return value" },
+]
+
+[[lessons]]
+title = "Narrowing & type guards"
+type = "text"
+duration = "9 min"
+body = "02-narrowing-type-guards.md"
+
+[[lessons]]
+title = "Quiz: Narrowing & type guards"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When a value has a union type, what does TypeScript do as you check it?"
+explanation = "TypeScript narrows a union to a specific type as you check it, making member access safe."
+options = [
+  { text = "It widens the value to any so all members are allowed" },
+  { text = "It narrows the value to a specific type so member access is safe", correct = true },
+  { text = "It throws a compile error until you add a cast" },
+  { text = "It converts the value to a string automatically" },
+]
+
+[[lessons.quiz]]
+prompt = "Which guard is used to check that an object has a particular property?"
+explanation = "The in guard checks that a property exists on the value; typeof is for primitives and instanceof for classes."
+options = [
+  { text = "typeof" },
+  { text = "instanceof" },
+  { text = "in", correct = true },
+  { text = "extends" },
+]
+
+[[lessons.quiz]]
+prompt = "In a discriminated union, what lets TypeScript narrow object unions exhaustively?"
+explanation = "A shared literal tag like kind lets TS narrow object unions exhaustively in a switch."
+options = [
+  { text = "A shared literal tag such as kind on each member", correct = true },
+  { text = "Declaring every member with the any type" },
+  { text = "Wrapping each member in a generic Box<T>" },
+  { text = "Marking all properties as readonly" },
+]
+
+[[lessons]]
+title = "Utility types & classes"
+type = "text"
+duration = "8 min"
+body = "04-utility-types-classes.md"
+
+[[lessons]]
+title = "Quiz: Utility types & classes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Partial<User> produce?"
+explanation = "Partial<User> makes all properties of User optional."
+options = [
+  { text = "A type with all properties of User made optional", correct = true },
+  { text = "A type with the email property removed" },
+  { text = "A type keeping only the name property" },
+  { text = "A record mapping numbers to User values" },
+]
+
+[[lessons.quiz]]
+prompt = "Which utility type drops the email property from User?"
+explanation = "Omit<User, \"email\"> removes the email property; Pick would instead keep only the named property."
+options = [
+  { text = "Pick<User, \"email\">" },
+  { text = "Omit<User, \"email\">", correct = true },
+  { text = "Partial<User>" },
+  { text = "Record<number, User>" },
+]
+
+[[lessons.quiz]]
+prompt = "When are access modifiers like private and readonly checked?"
+explanation = "private, protected, public, and readonly are checked at compile time."
+options = [
+  { text = "Only at runtime when the object is created" },
+  { text = "At compile time", correct = true },
+  { text = "Only when the enum is defined" },
+  { text = "Never, they are documentation only" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "What problem do generics solve in TypeScript?"
+explanation = "Generics write reusable code that keeps its types instead of falling back to any."
+options = [
+  { text = "They let you write reusable code that keeps its types instead of falling back to any", correct = true },
+  { text = "They make functions run faster by skipping type checks" },
+  { text = "They replace classes with plain objects" },
+  { text = "They force every value to be a string" },
+]
+
+[[lessons.quiz]]
+prompt = "Which guard checks the type of a primitive value like a string or number?"
+explanation = "typeof is the guard used to narrow primitives; instanceof is for classes and in checks for a property."
+options = [
+  { text = "instanceof" },
+  { text = "in" },
+  { text = "typeof", correct = true },
+  { text = "extends" },
+]
+
+[[lessons.quiz]]
+prompt = "Which utility type keeps only the name property of User?"
+explanation = "Pick<User, \"name\"> keeps only the named property."
+options = [
+  { text = "Omit<User, \"name\">" },
+  { text = "Pick<User, \"name\">", correct = true },
+  { text = "Partial<User>" },
+  { text = "Record<number, User>" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes a discriminated union narrow exhaustively in a switch?"
+explanation = "A shared literal tag like kind lets TypeScript narrow the union exhaustively."
+options = [
+  { text = "Each member sharing a literal tag such as kind", correct = true },
+  { text = "Every member being declared as any" },
+  { text = "Constraining the union with extends" },
+  { text = "Marking the union readonly" },
+]
+
+[[lessons.quiz]]
+prompt = "Together, what do utility types and generics let you do?"
+explanation = "Utility types plus generics let you describe almost any shape precisely."
+options = [
+  { text = "Describe almost any shape precisely", correct = true },
+  { text = "Run TypeScript without compiling it" },
+  { text = "Disable all compile-time type checks" },
+  { text = "Avoid ever declaring an interface" },
+]

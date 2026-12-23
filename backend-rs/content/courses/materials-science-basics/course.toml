@@ -1,0 +1,273 @@
+title = "Materials Science & Engineering — Basics"
+description = "The foundations of why materials behave as they do: the four classes of engineering materials and the structure-property-processing triangle, atomic bonding, crystal structures and the unit cell, the elastic regime (stress, strain, Young's modulus and Poisson's ratio), and the basic vocabulary of strength, ductility and toughness read off a tensile test. Interactive plots and classification diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "What materials science is"
+type = "text"
+duration = "10 min"
+body = "00-what-materials-science-is.md"
+
+[[lessons]]
+title = "Quiz: What materials science is"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The central paradigm of materials science links which factors?"
+explanation = "The structure-property-processing-performance tetrahedron is the field's core idea."
+options = [
+  { text = "structure, properties, processing and performance", correct = true },
+  { text = "price, weight, colour and brand" },
+  { text = "voltage, current and resistance" },
+  { text = "only chemical composition" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of these is a ceramic?"
+explanation = "Alumina is an oxide ceramic; copper is a metal, nylon a polymer, CFRP a composite."
+options = [
+  { text = "alumina (Al2O3)", correct = true },
+  { text = "copper" },
+  { text = "nylon" },
+  { text = "carbon-fibre-reinforced polymer" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can slow-cooled and quenched steel of the same chemistry differ so much?"
+explanation = "Processing (cooling rate) alters the structure, which alters properties like hardness."
+options = [
+  { text = "different processing changes the internal structure", correct = true },
+  { text = "their atomic numbers differ" },
+  { text = "Young's modulus is changed by cooling rate" },
+  { text = "they are actually different elements" },
+]
+
+[[lessons]]
+title = "Atomic bonding"
+type = "text"
+duration = "11 min"
+body = "02-atomic-bonding.md"
+
+[[lessons]]
+title = "Quiz: Atomic bonding"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which primary bond involves a shared sea of delocalised electrons?"
+explanation = "Metallic bonding has delocalised electrons, giving ductility and conductivity."
+options = [
+  { text = "metallic", correct = true },
+  { text = "ionic" },
+  { text = "covalent" },
+  { text = "van der Waals" },
+]
+
+[[lessons.quiz]]
+prompt = "In an interatomic potential U(r), the equilibrium spacing r0 is where:"
+explanation = "At r0 the potential is minimum and the net force F = -dU/dr is zero."
+options = [
+  { text = "U(r) is a minimum (net force is zero)", correct = true },
+  { text = "U(r) is maximum" },
+  { text = "the repulsion is largest" },
+  { text = "r is infinite" },
+]
+
+[[lessons.quiz]]
+prompt = "A deeper, narrower potential well generally means the material is:"
+explanation = "Greater curvature at r0 gives higher stiffness (Young's modulus) and melting point."
+options = [
+  { text = "stiffer with a higher melting point", correct = true },
+  { text = "softer and lower melting" },
+  { text = "electrically insulating only" },
+  { text = "always ductile" },
+]
+
+[[lessons]]
+title = "Crystal structures & the unit cell"
+type = "text"
+duration = "12 min"
+body = "04-crystal-structures-the-unit-cell.md"
+
+[[lessons]]
+title = "Quiz: Crystal structures & the unit cell"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which structures are close-packed with an atomic packing factor of 0.74?"
+explanation = "FCC and HCP are close-packed at APF 0.74; BCC is 0.68."
+options = [
+  { text = "FCC and HCP", correct = true },
+  { text = "BCC and FCC" },
+  { text = "BCC only" },
+  { text = "simple cubic and BCC" },
+]
+
+[[lessons.quiz]]
+prompt = "How many atoms belong to a BCC unit cell?"
+explanation = "BCC has 8 corner atoms (1/8 each) plus 1 body-centre atom = 2 atoms per cell."
+options = [
+  { text = "2", correct = true },
+  { text = "1" },
+  { text = "4" },
+  { text = "6" },
+]
+
+[[lessons.quiz]]
+prompt = "Iron transforming from BCC ferrite to FCC austenite on heating is an example of:"
+explanation = "The same element adopting different crystal structures is polymorphism/allotropy."
+options = [
+  { text = "polymorphism (allotropy)", correct = true },
+  { text = "diffusion-less melting" },
+  { text = "a change in atomic number" },
+  { text = "corrosion" },
+]
+
+[[lessons]]
+title = "Stress, strain & elasticity"
+type = "text"
+duration = "12 min"
+body = "06-stress-strain-elasticity.md"
+
+[[lessons]]
+title = "Quiz: Stress, strain & elasticity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Engineering stress is defined as:"
+explanation = "Engineering stress sigma = F/A0; strain is the dimensionless dL/L0."
+options = [
+  { text = "force divided by original cross-sectional area, F/A0", correct = true },
+  { text = "change in length divided by original length" },
+  { text = "force times length" },
+  { text = "area divided by force" },
+]
+
+[[lessons.quiz]]
+prompt = "Hooke's law in the elastic regime states:"
+explanation = "In the linear elastic region stress is proportional to strain: sigma = E*epsilon."
+options = [
+  { text = "sigma = E * epsilon", correct = true },
+  { text = "sigma = epsilon / E" },
+  { text = "epsilon = E * sigma" },
+  { text = "E = sigma * epsilon" },
+]
+
+[[lessons.quiz]]
+prompt = "Poisson's ratio describes:"
+explanation = "Poisson's ratio nu = -lateral strain / axial strain, about 0.3 for metals."
+options = [
+  { text = "transverse contraction relative to axial extension", correct = true },
+  { text = "the slope of the elastic line" },
+  { text = "the area under the stress-strain curve" },
+  { text = "the energy absorbed before fracture" },
+]
+
+[[lessons]]
+title = "The tensile test & mechanical properties"
+type = "text"
+duration = "12 min"
+body = "08-the-tensile-test-mechanical-properties.md"
+
+[[lessons]]
+title = "Quiz: The tensile test & mechanical properties"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Yield strength is conventionally measured using the:"
+explanation = "Yield strength is taken at the 0.2 percent plastic-strain offset."
+options = [
+  { text = "0.2 percent offset method", correct = true },
+  { text = "peak of the curve" },
+  { text = "fracture point" },
+  { text = "initial slope" },
+]
+
+[[lessons.quiz]]
+prompt = "Toughness on a stress-strain curve corresponds to:"
+explanation = "Toughness is the total energy absorbed before fracture, the area under the curve."
+options = [
+  { text = "the area under the whole curve (energy absorbed)", correct = true },
+  { text = "the slope of the elastic region" },
+  { text = "the maximum stress only" },
+  { text = "the strain at yield" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with engineering stress, true stress during necking:"
+explanation = "True stress F/A_instantaneous keeps rising as the neck reduces the area."
+options = [
+  { text = "keeps rising because it uses the shrinking instantaneous area", correct = true },
+  { text = "is always equal to engineering stress" },
+  { text = "drops to zero immediately" },
+  { text = "is independent of cross-section" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which class is bonded by long covalent chains held together by weak secondary bonds?"
+explanation = "Polymers are long covalent chains with weak van der Waals / hydrogen bonds between them."
+options = [
+  { text = "polymers", correct = true },
+  { text = "metals" },
+  { text = "ceramics" },
+  { text = "intermetallics" },
+]
+
+[[lessons.quiz]]
+prompt = "Young's modulus E is primarily determined by:"
+explanation = "E reflects bond stiffness and is barely changed by processing, unlike strength."
+options = [
+  { text = "the stiffness of the atomic bonds (curvature of U(r))", correct = true },
+  { text = "the grain size" },
+  { text = "the amount of cold work" },
+  { text = "the safety factor chosen by the designer" },
+]
+
+[[lessons.quiz]]
+prompt = "Which structure typically gives the greatest ductility?"
+explanation = "FCC metals (Al, Cu) have many close-packed slip systems and are very ductile."
+options = [
+  { text = "FCC, with many slip systems", correct = true },
+  { text = "HCP, with few slip systems" },
+  { text = "amorphous glass" },
+  { text = "simple cubic" },
+]
+
+[[lessons.quiz]]
+prompt = "A material that fractures near its elastic limit with almost no plastic strain is:"
+explanation = "Little or no plastic strain before fracture defines brittle behaviour (e.g. ceramics)."
+options = [
+  { text = "brittle", correct = true },
+  { text = "ductile" },
+  { text = "viscoelastic" },
+  { text = "superplastic" },
+]
+
+[[lessons.quiz]]
+prompt = "The atomic packing factor (APF) measures:"
+explanation = "APF = (atoms per cell * atomic volume) / unit-cell volume."
+options = [
+  { text = "the fraction of unit-cell volume filled by atoms", correct = true },
+  { text = "the number of grains per unit area" },
+  { text = "the stress at yield" },
+  { text = "the diffusion coefficient" },
+]
+
+[[lessons.quiz]]
+prompt = "Reading a tensile curve, the ultimate tensile strength (UTS) is:"
+explanation = "UTS is the maximum (peak) engineering stress reached during the test."
+options = [
+  { text = "the peak stress on the curve", correct = true },
+  { text = "the stress at 0.2 percent offset" },
+  { text = "the slope of the elastic region" },
+  { text = "the strain at fracture" },
+]

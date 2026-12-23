@@ -1,0 +1,116 @@
+title = "Git & Version Control — Basics"
+description = "Version control from first principles: why it exists, Git's three areas, commits as snapshots, branching and merging, and working with remotes. With a runnable model of the commit graph."
+level = "Beginner"
+
+[[lessons]]
+title = "Why version control?"
+type = "text"
+duration = "8 min"
+body = "00-why-version-control.md"
+
+[[lessons]]
+title = "The three areas & your first commits"
+type = "text"
+duration = "10 min"
+body = "01-the-three-areas-your-first-commits.md"
+
+[[lessons]]
+title = "Commits as snapshots: the graph"
+type = "text"
+duration = "9 min"
+body = "02-commits-as-snapshots-the-graph.md"
+
+[[lessons]]
+title = "Model the commit graph"
+type = "code"
+duration = "12 min"
+body = "03-model-the-commit-graph.md"
+
+[[lessons]]
+title = "Branches & HEAD"
+type = "text"
+duration = "9 min"
+body = "04-branches-head.md"
+
+[[lessons]]
+title = "Merging branches"
+type = "text"
+duration = "9 min"
+body = "05-merging-branches.md"
+
+[[lessons]]
+title = "Working with remotes"
+type = "text"
+duration = "9 min"
+body = "06-working-with-remotes.md"
+
+[[lessons]]
+title = ".gitignore & undoing things"
+type = "text"
+duration = "8 min"
+body = "07-gitignore-undoing-things.md"
+
+[[lessons]]
+title = "Quiz: Git Basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Git store at each commit?"
+explanation = "Git is snapshot-based; unchanged files are shared internally for efficiency."
+options = [
+  { text = "A snapshot of all tracked files (sharing unchanged ones), plus parent, author, message", correct = true },
+  { text = "Only the diff (lines added/removed) from the previous commit" },
+  { text = "Just the message and timestamp" },
+  { text = "A compressed copy of the remote server" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a Git branch, technically?"
+explanation = "Branches are just pointers — which is why creating/switching them is instant."
+options = [
+  { text = "A lightweight, movable pointer to a commit", correct = true },
+  { text = "A full copy of the repository" },
+  { text = "A folder containing duplicated files" },
+  { text = "A remote server" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the staging area for?"
+explanation = "`git add` stages a curated set of changes so commits are focused and logical."
+options = [
+  { text = "Choosing exactly which changes go into the next commit", correct = true },
+  { text = "Storing the remote's history" },
+  { text = "Backing up deleted files" },
+  { text = "Running the test suite" },
+]
+
+[[lessons.quiz]]
+prompt = "When does a merge fast-forward instead of creating a merge commit?"
+explanation = "With no divergence, Git moves the pointer forward; divergence needs a 2-parent merge commit."
+options = [
+  { text = "When the target branch hasn't advanced since you branched — the pointer just slides forward", correct = true },
+  { text = "When both branches changed the same lines" },
+  { text = "Whenever you push to a remote" },
+  { text = "Only on the main branch" },
+]
+
+[[lessons.quiz]]
+prompt = "Why prefer `git revert` over `git reset --hard` for already-pushed commits?"
+explanation = "Rewriting public history breaks others' clones; revert is safe because it only adds history."
+options = [
+  { text = "revert adds a new commit that undoes changes without rewriting shared history", correct = true },
+  { text = "reset is slower" },
+  { text = "revert deletes the remote" },
+  { text = "reset only works offline" },
+]
+
+[[lessons.quiz]]
+prompt = "What belongs in .gitignore?"
+explanation = "Ignore generated/dependency files and never commit secrets."
+options = [
+  { text = "Build output, dependencies, logs, and secrets like .env", correct = true },
+  { text = "Your source code" },
+  { text = "The commit messages" },
+  { text = "Branch pointers" },
+]

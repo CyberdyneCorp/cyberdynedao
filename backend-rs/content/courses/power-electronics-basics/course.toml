@@ -1,0 +1,304 @@
+title = "Power Electronics — Basics"
+description = "Convert and control electrical energy efficiently with switches: why switching beats linear, the power devices (MOSFET, IGBT, thyristor), PWM, rectifiers, and the buck converter - with dual MATLAB/Python, interactive plots, and a runnable PWM lab."
+level = "Beginner"
+
+[[lessons]]
+title = "What is power electronics? A short history"
+type = "text"
+duration = "10 min"
+body = "00-what-is-power-electronics-a-short-history.md"
+
+[[lessons]]
+title = "Quiz: What is power electronics? A short history"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which of the four basic power conversions is performed by a rectifier?"
+explanation = "A rectifier converts AC to DC. DC-DC is a converter, DC-AC is an inverter, and AC-AC is a cycloconverter or matrix converter."
+options = [
+  { text = "DC to DC" },
+  { text = "AC to DC", correct = true },
+  { text = "DC to AC" },
+  { text = "AC to AC" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a switching converter achieve much higher efficiency than a linear regulator?"
+explanation = "A switcher toggles the switch fully on or fully off (low loss) and uses an inductor and capacitor to deliver a smooth output, reaching 90 to 98 percent. The linear regulator wastes the dropped voltage as heat."
+options = [
+  { text = "It drops the excess voltage across a transistor as heat" },
+  { text = "It keeps the switch either fully on or fully off, both low-loss states, and filters with L and C", correct = true },
+  { text = "It uses a larger resistor to share the load" },
+  { text = "Its efficiency equals the output-to-input voltage ratio" },
+]
+
+[[lessons.quiz]]
+prompt = "Which device was the first solid-state controllable power switch, ruling high-power AC control for decades?"
+explanation = "The thyristor (SCR), introduced in 1957, was the first solid-state controllable power switch. The MOSFET (1970s) and IGBT (1980s) came later."
+options = [
+  { text = "The power MOSFET" },
+  { text = "The IGBT" },
+  { text = "The thyristor (SCR)", correct = true },
+  { text = "The GaN transistor" },
+]
+
+[[lessons]]
+title = "The ideal switch & real power devices"
+type = "text"
+duration = "11 min"
+body = "02-the-ideal-switch-real-power-devices.md"
+
+[[lessons]]
+title = "Quiz: The ideal switch & real power devices"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What characterizes the ideal switch that real power devices try to approximate?"
+explanation = "The ideal switch has zero voltage drop when on, zero current when off, and switches instantaneously, giving zero loss. Real devices fall short, and that gap is where losses live."
+options = [
+  { text = "Zero voltage drop when on, zero current when off, instantaneous switching, so zero loss", correct = true },
+  { text = "A fixed forward voltage drop of 0.7 V" },
+  { text = "A constant on-resistance that dissipates I squared R" },
+  { text = "A slow but rugged latching turn-on" },
+]
+
+[[lessons.quiz]]
+prompt = "Which device family is best matched to very high power AC applications such as the grid and rail?"
+explanation = "Thyristors (SCRs) are slow but handle enormous power and are rugged, making them the choice for very high power AC such as grid and rail. MOSFETs and GaN suit low-voltage high-frequency work."
+options = [
+  { text = "MOSFET" },
+  { text = "GaN" },
+  { text = "Thyristor / SCR", correct = true },
+  { text = "Diode" },
+]
+
+[[lessons.quiz]]
+prompt = "How does switching loss differ from conduction loss in a power device?"
+explanation = "Switching loss comes from the voltage and current overlapping during the brief transition each cycle, so it grows with switching frequency. Conduction loss (I squared R or V times I) occurs while the device conducts."
+options = [
+  { text = "Switching loss occurs while the device is fully on, conduction loss during transitions" },
+  { text = "Switching loss happens during on/off transitions and grows with switching frequency, while conduction loss occurs while the device conducts", correct = true },
+  { text = "Both are independent of switching frequency" },
+  { text = "Conduction loss only happens at turn-off" },
+]
+
+[[lessons]]
+title = "PWM: controlling power by switching"
+type = "text"
+duration = "11 min"
+body = "04-pwm-controlling-power-by-switching.md"
+
+[[lessons]]
+title = "Quiz: PWM: controlling power by switching"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a PWM signal switching between 0 and Vin, what is the average output voltage?"
+explanation = "The average of a PWM signal that toggles between 0 and Vin is Vavg = D times Vin, where D is the duty cycle (on-time fraction) between 0 and 1."
+options = [
+  { text = "Vin divided by D" },
+  { text = "D times Vin", correct = true },
+  { text = "Vin minus D" },
+  { text = "D squared times Vin" },
+]
+
+[[lessons.quiz]]
+prompt = "What recovers the smooth DC average from the switched PWM waveform with almost no loss?"
+explanation = "A low-pass LC filter passes the DC average and blocks the switching ripple, and because an inductor and capacitor store energy rather than burning it, there is almost no loss."
+options = [
+  { text = "A series resistor" },
+  { text = "A low-pass LC filter that passes the DC average and blocks the switching ripple", correct = true },
+  { text = "A larger gate driver" },
+  { text = "A second switch in parallel" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the effect of raising the switching frequency fsw?"
+explanation = "Higher fsw lets the filter inductor and capacitor be smaller, but it raises switching loss, which is the central trade-off."
+options = [
+  { text = "It allows a smaller L and C but increases switching loss", correct = true },
+  { text = "It requires a larger L and C and reduces switching loss" },
+  { text = "It has no effect on filter size or loss" },
+  { text = "It eliminates the need for an LC filter" },
+]
+
+[[lessons]]
+title = "Rectifiers: AC to DC"
+type = "text"
+duration = "10 min"
+body = "06-rectifiers-ac-to-dc.md"
+
+[[lessons]]
+title = "Quiz: Rectifiers: AC to DC"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many diodes does a single-phase bridge rectifier use?"
+explanation = "The standard single-phase bridge rectifier uses 4 diodes. A half-wave uses 1, a full-wave center-tap uses 2, and a three-phase bridge uses 6."
+options = [
+  { text = "1" },
+  { text = "2" },
+  { text = "4", correct = true },
+  { text = "6" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with a half-wave rectifier on the same line, what is the ripple frequency of a full-wave or bridge rectifier?"
+explanation = "A full-wave or bridge rectifier produces ripple at twice the line frequency, so a smaller reservoir capacitor suffices for the same ripple. Half-wave ripples at the line frequency; a three-phase bridge at six times."
+options = [
+  { text = "Half the line frequency" },
+  { text = "Equal to the line frequency" },
+  { text = "Twice the line frequency", correct = true },
+  { text = "Six times the line frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a capacitor-input rectifier give a poor power factor?"
+explanation = "A cap-input rectifier draws current in narrow spikes at the voltage peaks, giving a poor power factor and harmonic current, which is why high-power supplies add power-factor correction."
+options = [
+  { text = "It draws current in narrow spikes at the voltage peaks", correct = true },
+  { text = "It draws a perfectly sinusoidal current" },
+  { text = "It uses thyristors instead of diodes" },
+  { text = "It has no reservoir capacitor" },
+]
+
+[[lessons]]
+title = "Introduction to the buck converter"
+type = "text"
+duration = "11 min"
+body = "08-introduction-to-the-buck-converter.md"
+
+[[lessons]]
+title = "Quiz: Introduction to the buck converter"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the output voltage of an ideal buck converter?"
+explanation = "The buck converter steps down, with Vout = D times Vin. The boost gives Vin over (1 minus D) and the buck-boost gives the inverted ratio."
+options = [
+  { text = "Vin divided by (1 minus D)" },
+  { text = "D times Vin", correct = true },
+  { text = "Vin divided by D" },
+  { text = "negative D over (1 minus D) times Vin" },
+]
+
+[[lessons.quiz]]
+prompt = "What carries the inductor current when the buck converter switch turns off?"
+explanation = "When the switch turns off, the inductor current keeps flowing through the freewheeling diode, releasing the inductor's stored energy to the load."
+options = [
+  { text = "The input source directly" },
+  { text = "The freewheeling diode", correct = true },
+  { text = "The gate driver" },
+  { text = "A series resistor" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the buck converter efficient compared with a linear regulator?"
+explanation = "The buck never drops the excess voltage across a resistive element; the switch is on (tiny Rds-on loss) or off, and the inductor and capacitor store and release energy, so real bucks hit 90 to 95 percent or more."
+options = [
+  { text = "It drops the excess voltage across a resistive element" },
+  { text = "The switch is either on with tiny Rds-on loss or off, and the inductor and capacitor store and release energy without dissipating it", correct = true },
+  { text = "It runs at a very low switching frequency" },
+  { text = "It avoids using any inductor or capacitor" },
+]
+
+[[lessons]]
+title = "Lab: PWM and average voltage"
+type = "code"
+duration = "12 min"
+body = "10-lab-pwm-and-average-voltage.md"
+
+[[lessons]]
+title = "Quiz: Lab: PWM and average voltage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what does multiplying Vin by the boolean ((t*fsw) % 1.0) < D produce?"
+explanation = "The expression is high during the first fraction D of each switching period, so multiplying by Vin gives a PWM waveform that toggles between Vin and 0."
+options = [
+  { text = "A sine wave at frequency fsw" },
+  { text = "A PWM signal that is high for the first fraction D of each switching period", correct = true },
+  { text = "A constant DC level of D times Vin" },
+  { text = "A triangle carrier waveform" },
+]
+
+[[lessons.quiz]]
+prompt = "What role does the first-order RC averaging loop play in the lab?"
+explanation = "The RC averaging loop models the low-pass LC filter, recovering the smooth average (near D times Vin) from the switched PWM signal."
+options = [
+  { text = "It models the LC filter's job of recovering the average from the PWM", correct = true },
+  { text = "It generates the switching frequency" },
+  { text = "It increases the duty cycle over time" },
+  { text = "It measures the gate-drive current" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lab, setting D = 0.75 with Vin = 12 V makes the filtered average rise to about what value?"
+explanation = "With D = 0.75 and Vin = 12 V, the average D times Vin equals 9 V, as the lab's try-it-yourself step notes."
+options = [
+  { text = "3 V" },
+  { text = "4.2 V" },
+  { text = "9 V", correct = true },
+  { text = "12 V" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which sequence of conversions describes a variable-speed AC motor drive?"
+explanation = "A variable-speed motor drive rectifies the mains (AC to DC) and then inverts the DC bus to adjustable-frequency AC, an AC to DC to AC chain."
+options = [
+  { text = "AC to DC only" },
+  { text = "DC to AC only" },
+  { text = "AC to DC to AC", correct = true },
+  { text = "DC to DC to DC" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about the duty cycle D is correct across PWM and the buck converter?"
+explanation = "The duty cycle D is the on-time fraction, between 0 and 1, and the average (and ideal buck output) is D times Vin."
+options = [
+  { text = "D ranges from 0 to 1 and the average output is D times Vin", correct = true },
+  { text = "D can exceed 1 to boost the output above Vin" },
+  { text = "D sets the switching frequency" },
+  { text = "D is the ratio of off-time to total period" },
+]
+
+[[lessons.quiz]]
+prompt = "Which device best fits high-voltage, high-current motor drives and EV traction?"
+explanation = "The IGBT marries MOSFET-style gate-voltage drive with bipolar current handling, making it the sweet spot for medium-to-high voltage and current such as motor drives and EVs."
+options = [
+  { text = "Diode" },
+  { text = "IGBT", correct = true },
+  { text = "Thyristor / SCR" },
+  { text = "Schottky diode" },
+]
+
+[[lessons.quiz]]
+prompt = "A bridge rectifier feeds a reservoir capacitor. Why does its ripple frequency being twice the line frequency help?"
+explanation = "Full-wave and bridge rectifiers ripple at twice the line frequency, and since Vripple is roughly Iload over (fripple times C), a higher ripple frequency means a smaller cap suffices for the same ripple."
+options = [
+  { text = "It lets a smaller capacitor achieve the same ripple", correct = true },
+  { text = "It increases the power factor to unity" },
+  { text = "It removes the need for any capacitor" },
+  { text = "It doubles the output voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the throughline of the whole power-electronics field as the course frames it?"
+explanation = "The course's throughline is to switch fast between fully on and fully off, filter the result with L and C, control the duty cycle (or frequency) to set the output, and manage the heat that switching creates."
+options = [
+  { text = "Drop excess voltage across a transistor and dissipate it as heat" },
+  { text = "Switch fully on and off, filter with L and C, control the duty cycle to set the output, and manage the heat", correct = true },
+  { text = "Use only linear regulators to keep the output clean" },
+  { text = "Avoid switching to eliminate EMI entirely" },
+]

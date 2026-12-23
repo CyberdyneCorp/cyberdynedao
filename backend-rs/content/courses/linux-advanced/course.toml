@@ -1,0 +1,345 @@
+title = "Linux — Advanced: Device Drivers"
+description = "Write real device drivers. The Linux driver model and probe/remove lifecycle, platform drivers bound through the Device Tree, interrupts and DMA, then the major driver families — block, network, PCI and USB — and how to debug kernel code when it goes wrong."
+level = "Advanced"
+
+[[lessons]]
+title = "The Linux device model"
+type = "text"
+duration = "10 min"
+body = "00-the-linux-device-model.md"
+
+[[lessons]]
+title = "Quiz: The Linux device model"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Linux device model, what does the bus core do when a discovered device matches a driver's id_table?"
+explanation = "On a match the bus core calls the driver's probe(device) to bring the device up."
+options = [
+  { text = "It loads the module from /sys automatically" },
+  { text = "It calls that driver's probe(device)", correct = true },
+  { text = "It calls the driver's remove() first" },
+  { text = "It allocates a gendisk for the device" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of the devm_* managed-resource helpers?"
+explanation = "devm_* helpers bind a resource's lifetime to the device, eliminating manual cleanup on remove or probe failure."
+options = [
+  { text = "They tie a resource's lifetime to the device so the core frees them on remove or probe failure", correct = true },
+  { text = "They speed up DMA transfers by caching bus addresses" },
+  { text = "They replace the id_table with a Device Tree node" },
+  { text = "They disable interrupts during probe" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command lists every PCI device through the sysfs mirror of the device model?"
+explanation = "The lesson shows ls /sys/bus/pci/devices/ as the way to list every PCI device under sysfs."
+options = [
+  { text = "ls /sys/class/net/" },
+  { text = "ls /sys/module/" },
+  { text = "ls /sys/bus/pci/devices/", correct = true },
+  { text = "udevadm info /dev/sda" },
+]
+
+[[lessons]]
+title = "Platform drivers & the Device Tree"
+type = "text"
+duration = "11 min"
+body = "02-platform-drivers-the-device-tree.md"
+
+[[lessons]]
+title = "Quiz: Platform drivers & the Device Tree"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do controllers soldered onto an SoC (UARTs, I2C, GPIO) need the Device Tree?"
+explanation = "Non-enumerable platform devices cannot announce themselves, so the kernel learns of them from the Device Tree."
+options = [
+  { text = "They are platform devices that cannot be discovered, so the kernel learns about them from the Device Tree", correct = true },
+  { text = "They announce a vendor/product id like PCI and USB devices" },
+  { text = "They require coherent DMA to be enumerated" },
+  { text = "They can only be loaded as character devices" },
+]
+
+[[lessons.quiz]]
+prompt = "Which Device Tree property is the matchmaker that binds a node to a driver's of_match_table?"
+explanation = "The compatible string is matched against the driver's of_match_table to bind device and driver."
+options = [
+  { text = "reg" },
+  { text = "interrupts" },
+  { text = "compatible", correct = true },
+  { text = "status" },
+]
+
+[[lessons.quiz]]
+prompt = "What do platform_get_resource and platform_get_irq pull from the matched Device Tree node?"
+explanation = "They extract the reg and interrupts entries from the DT node so the same driver works on any board describing the device."
+options = [
+  { text = "The compatible string and clocks" },
+  { text = "The reg (MMIO) and interrupts properties", correct = true },
+  { text = "The status and of_node fields" },
+  { text = "The vendor and product ids" },
+]
+
+[[lessons]]
+title = "Interrupts & DMA"
+type = "text"
+duration = "12 min"
+body = "04-interrupts-dma.md"
+
+[[lessons]]
+title = "Quiz: Interrupts & DMA"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why must an interrupt handler check the status register and return IRQ_NONE when appropriate?"
+explanation = "With IRQF_SHARED multiple devices share a line, so a handler returns IRQ_NONE when the interrupt was not raised by its device."
+options = [
+  { text = "Because IRQF_SHARED lets several devices share one line, so the handler must tell when the interrupt was not its", correct = true },
+  { text = "Because returning IRQ_HANDLED would disable DMA" },
+  { text = "Because the top half is allowed to sleep" },
+  { text = "Because coherent DMA requires explicit cache syncing" },
+]
+
+[[lessons.quiz]]
+prompt = "Which DMA API is described as best for long-lived buffers like descriptor rings?"
+explanation = "Coherent DMA via dma_alloc_coherent is recommended for long-lived buffers such as descriptor rings."
+options = [
+  { text = "dma_map_single (streaming DMA)" },
+  { text = "dma_alloc_coherent (coherent/consistent DMA)", correct = true },
+  { text = "dma_set_mask_and_coherent" },
+  { text = "dma_mapping_error" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the DMA direction argument (DMA_TO_DEVICE, DMA_FROM_DEVICE) tell the kernel?"
+explanation = "The direction tells the kernel which way to flush caches for the transfer."
+options = [
+  { text = "Which CPU should handle the interrupt" },
+  { text = "Which way to flush caches", correct = true },
+  { text = "Whether to use MSI or MSI-X" },
+  { text = "How large the descriptor ring must be" },
+]
+
+[[lessons]]
+title = "Block drivers"
+type = "text"
+duration = "11 min"
+body = "06-block-drivers.md"
+
+[[lessons]]
+title = "Quiz: Block drivers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What sits between the filesystem and a block driver that a char device's byte stream does not have?"
+explanation = "The block layer batches, merges, reorders and schedules I/O into requests between the filesystem and the driver."
+options = [
+  { text = "A whole block layer that batches, merges, reorders and schedules I/O into requests", correct = true },
+  { text = "A net_device_ops table" },
+  { text = "A file_operations table mapped through VFS" },
+  { text = "An of_match_table from the Device Tree" },
+]
+
+[[lessons.quiz]]
+prompt = "Which API do modern block drivers use, providing a tag_set with a queue_rq op?"
+explanation = "Modern block drivers use the multi-queue blk-mq API, supplying a tag_set with a queue_rq operation."
+options = [
+  { text = "NAPI" },
+  { text = "the multi-queue API (blk-mq)", correct = true },
+  { text = "epoll" },
+  { text = "the URB submission API" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the bio in the block layer?"
+explanation = "The bio is the unit of I/O: a description of pages moving to or from given sectors."
+options = [
+  { text = "The starting sector returned by blk_rq_pos" },
+  { text = "The block_device_operations table" },
+  { text = "The unit of I/O describing pages to/from sectors", correct = true },
+  { text = "The I/O scheduler such as mq-deadline or BFQ" },
+]
+
+[[lessons]]
+title = "Network drivers"
+type = "text"
+duration = "11 min"
+body = "08-network-drivers.md"
+
+[[lessons]]
+title = "Quiz: Network drivers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What structure does a NIC driver register, and which ops table does it implement?"
+explanation = "A NIC driver registers a net_device and implements the net_device_ops callbacks."
+options = [
+  { text = "A gendisk implementing block_device_operations" },
+  { text = "A net_device implementing net_device_ops", correct = true },
+  { text = "A cdev implementing file_operations" },
+  { text = "A platform_device implementing of_match_table" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the sk_buff (skb) in a network driver?"
+explanation = "The sk_buff is the socket buffer holding a packet plus headroom for headers as it travels the stack."
+options = [
+  { text = "A per-CPU request queue" },
+  { text = "A socket buffer: a packet plus headroom for headers", correct = true },
+  { text = "A bus address handed to the device for DMA" },
+  { text = "A Base Address Register mapped with pci_iomap" },
+]
+
+[[lessons.quiz]]
+prompt = "How does NAPI avoid melting the CPU at high packet rates?"
+explanation = "NAPI disables RX interrupts under load and polls a budget of packets in softirq, re-enabling interrupts when traffic drains."
+options = [
+  { text = "It disables RX interrupts under load and polls a budget of packets in softirq context", correct = true },
+  { text = "It maps each packet with coherent DMA" },
+  { text = "It uses one interrupt per packet for accuracy" },
+  { text = "It moves all receive work into the hardware top half" },
+]
+
+[[lessons]]
+title = "PCI & USB drivers"
+type = "text"
+duration = "11 min"
+body = "10-pci-usb-drivers.md"
+
+[[lessons]]
+title = "Quiz: PCI & USB drivers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a PCI device expose its registers, and what maps one into kernel space?"
+explanation = "A PCI device exposes registers via BARs, and pci_iomap maps one into kernel space for ioread32/iowrite32."
+options = [
+  { text = "Through a Device Tree reg property mapped by devm_ioremap_resource" },
+  { text = "Through BARs (Base Address Registers), mapped by pci_iomap", correct = true },
+  { text = "Through an sk_buff mapped by skb_put" },
+  { text = "Through a URB submitted with usb_submit_urb" },
+]
+
+[[lessons.quiz]]
+prompt = "What does pci_set_master enable for a PCI device?"
+explanation = "pci_set_master enables bus-mastering DMA so the device can read and write memory directly."
+options = [
+  { text = "Message-signalled interrupts only" },
+  { text = "Bus-mastering DMA", correct = true },
+  { text = "Mapping of BAR 0" },
+  { text = "Hot-plug disconnect handling" },
+]
+
+[[lessons.quiz]]
+prompt = "What rides a URB (USB Request Block) and how is an async transfer completed?"
+explanation = "A USB transfer rides a URB; after usb_submit_urb the completion callback runs later for async transfers."
+options = [
+  { text = "A USB transfer, completed via a callback after usb_submit_urb", correct = true },
+  { text = "A block request, completed via blk_mq_end_request" },
+  { text = "A packet, completed via napi_gro_receive" },
+  { text = "A DMA descriptor, completed via dma_unmap_single" },
+]
+
+[[lessons]]
+title = "Debugging kernel code"
+type = "text"
+duration = "10 min"
+body = "12-debugging-kernel-code.md"
+
+[[lessons]]
+title = "Quiz: Debugging kernel code"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are dev_dbg/pr_debug messages not visible by default, and how are they enabled?"
+explanation = "dev_dbg/pr_debug are compiled in but off by default and are enabled at runtime through dynamic_debug/control."
+options = [
+  { text = "They are compiled out entirely and need a kernel rebuild" },
+  { text = "They are compiled in but off, and flipped on at runtime via /sys/kernel/debug/dynamic_debug/control", correct = true },
+  { text = "They only print to ftrace, never to dmesg" },
+  { text = "They require KASAN to be enabled first" },
+]
+
+[[lessons.quiz]]
+prompt = "Which sanitizer catches use-after-free and out-of-bounds memory access?"
+explanation = "KASAN catches use-after-free and out-of-bounds memory accesses."
+options = [
+  { text = "KMEMLEAK" },
+  { text = "lockdep" },
+  { text = "KASAN", correct = true },
+  { text = "KGDB" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a kernel oops/panic print to help locate the failing code?"
+explanation = "An oops/panic prints the failing instruction, the registers, and a call trace you can decode to a line."
+options = [
+  { text = "A core dump file in the current directory" },
+  { text = "The failing instruction, the registers, and a call trace", correct = true },
+  { text = "A list of every loaded module under /sys/module" },
+  { text = "The Device Tree node that triggered the fault" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Across PCI, USB and platform drivers, what common lifecycle does the bus core drive?"
+explanation = "The core matches device to driver and calls probe to bring it up, with remove or disconnect tearing it down in reverse."
+options = [
+  { text = "It matches a device against a driver's id_table (or compatible) and calls probe, with remove/disconnect undoing it", correct = true },
+  { text = "It always loads the driver from the Device Tree regardless of bus" },
+  { text = "It calls queue_rq for every device before probe" },
+  { text = "It maps all device registers with dma_alloc_coherent" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must an interrupt top half be fast and not sleep, and where does heavy work go?"
+explanation = "The top half runs in interrupt context and cannot sleep, so heavy work is deferred to a bottom half such as a workqueue."
+options = [
+  { text = "It runs in interrupt context, so heavy or sleepy work is deferred to a bottom half like a workqueue or tasklet", correct = true },
+  { text = "It runs in process context, so it can sleep and allocate freely" },
+  { text = "It must call dma_map_single before returning IRQ_HANDLED" },
+  { text = "It must register a net_device before scheduling work" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement correctly pairs a driver family with its core data unit?"
+explanation = "Block drivers service requests built from bios, while network drivers move sk_buffs through the stack."
+options = [
+  { text = "Block drivers move sk_buffs; network drivers move bios" },
+  { text = "Block drivers move bios/requests; network drivers move sk_buffs", correct = true },
+  { text = "Both block and network drivers move URBs" },
+  { text = "Character drivers move bios; block drivers move sk_buffs" },
+]
+
+[[lessons.quiz]]
+prompt = "For an SoC controller that cannot be enumerated, how does the same driver work across different boards?"
+explanation = "Platform drivers match on compatible and pull reg and interrupts from the DT node, so only the Device Tree changes per board."
+options = [
+  { text = "Only the Device Tree changes; the driver matches on compatible and reads reg/interrupts from the DT node", correct = true },
+  { text = "The driver hardcodes the MMIO base and IRQ for each board" },
+  { text = "The board announces a PCI vendor/device id at boot" },
+  { text = "The kernel rebuilds the driver per board from kbuild" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the recommended order of attack when debugging a misbehaving driver?"
+explanation = "The lesson's order is reproduce, read dmesg, turn on dynamic_debug, then use ftrace and the sanitizers."
+options = [
+  { text = "Reproduce, read dmesg, enable dynamic_debug, then reach for ftrace and the sanitizers", correct = true },
+  { text = "Enable KGDB first, then read the BARs, then reproduce" },
+  { text = "Run addr2line before reproducing the bug" },
+  { text = "Turn on KASAN only after ftrace finds nothing" },
+]

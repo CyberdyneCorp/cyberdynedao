@@ -1,0 +1,314 @@
+title = "Data Converters & PLLs — Basics"
+description = "The mixed-signal bridge between the analog and digital worlds: sampling and the Nyquist theorem, quantization and resolution, DAC and ADC fundamentals and key specs, the sample-and-hold, and anti-alias filtering. The groundwork for every audio codec, sensor front-end and software-defined radio, with interactive plots."
+level = "Beginner"
+
+[[lessons]]
+title = "Sampling & the Nyquist theorem"
+type = "text"
+duration = "11 min"
+body = "00-sampling-the-nyquist-theorem.md"
+
+[[lessons]]
+title = "Quiz: Sampling & the Nyquist theorem"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Nyquist-Shannon sampling theorem require for perfect reconstruction?"
+explanation = "Perfect reconstruction needs f_s greater than 2*f_max; the threshold f_s/2 is the Nyquist frequency."
+options = [
+  { text = "The sample rate must equal the highest signal frequency" },
+  { text = "The sample rate must be greater than twice the highest signal frequency", correct = true },
+  { text = "The sample rate must be a multiple of the signal amplitude" },
+  { text = "The signal must be perfectly periodic" },
+]
+
+[[lessons.quiz]]
+prompt = "What is aliasing?"
+explanation = "When sampled too slowly, energy above the Nyquist frequency folds down and masquerades as a lower frequency."
+options = [
+  { text = "Rounding each sample to the nearest level" },
+  { text = "Energy above f_s/2 folding back to a lower frequency, indistinguishable from a real low tone", correct = true },
+  { text = "The droop of the reconstruction filter at high frequencies" },
+  { text = "Timing uncertainty in the sampling clock edge" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you prevent aliasing?"
+explanation = "An anti-alias filter removes energy above f_s/2 before sampling, since aliases cannot be removed afterward."
+options = [
+  { text = "Add more bits of resolution" },
+  { text = "Increase the hold capacitor" },
+  { text = "Place an anti-alias low-pass filter before the sampler", correct = true },
+  { text = "Use an R-2R ladder in the DAC" },
+]
+
+[[lessons]]
+title = "Quantization, resolution & quantization noise"
+type = "text"
+duration = "12 min"
+body = "02-quantization-resolution-quantization-noise.md"
+
+[[lessons]]
+title = "Quiz: Quantization, resolution & quantization noise"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the size of one LSB for an N-bit converter over full-scale range V_FS?"
+explanation = "One LSB is the step between levels, Delta = V_FS / 2^N."
+options = [
+  { text = "V_FS times 2^N" },
+  { text = "V_FS divided by 2^N", correct = true },
+  { text = "V_FS divided by N" },
+  { text = "2^N divided by V_FS" },
+]
+
+[[lessons.quiz]]
+prompt = "Approximately how much does each extra bit add to a converter's SQNR?"
+explanation = "SQNR is about 6.02*N + 1.76 dB, so each additional bit buys roughly 6 dB of dynamic range."
+options = [
+  { text = "About 1.76 dB" },
+  { text = "About 3 dB" },
+  { text = "About 6 dB", correct = true },
+  { text = "About 20 dB" },
+]
+
+[[lessons.quiz]]
+prompt = "Quantization error of a converter is usually modeled as what?"
+explanation = "Rounding error lies in [-Delta/2, +Delta/2] and is treated as uniform noise with power Delta^2/12."
+options = [
+  { text = "A constant DC offset" },
+  { text = "Uniform noise in the range +/- Delta/2 with power Delta^2/12", correct = true },
+  { text = "A pure sinusoid at the Nyquist frequency" },
+  { text = "Gaussian noise with infinite variance" },
+]
+
+[[lessons]]
+title = "DAC fundamentals & architectures"
+type = "text"
+duration = "11 min"
+body = "04-dac-fundamentals-architectures.md"
+
+[[lessons]]
+title = "Quiz: DAC fundamentals & architectures"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the main advantage of the R-2R ladder DAC over a binary-weighted DAC?"
+explanation = "The R-2R ladder uses only R and 2R values, so matching and scalability are far better than scaling one resistor per bit."
+options = [
+  { text = "It is the only architecture that can be monotonic" },
+  { text = "It needs only two distinct resistor values, easing matching and scaling", correct = true },
+  { text = "It requires no switches" },
+  { text = "It has zero glitch energy by construction" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a binary-weighted resistor DAC impractical for many bits?"
+explanation = "Binary weighting scales resistors as R, 2R, 4R...; for many bits that spread is impractical and poorly matched."
+options = [
+  { text = "It is too slow to settle" },
+  { text = "The required spread of resistor values becomes huge and hard to match", correct = true },
+  { text = "It cannot represent the MSB" },
+  { text = "It needs a separate sample-and-hold per bit" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a DAC do?"
+explanation = "A DAC converts a digital code to an analog output; the ADC does the reverse."
+options = [
+  { text = "Maps an analog voltage to the nearest digital code" },
+  { text = "Filters out frequencies above the Nyquist rate" },
+  { text = "Turns an N-bit digital code into an analog voltage or current", correct = true },
+  { text = "Holds the input steady while the ADC resolves bits" },
+]
+
+[[lessons]]
+title = "ADC fundamentals & key specs"
+type = "text"
+duration = "12 min"
+body = "06-adc-fundamentals-key-specs.md"
+
+[[lessons]]
+title = "Quiz: ADC fundamentals & key specs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does ENOB measure?"
+explanation = "ENOB = (SINAD - 1.76)/6.02 gives the real resolution once noise and distortion are included."
+options = [
+  { text = "The nominal number of bits printed on the datasheet" },
+  { text = "The effective resolution after all noise and distortion are accounted for", correct = true },
+  { text = "The number of comparators in the converter" },
+  { text = "The size of one LSB in volts" },
+]
+
+[[lessons.quiz]]
+prompt = "A DNL worse than -1 LSB indicates what?"
+explanation = "DNL below -1 LSB means a code is so narrow it never appears: a missing code."
+options = [
+  { text = "Excellent linearity" },
+  { text = "A missing code", correct = true },
+  { text = "A high SFDR" },
+  { text = "That the converter is oversampling" },
+]
+
+[[lessons.quiz]]
+prompt = "What does SFDR (spurious-free dynamic range) describe?"
+explanation = "SFDR is the level difference between the signal and the tallest spur (often a harmonic)."
+options = [
+  { text = "The DC offset of the converter" },
+  { text = "The running sum of DNL across codes" },
+  { text = "The distance from the signal to the largest spur in the spectrum", correct = true },
+  { text = "The settling time of the sample-and-hold" },
+]
+
+[[lessons]]
+title = "The sample-and-hold"
+type = "text"
+duration = "10 min"
+body = "08-the-sample-and-hold.md"
+
+[[lessons]]
+title = "Quiz: The sample-and-hold"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does an ADC need a sample-and-hold?"
+explanation = "The S/H holds the value still during conversion so the input is not moving while bits are decided."
+options = [
+  { text = "To amplify the signal above full scale" },
+  { text = "To freeze the input steady while the ADC resolves the code", correct = true },
+  { text = "To remove aliasing before sampling" },
+  { text = "To convert the code back to a voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "In the hold phase of a sample-and-hold, what happens?"
+explanation = "During hold the switch opens, isolating the capacitor so it holds the sampled voltage for the ADC."
+options = [
+  { text = "The switch closes and the capacitor tracks the input" },
+  { text = "The switch opens and the capacitor holds the last value steady", correct = true },
+  { text = "The ADC code is converted back to analog" },
+  { text = "The anti-alias filter is bypassed" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of these is a real sample-and-hold error?"
+explanation = "Aperture jitter, droop and charge injection are S/H errors; aperture jitter is uncertainty in the sampling instant."
+options = [
+  { text = "Missing codes" },
+  { text = "Aperture jitter from clock-edge uncertainty", correct = true },
+  { text = "Sinc droop of the reconstruction filter" },
+  { text = "Thermometer-to-binary encoding errors" },
+]
+
+[[lessons]]
+title = "Analog vs digital domains & anti-alias filtering"
+type = "text"
+duration = "11 min"
+body = "10-analog-vs-digital-domains-anti-alias-filtering.md"
+
+[[lessons]]
+title = "Quiz: Analog vs digital domains & anti-alias filtering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Where must the anti-alias filter be placed?"
+explanation = "Aliases cannot be removed once sampled, so the AAF must attenuate above f_s/2 before the sampler."
+options = [
+  { text = "After the ADC, in the digital domain" },
+  { text = "Before the sampler, in the analog domain", correct = true },
+  { text = "Inside the DAC reconstruction path only" },
+  { text = "It can be placed anywhere in the chain" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the benefit of oversampling for the anti-alias filter?"
+explanation = "Sampling faster moves f_s/2 above the band of interest, so the anti-alias filter can roll off gently."
+options = [
+  { text = "It removes the need for any filter at all" },
+  { text = "It pushes the Nyquist edge well above the band, relaxing the filter's sharpness", correct = true },
+  { text = "It increases quantization noise power" },
+  { text = "It eliminates the need for a sample-and-hold" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about the analog and digital domains is correct?"
+explanation = "Analog signals are continuous in time and amplitude; digital signals are discrete in both, with converters as the gateways."
+options = [
+  { text = "Both are discrete in time and amplitude" },
+  { text = "Both are continuous in time and amplitude" },
+  { text = "Analog is continuous in time and amplitude; digital is discrete in both", correct = true },
+  { text = "Analog is discrete and digital is continuous" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "A 14-bit ADC achieves SINAD of 80 dB. Roughly what is its ENOB?"
+explanation = "ENOB = (80 - 1.76)/6.02 is about 13 bits, below the nominal 14."
+options = [
+  { text = "About 14 bits" },
+  { text = "About 13 bits", correct = true },
+  { text = "About 10 bits" },
+  { text = "About 6 bits" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must the sample rate exceed twice the highest signal frequency?"
+explanation = "Sampling above the Nyquist rate prevents aliasing; otherwise high frequencies fold down irrecoverably."
+options = [
+  { text = "To reduce quantization noise" },
+  { text = "To improve the SFDR" },
+  { text = "To avoid aliasing, where high frequencies fold back as indistinguishable low ones", correct = true },
+  { text = "To reduce charge injection in the switch" },
+]
+
+[[lessons.quiz]]
+prompt = "Which DAC architecture uses only two resistor values repeated in a ladder?"
+explanation = "The R-2R ladder uses just R and 2R values, giving good matching and scalability."
+options = [
+  { text = "Binary-weighted DAC" },
+  { text = "R-2R ladder DAC", correct = true },
+  { text = "Flash DAC" },
+  { text = "Sigma-delta DAC" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of the sample-and-hold in an ADC?"
+explanation = "The S/H freezes the input during conversion so the value is not moving as the bits are decided."
+options = [
+  { text = "It removes harmonics from the spectrum" },
+  { text = "It converts codes back into voltages" },
+  { text = "It holds the input steady so the converter resolves a stationary value", correct = true },
+  { text = "It oversamples to relax the anti-alias filter" },
+]
+
+[[lessons.quiz]]
+prompt = "Each additional bit of resolution improves the best-case SQNR by approximately how much?"
+explanation = "From SQNR = 6.02*N + 1.76 dB, each extra bit adds about 6 dB."
+options = [
+  { text = "1.76 dB" },
+  { text = "3 dB" },
+  { text = "6 dB", correct = true },
+  { text = "12 dB" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the anti-alias filter do, and why can't aliasing be fixed later?"
+explanation = "The AAF rejects above-Nyquist energy before sampling because after folding, those frequencies cannot be separated from real low ones."
+options = [
+  { text = "It adds gain; aliasing is removed digitally after the ADC" },
+  { text = "It attenuates energy above f_s/2 before sampling; once aliased, frequencies are indistinguishable and unrecoverable", correct = true },
+  { text = "It compensates the sinc droop; aliasing is a DAC-only issue" },
+  { text = "It increases resolution; aliasing only affects DC" },
+]

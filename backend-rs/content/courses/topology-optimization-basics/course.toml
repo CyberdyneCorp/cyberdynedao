@@ -1,0 +1,273 @@
+title = "Topology Optimization — Basics"
+description = "The intuition and fundamentals of structural topology optimization: what it means to find the best material layout in a design domain, the difference between sizing, shape and topology optimization, the density (SIMP) idea, the compliance-minimisation problem with a volume constraint, and why filtering is needed. Interactive plots and diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "What is topology optimization?"
+type = "text"
+duration = "10 min"
+body = "00-what-is-topology-optimization.md"
+
+[[lessons]]
+title = "Quiz: What is topology optimization?"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Topology optimization decides primarily:"
+explanation = "It finds the best material layout given loads, supports and a material budget."
+options = [
+  { text = "where material should be placed in the design domain", correct = true },
+  { text = "only the colour of the part" },
+  { text = "only a single bar thickness" },
+  { text = "the loading that will be applied" },
+]
+
+[[lessons.quiz]]
+prompt = "The classic objective in basic topology optimization is to:"
+explanation = "Minimising compliance c = uT K u makes the structure as stiff as possible."
+options = [
+  { text = "minimise compliance (maximise stiffness)", correct = true },
+  { text = "maximise compliance" },
+  { text = "maximise total mass" },
+  { text = "minimise the number of nodes" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do optimized layouts often look organic, like bone?"
+explanation = "Efficient load paths under a material budget tend toward branching, bone-like forms."
+options = [
+  { text = "nature solves the same stiffness-per-mass problem", correct = true },
+  { text = "the solver adds random noise" },
+  { text = "organic shapes are required by the standard" },
+  { text = "it is purely cosmetic post-processing" },
+]
+
+[[lessons]]
+title = "Sizing, shape and topology optimization"
+type = "text"
+duration = "11 min"
+body = "02-sizing-shape-and-topology-optimization.md"
+
+[[lessons]]
+title = "Quiz: Sizing, shape and topology optimization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Sizing optimization changes:"
+explanation = "Sizing tunes parameters but cannot move material or change topology."
+options = [
+  { text = "dimensions like thickness, with fixed geometry", correct = true },
+  { text = "the number of holes" },
+  { text = "the overall connectivity" },
+  { text = "nothing at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Compared with shape optimization, topology optimization can additionally:"
+explanation = "Topology decides connectivity; shape only moves boundaries of a fixed topology."
+options = [
+  { text = "change the number of holes and connectivity", correct = true },
+  { text = "only move existing boundaries" },
+  { text = "only scale the whole part uniformly" },
+  { text = "only pick a material colour" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how many design variables does a density-based topology problem have?"
+explanation = "Each element carries a density, so the dimension equals the element count."
+options = [
+  { text = "about one per element, often 10^5 to 10^7", correct = true },
+  { text = "exactly three" },
+  { text = "one per load case" },
+  { text = "zero, it is parameter-free" },
+]
+
+[[lessons]]
+title = "The density approach and SIMP"
+type = "text"
+duration = "12 min"
+body = "04-the-density-approach-and-simp.md"
+
+[[lessons]]
+title = "Quiz: The density approach and SIMP"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The density approach relaxes the 0/1 choice by:"
+explanation = "Continuous densities make the problem differentiable and tractable."
+options = [
+  { text = "letting each element density vary continuously in [0,1]", correct = true },
+  { text = "removing all constraints" },
+  { text = "solving a pure integer program directly" },
+  { text = "using only two elements" },
+]
+
+[[lessons.quiz]]
+prompt = "In SIMP, the element modulus is interpolated as:"
+explanation = "SIMP penalises intermediate densities with the exponent p."
+options = [
+  { text = "E = Emin + rho^p (E0 - Emin) with p >= 3", correct = true },
+  { text = "E = E0 / rho" },
+  { text = "E = rho + E0" },
+  { text = "E = E0 regardless of density" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use a penalisation exponent p >= 3?"
+explanation = "A half-dense element gives only 0.5^3 of the stiffness for half the volume."
+options = [
+  { text = "to make grey (intermediate) densities inefficient, pushing toward 0/1", correct = true },
+  { text = "to make grey densities cheaper than solid" },
+  { text = "to keep the design fully grey" },
+  { text = "to remove the volume constraint" },
+]
+
+[[lessons]]
+title = "Compliance minimisation with a volume constraint"
+type = "text"
+duration = "12 min"
+body = "06-compliance-minimisation-with-a-volume-constraint.md"
+
+[[lessons]]
+title = "Quiz: Compliance minimisation with a volume constraint"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Compliance c = uT K u physically represents:"
+explanation = "Lower compliance means a stiffer structure."
+options = [
+  { text = "the work done by the external load (inverse stiffness)", correct = true },
+  { text = "the total mass" },
+  { text = "the number of elements" },
+  { text = "the yield stress" },
+]
+
+[[lessons.quiz]]
+prompt = "Without a volume constraint, the minimum-compliance optimum is:"
+explanation = "The volume budget is what forces real material choices."
+options = [
+  { text = "trivially the fully solid domain", correct = true },
+  { text = "an empty domain" },
+  { text = "a checkerboard" },
+  { text = "undefined" },
+]
+
+[[lessons.quiz]]
+prompt = "The equilibrium constraint that must hold each iteration is:"
+explanation = "Displacements come from solving the FE equilibrium K u = F."
+options = [
+  { text = "K u = F", correct = true },
+  { text = "rho = 1 everywhere" },
+  { text = "c = 0" },
+  { text = "u = F" },
+]
+
+[[lessons]]
+title = "Checkerboards, mesh dependence and filtering"
+type = "text"
+duration = "11 min"
+body = "08-checkerboards-mesh-dependence-and-filtering.md"
+
+[[lessons]]
+title = "Quiz: Checkerboards, mesh dependence and filtering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Checkerboarding is best described as:"
+explanation = "Low-order elements over-estimate the stiffness of the checkerboard pattern."
+options = [
+  { text = "a numerical artefact of alternating solid/void overestimated in stiffness", correct = true },
+  { text = "a physically optimal microstructure" },
+  { text = "a meshing error that crashes the solver" },
+  { text = "the correct converged answer" },
+]
+
+[[lessons.quiz]]
+prompt = "Mesh dependence means a finer mesh tends to give:"
+explanation = "Without a length scale, refinement keeps adding finer features."
+options = [
+  { text = "more, thinner members instead of a converged design", correct = true },
+  { text = "exactly the same design every time" },
+  { text = "fewer members" },
+  { text = "a solid block" },
+]
+
+[[lessons.quiz]]
+prompt = "A density filter imposes a minimum length scale by:"
+explanation = "The neighbourhood average couples elements and removes checkerboards."
+options = [
+  { text = "averaging each density over neighbours within radius rmin", correct = true },
+  { text = "deleting every other element" },
+  { text = "doubling the load" },
+  { text = "increasing the penalisation to p=10" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The defining freedom of topology optimization versus shape/sizing is:"
+explanation = "Topology optimization can create and remove holes and branches."
+options = [
+  { text = "changing connectivity, including the number of holes", correct = true },
+  { text = "only tuning a thickness" },
+  { text = "only moving boundaries" },
+  { text = "only choosing a material" },
+]
+
+[[lessons.quiz]]
+prompt = "The standard basic objective and constraint pair is:"
+explanation = "Minimum compliance at a fixed material budget is the canonical problem."
+options = [
+  { text = "minimise compliance subject to a volume fraction", correct = true },
+  { text = "maximise compliance subject to a stress limit" },
+  { text = "minimise mass with no constraints" },
+  { text = "maximise volume subject to stiffness" },
+]
+
+[[lessons.quiz]]
+prompt = "SIMP stands for and does:"
+explanation = "SIMP interpolates modulus as rho^p to discourage intermediate densities."
+options = [
+  { text = "Solid Isotropic Material with Penalisation; penalises grey densities", correct = true },
+  { text = "Simple Integer Material Programming; solves exactly" },
+  { text = "Stiffness Independent Material Property; ignores density" },
+  { text = "Smoothed Inverse Mesh Procedure; refines the mesh" },
+]
+
+[[lessons.quiz]]
+prompt = "A small Emin term in SIMP is kept mainly to:"
+explanation = "A tiny residual stiffness in void avoids a singular K."
+options = [
+  { text = "keep the global stiffness matrix non-singular", correct = true },
+  { text = "increase the part mass" },
+  { text = "make void elements stiffer than solid" },
+  { text = "remove the volume constraint" },
+]
+
+[[lessons.quiz]]
+prompt = "Filtering with radius rmin primarily prevents:"
+explanation = "The filter sets a minimum feature size and removes artefacts."
+options = [
+  { text = "checkerboarding and mesh dependence", correct = true },
+  { text = "convergence of the solver" },
+  { text = "the volume constraint from being applied" },
+  { text = "the load from being transmitted" },
+]
+
+[[lessons.quiz]]
+prompt = "A practical workflow uses topology optimization to:"
+explanation = "Topology gives the concept; shape and sizing clean it for manufacture."
+options = [
+  { text = "generate a concept layout, then refine with shape and sizing", correct = true },
+  { text = "replace all manufacturing steps" },
+  { text = "avoid any finite-element analysis" },
+  { text = "fix the topology before starting" },
+]

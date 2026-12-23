@@ -1,0 +1,314 @@
+title = "Microbiology — Advanced"
+description = "State-of-the-art and applied microbiology: molecular pathogenesis and toxins, antimicrobial action and pharmacodynamics, the mechanisms and evolution of antibiotic resistance, the human microbiome and metagenomics, biofilms and persistence, and AI/computational methods for pathogen genomics. Connects mechanism to modern sequencing and machine-learning methods with interactive plots."
+level = "Advanced"
+
+[[lessons]]
+title = "Molecular pathogenesis and virulence"
+type = "text"
+duration = "13 min"
+body = "00-molecular-pathogenesis-and-virulence.md"
+
+[[lessons]]
+title = "Quiz: Molecular pathogenesis and virulence"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "An AB exotoxin is organized so that:"
+explanation = "B = binding, A = active (enzymatic) component, as in cholera and diphtheria toxins."
+options = [
+  { text = "the B subunit binds the host receptor and the A subunit is the active enzyme", correct = true },
+  { text = "both subunits are inert" },
+  { text = "the A subunit binds and the B subunit is the toxin" },
+  { text = "it is a lipopolysaccharide" },
+]
+
+[[lessons.quiz]]
+prompt = "Endotoxin (LPS) of Gram-negative bacteria primarily causes:"
+explanation = "Lipid A of LPS triggers strong innate-immune inflammation."
+options = [
+  { text = "inflammation and septic shock when released", correct = true },
+  { text = "targeted enzymatic cleavage of host DNA" },
+  { text = "immediate cell-wall synthesis" },
+  { text = "antibiotic resistance" },
+]
+
+[[lessons.quiz]]
+prompt = "A lower ID50 or LD50 for a pathogen indicates:"
+explanation = "The smaller the dose needed to infect/kill half the hosts, the more virulent."
+options = [
+  { text = "greater virulence (fewer organisms cause disease)", correct = true },
+  { text = "lower virulence" },
+  { text = "no relationship to virulence" },
+  { text = "resistance to antibiotics" },
+]
+
+[[lessons]]
+title = "Antimicrobial action and pharmacodynamics"
+type = "text"
+duration = "13 min"
+body = "02-antimicrobial-action-and-pharmacodynamics.md"
+
+[[lessons]]
+title = "Quiz: Antimicrobial action and pharmacodynamics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Beta-lactam antibiotics are selectively toxic because they target:"
+explanation = "Selective toxicity exploits targets absent in the host, such as peptidoglycan synthesis."
+options = [
+  { text = "bacterial cell-wall synthesis, which human cells lack", correct = true },
+  { text = "the human ribosome" },
+  { text = "mitochondrial DNA" },
+  { text = "host plasma membranes" },
+]
+
+[[lessons.quiz]]
+prompt = "The minimum inhibitory concentration (MIC) is:"
+explanation = "MIC quantifies in-vitro potency against a given isolate."
+options = [
+  { text = "the lowest drug concentration that prevents visible growth", correct = true },
+  { text = "the dose lethal to the patient" },
+  { text = "the highest tolerated concentration" },
+  { text = "the concentration that kills 50% of hosts" },
+]
+
+[[lessons.quiz]]
+prompt = "Aminoglycosides are described as concentration-dependent killers, meaning:"
+explanation = "Concentration-dependent agents are dosed for high peaks; time-dependent ones (beta-lactams) for time above MIC."
+options = [
+  { text = "higher peak concentrations kill faster", correct = true },
+  { text = "killing depends only on time above MIC" },
+  { text = "they never kill bacteria" },
+  { text = "low constant levels are most effective" },
+]
+
+[[lessons]]
+title = "Antibiotic resistance: mechanisms and evolution"
+type = "text"
+duration = "13 min"
+body = "04-antibiotic-resistance-mechanisms-and-evolution.md"
+
+[[lessons]]
+title = "Quiz: Antibiotic resistance: mechanisms and evolution"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Beta-lactamases confer resistance by:"
+explanation = "Beta-lactamases hydrolyze the beta-lactam ring before it can act."
+options = [
+  { text = "enzymatically destroying the antibiotic", correct = true },
+  { text = "pumping the drug out via efflux" },
+  { text = "altering the ribosome" },
+  { text = "thickening the capsule" },
+]
+
+[[lessons.quiz]]
+prompt = "MRSA resists beta-lactams chiefly through:"
+explanation = "PBP2a still cross-links the wall but binds beta-lactams poorly."
+options = [
+  { text = "an altered penicillin-binding protein (PBP2a) with low drug affinity", correct = true },
+  { text = "loss of all peptidoglycan" },
+  { text = "producing more LPS" },
+  { text = "becoming Gram-positive" },
+]
+
+[[lessons.quiz]]
+prompt = "A fitness cost of resistance means that, without the drug, resistant mutants:"
+explanation = "Costly mutations can be lost without selection, though compensatory mutations may erase the cost."
+options = [
+  { text = "may grow more slowly than susceptible cells", correct = true },
+  { text = "always outcompete susceptible cells" },
+  { text = "immediately die" },
+  { text = "cannot transfer the resistance gene" },
+]
+
+[[lessons]]
+title = "The human microbiome and metagenomics"
+type = "text"
+duration = "13 min"
+body = "06-the-human-microbiome-and-metagenomics.md"
+
+[[lessons]]
+title = "Quiz: The human microbiome and metagenomics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "16S rRNA amplicon sequencing mainly answers which question?"
+explanation = "16S profiling gives taxonomy; shotgun metagenomics adds functional potential."
+options = [
+  { text = "Which taxa are present (who is there)", correct = true },
+  { text = "The complete functional gene repertoire" },
+  { text = "The host's genome sequence" },
+  { text = "Protein 3D structures" },
+]
+
+[[lessons.quiz]]
+prompt = "Colonization resistance refers to the microbiome's ability to:"
+explanation = "A healthy community competitively excludes pathogens."
+options = [
+  { text = "exclude invading pathogens", correct = true },
+  { text = "digest all antibiotics" },
+  { text = "replace the host immune system" },
+  { text = "eliminate all commensals" },
+]
+
+[[lessons.quiz]]
+prompt = "A rarefaction curve that plateaus indicates that:"
+explanation = "When added reads stop revealing new taxa, sampling depth is sufficient."
+options = [
+  { text = "the sample was sequenced deeply enough to capture most species", correct = true },
+  { text = "the sample has infinite diversity" },
+  { text = "sequencing failed" },
+  { text = "no species are present" },
+]
+
+[[lessons]]
+title = "Biofilms, persistence and tolerance"
+type = "text"
+duration = "12 min"
+body = "08-biofilms-persistence-and-tolerance.md"
+
+[[lessons]]
+title = "Quiz: Biofilms, persistence and tolerance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Biofilm cells are encased in:"
+explanation = "EPS of polysaccharide, protein and eDNA holds the community together."
+options = [
+  { text = "a self-produced extracellular polymeric substance (EPS) matrix", correct = true },
+  { text = "host collagen only" },
+  { text = "a crystalline salt shell" },
+  { text = "pure water" },
+]
+
+[[lessons.quiz]]
+prompt = "Persister cells survive lethal antibiotic doses because they are:"
+explanation = "Persistence is phenotypic tolerance from dormancy, distinct from genetic resistance."
+options = [
+  { text = "dormant/slow-growing, not because of a resistance mutation", correct = true },
+  { text = "genetically resistant via a plasmid" },
+  { text = "faster-growing than other cells" },
+  { text = "dead before treatment" },
+]
+
+[[lessons.quiz]]
+prompt = "The biphasic kill curve of a biofilm shows:"
+explanation = "Bulk cells die fast; persisters survive and regrow after treatment."
+options = [
+  { text = "rapid initial killing then a tolerant surviving plateau", correct = true },
+  { text = "instant complete eradication" },
+  { text = "steady exponential decline to zero" },
+  { text = "net growth during treatment" },
+]
+
+[[lessons]]
+title = "AI and computational genomics for pathogens"
+type = "text"
+duration = "13 min"
+body = "10-ai-and-computational-genomics-for-pathogens.md"
+
+[[lessons]]
+title = "Quiz: AI and computational genomics for pathogens"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Whole-genome sequencing of a clinical isolate can be used to:"
+explanation = "WGS supports identification, resistance prediction and genomic epidemiology."
+options = [
+  { text = "identify species, predict resistance and trace outbreaks", correct = true },
+  { text = "only measure colony size" },
+  { text = "replace the Gram stain's color" },
+  { text = "grow the organism faster" },
+]
+
+[[lessons.quiz]]
+prompt = "A key confounder for genotype-to-phenotype resistance models is:"
+explanation = "Clonal lineage correlates with both genotype and phenotype, inflating apparent accuracy."
+options = [
+  { text = "population structure (lineage acts as a hidden variable)", correct = true },
+  { text = "the use of agar plates" },
+  { text = "the Gram stain" },
+  { text = "colony color" },
+]
+
+[[lessons.quiz]]
+prompt = "Proper validation of a resistance-prediction model requires holding out:"
+explanation = "Holding out lineages tests generalization beyond memorized population structure."
+options = [
+  { text = "entire lineages, not just individual isolates", correct = true },
+  { text = "nothing; train on all data" },
+  { text = "only the labels" },
+  { text = "the reference genome" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Pathogenicity islands are notable because they are often:"
+explanation = "Clustered virulence genes spread between strains via HGT."
+options = [
+  { text = "acquired by horizontal gene transfer and encode virulence factors", correct = true },
+  { text = "essential housekeeping genes" },
+  { text = "ribosomal RNA operons" },
+  { text = "plasmid origins of replication only" },
+]
+
+[[lessons.quiz]]
+prompt = "Selective toxicity of antibiotics depends on:"
+explanation = "Good antibiotics hit microbial-specific targets like the wall or 70S ribosome."
+options = [
+  { text = "targeting features unique to (or different in) microbes", correct = true },
+  { text = "being toxic to all cells equally" },
+  { text = "high host toxicity" },
+  { text = "random binding" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is NOT a major mechanism of antibiotic resistance?"
+explanation = "Resistance acts at the bacterial level: enzymes, efflux, target change, reduced uptake."
+options = [
+  { text = "Increasing the host's body temperature", correct = true },
+  { text = "Enzymatic drug destruction" },
+  { text = "Efflux pumps" },
+  { text = "Target modification" },
+]
+
+[[lessons.quiz]]
+prompt = "Shotgun metagenomics differs from 16S profiling by revealing:"
+explanation = "Shotgun sequences all DNA, enabling functional and genome-resolved analysis."
+options = [
+  { text = "functional gene content and assembled genomes (what they can do)", correct = true },
+  { text = "only taxonomy" },
+  { text = "the host genome only" },
+  { text = "nothing additional" },
+]
+
+[[lessons.quiz]]
+prompt = "Antibiotic tolerance and persistence differ from resistance in that they:"
+explanation = "Tolerance/persistence are phenotypic survival, not a heritable MIC increase."
+options = [
+  { text = "let cells survive without a change in MIC", correct = true },
+  { text = "always raise the MIC" },
+  { text = "are encoded on plasmids only" },
+  { text = "kill the host immediately" },
+]
+
+[[lessons.quiz]]
+prompt = "Machine-learning prediction of resistance from genomes improves with:"
+explanation = "Accuracy follows a saturating learning curve; lineage-aware validation is essential."
+options = [
+  { text = "more labeled genomes, with diminishing returns", correct = true },
+  { text = "fewer training examples" },
+  { text = "ignoring population structure" },
+  { text = "removing all validation" },
+]

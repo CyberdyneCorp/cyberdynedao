@@ -1,0 +1,110 @@
+title = "Operating Systems — Basics"
+description = "What an operating system actually does: managing processes, the CPU, memory, and files; kernel vs user space and system calls. With a runnable round-robin scheduler so you see time-sharing happen."
+level = "Beginner"
+
+[[lessons]]
+title = "What an operating system does"
+type = "text"
+duration = "9 min"
+body = "00-what-an-operating-system-does.md"
+
+[[lessons]]
+title = "Processes & their lifecycle"
+type = "text"
+duration = "10 min"
+body = "01-processes-their-lifecycle.md"
+
+[[lessons]]
+title = "A round-robin scheduler"
+type = "code"
+duration = "12 min"
+body = "02-a-round-robin-scheduler.md"
+
+[[lessons]]
+title = "Threads vs processes"
+type = "text"
+duration = "9 min"
+body = "03-threads-vs-processes.md"
+
+[[lessons]]
+title = "Memory: stack, heap & virtual memory"
+type = "text"
+duration = "10 min"
+body = "04-memory-stack-heap-virtual-memory.md"
+
+[[lessons]]
+title = "Files & filesystems"
+type = "text"
+duration = "8 min"
+body = "05-files-filesystems.md"
+
+[[lessons]]
+title = "System calls & the shell"
+type = "text"
+duration = "8 min"
+body = "06-system-calls-the-shell.md"
+
+[[lessons]]
+title = "Quiz: OS Basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the two core jobs of an operating system?"
+explanation = "The OS shares resources (CPU/memory/devices) and abstracts hardware (processes/files)."
+options = [
+  { text = "Manage hardware resources and provide abstractions to programs", correct = true },
+  { text = "Compile code and render graphics" },
+  { text = "Encrypt files and serve web pages" },
+  { text = "Replace the BIOS" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a system call?"
+explanation = "User code traps into kernel mode via syscalls (read, write, fork) to use hardware safely."
+options = [
+  { text = "A controlled request from user space into the kernel for a privileged operation", correct = true },
+  { text = "A function call within your own program" },
+  { text = "A network request to another machine" },
+  { text = "A compiler directive" },
+]
+
+[[lessons.quiz]]
+prompt = "How do threads differ from processes?"
+explanation = "Shared memory makes threads light and fast to communicate — but prone to race conditions."
+options = [
+  { text = "Threads share their process's memory; processes are isolated", correct = true },
+  { text = "Threads have separate address spaces; processes share memory" },
+  { text = "Threads can't run in parallel" },
+  { text = "Processes are always faster to create" },
+]
+
+[[lessons.quiz]]
+prompt = "In round-robin scheduling, what does a smaller time quantum cause?"
+explanation = "A small quantum rotates faster (responsive) but spends more time switching."
+options = [
+  { text = "More context switches (overhead) but snappier responsiveness", correct = true },
+  { text = "Fewer context switches and slower response" },
+  { text = "Processes never finish" },
+  { text = "Memory leaks" },
+]
+
+[[lessons.quiz]]
+prompt = "What does virtual memory give each process?"
+explanation = "The MMU translates per-process virtual addresses to physical pages, isolating processes and enabling swap."
+options = [
+  { text = "A private virtual address space, isolating it and allowing more memory than physical RAM", correct = true },
+  { text = "Direct access to physical RAM addresses" },
+  { text = "A copy of the kernel" },
+  { text = "Faster CPUs" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the shell run `ls | grep txt`?"
+explanation = "The shell forks/execs each command and wires a pipe between them — fork+exec is the core pattern."
+options = [
+  { text = "fork two processes and connect them with a pipe (stdout → stdin)", correct = true },
+  { text = "Run both commands in the kernel" },
+  { text = "Merge them into one program" },
+  { text = "Send them to a remote server" },
+]

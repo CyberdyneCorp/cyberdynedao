@@ -1,0 +1,107 @@
+[[paths]]
+slug = "computer-engineering"
+title = "Computer Engineering"
+description = "From logic gates and C to operating systems and networks — the full hardware-software stack that defines computer engineering."
+moduleSlugs = ["programming-fundamentals", "digital-logic", "discrete-mathematics", "data-structures-algorithms", "computer-architecture", "operating-systems", "embedded-systems", "computer-networks", "databases", "signals-and-systems"]
+estimatedTime = "16-24 weeks"
+icon = "🖥️"
+
+[[modules]]
+slug = "programming-fundamentals"
+title = "Programming Fundamentals"
+category = "Foundations"
+level = "Beginner"
+duration = "1 hr"
+icon = "💻"
+description = "Variables, control flow, functions and recursion — writing your first correct programs."
+topics = ["Variables & Types", "Control Flow", "Functions", "Recursion"]
+
+[[modules]]
+slug = "digital-logic"
+title = "Digital Logic & Boolean Algebra"
+category = "Hardware"
+level = "Beginner"
+duration = "50 min"
+icon = "🔢"
+description = "How gates become circuits: the bridge from boolean algebra to real hardware."
+topics = ["Boolean Algebra", "Logic Gates", "Combinational Circuits", "Sequential Circuits"]
+
+[[modules]]
+slug = "discrete-mathematics"
+title = "Discrete Mathematics"
+category = "Foundations"
+level = "Beginner"
+duration = "1 hr"
+icon = "➗"
+description = "The math of computing: sets, proofs, graphs and counting."
+topics = ["Sets & Relations", "Proof Techniques", "Graph Theory", "Combinatorics"]
+
+[[modules]]
+slug = "data-structures-algorithms"
+title = "Data Structures & Algorithms"
+category = "CS Core"
+level = "Intermediate"
+duration = "2 hr"
+icon = "🌳"
+description = "Choosing the right structure and reasoning about cost."
+topics = ["Arrays & Lists", "Trees & Graphs", "Sorting & Searching", "Complexity Analysis"]
+
+[[modules]]
+slug = "computer-architecture"
+title = "Computer Architecture & Organization"
+category = "Hardware"
+level = "Intermediate"
+duration = "1.5 hr"
+icon = "🖥️"
+description = "From the instruction set down to pipelines and caches."
+topics = ["Instruction Set Architecture", "CPU Datapath & Pipelining", "Memory Hierarchy & Caches", "I/O Systems"]
+
+[[modules]]
+slug = "operating-systems"
+title = "Operating Systems"
+category = "Systems"
+level = "Intermediate"
+duration = "1.5 hr"
+icon = "⚙️"
+description = "How the OS shares the CPU, memory and devices safely."
+topics = ["Processes & Threads", "Scheduling", "Memory Management", "File Systems & Concurrency"]
+
+[[modules]]
+slug = "embedded-systems"
+title = "Embedded Systems & Microcontrollers"
+category = "Hardware"
+level = "Advanced"
+duration = "1.5 hr"
+icon = "🔧"
+description = "Programming close to the metal on resource-constrained devices."
+topics = ["Microcontrollers", "GPIO & Peripherals", "RTOS", "Firmware in C"]
+
+[[modules]]
+slug = "computer-networks"
+title = "Computer Networks"
+category = "Systems"
+level = "Intermediate"
+duration = "1 hr"
+icon = "🌐"
+description = "How packets move from your NIC to the other side of the world."
+topics = ["OSI & TCP/IP", "Routing & Switching", "Transport Protocols", "Network Security"]
+
+[[modules]]
+slug = "databases"
+title = "Databases & Data Management"
+category = "CS Core"
+level = "Intermediate"
+duration = "1 hr"
+icon = "🗄️"
+description = "Modeling, querying and keeping data consistent."
+topics = ["Relational Model", "SQL", "Indexing & Transactions", "Normalization"]
+
+[[modules]]
+slug = "signals-and-systems"
+title = "Signals & Systems"
+category = "Electrical"
+level = "Advanced"
+duration = "1.5 hr"
+icon = "📶"
+description = "The EE half of computer engineering: analyzing signals in time and frequency."
+topics = ["Time & Frequency Domain", "Fourier Analysis", "Sampling", "Filtering"]

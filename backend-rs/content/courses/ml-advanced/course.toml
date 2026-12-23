@@ -1,0 +1,134 @@
+title = "Deep Learning — Advanced"
+description = "Deep learning in practice: softmax & cross-entropy, the optimisers and regularisers that make training work, and the same network built in both PyTorch and TensorFlow/Keras side by side. Plus CNNs for images and RNNs for sequences. (PyTorch/TF lessons are read-along; the runnable hands-on uses scikit-learn.)"
+level = "Advanced"
+
+[[lessons]]
+title = "Why deep learning works"
+type = "text"
+duration = "9 min"
+body = "00-why-deep-learning-works.md"
+
+[[lessons]]
+title = "Softmax, cross-entropy & optimisers"
+type = "text"
+duration = "12 min"
+body = "01-softmax-cross-entropy-optimisers.md"
+
+[[lessons]]
+title = "Regularisation that makes nets generalise"
+type = "text"
+duration = "10 min"
+body = "02-regularisation-that-makes-nets-generalise.md"
+
+[[lessons]]
+title = "PyTorch fundamentals (read-along)"
+type = "text"
+duration = "12 min"
+body = "03-pytorch-fundamentals-read-along.md"
+
+[[lessons]]
+title = "Training a net in PyTorch (read-along)"
+type = "text"
+duration = "12 min"
+body = "04-training-a-net-in-pytorch-read-along.md"
+
+[[lessons]]
+title = "TensorFlow / Keras fundamentals (read-along)"
+type = "text"
+duration = "11 min"
+body = "05-tensorflow-keras-fundamentals-read-along.md"
+
+[[lessons]]
+title = "The same net: PyTorch vs Keras"
+type = "text"
+duration = "9 min"
+body = "06-the-same-net-pytorch-vs-keras.md"
+
+[[lessons]]
+title = "Train a neural net (scikit-learn, runnable)"
+type = "code"
+duration = "12 min"
+body = "07-train-a-neural-net-scikit-learn-runnable.md"
+
+[[lessons]]
+title = "Convolutional neural networks (CNNs)"
+type = "text"
+duration = "11 min"
+body = "08-convolutional-neural-networks-cnns.md"
+
+[[lessons]]
+title = "Sequences: RNNs & LSTMs"
+type = "text"
+duration = "9 min"
+body = "09-sequences-rnns-lstms.md"
+
+[[lessons]]
+title = "Practical deep learning"
+type = "text"
+duration = "10 min"
+body = "10-practical-deep-learning.md"
+
+[[lessons]]
+title = "Quiz: Deep Learning"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does softmax produce from a vector of logits?"
+explanation = "Softmax exponentiates and normalises the logits into class probabilities."
+options = [
+  { text = "A probability distribution over the classes (positive, sums to 1)", correct = true },
+  { text = "A single number in (0, 1)" },
+  { text = "The index of the largest logit" },
+  { text = "The gradient of the loss" },
+]
+
+[[lessons.quiz]]
+prompt = "What does dropout do, and when is it active?"
+explanation = "Dropout forces redundancy during training and is disabled for inference."
+options = [
+  { text = "Randomly zeroes activations during training only; off at test time", correct = true },
+  { text = "Permanently removes neurons from the network" },
+  { text = "Drops the learning rate each epoch" },
+  { text = "Is active only during evaluation" },
+]
+
+[[lessons.quiz]]
+prompt = "In a PyTorch training loop, why call optimizer.zero_grad() each step?"
+explanation = "Gradients add up across backward() calls, so each step starts by zeroing them."
+options = [
+  { text = "PyTorch accumulates gradients; you must clear them before the next backward()", correct = true },
+  { text = "It resets the model weights to zero" },
+  { text = "It disables autograd" },
+  { text = "It is optional and only cosmetic" },
+]
+
+[[lessons.quiz]]
+prompt = "What two properties make convolutions great for images?"
+explanation = "A shared kernel slid across the image detects a pattern anywhere with few parameters."
+options = [
+  { text = "Weight sharing (fewer parameters) and translation invariance", correct = true },
+  { text = "They require no activation functions" },
+  { text = "They process pixels in random order" },
+  { text = "They only work on grayscale images" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do plain RNNs struggle with long sequences?"
+explanation = "Backpropagating through many steps shrinks/blows up gradients; LSTMs use gates to mitigate this."
+options = [
+  { text = "Gradients vanish or explode through many time steps, so they forget the distant past", correct = true },
+  { text = "They have too many parameters" },
+  { text = "They can only read sequences backward" },
+  { text = "They need labelled data for every step" },
+]
+
+[[lessons.quiz]]
+prompt = "What is transfer learning?"
+explanation = "You reuse learned features from a big pretrained model, needing far less data and compute."
+options = [
+  { text = "Fine-tuning a model pretrained on a large dataset for your smaller task", correct = true },
+  { text = "Copying data between GPUs" },
+  { text = "Training two models and averaging them" },
+  { text = "Converting PyTorch code to TensorFlow" },
+]

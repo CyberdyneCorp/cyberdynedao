@@ -1,0 +1,487 @@
+title = "Web GIS Development"
+description = "Putting maps on the web: tiling and web mapping libraries (Leaflet, OpenLayers, MapLibre), vector tiles, and OGC web services (WMS, WFS, WMTS) for interactive geospatial applications. Every lesson pairs a direct explanation with a real code or data example and a diagram, grounded in Web Mercator, XYZ tiles, GeoJSON and the OGC standards."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a 'web map' in the sense this course means?"
+explanation = "Web GIS is about interactive, tiled, browser-based maps served from standard formats and services."
+options = [
+  { text = "A static image of a map emailed as a PDF" },
+  { text = "An interactive map you pan and zoom in a browser, built from tiles, a mapping library and geospatial data", correct = true },
+  { text = "A paper atlas scanned at high resolution" },
+  { text = "A GPS device you carry in the field" },
+]
+
+[[lessons.quiz]]
+prompt = "How is each content lesson structured?"
+explanation = "Each lesson pairs a clear explanation with a real example and a mermaid diagram, followed by a checkpoint quiz."
+options = [
+  { text = "A long lecture with no examples" },
+  { text = "A direct explanation, one concrete example (tile URL, code snippet, or data fragment) and a diagram, then a quiz", correct = true },
+  { text = "Only multiple-choice questions" },
+  { text = "Video only, no text" },
+]
+
+[[lessons]]
+title = "Web mapping architecture and tiles"
+type = "text"
+duration = "9 min"
+body = "02-web-mapping-architecture-and-tiles.md"
+
+[[lessons]]
+title = "Quiz: Web mapping architecture and tiles"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are web maps cut into tiles instead of served as one big image?"
+explanation = "Tiling downloads only the visible area and enables caching, which is what makes panning and zooming feel fast."
+options = [
+  { text = "Because browsers cannot display PNG files" },
+  { text = "A full-detail world map is far too large to send at once; tiles let the browser fetch only the small squares the current view needs", correct = true },
+  { text = "To make the map lower quality on purpose" },
+  { text = "Because tiles are required by HTML" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the typical size of a single map tile?"
+explanation = "The de facto standard tile is a 256x256 square (some retina schemes use 512), arranged in a grid per zoom level."
+options = [
+  { text = "16 by 16 pixels" },
+  { text = "256 by 256 pixels", correct = true },
+  { text = "1920 by 1080 pixels" },
+  { text = "One tile equals the whole world" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does giving each tile a stable address matter?"
+explanation = "Stable, deterministic tile addresses are what make caching and reuse possible across the whole delivery path."
+options = [
+  { text = "It makes the tiles bigger" },
+  { text = "A stable address lets tiles be cached in CDNs and browsers and reused across users, avoiding re-rendering", correct = true },
+  { text = "It encrypts the map" },
+  { text = "It has no effect on performance" },
+]
+
+[[lessons]]
+title = "The XYZ tiling scheme and Web Mercator"
+type = "text"
+duration = "10 min"
+body = "04-the-xyz-tiling-scheme-and-web-mercator.md"
+
+[[lessons]]
+title = "Quiz: The XYZ tiling scheme and Web Mercator"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which projection do standard web map tiles use, and what is its code?"
+explanation = "Web Mercator (EPSG:3857) flattens the world into a square that subdivides cleanly into the XYZ tile grid."
+options = [
+  { text = "Plate Carree, EPSG:4326" },
+  { text = "Web Mercator, EPSG:3857", correct = true },
+  { text = "UTM zone 31N, EPSG:32631" },
+  { text = "A globe, no projection" },
+]
+
+[[lessons.quiz]]
+prompt = "In the XYZ scheme, how many tiles cover the world at zoom level z?"
+explanation = "Zoom 0 is one tile; each level doubles the grid in each axis, so zoom z has a 2^z by 2^z grid."
+options = [
+  { text = "Always exactly 256" },
+  { text = "z times 2" },
+  { text = "2^z by 2^z, which is 4^z tiles total", correct = true },
+  { text = "It is constant at every zoom" },
+]
+
+[[lessons.quiz]]
+prompt = "A common cause of upside-down tiles is what?"
+explanation = "XYZ counts y from the top, TMS from the bottom; mixing them flips the map vertically."
+options = [
+  { text = "Using PNG instead of JPEG" },
+  { text = "Confusing the XYZ y-origin (counted from the north/top) with the TMS y-origin (counted from the south/bottom)", correct = true },
+  { text = "Zooming in too far" },
+  { text = "Using EPSG:4326 data" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is Web Mercator cut off near +/-85 degrees latitude?"
+explanation = "Mercator's y stretches without bound toward the poles, so the square is clipped at about 85.06 degrees."
+options = [
+  { text = "The data does not exist there" },
+  { text = "In Mercator the poles project to infinity, so the map is truncated to keep the world a finite square", correct = true },
+  { text = "Browsers cannot render the poles" },
+  { text = "To save tile storage at the equator" },
+]
+
+[[lessons]]
+title = "Slippy map libraries (Leaflet, OpenLayers)"
+type = "text"
+duration = "10 min"
+body = "06-slippy-map-libraries-leaflet-openlayers.md"
+
+[[lessons]]
+title = "Quiz: Slippy map libraries (Leaflet, OpenLayers)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a slippy map library do for you?"
+explanation = "The library turns view state (center, zoom) into tile requests and manages interaction and layers."
+options = [
+  { text = "It renders satellites in orbit" },
+  { text = "It tracks the view, computes which tiles are needed, fetches and positions them, and handles pan/zoom and overlays", correct = true },
+  { text = "It stores your database" },
+  { text = "It only converts file formats" },
+]
+
+[[lessons.quiz]]
+prompt = "When would you pick OpenLayers over Leaflet?"
+explanation = "Leaflet is small and simple; OpenLayers is heavier but has native multi-projection and OGC support."
+options = [
+  { text = "When you want the smallest possible library" },
+  { text = "When you need many projections and built-in WMS/WMTS/WFS and advanced GIS features", correct = true },
+  { text = "When you never load any data" },
+  { text = "OpenLayers cannot show tiles" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Leaflet tile URL, what do {z}/{x}/{y} represent?"
+explanation = "They are the XYZ tile address; the library fills them in per tile as you pan and zoom."
+options = [
+  { text = "Red, green and blue colour channels" },
+  { text = "The zoom level and the tile column and row - substituted for each visible tile", correct = true },
+  { text = "Latitude, longitude and altitude" },
+  { text = "Three unrelated random numbers" },
+]
+
+[[lessons]]
+title = "Vector tiles and MapLibre GL"
+type = "text"
+duration = "10 min"
+body = "08-vector-tiles-and-maplibre-gl.md"
+
+[[lessons]]
+title = "Quiz: Vector tiles and MapLibre GL"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the key difference between raster tiles and vector tiles?"
+explanation = "Vector tiles send data (MVT geometry) rather than a picture, enabling client-side styling and interaction."
+options = [
+  { text = "Vector tiles are always larger files" },
+  { text = "Raster tiles are pre-rendered images; vector tiles ship geometry and attributes that the client draws and can restyle", correct = true },
+  { text = "Raster tiles carry attributes, vector tiles do not" },
+  { text = "There is no difference" },
+]
+
+[[lessons.quiz]]
+prompt = "Which advantage comes from vector tiles carrying data rather than pixels?"
+explanation = "Because the client has the geometry and attributes, styling and interaction happen live in the browser."
+options = [
+  { text = "They cannot be styled" },
+  { text = "You can restyle colours and layers at runtime and read feature attributes on hover or click - no re-rendering", correct = true },
+  { text = "They only work at one zoom level" },
+  { text = "They disable interactivity" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a MapLibre GL style document define?"
+explanation = "The style JSON names sources (where tiles come from) and layers (how to paint each kind of feature)."
+options = [
+  { text = "The server's database password" },
+  { text = "The tile sources and the layers that paint them - colours, widths and which features show", correct = true },
+  { text = "The physical size of the monitor" },
+  { text = "Only the map's title text" },
+]
+
+[[lessons]]
+title = "GeoJSON and client-side data"
+type = "text"
+duration = "10 min"
+body = "10-geojson-and-client-side-data.md"
+
+[[lessons]]
+title = "Quiz: GeoJSON and client-side data"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In GeoJSON, what order are coordinates written in?"
+explanation = "GeoJSON is longitude-first ([lon, lat]) in WGS84 - the opposite of the [lat, lng] many map centre APIs use."
+options = [
+  { text = "[latitude, longitude]" },
+  { text = "[longitude, latitude] - X then Y", correct = true },
+  { text = "[x, y, z, time]" },
+  { text = "Any order the author prefers" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the usual top-level object you load from GeoJSON?"
+explanation = "FeatureCollection -> Features -> each has a geometry and free-form properties."
+options = [
+  { text = "A single Geometry with no attributes" },
+  { text = "A FeatureCollection - an array of Features, each a geometry plus a properties object", correct = true },
+  { text = "A raster image" },
+  { text = "A CSS stylesheet" },
+]
+
+[[lessons.quiz]]
+prompt = "Which coordinate reference system does standard GeoJSON assume?"
+explanation = "RFC 7946 GeoJSON is WGS84 longitude/latitude in decimal degrees; the library reprojects to Web Mercator for display."
+options = [
+  { text = "Web Mercator EPSG:3857 in metres" },
+  { text = "WGS84 EPSG:4326 in decimal degrees", correct = true },
+  { text = "The local UTM zone" },
+  { text = "Whatever the browser locale is" },
+]
+
+[[lessons]]
+title = "OGC web services (WMS, WFS, WMTS)"
+type = "text"
+duration = "10 min"
+body = "12-ogc-web-services-wms-wfs-wmts.md"
+
+[[lessons]]
+title = "Quiz: OGC web services (WMS, WFS, WMTS)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a WMS GetMap request return?"
+explanation = "WMS renders server-side and returns a picture; you cannot restyle it client-side."
+options = [
+  { text = "The raw vector features as GeoJSON" },
+  { text = "A rendered map image for the requested bounding box, layers and size", correct = true },
+  { text = "A database dump" },
+  { text = "A list of user accounts" },
+]
+
+[[lessons.quiz]]
+prompt = "Which OGC service gives you the actual editable vector features?"
+explanation = "WFS returns the features themselves (GML or GeoJSON), which you can query, style and edit client-side."
+options = [
+  { text = "WMS" },
+  { text = "WFS - Web Feature Service", correct = true },
+  { text = "WMTS" },
+  { text = "None of them return features" },
+]
+
+[[lessons.quiz]]
+prompt = "How does WMTS differ from a dynamic WMS GetMap?"
+explanation = "WMTS is the tiled, cacheable OGC counterpart to XYZ; WMS GetMap is rendered per request and not tile-cached."
+options = [
+  { text = "WMTS returns nothing" },
+  { text = "WMTS serves pre-rendered, cacheable tiles on a fixed grid (like XYZ), while WMS renders each request on demand", correct = true },
+  { text = "WMTS only works offline" },
+  { text = "WMTS returns editable features" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of the GetCapabilities request?"
+explanation = "Every OGC service self-describes via GetCapabilities so any compliant client can discover and consume it."
+options = [
+  { text = "To delete a layer" },
+  { text = "To describe the service - which layers, formats and projections it offers - so a client can discover it", correct = true },
+  { text = "To pay for the service" },
+  { text = "To restart the server" },
+]
+
+[[lessons]]
+title = "Tile servers and styling"
+type = "text"
+duration = "10 min"
+body = "14-tile-servers-and-styling.md"
+
+[[lessons]]
+title = "Quiz: Tile servers and styling"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the trade-off of pre-rendering all tiles ahead of time?"
+explanation = "Pre-rendered tiles are fast and cheap to serve but need storage and rebuilding; dynamic tiles trade first-hit CPU for freshness."
+options = [
+  { text = "It is slower to serve but uses no storage" },
+  { text = "Serving becomes very fast static file delivery, at the cost of storage and a slow build that must be redone when data changes", correct = true },
+  { text = "It makes the map interactive automatically" },
+  { text = "It has no downsides at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Where are raster tiles styled versus vector tiles?"
+explanation = "Raster styling is baked in when tiles are rendered; vector tiles carry data and are styled client-side."
+options = [
+  { text = "Both are styled only in the browser" },
+  { text = "Raster tiles are styled at render time on the server; vector tiles are styled live in the browser", correct = true },
+  { text = "Both are styled only on the server" },
+  { text = "Neither can be styled" },
+]
+
+[[lessons.quiz]]
+prompt = "What is SLD?"
+explanation = "SLD is the OGC XML standard used by servers like GeoServer to define how feature types are painted."
+options = [
+  { text = "A JavaScript mapping library" },
+  { text = "The OGC Styled Layer Descriptor - an XML standard for describing server-side map styling rules", correct = true },
+  { text = "A tile file format" },
+  { text = "A satellite constellation" },
+]
+
+[[lessons]]
+title = "Building an interactive web map application"
+type = "text"
+duration = "9 min"
+body = "16-building-an-interactive-web-map-application.md"
+
+[[lessons]]
+title = "Quiz: Building an interactive web map application"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is a typical interactive web map layered?"
+explanation = "Base layer + overlays + interaction is the standard composition of a web map application."
+options = [
+  { text = "A single image with nothing on top" },
+  { text = "A base tile layer for context, data overlays (your features), and interaction like popups and filtering", correct = true },
+  { text = "Only a database, no browser code" },
+  { text = "Just a list of coordinates in text" },
+]
+
+[[lessons.quiz]]
+prompt = "For a simple points map with your own data, which combination fits best?"
+explanation = "Leaflet plus GeoJSON is the lightweight, straightforward choice for a modest set of point features."
+options = [
+  { text = "MapLibre GL with custom vector tiles and a tile pipeline" },
+  { text = "Leaflet with a GeoJSON overlay", correct = true },
+  { text = "A raw WMS image with no library" },
+  { text = "A spreadsheet emailed to users" },
+]
+
+[[lessons.quiz]]
+prompt = "When should you move from raw GeoJSON overlays to vector tiles?"
+explanation = "Large datasets and a need for client-side styling/rotation are the signal to switch from bulk GeoJSON to vector tiles."
+options = [
+  { text = "Never - GeoJSON scales infinitely" },
+  { text = "When there are too many features to send at once and you want live styling, rotation and smooth performance", correct = true },
+  { text = "Only when the map is black and white" },
+  { text = "Whenever the user is offline" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "Why are web maps built from tiles?"
+explanation = "Tiling downloads only the current view and enables caching - the core reason web maps feel fast."
+options = [
+  { text = "Because HTML forbids large images" },
+  { text = "A full-detail world map is too big to send at once; tiles let the browser fetch only the visible squares and cache them", correct = true },
+  { text = "To make maps look pixelated" },
+  { text = "Tiles are slower but prettier" },
+]
+
+[[lessons.quiz]]
+prompt = "Which projection and code underpin standard web map tiles?"
+explanation = "Web Mercator (EPSG:3857) flattens the world into the square that the XYZ grid subdivides."
+options = [
+  { text = "Plate Carree, EPSG:4326" },
+  { text = "Web Mercator, EPSG:3857", correct = true },
+  { text = "British National Grid, EPSG:27700" },
+  { text = "No projection is used" },
+]
+
+[[lessons.quiz]]
+prompt = "In the XYZ scheme, what do z, x and y address?"
+explanation = "z is zoom (grid is 2^z per side); x is the column, y is the row - watch the top-vs-bottom y-origin (XYZ vs TMS)."
+options = [
+  { text = "Red, green and blue channels" },
+  { text = "The zoom level and the tile's column and row in the grid for that zoom", correct = true },
+  { text = "Longitude, latitude and altitude" },
+  { text = "Three random cache keys" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes vector tiles from raster tiles?"
+explanation = "Vector tiles send data (MVT), enabling client-side styling, rotation and interaction; raster tiles are fixed images."
+options = [
+  { text = "Vector tiles are pre-rendered pictures" },
+  { text = "Vector tiles ship geometry and attributes the client draws and can restyle live; raster tiles are baked images", correct = true },
+  { text = "Raster tiles carry attributes" },
+  { text = "They are identical" },
+]
+
+[[lessons.quiz]]
+prompt = "In GeoJSON, coordinates are written as:"
+explanation = "GeoJSON is longitude-first in WGS84 (EPSG:4326) - the opposite of many [lat, lng] centre APIs."
+options = [
+  { text = "[latitude, longitude]" },
+  { text = "[longitude, latitude] in WGS84 decimal degrees", correct = true },
+  { text = "[easting, northing] in metres" },
+  { text = "[x, y] in screen pixels" },
+]
+
+[[lessons.quiz]]
+prompt = "Which library is the light, beginner-friendly choice for simple raster maps?"
+explanation = "Leaflet is small and simple; OpenLayers is heavier with native multi-projection and OGC support."
+options = [
+  { text = "OpenLayers" },
+  { text = "Leaflet", correct = true },
+  { text = "GeoServer" },
+  { text = "tippecanoe" },
+]
+
+[[lessons.quiz]]
+prompt = "A WMS GetMap request returns what?"
+explanation = "WMS renders on the server and returns a picture; WFS returns the features themselves."
+options = [
+  { text = "Editable vector features" },
+  { text = "A server-rendered map image for a bounding box, layers and size", correct = true },
+  { text = "A list of tile addresses" },
+  { text = "A style document" },
+]
+
+[[lessons.quiz]]
+prompt = "Which OGC service returns cached, pre-rendered tiles on a fixed grid?"
+explanation = "WMTS is the tiled, cacheable OGC counterpart to XYZ; WMS GetMap is rendered per request."
+options = [
+  { text = "WMS" },
+  { text = "WFS" },
+  { text = "WMTS - Web Map Tile Service", correct = true },
+  { text = "GML" },
+]
+
+[[lessons.quiz]]
+prompt = "Where are raster tiles styled compared with vector tiles?"
+explanation = "Raster styling is baked in when tiles are generated; vector tiles carry data and are painted client-side from a style document."
+options = [
+  { text = "Both only in the browser" },
+  { text = "Raster tiles are styled at render time on the server; vector tiles are styled live in the browser", correct = true },
+  { text = "Both only on the server" },
+  { text = "Neither can be styled" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the three layers of a typical interactive web map application?"
+explanation = "Base layer for context + data overlays + interaction is the standard composition, on top of the tiling and projection foundations."
+options = [
+  { text = "HTML, CSS and a database" },
+  { text = "A base tile layer, data overlays (your features), and interaction such as popups, search and filtering", correct = true },
+  { text = "Only markers with no basemap" },
+  { text = "Three separate websites" },
+]

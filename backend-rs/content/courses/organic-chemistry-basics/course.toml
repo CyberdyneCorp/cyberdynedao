@@ -1,0 +1,273 @@
+title = "Organic Chemistry — Basics"
+description = "The foundations of carbon chemistry: why carbon catenates, atomic and molecular orbitals and hybridization, drawing structures and resonance, the major functional groups, IUPAC nomenclature, and the intermolecular forces that set boiling points and solubility. Interactive plots and structure/classification diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "Carbon, bonding and hybridization"
+type = "text"
+duration = "12 min"
+body = "00-carbon-bonding-and-hybridization.md"
+
+[[lessons]]
+title = "Quiz: Carbon, bonding and hybridization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many valence electrons does a carbon atom have?"
+explanation = "Carbon is 1s2 2s2 2p2, giving four valence electrons."
+options = [
+  { text = "4", correct = true },
+  { text = "2" },
+  { text = "6" },
+  { text = "8" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the approximate bond angle around an sp3-hybridized carbon?"
+explanation = "Four sp3 hybrids point to the corners of a tetrahedron, about 109.5 degrees."
+options = [
+  { text = "109.5 degrees", correct = true },
+  { text = "90 degrees" },
+  { text = "120 degrees" },
+  { text = "180 degrees" },
+]
+
+[[lessons.quiz]]
+prompt = "A carbon-carbon triple bond consists of:"
+explanation = "A triple bond is one head-on sigma plus two side-on pi bonds (sp carbon)."
+options = [
+  { text = "one sigma bond and two pi bonds", correct = true },
+  { text = "three sigma bonds" },
+  { text = "one sigma bond and one pi bond" },
+  { text = "two sigma bonds and one pi bond" },
+]
+
+[[lessons]]
+title = "Lewis structures, formal charge and resonance"
+type = "text"
+duration = "12 min"
+body = "02-lewis-structures-formal-charge-and-resonance.md"
+
+[[lessons]]
+title = "Quiz: Lewis structures, formal charge and resonance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Formal charge equals valence electrons minus nonbonding electrons minus:"
+explanation = "FC = valence - nonbonding - (1/2)(bonding electrons)."
+options = [
+  { text = "half the bonding electrons", correct = true },
+  { text = "all the bonding electrons" },
+  { text = "the number of lone pairs" },
+  { text = "the atomic number" },
+]
+
+[[lessons.quiz]]
+prompt = "Curved arrows in resonance structures show the movement of:"
+explanation = "Resonance arrows move electron pairs; atoms stay put."
+options = [
+  { text = "electron pairs", correct = true },
+  { text = "atoms" },
+  { text = "protons only" },
+  { text = "whole molecules" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are the two C-O bonds in carboxylate identical?"
+explanation = "Resonance delocalizes the charge, making both C-O bonds equivalent."
+options = [
+  { text = "the negative charge is delocalized over both oxygens by resonance", correct = true },
+  { text = "carbon forms two double bonds at once" },
+  { text = "oxygen atoms repel equally" },
+  { text = "the molecule is not really an ion" },
+]
+
+[[lessons]]
+title = "Functional groups"
+type = "text"
+duration = "13 min"
+body = "04-functional-groups.md"
+
+[[lessons]]
+title = "Quiz: Functional groups"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which functional group contains a -COOH unit?"
+explanation = "A carboxylic acid has the -COOH (carboxyl) group."
+options = [
+  { text = "carboxylic acid", correct = true },
+  { text = "alcohol" },
+  { text = "ketone" },
+  { text = "amine" },
+]
+
+[[lessons.quiz]]
+prompt = "Which carboxylic acid derivative is the LEAST reactive toward nucleophilic acyl substitution?"
+explanation = "Reactivity order: acyl halide > anhydride > ester ~ acid > amide."
+options = [
+  { text = "amide", correct = true },
+  { text = "acyl halide" },
+  { text = "anhydride" },
+  { text = "ester" },
+]
+
+[[lessons.quiz]]
+prompt = "An aldehyde is characterized by which group?"
+explanation = "Aldehydes carry a -CHO group at the end of a chain."
+options = [
+  { text = "-CHO (terminal carbonyl)", correct = true },
+  { text = "-OH" },
+  { text = "-NH2" },
+  { text = "C-O-C" },
+]
+
+[[lessons]]
+title = "IUPAC nomenclature"
+type = "text"
+duration = "13 min"
+body = "06-iupac-nomenclature.md"
+
+[[lessons]]
+title = "Quiz: IUPAC nomenclature"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In choosing the principal chain, you select the longest chain that contains:"
+explanation = "The principal chain must contain the principal characteristic group."
+options = [
+  { text = "the highest-priority functional group", correct = true },
+  { text = "the most branches" },
+  { text = "the fewest carbons" },
+  { text = "only single bonds" },
+]
+
+[[lessons.quiz]]
+prompt = "Which group has the highest suffix priority?"
+explanation = "Carboxylic acid outranks ester, amide, aldehyde, ketone, alcohol and amine."
+options = [
+  { text = "carboxylic acid", correct = true },
+  { text = "ketone" },
+  { text = "alcohol" },
+  { text = "amine" },
+]
+
+[[lessons.quiz]]
+prompt = "The stem 'pent-' denotes how many carbons in the parent chain?"
+explanation = "meth(1), eth(2), prop(3), but(4), pent(5), hex(6)."
+options = [
+  { text = "5", correct = true },
+  { text = "3" },
+  { text = "4" },
+  { text = "6" },
+]
+
+[[lessons]]
+title = "Isomers and intermolecular forces"
+type = "text"
+duration = "12 min"
+body = "08-isomers-and-intermolecular-forces.md"
+
+[[lessons]]
+title = "Quiz: Isomers and intermolecular forces"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Butane and isobutane (both C4H10) are examples of:"
+explanation = "They share a formula but differ in connectivity."
+options = [
+  { text = "constitutional (structural) isomers", correct = true },
+  { text = "enantiomers" },
+  { text = "the same compound" },
+  { text = "diastereomers" },
+]
+
+[[lessons.quiz]]
+prompt = "Which intermolecular force is the strongest and raises boiling points the most?"
+explanation = "Hydrogen bonding (H to N, O, F) is the strongest of these."
+options = [
+  { text = "hydrogen bonding", correct = true },
+  { text = "London dispersion" },
+  { text = "dipole-dipole" },
+  { text = "ion-induced dipole in alkanes" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does boiling point rise along a series of n-alkanes?"
+explanation = "Longer alkanes have more surface area and stronger cumulative dispersion."
+options = [
+  { text = "London dispersion forces grow with chain length/surface area", correct = true },
+  { text = "hydrogen bonding increases" },
+  { text = "the molecules become ionic" },
+  { text = "dipole moments grow" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "An sp-hybridized carbon has what geometry and bond angle?"
+explanation = "Two sp hybrids point opposite, giving a linear 180-degree arrangement."
+options = [
+  { text = "linear, 180 degrees", correct = true },
+  { text = "trigonal, 120 degrees" },
+  { text = "tetrahedral, 109.5 degrees" },
+  { text = "bent, 104.5 degrees" },
+]
+
+[[lessons.quiz]]
+prompt = "Resonance delocalization generally does what to a molecule's energy?"
+explanation = "Spreading electrons over more atoms lowers energy and stabilizes the species."
+options = [
+  { text = "lowers it (stabilizes)", correct = true },
+  { text = "raises it" },
+  { text = "has no effect" },
+  { text = "makes it ionic" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a hydrocarbon functional group?"
+explanation = "Alkenes contain only carbon and hydrogen with a C=C double bond."
+options = [
+  { text = "alkene (C=C)", correct = true },
+  { text = "alcohol (-OH)" },
+  { text = "amine (C-N)" },
+  { text = "ester (-COOR)" },
+]
+
+[[lessons.quiz]]
+prompt = "When numbering an IUPAC chain, locants are assigned to give:"
+explanation = "Lowest locants go to the principal group, then unsaturation, then substituents."
+options = [
+  { text = "the lowest set to the principal group first", correct = true },
+  { text = "the highest possible numbers" },
+  { text = "numbers only to substituents" },
+  { text = "locants alphabetically" },
+]
+
+[[lessons.quiz]]
+prompt = "A C=O stretch near 1700 cm-1 in an IR spectrum indicates a:"
+explanation = "The carbonyl C=O stretch appears strongly around 1700 cm-1."
+options = [
+  { text = "carbonyl group", correct = true },
+  { text = "hydroxyl group" },
+  { text = "C-H bond" },
+  { text = "C-C single bond" },
+]
+
+[[lessons.quiz]]
+prompt = "Alcohols boil much higher than alkanes of similar mass mainly because they:"
+explanation = "The -OH group enables hydrogen bonding, sharply raising boiling point."
+options = [
+  { text = "can hydrogen bond", correct = true },
+  { text = "are heavier" },
+  { text = "are ionic" },
+  { text = "have weaker dispersion forces" },
+]

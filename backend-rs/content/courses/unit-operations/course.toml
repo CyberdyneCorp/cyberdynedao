@@ -1,0 +1,467 @@
+title = "Unit Operations"
+description = "The standard physical operations that make up every chemical plant - fluid transport, distillation, evaporation, drying, filtration, adsorption and heat exchange - and how to size and scale them. Every lesson gives a direct explanation, a worked sizing or design calculation, and a process diagram, so you can read a flowsheet and put real numbers on the equipment."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a 'unit operation'?"
+explanation = "Plants are built from a small set of repeating physical operations; learning to size each one lets you read any flowsheet."
+options = [
+  { text = "A single line of code in a process simulator" },
+  { text = "A department in a chemical company" },
+  { text = "A standard physical operation - such as pumping, distillation or drying - that plants are assembled from", correct = true },
+  { text = "A safety inspection performed once per shift" },
+]
+
+[[lessons.quiz]]
+prompt = "What does each content lesson in this course give you?"
+explanation = "The course is deliberately quantitative: explain, size with a worked calculation, and diagram the operation."
+options = [
+  { text = "Only a definition to memorize" },
+  { text = "A direct explanation, a worked sizing or design calculation, and a process diagram", correct = true },
+  { text = "A full simulator licence" },
+  { text = "Only a quiz, with no explanation" },
+]
+
+[[lessons]]
+title = "Fluid transport, pumps and compressors"
+type = "text"
+duration = "10 min"
+body = "02-fluid-transport-pumps-and-compressors.md"
+
+[[lessons]]
+title = "Quiz: Fluid transport, pumps and compressors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The total dynamic head a pump must supply is made up of what?"
+explanation = "H = static lift + friction loss; multiply rho*g*Q*H for hydraulic power, then divide by efficiency for shaft power."
+options = [
+  { text = "Only the pipe diameter" },
+  { text = "The static lift (elevation change) plus the friction head loss (plus any pressure and velocity terms)", correct = true },
+  { text = "Only the motor efficiency" },
+  { text = "The Reynolds number times the flow rate" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Reynolds number tell you when sizing a pipe?"
+explanation = "Re = rho*v*D/mu: laminar below about 2100, turbulent above about 4000, controlling friction losses."
+options = [
+  { text = "The pump's purchase cost" },
+  { text = "Whether the flow is laminar or turbulent, which sets the friction factor and hence the friction loss", correct = true },
+  { text = "The exact motor voltage needed" },
+  { text = "The crystal size in the product" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must NPSHA exceed NPSHR for a liquid pump?"
+explanation = "Available suction head must beat the required value or cavitation erodes the impeller and kills performance."
+options = [
+  { text = "To make the motor spin faster" },
+  { text = "To reduce the purchase price" },
+  { text = "Otherwise the liquid vaporizes at the suction and the bubbles collapse, causing cavitation damage", correct = true },
+  { text = "To increase the Reynolds number" },
+]
+
+[[lessons]]
+title = "Distillation columns"
+type = "text"
+duration = "11 min"
+body = "04-distillation-columns.md"
+
+[[lessons]]
+title = "Quiz: Distillation columns"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What physical property does distillation exploit to separate a mixture?"
+explanation = "Relative volatility alpha drives the split; larger alpha means an easier separation with fewer stages."
+options = [
+  { text = "Differences in colour" },
+  { text = "Differences in electrical charge" },
+  { text = "Differences in volatility - the more volatile component concentrates in the vapour", correct = true },
+  { text = "Differences in radioactivity" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Fenske equation give you?"
+explanation = "N_min from Fenske anchors the design; real columns run at finite reflux with more stages than N_min."
+options = [
+  { text = "The pump power for the reflux" },
+  { text = "The minimum number of stages at total reflux for a specified separation", correct = true },
+  { text = "The column diameter" },
+  { text = "The condenser cooling water flow" },
+]
+
+[[lessons.quiz]]
+prompt = "How do reflux ratio and number of stages trade off?"
+explanation = "Designs run at about 1.2 to 1.5 times minimum reflux, balancing capital (stages) against energy (reflux duty)."
+options = [
+  { text = "They are unrelated" },
+  { text = "More reflux means fewer stages but higher reboiler and condenser energy duty", correct = true },
+  { text = "More reflux always needs more stages" },
+  { text = "Reflux has no effect on energy use" },
+]
+
+[[lessons]]
+title = "Evaporation and crystallization"
+type = "text"
+duration = "10 min"
+body = "06-evaporation-and-crystallization.md"
+
+[[lessons]]
+title = "Quiz: Evaporation and crystallization"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In an evaporator mass balance, what stays constant between feed and product?"
+explanation = "Solute is conserved, so knowing feed and product concentrations fixes the product flow and the vapour boiled off."
+options = [
+  { text = "The water content" },
+  { text = "The non-volatile solute mass", correct = true },
+  { text = "The total mass flow" },
+  { text = "The temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do plants use multiple-effect evaporators?"
+explanation = "Reusing vapour as the heating medium across effects sharply cuts the fresh steam per kilogram of water evaporated."
+options = [
+  { text = "To make the crystals larger" },
+  { text = "The vapour from one effect heats the next at lower pressure, so one kilogram of steam boils off several kilograms of water", correct = true },
+  { text = "To avoid needing any steam at all" },
+  { text = "To increase boiling point elevation" },
+]
+
+[[lessons.quiz]]
+prompt = "What triggers crystals to form during crystallization?"
+explanation = "Supersaturation - exceeding solubility - is the driving force for nucleation and crystal growth."
+options = [
+  { text = "Heating the liquor above its boiling point" },
+  { text = "Adding more solvent" },
+  { text = "Driving the solute concentration past its solubility limit by removing solvent or cooling", correct = true },
+  { text = "Increasing the pump speed" },
+]
+
+[[lessons]]
+title = "Drying"
+type = "text"
+duration = "10 min"
+body = "08-drying.md"
+
+[[lessons]]
+title = "Quiz: Drying"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What controls the drying rate during the constant-rate period?"
+explanation = "While the surface stays wet, water leaves as from a free liquid, so the air conditions set the rate."
+options = [
+  { text = "Internal diffusion inside the solid" },
+  { text = "Heat and mass transfer from the air - its temperature, humidity and velocity", correct = true },
+  { text = "The colour of the solid" },
+  { text = "The pump curve" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens in the falling-rate period?"
+explanation = "Below the critical moisture content, internal diffusion limits the rate - this is where most drying time is spent."
+options = [
+  { text = "Drying speeds up dramatically" },
+  { text = "The surface has dried, so moisture must diffuse from inside the solid and the rate falls, controlled by the material", correct = true },
+  { text = "The air humidity no longer matters at all and drying stops" },
+  { text = "The solid reabsorbs water from the air" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can you not dry a solid below its equilibrium moisture content?"
+explanation = "Equilibrium moisture depends on the air humidity; only drier air lowers the achievable end moisture."
+options = [
+  { text = "The dryer runs out of electricity" },
+  { text = "That moisture is in balance with the drying air's humidity; reaching lower requires drier air", correct = true },
+  { text = "The solid always stays fully wet" },
+  { text = "Equilibrium moisture is always zero" },
+]
+
+[[lessons]]
+title = "Filtration and sedimentation"
+type = "text"
+duration = "10 min"
+body = "10-filtration-and-sedimentation.md"
+
+[[lessons]]
+title = "Quiz: Filtration and sedimentation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does the flow rate fall during constant-pressure cake filtration?"
+explanation = "Resistance rises as solids build up; a t/V versus V plot gives the cake resistance alpha and medium resistance Rm."
+options = [
+  { text = "The pump gets weaker over time" },
+  { text = "The cake grows thicker, so its resistance to flow rises", correct = true },
+  { text = "The filtrate becomes more viscous" },
+  { text = "The medium dissolves" },
+]
+
+[[lessons.quiz]]
+prompt = "In Stokes' law, how does settling velocity depend on particle diameter?"
+explanation = "v scales with (rho_s - rho_l)*g*d^2/(18*mu); the d-squared term means fine particles settle very slowly."
+options = [
+  { text = "It is independent of diameter" },
+  { text = "It is proportional to the diameter" },
+  { text = "It is proportional to the diameter squared - larger particles settle much faster", correct = true },
+  { text = "It is inversely proportional to the diameter" },
+]
+
+[[lessons.quiz]]
+prompt = "How is a gravity clarifier sized?"
+explanation = "Clarifier area, not depth, controls the overflow: keep upflow slower than the settling velocity so particles descend."
+options = [
+  { text = "By making the tank as tall as possible" },
+  { text = "So the upward liquid velocity is below the particle settling velocity, or solids carry over the top", correct = true },
+  { text = "By matching the pump curve to the system curve" },
+  { text = "By the relative volatility of the solids" },
+]
+
+[[lessons]]
+title = "Adsorption"
+type = "text"
+duration = "10 min"
+body = "12-adsorption.md"
+
+[[lessons]]
+title = "Quiz: Adsorption"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an adsorption isotherm describe?"
+explanation = "Isotherms like Langmuir and Freundlich give capacity q as a function of fluid concentration."
+options = [
+  { text = "The temperature of the bed over time" },
+  { text = "The equilibrium loading on the solid versus the concentration or pressure in the fluid", correct = true },
+  { text = "The pump head required" },
+  { text = "The colour of the adsorbent" },
+]
+
+[[lessons.quiz]]
+prompt = "What is 'breakthrough' in a packed adsorption bed?"
+explanation = "You stop the run before breakthrough and regenerate; beds swing between adsorbing and regenerating."
+options = [
+  { text = "The bed physically cracking open" },
+  { text = "When the mass-transfer zone reaches the outlet and the exit concentration begins to rise", correct = true },
+  { text = "When the pump cavitates" },
+  { text = "When the crystals form" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the usable bed capacity less than the equilibrium loading times the mass of adsorbent?"
+explanation = "A usable-capacity factor of about 0.6 to 0.7 accounts for the unused loading in the transfer zone at breakthrough."
+options = [
+  { text = "The adsorbent dissolves in the feed" },
+  { text = "The mass-transfer zone means part of the bed is only partly loaded when the outlet breaks through", correct = true },
+  { text = "Isotherms overpredict by exactly half every time" },
+  { text = "Regeneration adds mass to the bed" },
+]
+
+[[lessons]]
+title = "Heat exchangers as a unit operation"
+type = "text"
+duration = "10 min"
+body = "14-heat-exchangers-as-a-unit-operation.md"
+
+[[lessons]]
+title = "Quiz: Heat exchangers as a unit operation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the design equation for a heat exchanger?"
+explanation = "Duty equals overall coefficient times area times the log-mean temperature difference."
+options = [
+  { text = "Q = m * v^2 / 2" },
+  { text = "Q = U * A * dTlm", correct = true },
+  { text = "Q = rho * g * H" },
+  { text = "Q = alpha * c * V" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is counter-current flow preferred over co-current?"
+explanation = "A larger dTlm means a bigger driving force, so counter-current exchangers are more compact for the same duty."
+options = [
+  { text = "It is cheaper to fabricate" },
+  { text = "It gives a larger log-mean temperature difference for the same terminal temperatures, so less area is needed", correct = true },
+  { text = "It removes the need for a pump" },
+  { text = "It prevents all fouling" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to the overall coefficient U as fouling builds up?"
+explanation = "Fouling layers add thermal resistance; designers include a fouling allowance so the exchanger still meets duty over time."
+options = [
+  { text = "It increases, improving heat transfer" },
+  { text = "It decreases, adding resistance so the exchanger transfers less heat for the same area", correct = true },
+  { text = "It stays exactly constant" },
+  { text = "It becomes negative" },
+]
+
+[[lessons]]
+title = "Selecting and scaling unit operations"
+type = "text"
+duration = "10 min"
+body = "16-selecting-and-scaling-unit-operations.md"
+
+[[lessons]]
+title = "Quiz: Selecting and scaling unit operations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "You need to remove a trace impurity down to parts per million from a large stream. Which operation fits best?"
+explanation = "Distillation is uneconomic for trace removal; adsorption (or absorption) is the standard choice at low concentration."
+options = [
+  { text = "Distillation, because it is cheap at large throughput" },
+  { text = "Adsorption, which excels at removing trace components", correct = true },
+  { text = "Sedimentation" },
+  { text = "Compression" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do engineers hold a dimensionless group constant when scaling up?"
+explanation = "Matching Reynolds, Nusselt or Sherwood between scales keeps the correlation valid, so pilot data predicts full scale."
+options = [
+  { text = "To keep the equipment the same colour" },
+  { text = "So the governing physics (flow regime, heat or mass transfer) stays the same and lab correlations still apply", correct = true },
+  { text = "Because regulations require it" },
+  { text = "To make the Reynolds number zero" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a classic pitfall that does NOT scale linearly with size?"
+explanation = "Volume grows faster than surface; exothermic reactors can lose the ability to shed heat at large scale."
+options = [
+  { text = "The colour of the product" },
+  { text = "The surface-to-volume ratio falls as equipment grows, so heat removal per unit volume drops", correct = true },
+  { text = "The atomic weight of the solvent" },
+  { text = "The value of pi" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What is a unit operation?"
+explanation = "Plants are assembled from a small set of repeating physical operations; sizing each is the core skill."
+options = [
+  { text = "A financial unit in a plant budget" },
+  { text = "A standard physical operation - pumping, distillation, drying and so on - that plants are built from", correct = true },
+  { text = "A single reaction step only" },
+  { text = "A control-room shift" },
+]
+
+[[lessons.quiz]]
+prompt = "A pump's total dynamic head is the static lift plus what?"
+explanation = "H = static lift + friction loss; then P_shaft = rho*g*Q*H / efficiency, with an NPSHA check against cavitation."
+options = [
+  { text = "The Reynolds number" },
+  { text = "The friction head loss (plus pressure and velocity terms)", correct = true },
+  { text = "The relative volatility" },
+  { text = "The log-mean temperature difference" },
+]
+
+[[lessons.quiz]]
+prompt = "Distillation separates components based on their…"
+explanation = "Larger relative volatility alpha means an easier split; Fenske gives the minimum stages at total reflux."
+options = [
+  { text = "electrical charge" },
+  { text = "relative volatility", correct = true },
+  { text = "magnetic moment" },
+  { text = "particle diameter" },
+]
+
+[[lessons.quiz]]
+prompt = "In an evaporator, what quantity is conserved that lets you find the vapour rate?"
+explanation = "Solute in equals solute out; with the two concentrations you get the product flow and the water boiled off."
+options = [
+  { text = "The total mass flow" },
+  { text = "The non-volatile solute mass", correct = true },
+  { text = "The heat duty" },
+  { text = "The pressure" },
+]
+
+[[lessons.quiz]]
+prompt = "Which drying regime is slow and controlled by diffusion inside the solid?"
+explanation = "Below the critical moisture content, internal diffusion limits the rate; most drying time is spent here."
+options = [
+  { text = "The constant-rate period" },
+  { text = "The falling-rate period", correct = true },
+  { text = "The equilibrium period" },
+  { text = "The turbulent period" },
+]
+
+[[lessons.quiz]]
+prompt = "In Stokes' law, the settling velocity of a particle scales with…"
+explanation = "v = (rho_s - rho_l)*g*d^2/(18*mu); the d-squared term is why fines settle so slowly and a clarifier is sized on area."
+options = [
+  { text = "the diameter to the first power" },
+  { text = "the square of the particle diameter", correct = true },
+  { text = "the inverse of the diameter" },
+  { text = "the diameter cubed" },
+]
+
+[[lessons.quiz]]
+prompt = "In a packed adsorption bed, what marks the point to stop and regenerate?"
+explanation = "Run to just before breakthrough, then swing to a regenerated bed; usable capacity is about 0.6 to 0.7 of equilibrium loading."
+options = [
+  { text = "The pump cavitating" },
+  { text = "Breakthrough - the mass-transfer zone reaches the outlet and the exit concentration rises", correct = true },
+  { text = "The reflux ratio hitting its minimum" },
+  { text = "The log-mean temperature difference going to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the three factors in the heat exchanger design equation Q = U*A*dTlm?"
+explanation = "Q from an energy balance, U from the film coefficients plus fouling, dTlm as the correct average driving force."
+options = [
+  { text = "Reynolds number, area, and pressure" },
+  { text = "Overall heat transfer coefficient, heat transfer area, and log-mean temperature difference", correct = true },
+  { text = "Relative volatility, reflux, and stages" },
+  { text = "Density, gravity, and head" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is counter-current flow used in heat exchangers?"
+explanation = "A bigger driving force means a more compact exchanger for the same heat duty."
+options = [
+  { text = "It eliminates fouling completely" },
+  { text = "It gives a larger log-mean temperature difference, so less area is needed for the same duty", correct = true },
+  { text = "It removes the need for cooling water" },
+  { text = "It lowers the Reynolds number to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "When scaling a unit operation from pilot to plant, what is held constant to keep the physics the same?"
+explanation = "Match the dimensionless group and geometry and lab data carries to full scale - but watch ratios like surface to volume that shift."
+options = [
+  { text = "The absolute size of the equipment" },
+  { text = "The governing dimensionless group (Reynolds, Nusselt or Sherwood), so correlations still apply", correct = true },
+  { text = "The colour of the vessel" },
+  { text = "The number of operators" },
+]

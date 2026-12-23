@@ -1,0 +1,116 @@
+title = "System Design — Basics"
+description = "How to design systems that scale: turning fuzzy requirements into concrete numbers, the latency figures every engineer should know, vertical vs horizontal scaling, load balancing, and caching. With a runnable capacity estimator and load-balancer simulation."
+level = "Beginner"
+
+[[lessons]]
+title = "What is system design?"
+type = "text"
+duration = "9 min"
+body = "00-what-is-system-design.md"
+
+[[lessons]]
+title = "Back-of-the-envelope estimation"
+type = "text"
+duration = "11 min"
+body = "01-back-of-the-envelope-estimation.md"
+
+[[lessons]]
+title = "A capacity estimator"
+type = "code"
+duration = "12 min"
+body = "02-a-capacity-estimator.md"
+
+[[lessons]]
+title = "Latency, throughput & tail latency"
+type = "text"
+duration = "11 min"
+body = "03-latency-throughput-tail-latency.md"
+
+[[lessons]]
+title = "Scaling: vertical vs horizontal"
+type = "text"
+duration = "10 min"
+body = "04-scaling-vertical-vs-horizontal.md"
+
+[[lessons]]
+title = "Load balancing"
+type = "text"
+duration = "10 min"
+body = "05-load-balancing.md"
+
+[[lessons]]
+title = "Load-balancer strategies"
+type = "code"
+duration = "12 min"
+body = "06-load-balancer-strategies.md"
+
+[[lessons]]
+title = "Caching"
+type = "text"
+duration = "11 min"
+body = "07-caching.md"
+
+[[lessons]]
+title = "Quiz: System Design Basics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do non-functional requirements (scale, latency, availability) drive system design?"
+explanation = "Functional requirements define what; non-functional (scale/latency/availability/consistency/cost) define how well — and dictate the architecture."
+options = [
+  { text = "They determine the interesting trade-offs; the same feature at 100 vs 100M users is a different system", correct = true },
+  { text = "They are optional and rarely matter" },
+  { text = "They only affect the UI" },
+  { text = "They are the same as functional requirements" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how do you convert requests/day to average QPS?"
+explanation = "~86,400 s/day ≈ 10^5, so requests/day ÷ 100,000 ≈ QPS. 1M/day ≈ 12 QPS."
+options = [
+  { text = "Divide by ~100,000 (there are ~86,400 seconds per day)", correct = true },
+  { text = "Multiply by 86,400" },
+  { text = "Divide by 60" },
+  { text = "Multiply by 1000" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does tail latency (p99) matter more than the average?"
+explanation = "If one page makes 100 calls, its latency is the max of 100 — so a 1% tail shows up on nearly every page."
+options = [
+  { text = "At scale a request fans out to many backends and is as slow as the slowest, so the 'rare' tail hits most requests", correct = true },
+  { text = "The average is impossible to measure" },
+  { text = "p99 is always equal to the average" },
+  { text = "Tail latency only affects writes" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes horizontal scaling possible?"
+explanation = "If servers hold no local state, any server can serve any request, so you can add/remove them freely."
+options = [
+  { text = "Stateless app servers, with shared state pushed to caches/object-storage/databases", correct = true },
+  { text = "Keeping all session state in each server's local memory" },
+  { text = "Using a single bigger machine" },
+  { text = "Disabling the load balancer" },
+]
+
+[[lessons.quiz]]
+prompt = "According to Amdahl's law, why doesn't adding machines scale forever?"
+explanation = "Speedup = 1/((1−p) + p/n); even p=0.95 caps at 20× — the serial part dominates at scale."
+options = [
+  { text = "The serial (non-parallelisable) fraction caps the maximum speedup", correct = true },
+  { text = "Machines get slower in parallel" },
+  { text = "Networks have infinite bandwidth" },
+  { text = "Caches stop working past 10 servers" },
+]
+
+[[lessons.quiz]]
+prompt = "In a cache-aside (lazy) read pattern, what happens on a cache miss?"
+explanation = "Cache-aside: check cache → on miss read DB and backfill the cache; only requested data is cached."
+options = [
+  { text = "The app reads the database, then populates the cache for next time", correct = true },
+  { text = "The request fails" },
+  { text = "The cache is wiped" },
+  { text = "The database is bypassed permanently" },
+]

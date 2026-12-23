@@ -1,0 +1,345 @@
+title = "Optoelectronics & Photonics — Advanced: Photonic Systems & Integration"
+description = "Photonic systems and integration: coherent optics and QAM on light, DWDM and optical networking, silicon photonics and ring resonators, solar cells and the IV curve, and emerging photonics (LiDAR, sensing, photonic/quantum computing) - with dual MATLAB/Python, interactive plots, and a runnable ring-resonator / solar-cell lab, closing on real applications."
+level = "Advanced"
+
+[[lessons]]
+title = "Advanced modulation and coherent optics"
+type = "text"
+duration = "13 min"
+body = "00-advanced-modulation-and-coherent-optics.md"
+
+[[lessons]]
+title = "Quiz: Advanced modulation and coherent optics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many bits per symbol does 16-QAM carry?"
+explanation = "16-QAM carries 4 bits/symbol; QPSK carries 2 and 64-QAM carries 6."
+options = [
+  { text = "2 bits/symbol" },
+  { text = "4 bits/symbol", correct = true },
+  { text = "6 bits/symbol" },
+  { text = "8 bits/symbol" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a coherent receiver do that direct detection does not?"
+explanation = "A coherent receiver beats the signal against a local-oscillator laser, recovering both I and Q."
+options = [
+  { text = "It only measures optical power" },
+  { text = "It mixes the incoming light with a local-oscillator laser to recover amplitude and phase", correct = true },
+  { text = "It converts wavelengths optically without electronics" },
+  { text = "It increases the number of polarizations to four" },
+]
+
+[[lessons.quiz]]
+prompt = "Which impairments does DSP compensate after the signal is digitized?"
+explanation = "DSP compensates chromatic and polarization-mode dispersion, tracks phase noise, and equalizes the channel."
+options = [
+  { text = "Chromatic and polarization-mode dispersion plus laser phase noise", correct = true },
+  { text = "Only thermal noise in the detector" },
+  { text = "The bandgap of the source laser" },
+  { text = "The fill factor of the fiber" },
+]
+
+[[lessons]]
+title = "WDM and optical networking"
+type = "text"
+duration = "12 min"
+body = "02-wdm-and-optical-networking.md"
+
+[[lessons]]
+title = "Quiz: WDM and optical networking"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Roughly how many wavelengths does DWDM pack onto one fiber on a standard grid?"
+explanation = "DWDM packs roughly 40 to 96 wavelengths on a standard grid such as 50 GHz spacing around 1550 nm."
+options = [
+  { text = "About 4 to 8" },
+  { text = "About 40 to 96", correct = true },
+  { text = "About 500 to 1000" },
+  { text = "Exactly 2 (one per polarization)" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a ROADM let a network node do under software control?"
+explanation = "A ROADM adds, drops, or passes through wavelengths via wavelength-selective switches, staying in the optical domain."
+options = [
+  { text = "Add, drop, or pass through individual wavelengths without converting to electrical signals", correct = true },
+  { text = "Generate new laser wavelengths on demand" },
+  { text = "Convert every wavelength to an electrical signal for routing" },
+  { text = "Increase the fiber bandgap to add capacity" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to a channel's OSNR as it passes more amplified spans?"
+explanation = "OSNR degrades with accumulated noise as the channel passes more amplifiers, limiting reach before regeneration."
+options = [
+  { text = "It improves with each amplifier" },
+  { text = "It degrades as it passes more amplifiers", correct = true },
+  { text = "It stays constant regardless of span count" },
+  { text = "It depends only on the polarization" },
+]
+
+[[lessons]]
+title = "Integrated photonics and silicon photonics"
+type = "text"
+duration = "13 min"
+body = "04-integrated-photonics-and-silicon-photonics.md"
+
+[[lessons]]
+title = "Quiz: Integrated photonics and silicon photonics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are lasers bonded on from III-V materials in silicon photonics?"
+explanation = "Silicon cannot emit light efficiently, so lasers come from III-V materials while everything else integrates in silicon."
+options = [
+  { text = "Silicon cannot emit light efficiently", correct = true },
+  { text = "Silicon has too low a refractive index to guide light" },
+  { text = "III-V materials are cheaper than silicon" },
+  { text = "Silicon waveguides cannot be etched" },
+]
+
+[[lessons.quiz]]
+prompt = "What produces the sharp periodic notches in a ring resonator's bus transmission?"
+explanation = "Resonant wavelengths (round-trip equal to a whole number of wavelengths) build up and are dropped, making periodic notches spaced by the FSR."
+options = [
+  { text = "Wavelengths whose round-trip equals a whole number of wavelengths build up resonance and are dropped", correct = true },
+  { text = "The grating coupler reflecting light back" },
+  { text = "Polarization multiplexing of two channels" },
+  { text = "The diode saturation current of the loop" },
+]
+
+[[lessons.quiz]]
+prompt = "How can a ring resonator act as a compact modulator or tunable filter?"
+explanation = "Tuning the ring's index with a heater or charge injection shifts the resonance, giving a low-power modulator or tunable filter."
+options = [
+  { text = "A heater or charge-injection junction shifts the ring's index, moving the resonance", correct = true },
+  { text = "By physically rotating the ring" },
+  { text = "By increasing the illumination on the chip" },
+  { text = "By stacking different bandgaps in the ring" },
+]
+
+[[lessons]]
+title = "Solar cells and energy harvesting"
+type = "text"
+duration = "12 min"
+body = "06-solar-cells-and-energy-harvesting.md"
+
+[[lessons]]
+title = "Quiz: Solar cells and energy harvesting"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the solar-cell I-V equation, what does the term I_L represent?"
+explanation = "The I-V curve is a diode curve shifted down by the light-generated current I_L."
+options = [
+  { text = "The light-generated current", correct = true },
+  { text = "The diode saturation current" },
+  { text = "The thermal voltage" },
+  { text = "The open-circuit voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "Where on the I-V curve is the maximum power point located?"
+explanation = "Power is zero at both ends (short circuit and open circuit) and peaks in between at the maximum power point."
+options = [
+  { text = "At short circuit where V equals zero" },
+  { text = "At open circuit where I equals zero" },
+  { text = "Between the two ends, where power peaks", correct = true },
+  { text = "Always at exactly half the open-circuit voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "What caps a single-junction silicon cell near about 33 percent efficiency?"
+explanation = "The Shockley-Queisser limit caps single-junction silicon near 33 percent because low-energy photons are unabsorbed and high-energy ones waste excess as heat."
+options = [
+  { text = "The Shockley-Queisser limit", correct = true },
+  { text = "The fill factor limit" },
+  { text = "The free spectral range" },
+  { text = "The Doppler limit" },
+]
+
+[[lessons]]
+title = "Emerging photonics: LiDAR, sensing and quantum"
+type = "text"
+duration = "12 min"
+body = "08-emerging-photonics-lidar-sensing-and-quantum.md"
+
+[[lessons]]
+title = "Quiz: Emerging photonics: LiDAR, sensing and quantum"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does LiDAR measure to build a 3D point cloud?"
+explanation = "LiDAR fires laser pulses and times the echo, using d = c*dt/2 to build a 3D point cloud."
+options = [
+  { text = "The times the echo of laser pulses takes to return", correct = true },
+  { text = "The fill factor of a solar cell" },
+  { text = "The free spectral range of a ring" },
+  { text = "The OSNR of a DWDM channel" },
+]
+
+[[lessons.quiz]]
+prompt = "What does FMCW LiDAR measure that time-of-flight LiDAR does not?"
+explanation = "FMCW LiDAR, borrowed from coherent optics, also measures velocity via Doppler."
+options = [
+  { text = "Velocity via Doppler", correct = true },
+  { text = "Bandgap energy" },
+  { text = "Fill factor" },
+  { text = "Coupling depth" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do single photons make excellent qubits in quantum photonics?"
+explanation = "Single photons travel at light speed and barely decohere, powering quantum key distribution and one approach to quantum computing."
+options = [
+  { text = "They travel at light speed and barely decohere", correct = true },
+  { text = "They have a very high refractive index" },
+  { text = "They carry exactly 4 bits per symbol" },
+  { text = "They absorb low-energy photons efficiently" },
+]
+
+[[lessons]]
+title = "Lab: ring-resonator response and solar-cell IV curve"
+type = "code"
+duration = "14 min"
+body = "10-lab-ring-resonator-response-and-solar-cell-iv-curve.md"
+
+[[lessons]]
+title = "Quiz: Lab: ring-resonator response and solar-cell IV curve"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what does raising the round-trip amplitude transmission a toward 1.0 do to the ring notches?"
+explanation = "Raising a toward 1.0 (lower loss) makes the ring notches sharper, giving a higher Q."
+options = [
+  { text = "Makes them sharper, raising the Q", correct = true },
+  { text = "Makes them disappear entirely" },
+  { text = "Doubles the solar cell power" },
+  { text = "Shifts the open-circuit voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "In the solar-cell part of the lab, how is the maximum power point found?"
+explanation = "The lab uses imp = np.argmax(P) on P = V*I to locate the maximum power point."
+options = [
+  { text = "By taking the index of the maximum of P = V*I", correct = true },
+  { text = "By taking the minimum of the through-port transmission" },
+  { text = "By taking the maximum of the round-trip phase" },
+  { text = "By taking the average of I and V" },
+]
+
+[[lessons.quiz]]
+prompt = "In the lab, what happens to Voc when you double the light-generated current IL?"
+explanation = "Doubling IL roughly doubles the MPP power, but Voc barely moves."
+options = [
+  { text = "Voc barely moves while the MPP power roughly doubles", correct = true },
+  { text = "Voc roughly doubles as well" },
+  { text = "Voc drops to zero" },
+  { text = "Voc becomes negative" },
+]
+
+[[lessons]]
+title = "Applications and the photonics throughline"
+type = "text"
+duration = "11 min"
+body = "12-applications-and-the-photonics-throughline.md"
+
+[[lessons]]
+title = "Quiz: Applications and the photonics throughline"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the photonic value chain, which stage uses MZM, ring, or coherent QAM?"
+explanation = "The modulate stage uses a Mach-Zehnder modulator, ring, or coherent QAM in the generate-guide-modulate-network-detect-use chain."
+options = [
+  { text = "Modulate", correct = true },
+  { text = "Generate" },
+  { text = "Guide" },
+  { text = "Detect" },
+]
+
+[[lessons.quiz]]
+prompt = "Which photonics technology secures some banking and government links in the Security domain?"
+explanation = "Quantum key distribution provides the security domain's photonics, securing some banking and government links over fiber."
+options = [
+  { text = "Quantum key distribution", correct = true },
+  { text = "DWDM with ROADMs" },
+  { text = "Maximum power point tracking" },
+  { text = "Silicon-photonic transceivers" },
+]
+
+[[lessons.quiz]]
+prompt = "Which physics relationships does the lesson say never change across applications?"
+explanation = "The throughline notes the devices change but the physics (c = lambda f, E = hf, Snell, gain above threshold) never does."
+options = [
+  { text = "c = lambda f, E = hf, Snell, and gain above threshold", correct = true },
+  { text = "Fill factor, OSNR, and free spectral range" },
+  { text = "QPSK, 16-QAM, and 64-QAM only" },
+  { text = "Only the Shockley-Queisser limit" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Polarization-multiplexed 16-QAM at 64 Gbaud reaches roughly what per-wavelength rate?"
+explanation = "4 bits/symbol times 64 Gbaud times 2 polarizations is about 512 Gb/s per wavelength."
+options = [
+  { text = "About 64 Gb/s" },
+  { text = "About 128 Gb/s" },
+  { text = "About 512 Gb/s", correct = true },
+  { text = "About 38 Tb/s" },
+]
+
+[[lessons.quiz]]
+prompt = "Which combination forms the physical internet backbone described in the track?"
+explanation = "DWDM plus ROADMs are the physical internet backbone and cloud inter-data-center links."
+options = [
+  { text = "DWDM plus ROADMs", correct = true },
+  { text = "Solar cells plus MPPT" },
+  { text = "LiDAR plus FMCW" },
+  { text = "Quantum key distribution plus spectroscopy" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does silicon photonics confine light tightly into micron-scale waveguides?"
+explanation = "Silicon's high index (n about 3.5) confines light tightly, shrinking waveguides and devices to microns."
+options = [
+  { text = "Silicon's high refractive index (about 3.5)", correct = true },
+  { text = "Silicon's efficient light emission" },
+  { text = "The low coupling depth of rings" },
+  { text = "The high fill factor of CMOS" },
+]
+
+[[lessons.quiz]]
+prompt = "A solar cell's fill factor describes which property of its I-V curve?"
+explanation = "Fill factor FF = Vmp*Imp / (Voc*Isc) measures how square the I-V curve is."
+options = [
+  { text = "How square the curve is", correct = true },
+  { text = "How many wavelengths it absorbs" },
+  { text = "Its round-trip phase" },
+  { text = "Its OSNR after 20 spans" },
+]
+
+[[lessons.quiz]]
+prompt = "Which emerging-photonics application uses the relation d = c*dt/2?"
+explanation = "LiDAR times the echo of laser pulses and computes range as d = c*dt/2."
+options = [
+  { text = "LiDAR ranging", correct = true },
+  { text = "Photonic matrix multiplication" },
+  { text = "DWDM channel spacing" },
+  { text = "Maximum power point tracking" },
+]

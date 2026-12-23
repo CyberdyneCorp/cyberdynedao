@@ -1,0 +1,273 @@
+title = "Genetics — Intermediate"
+description = "The quantitative core of genetics: linkage, recombination frequency and genetic mapping; mutation types and rates; the Hardy-Weinberg equilibrium and its tests; the forces of evolution — selection, drift, migration and mutation; and an introduction to quantitative genetics and heritability. Emphasis on the equations and methods, with interactive plots."
+level = "Intermediate"
+
+[[lessons]]
+title = "Linkage, recombination and genetic mapping"
+type = "text"
+duration = "12 min"
+body = "00-linkage-recombination-and-genetic-mapping.md"
+
+[[lessons]]
+title = "Quiz: Linkage, recombination and genetic mapping"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the maximum possible recombination frequency between two loci?"
+explanation = "At RF = 0.5 loci behave as if unlinked; it cannot exceed one half."
+options = [
+  { text = "0.5", correct = true },
+  { text = "1.0" },
+  { text = "0.25" },
+  { text = "2.0" },
+]
+
+[[lessons.quiz]]
+prompt = "One centiMorgan (map unit) corresponds to what?"
+explanation = "1 cM = 1% recombinants, approximating distance for nearby loci."
+options = [
+  { text = "1% recombination frequency", correct = true },
+  { text = "One base pair" },
+  { text = "One chromosome" },
+  { text = "10% recombination frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does raw recombination frequency underestimate distance for far-apart loci?"
+explanation = "Even-numbered crossovers restore the parental arrangement, hiding recombination."
+options = [
+  { text = "Double crossovers go undetected", correct = true },
+  { text = "Mutation rates are too high" },
+  { text = "DNA repair removes the markers" },
+  { text = "The loci are on different chromosomes" },
+]
+
+[[lessons]]
+title = "Mutation: types, rates and consequences"
+type = "text"
+duration = "12 min"
+body = "02-mutation-types-rates-and-consequences.md"
+
+[[lessons]]
+title = "Quiz: Mutation: types, rates and consequences"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A point mutation that changes one codon to a stop codon is called what?"
+explanation = "A nonsense mutation introduces a premature stop, truncating the protein."
+options = [
+  { text = "Nonsense mutation", correct = true },
+  { text = "Silent mutation" },
+  { text = "Missense mutation" },
+  { text = "Synonymous mutation" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a frameshift mutation usually severe?"
+explanation = "Shifting the reading frame alters every codon after the insertion or deletion."
+options = [
+  { text = "An indel not a multiple of three scrambles all downstream codons", correct = true },
+  { text = "It changes only one amino acid" },
+  { text = "It has no effect on the protein" },
+  { text = "It only affects non-coding DNA" },
+]
+
+[[lessons.quiz]]
+prompt = "Under a constant per-site mutation rate, the probability a site stays unmutated over time follows what?"
+explanation = "P(no mutation) = e^(-mu t), decaying exponentially with generations."
+options = [
+  { text = "Exponential decay", correct = true },
+  { text = "Linear increase" },
+  { text = "A bell curve" },
+  { text = "A step function" },
+]
+
+[[lessons]]
+title = "Hardy-Weinberg equilibrium"
+type = "text"
+duration = "12 min"
+body = "04-hardy-weinberg-equilibrium.md"
+
+[[lessons]]
+title = "Quiz: Hardy-Weinberg equilibrium"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Under Hardy-Weinberg, what is the expected frequency of heterozygotes?"
+explanation = "Genotype frequencies are p^2 (AA), 2pq (Aa), q^2 (aa)."
+options = [
+  { text = "2pq", correct = true },
+  { text = "p^2" },
+  { text = "q^2" },
+  { text = "p + q" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is NOT an assumption of Hardy-Weinberg equilibrium?"
+explanation = "HWE assumes no selection, no mutation, no migration, no drift, and random mating."
+options = [
+  { text = "Strong natural selection", correct = true },
+  { text = "Random mating" },
+  { text = "No migration" },
+  { text = "Very large population size" },
+]
+
+[[lessons.quiz]]
+prompt = "If the affected fraction of a recessive disease is q^2, the carrier frequency for a rare allele is approximately what?"
+explanation = "Carriers (2pq, about 2q for rare alleles) greatly outnumber affected homozygotes."
+options = [
+  { text = "2q, much larger than q^2", correct = true },
+  { text = "Equal to q^2" },
+  { text = "Smaller than q^2" },
+  { text = "Zero" },
+]
+
+[[lessons]]
+title = "Forces of evolution: selection, drift and migration"
+type = "text"
+duration = "13 min"
+body = "06-forces-of-evolution-selection-drift-and-migration.md"
+
+[[lessons]]
+title = "Quiz: Forces of evolution: selection, drift and migration"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Genetic drift has the strongest effect in which populations?"
+explanation = "Drift scales as 1/(2N), so small N means rapid random change."
+options = [
+  { text = "Small populations", correct = true },
+  { text = "Infinitely large populations" },
+  { text = "Populations with high migration" },
+  { text = "Populations under strong selection only" },
+]
+
+[[lessons.quiz]]
+prompt = "Heterozygote advantage at the sickle-cell locus is an example of what?"
+explanation = "HbA/HbS heterozygotes resist malaria, keeping both alleles in the population."
+options = [
+  { text = "Balancing selection maintaining polymorphism", correct = true },
+  { text = "Directional selection fixing one allele" },
+  { text = "Pure genetic drift" },
+  { text = "A neutral mutation" },
+]
+
+[[lessons.quiz]]
+prompt = "Migration (gene flow) between populations tends to do what?"
+explanation = "Gene flow mixes alleles, opposing differentiation by drift and local selection."
+options = [
+  { text = "Homogenize allele frequencies across populations", correct = true },
+  { text = "Always increase differences between populations" },
+  { text = "Create new alleles" },
+  { text = "Eliminate all variation" },
+]
+
+[[lessons]]
+title = "Quantitative genetics and heritability"
+type = "text"
+duration = "13 min"
+body = "08-quantitative-genetics-and-heritability.md"
+
+[[lessons]]
+title = "Quiz: Quantitative genetics and heritability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Narrow-sense heritability h^2 is defined as which ratio?"
+explanation = "h^2 = V_A/V_P captures the heritable variance that responds to selection."
+options = [
+  { text = "Additive genetic variance over phenotypic variance (V_A/V_P)", correct = true },
+  { text = "Environmental over phenotypic variance" },
+  { text = "Total genetic over additive variance" },
+  { text = "Phenotypic over genetic variance" },
+]
+
+[[lessons.quiz]]
+prompt = "The breeder's equation R = h^2 S predicts what?"
+explanation = "Response R equals narrow-sense heritability times the selection differential S."
+options = [
+  { text = "The response to selection from heritability and the selection differential", correct = true },
+  { text = "The mutation rate per generation" },
+  { text = "The recombination frequency" },
+  { text = "The number of chromosomes" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about heritability is correct?"
+explanation = "Heritability depends on the population and environment and says nothing about group differences."
+options = [
+  { text = "It is specific to a population and environment, not a fixed trait property", correct = true },
+  { text = "It is a universal constant for each trait" },
+  { text = "It measures differences between groups" },
+  { text = "It equals 1 for all genetic traits" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Two genes show a recombination frequency of 0.5. What does this imply?"
+explanation = "RF of 0.5 is the unlinked maximum, indistinguishable from independent assortment."
+options = [
+  { text = "They are unlinked (or very far apart)", correct = true },
+  { text = "They are tightly linked" },
+  { text = "One gene caused a mutation in the other" },
+  { text = "They are the same gene" },
+]
+
+[[lessons.quiz]]
+prompt = "Which mutation type leaves the encoded protein sequence unchanged?"
+explanation = "Synonymous changes exploit the genetic code's redundancy, keeping the amino acid."
+options = [
+  { text = "Synonymous (silent) substitution", correct = true },
+  { text = "Missense substitution" },
+  { text = "Nonsense substitution" },
+  { text = "Frameshift insertion" },
+]
+
+[[lessons.quiz]]
+prompt = "At a Hardy-Weinberg locus, allele frequencies are p = 0.7 and q = 0.3. The frequency of aa homozygotes is?"
+explanation = "q^2 = 0.3^2 = 0.09."
+options = [
+  { text = "0.09", correct = true },
+  { text = "0.21" },
+  { text = "0.42" },
+  { text = "0.30" },
+]
+
+[[lessons.quiz]]
+prompt = "Which evolutionary force introduces entirely new alleles?"
+explanation = "Mutation is the ultimate source of new genetic variants; the others redistribute existing ones."
+options = [
+  { text = "Mutation", correct = true },
+  { text = "Genetic drift" },
+  { text = "Migration" },
+  { text = "Random mating" },
+]
+
+[[lessons.quiz]]
+prompt = "Phenotypic variance V_P is partitioned (ignoring interaction) into which components?"
+explanation = "V_P = V_G + V_E, with V_G splitting into additive, dominance and epistatic parts."
+options = [
+  { text = "Genetic plus environmental variance", correct = true },
+  { text = "Only additive variance" },
+  { text = "Only environmental variance" },
+  { text = "Mutation rate plus recombination rate" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do deleterious recessive alleles decline slowly when rare?"
+explanation = "Rare recessive alleles mostly sit in unaffected heterozygotes, shielding them from selection."
+options = [
+  { text = "They are hidden from selection in heterozygous carriers", correct = true },
+  { text = "Selection cannot act on recessive alleles at all" },
+  { text = "Mutation constantly recreates them faster than removal" },
+  { text = "They convert into dominant alleles" },
+]

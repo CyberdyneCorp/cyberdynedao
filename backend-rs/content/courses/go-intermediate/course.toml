@@ -1,0 +1,181 @@
+title = "Go — Intermediate"
+description = "What makes Go shine: interfaces, first-class concurrency with goroutines and channels, and idiomatic error handling with defer/panic/recover."
+level = "Intermediate"
+
+[[lessons]]
+title = "Interfaces & methods"
+type = "text"
+duration = "9 min"
+body = "00-interfaces-methods.md"
+
+[[lessons]]
+title = "Quiz: Interfaces & methods"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do you attach a method to your own type in Go?"
+explanation = "Methods are declared as functions with a receiver, like func (r Rect) Area() int."
+options = [
+  { text = "By listing it inside the type's struct body" },
+  { text = "By declaring a function with a receiver, such as func (r Rect) Area() int", correct = true },
+  { text = "By using an implements keyword on the type" },
+  { text = "By registering the function with the runtime" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a type satisfy an interface in Go?"
+explanation = "Go uses structural typing, so a type satisfies an interface implicitly just by having the required methods."
+options = [
+  { text = "It must use the implements keyword to declare the interface" },
+  { text = "It must inherit from the interface type" },
+  { text = "Implicitly, just by having the methods the interface lists", correct = true },
+  { text = "It must be registered in the interface's method table" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the empty interface any hold?"
+explanation = "The empty interface any, an alias for interface{}, can hold any value."
+options = [
+  { text = "Any value", correct = true },
+  { text = "Only pointer values" },
+  { text = "Only types that declare methods" },
+  { text = "Nothing, it is purely a marker" },
+]
+
+[[lessons]]
+title = "Goroutines & channels"
+type = "text"
+duration = "10 min"
+body = "02-goroutines-channels.md"
+
+[[lessons]]
+title = "Quiz: Goroutines & channels"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do you start a goroutine in Go?"
+explanation = "A goroutine is started by prefixing a function call with the go keyword, so it runs concurrently."
+options = [
+  { text = "Call sync.Start on the function" },
+  { text = "Prefix a function call with the go keyword", correct = true },
+  { text = "Wrap the call in a select statement" },
+  { text = "Send the function over a channel" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens when you receive from a channel with v := <-ch?"
+explanation = "Receiving from a channel blocks until a value arrives."
+options = [
+  { text = "It returns immediately with a zero value if empty" },
+  { text = "It blocks until a value arrives", correct = true },
+  { text = "It panics if no value is ready" },
+  { text = "It spawns a new goroutine to wait" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the recommended way to wait for many goroutines to finish?"
+explanation = "sync.WaitGroup is used to wait for many goroutines to complete."
+options = [
+  { text = "A select statement" },
+  { text = "The any interface" },
+  { text = "sync.WaitGroup", correct = true },
+  { text = "A buffered channel of size one" },
+]
+
+[[lessons]]
+title = "Errors, defer & modules"
+type = "text"
+duration = "9 min"
+body = "04-errors-defer-modules.md"
+
+[[lessons]]
+title = "Quiz: Errors, defer & modules"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the %w verb do in fmt.Errorf?"
+explanation = "The %w verb wraps an error so context can be added while preserving the original."
+options = [
+  { text = "It wraps the error to add context", correct = true },
+  { text = "It writes the error to standard output" },
+  { text = "It silently discards the underlying error" },
+  { text = "It converts the error into a panic" },
+]
+
+[[lessons.quiz]]
+prompt = "When does a deferred call such as defer f.Close() run?"
+explanation = "A deferred call runs when the function returns, regardless of how it returns."
+options = [
+  { text = "Immediately when the defer statement is reached" },
+  { text = "When the function returns, no matter how it returns", correct = true },
+  { text = "Only if the function returns without an error" },
+  { text = "Only when recover is called" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command starts a new Go module?"
+explanation = "go mod init starts a new module, while go get adds a dependency."
+options = [
+  { text = "go get example.com/app" },
+  { text = "go build example.com/app" },
+  { text = "go mod init example.com/app", correct = true },
+  { text = "go run example.com/app" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "What kind of typing does Go use for interface satisfaction?"
+explanation = "Go uses structural typing, so a type satisfies an interface just by having the listed methods."
+options = [
+  { text = "Nominal typing with an implements keyword" },
+  { text = "Structural typing, where having the methods is enough", correct = true },
+  { text = "Duck typing checked only at runtime" },
+  { text = "Inheritance from a base interface type" },
+]
+
+[[lessons.quiz]]
+prompt = "How do goroutines communicate idiomatically in Go?"
+explanation = "The Go motto is do not share memory, share by communicating, which means passing values over channels."
+options = [
+  { text = "By sharing memory through global variables" },
+  { text = "By passing values over channels", correct = true },
+  { text = "By raising and recovering panics" },
+  { text = "By writing to shared files" },
+]
+
+[[lessons.quiz]]
+prompt = "What is error in Go?"
+explanation = "error is just an interface, typically returned as the last value of a function."
+options = [
+  { text = "A built-in exception class" },
+  { text = "Just an interface returned as the last value", correct = true },
+  { text = "A reserved panic type" },
+  { text = "A field automatically added to every struct" },
+]
+
+[[lessons.quiz]]
+prompt = "What is panic intended for, according to the lesson?"
+explanation = "panic is for truly unrecoverable bugs, while expected failures should use returned errors."
+options = [
+  { text = "Expected, recoverable conditions" },
+  { text = "Truly unrecoverable bugs", correct = true },
+  { text = "Closing resources cleanly" },
+  { text = "Wrapping errors with context" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the go.mod file provide?"
+explanation = "go.mod pins your dependencies so builds are reproducible."
+options = [
+  { text = "A buffer for channel sends" },
+  { text = "Pinned dependencies for reproducible builds", correct = true },
+  { text = "A list of goroutines to start" },
+  { text = "The set of interfaces a package satisfies" },
+]

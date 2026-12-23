@@ -1,0 +1,314 @@
+title = "Fluid Mechanics — Advanced"
+description = "Applied and state-of-the-art fluid mechanics: turbulent pipe flow and the Moody chart, boundary layers and flow separation, drag/lift and bluff bodies, dimensional analysis and similitude, turbulence modelling and CFD, and shape optimisation with adjoint and machine-learning methods. Plots, workflows and runnable code throughout."
+level = "Advanced"
+
+[[lessons]]
+title = "Turbulent pipe flow and the Moody chart"
+type = "text"
+duration = "14 min"
+body = "00-turbulent-pipe-flow-and-the-moody-chart.md"
+
+[[lessons]]
+title = "Quiz: Turbulent pipe flow and the Moody chart"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The turbulent friction factor depends on:"
+explanation = "In turbulent flow f = f(Re, eps/D), as plotted on the Moody chart."
+options = [
+  { text = "Reynolds number and relative roughness", correct = true },
+  { text = "Reynolds number only" },
+  { text = "relative roughness only" },
+  { text = "pipe length only" },
+]
+
+[[lessons.quiz]]
+prompt = "The Colebrook-White equation is:"
+explanation = "Colebrook is implicit (f appears on both sides) and is solved iteratively."
+options = [
+  { text = "implicit in the friction factor f", correct = true },
+  { text = "an explicit formula for f" },
+  { text = "valid only for laminar flow" },
+  { text = "independent of roughness" },
+]
+
+[[lessons.quiz]]
+prompt = "In the fully rough regime at high Reynolds number, f:"
+explanation = "At high Re viscosity stops mattering and f depends only on roughness."
+options = [
+  { text = "becomes nearly constant, independent of Re", correct = true },
+  { text = "keeps falling as Re grows" },
+  { text = "equals 64/Re" },
+  { text = "becomes zero" },
+]
+
+[[lessons]]
+title = "Boundary layers and flow separation"
+type = "text"
+duration = "14 min"
+body = "02-boundary-layers-and-flow-separation.md"
+
+[[lessons]]
+title = "Quiz: Boundary layers and flow separation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Prandtl's boundary-layer idea is that viscosity matters mainly:"
+explanation = "Viscous effects concentrate in a thin near-wall boundary layer."
+options = [
+  { text = "in a thin layer near the surface", correct = true },
+  { text = "throughout the entire flow equally" },
+  { text = "only far from the wall" },
+  { text = "only in the wake" },
+]
+
+[[lessons.quiz]]
+prompt = "For a laminar flat plate the boundary-layer thickness grows as:"
+explanation = "Blasius gives delta/x ~ 5/sqrt(Re_x)."
+options = [
+  { text = "delta/x ~ 5 / sqrt(Re_x)", correct = true },
+  { text = "delta/x ~ Re_x" },
+  { text = "delta/x ~ Re_x^2" },
+  { text = "delta is constant" },
+]
+
+[[lessons.quiz]]
+prompt = "Boundary-layer separation is triggered by:"
+explanation = "An adverse gradient reverses near-wall flow and detaches the layer."
+options = [
+  { text = "an adverse pressure gradient (dp/dx > 0)", correct = true },
+  { text = "a favourable pressure gradient" },
+  { text = "constant pressure" },
+  { text = "high viscosity alone" },
+]
+
+[[lessons]]
+title = "Drag, lift and bluff-body aerodynamics"
+type = "text"
+duration = "13 min"
+body = "04-drag-lift-and-bluff-body-aerodynamics.md"
+
+[[lessons]]
+title = "Quiz: Drag, lift and bluff-body aerodynamics"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Drag force scales with speed as:"
+explanation = "F_D = C_D (1/2) rho V^2 A, so drag grows with V^2."
+options = [
+  { text = "V squared", correct = true },
+  { text = "V" },
+  { text = "the square root of V" },
+  { text = "1/V" },
+]
+
+[[lessons.quiz]]
+prompt = "Form (pressure) drag dominates for:"
+explanation = "Bluff bodies separate and produce large wakes, dominated by form drag."
+options = [
+  { text = "bluff bodies with large separated wakes", correct = true },
+  { text = "thin streamlined airfoils" },
+  { text = "a flat plate aligned with the flow" },
+  { text = "any body at zero speed" },
+]
+
+[[lessons.quiz]]
+prompt = "The Strouhal number characterises:"
+explanation = "St = f D / V ~ 0.2 sets the von Karman vortex-shedding frequency."
+options = [
+  { text = "the vortex-shedding frequency behind a bluff body", correct = true },
+  { text = "the compressibility of the flow" },
+  { text = "the surface-tension force" },
+  { text = "the pump head" },
+]
+
+[[lessons]]
+title = "Dimensional analysis and similitude"
+type = "text"
+duration = "13 min"
+body = "06-dimensional-analysis-and-similitude.md"
+
+[[lessons]]
+title = "Quiz: Dimensional analysis and similitude"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Buckingham Pi theorem states that n variables in k dimensions yield:"
+explanation = "The number of independent Pi groups is n - k."
+options = [
+  { text = "n - k independent dimensionless groups", correct = true },
+  { text = "n + k groups" },
+  { text = "n times k groups" },
+  { text = "exactly one group" },
+]
+
+[[lessons.quiz]]
+prompt = "The Froude number is most relevant to flows with:"
+explanation = "Fr = V/sqrt(gL) governs free-surface (ship, open-channel) flows."
+options = [
+  { text = "a free surface and gravity effects", correct = true },
+  { text = "strong compressibility" },
+  { text = "dominant surface tension" },
+  { text = "only viscous effects" },
+]
+
+[[lessons.quiz]]
+prompt = "Dynamic similarity between a model and prototype requires:"
+explanation = "Matching the relevant Pi groups (e.g. Re, Fr) ensures similitude."
+options = [
+  { text = "matching the governing dimensionless groups", correct = true },
+  { text = "identical absolute velocities" },
+  { text = "identical absolute sizes" },
+  { text = "the same color of fluid" },
+]
+
+[[lessons]]
+title = "Turbulence modelling and CFD"
+type = "text"
+duration = "15 min"
+body = "08-turbulence-modelling-and-cfd.md"
+
+[[lessons]]
+title = "Quiz: Turbulence modelling and CFD"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "RANS turbulence models work by:"
+explanation = "RANS solves the time-averaged equations with a closure like k-epsilon or k-omega SST."
+options = [
+  { text = "solving the mean flow and modelling the Reynolds stresses", correct = true },
+  { text = "resolving every turbulent eddy" },
+  { text = "ignoring turbulence entirely" },
+  { text = "assuming laminar flow" },
+]
+
+[[lessons.quiz]]
+prompt = "DNS (direct numerical simulation) is limited because cost scales roughly as:"
+explanation = "Resolving all scales costs ~Re^(9/4) grid points, infeasible at high Re."
+options = [
+  { text = "Re^(9/4)", correct = true },
+  { text = "Re^(1/2)" },
+  { text = "log Re" },
+  { text = "independent of Re" },
+]
+
+[[lessons.quiz]]
+prompt = "In a finite-volume CFD workflow, verification refers to:"
+explanation = "Verification = solving the equations right (mesh independence); validation = comparing to data."
+options = [
+  { text = "checking mesh independence of the numerical solution", correct = true },
+  { text = "comparing against experimental data" },
+  { text = "choosing the geometry" },
+  { text = "selecting a turbulence model" },
+]
+
+[[lessons]]
+title = "Shape optimisation: adjoint and ML methods"
+type = "text"
+duration = "14 min"
+body = "10-shape-optimisation-adjoint-and-ml-methods.md"
+
+[[lessons]]
+title = "Quiz: Shape optimisation: adjoint and ML methods"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The key advantage of the adjoint method is that the gradient cost is:"
+explanation = "One adjoint solve per objective yields the full gradient regardless of variable count."
+options = [
+  { text = "nearly independent of the number of design variables", correct = true },
+  { text = "proportional to the number of design variables" },
+  { text = "proportional to the square of the design variables" },
+  { text = "always higher than finite differences" },
+]
+
+[[lessons.quiz]]
+prompt = "A physics-informed neural network (PINN) incorporates:"
+explanation = "PINNs embed the Navier-Stokes residual in the training loss."
+options = [
+  { text = "the governing PDE residual into its loss function", correct = true },
+  { text = "only labelled experimental data" },
+  { text = "no physics at all" },
+  { text = "a fixed mesh of finite volumes" },
+]
+
+[[lessons.quiz]]
+prompt = "Bayesian optimisation with a Gaussian-process surrogate is useful because it:"
+explanation = "The surrogate replaces costly CFD runs, sampling efficiently toward the optimum."
+options = [
+  { text = "reduces the number of expensive CFD evaluations needed", correct = true },
+  { text = "eliminates the need for an objective function" },
+  { text = "requires gradients of the true CFD solver" },
+  { text = "only works for laminar flow" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "The Moody chart gives the friction factor as a function of:"
+explanation = "Moody plots f = f(Re, eps/D) for laminar through fully rough turbulent flow."
+options = [
+  { text = "Reynolds number and relative roughness", correct = true },
+  { text = "only the pipe diameter" },
+  { text = "only the flow rate" },
+  { text = "the fluid color" },
+]
+
+[[lessons.quiz]]
+prompt = "Flow separation on an airfoil leads to:"
+explanation = "Separation under an adverse gradient causes stall and a wake-dominated drag rise."
+options = [
+  { text = "stall and a large increase in form drag", correct = true },
+  { text = "reduced drag" },
+  { text = "increased lift indefinitely" },
+  { text = "laminar reattachment always" },
+]
+
+[[lessons.quiz]]
+prompt = "The drag crisis on a sphere is when C_D drops sharply because:"
+explanation = "Near Re ~ 3e5 a turbulent layer separates later, shrinking the wake and C_D."
+options = [
+  { text = "the boundary layer turns turbulent and delays separation", correct = true },
+  { text = "the sphere shrinks" },
+  { text = "viscosity vanishes" },
+  { text = "the flow becomes laminar" },
+]
+
+[[lessons.quiz]]
+prompt = "Matching the Reynolds number for a 1:10 scale model in the same fluid requires:"
+explanation = "Re match with L reduced 10x and same fluid means V must increase 10x."
+options = [
+  { text = "ten times the prototype velocity", correct = true },
+  { text = "one tenth the prototype velocity" },
+  { text = "the same velocity" },
+  { text = "no velocity constraint" },
+]
+
+[[lessons.quiz]]
+prompt = "Among RANS, LES and DNS, the cheapest industry workhorse is:"
+explanation = "RANS solves only the mean flow and is the standard low-cost industrial choice."
+options = [
+  { text = "RANS", correct = true },
+  { text = "LES" },
+  { text = "DNS" },
+  { text = "all cost the same" },
+]
+
+[[lessons.quiz]]
+prompt = "The adjoint method enables large-scale aerodynamic shape optimisation because it:"
+explanation = "Adjoint gradients make thousand-variable optimisation tractable."
+options = [
+  { text = "computes the full gradient at a cost independent of variable count", correct = true },
+  { text = "avoids solving the flow equations" },
+  { text = "requires one CFD run per design variable" },
+  { text = "only works for two design variables" },
+]

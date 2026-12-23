@@ -1,0 +1,110 @@
+title = "Data Engineering — Intermediate"
+description = "Processing data at scale: batch processing and MapReduce/Spark, data warehouses and dimensional rollups, workflow orchestration (Airflow), and incremental loads with change data capture — with runnable MapReduce, star-schema rollup, and incremental-upsert labs."
+level = "Intermediate"
+
+[[lessons]]
+title = "Batch processing & MapReduce"
+type = "text"
+duration = "11 min"
+body = "00-batch-processing-mapreduce.md"
+
+[[lessons]]
+title = "MapReduce word count"
+type = "code"
+duration = "12 min"
+body = "01-mapreduce-word-count.md"
+
+[[lessons]]
+title = "Data warehouses & OLAP"
+type = "text"
+duration = "10 min"
+body = "02-data-warehouses-olap.md"
+
+[[lessons]]
+title = "Star-schema join & rollup"
+type = "code"
+duration = "13 min"
+body = "03-star-schema-join-rollup.md"
+
+[[lessons]]
+title = "Workflow orchestration"
+type = "text"
+duration = "10 min"
+body = "04-workflow-orchestration.md"
+
+[[lessons]]
+title = "Incremental loading & CDC"
+type = "text"
+duration = "10 min"
+body = "05-incremental-loading-cdc.md"
+
+[[lessons]]
+title = "Incremental upsert (merge)"
+type = "code"
+duration = "13 min"
+body = "06-incremental-upsert-merge.md"
+
+[[lessons]]
+title = "Quiz: Processing at Scale"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In MapReduce, what does the shuffle step do?"
+explanation = "Map emits key/value pairs in parallel; shuffle groups by key (expensive, network-bound); reduce combines per key."
+options = [
+  { text = "Groups all values by key and moves them to the right node (the network-heavy step)", correct = true },
+  { text = "Encrypts the data" },
+  { text = "Deletes duplicate records" },
+  { text = "Compiles the code" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is Apache Spark typically much faster than classic Hadoop MapReduce?"
+explanation = "In-memory processing + whole-plan optimisation (lazy DAG, rich API over DataFrames) make Spark 10–100× faster."
+options = [
+  { text = "It processes in memory and optimises a lazy DAG of transformations instead of writing to disk between steps", correct = true },
+  { text = "It uses CSV instead of Parquet" },
+  { text = "It runs on a single machine" },
+  { text = "It avoids parallelism" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use a separate data warehouse instead of querying the app's database?"
+explanation = "Warehouses use columnar + MPP + elastic compute for big historical aggregations, isolated from the transactional workload."
+options = [
+  { text = "OLAP analytics (few huge read-only scans) need a different design than OLTP, and shouldn't slow the production app", correct = true },
+  { text = "App databases cannot store data" },
+  { text = "Warehouses are row-oriented and slower" },
+  { text = "There is no real difference" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a DAG represent in workflow orchestration?"
+explanation = "The Directed Acyclic Graph lets the orchestrator run tasks in order, parallelise independent ones, retry, and backfill."
+options = [
+  { text = "Tasks as nodes and dependencies as edges, with no cycles — giving a valid execution order", correct = true },
+  { text = "A type of database index" },
+  { text = "A compression format" },
+  { text = "A network protocol" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a watermark in incremental loading?"
+explanation = "Watermarks let a pipeline extract only data beyond the last processed point, avoiding full reprocessing."
+options = [
+  { text = "A high-water mark (e.g. max updated_at) tracking what's been processed, so each run handles only newer rows", correct = true },
+  { text = "A visible logo on the data" },
+  { text = "A type of encryption" },
+  { text = "A duplicate record" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use MERGE/upsert rather than appending in an incremental pipeline?"
+explanation = "Upsert keys on the primary key (update if present, insert if new), keeping reruns idempotent and reflecting changes."
+options = [
+  { text = "So updates and re-runs don't create duplicates — it updates existing keys and inserts new ones (idempotent)", correct = true },
+  { text = "Because appending is impossible" },
+  { text = "To make the pipeline non-repeatable" },
+  { text = "To avoid using keys" },
+]

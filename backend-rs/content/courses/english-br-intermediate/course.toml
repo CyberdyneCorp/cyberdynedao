@@ -1,0 +1,314 @@
+title = "English for Brazilians — Intermediate"
+description = "Go beyond survival English. Tackle the intermediate false friends, the tenses Brazilians mix up (present perfect and continuous), the in/on/at prepositions, word stress and the three sounds of -ed, how to write work messages without translating word-for-word, and the make/do and say/tell collocations that trip Portuguese speakers."
+level = "Intermediate"
+
+[[lessons]]
+title = "More false friends (the intermediate set)"
+type = "text"
+duration = "10 min"
+body = "00-more-false-friends-the-intermediate-set.md"
+
+[[lessons]]
+title = "Quiz: More false friends (the intermediate set)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The English word \"eventually\" means:"
+explanation = "eventually = por fim/no final; 'occasionally' ≈ eventualmente."
+options = [
+  { text = "[[keep]]eventualmente[[/keep]]" },
+  { text = "[[keep]]por fim / no final[[/keep]]", correct = true },
+  { text = "[[keep]]talvez[[/keep]]" },
+  { text = "[[keep]]de vez em quando[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "\"We support Postgres\" means we:"
+explanation = "to support = apoiar / dar suporte; 'to tolerate/bear' = suportar."
+options = [
+  { text = "[[keep]]suportamos (toleramos) o Postgres[[/keep]]" },
+  { text = "[[keep]]damos suporte ao / apoiamos o Postgres[[/keep]]", correct = true },
+  { text = "[[keep]]aguentamos o Postgres[[/keep]]" },
+  { text = "[[keep]]substituímos o Postgres[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "\"I realized the test was wrong\" means:"
+explanation = "to realize = perceber / dar-se conta; 'to carry out' = realizar."
+options = [
+  { text = "[[keep]]percebi / me dei conta[[/keep]]", correct = true },
+  { text = "[[keep]]realizei[[/keep]]" },
+  { text = "[[keep]]executei[[/keep]]" },
+  { text = "[[keep]]consertei[[/keep]]" },
+]
+
+[[lessons]]
+title = "Tenses Brazilians mix up (present perfect & continuous)"
+type = "text"
+duration = "11 min"
+body = "02-tenses-brazilians-mix-up-present-perfect-continuous.md"
+
+[[lessons]]
+title = "Quiz: Tenses Brazilians mix up (present perfect & continuous)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do you say \"trabalho aqui há três anos\" correctly in English?"
+explanation = "Duration up to now uses the present perfect + 'for': 'have worked ... for three years'."
+options = [
+  { text = "[[keep]]I work here since three years.[[/keep]]" },
+  { text = "[[keep]]I have worked here for three years.[[/keep]]", correct = true },
+  { text = "[[keep]]I am working here since three years.[[/keep]]" },
+  { text = "[[keep]]I work here for three years ago.[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which uses `for` vs `since` correctly?"
+explanation = "'for' + duration (for two hours); 'since' + a start point (since Monday)."
+options = [
+  { text = "[[keep]]for two hours[[/keep]] and [[keep]]since Monday[[/keep]]", correct = true },
+  { text = "[[keep]]since two hours[[/keep]] and [[keep]]for Monday[[/keep]]" },
+  { text = "[[keep]]for Monday[[/keep]] and [[keep]]for two hours[[/keep]]" },
+  { text = "[[keep]]since two hours[[/keep]] and [[keep]]since a week[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which best expresses \"estou trabalhando no bug agora\"?"
+explanation = "Something happening now uses the present continuous: 'I'm working on...'."
+options = [
+  { text = "[[keep]]I'm working on the bug right now.[[/keep]]", correct = true },
+  { text = "[[keep]]I work on the bug right now.[[/keep]]" },
+  { text = "[[keep]]I have worked on the bug right now.[[/keep]]" },
+  { text = "[[keep]]I working on the bug right now.[[/keep]]" },
+]
+
+[[lessons]]
+title = "Prepositions of time & place (in / on / at)"
+type = "text"
+duration = "9 min"
+body = "04-prepositions-of-time-place-in-on-at.md"
+
+[[lessons]]
+title = "Quiz: Prepositions of time & place (in / on / at)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Choose the correct preposition: \"The release is ___ Friday.\""
+explanation = "Days take 'on': on Friday."
+options = [
+  { text = "[[keep]]in[[/keep]]" },
+  { text = "[[keep]]on[[/keep]]", correct = true },
+  { text = "[[keep]]at[[/keep]]" },
+  { text = "[[keep]]to[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Choose the correct preposition: \"The bug is ___ line 42.\""
+explanation = "A line is treated as a surface/line: 'on line 42'."
+options = [
+  { text = "[[keep]]in[[/keep]]" },
+  { text = "[[keep]]on[[/keep]]", correct = true },
+  { text = "[[keep]]at[[/keep]]" },
+  { text = "[[keep]]by[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Choose the correct preposition: \"Let's meet ___ 3 p.m.\""
+explanation = "Clock times take 'at': at 3 p.m."
+options = [
+  { text = "[[keep]]in[[/keep]]" },
+  { text = "[[keep]]on[[/keep]]" },
+  { text = "[[keep]]at[[/keep]]", correct = true },
+  { text = "[[keep]]by[[/keep]]" },
+]
+
+[[lessons]]
+title = "Pronunciation 2: word stress & the three sounds of -ed"
+type = "text"
+duration = "10 min"
+body = "06-pronunciation-2-word-stress-the-three-sounds-of-ed.md"
+
+[[lessons]]
+title = "Quiz: Pronunciation 2: word stress & the three sounds of -ed"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is the `-ed` in \"started\" pronounced?"
+explanation = "After a t or d, -ed adds the extra syllable /ɪd/: 'start-id'."
+options = [
+  { text = "[[keep]]/ɪd/[[/keep]] — an extra syllable (start-id)", correct = true },
+  { text = "[[keep]]/t/[[/keep]] — like 'start'" },
+  { text = "[[keep]]/d/[[/keep]] — like 'stard'" },
+  { text = "it is silent" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the `-ed` in \"fixed\" pronounced?"
+explanation = "After a voiceless sound, -ed is /t/: 'fixed' = 'fixt' (no extra syllable)."
+options = [
+  { text = "[[keep]]/t/[[/keep]] — sounds like 'fixt'", correct = true },
+  { text = "[[keep]]/ɪd/[[/keep]] — an extra syllable 'fix-id'" },
+  { text = "[[keep]]/d/[[/keep]] — sounds like 'fixd'" },
+  { text = "a full [[keep]]-ed[[/keep]] syllable" },
+]
+
+[[lessons.quiz]]
+prompt = "Word stress: which is the natural stress for 'developer'?"
+explanation = "English reduces unstressed syllables; the stress is on 'DE-ve-lop-er'."
+options = [
+  { text = "[[keep]]DE-ve-lop-er[[/keep]]", correct = true },
+  { text = "[[keep]]de-ve-LO-per[[/keep]]" },
+  { text = "[[keep]]de-VE-lop-ER[[/keep]]" },
+  { text = "[[keep]]DE-VE-LOP-ER[[/keep]] (all equal)" },
+]
+
+[[lessons]]
+title = "Writing work messages without translating literally"
+type = "text"
+duration = "10 min"
+body = "08-writing-work-messages-without-translating-literally.md"
+
+[[lessons]]
+title = "Quiz: Writing work messages without translating literally"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The natural English for \"qualquer dúvida, me avise\" is:"
+explanation = "Don't translate literally; a 'dúvida' is a 'question', not a 'doubt'."
+options = [
+  { text = "[[keep]]Any doubt, warn me.[[/keep]]" },
+  { text = "[[keep]]Let me know if you have any questions.[[/keep]]", correct = true },
+  { text = "[[keep]]Whatever doubt, advise me.[[/keep]]" },
+  { text = "[[keep]]Any doubt, tell me.[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "The natural English for \"segue em anexo o relatório\" is:"
+explanation = "Use the English chunk 'I've attached…' / 'Please find attached…'."
+options = [
+  { text = "[[keep]]Follows attached the report.[[/keep]]" },
+  { text = "[[keep]]I've attached the report.[[/keep]]", correct = true },
+  { text = "[[keep]]Follow in attachment the report.[[/keep]]" },
+  { text = "[[keep]]Goes attached the report.[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is correct — translating \"tenho uma dúvida\"?"
+explanation = "A 'dúvida' you want clarified is a 'question'; 'doubt' is strong disbelief."
+options = [
+  { text = "[[keep]]I have a doubt.[[/keep]]" },
+  { text = "[[keep]]I have a question.[[/keep]]", correct = true },
+  { text = "[[keep]]I have a question doubt.[[/keep]]" },
+  { text = "[[keep]]I am with a doubt.[[/keep]]" },
+]
+
+[[lessons]]
+title = "make vs do, say vs tell & common collocations"
+type = "text"
+duration = "9 min"
+body = "10-make-vs-do-say-vs-tell-common-collocations.md"
+
+[[lessons]]
+title = "Quiz: make vs do, say vs tell & common collocations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which collocation is correct?"
+explanation = "You 'make a decision' (and 'ask a question', never 'make a question')."
+options = [
+  { text = "[[keep]]make a decision[[/keep]]", correct = true },
+  { text = "[[keep]]do a decision[[/keep]]" },
+  { text = "[[keep]]take a decision[[/keep]]" },
+  { text = "[[keep]]make a question[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Choose the correct verb: \"He ___ me the build failed.\""
+explanation = "'tell' takes a person: 'told me'. 'say' has no person: 'said the build failed'."
+options = [
+  { text = "[[keep]]said[[/keep]]" },
+  { text = "[[keep]]told[[/keep]]", correct = true },
+  { text = "[[keep]]say[[/keep]]" },
+  { text = "[[keep]]spoke[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you correctly ask a question in English?"
+explanation = "In English you 'ask a question' — never 'make' a question."
+options = [
+  { text = "[[keep]]Can I make a question?[[/keep]]" },
+  { text = "[[keep]]Can I ask a question?[[/keep]]", correct = true },
+  { text = "[[keep]]Can I do a question?[[/keep]]" },
+  { text = "[[keep]]Can I take a question?[[/keep]]" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do you say \"trabalho aqui desde 2022\" correctly?"
+explanation = "Use the present perfect with 'since' for duration up to now."
+options = [
+  { text = "[[keep]]I work here since 2022.[[/keep]]" },
+  { text = "[[keep]]I have worked here since 2022.[[/keep]]", correct = true },
+  { text = "[[keep]]I am working here since 2022.[[/keep]]" },
+  { text = "[[keep]]I worked here since 2022.[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "\"to realize\" means:"
+explanation = "to realize = perceber; the false friend 'realizar' is 'to carry out'."
+options = [
+  { text = "[[keep]]realizar / executar[[/keep]]" },
+  { text = "[[keep]]perceber / dar-se conta[[/keep]]", correct = true },
+  { text = "[[keep]]idealizar[[/keep]]" },
+  { text = "[[keep]]planejar[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "Choose the preposition: \"It runs ___ the server, ___ production.\""
+explanation = "Fixed pairs: 'on the server' and 'in production'."
+options = [
+  { text = "[[keep]]on[[/keep]] … [[keep]]in[[/keep]]", correct = true },
+  { text = "[[keep]]in[[/keep]] … [[keep]]on[[/keep]]" },
+  { text = "[[keep]]at[[/keep]] … [[keep]]on[[/keep]]" },
+  { text = "[[keep]]on[[/keep]] … [[keep]]at[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "How is the `-ed` in \"tested\" pronounced?"
+explanation = "After a t/d, -ed is the extra syllable /ɪd/: 'test-id'."
+options = [
+  { text = "[[keep]]/ɪd/[[/keep]] — extra syllable (test-id)", correct = true },
+  { text = "[[keep]]/t/[[/keep]]" },
+  { text = "[[keep]]/d/[[/keep]]" },
+  { text = "it is silent" },
+]
+
+[[lessons.quiz]]
+prompt = "Which collocation is correct?"
+explanation = "'tell' takes a person directly: 'told me'."
+options = [
+  { text = "[[keep]]She told me she was blocked.[[/keep]]", correct = true },
+  { text = "[[keep]]She said me she was blocked.[[/keep]]" },
+  { text = "[[keep]]She told that she was blocked.[[/keep]]" },
+  { text = "[[keep]]She spoke me she was blocked.[[/keep]]" },
+]
+
+[[lessons.quiz]]
+prompt = "The natural English for \"fico no aguardo\" is:"
+explanation = "Use the fixed English chunk 'Looking forward to your reply.'"
+options = [
+  { text = "[[keep]]I stay in the wait.[[/keep]]" },
+  { text = "[[keep]]Looking forward to your reply.[[/keep]]", correct = true },
+  { text = "[[keep]]I am on hold.[[/keep]]" },
+  { text = "[[keep]]I wait for the answer.[[/keep]]" },
+]

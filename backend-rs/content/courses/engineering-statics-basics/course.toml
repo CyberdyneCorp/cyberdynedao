@@ -1,0 +1,273 @@
+title = "Engineering Statics — Basics"
+description = "The intuition and fundamentals of statics: scalars and vectors, forces and how to resolve and add them, the moment of a force and couples, the all-important free-body diagram, and the equilibrium of a particle. Built on SI units, Newton's laws and consistent sign conventions, with interactive plots and diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "What statics is: forces, units & Newton's laws"
+type = "text"
+duration = "10 min"
+body = "00-what-statics-is-forces-units-newton-s-laws.md"
+
+[[lessons]]
+title = "Quiz: What statics is: forces, units & Newton's laws"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In statics, the acceleration of every body is taken to be:"
+explanation = "Statics studies equilibrium: acceleration is zero, so sum F = 0."
+options = [
+  { text = "zero, so the net force is zero", correct = true },
+  { text = "equal to g downward" },
+  { text = "constant but nonzero" },
+  { text = "whatever Newton's second law gives" },
+]
+
+[[lessons.quiz]]
+prompt = "One newton is equivalent to:"
+explanation = "Force = mass times acceleration, so 1 N = 1 kg*m/s^2."
+options = [
+  { text = "1 kg*m/s^2", correct = true },
+  { text = "1 kg*m/s" },
+  { text = "1 kg/m^2" },
+  { text = "1 kg*m^2/s^2" },
+]
+
+[[lessons.quiz]]
+prompt = "The weight of a 10 kg object near Earth's surface is about:"
+explanation = "W = m g = 10 * 9.81 = 98.1 N."
+options = [
+  { text = "98 N", correct = true },
+  { text = "10 N" },
+  { text = "9.81 N" },
+  { text = "981 N" },
+]
+
+[[lessons]]
+title = "Vectors & resolving forces into components"
+type = "text"
+duration = "11 min"
+body = "02-vectors-resolving-forces-into-components.md"
+
+[[lessons]]
+title = "Quiz: Vectors & resolving forces into components"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The x-component of a force F at angle theta from the x-axis is:"
+explanation = "Fx = F cos(theta), Fy = F sin(theta)."
+options = [
+  { text = "F cos(theta)", correct = true },
+  { text = "F sin(theta)" },
+  { text = "F tan(theta)" },
+  { text = "F / cos(theta)" },
+]
+
+[[lessons.quiz]]
+prompt = "Given components Fx and Fy, the magnitude of the force is:"
+explanation = "Magnitude is the Pythagorean sum of the components."
+options = [
+  { text = "sqrt(Fx^2 + Fy^2)", correct = true },
+  { text = "Fx + Fy" },
+  { text = "Fx * Fy" },
+  { text = "(Fx + Fy)/2" },
+]
+
+[[lessons.quiz]]
+prompt = "To add several forces, the most systematic approach is to:"
+explanation = "Component-wise addition turns vector sums into simple arithmetic."
+options = [
+  { text = "sum their x-components and y-components separately", correct = true },
+  { text = "add their magnitudes directly" },
+  { text = "average their angles" },
+  { text = "multiply the magnitudes" },
+]
+
+[[lessons]]
+title = "Moment of a force & couples"
+type = "text"
+duration = "11 min"
+body = "04-moment-of-a-force-couples.md"
+
+[[lessons]]
+title = "Quiz: Moment of a force & couples"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The moment of a force about a point equals force times:"
+explanation = "M = F times the perpendicular (moment arm) distance d."
+options = [
+  { text = "the perpendicular distance to its line of action", correct = true },
+  { text = "the total length of the force vector" },
+  { text = "the distance along the line of action" },
+  { text = "the angle of the force" },
+]
+
+[[lessons.quiz]]
+prompt = "A couple consists of:"
+explanation = "A couple is two equal opposite parallel forces a distance apart."
+options = [
+  { text = "two equal, opposite, non-collinear forces", correct = true },
+  { text = "a single force through the centroid" },
+  { text = "two equal forces in the same direction" },
+  { text = "a force and an equal reaction at the same point" },
+]
+
+[[lessons.quiz]]
+prompt = "The moment produced by a couple is:"
+explanation = "A couple's net force is zero and its moment is independent of the point."
+options = [
+  { text = "the same about every point (a free vector)", correct = true },
+  { text = "zero everywhere" },
+  { text = "largest at the midpoint between the forces" },
+  { text = "dependent on the chosen reference point" },
+]
+
+[[lessons]]
+title = "Free-body diagrams & support reactions"
+type = "text"
+duration = "12 min"
+body = "06-free-body-diagrams-support-reactions.md"
+
+[[lessons]]
+title = "Quiz: Free-body diagrams & support reactions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "On a free-body diagram a pin (hinge) support is replaced by:"
+explanation = "A pin resists translation in two directions: Rx and Ry."
+options = [
+  { text = "two force components", correct = true },
+  { text = "a single normal force" },
+  { text = "a force and a moment" },
+  { text = "a tension only" },
+]
+
+[[lessons.quiz]]
+prompt = "A roller support supplies:"
+explanation = "A roller resists motion only normal to the surface: one reaction."
+options = [
+  { text = "one force normal to its surface", correct = true },
+  { text = "two perpendicular forces" },
+  { text = "a force plus a moment" },
+  { text = "nothing" },
+]
+
+[[lessons.quiz]]
+prompt = "A simply supported beam (one pin, one roller) is statically:"
+explanation = "Three reaction unknowns match the three planar equations."
+options = [
+  { text = "determinate - 3 reactions, 3 equations", correct = true },
+  { text = "indeterminate - too many reactions" },
+  { text = "unstable - too few reactions" },
+  { text = "determinate only in 3-D" },
+]
+
+[[lessons]]
+title = "Equilibrium of a particle"
+type = "text"
+duration = "11 min"
+body = "08-equilibrium-of-a-particle.md"
+
+[[lessons]]
+title = "Quiz: Equilibrium of a particle"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How many independent equilibrium equations apply to a particle in 2-D?"
+explanation = "A particle has no moment equation: only sum Fx = 0 and sum Fy = 0."
+options = [
+  { text = "two", correct = true },
+  { text = "one" },
+  { text = "three" },
+  { text = "six" },
+]
+
+[[lessons.quiz]]
+prompt = "As two symmetric support cables become nearly horizontal, the tension:"
+explanation = "T = W/(2 sin theta) grows without bound as theta -> 0."
+options = [
+  { text = "increases sharply toward infinity", correct = true },
+  { text = "decreases toward zero" },
+  { text = "stays constant" },
+  { text = "equals exactly half the weight" },
+]
+
+[[lessons.quiz]]
+prompt = "A particle equilibrium problem can solve for at most how many unknowns in 2-D?"
+explanation = "Two scalar equations solve for at most two unknowns."
+options = [
+  { text = "two", correct = true },
+  { text = "three" },
+  { text = "one" },
+  { text = "four" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Statics deals with bodies that are:"
+explanation = "Equilibrium means sum F = 0 and sum M = 0."
+options = [
+  { text = "in equilibrium (net force and net moment zero)", correct = true },
+  { text = "always accelerating" },
+  { text = "rotating at increasing speed" },
+  { text = "free of any forces" },
+]
+
+[[lessons.quiz]]
+prompt = "The y-component of a 200 N force at 30 degrees above horizontal is:"
+explanation = "Fy = 200 sin(30) = 100 N."
+options = [
+  { text = "100 N", correct = true },
+  { text = "173 N" },
+  { text = "200 N" },
+  { text = "50 N" },
+]
+
+[[lessons.quiz]]
+prompt = "Moving a wrench grip farther from the bolt, for the same applied force:"
+explanation = "M = F d grows linearly with the moment arm d."
+options = [
+  { text = "increases the moment linearly", correct = true },
+  { text = "decreases the moment" },
+  { text = "leaves the moment unchanged" },
+  { text = "reverses the moment direction" },
+]
+
+[[lessons.quiz]]
+prompt = "Which support provides both horizontal and vertical reaction but no moment?"
+explanation = "A pin gives Rx and Ry; a fixed support also gives a moment."
+options = [
+  { text = "a pin / hinge", correct = true },
+  { text = "a roller" },
+  { text = "a fixed (built-in) support" },
+  { text = "a cable" },
+]
+
+[[lessons.quiz]]
+prompt = "A negative result for an assumed-tension cable force means:"
+explanation = "A negative sign flips the assumed direction of the force."
+options = [
+  { text = "the assumption was wrong; the value is still a magnitude with reversed sense", correct = true },
+  { text = "the calculation is invalid" },
+  { text = "the cable carries no force" },
+  { text = "the cable is in tension twice as large" },
+]
+
+[[lessons.quiz]]
+prompt = "Drawing a correct free-body diagram requires replacing each support with:"
+explanation = "Each support type contributes its specific reaction forces/moments."
+options = [
+  { text = "the reactions that support physically provides", correct = true },
+  { text = "the applied loads only" },
+  { text = "the weight of the support" },
+  { text = "nothing - supports are ignored" },
+]

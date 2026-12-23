@@ -1,0 +1,345 @@
+title = "Antennas & Microwave Engineering -- Advanced: Arrays, Active & mmWave"
+description = "Antenna arrays and beamforming (array factor, phased arrays, beam steering, sidelobes), aperture and specialized antennas (horn, patch, parabolic), microwave amplifiers and oscillators (gain, stability, noise figure, the LNA), the RF front-end (mixers, receiver chain, intermodulation), and mmWave/5G/radar - dual MATLAB/Python, interactive plots, a runnable phased-array lab, and a real-world applications capstone."
+level = "Advanced"
+
+[[lessons]]
+title = "Antenna arrays & beamforming: array factor, phased arrays & sidelobes"
+type = "text"
+duration = "13 min"
+body = "00-antenna-arrays-beamforming-array-factor-phased-arrays-sidelo.md"
+
+[[lessons]]
+title = "Quiz: Antenna arrays & beamforming: array factor, phased arrays & sidelobes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What happens to the main beam as you add more elements to a uniform array?"
+explanation = "Adding elements narrows the main beam; sidelobes appear in the array factor."
+options = [
+  { text = "The beam widens and sidelobes vanish" },
+  { text = "The main beam narrows while sidelobes appear", correct = true },
+  { text = "The pattern becomes omnidirectional" },
+  { text = "Gain falls because power is split more ways" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a phased array steer its beam with no moving parts?"
+explanation = "Changing the progressive phase beta aims the main beam electronically in microseconds."
+options = [
+  { text = "By physically rotating the elements" },
+  { text = "By changing the operating frequency only" },
+  { text = "By changing the progressive phase shift fed to each element", correct = true },
+  { text = "By switching elements on and off in sequence" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are array elements usually spaced about a half wavelength apart?"
+explanation = "Spacing greater than lambda/2 creates grating lobes, so elements sit near a half wavelength."
+options = [
+  { text = "To make the antenna physically smaller than a quarter wave" },
+  { text = "To maximize aperture efficiency to 1.0" },
+  { text = "Because spacing beyond lambda/2 produces grating lobes (false beam copies)", correct = true },
+  { text = "Because tapering only works at exactly half-wave spacing" },
+]
+
+[[lessons]]
+title = "Aperture & specialized antennas: horn, patch & parabolic"
+type = "text"
+duration = "12 min"
+body = "02-aperture-specialized-antennas-horn-patch-parabolic.md"
+
+[[lessons]]
+title = "Quiz: Aperture & specialized antennas: horn, patch & parabolic"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to the aperture gain law G = e_ap * 4 pi A / lambda^2, how does gain change?"
+explanation = "Gain grows with physical area and with frequency squared (inversely with lambda squared)."
+options = [
+  { text = "It falls as area and frequency rise" },
+  { text = "It depends only on aperture efficiency" },
+  { text = "It rises with aperture area and with frequency squared", correct = true },
+  { text = "It is independent of wavelength" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the microstrip patch antenna trade away to be flat, cheap, and conformal?"
+explanation = "A patch has modest gain (6-9 dBi) and narrow bandwidth, traded for being flat and printable."
+options = [
+  { text = "It gives up gain and bandwidth", correct = true },
+  { text = "It gives up the ability to be printed" },
+  { text = "It requires a parabolic reflector to work" },
+  { text = "It can only operate below 1 GHz" },
+]
+
+[[lessons.quiz]]
+prompt = "Which antenna is described as the gain champion, reaching 30-60 dBi?"
+explanation = "The parabolic dish collimates the feed into a pencil beam with very high gain (30-60 dBi)."
+options = [
+  { text = "The microstrip patch" },
+  { text = "The horn" },
+  { text = "The parabolic dish", correct = true },
+  { text = "The half-wave dipole" },
+]
+
+[[lessons]]
+title = "Microwave amplifiers & oscillators: gain, stability, noise figure & the LNA"
+type = "text"
+duration = "13 min"
+body = "04-microwave-amplifiers-oscillators-gain-stability-noise-figure.md"
+
+[[lessons]]
+title = "Quiz: Microwave amplifiers & oscillators: gain, stability, noise figure & the LNA"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Rollet stability factor K > 1 (with |Delta| < 1) indicate?"
+explanation = "K > 1 with |Delta| < 1 means no passive source or load can make the device oscillate."
+options = [
+  { text = "The amplifier has maximum transducer gain" },
+  { text = "The amplifier is unconditionally stable", correct = true },
+  { text = "The amplifier will always oscillate" },
+  { text = "The amplifier has the lowest possible noise figure" },
+]
+
+[[lessons.quiz]]
+prompt = "Per the Friis noise formula, why does the LNA come first in the chain?"
+explanation = "Friis shows the first stage dominates total noise figure, so a low-F LNA leads the chain."
+options = [
+  { text = "Because the last stage dominates the total noise figure" },
+  { text = "Because the first stage dominates the noise figure, so it must have low F", correct = true },
+  { text = "Because mixers add no noise and can go anywhere" },
+  { text = "Because it must deliver the most output power" },
+]
+
+[[lessons.quiz]]
+prompt = "What condition makes an amplifier turn into an oscillator (the Barkhausen idea)?"
+explanation = "In-phase feedback through a frequency-selective network with loop gain at least 1 sustains oscillation."
+options = [
+  { text = "Output fed back out of phase with loop gain below 1" },
+  { text = "Output fed back in phase through a selective network with loop gain >= 1", correct = true },
+  { text = "A perfectly matched 50 ohm load on both ports" },
+  { text = "A noise figure below 2 dB" },
+]
+
+[[lessons]]
+title = "The RF front-end & system: mixers, the receiver chain & intermodulation"
+type = "text"
+duration = "12 min"
+body = "06-the-rf-front-end-system-mixers-the-receiver-chain-intermodul.md"
+
+[[lessons]]
+title = "Quiz: The RF front-end & system: mixers, the receiver chain & intermodulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a superheterodyne receiver, what does the mixer accomplish?"
+explanation = "A mixer multiplies RF by the LO; a filter keeps the difference, the fixed IF."
+options = [
+  { text = "It rejects all out-of-band energy before the LNA" },
+  { text = "It multiplies the RF by the LO, producing sum and difference frequencies", correct = true },
+  { text = "It demodulates the signal directly to bits" },
+  { text = "It sets the receiver noise floor" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are third-order intermodulation products at 2f1 - f2 especially troublesome?"
+explanation = "Third-order products fall in band and grow 3x faster (in dB), meeting the fundamental at IP3."
+options = [
+  { text = "They are far out of band and easily filtered" },
+  { text = "They only appear at the noise floor" },
+  { text = "They land in band and cannot be filtered out, rising 3x faster in dB", correct = true },
+  { text = "They reduce the LO frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the image frequency problem and how is it handled?"
+explanation = "A signal at the LO mirror also maps to the IF; the preselect filter or an image-reject mixer removes it."
+options = [
+  { text = "A signal at the mirror of the LO lands on the IF; the preselect or image-reject mixer kills it", correct = true },
+  { text = "The LO drifts; a VCO fixes it" },
+  { text = "The IF filter is too wide; a wider filter fixes it" },
+  { text = "Two tones create distortion; raising IP3 fixes it" },
+]
+
+[[lessons]]
+title = "mmWave, 5G & radar: propagation, MIMO arrays & FMCW"
+type = "text"
+duration = "12 min"
+body = "08-mmwave-5g-radar-propagation-mimo-arrays-fmcw.md"
+
+[[lessons]]
+title = "Quiz: mmWave, 5G & radar: propagation, MIMO arrays & FMCW"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does mmWave (roughly 30-300 GHz) lean heavily on phased arrays?"
+explanation = "mmWave suffers high path loss, so high-gain phased-array beams are used to close the link."
+options = [
+  { text = "Because path loss is high and beamforming recovers the link", correct = true },
+  { text = "Because mmWave has very low path loss and needs no gain" },
+  { text = "Because arrays lower the operating frequency" },
+  { text = "Because single antennas cannot operate above 30 GHz" },
+]
+
+[[lessons.quiz]]
+prompt = "What does massive MIMO use many antennas to achieve?"
+explanation = "Massive MIMO sends parallel spatial streams over the same frequency, raising capacity."
+options = [
+  { text = "A single wider omnidirectional beam" },
+  { text = "Parallel data streams over the same frequency, multiplying capacity", correct = true },
+  { text = "Lower frequency operation" },
+  { text = "Elimination of all atmospheric absorption" },
+]
+
+[[lessons.quiz]]
+prompt = "In FMCW radar, what is the beat frequency proportional to?"
+explanation = "Mixing the delayed echo with the current chirp yields a beat frequency proportional to range."
+options = [
+  { text = "The target's color" },
+  { text = "The transmit power only" },
+  { text = "The target range", correct = true },
+  { text = "The LO phase noise" },
+]
+
+[[lessons]]
+title = "Lab: phased-array factor & beam steering"
+type = "code"
+duration = "13 min"
+body = "10-lab-phased-array-factor-beam-steering.md"
+
+[[lessons]]
+title = "Quiz: Lab: phased-array factor & beam steering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, how is the beam pointed at a chosen steer angle?"
+explanation = "The lab sets beta = -k*d_lam*sin(steer) so the array factor peaks at the steer angle."
+options = [
+  { text = "By rotating the array physically" },
+  { text = "By applying a progressive phase beta across the elements", correct = true },
+  { text = "By increasing the number of elements N" },
+  { text = "By changing matplotlib colors" },
+]
+
+[[lessons.quiz]]
+prompt = "What does raising N from 8 to 16 do in the lab simulation?"
+explanation = "More elements narrow the main beam, increasing gain and steering resolution."
+options = [
+  { text = "Widens the beam and lowers gain" },
+  { text = "Narrows the beam, giving higher gain and finer steering", correct = true },
+  { text = "Creates a grating lobe at broadside" },
+  { text = "Has no effect on the pattern" },
+]
+
+[[lessons.quiz]]
+prompt = "What does setting d_lam = 0.9 and steering 45 degrees produce?"
+explanation = "Spacing greater than lambda/2 (0.9) at a steer angle produces a grating lobe."
+options = [
+  { text = "A grating lobe because spacing exceeds lambda/2", correct = true },
+  { text = "A perfectly clean single beam" },
+  { text = "Zero array factor everywhere" },
+  { text = "A drop in the noise figure" },
+]
+
+[[lessons]]
+title = "Applications & the throughline: from transmission line to mmWave system"
+type = "text"
+duration = "11 min"
+body = "12-applications-the-throughline-from-transmission-line-to-mmwav.md"
+
+[[lessons]]
+title = "Quiz: Applications & the throughline: from transmission line to mmWave system"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the 5G mmWave base-station case study, what recovers the harsh path loss?"
+explanation = "Phased-array beamforming forms narrow high-gain beams that recover the mmWave path loss."
+options = [
+  { text = "Lowering the frequency to below 1 GHz" },
+  { text = "Phased-array beamforming steering narrow beams", correct = true },
+  { text = "Removing the LNAs from the chain" },
+  { text = "Using a single omnidirectional patch" },
+]
+
+[[lessons.quiz]]
+prompt = "In the satellite-link case study, what closes the link despite huge path loss?"
+explanation = "A high-gain dish, a low-noise LNB, and the Friis budget with high gains close the satellite link."
+options = [
+  { text = "The Friis equation with high antenna gains and a low-noise LNB", correct = true },
+  { text = "An FMCW chirp turned into range by an FFT" },
+  { text = "Third-order intermodulation products" },
+  { text = "Grating lobes from wide element spacing" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the four pillars the capstone says let you design any RF system?"
+explanation = "The throughline names transmission lines and matching, S-parameters, antennas, and the link budget."
+options = [
+  { text = "Mixers, oscillators, filters, and ADCs" },
+  { text = "Transmission lines and matching, S-parameters, antennas, and the link budget", correct = true },
+  { text = "MIMO, FMCW, mmWave, and 5G" },
+  { text = "Horn, patch, dish, and dipole" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Changing the progressive phase across array elements lets a phased array do what?"
+explanation = "A progressive phase shift steers the main beam electronically without moving parts."
+options = [
+  { text = "Increase the operating bandwidth" },
+  { text = "Steer the beam electronically with no moving parts", correct = true },
+  { text = "Lower the noise figure of the chain" },
+  { text = "Eliminate grating lobes regardless of spacing" },
+]
+
+[[lessons.quiz]]
+prompt = "By the Friis noise formula, which stage dominates a receiver's overall noise figure?"
+explanation = "The first stage dominates total noise figure, so a low-F LNA leads the chain."
+options = [
+  { text = "The last IF stage" },
+  { text = "The mixer" },
+  { text = "The first stage, which is why the LNA goes first", correct = true },
+  { text = "The antenna feed" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do third-order intermodulation products limit a receiver's dynamic range?"
+explanation = "In-band third-order products grow 3x faster in dB and meet the fundamental at the IP3 point."
+options = [
+  { text = "They are far out of band and easily filtered" },
+  { text = "They fall in band, cannot be filtered, and rise 3x faster in dB until IP3", correct = true },
+  { text = "They only appear above the IP3 point" },
+  { text = "They lower the antenna gain" },
+]
+
+[[lessons.quiz]]
+prompt = "What pair of trade-offs defines mmWave operation around 30-300 GHz?"
+explanation = "mmWave offers huge bandwidth and tiny antennas but high path loss, recovered by phased-array beamforming."
+options = [
+  { text = "Low bandwidth but very long reach" },
+  { text = "Huge bandwidth and small antennas, but brutal path loss met with phased arrays", correct = true },
+  { text = "No atmospheric absorption and omnidirectional coverage" },
+  { text = "Large antennas with low gain" },
+]
+
+[[lessons.quiz]]
+prompt = "In FMCW radar, range is recovered from which quantity?"
+explanation = "Mixing the delayed echo with the current chirp gives a beat frequency proportional to range."
+options = [
+  { text = "The transmit power" },
+  { text = "The beat frequency from mixing the echo with the current chirp", correct = true },
+  { text = "The LO phase noise" },
+  { text = "The aperture efficiency" },
+]

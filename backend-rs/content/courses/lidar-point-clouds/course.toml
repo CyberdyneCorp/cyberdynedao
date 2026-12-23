@@ -1,0 +1,467 @@
+title = "LiDAR & Point Clouds"
+description = "Laser scanning the world - how LiDAR works, the LAS/LAZ formats, point cloud processing and classification, and deriving terrain models and features from billions of points. Every lesson pairs a direct explanation with a real formula or PDAL/Open3D snippet and a diagram."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does LiDAR fundamentally measure?"
+explanation = "LiDAR = Light Detection and Ranging; it ranges with light and builds a 3D point cloud."
+options = [
+  { text = "The color of a surface" },
+  { text = "Distance to a surface, by timing pulses of laser light (range), which becomes 3D points", correct = true },
+  { text = "The temperature of the ground" },
+  { text = "Radio signal strength" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a 'point cloud'?"
+explanation = "A point cloud is millions to billions of measured 3D points - the raw product of laser scanning."
+options = [
+  { text = "A weather formation over a survey area" },
+  { text = "A single averaged elevation value for a region" },
+  { text = "A large collection of 3D points, each with a position and attributes, describing the shape of scanned surfaces", correct = true },
+  { text = "A raster image of the ground" },
+]
+
+[[lessons]]
+title = "LiDAR principles and ranging"
+type = "text"
+duration = "10 min"
+body = "02-lidar-principles-and-ranging.md"
+
+[[lessons]]
+title = "Quiz: LiDAR principles and ranging"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is the round-trip time divided by two in the range equation R = (c * t) / 2?"
+explanation = "Time-of-flight measures the round trip; the one-way range is half of it."
+options = [
+  { text = "To convert seconds to microseconds" },
+  { text = "The light travels to the target and back, so the measured time covers twice the distance", correct = true },
+  { text = "To account for two lasers firing" },
+  { text = "Because light travels at half its speed in air" },
+]
+
+[[lessons.quiz]]
+prompt = "What allows LiDAR to map the ground beneath a forest canopy?"
+explanation = "Multiple returns per pulse capture canopy and the surface below in one shot."
+options = [
+  { text = "It uses radar instead of light" },
+  { text = "A single pulse can produce multiple returns - first off the canopy, last off the ground - recorded separately", correct = true },
+  { text = "The laser melts through the leaves" },
+  { text = "It only works over bare ground" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a return's intensity value indicate?"
+explanation = "Intensity is how much light came back; it hints at reflectivity but is not a calibrated material ID."
+options = [
+  { text = "The exact material name of the surface" },
+  { text = "The GPS time of the pulse" },
+  { text = "The strength of the reflected pulse - a rough proxy for surface reflectivity", correct = true },
+  { text = "The number of returns from that pulse" },
+]
+
+[[lessons]]
+title = "Airborne, terrestrial and mobile LiDAR"
+type = "text"
+duration = "10 min"
+body = "04-airborne-terrestrial-and-mobile-lidar.md"
+
+[[lessons]]
+title = "Quiz: Airborne, terrestrial and mobile LiDAR"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which platform is standard for mapping wide-area terrain and forestry?"
+explanation = "ALS covers large areas from above; TLS is dense but station-bound, MLS follows corridors."
+options = [
+  { text = "Terrestrial (tripod) LiDAR" },
+  { text = "Airborne LiDAR (ALS) - a scanner in a plane or drone sweeping the beam while flying", correct = true },
+  { text = "Handheld phase-based scanners only" },
+  { text = "A fixed weather station" },
+]
+
+[[lessons.quiz]]
+prompt = "What two sensors provide the position and orientation needed to georeference airborne LiDAR points?"
+explanation = "Direct georeferencing combines GNSS position and IMU attitude with the scanner's range and scan angle."
+options = [
+  { text = "A barometer and a thermometer" },
+  { text = "Two laser scanners" },
+  { text = "GNSS (position) and an IMU (roll, pitch, yaw orientation), fused with the beam range and angle", correct = true },
+  { text = "A camera and a compass only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do attitude (orientation) errors matter more at long range?"
+explanation = "Horizontal error scales roughly as range times the attitude error - small angles become large distances at 1000 m."
+options = [
+  { text = "They do not - range has no effect" },
+  { text = "The angular error is multiplied by the range, so the same small attitude error produces a larger ground error far away", correct = true },
+  { text = "Long range disables the IMU" },
+  { text = "Only intensity is affected by range" },
+]
+
+[[lessons]]
+title = "The LAS and LAZ point cloud formats"
+type = "text"
+duration = "10 min"
+body = "06-the-las-and-laz-point-cloud-formats.md"
+
+[[lessons]]
+title = "Quiz: The LAS and LAZ point cloud formats"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the relationship between LAS and LAZ?"
+explanation = "LAZ compresses LAS losslessly, commonly 5-10x smaller with no data loss."
+options = [
+  { text = "They are unrelated formats from different vendors" },
+  { text = "LAZ is the losslessly compressed form of LAS (LASzip) - much smaller, identical points when decompressed", correct = true },
+  { text = "LAZ is a lossy, lower-quality version of LAS" },
+  { text = "LAS stores color, LAZ never can" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are LAS coordinates stored as integers with a scale and offset?"
+explanation = "Integer storage plus scale/offset gives small files with controlled precision (e.g. 0.01 m)."
+options = [
+  { text = "Because computers cannot store decimals" },
+  { text = "To keep files compact and precise - real coordinates are rebuilt as X_int * scale + offset", correct = true },
+  { text = "To hide the true coordinates" },
+  { text = "Because LAS cannot store large numbers at all" },
+]
+
+[[lessons.quiz]]
+prompt = "In the ASPRS classification scheme, which code is 'Ground'?"
+explanation = "ASPRS class 2 = Ground; 6 = Building, 5 = high vegetation, 9 = water."
+options = [
+  { text = "Class 6" },
+  { text = "Class 2", correct = true },
+  { text = "Class 9" },
+  { text = "Class 1" },
+]
+
+[[lessons]]
+title = "Point cloud filtering and noise removal"
+type = "text"
+duration = "10 min"
+body = "08-point-cloud-filtering-and-noise-removal.md"
+
+[[lessons]]
+title = "Quiz: Point cloud filtering and noise removal"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does Statistical Outlier Removal (SOR) decide a point is noise?"
+explanation = "SOR flags points whose neighbourhood is unusually sparse compared to the whole cloud."
+options = [
+  { text = "It removes every point below the mean elevation" },
+  { text = "Its mean distance to k nearest neighbours is more than m standard deviations above the global average - it is isolated", correct = true },
+  { text = "It removes points with the highest intensity" },
+  { text = "It deletes points at random until the file is smaller" },
+]
+
+[[lessons.quiz]]
+prompt = "In the PDAL example, what does filters.outlier do to the points it flags, and how are they then removed?"
+explanation = "Outliers are tagged class 7, then a range filter drops class 7 - mark-then-filter."
+options = [
+  { text = "It deletes them immediately with no trace" },
+  { text = "It marks them as classification 7 (noise); a later filters.range step keeps only points that are not class 7", correct = true },
+  { text = "It changes their color to red" },
+  { text = "It moves them to the ground class" },
+]
+
+[[lessons.quiz]]
+prompt = "What does voxel-grid downsampling achieve?"
+explanation = "One point per voxel gives an even density without discarding overall structure."
+options = [
+  { text = "It removes all ground points" },
+  { text = "It doubles the number of points" },
+  { text = "It thins dense data uniformly by keeping one representative point per small 3D cell", correct = true },
+  { text = "It compresses the file like LAZ does" },
+]
+
+[[lessons]]
+title = "Ground classification and DTM extraction"
+type = "text"
+duration = "11 min"
+body = "10-ground-classification-and-dtm-extraction.md"
+
+[[lessons]]
+title = "Quiz: Ground classification and DTM extraction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between a DSM and a DTM?"
+explanation = "DSM = surface including objects (first returns); DTM = terrain, ground only."
+options = [
+  { text = "They are two names for the same surface" },
+  { text = "A DSM is the top of everything (roofs, canopy); a DTM is the bare ground with objects removed", correct = true },
+  { text = "A DSM is bare earth; a DTM includes buildings" },
+  { text = "A DTM is a color image, a DSM is elevation" },
+]
+
+[[lessons.quiz]]
+prompt = "How is an object's height above ground (nDSM) computed?"
+explanation = "nDSM = DSM - DTM; a 42 m rooftop over 30 m ground is a 12 m object."
+options = [
+  { text = "By multiplying the DSM by the DTM" },
+  { text = "By subtracting the DTM from the DSM at each location, giving height above ground", correct = true },
+  { text = "By counting the returns per pulse" },
+  { text = "By reading intensity values" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the idea behind the Cloth Simulation Filter (CSF)?"
+explanation = "CSF inverts the surface and lets a cloth settle onto the high points, which are the ground once flipped back."
+options = [
+  { text = "It photographs the terrain from above" },
+  { text = "It removes every point below sea level" },
+  { text = "It drops a simulated stiff cloth onto the inverted terrain; where the cloth settles marks the ground surface", correct = true },
+  { text = "It averages all Z values into one plane" },
+]
+
+[[lessons]]
+title = "Feature extraction - buildings, vegetation, powerlines"
+type = "text"
+duration = "11 min"
+body = "12-feature-extraction-buildings-vegetation-powerlines.md"
+
+[[lessons]]
+title = "Quiz: Feature extraction - buildings, vegetation, powerlines"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which geometric cue best distinguishes a powerline from a rooftop?"
+explanation = "Neighbourhood eigenvalues: linearity is high on wires, planarity is high on roofs and walls."
+options = [
+  { text = "Powerlines are highly planar; roofs are linear" },
+  { text = "Powerlines have high linearity (thin, elongated neighbourhood); roofs have high planarity", correct = true },
+  { text = "Both have identical geometry - only color differs" },
+  { text = "Powerlines are always on the ground" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does vegetation typically produce multiple returns per pulse?"
+explanation = "Foliage scatters the beam at multiple heights; a solid roof usually gives a single return."
+options = [
+  { text = "Because leaves are brightly colored" },
+  { text = "The beam partially reflects off leaves and branches at several depths, so one pulse yields several returns", correct = true },
+  { text = "Because trees are warmer than roofs" },
+  { text = "Vegetation only ever gives a single return" },
+]
+
+[[lessons.quiz]]
+prompt = "How are individual trees commonly located for a forest inventory?"
+explanation = "Local maxima in the CHM mark treetops; crown segmentation gives per-tree height and canopy metrics."
+options = [
+  { text = "By reading the LAS header bounding box" },
+  { text = "By removing all ground points" },
+  { text = "By finding local maxima in the canopy height model (CHM) and segmenting the surrounding crown", correct = true },
+  { text = "By counting the number of VLRs" },
+]
+
+[[lessons]]
+title = "Point cloud tools - PDAL, LAStools, Open3D"
+type = "text"
+duration = "10 min"
+body = "14-point-cloud-tools-pdal-lastools-open3d.md"
+
+[[lessons]]
+title = "Quiz: Point cloud tools - PDAL, LAStools, Open3D"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do you specify a processing job in PDAL?"
+explanation = "PDAL is the 'GDAL of point clouds' - declarative JSON pipelines of reader, filters and writer."
+options = [
+  { text = "By drawing it in a GUI only" },
+  { text = "As a JSON pipeline: a reader, a chain of filters, and a writer - scripted and reproducible", correct = true },
+  { text = "By emailing the points to a server" },
+  { text = "PDAL cannot read LAS files" },
+]
+
+[[lessons.quiz]]
+prompt = "Which toolset is the best fit for interactive 3D work and TLS scan registration (ICP)?"
+explanation = "Open3D shines at interactive and algorithmic 3D; PDAL/LAStools are for georeferenced batch mapping."
+options = [
+  { text = "LAStools" },
+  { text = "Open3D - a Python/C++ library for visualization, registration, segmentation and prototyping", correct = true },
+  { text = "A LAS header editor" },
+  { text = "A spreadsheet" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Open3D snippet, what does segment_plane with RANSAC return?"
+explanation = "RANSAC plane segmentation gives the plane equation ax+by+cz+d=0 and the inlier indices - handy for walls, floors and ground patches."
+options = [
+  { text = "A color histogram of the cloud" },
+  { text = "The LAS classification codes" },
+  { text = "The coefficients of the dominant plane (a, b, c, d) and the indices of the points that fit it (inliers)", correct = true },
+  { text = "The GPS time of every point" },
+]
+
+[[lessons]]
+title = "Fusion with imagery and applications"
+type = "text"
+duration = "10 min"
+body = "16-fusion-with-imagery-and-applications.md"
+
+[[lessons]]
+title = "Quiz: Fusion with imagery and applications"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does fusing LiDAR with imagery add to the point cloud?"
+explanation = "LiDAR is geometry; imagery is spectrum. Colorization copies image bands onto each point."
+options = [
+  { text = "Nothing useful - they conflict" },
+  { text = "Spectral information (true color, NIR) that LiDAR lacks, by projecting points into images and sampling pixels", correct = true },
+  { text = "It removes the 3D geometry" },
+  { text = "It only makes the file larger with no benefit" },
+]
+
+[[lessons.quiz]]
+prompt = "Once points carry a NIR and Red band, how does NDVI help classification?"
+explanation = "High NDVI plus tall multi-return points is confidently vegetation; spectral plus geometric cues beat geometry alone."
+options = [
+  { text = "It measures the point's elevation" },
+  { text = "NDVI = (NIR - Red)/(NIR + Red) is high for live vegetation, so combining it with geometry separates trees from buildings more reliably", correct = true },
+  { text = "It replaces the need for any geometry" },
+  { text = "It compresses the point cloud" },
+]
+
+[[lessons.quiz]]
+prompt = "Which application relies on LiDAR to strip vegetation and reveal surfaces hidden beneath it?"
+explanation = "Multiple returns reach the ground through canopy; the bare-earth DTM reveals features invisible in imagery."
+options = [
+  { text = "Real-time stock trading" },
+  { text = "Archaeology - bare-earth DTMs expose structures hidden under forest canopy", correct = true },
+  { text = "Audio processing" },
+  { text = "Spreadsheet accounting" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What does LiDAR measure, and how does it become 3D points?"
+explanation = "Time of flight gives range; GNSS and IMU place each point in a CRS."
+options = [
+  { text = "It measures color and stacks photos" },
+  { text = "It measures range by timing laser pulses (time of flight); combined with sensor position and orientation, ranges become georeferenced 3D points", correct = true },
+  { text = "It measures temperature over time" },
+  { text = "It records radio echoes only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can one LiDAR pulse yield several returns?"
+explanation = "Multiple returns per pulse let LiDAR see canopy and the ground beneath in a single shot."
+options = [
+  { text = "The sensor fires several lasers at once" },
+  { text = "Parts of the beam reflect off surfaces at different depths - canopy, branches, ground - each recorded as a return", correct = true },
+  { text = "Returns are duplicated for backup" },
+  { text = "Only one return is ever possible" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between LAS and LAZ?"
+explanation = "LAZ losslessly compresses LAS, typically 5-10x smaller."
+options = [
+  { text = "LAZ is a lossy, degraded version" },
+  { text = "LAS is the ASPRS point format; LAZ is its lossless compression (LASzip), much smaller with identical points", correct = true },
+  { text = "They are for different sensors" },
+  { text = "LAS cannot store classification, LAZ can" },
+]
+
+[[lessons.quiz]]
+prompt = "How are real coordinates reconstructed from a LAS point record?"
+explanation = "Integer storage plus scale/offset keeps files compact and precise."
+options = [
+  { text = "They are stored directly as decimals" },
+  { text = "Integer values are multiplied by the header scale and added to the offset: X_real = X_int * scale + offset", correct = true },
+  { text = "They are computed from intensity" },
+  { text = "They come from the file name" },
+]
+
+[[lessons.quiz]]
+prompt = "Which ASPRS classification code represents ground?"
+explanation = "Ground is class 2 - the basis for the DTM."
+options = [
+  { text = "Class 6 (building)" },
+  { text = "Class 2 (ground)", correct = true },
+  { text = "Class 5 (high vegetation)" },
+  { text = "Class 9 (water)" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Statistical Outlier Removal identify noise points?"
+explanation = "SOR uses neighbourhood sparsity relative to the whole cloud to find isolated outliers."
+options = [
+  { text = "By their color" },
+  { text = "By flagging points whose mean distance to k nearest neighbours is many standard deviations above the global mean", correct = true },
+  { text = "By deleting the highest points always" },
+  { text = "By file size" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a DTM, and how does an nDSM (object height) come from it?"
+explanation = "DTM bare earth, DSM top of everything, nDSM their difference = object height."
+options = [
+  { text = "A DTM includes rooftops; nDSM is the color" },
+  { text = "A DTM is the bare-earth surface (ground points); nDSM = DSM - DTM gives each object's height above ground", correct = true },
+  { text = "A DTM is a photograph; nDSM is its negative" },
+  { text = "They are unrelated" },
+]
+
+[[lessons.quiz]]
+prompt = "Local neighbourhood geometry says a set of points is thin, elongated and elevated. What feature is it most likely?"
+explanation = "High linearity plus height isolates wires; planar means building, scattered multi-return means vegetation."
+options = [
+  { text = "A flat roof (high planarity)" },
+  { text = "Bare ground" },
+  { text = "A powerline (high linearity, elevated) - fit a catenary for sag and clearance", correct = true },
+  { text = "A tree crown (high sphericity)" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool is the 'GDAL of point clouds', driven by JSON pipelines?"
+explanation = "PDAL runs reproducible reader-filters-writer pipelines over LAS/LAZ and rasters."
+options = [
+  { text = "Open3D" },
+  { text = "PDAL - reader, filters and writer described as JSON", correct = true },
+  { text = "A LAS header editor" },
+  { text = "QGIS layout designer" },
+]
+
+[[lessons.quiz]]
+prompt = "Why fuse LiDAR with imagery for classification?"
+explanation = "Colorized clouds combine geometric and spectral cues - trees vs buildings become much clearer."
+options = [
+  { text = "To make the file smaller" },
+  { text = "LiDAR gives geometry and imagery gives spectrum; together (e.g. geometry plus NDVI) they classify features far more reliably than geometry alone", correct = true },
+  { text = "Imagery replaces the need for 3D points" },
+  { text = "It removes all noise automatically" },
+]

@@ -1,0 +1,467 @@
+title = "Material & Energy Balances"
+description = "The foundational accounting of chemical engineering - tracking mass and energy through processes with and without reaction, including recycle, bypass and purge. Every lesson explains one idea directly, shows a worked balance, and draws the process as a diagram, closing with a fully worked combined material and energy balance."
+level = "Beginner"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What two conservation laws underpin every material and energy balance?"
+explanation = "Mass is conserved and energy is conserved - balances turn those two laws into numbers for a process."
+options = [
+  { text = "Conservation of momentum and charge" },
+  { text = "Conservation of mass and conservation of energy", correct = true },
+  { text = "Conservation of pressure and temperature" },
+  { text = "Conservation of volume and density" },
+]
+
+[[lessons.quiz]]
+prompt = "How do process simulators like Aspen Plus relate to hand balances?"
+explanation = "Simulators solve the identical conservation equations; understanding the hand method is what lets you trust and debug them."
+options = [
+  { text = "They replace the balances with guesses" },
+  { text = "They automate the same mass and energy balances you learn to do by hand", correct = true },
+  { text = "They only compute costs, never balances" },
+  { text = "They are unrelated to conservation laws" },
+]
+
+[[lessons]]
+title = "The conservation principle and the general balance equation"
+type = "text"
+duration = "10 min"
+body = "02-the-conservation-principle-and-the-general-balance-equation.md"
+
+[[lessons]]
+title = "Quiz: The conservation principle and the general balance equation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the general balance equation for any conserved quantity?"
+explanation = "The full form has input, output, generation, consumption and accumulation; the simpler forms are special cases."
+options = [
+  { text = "Input = Output, always" },
+  { text = "Accumulation = Input - Output + Generation - Consumption", correct = true },
+  { text = "Input + Output = Generation" },
+  { text = "Accumulation = Input times Output" },
+]
+
+[[lessons.quiz]]
+prompt = "At steady state with no chemical reaction, the balance reduces to what?"
+explanation = "Steady state sets accumulation to zero; no reaction sets generation and consumption to zero, leaving Input = Output."
+options = [
+  { text = "Accumulation = Generation" },
+  { text = "Input = Output", correct = true },
+  { text = "Output = Consumption" },
+  { text = "Input = Accumulation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which quantity can never be generated or consumed by a reaction?"
+explanation = "Total mass is always conserved; individual species and moles can change, and reaction releases or absorbs energy."
+options = [
+  { text = "The mass of an individual species" },
+  { text = "Total mass", correct = true },
+  { text = "Moles of gas" },
+  { text = "Energy" },
+]
+
+[[lessons]]
+title = "Process variables: flow, composition, density"
+type = "text"
+duration = "10 min"
+body = "04-process-variables-flow-composition-density.md"
+
+[[lessons]]
+title = "Quiz: Process variables: flow, composition, density"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do you convert a mass flow to a molar flow?"
+explanation = "n = m / M: mass flow divided by molar mass gives molar flow."
+options = [
+  { text = "Multiply by density" },
+  { text = "Divide the mass flow by the molar mass", correct = true },
+  { text = "Multiply by the mole fraction" },
+  { text = "Divide by the volumetric flow" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can a 60 percent-by-mass stream have a different value as a mole fraction?"
+explanation = "Dividing each mass by its own molar mass reweights the composition, so mass and mole fractions differ."
+options = [
+  { text = "Because mass is not conserved" },
+  { text = "Because species have different molar masses, so mass and mole bases are not interchangeable", correct = true },
+  { text = "Because density changes with temperature only" },
+  { text = "Because fractions do not have to sum to one" },
+]
+
+[[lessons.quiz]]
+prompt = "What useful equation do the fractions of a stream always satisfy?"
+explanation = "Mass fractions sum to 1 and mole fractions sum to 1 - a real equation used to close balances."
+options = [
+  { text = "They sum to the density" },
+  { text = "They sum to 1", correct = true },
+  { text = "They sum to the molar mass" },
+  { text = "They sum to the flow rate" },
+]
+
+[[lessons]]
+title = "Material balances on a single unit (no reaction)"
+type = "text"
+duration = "11 min"
+body = "06-material-balances-on-a-single-unit-no-reaction.md"
+
+[[lessons]]
+title = "Quiz: Material balances on a single unit (no reaction)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a steady-state unit with no reaction, the balance Input = Output holds for what?"
+explanation = "Every species is separately conserved, giving one balance equation per species."
+options = [
+  { text = "Total mass only" },
+  { text = "Total mass and each chemical species independently", correct = true },
+  { text = "Energy only" },
+  { text = "Volume only" },
+]
+
+[[lessons.quiz]]
+prompt = "Why choose a basis of calculation before solving?"
+explanation = "A basis (say 1000 kg/h of feed) fixes the scale; results scale linearly to the real flow."
+options = [
+  { text = "It changes the physics of the process" },
+  { text = "It anchors the arithmetic to a convenient amount so the numbers are easy to work with", correct = true },
+  { text = "It is required to conserve energy" },
+  { text = "It removes the need for species balances" },
+]
+
+[[lessons.quiz]]
+prompt = "For a unit handling a mixture of S species, how many independent material balances can you write?"
+explanation = "The total balance is the sum of the species balances, so only S of them are independent."
+options = [
+  { text = "S plus 1, counting the total" },
+  { text = "S - the total mass balance is the sum of the species balances, not an extra one", correct = true },
+  { text = "Always exactly 2" },
+  { text = "As many as there are streams" },
+]
+
+[[lessons]]
+title = "Multiple units: recycle, bypass and purge"
+type = "text"
+duration = "12 min"
+body = "08-multiple-units-recycle-bypass-and-purge.md"
+
+[[lessons]]
+title = "Quiz: Multiple units: recycle, bypass and purge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the purpose of a purge stream in a recycle loop?"
+explanation = "Without a purge, an inert entering with fresh feed has no other exit and builds up without bound."
+options = [
+  { text = "To speed up the reaction" },
+  { text = "To continuously remove an inert or impurity so it does not accumulate in the loop", correct = true },
+  { text = "To heat the recycle stream" },
+  { text = "To increase the fresh feed rate" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the overall balance around the whole plant convenient with recycle?"
+explanation = "Cutting only the fresh feed and net products, the recycle never crosses the boundary, so it drops out."
+options = [
+  { text = "It doubles the number of unknowns" },
+  { text = "The recycle is internal to it, so it only involves fresh feed and net product streams", correct = true },
+  { text = "It ignores conservation of mass" },
+  { text = "It only works when there is a reaction" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a bypass stream do?"
+explanation = "Bypass skips the unit and recombines downstream - handy for trimming to a spec. Recycle (reprocessing) and purge (inert removal) are different patterns."
+options = [
+  { text = "Sends product back to be reprocessed" },
+  { text = "Removes inert from a loop" },
+  { text = "Routes part of the feed around a unit to rejoin downstream, often to blend to a target", correct = true },
+  { text = "Adds heat to the reactor" },
+]
+
+[[lessons]]
+title = "Material balances with chemical reaction (limiting reagent, conversion, yield)"
+type = "text"
+duration = "12 min"
+body = "10-material-balances-with-chemical-reaction-limiting-reagent-co.md"
+
+[[lessons]]
+title = "Quiz: Material balances with chemical reaction (limiting reagent, conversion, yield)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a reactive process, which quantity is still conserved and which may not be?"
+explanation = "Reactions change the number of moles but never the total mass - the mass check is the reliable one."
+options = [
+  { text = "Moles are conserved; mass may not be" },
+  { text = "Mass is conserved; moles may not be", correct = true },
+  { text = "Both mass and moles are always conserved" },
+  { text = "Neither mass nor moles is conserved" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the limiting reagent?"
+explanation = "It runs out first given the feed ratio versus stoichiometry; the others are in excess."
+options = [
+  { text = "The reactant present in the largest amount" },
+  { text = "The reactant that would be used up first relative to the stoichiometric ratio", correct = true },
+  { text = "The product formed in the smallest amount" },
+  { text = "Any inert in the feed" },
+]
+
+[[lessons.quiz]]
+prompt = "How is fractional conversion of a reactant defined?"
+explanation = "X = consumed / fed measures how far the reaction proceeds; the last option describes selectivity."
+options = [
+  { text = "Product made divided by feed mass" },
+  { text = "Reactant consumed divided by reactant fed", correct = true },
+  { text = "Moles out divided by moles in" },
+  { text = "Desired product divided by undesired product" },
+]
+
+[[lessons]]
+title = "Energy and the energy balance"
+type = "text"
+duration = "11 min"
+body = "12-energy-and-the-energy-balance.md"
+
+[[lessons]]
+title = "Quiz: Energy and the energy balance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a steady-state process unit with negligible kinetic, potential and shaft-work terms, the energy balance reduces to what?"
+explanation = "The heat added equals the change in stream enthalpy from inlet to outlet."
+options = [
+  { text = "Q = 0 always" },
+  { text = "Q = H_out - H_in", correct = true },
+  { text = "Q = mass in - mass out" },
+  { text = "Q = Ws" },
+]
+
+[[lessons.quiz]]
+prompt = "Under the usual convention, what does a positive Q mean?"
+explanation = "Positive Q is heat added - a heating duty; a cooler has Q negative."
+options = [
+  { text = "Heat flows out of the system" },
+  { text = "Heat flows into the system", correct = true },
+  { text = "Work is done by the system" },
+  { text = "The reaction is exothermic" },
+]
+
+[[lessons.quiz]]
+prompt = "In the sensible-heat example, why was Q computed as m x cp x delta T?"
+explanation = "Sensible heat for a single phase is m x cp x delta T; no phase change or reaction is involved."
+options = [
+  { text = "Because the stream changed phase" },
+  { text = "Because a single-phase stream is being warmed, so its enthalpy change is heat capacity times temperature change", correct = true },
+  { text = "Because a reaction was occurring" },
+  { text = "Because shaft work dominated" },
+]
+
+[[lessons]]
+title = "Enthalpy, heat capacity and phase changes"
+type = "text"
+duration = "11 min"
+body = "14-enthalpy-heat-capacity-and-phase-changes.md"
+
+[[lessons]]
+title = "Quiz: Enthalpy, heat capacity and phase changes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is enthalpy always reported as a change relative to a reference state?"
+explanation = "You pick a reference state and compute every stream relative to it; only enthalpy differences have physical meaning."
+options = [
+  { text = "Because enthalpy is negative" },
+  { text = "Because there is no absolute zero of enthalpy, so only differences are meaningful", correct = true },
+  { text = "Because heat capacity is unknown" },
+  { text = "Because mass is conserved" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens to temperature while a pure substance changes phase at constant pressure?"
+explanation = "During a phase change the added heat is latent heat and temperature is unchanged until the transition completes."
+options = [
+  { text = "It rises steadily" },
+  { text = "It stays constant - all the heat goes into the phase transition (latent heat)", correct = true },
+  { text = "It falls to the reference temperature" },
+  { text = "It oscillates" },
+]
+
+[[lessons.quiz]]
+prompt = "Because enthalpy is a state function, what is true of the path used to compute a change between two states?"
+explanation = "A state function depends only on the endpoints, so you build a convenient path of sensible and latent steps."
+options = [
+  { text = "Only the shortest path gives the right answer" },
+  { text = "Any convenient path gives the same result - only the endpoints matter", correct = true },
+  { text = "The path must avoid any phase change" },
+  { text = "The path changes the total enthalpy difference" },
+]
+
+[[lessons]]
+title = "Combined material and energy balances (a worked process)"
+type = "text"
+duration = "12 min"
+body = "16-combined-material-and-energy-balances-a-worked-process.md"
+
+[[lessons]]
+title = "Quiz: Combined material and energy balances (a worked process)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a combined analysis, which balance do you normally solve first, and why?"
+explanation = "You need the flows from the material balance before you can size the enthalpy terms and heat duty."
+options = [
+  { text = "The energy balance, because heat drives everything" },
+  { text = "The material balance first, because its stream flows are needed to compute the enthalpies in the energy balance", correct = true },
+  { text = "They must be solved simultaneously, never in order" },
+  { text = "The energy balance, because mass is irrelevant" },
+]
+
+[[lessons.quiz]]
+prompt = "In the evaporator, how was the vapor rate of 666.7 kg/h obtained?"
+explanation = "Salt balance gives L = 333.3 kg/h; total balance V = 1000 - L = 666.7 kg/h - pure material balance."
+options = [
+  { text = "From the heat duty" },
+  { text = "From the material balances: a salt balance fixed the product, then the total balance gave the vapor", correct = true },
+  { text = "From the heat of vaporization alone" },
+  { text = "By assuming half the feed evaporates" },
+]
+
+[[lessons.quiz]]
+prompt = "Why did vaporizing the water dominate the evaporator heat duty?"
+explanation = "Latent heat dwarfs sensible heat; the vaporization term (about 1.5 million kJ/h) far exceeds the sensible term (300,000 kJ/h)."
+options = [
+  { text = "Because sensible heating is always larger" },
+  { text = "Because latent heat of vaporization is large, so boiling off 667 kg/h of water needs far more energy than warming the feed", correct = true },
+  { text = "Because the salt absorbs most of the heat" },
+  { text = "Because the feed entered above its boiling point" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What is the general balance equation for a conserved quantity?"
+explanation = "All balances are special cases of this; steady state drops accumulation, no reaction drops generation and consumption."
+options = [
+  { text = "Input = Output in all cases" },
+  { text = "Accumulation = Input - Output + Generation - Consumption", correct = true },
+  { text = "Generation = Input + Output" },
+  { text = "Accumulation = Input x Output" },
+]
+
+[[lessons.quiz]]
+prompt = "A continuous unit at steady state with no reaction obeys which relation?"
+explanation = "With accumulation and reaction terms zero, input equals output for total mass and every species."
+options = [
+  { text = "Accumulation = Generation" },
+  { text = "Input = Output, for total mass and each species", correct = true },
+  { text = "Output = Consumption" },
+  { text = "Input = Accumulation" },
+]
+
+[[lessons.quiz]]
+prompt = "Converting a stream from mass basis to mole basis requires what?"
+explanation = "n_i = m_i / M_i, then x_i = n_i / total moles; mass and mole fractions generally differ."
+options = [
+  { text = "Multiplying each component mass by its density" },
+  { text = "Dividing each component mass by its molar mass, then renormalizing to get mole fractions", correct = true },
+  { text = "Nothing - mass and mole fractions are equal" },
+  { text = "Multiplying by the volumetric flow" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of a purge stream in a recycle loop?"
+explanation = "At steady state the purge must remove exactly the inert that enters with the fresh feed."
+options = [
+  { text = "To increase reaction temperature" },
+  { text = "To bleed off an inert or impurity so it does not accumulate in the loop", correct = true },
+  { text = "To recover product from the vapor" },
+  { text = "To bypass the reactor" },
+]
+
+[[lessons.quiz]]
+prompt = "In a reactive process, which check reliably confirms the balance?"
+explanation = "Reactions change moles but never total mass, so the mass check is the trustworthy one."
+options = [
+  { text = "Total moles in equals total moles out" },
+  { text = "Total mass in equals total mass out", correct = true },
+  { text = "Volume in equals volume out" },
+  { text = "Number of streams in equals streams out" },
+]
+
+[[lessons.quiz]]
+prompt = "Fractional conversion of a reactant is defined as…"
+explanation = "X = consumed / fed; the desired-versus-side-product ratio is selectivity."
+options = [
+  { text = "moles out divided by moles in" },
+  { text = "reactant consumed divided by reactant fed", correct = true },
+  { text = "desired product divided by side product" },
+  { text = "product mass divided by feed volume" },
+]
+
+[[lessons.quiz]]
+prompt = "For a steady-state unit with negligible kinetic, potential and shaft work, the energy balance is…"
+explanation = "Heat added equals the enthalpy change of the streams from inlet to outlet."
+options = [
+  { text = "Q = 0" },
+  { text = "Q = H_out - H_in", correct = true },
+  { text = "Q = mass out - mass in" },
+  { text = "Q = Ws" },
+]
+
+[[lessons.quiz]]
+prompt = "During a pure-component phase change at constant pressure, the temperature…"
+explanation = "All added heat goes into the phase change, so temperature holds until the transition is complete."
+options = [
+  { text = "rises linearly with heat added" },
+  { text = "stays constant while latent heat drives the transition", correct = true },
+  { text = "drops to the reference temperature" },
+  { text = "depends on the heat capacity" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can you compute an enthalpy change along any convenient path of sensible and latent steps?"
+explanation = "State functions depend only on start and end states, so you build the easiest path between them."
+options = [
+  { text = "Because mass is conserved" },
+  { text = "Because enthalpy is a state function - the change depends only on the endpoints", correct = true },
+  { text = "Because heat capacity is always constant" },
+  { text = "Because the reference state is arbitrary" },
+]
+
+[[lessons.quiz]]
+prompt = "In a combined material and energy analysis, the correct order is…"
+explanation = "Solve the material balance to get stream flows, then use them in the energy balance to size the duty."
+options = [
+  { text = "energy balance first, then material balance" },
+  { text = "material balance first for the flows, then energy balance for the heat duty", correct = true },
+  { text = "only the energy balance is needed" },
+  { text = "only the material balance is needed" },
+]

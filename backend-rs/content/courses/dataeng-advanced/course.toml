@@ -1,0 +1,110 @@
+title = "Data Engineering — Advanced"
+description = "Real-time and modern data platforms: stream processing with event-time windows and watermarks, exactly-once semantics, the lakehouse (Delta/Iceberg), governance and cost, and performance tuning — with runnable tumbling-window and sessionization labs."
+level = "Advanced"
+
+[[lessons]]
+title = "Stream processing"
+type = "text"
+duration = "11 min"
+body = "00-stream-processing.md"
+
+[[lessons]]
+title = "Tumbling-window aggregation"
+type = "code"
+duration = "13 min"
+body = "01-tumbling-window-aggregation.md"
+
+[[lessons]]
+title = "Exactly-once & reliability"
+type = "text"
+duration = "10 min"
+body = "02-exactly-once-reliability.md"
+
+[[lessons]]
+title = "The lakehouse & modern data stack"
+type = "text"
+duration = "10 min"
+body = "03-the-lakehouse-modern-data-stack.md"
+
+[[lessons]]
+title = "Sessionization"
+type = "code"
+duration = "12 min"
+body = "04-sessionization.md"
+
+[[lessons]]
+title = "Governance, privacy & cost"
+type = "text"
+duration = "9 min"
+body = "05-governance-privacy-cost.md"
+
+[[lessons]]
+title = "Performance: partitioning & file layout"
+type = "text"
+duration = "10 min"
+body = "06-performance-partitioning-file-layout.md"
+
+[[lessons]]
+title = "Quiz: Streaming & Modern Platforms"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why must stream analytics use event time rather than processing time?"
+explanation = "Network delays/retries/offline devices make arrival order unreliable; aggregations like 'sales per minute' must key on when events actually happened."
+options = [
+  { text = "Events arrive late and out of order, so only event time gives correct time-based results", correct = true },
+  { text = "Processing time is always earlier" },
+  { text = "Event time is easier to compute" },
+  { text = "They are always identical" },
+]
+
+[[lessons.quiz]]
+prompt = "What do watermarks enable in stream processing?"
+explanation = "A watermark asserts 'seen all events up to T'; allowed-lateness decides how long to still accept stragglers before emitting."
+options = [
+  { text = "Deciding when a window has likely seen all its events so it can be closed/emitted, trading latency vs completeness", correct = true },
+  { text = "Encrypting the stream" },
+  { text = "Removing the need for windows" },
+  { text = "Visible logos on dashboards" },
+]
+
+[[lessons.quiz]]
+prompt = "How is exactly-once processing actually achieved?"
+explanation = "True exactly-once delivery is impossible; engines combine atomic checkpoints (state + offset) with idempotent/transactional sinks."
+options = [
+  { text = "At-least-once delivery plus checkpointing of state+offset and idempotent/transactional writes", correct = true },
+  { text = "By guaranteeing each message is delivered exactly once over the network" },
+  { text = "By never retrying" },
+  { text = "By disabling checkpoints" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a lakehouse table format (Delta/Iceberg/Hudi) add to a data lake?"
+explanation = "A transactional metadata layer over Parquet gives warehouse-like reliability (ACID, MERGE, time travel) on cheap lake storage."
+options = [
+  { text = "ACID transactions, schema enforcement/evolution, time travel, and upserts/deletes on cheap object storage", correct = true },
+  { text = "It removes the ability to use SQL" },
+  { text = "It forces row-oriented storage" },
+  { text = "It deletes all historical data" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the small-files problem?"
+explanation = "Thousands of tiny files (over-partitioning/streaming) are slow to scan; compact them into ~100MB–1GB files."
+options = [
+  { text = "Many tiny files add per-file overhead and slow scans; the fix is compaction into larger files", correct = true },
+  { text = "Files that are too large to open" },
+  { text = "A security vulnerability" },
+  { text = "A type of encryption" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the highest-impact way to make a large analytical query cheaper?"
+explanation = "Partition pruning + columnar + predicate pushdown minimise bytes scanned — the dominant driver of speed and cost."
+options = [
+  { text = "Partition the data so the query prunes to only the partitions it needs (scan less data)", correct = true },
+  { text = "Convert everything to CSV" },
+  { text = "Add more tiny files" },
+  { text = "Always scan the full table" },
+]

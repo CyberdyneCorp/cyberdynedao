@@ -1,0 +1,181 @@
+title = "Physics — Intermediate"
+description = "Rotation and the math of dynamics: angular motion and torque, simple harmonic motion, the calculus you actually need (derivatives, partials, gradients), and rigid bodies in 3D with rotating frames — the Newton–Euler toolkit for the quadrotor."
+level = "Intermediate"
+
+[[lessons]]
+title = "Rotational motion & torque"
+type = "text"
+duration = "11 min"
+body = "00-rotational-motion-torque.md"
+
+[[lessons]]
+title = "Quiz: Rotational motion & torque"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the rotational analogue of Newton's law F = ma?"
+explanation = "The lesson maps F = ma to its rotational twin tau = I alpha, with torque, moment of inertia, and angular acceleration."
+options = [
+  { text = "tau = I omega" },
+  { text = "tau = I alpha", correct = true },
+  { text = "L = I alpha" },
+  { text = "F = I omega" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lesson, why does a longer wrench turn a tighter bolt with the same hand force?"
+explanation = "Torque grows with the lever arm r, so lengthening the wrench produces more turning effect for the same force."
+options = [
+  { text = "A longer lever arm increases the torque tau = r F sin phi", correct = true },
+  { text = "A longer wrench reduces the moment of inertia" },
+  { text = "A longer wrench increases the angular momentum L" },
+  { text = "A longer wrench changes the force into a torque directly" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the lesson say happens to angular momentum L when there is no torque?"
+explanation = "With no torque L is conserved, which is why a spinning rotor resists tilting (gyroscopic stiffness)."
+options = [
+  { text = "It decays exponentially to zero" },
+  { text = "It is conserved, giving a spinning rotor gyroscopic stiffness", correct = true },
+  { text = "It grows linearly with time" },
+  { text = "It equals the moment of inertia times the torque" },
+]
+
+[[lessons]]
+title = "Oscillations & the calculus you need"
+type = "text"
+duration = "11 min"
+body = "02-oscillations-the-calculus-you-need.md"
+
+[[lessons]]
+title = "Quiz: Oscillations & the calculus you need"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a mass on a spring with restoring force F = -k x, what is the angular frequency omega?"
+explanation = "Newton's law gives x'' + omega^2 x = 0 with omega = sqrt(k/m)."
+options = [
+  { text = "omega = k/m" },
+  { text = "omega = sqrt(k/m)", correct = true },
+  { text = "omega = sqrt(m/k)" },
+  { text = "omega = k m" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the lesson use as its real-world example of damping?"
+explanation = "The damped oscillation section frames damping as a car's suspension, tuned near critical so a pothole gives a single smooth dip."
+options = [
+  { text = "A pendulum clock" },
+  { text = "A car's suspension", correct = true },
+  { text = "A guitar string" },
+  { text = "A spinning rotor" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the lesson call the direction of steepest increase, often related to force by F = -grad U?"
+explanation = "The gradient grad f is the direction of steepest increase, and a force is often F = -grad U."
+options = [
+  { text = "The partial derivative" },
+  { text = "The gradient", correct = true },
+  { text = "The Lagrangian" },
+  { text = "The angular velocity" },
+]
+
+[[lessons]]
+title = "Rigid bodies in 3D: frames & rotations"
+type = "text"
+duration = "13 min"
+body = "04-rigid-bodies-in-3d-frames-rotations.md"
+
+[[lessons]]
+title = "Quiz: Rigid bodies in 3D: frames & rotations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lesson, which frame is the inertial frame fixed to the ground where position lives?"
+explanation = "The world frame is inertial and fixed to the ground; position lives there, while thrust and inertia live in the body frame."
+options = [
+  { text = "The body frame" },
+  { text = "The world frame", correct = true },
+  { text = "The rotor frame" },
+  { text = "The gyroscope frame" },
+]
+
+[[lessons.quiz]]
+prompt = "What property does the rotation matrix R have according to the lesson?"
+explanation = "R is orthogonal, meaning R inverse equals R transpose."
+options = [
+  { text = "It is orthogonal, so its inverse equals its transpose", correct = true },
+  { text = "It is diagonal with the moments of inertia" },
+  { text = "It is symmetric and equal to its own square" },
+  { text = "It always equals the identity matrix" },
+]
+
+[[lessons.quiz]]
+prompt = "The two Newton-Euler equations in the lesson describe which pair of motions?"
+explanation = "The Newton-Euler equations are two vector equations: translation (Newton) and rotation (Euler), written in the body frame."
+options = [
+  { text = "Translation (Newton) and rotation (Euler)", correct = true },
+  { text = "Damping and oscillation" },
+  { text = "Gravity and thrust only" },
+  { text = "Roll and pitch only" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Across the course, which quantity plays the role of rotational mass?"
+explanation = "Moment of inertia I is the rotational mass: how hard it is to spin something, depending on how mass is distributed."
+options = [
+  { text = "Angular velocity omega" },
+  { text = "Moment of inertia I", correct = true },
+  { text = "Torque tau" },
+  { text = "Angular momentum L" },
+]
+
+[[lessons.quiz]]
+prompt = "What kind of equation does Newton's law produce for a mass on a spring?"
+explanation = "The spring gives a differential equation x'' + omega^2 x = 0 whose solution oscillates."
+options = [
+  { text = "A differential equation relating a function to its derivatives", correct = true },
+  { text = "A rotation matrix" },
+  { text = "A cross product of two vectors" },
+  { text = "A potential energy gradient" },
+]
+
+[[lessons.quiz]]
+prompt = "Which calculus tool does the lesson say the Lagrangian method is built from?"
+explanation = "The partial derivative measures the rate of change in one variable holding others fixed, and the Lagrangian method is built from these."
+options = [
+  { text = "The cross product" },
+  { text = "The partial derivative", correct = true },
+  { text = "The rotation matrix" },
+  { text = "Angular momentum" },
+]
+
+[[lessons.quiz]]
+prompt = "What effect appears when taking the rate of change of a vector in a rotating frame?"
+explanation = "In a rotating frame, the rate of change of any vector picks up an omega cross (dot) term."
+options = [
+  { text = "A damping term proportional to zeta" },
+  { text = "An extra omega cross (dot) term", correct = true },
+  { text = "A gradient of the potential energy" },
+  { text = "A restoring force -k x" },
+]
+
+[[lessons.quiz]]
+prompt = "Which expression gives the size of a torque in the lesson?"
+explanation = "The size of a torque is tau = r F sin phi, growing with the lever arm and with how perpendicular the push is."
+options = [
+  { text = "tau = r F sin phi", correct = true },
+  { text = "tau = I omega" },
+  { text = "tau = m g z" },
+  { text = "tau = sqrt(k/m)" },
+]

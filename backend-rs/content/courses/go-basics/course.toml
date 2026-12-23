@@ -1,0 +1,181 @@
+title = "Go — Basics"
+description = "Google's pragmatic language for backends and cloud tooling: a tiny syntax, static types with inference, multiple returns, and the struct/slice/map trio."
+level = "Beginner"
+
+[[lessons]]
+title = "Getting started with Go"
+type = "text"
+duration = "7 min"
+body = "00-getting-started-with-go.md"
+
+[[lessons]]
+title = "Quiz: Getting started with Go"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to the lesson, which package is the entry point of a Go program?"
+explanation = "The lesson states that every file belongs to a package and main is the entry point."
+options = [
+  { text = "package entry" },
+  { text = "package start" },
+  { text = "package main", correct = true },
+  { text = "package init" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the := operator do in Go?"
+explanation = "The lesson shows := declares and infers, as in name := 'Ada'."
+options = [
+  { text = "It compares two values for equality" },
+  { text = "It declares a variable and infers its type", correct = true },
+  { text = "It imports a package by alias" },
+  { text = "It formats code the way gofmt would" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Go treat unused imports or variables?"
+explanation = "The lesson notes unused imports and variables are compile errors, keeping things tidy."
+options = [
+  { text = "They are silently ignored at runtime" },
+  { text = "They produce a warning but compile fine" },
+  { text = "They are compile errors", correct = true },
+  { text = "They are automatically removed by go build" },
+]
+
+[[lessons]]
+title = "Types, variables & functions"
+type = "text"
+duration = "9 min"
+body = "02-types-variables-functions.md"
+
+[[lessons]]
+title = "Quiz: Types, variables & functions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the zero value of a string in Go according to the lesson?"
+explanation = "The lesson lists the zero values as 0, the empty string, false, and nil."
+options = [
+  { text = "nil" },
+  { text = "an empty string", correct = true },
+  { text = "0" },
+  { text = "false" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the idiomatic pattern for a Go function that can fail?"
+explanation = "The lesson presents multiple returns as the idiom for result plus error, like (int, error)."
+options = [
+  { text = "It throws an exception that the caller catches" },
+  { text = "It returns a result plus an error value", correct = true },
+  { text = "It returns a single boolean indicating success" },
+  { text = "It sets a global error flag" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you handle errors in idiomatic Go?"
+explanation = "The lesson says you handle errors explicitly with if err != nil rather than exceptions."
+options = [
+  { text = "With try and catch blocks" },
+  { text = "By checking if err != nil explicitly", correct = true },
+  { text = "By ignoring the second return value" },
+  { text = "With a finally clause that always runs" },
+]
+
+[[lessons]]
+title = "Control flow & data structures"
+type = "text"
+duration = "9 min"
+body = "04-control-flow-data-structures.md"
+
+[[lessons]]
+title = "Quiz: Control flow & data structures"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which looping construct does Go provide?"
+explanation = "The lesson states for is Go's only loop and it covers while as well."
+options = [
+  { text = "Only while" },
+  { text = "for is the only loop, and it covers while too", correct = true },
+  { text = "Both for and foreach as separate keywords" },
+  { text = "do-while and for" },
+]
+
+[[lessons.quiz]]
+prompt = "When indexing a map like v, ok := ages['Ada'], what does ok indicate?"
+explanation = "The lesson explains ok reports whether the key existed in the map."
+options = [
+  { text = "Whether the value is greater than zero" },
+  { text = "Whether the key existed in the map", correct = true },
+  { text = "Whether the map is empty" },
+  { text = "Whether the assignment succeeded" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lesson describe a slice in Go?"
+explanation = "The lesson shows []int as a slice (dynamic array) that you grow with append."
+options = [
+  { text = "A fixed-size array that cannot grow" },
+  { text = "A dynamic array you can append to", correct = true },
+  { text = "A key-value collection like a map" },
+  { text = "A class that groups related fields" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "How does Go keep code formatting consistent across projects?"
+explanation = "The lesson says there is essentially one way to write things and gofmt formats it for you."
+options = [
+  { text = "Each team picks its own style guide" },
+  { text = "gofmt formats the code for you", correct = true },
+  { text = "The compiler rejects any indentation" },
+  { text = "A linter must be installed separately" },
+]
+
+[[lessons.quiz]]
+prompt = "Which command compiles and runs a Go program in one step?"
+explanation = "The lesson lists go run main.go as compile plus run, while go build produces a binary."
+options = [
+  { text = "go build main.go" },
+  { text = "go run main.go", correct = true },
+  { text = "go exec main.go" },
+  { text = "go start main.go" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the lesson say about uninitialised variables in Go?"
+explanation = "The lesson stresses every type has a zero value, so variables are never uninitialised."
+options = [
+  { text = "They hold garbage memory until assigned" },
+  { text = "They are never uninitialised because every type has a zero value", correct = true },
+  { text = "They must always be given an explicit value" },
+  { text = "They default to nil regardless of type" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Go group related fields, given it has no classes?"
+explanation = "The lesson states structs group related fields and that there are no classes in Go."
+options = [
+  { text = "With structs", correct = true },
+  { text = "With maps" },
+  { text = "With slices" },
+  { text = "With packages" },
+]
+
+[[lessons.quiz]]
+prompt = "Which Go construct lets you write an if with a short statement before the condition?"
+explanation = "The lesson shows if with a short statement, as in if n := compute(); n > 0 { }."
+options = [
+  { text = "if n := compute(); n > 0 { }", correct = true },
+  { text = "switch n := compute() { }" },
+  { text = "for n := compute(); n > 0 { }" },
+  { text = "range n := compute() { }" },
+]

@@ -1,0 +1,263 @@
+title = "Digital Logic — Intermediate: Sequential Logic"
+description = "Circuits that remember: flip-flops and registers, counters and shift registers, finite state machines, and the timing rules (setup/hold, metastability) that make synchronous design work - in SystemVerilog and VHDL, verified with clocked CocoTB testbenches, with animated waveforms."
+level = "Intermediate"
+
+[[lessons]]
+title = "Flip-flops & sequential logic"
+type = "text"
+duration = "12 min"
+body = "00-flip-flops-sequential-logic.md"
+
+[[lessons]]
+title = "Quiz: Flip-flops & sequential logic"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes sequential logic from combinational logic?"
+explanation = "Sequential logic remembers: outputs depend on inputs and on stored state, with the clock deciding when state updates."
+options = [
+  { text = "Its outputs depend only on the current inputs" },
+  { text = "Its outputs depend on inputs and on stored state", correct = true },
+  { text = "It never uses a clock signal" },
+  { text = "It cannot be described in SystemVerilog or VHDL" },
+]
+
+[[lessons.quiz]]
+prompt = "When does an edge-triggered D flip-flop copy its input d to output q?"
+explanation = "An edge-triggered D flip-flop captures d into q on each rising clock edge and holds it the rest of the time."
+options = [
+  { text = "Continuously, whenever d changes" },
+  { text = "On each rising clock edge", correct = true },
+  { text = "Only while the clock is held high" },
+  { text = "Only during an asynchronous reset" },
+]
+
+[[lessons.quiz]]
+prompt = "Which assignment style belongs in a clocked register block?"
+explanation = "Use nonblocking <= in clocked SystemVerilog blocks for registers, and blocking = only in always_comb, to avoid sim-vs-synthesis mismatches."
+options = [
+  { text = "Blocking = in always_comb" },
+  { text = "Nonblocking <= in always_ff", correct = true },
+  { text = "Blocking = in always_ff" },
+  { text = "Continuous assign for the register output" },
+]
+
+[[lessons]]
+title = "Registers, counters & shift registers"
+type = "text"
+duration = "12 min"
+body = "02-registers-counters-shift-registers.md"
+
+[[lessons]]
+title = "Quiz: Registers, counters & shift registers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a binary counter, how often does each bit toggle relative to the bit below it?"
+explanation = "In binary counting each bit toggles half as often as the one below it, with bit0 the fastest LSB."
+options = [
+  { text = "Twice as often" },
+  { text = "Half as often", correct = true },
+  { text = "At exactly the same rate" },
+  { text = "Only on reset" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a shift register do each clock cycle?"
+explanation = "A shift register moves bits along one position per clock, which is the heart of serial links like UART and SPI, delay lines, and LFSRs."
+options = [
+  { text = "Increments its value by one" },
+  { text = "Moves bits along one position", correct = true },
+  { text = "Holds every bit unchanged forever" },
+  { text = "Resolves a metastable state" },
+]
+
+[[lessons.quiz]]
+prompt = "Why prefer a synchronous counter over a ripple counter?"
+explanation = "A synchronous counter has all flip-flops on one clock edge; a ripple counter clocks each FF from the next and accumulates delay and glitches."
+options = [
+  { text = "Ripple counters are easier to verify with CocoTB" },
+  { text = "Ripple counters accumulate delay and cause glitches", correct = true },
+  { text = "Synchronous counters need no clock" },
+  { text = "Synchronous counters clock each FF from the previous one" },
+]
+
+[[lessons]]
+title = "Finite State Machines"
+type = "text"
+duration = "13 min"
+body = "04-finite-state-machines.md"
+
+[[lessons]]
+title = "Quiz: Finite State Machines"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a Moore machine, the outputs depend on what?"
+explanation = "Moore outputs depend only on the current state, making them glitch-free but one clock late; Mealy outputs depend on state and inputs."
+options = [
+  { text = "State and inputs together" },
+  { text = "Only the current state", correct = true },
+  { text = "Only the clock frequency" },
+  { text = "The setup and hold times" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the three blocks of the standard three-block FSM idiom?"
+explanation = "The three-block FSM is a clocked state register, combinational next-state logic, and output logic."
+options = [
+  { text = "Clock generator, synchronizer, and reset" },
+  { text = "State register, next-state logic, and output logic", correct = true },
+  { text = "Setup, hold, and clock-to-Q" },
+  { text = "Counter, shift register, and decoder" },
+]
+
+[[lessons.quiz]]
+prompt = "Why encode FSM states with an enum or enumerated type rather than raw numbers?"
+explanation = "Using an enum lets the synthesizer choose an efficient encoding like binary or one-hot, and waveforms display readable state names."
+options = [
+  { text = "It forces a Mealy implementation" },
+  { text = "The synthesizer picks an efficient encoding and waveforms show readable names", correct = true },
+  { text = "It removes the need for a state register" },
+  { text = "It guarantees glitch-free Mealy outputs" },
+]
+
+[[lessons]]
+title = "Timing, setup/hold & metastability"
+type = "text"
+duration = "12 min"
+body = "06-timing-setup-hold-metastability.md"
+
+[[lessons]]
+title = "Quiz: Timing, setup/hold & metastability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does setup time require?"
+explanation = "Setup time requires data stable before the edge; hold time requires it stable after the edge; clock-to-Q is the delay from edge to output."
+options = [
+  { text = "Data stable after the clock edge" },
+  { text = "Data stable before the clock edge", correct = true },
+  { text = "The delay from edge to output changing" },
+  { text = "Two flip-flops in series" },
+]
+
+[[lessons.quiz]]
+prompt = "Which expression gives the minimum clock period between two registers?"
+explanation = "The maximum clock frequency comes from the longest register-to-register path: Tclk >= tcq + tlogic + tsu."
+options = [
+  { text = "Tclk >= tcq only" },
+  { text = "Tclk >= tcq + tlogic + tsu", correct = true },
+  { text = "Tclk >= tsu + th" },
+  { text = "Tclk >= tlogic - tcq" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the standard fix for a single async signal crossing into a clock domain?"
+explanation = "A two-flop synchronizer puts two flip-flops in series on the destination clock so a metastable first stage resolves before the second samples it."
+options = [
+  { text = "A ripple counter on the source clock" },
+  { text = "A two-flop synchronizer on the destination clock", correct = true },
+  { text = "Removing the reset signal" },
+  { text = "Using blocking assignments in always_comb" },
+]
+
+[[lessons]]
+title = "CocoTB for sequential logic"
+type = "text"
+duration = "12 min"
+body = "08-cocotb-for-sequential-logic.md"
+
+[[lessons]]
+title = "Quiz: CocoTB for sequential logic"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do you start a free-running 10 ns clock in CocoTB?"
+explanation = "cocotb.start_soon with Clock(dut.clk, 10, units=ns).start() runs a free-running clock as a background coroutine."
+options = [
+  { text = "await RisingEdge(dut.clk) in a loop" },
+  { text = "cocotb.start_soon(Clock(dut.clk, 10, units=ns).start())", correct = true },
+  { text = "dut.clk.value = 1 once at the start" },
+  { text = "Timer(10, units=ns) returned from the test" },
+]
+
+[[lessons.quiz]]
+prompt = "What does await RisingEdge(dut.clk) do in a CocoTB test?"
+explanation = "await RisingEdge(dut.clk) suspends the test until the next rising edge, the natural unit of time for synchronous logic."
+options = [
+  { text = "Starts the clock coroutine" },
+  { text = "Suspends the test until the next rising edge", correct = true },
+  { text = "Resets the DUT synchronously" },
+  { text = "Computes the reference model value" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of the expected variable in the counter test?"
+explanation = "The expected variable is a Python reference model; the DUT-vs-model comparison every cycle is the backbone of real verification."
+options = [
+  { text = "It drives the clock signal" },
+  { text = "It is a Python reference model compared against the DUT each cycle", correct = true },
+  { text = "It sets the setup and hold times" },
+  { text = "It selects between Moore and Mealy outputs" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which block and assignment style is correct for a register in SystemVerilog?"
+explanation = "Registers use always_ff with nonblocking <=; blocking = belongs only in always_comb."
+options = [
+  { text = "always_comb with nonblocking <=" },
+  { text = "always_ff with nonblocking <=", correct = true },
+  { text = "always_ff with blocking =" },
+  { text = "continuous assign with blocking =" },
+]
+
+[[lessons.quiz]]
+prompt = "In the VHDL D flip-flop, which construct captures data on the clock edge?"
+explanation = "In VHDL the clocked process uses elsif rising_edge(clk) then q <= d to capture on the rising edge."
+options = [
+  { text = "a continuous concurrent assignment" },
+  { text = "elsif rising_edge(clk) inside a process", correct = true },
+  { text = "an always_ff block" },
+  { text = "a case statement with no clock" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about Moore versus Mealy machines is correct?"
+explanation = "Moore outputs depend only on the current state, so they are glitch-free but one clock late; Mealy outputs depend on state and inputs for faster reaction."
+options = [
+  { text = "Mealy outputs depend only on the current state" },
+  { text = "Moore outputs depend only on the current state and are glitch-free but one clock late", correct = true },
+  { text = "Moore outputs react faster than Mealy outputs" },
+  { text = "Mealy machines never need a state register" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a synchronizer needed when a signal crosses clock domains?"
+explanation = "A cross-domain edge can violate setup/hold and push the flip-flop metastable; a two-flop synchronizer lets it resolve before resampling."
+options = [
+  { text = "To increase the clock-to-Q delay on purpose" },
+  { text = "Because a setup/hold violation can drive the flip-flop metastable", correct = true },
+  { text = "To convert a Moore FSM into a Mealy FSM" },
+  { text = "To make a ripple counter synchronous" },
+]
+
+[[lessons.quiz]]
+prompt = "Which CocoTB pattern is the backbone of verifying a clocked design?"
+explanation = "Driving a clock, awaiting RisingEdge, and comparing the DUT to a Python reference model each cycle is the core DUT-vs-model verification pattern."
+options = [
+  { text = "Reading outputs continuously without any clock" },
+  { text = "Comparing the DUT against a Python reference model every cycle", correct = true },
+  { text = "Using blocking assignments inside the testbench" },
+  { text = "Replacing RisingEdge with a single Timer call" },
+]

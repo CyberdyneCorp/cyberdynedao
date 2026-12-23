@@ -1,0 +1,467 @@
+title = "3D Geospatial Visualization"
+description = "Rendering the planet in 3D - digital globes with Cesium, streaming massive scenes with 3D Tiles and glTF, terrain and the graphics pipeline behind interactive geospatial worlds. Every lesson pairs a direct explanation with a real code or data example (CesiumJS, glTF, 3D Tiles JSON, ECEF math) and a diagram."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the core motivation for 3D geospatial visualization over a flat map?"
+explanation = "Every 2D projection distorts area, angle or distance; a globe renders the planet as it is and adds real elevation and structure."
+options = [
+  { text = "3D maps are always faster to render" },
+  { text = "The Earth is a curved 3D body, so a globe avoids the distortion every flat projection forces and can show terrain, buildings and depth directly", correct = true },
+  { text = "Flat maps cannot store color" },
+  { text = "3D removes the need for coordinates" },
+]
+
+[[lessons.quiz]]
+prompt = "How is this course structured?"
+explanation = "Small and concrete: explain, show a real example, draw it, then check understanding with a quiz."
+options = [
+  { text = "Pure theory with no examples" },
+  { text = "Each lesson gives a direct explanation, one concrete code or data example, and a diagram, followed by a short quiz", correct = true },
+  { text = "Only a single final exam" },
+  { text = "Video lectures with no text" },
+]
+
+[[lessons]]
+title = "From 2D maps to 3D globes"
+type = "text"
+duration = "9 min"
+body = "02-from-2d-maps-to-3d-globes.md"
+
+[[lessons]]
+title = "Quiz: From 2D maps to 3D globes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does Greenland look far too big on a standard Web Mercator (EPSG:3857) map?"
+explanation = "Every flat projection distorts something; Mercator preserves angles but grossly exaggerates high-latitude area."
+options = [
+  { text = "Its imagery is a higher resolution" },
+  { text = "Web Mercator inflates area increasingly toward the poles - a distortion inherent to flattening a curved Earth", correct = true },
+  { text = "Greenland really is that large" },
+  { text = "The map uses the wrong colors" },
+]
+
+[[lessons.quiz]]
+prompt = "What new hard problem does a 3D globe introduce that a flat tile map largely avoids?"
+explanation = "A globe swaps projection distortion for the challenge of streaming and level-of-detail management."
+options = [
+  { text = "Storing color values" },
+  { text = "You cannot load the whole planet at full resolution, so detail must stream based on where the camera looks (level of detail)", correct = true },
+  { text = "Choosing a font" },
+  { text = "Supporting mouse clicks" },
+]
+
+[[lessons.quiz]]
+prompt = "Internally, how does a virtual globe typically represent positions on the Earth?"
+explanation = "Geographic lon/lat/height for authoring, ECEF Cartesian metres for the actual 3D math."
+options = [
+  { text = "Only as pixel coordinates on the screen" },
+  { text = "As geographic longitude, latitude and height, and as 3D Cartesian metres from the Earth's centre", correct = true },
+  { text = "As street addresses" },
+  { text = "As Web Mercator tiles only" },
+]
+
+[[lessons]]
+title = "The Cesium digital globe"
+type = "text"
+duration = "10 min"
+body = "04-the-cesium-digital-globe.md"
+
+[[lessons]]
+title = "Quiz: The Cesium digital globe"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is CesiumJS?"
+explanation = "Cesium draws a virtual Earth in the browser and authored the 3D Tiles standard for streaming 3D geospatial content."
+options = [
+  { text = "A raster image editor" },
+  { text = "An open-source WebGL engine that renders a streaming WGS84 digital globe and natively reads geospatial 3D formats like glTF and 3D Tiles", correct = true },
+  { text = "A relational database" },
+  { text = "A projection library only for 2D maps" },
+]
+
+[[lessons.quiz]]
+prompt = "In CesiumJS, how do you specify where to place a point on the globe?"
+explanation = "You author in geographic coordinates (e.g. Cartesian3.fromDegrees(lon, lat, height)); the engine handles the conversion."
+options = [
+  { text = "In screen pixel coordinates" },
+  { text = "In real longitude, latitude and height - Cesium converts to its internal 3D frame for you", correct = true },
+  { text = "By naming a country" },
+  { text = "Only by clicking with the mouse" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is terrain and imagery loaded 'progressively' in Cesium?"
+explanation = "Streaming by view is how a globe shows global context and local detail without loading everything."
+options = [
+  { text = "To make the code shorter" },
+  { text = "The whole planet cannot fit in memory, so data streams at the resolution the current camera view needs", correct = true },
+  { text = "Because WebGL forbids preloading" },
+  { text = "To avoid using coordinates" },
+]
+
+[[lessons]]
+title = "Terrain and imagery in 3D"
+type = "text"
+duration = "10 min"
+body = "06-terrain-and-imagery-in-3d.md"
+
+[[lessons]]
+title = "Quiz: Terrain and imagery in 3D"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between terrain and imagery on a globe?"
+explanation = "Shape vs skin: they are decoupled, so any imagery can drape over any terrain."
+options = [
+  { text = "They are two names for the same layer" },
+  { text = "Terrain is the elevation shape of the ground (a DEM); imagery is the picture draped over that shape", correct = true },
+  { text = "Terrain is the color, imagery is the height" },
+  { text = "Imagery only works in 2D" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can you drape different imagery over the same terrain?"
+explanation = "Decoupling shape from appearance lets you swap basemaps or satellite imagery over one elevation surface - both are tiled pyramids, so the texture is sampled onto the terrain mesh."
+options = [
+  { text = "Because imagery includes elevation" },
+  { text = "Terrain (the elevation mesh) and imagery (the texture) are separate layers indexed by the same tile pyramid", correct = true },
+  { text = "Because terrain is always flat" },
+  { text = "They cannot be combined at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must terrain heights reference a stated datum (ellipsoid or geoid)?"
+explanation = "An elevation is a height above something - get the reference wrong and everything sits at the wrong altitude."
+options = [
+  { text = "To make the file smaller" },
+  { text = "A height is only meaningful relative to a reference surface; mixing datums misplaces features vertically", correct = true },
+  { text = "Datums are only needed for imagery" },
+  { text = "Heights never need a reference" },
+]
+
+[[lessons]]
+title = "The glTF 3D model format"
+type = "text"
+duration = "10 min"
+body = "08-the-gltf-3d-model-format.md"
+
+[[lessons]]
+title = "Quiz: The glTF 3D model format"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is glTF nicknamed the 'JPEG of 3D'?"
+explanation = "Like JPEG for images, glTF is the interchange-and-delivery standard for 3D models across engines."
+options = [
+  { text = "It can only store photographs" },
+  { text = "It is a compact, runtime-ready 3D format that engines and GPUs load directly, without heavy conversion", correct = true },
+  { text = "It is limited to 2D images" },
+  { text = "It is an Adobe product" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a glTF file describe?"
+explanation = "Nodes with transforms point at meshes and materials; the heavy geometry lives in compact binary buffers."
+options = [
+  { text = "Only a flat texture" },
+  { text = "A scene graph of nodes referencing meshes (geometry), PBR materials, textures, and optional animations, with geometry in binary buffers", correct = true },
+  { text = "A database schema" },
+  { text = "A map projection definition" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the practical advantage of a .glb file over a .gltf plus separate files for the web?"
+explanation = ".glb packages everything together, which is why it is preferred for delivery."
+options = [
+  { text = "It supports more colors" },
+  { text = "It bundles the JSON, binary buffers and textures into one self-contained file - a single request with no missing assets", correct = true },
+  { text = "It is always uncompressed" },
+  { text = "It cannot be read by browsers" },
+]
+
+[[lessons]]
+title = "3D Tiles for massive datasets"
+type = "text"
+duration = "10 min"
+body = "10-3d-tiles-for-massive-datasets.md"
+
+[[lessons]]
+title = "Quiz: 3D Tiles for massive datasets"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What problem does 3D Tiles solve?"
+explanation = "It is the OGC standard, created by Cesium, for efficient streaming of huge 3D geospatial content."
+options = [
+  { text = "Editing 2D vector polygons" },
+  { text = "Streaming massive, heterogeneous 3D datasets (cities, photogrammetry, point clouds) that are far too large to load all at once", correct = true },
+  { text = "Compressing JPEG images" },
+  { text = "Storing tabular attributes only" },
+]
+
+[[lessons.quiz]]
+prompt = "In 3D Tiles, what does a tile's 'geometric error' control?"
+explanation = "Geometric error (in metres) is the level-of-detail decision that drives when to descend the tree - larger camera distance tolerates more error, getting closer forces finer tiles."
+options = [
+  { text = "The file's color depth" },
+  { text = "How wrong the tile looks if rendering stops there - when it exceeds a threshold, the engine loads finer child tiles", correct = true },
+  { text = "The map projection used" },
+  { text = "The network port number" },
+]
+
+[[lessons.quiz]]
+prompt = "What sits at the leaves (the actual content) of a 3D Tiles tileset?"
+explanation = "The tileset.json is the spatial tree; the content it points to is glTF or point data."
+options = [
+  { text = "Only plain text" },
+  { text = "glTF geometry or point-cloud data - which is why learning glTF explains what 3D Tiles streams", correct = true },
+  { text = "SQL tables" },
+  { text = "PDF documents" },
+]
+
+[[lessons]]
+title = "The real-time graphics pipeline (GPU, shaders)"
+type = "text"
+duration = "10 min"
+body = "12-the-real-time-graphics-pipeline-gpu-shaders.md"
+
+[[lessons]]
+title = "Quiz: The real-time graphics pipeline (GPU, shaders)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the vertex shader stage do?"
+explanation = "The vertex shader is where global 3D coordinates become on-screen positions via the MVP matrix chain."
+options = [
+  { text = "Picks the file format to load" },
+  { text = "Runs once per vertex, transforming each 3D position through model-view-projection matrices toward screen space", correct = true },
+  { text = "Compresses textures on disk" },
+  { text = "Writes logs to the console" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the job of the depth (z) buffer?"
+explanation = "Depth testing resolves visibility per pixel; at planetary scale, engines use logarithmic depth to avoid z-fighting."
+options = [
+  { text = "To store the file name" },
+  { text = "To keep the nearest surface at each pixel so farther objects are correctly hidden behind nearer ones", correct = true },
+  { text = "To increase the frame rate directly" },
+  { text = "To hold the imagery tiles" },
+]
+
+[[lessons.quiz]]
+prompt = "How does level of detail (loading fewer tiles far away) help the GPU pipeline?"
+explanation = "Fewer vertices ease the vertex stage and less overdraw eases the fragment stage - LOD feeds the pipeline only what the view needs."
+options = [
+  { text = "It changes the map projection" },
+  { text = "It reduces the vertices and fragments the pipeline must process for distant geometry, protecting performance", correct = true },
+  { text = "It disables the fragment shader" },
+  { text = "It removes the need for a camera" },
+]
+
+[[lessons]]
+title = "Camera, coordinates and the virtual globe (ECEF)"
+type = "text"
+duration = "10 min"
+body = "14-camera-coordinates-and-the-virtual-globe-ecef.md"
+
+[[lessons]]
+title = "Quiz: Camera, coordinates and the virtual globe (ECEF)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the ECEF (Earth-Centered, Earth-Fixed) coordinate system?"
+explanation = "ECEF (EPSG:4978) is the geocentric frame the globe does its 3D math in; fixed ground points keep constant coordinates."
+options = [
+  { text = "A 2D pixel grid on the screen" },
+  { text = "A 3D Cartesian frame in metres with its origin at the Earth's centre and axes that rotate with the Earth", correct = true },
+  { text = "A color space for imagery" },
+  { text = "A file compression scheme" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is 'up' different at every location on a virtual globe?"
+explanation = "On a globe, local up is radial; placing things upright needs the ENU frame at that point."
+options = [
+  { text = "Because imagery tiles rotate" },
+  { text = "Up points away from the Earth's centre, so its direction changes with position - upright models use a local east-north-up frame", correct = true },
+  { text = "Because the camera has no orientation" },
+  { text = "Up is always the global Z axis everywhere" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do globe engines subtract a local origin before sending geometry to the GPU?"
+explanation = "Relative-to-eye (or relative-to-center) positioning preserves precision for the GPU's 32-bit floats."
+options = [
+  { text = "To change the map projection" },
+  { text = "ECEF values are millions of metres, and 32-bit floats lose precision at that scale, causing jitter", correct = true },
+  { text = "To hide the coordinates from users" },
+  { text = "Because the GPU cannot do addition" },
+]
+
+[[lessons]]
+title = "Building a 3D geospatial scene"
+type = "text"
+duration = "9 min"
+body = "16-building-a-3d-geospatial-scene.md"
+
+[[lessons]]
+title = "Quiz: Building a 3D geospatial scene"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In a layered 3D geospatial scene, what is the correct base that everything else builds on?"
+explanation = "Start with the globe, add terrain and imagery, then stream 3D Tiles and place models, then frame with the camera."
+options = [
+  { text = "The glTF models" },
+  { text = "The WGS84 digital globe, onto which terrain, imagery, 3D Tiles and models are then added", correct = true },
+  { text = "The camera flight path" },
+  { text = "The fragment shader" },
+]
+
+[[lessons.quiz]]
+prompt = "When you place a single glTF model in the scene, why use a local east-north-up (ENU) orientation?"
+explanation = "Up is radial and location-dependent; the ENU frame at the model's ECEF position makes it stand correctly."
+options = [
+  { text = "To compress the model" },
+  { text = "So the model stands upright relative to the ground at that location, since 'up' is local on a globe", correct = true },
+  { text = "To change its color" },
+  { text = "To skip the GPU" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement best captures how the pieces fit together?"
+explanation = "The scene ties every lesson together: authoring, coordinates, streaming standards, and the rendering pipeline."
+options = [
+  { text = "Each format works in complete isolation" },
+  { text = "Geographic coordinates convert to ECEF; terrain and imagery stream as tiles; 3D Tiles descend by geometric error to glTF leaves; the GPU pipeline renders each frame", correct = true },
+  { text = "Only 2D tiles are ever used" },
+  { text = "The GPU is not involved in a globe" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What is the fundamental advantage of a 3D globe over a flat projected map?"
+explanation = "A globe keeps the geometry honest and can show elevation and planetary-scale context."
+options = [
+  { text = "It uses fewer colors" },
+  { text = "It renders the Earth as a curved body, avoiding the area/angle/distance distortion every flat projection forces and adding real terrain and 3D structure", correct = true },
+  { text = "It never needs to stream data" },
+  { text = "It removes the need for coordinates" },
+]
+
+[[lessons.quiz]]
+prompt = "What is CesiumJS's role in 3D geospatial visualization?"
+explanation = "Cesium is the platform on which terrain, imagery, glTF and 3D Tiles come together, and it authored the 3D Tiles standard."
+options = [
+  { text = "A 2D charting library" },
+  { text = "An open WebGL engine that renders a streaming WGS84 globe and natively reads glTF and 3D Tiles", correct = true },
+  { text = "A spreadsheet tool" },
+  { text = "A raster DEM file format" },
+]
+
+[[lessons.quiz]]
+prompt = "How do terrain and imagery differ on a globe?"
+explanation = "Shape vs skin; both stream as tile pyramids chosen by camera distance."
+options = [
+  { text = "They are the same layer" },
+  { text = "Terrain is the elevation shape (a DEM); imagery is the picture draped over that shape - decoupled layers", correct = true },
+  { text = "Terrain is 2D, imagery is 3D" },
+  { text = "Imagery stores heights" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is glTF called the 'JPEG of 3D'?"
+explanation = "glTF is the interchange-and-delivery standard for 3D models, and it is the leaf content of 3D Tiles."
+options = [
+  { text = "It only stores photos" },
+  { text = "It is a compact, runtime-ready 3D model format that GPUs and engines load directly, without heavy conversion", correct = true },
+  { text = "It is limited to 2D" },
+  { text = "It cannot store geometry" },
+]
+
+[[lessons.quiz]]
+prompt = "In 3D Tiles, what drives the decision to load finer child tiles?"
+explanation = "Geometric error is the level-of-detail signal; only visible, detail-warranting tiles load."
+options = [
+  { text = "The file name" },
+  { text = "A tile's geometric error exceeding a threshold for the current camera distance - so the engine descends the bounding-volume tree", correct = true },
+  { text = "The imagery color" },
+  { text = "The time of day" },
+]
+
+[[lessons.quiz]]
+prompt = "What sits at the leaves of a 3D Tiles tileset?"
+explanation = "The tileset.json is the spatial tree; its content is glTF or point data."
+options = [
+  { text = "SQL tables" },
+  { text = "glTF geometry or point-cloud data - which is why glTF and 3D Tiles are complementary standards", correct = true },
+  { text = "Plain CSV files" },
+  { text = "2D map tiles only" },
+]
+
+[[lessons.quiz]]
+prompt = "In the GPU graphics pipeline, what does the vertex shader do?"
+explanation = "Per-pixel color and texture sampling happen in the fragment shader; the vertex shader handles the coordinate transform."
+options = [
+  { text = "Samples imagery textures per pixel" },
+  { text = "Transforms each vertex through model-view-projection matrices toward screen space, once per vertex", correct = true },
+  { text = "Writes the final pixel color" },
+  { text = "Compresses the geometry on disk" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the ECEF coordinate system used for on a virtual globe?"
+explanation = "You author in lon/lat/height; the engine converts to ECEF (EPSG:4978) for the actual 3D geometry and camera."
+options = [
+  { text = "Screen pixel positions" },
+  { text = "A 3D Cartesian frame in metres, centred on the Earth, in which the globe does its math and the camera is positioned", correct = true },
+  { text = "A color palette" },
+  { text = "A 2D tile index" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is 'up' location-dependent on a globe, and why does it matter for placing models?"
+explanation = "Local ENU derived from a point's ECEF position is what makes a placed model stand upright on the curved surface."
+options = [
+  { text = "Up is a fixed global axis, so it never matters" },
+  { text = "Up points away from the Earth's centre and changes with position, so upright models must use a local east-north-up frame at their location", correct = true },
+  { text = "Up depends on the imagery provider" },
+  { text = "Models never need orientation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement best summarizes how a full 3D geospatial scene fits together?"
+explanation = "The scene is the whole course in one place: authoring, coordinates, streaming standards, and the rendering pipeline."
+options = [
+  { text = "Each standard works in isolation with no shared frame" },
+  { text = "A WGS84 globe carries streamed terrain and imagery, 3D Tiles descend by geometric error to glTF leaves, models sit at ECEF positions, and the GPU pipeline renders each frame", correct = true },
+  { text = "Only flat 2D tiles are involved" },
+  { text = "The GPU plays no part in rendering the globe" },
+]

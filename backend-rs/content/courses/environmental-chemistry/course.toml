@@ -1,0 +1,477 @@
+title = "Environmental Chemistry"
+description = "The chemistry of the environment - aquatic, atmospheric and soil chemistry and the fate and transport of contaminants, including emerging pollutants. Every lesson pairs a direct explanation with a mermaid diagram and a worked formula (carbonate equilibria, Streeter-Phelps, partition coefficients, Gaussian plumes) grounded in real standards from WHO, US EPA, CONAMA and ISO."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is this course organised?"
+explanation = "Water, air, and soil chemistry, tied together by how pollutants move and transform between phases."
+options = [
+  { text = "Around programming languages" },
+  { text = "Around the three environmental compartments (water, air, soil) plus the fate and transport of contaminants between them", correct = true },
+  { text = "Only around laboratory glassware technique" },
+  { text = "Around a single pollutant" },
+]
+
+[[lessons.quiz]]
+prompt = "What does each content lesson include?"
+explanation = "Explanation + diagram + a concrete formula or calculation, then a short checkpoint quiz."
+options = [
+  { text = "Only a block of prose" },
+  { text = "A direct explanation, a mermaid diagram, and a worked formula or calculation grounded in real practice", correct = true },
+  { text = "A video and nothing else" },
+  { text = "Only a quiz" },
+]
+
+[[lessons]]
+title = "Aquatic chemistry and the carbonate system"
+type = "text"
+duration = "11 min"
+body = "02-aquatic-chemistry-and-the-carbonate-system.md"
+
+[[lessons]]
+title = "Quiz: Aquatic chemistry and the carbonate system"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the typical natural-water range of pH 6.5 to 8.5, which carbonate species dominates?"
+explanation = "With pKa1 = 6.35 and pKa2 = 10.33, bicarbonate dominates between them; CO2 below 6.35, carbonate above 10.33."
+options = [
+  { text = "Dissolved CO2" },
+  { text = "Bicarbonate HCO3-", correct = true },
+  { text = "Carbonate CO3^2-" },
+  { text = "Hydroxide OH-" },
+]
+
+[[lessons.quiz]]
+prompt = "What does alkalinity measure?"
+explanation = "Alkalinity is acid-neutralising capacity, in most waters supplied by bicarbonate and carbonate."
+options = [
+  { text = "How basic the water smells" },
+  { text = "The water's acid-neutralising capacity - how much strong acid it can absorb before the pH drops sharply", correct = true },
+  { text = "The total dissolved oxygen" },
+  { text = "The temperature of the water" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a river with high alkalinity resist pH change when acid is added?"
+explanation = "The coupled equilibria consume added acid or base, so pH moves only slightly - that is buffering."
+options = [
+  { text = "The acid evaporates" },
+  { text = "Bicarbonate converts the added acid to CO2 (and base to carbonate), soaking up the change - the buffering action", correct = true },
+  { text = "Water cannot change pH" },
+  { text = "The acid freezes" },
+]
+
+[[lessons]]
+title = "Dissolved oxygen and redox reactions"
+type = "text"
+duration = "11 min"
+body = "04-dissolved-oxygen-and-redox-reactions.md"
+
+[[lessons]]
+title = "Quiz: Dissolved oxygen and redox reactions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Streeter-Phelps model describe?"
+explanation = "It models the DO deficit D from competing rates kd (deoxygenation) and kr (reaeration) - the oxygen sag."
+options = [
+  { text = "The colour of a river" },
+  { text = "The dissolved-oxygen sag downstream of an organic load, as a balance between deoxygenation and reaeration", correct = true },
+  { text = "The speed of a river's current only" },
+  { text = "The concentration of dissolved metals" },
+]
+
+[[lessons.quiz]]
+prompt = "As oxygen is exhausted, in what order do microbes use electron acceptors?"
+explanation = "The redox ladder: the most energy-yielding acceptor (oxygen) goes first, methanogenesis last."
+options = [
+  { text = "Randomly, with no pattern" },
+  { text = "In a fixed thermodynamic order - oxygen, then nitrate, manganese, iron, sulfate, and finally methanogenesis", correct = true },
+  { text = "Sulfate first, then oxygen" },
+  { text = "Only oxygen is ever used" },
+]
+
+[[lessons.quiz]]
+prompt = "What do BOD and COD both measure?"
+explanation = "Both quantify oxidisable load; COD is typically higher because it oxidises material microbes will not. COD is at least BOD for the same sample, since chemical oxidation reaches compounds biology cannot."
+options = [
+  { text = "The salt content of water" },
+  { text = "The oxygen demand of the water - BOD what microbes consume, COD by stronger chemical oxidation", correct = true },
+  { text = "The pH of the water" },
+  { text = "The turbidity only" },
+]
+
+[[lessons]]
+title = "Chemical equilibria and solubility"
+type = "text"
+duration = "11 min"
+body = "06-chemical-equilibria-and-solubility.md"
+
+[[lessons]]
+title = "Quiz: Chemical equilibria and solubility"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the solubility product Ksp represent?"
+explanation = "Ksp is the equilibrium ion activity product at saturation; compare it to the actual IAP to judge saturation."
+options = [
+  { text = "The speed at which a solid dissolves" },
+  { text = "The equilibrium constant for a solid dissolving into its ions - the product of ion concentrations at saturation", correct = true },
+  { text = "The pH of the solution" },
+  { text = "The temperature of dissolution" },
+]
+
+[[lessons.quiz]]
+prompt = "A water has a saturation index of +1.2 for calcite. What happens?"
+explanation = "SI > 0 means the ion activity product exceeds Ksp: supersaturated, the solid precipitates."
+options = [
+  { text = "The calcite dissolves" },
+  { text = "The water is supersaturated, so CaCO3 tends to precipitate (scaling)", correct = true },
+  { text = "Nothing - the water is exactly at equilibrium" },
+  { text = "The pH drops to zero" },
+]
+
+[[lessons.quiz]]
+prompt = "How can complexation keep a metal dissolved above its simple Ksp?"
+explanation = "Ligands (chloride, natural organic matter) tie up the free metal ion, so the solubility limit on the free ion is not reached."
+options = [
+  { text = "It heats the water" },
+  { text = "Ligands bind the metal into soluble complexes, lowering the free-ion concentration so the solid does not form", correct = true },
+  { text = "It raises the temperature only" },
+  { text = "It has no effect on solubility" },
+]
+
+[[lessons]]
+title = "Sorption and partitioning between phases"
+type = "text"
+duration = "11 min"
+body = "08-sorption-and-partitioning-between-phases.md"
+
+[[lessons]]
+title = "Quiz: Sorption and partitioning between phases"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a high octanol-water partition coefficient (log Kow) tell you about a chemical?"
+explanation = "High Kow means hydrophobic: strong sorption to organic carbon and bioaccumulation up the food chain."
+options = [
+  { text = "It is highly water-soluble and washes away quickly" },
+  { text = "It is hydrophobic - it prefers organic matter, sorbs to soils and bioaccumulates in fat", correct = true },
+  { text = "It evaporates instantly" },
+  { text = "It cannot exist in soil" },
+]
+
+[[lessons.quiz]]
+prompt = "A contaminant has a retardation factor R = 5. What does that mean?"
+explanation = "R = 1 + (rho_b/theta)*Kd; R = 5 means sorption slows the plume fivefold relative to water flow."
+options = [
+  { text = "It degrades five times faster" },
+  { text = "Its contaminant front travels about five times slower than the groundwater, because of sorption", correct = true },
+  { text = "It is five times more toxic" },
+  { text = "It has five times the solubility" },
+]
+
+[[lessons.quiz]]
+prompt = "Which partition coefficient governs whether a chemical volatilises from water to air?"
+explanation = "Henry's law constant is the air-over-water ratio; a high KH means the chemical readily escapes to the atmosphere."
+options = [
+  { text = "The Henry's law constant KH", correct = true },
+  { text = "The solubility product Ksp" },
+  { text = "The organic-carbon coefficient Koc" },
+  { text = "The alkalinity" },
+]
+
+[[lessons]]
+title = "Atmospheric chemistry - photochemistry, ozone, acid rain"
+type = "text"
+duration = "11 min"
+body = "10-atmospheric-chemistry-photochemistry-ozone-acid-rain.md"
+
+[[lessons]]
+title = "Quiz: Atmospheric chemistry - photochemistry, ozone, acid rain"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is stratospheric ozone 'good' but ground-level ozone 'bad'?"
+explanation = "Same molecule, different place: a protective UV shield in the stratosphere, a harmful pollutant near the surface."
+options = [
+  { text = "They are different molecules" },
+  { text = "High up it shields us from harmful UV; at ground level it is a toxic component of photochemical smog", correct = true },
+  { text = "Ground-level ozone blocks UV better" },
+  { text = "Stratospheric ozone causes smog" },
+]
+
+[[lessons.quiz]]
+prompt = "How can one CFC-derived chlorine atom destroy thousands of ozone molecules?"
+explanation = "Cl reacts with O3 to ClO, then ClO reacts to regenerate Cl - a catalytic loop, which is why the Montreal Protocol banned CFCs."
+options = [
+  { text = "It is consumed after one reaction" },
+  { text = "Chlorine acts catalytically - it is regenerated in the cycle, so a single atom destroys ozone repeatedly", correct = true },
+  { text = "It splits into thousands of atoms" },
+  { text = "It does not actually destroy ozone" },
+]
+
+[[lessons.quiz]]
+prompt = "What causes acid rain?"
+explanation = "Clean rain is about pH 5.6 from CO2; acid rain drops far lower as SO2 and NOx form strong acids."
+options = [
+  { text = "Dissolved carbon dioxide alone" },
+  { text = "SO2 and NOx from fossil-fuel combustion oxidising and dissolving into sulfuric and nitric acids", correct = true },
+  { text = "Ozone falling from the stratosphere" },
+  { text = "Natural rain is already pH 4" },
+]
+
+[[lessons]]
+title = "Soil and sediment chemistry"
+type = "text"
+duration = "11 min"
+body = "12-soil-and-sediment-chemistry.md"
+
+[[lessons]]
+title = "Quiz: Soil and sediment chemistry"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does cation exchange capacity (CEC) describe?"
+explanation = "CEC is the charge of exchangeable cations per kg; it governs fertility and metal retention."
+options = [
+  { text = "The water-holding capacity of soil" },
+  { text = "The amount of exchangeable cations the soil's negatively charged surfaces can hold", correct = true },
+  { text = "The soil temperature" },
+  { text = "The soil's colour" },
+]
+
+[[lessons.quiz]]
+prompt = "How does soil pH generally affect metal mobility?"
+explanation = "Raising pH precipitates metal hydroxides and increases sorption - why liming immobilises lead and cadmium."
+options = [
+  { text = "Metals are more mobile as pH rises" },
+  { text = "Most metal cations are more mobile in acidic soil and are locked down (precipitated or sorbed) as pH rises toward neutral", correct = true },
+  { text = "pH has no effect on metals" },
+  { text = "Metals only move at exactly pH 7" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can waterlogged, anoxic sediment suddenly release sorbed metals and arsenic?"
+explanation = "Under anoxia the Fe and Mn oxide hosts dissolve, releasing their sorbed load - the classic arsenic-in-groundwater mechanism."
+options = [
+  { text = "The water washes them out mechanically" },
+  { text = "Reductive dissolution of iron and manganese oxides frees the metals and arsenic that were sorbed to them", correct = true },
+  { text = "Anoxia raises the pH to 14" },
+  { text = "Metals evaporate under water" },
+]
+
+[[lessons]]
+title = "Fate and transport of contaminants"
+type = "text"
+duration = "12 min"
+body = "14-fate-and-transport-of-contaminants.md"
+
+[[lessons]]
+title = "Quiz: Fate and transport of contaminants"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between 'transport' and 'fate'?"
+explanation = "Transport moves the mass (advection, dispersion, sorption); fate transforms or removes it (degradation)."
+options = [
+  { text = "They mean the same thing" },
+  { text = "Transport is the physical movement of a contaminant; fate is its chemical and biological transformation", correct = true },
+  { text = "Transport is chemical, fate is physical" },
+  { text = "Fate only applies to air" },
+]
+
+[[lessons.quiz]]
+prompt = "In groundwater, what does Darcy's law give you?"
+explanation = "q = -K*dh/dx gives the Darcy flux; dividing by porosity gives the seepage velocity that advects the plume."
+options = [
+  { text = "The chemical decay rate" },
+  { text = "The flux and hence velocity of groundwater flow from hydraulic conductivity and the head gradient", correct = true },
+  { text = "The sorption coefficient" },
+  { text = "The atmospheric stability class" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Gaussian plume model, what lowers the ground-level concentration downwind of a stack?"
+explanation = "C is inversely related to wind speed u and falls with stack height H; stable inversions suppress vertical mixing and keep the plume near the ground, raising concentrations."
+options = [
+  { text = "Lower wind speed and a shorter stack" },
+  { text = "Higher wind speed and a taller effective stack height, which dilute and lift the plume", correct = true },
+  { text = "A temperature inversion" },
+  { text = "Increasing the emission rate Q" },
+]
+
+[[lessons]]
+title = "Emerging pollutants - PFAS, microplastics, pharmaceuticals"
+type = "text"
+duration = "12 min"
+body = "16-emerging-pollutants-pfas-microplastics-pharmaceuticals.md"
+
+[[lessons]]
+title = "Quiz: Emerging pollutants - PFAS, microplastics, pharmaceuticals"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why are PFAS called 'forever chemicals'?"
+explanation = "The C-F bond is exceptionally strong, so PFAS persist almost indefinitely - hence EPA limits of just 4 ppt."
+options = [
+  { text = "They are used forever in every product" },
+  { text = "The strong carbon-fluorine bond makes them resist hydrolysis, photolysis and biodegradation - they do not break down on human timescales", correct = true },
+  { text = "They glow permanently" },
+  { text = "They evaporate and never return" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do microplastics act as pollutant 'shuttles'?"
+explanation = "High-Kow contaminants concentrate on plastic surfaces, so microplastics transport and deliver them into food webs."
+options = [
+  { text = "They dissolve pollutants into gas" },
+  { text = "Their surfaces sorb hydrophobic (high-Kow) pollutants, carrying a concentrated load through the environment and into organisms", correct = true },
+  { text = "They neutralise all pollutants they touch" },
+  { text = "They only float and never sorb anything" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do pharmaceuticals reach rivers, and why does it matter at trace levels?"
+explanation = "They pass through treatment and are biologically active at trace concentrations - endocrine disruption and antimicrobial resistance."
+options = [
+  { text = "They are dumped directly and are harmless" },
+  { text = "Conventional sewage plants were not designed to remove them, and even at nanogram levels hormones disrupt wildlife and antibiotics drive resistance", correct = true },
+  { text = "They break down completely before any discharge" },
+  { text = "They only affect the colour of water" },
+]
+
+[[lessons.quiz]]
+prompt = "What treatment is generally needed to remove emerging pollutants like PFAS?"
+explanation = "Conventional coagulation and chlorination barely touch PFAS; advanced processes plus source control are required."
+options = [
+  { text = "Simple chlorination is enough" },
+  { text = "Advanced treatment such as activated carbon, ion exchange, reverse osmosis or advanced oxidation", correct = true },
+  { text = "Nothing - they remove themselves" },
+  { text = "Only physical screening" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "In the natural-water pH range of 6.5 to 8.5, which carbonate species dominates and what property does it give the water?"
+explanation = "Between pKa1 (6.35) and pKa2 (10.33), bicarbonate dominates and supplies the buffering and alkalinity."
+options = [
+  { text = "Carbonate, which makes water corrosive" },
+  { text = "Bicarbonate, which buffers the water and provides its alkalinity (acid-neutralising capacity)", correct = true },
+  { text = "Dissolved CO2, which has no effect on pH" },
+  { text = "Hydroxide, which lowers the pH" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Streeter-Phelps oxygen sag balance?"
+explanation = "kd (deoxygenation) draws DO down, kr (reaeration) restores it - the downstream sag and recovery."
+options = [
+  { text = "Evaporation against rainfall" },
+  { text = "Microbial deoxygenation of an organic load against reaeration from the atmosphere", correct = true },
+  { text = "Sorption against volatilisation" },
+  { text = "Advection against dispersion" },
+]
+
+[[lessons.quiz]]
+prompt = "As oxygen runs out, which electron acceptor do microbes use last?"
+explanation = "Order: oxygen, nitrate, manganese, iron, sulfate, then methanogenesis last - least energy-yielding."
+options = [
+  { text = "Nitrate" },
+  { text = "Sulfate" },
+  { text = "Carbon dioxide, producing methane (methanogenesis) - the lowest rung of the redox ladder", correct = true },
+  { text = "Iron" },
+]
+
+[[lessons.quiz]]
+prompt = "A water's saturation index for calcite is negative. What does that imply?"
+explanation = "SI = log10(IAP/Ksp); negative means IAP below Ksp - undersaturated, the solid dissolves."
+options = [
+  { text = "The water is supersaturated and will scale" },
+  { text = "The water is undersaturated, so calcite dissolves rather than precipitates", correct = true },
+  { text = "The water is exactly at equilibrium" },
+  { text = "The pH must be above 14" },
+]
+
+[[lessons.quiz]]
+prompt = "A high octanol-water partition coefficient (log Kow) predicts that a chemical will…"
+explanation = "High Kow means hydrophobic: strong sorption and bioaccumulation, e.g. DDT and PCBs."
+options = [
+  { text = "stay dissolved and flush away quickly" },
+  { text = "sorb to organic matter in soils and sediments and bioaccumulate in tissue", correct = true },
+  { text = "volatilise instantly to the air" },
+  { text = "precipitate as a mineral" },
+]
+
+[[lessons.quiz]]
+prompt = "Which single factor most controls metal mobility in soil?"
+explanation = "pH is the master variable; raising it precipitates metal hydroxides and boosts sorption, which is why liming works."
+options = [
+  { text = "Soil colour" },
+  { text = "pH - metals are mobile in acidic soil and are immobilised as pH rises toward neutral", correct = true },
+  { text = "Soil temperature" },
+  { text = "The time of day" },
+]
+
+[[lessons.quiz]]
+prompt = "Ground-level ozone (smog) forms when…"
+explanation = "Tropospheric ozone is a secondary pollutant from sunlit NOx and VOCs - unlike the protective stratospheric ozone layer."
+options = [
+  { text = "ozone falls from the stratosphere" },
+  { text = "sunlight drives reactions between NOx and volatile organic compounds near the surface", correct = true },
+  { text = "acid rain neutralises the air" },
+  { text = "CFCs are released at ground level" },
+]
+
+[[lessons.quiz]]
+prompt = "In groundwater transport, what does the retardation factor R quantify?"
+explanation = "R = 1 + (rho_b/theta)*Kd; sorption slows the reactive plume relative to the water velocity."
+options = [
+  { text = "How fast the contaminant degrades" },
+  { text = "How much slower the sorbing contaminant front moves compared to the groundwater itself", correct = true },
+  { text = "The emission rate from a stack" },
+  { text = "The half-life of decay" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are PFAS so difficult to remove from drinking water?"
+explanation = "PFAS resist degradation and pass through conventional processes; advanced treatment is required, at limits near 4 ppt."
+options = [
+  { text = "They are large and settle out on their own" },
+  { text = "The strong carbon-fluorine bond makes them persistent, and conventional treatment barely removes them - needing carbon, ion exchange or reverse osmosis", correct = true },
+  { text = "They break down under chlorination" },
+  { text = "They evaporate during aeration" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the common thread linking PFAS, microplastics and pharmaceuticals as emerging pollutants?"
+explanation = "All three persist, act at trace concentrations, and evade conventional treatment - the frontier of environmental chemistry."
+options = [
+  { text = "They are all metals" },
+  { text = "They are persistent, mobile and biologically active at trace levels, and slip through conventional treatment", correct = true },
+  { text = "They all evaporate harmlessly" },
+  { text = "They are removed by simple filtration" },
+]

@@ -1,0 +1,181 @@
+title = "SQL — Intermediate"
+description = "Combine and summarise data: joins across tables, GROUP BY aggregation, and subqueries, indexes and transactions."
+level = "Intermediate"
+
+[[lessons]]
+title = "Joins"
+type = "text"
+duration = "10 min"
+body = "00-joins.md"
+
+[[lessons]]
+title = "Quiz: Joins"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an INNER JOIN return?"
+explanation = "An INNER JOIN keeps only rows that have a match in both tables."
+options = [
+  { text = "All rows from the left table with NULLs on the right" },
+  { text = "Only the rows that match in both tables", correct = true },
+  { text = "All rows from both tables regardless of any match" },
+  { text = "All right rows with NULLs on the left" },
+]
+
+[[lessons.quiz]]
+prompt = "Which join returns all left rows, filling NULLs where the right table has no match?"
+explanation = "A LEFT JOIN returns all left rows and uses NULLs where the right table has no match."
+options = [
+  { text = "INNER JOIN" },
+  { text = "RIGHT JOIN" },
+  { text = "LEFT JOIN", correct = true },
+  { text = "CROSS JOIN" },
+]
+
+[[lessons.quiz]]
+prompt = "What links rows across separate tables so a join can stitch them back together?"
+explanation = "Real schemas split data across tables and link them with foreign keys."
+options = [
+  { text = "Foreign keys", correct = true },
+  { text = "Table aliases" },
+  { text = "Aggregate functions" },
+  { text = "Indexes" },
+]
+
+[[lessons]]
+title = "Aggregation & grouping"
+type = "text"
+duration = "9 min"
+body = "02-aggregation-grouping.md"
+
+[[lessons]]
+title = "Quiz: Aggregation & grouping"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does GROUP BY do?"
+explanation = "GROUP BY computes an aggregate value for each group of rows."
+options = [
+  { text = "Computes an aggregate per group", correct = true },
+  { text = "Sorts the result rows in ascending order" },
+  { text = "Removes duplicate columns from the output" },
+  { text = "Joins two tables on a shared column" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between WHERE and HAVING?"
+explanation = "WHERE filters rows before grouping while HAVING filters groups after they are formed."
+options = [
+  { text = "WHERE filters groups after grouping; HAVING filters rows before" },
+  { text = "WHERE filters rows before grouping; HAVING filters groups after", correct = true },
+  { text = "They are interchangeable and do exactly the same thing" },
+  { text = "WHERE only works with joins; HAVING only works with subqueries" },
+]
+
+[[lessons.quiz]]
+prompt = "Which of these is an aggregate function that collapses many rows into one value?"
+explanation = "AVG is an aggregate function, like COUNT, MAX, MIN, and SUM."
+options = [
+  { text = "JOIN" },
+  { text = "AVG", correct = true },
+  { text = "WHERE" },
+  { text = "INDEX" },
+]
+
+[[lessons]]
+title = "Subqueries, indexes & transactions"
+type = "text"
+duration = "10 min"
+body = "04-subqueries-indexes-transactions.md"
+
+[[lessons]]
+title = "Quiz: Subqueries, indexes & transactions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is an index used for?"
+explanation = "An index is a lookup structure that speeds up WHERE and JOIN on a column but slows writes slightly."
+options = [
+  { text = "Grouping rows so aggregates can be computed per group" },
+  { text = "Making WHERE and JOIN on a column fast at the cost of slower writes", correct = true },
+  { text = "Undoing all statements in a transaction" },
+  { text = "Combining the rows of two tables that match" },
+]
+
+[[lessons.quiz]]
+prompt = "In a transaction, what does ROLLBACK do if something fails before COMMIT?"
+explanation = "ROLLBACK leaves the data untouched so there are no half-finished transfers."
+options = [
+  { text = "Leaves the data untouched, undoing everything", correct = true },
+  { text = "Commits only the statements that already succeeded" },
+  { text = "Creates an index to retry the failed statement" },
+  { text = "Permanently saves the partial changes made so far" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a subquery?"
+explanation = "A subquery is a query nested inside another query."
+options = [
+  { text = "A query inside a query", correct = true },
+  { text = "A statement that creates a new index" },
+  { text = "A group of statements that succeed or fail together" },
+  { text = "A function that collapses many rows into one value" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "3 min"
+
+[[lessons.quiz]]
+prompt = "Which join returns only rows that match in both tables?"
+explanation = "INNER JOIN keeps only the rows that match in both tables."
+options = [
+  { text = "LEFT JOIN" },
+  { text = "RIGHT JOIN" },
+  { text = "INNER JOIN", correct = true },
+  { text = "CROSS JOIN" },
+]
+
+[[lessons.quiz]]
+prompt = "To keep only groups with more than five people, which clause filters the groups?"
+explanation = "HAVING filters groups after grouping, so it can use an aggregate like COUNT(*)."
+options = [
+  { text = "WHERE COUNT(*) > 5 before GROUP BY" },
+  { text = "HAVING COUNT(*) > 5 after GROUP BY", correct = true },
+  { text = "ORDER BY COUNT(*) > 5" },
+  { text = "JOIN ON COUNT(*) > 5" },
+]
+
+[[lessons.quiz]]
+prompt = "What trade-off comes with adding an index on a column?"
+explanation = "An index speeds up WHERE and JOIN lookups at the cost of slightly slower writes."
+options = [
+  { text = "Faster reads and faster writes with no downside" },
+  { text = "Faster filtering and joins but slightly slower writes", correct = true },
+  { text = "Slower reads in exchange for faster writes" },
+  { text = "It removes the need for foreign keys" },
+]
+
+[[lessons.quiz]]
+prompt = "What does COMMIT do at the end of a transaction?"
+explanation = "COMMIT applies the grouped statements together, while ROLLBACK undoes them all."
+options = [
+  { text = "Undoes every statement in the transaction" },
+  { text = "Makes all the grouped statements take effect together", correct = true },
+  { text = "Creates an index on the updated columns" },
+  { text = "Starts a new transaction block" },
+]
+
+[[lessons.quiz]]
+prompt = "What keeps multi-table queries readable when joining users and orders?"
+explanation = "Table aliases like u and o keep multi-table join queries readable."
+options = [
+  { text = "Table aliases such as u and o", correct = true },
+  { text = "Removing all foreign keys" },
+  { text = "Indexing every column" },
+  { text = "Using HAVING instead of WHERE" },
+]

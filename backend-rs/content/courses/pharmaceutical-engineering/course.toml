@@ -1,0 +1,467 @@
+title = "Pharmaceutical Engineering"
+description = "Manufacturing medicines at quality and scale: API synthesis and crystallization, solid dosage forms, GMP and ICH, Quality by Design and PAT, and continuous and biologics manufacturing - with worked mass balances, spec tables, calculations and a diagram in every lesson."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What makes pharmaceutical manufacturing stricter than ordinary chemical manufacturing?"
+explanation = "The patient-safety consequence is why a quality system and standards sit over every step."
+options = [
+  { text = "The reactions are always more exothermic" },
+  { text = "The product ends up inside a patient, so a quality defect is a potential safety event and must be provably controlled", correct = true },
+  { text = "Pharmaceutical plants are always larger" },
+  { text = "It uses only continuous processes" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the central theme the course keeps returning to?"
+explanation = "Build quality in - this is the idea behind GMP, QbD and PAT alike."
+options = [
+  { text = "Quality is tested into the product at final release" },
+  { text = "The cheapest route always wins" },
+  { text = "Quality is designed and built into the process, not tested in at the end", correct = true },
+  { text = "Manual operation is preferred for flexibility" },
+]
+
+[[lessons]]
+title = "The drug product lifecycle"
+type = "text"
+duration = "9 min"
+body = "02-the-drug-product-lifecycle.md"
+
+[[lessons]]
+title = "Quiz: The drug product lifecycle"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "At which stage is the manufacturing process effectively locked by the regulatory dossier?"
+explanation = "Post-approval changes to a filed process require regulatory work, so the filing is a commitment."
+options = [
+  { text = "Discovery" },
+  { text = "Preclinical" },
+  { text = "Registration filing - Module 3 of the ICH CTD describes the process and controls the product is then held to", correct = true },
+  { text = "It is never locked" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between the drug substance and the drug product?"
+explanation = "API (substance) is made, then formulated into a tablet or injection (product)."
+options = [
+  { text = "They are the same thing" },
+  { text = "The drug substance is the active molecule (API); the drug product is the final dosage form that delivers it", correct = true },
+  { text = "The drug substance is the tablet; the drug product is the box" },
+  { text = "The drug product contains no active ingredient" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must commercial scale be anticipated early in development?"
+explanation = "Scale-up changes the physics; designing for the final scale avoids expensive late redesign."
+options = [
+  { text = "Regulators forbid small-scale work" },
+  { text = "Heat removal, mixing and filtration behave differently at large scale, so a route that works in a flask may fail or be unsafe in a large reactor", correct = true },
+  { text = "Large reactors are cheaper to run at any scale" },
+  { text = "Small scale always gives lower yield" },
+]
+
+[[lessons]]
+title = "Active pharmaceutical ingredient (API) manufacturing"
+type = "text"
+duration = "11 min"
+body = "04-active-pharmaceutical-ingredient-api-manufacturing.md"
+
+[[lessons]]
+title = "Quiz: Active pharmaceutical ingredient (API) manufacturing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is an API (drug substance)?"
+explanation = "API = the active molecule; primary manufacturing is applied synthetic chemistry under GMP."
+options = [
+  { text = "The coating on a tablet" },
+  { text = "The molecule that produces the therapeutic effect, made by synthesis under GMP", correct = true },
+  { text = "The container the medicine ships in" },
+  { text = "A filler added to bulk out a tablet" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a convergent synthesis route usually preferred over a long linear one?"
+explanation = "Overall yield is the product of step yields; a shorter longest-path keeps expensive late material."
+options = [
+  { text = "It uses more steps, which regulators prefer" },
+  { text = "Yield multiplies across steps, so joining fragments late protects the most valuable intermediates and gives higher overall yield", correct = true },
+  { text = "Linear routes cannot be run under GMP" },
+  { text = "Convergent routes never produce impurities" },
+]
+
+[[lessons.quiz]]
+prompt = "Which ICH guideline specifically governs mutagenic (genotoxic) impurities in a drug substance?"
+explanation = "ICH M7 addresses assessment and control of DNA-reactive (mutagenic) impurities; Q3A covers impurities in new drug substances generally."
+options = [
+  { text = "ICH Q10" },
+  { text = "ICH M7", correct = true },
+  { text = "ICH E6" },
+  { text = "ICH Q1A" },
+]
+
+[[lessons]]
+title = "Crystallization and particle engineering"
+type = "text"
+duration = "11 min"
+body = "06-crystallization-and-particle-engineering.md"
+
+[[lessons]]
+title = "Quiz: Crystallization and particle engineering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the driving force for crystallization?"
+explanation = "Supersaturation (from cooling, evaporation or antisolvent) drives nucleation and growth."
+options = [
+  { text = "High temperature alone" },
+  { text = "Supersaturation - a solution holding more solute than its equilibrium solubility", correct = true },
+  { text = "Mechanical stirring alone" },
+  { text = "Adding more of the same solvent" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does polymorphism matter for a drug product?"
+explanation = "Same molecule, different lattice - the ritonavir case showed how a new, less soluble form can disrupt a product."
+options = [
+  { text = "It only changes the crystal color" },
+  { text = "Different crystal forms can have different solubility, dissolution and stability, which can change bioavailability and how the drug performs", correct = true },
+  { text = "It has no effect once the tablet is made" },
+  { text = "It changes the molecular formula of the API" },
+]
+
+[[lessons.quiz]]
+prompt = "In a cooling crystallization, 100 L of solution goes from 250 g/L solubility (hot) to 50 g/L (cold). Roughly how much crystal is recovered?"
+explanation = "Yield = (250 - 50) g/L x 100 L = 20000 g = 20 kg."
+options = [
+  { text = "5 kg" },
+  { text = "20 kg", correct = true },
+  { text = "25 kg" },
+  { text = "50 kg" },
+]
+
+[[lessons]]
+title = "Solid dosage form manufacturing"
+type = "text"
+duration = "11 min"
+body = "08-solid-dosage-form-manufacturing.md"
+
+[[lessons]]
+title = "Quiz: Solid dosage form manufacturing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the role of a disintegrant in a tablet?"
+explanation = "Disintegrants swell or wick water to break the tablet up; lubricants (e.g. magnesium stearate) prevent sticking."
+options = [
+  { text = "To lubricate the tablet press" },
+  { text = "To make the tablet break apart in the gut so the API can dissolve", correct = true },
+  { text = "To add therapeutic effect" },
+  { text = "To color the tablet" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a poorly-flowing, low-dose API often granulated before compression?"
+explanation = "Good flow and even API distribution are what let every tablet carry the correct dose."
+options = [
+  { text = "Granulation removes the API" },
+  { text = "Granulation builds fine cohesive powder into larger, free-flowing, uniform granules, improving flow and content uniformity", correct = true },
+  { text = "It is required for every tablet by law" },
+  { text = "It makes the tablet dissolve more slowly" },
+]
+
+[[lessons.quiz]]
+prompt = "A blend assays 25 percent API by weight and the target dose is 100 mg. What tablet weight delivers the dose?"
+explanation = "Weight = dose / fraction = 100 mg / 0.25 = 400 mg."
+options = [
+  { text = "125 mg" },
+  { text = "250 mg" },
+  { text = "400 mg", correct = true },
+  { text = "100 mg" },
+]
+
+[[lessons]]
+title = "Good Manufacturing Practice (GMP) and ICH"
+type = "text"
+duration = "10 min"
+body = "10-good-manufacturing-practice-gmp-and-ich.md"
+
+[[lessons]]
+title = "Quiz: Good Manufacturing Practice (GMP) and ICH"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the core idea captured by 'if it is not documented, it did not happen'?"
+explanation = "Contemporaneous records are the proof of control; data integrity (ALCOA) underpins the whole system."
+options = [
+  { text = "Documentation is optional if the batch passes testing" },
+  { text = "GMP requires records that prove each step was performed correctly - the batch record is the evidence", correct = true },
+  { text = "Only the final result needs recording" },
+  { text = "Operators may reconstruct records later from memory" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must an independent quality unit release each batch?"
+explanation = "Independence of the quality unit is a foundational GMP principle."
+options = [
+  { text = "To slow down production" },
+  { text = "So the decision to release is separated from the people under pressure to produce - an independent check that all specifications are met", correct = true },
+  { text = "Because operators cannot read the specifications" },
+  { text = "It is only a formality with no real effect" },
+]
+
+[[lessons.quiz]]
+prompt = "Which ICH guideline covers GMP for active pharmaceutical ingredients?"
+explanation = "Q7 is GMP for APIs; Q9 is quality risk management, Q13 is continuous manufacturing."
+options = [
+  { text = "ICH Q1A" },
+  { text = "ICH Q7", correct = true },
+  { text = "ICH Q9" },
+  { text = "ICH Q13" },
+]
+
+[[lessons]]
+title = "Quality by Design and process analytical technology (PAT)"
+type = "text"
+duration = "11 min"
+body = "12-quality-by-design-and-process-analytical-technology-pat.md"
+
+[[lessons]]
+title = "Quiz: Quality by Design and process analytical technology (PAT)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the core shift that Quality by Design represents?"
+explanation = "QbD (ICH Q8): build quality in; end testing confirms what the design already assures."
+options = [
+  { text = "Testing more finished batches" },
+  { text = "Designing quality into the process by understanding and controlling the variables that drive it, rather than testing quality in at the end", correct = true },
+  { text = "Removing all in-process controls" },
+  { text = "Filing fewer documents with regulators" },
+]
+
+[[lessons.quiz]]
+prompt = "In QbD terms, what is a Critical Process Parameter (CPP)?"
+explanation = "CPPs are the knobs; CQAs are the product properties they affect; the design space links them."
+options = [
+  { text = "A property the patient experiences directly" },
+  { text = "A process variable (e.g. compression force, drying time) whose variation affects a Critical Quality Attribute", correct = true },
+  { text = "The final price of the product" },
+  { text = "A regulatory filing deadline" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Process Analytical Technology (PAT) enable?"
+explanation = "PAT sensors read attributes as the process runs, so you steer in real time instead of waiting for the lab."
+options = [
+  { text = "Slower, lab-only end-product testing" },
+  { text = "In-line, real-time measurement of quality attributes (e.g. NIR or Raman), enabling real-time control and real time release testing", correct = true },
+  { text = "Elimination of the quality unit" },
+  { text = "Manufacturing without any measurement" },
+]
+
+[[lessons]]
+title = "Continuous manufacturing"
+type = "text"
+duration = "10 min"
+body = "14-continuous-manufacturing.md"
+
+[[lessons]]
+title = "Quiz: Continuous manufacturing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does continuous manufacturing largely remove scale-up risk?"
+explanation = "Same equipment, longer run time - no re-development for a bigger scale, which is the classic batch scale-up problem."
+options = [
+  { text = "By using much larger reactors" },
+  { text = "You make more by running the same line longer, rather than redesigning the process for bigger equipment", correct = true },
+  { text = "By skipping quality testing" },
+  { text = "By using only manual operations" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the role of residence time distribution (RTD) in a continuous line?"
+explanation = "RTD is what makes traceability and precise diversion possible without discrete batches."
+options = [
+  { text = "It sets the color of the tablets" },
+  { text = "It describes how a disturbance spreads over time as material flows, so you can identify and divert exactly the affected downstream material", correct = true },
+  { text = "It measures the price per tablet" },
+  { text = "It has no effect on traceability" },
+]
+
+[[lessons.quiz]]
+prompt = "A continuous line runs at 30 kg/h of blend and each tablet weighs 600 mg. What is the tablet output per hour?"
+explanation = "30 kg/h / 0.0006 kg = 50000 tablets/h."
+options = [
+  { text = "18000 tablets/h" },
+  { text = "50000 tablets/h", correct = true },
+  { text = "30000 tablets/h" },
+  { text = "6000 tablets/h" },
+]
+
+[[lessons]]
+title = "Sterile and biologics manufacturing"
+type = "text"
+duration = "11 min"
+body = "16-sterile-and-biologics-manufacturing.md"
+
+[[lessons]]
+title = "Quiz: Sterile and biologics manufacturing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is aseptic processing used instead of terminal sterilization for many biologics?"
+explanation = "Terminal sterilization is preferred when the product survives it; fragile biologics require the riskier aseptic route."
+options = [
+  { text = "Aseptic processing is always cheaper" },
+  { text = "The protein product cannot survive terminal sterilization (e.g. heat), so components are sterilized separately and assembled while keeping microbes out", correct = true },
+  { text = "Terminal sterilization is illegal" },
+  { text = "Biologics do not need to be sterile" },
+]
+
+[[lessons.quiz]]
+prompt = "In bioprocessing, what happens in the downstream stage?"
+explanation = "Upstream grows the cells and expresses the protein; downstream purifies it (Protein A capture, polishing, viral clearance)."
+options = [
+  { text = "Cells are grown in the bioreactor" },
+  { text = "The protein is purified from the broth, typically by chromatography steps plus viral clearance and filtration", correct = true },
+  { text = "The cell line is genetically engineered" },
+  { text = "The tablet is compressed" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a copy of a biologic called a biosimilar rather than a generic?"
+explanation = "A biologic's folding and glycosylation depend on how it is made, so an exact copy is not possible - hence 'similar'."
+options = [
+  { text = "Because it is chemically identical to the original" },
+  { text = "Because the process defines the product - without the originator's exact process you cannot make an identical copy, only a highly similar one", correct = true },
+  { text = "Because it contains no active ingredient" },
+  { text = "Because regulators do not review it" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What is the central theme of pharmaceutical engineering emphasized throughout this course?"
+explanation = "Build quality in - the shared idea behind GMP, QbD, PAT and CM."
+options = [
+  { text = "Quality is tested into the product at the very end" },
+  { text = "Quality is designed and built into the process, then confirmed - not tested in afterwards", correct = true },
+  { text = "The cheapest route is always the correct one" },
+  { text = "Documentation is optional if the batch looks good" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between a drug substance and a drug product?"
+explanation = "Primary manufacturing makes the API; secondary manufacturing formulates it into a tablet, capsule or injection."
+options = [
+  { text = "They are identical" },
+  { text = "The drug substance is the API (active molecule); the drug product is the final dosage form that delivers it", correct = true },
+  { text = "The drug substance is the packaging" },
+  { text = "The drug product contains no API" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a convergent synthesis route generally preferred for an API?"
+explanation = "A shorter longest-path means more of the expensive late material survives."
+options = [
+  { text = "It uses fewer reagents overall" },
+  { text = "Yield multiplies across steps, so joining fragments late gives a higher overall yield and protects valuable intermediates", correct = true },
+  { text = "Convergent routes cannot form impurities" },
+  { text = "Regulators require the maximum number of steps" },
+]
+
+[[lessons.quiz]]
+prompt = "In crystallization, what is supersaturation?"
+explanation = "Created by cooling, evaporation or antisolvent addition; it drives crystals to form and grow."
+options = [
+  { text = "A solution at exactly its solubility limit" },
+  { text = "A solution holding more solute than its equilibrium solubility - the driving force for nucleation and growth", correct = true },
+  { text = "A completely dry powder" },
+  { text = "A solvent with no solute" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does polymorphic form matter for a solid drug?"
+explanation = "The ritonavir case showed a new, less soluble form disrupting supply - form must be identified and controlled."
+options = [
+  { text = "It only affects the crystal color" },
+  { text = "Different forms can differ in solubility, dissolution and stability, changing bioavailability and product performance", correct = true },
+  { text = "It changes the molecular formula" },
+  { text = "It has no downstream effect" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main function of a disintegrant in a tablet?"
+explanation = "Excipients each have a job; the disintegrant drives break-up and release."
+options = [
+  { text = "To provide the therapeutic effect" },
+  { text = "To lubricate the tablet press" },
+  { text = "To make the tablet break apart in the gut so the API can dissolve", correct = true },
+  { text = "To color-code the dose" },
+]
+
+[[lessons.quiz]]
+prompt = "Which principle best captures GMP data integrity?"
+explanation = "'If it is not documented, it did not happen' - contemporaneous, attributable records are the proof of control."
+options = [
+  { text = "Only the final result must be recorded" },
+  { text = "Records must be ALCOA - Attributable, Legible, Contemporaneous, Original and Accurate", correct = true },
+  { text = "Operators may reconstruct records from memory later" },
+  { text = "Documentation is optional when testing passes" },
+]
+
+[[lessons.quiz]]
+prompt = "In Quality by Design, what is the design space?"
+explanation = "The design space links CPPs to CQAs; the control strategy keeps the process inside it."
+options = [
+  { text = "The physical floor area of the plant" },
+  { text = "The multidimensional region of process-parameter settings proven to deliver acceptable quality attributes; moving within it is not a change", correct = true },
+  { text = "The warehouse where product is stored" },
+  { text = "The list of excipients in the formula" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Process Analytical Technology (PAT) provide?"
+explanation = "NIR/Raman sensors read attributes as the process runs, so you steer in real time."
+options = [
+  { text = "Slower, lab-only final testing" },
+  { text = "In-line, real-time measurement of quality attributes, enabling real-time control and real time release testing", correct = true },
+  { text = "A way to skip the quality unit" },
+  { text = "A packaging label design tool" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is a copy of a biologic a biosimilar rather than a generic?"
+explanation = "Folding and glycosylation depend on how the protein is made; the process is inseparable from the product."
+options = [
+  { text = "It contains a different active target" },
+  { text = "The manufacturing process defines the product, so without the originator's exact process only a highly similar - not identical - copy is possible", correct = true },
+  { text = "Biosimilars need no clinical or regulatory review" },
+  { text = "It is chemically identical, just cheaper" },
+]

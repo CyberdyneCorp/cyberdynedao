@@ -1,0 +1,467 @@
+title = "Reinforced Concrete Design"
+description = "Designing reinforced-concrete elements to code - limit states, flexure, shear, slabs, columns and reinforcement detailing, following NBR 6118, ACI 318 and Eurocode 2 principles. Every lesson gives a direct explanation, a worked design calculation, and a diagram, then a checkpoint quiz."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why do we combine concrete and steel in reinforced concrete?"
+explanation = "Each material does what it does best: concrete in compression, steel in tension."
+options = [
+  { text = "Steel is cheaper than concrete per unit volume" },
+  { text = "Concrete is strong in compression but weak in tension, so steel carries the tension where concrete would crack", correct = true },
+  { text = "Concrete cannot resist any load on its own" },
+  { text = "Steel protects concrete from rain" },
+]
+
+[[lessons.quiz]]
+prompt = "Which design framework does this course follow?"
+explanation = "Modern codes use limit states; the symbols differ but the logic is common."
+options = [
+  { text = "Allowable-stress design only" },
+  { text = "Limit-state design, shared in principle by NBR 6118, ACI 318 and Eurocode 2", correct = true },
+  { text = "A single national code with no international basis" },
+  { text = "Purely empirical rules of thumb" },
+]
+
+[[lessons]]
+title = "Limit-state design philosophy and safety factors"
+type = "text"
+duration = "10 min"
+body = "02-limit-state-design-philosophy-and-safety-factors.md"
+
+[[lessons]]
+title = "Quiz: Limit-state design philosophy and safety factors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes an Ultimate Limit State from a Serviceability Limit State?"
+explanation = "ULS protects life; SLS keeps the structure usable and durable."
+options = [
+  { text = "ULS is about appearance; SLS is about collapse" },
+  { text = "ULS concerns collapse and safety (rupture, buckling); SLS concerns usability and durability (deflection, cracking)", correct = true },
+  { text = "They are the same check with different names" },
+  { text = "SLS uses larger safety factors than ULS" },
+]
+
+[[lessons.quiz]]
+prompt = "How are partial safety factors applied in limit-state design?"
+explanation = "Separate partial factors on actions and on resistances create a pessimistic design case."
+options = [
+  { text = "A single global factor multiplies the whole structure" },
+  { text = "Loads are factored up and material strengths factored down, separately", correct = true },
+  { text = "Only the steel is factored; concrete is left unfactored" },
+  { text = "Factors are applied only to serviceability checks" },
+]
+
+[[lessons.quiz]]
+prompt = "Using NBR 6118 factors, what is fcd for fck = 40 MPa?"
+explanation = "fcd = fck / gamma_c = 40 / 1.4 = 28.6 MPa."
+options = [
+  { text = "40 MPa" },
+  { text = "28.6 MPa", correct = true },
+  { text = "56 MPa" },
+  { text = "34.8 MPa" },
+]
+
+[[lessons]]
+title = "Materials, bond and anchorage"
+type = "text"
+duration = "10 min"
+body = "04-materials-bond-and-anchorage.md"
+
+[[lessons]]
+title = "Quiz: Materials, bond and anchorage"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In ULS flexural design, how is concrete's tensile strength treated?"
+explanation = "Concrete cracks in tension, so design assigns tension to the reinforcement."
+options = [
+  { text = "It is the main source of resistance" },
+  { text = "It is usually ignored, because it is small and unreliable - steel carries the tension", correct = true },
+  { text = "It equals the compressive strength" },
+  { text = "It is multiplied by the load factor" },
+]
+
+[[lessons.quiz]]
+prompt = "What is 'bond' in reinforced concrete?"
+explanation = "Bond lets a bar develop its force gradually; ribbed bars bond much better than smooth ones - deformed bars bear mechanically on the concrete through their ribs."
+options = [
+  { text = "A chemical glue applied to bars before pouring" },
+  { text = "The interface shear stress that transfers force between steel and concrete along the bar", correct = true },
+  { text = "The financial guarantee on a construction contract" },
+  { text = "The weld between two bars" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens if a bar's anchorage length is too short?"
+explanation = "Insufficient anchorage means slip before yield; hooks and bends shorten the straight length needed."
+options = [
+  { text = "Nothing - length does not affect strength" },
+  { text = "The bar can pull out before reaching yield, a brittle and unsafe failure", correct = true },
+  { text = "The concrete becomes stronger" },
+  { text = "The bar yields at a lower stress but stays safe" },
+]
+
+[[lessons]]
+title = "Flexural design of beams (singly and doubly reinforced)"
+type = "text"
+duration = "12 min"
+body = "06-flexural-design-of-beams-singly-and-doubly-reinforced.md"
+
+[[lessons]]
+title = "Quiz: Flexural design of beams (singly and doubly reinforced)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the 'rectangular stress block' used for in flexural design?"
+explanation = "An equivalent uniform block makes the compression resultant easy to compute for equilibrium."
+options = [
+  { text = "It describes the shape of the beam cross-section" },
+  { text = "It replaces the real curved concrete compression stress with a uniform stress over a depth a, simplifying equilibrium", correct = true },
+  { text = "It is the arrangement of stirrups" },
+  { text = "It is the deflected shape of the beam" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do we limit the neutral-axis depth (keep x/d small) in flexural design?"
+explanation = "A shallow neutral axis means steel-controlled, ductile failure rather than sudden concrete crushing. Over-reinforced sections crush the concrete first with little warning, so codes cap x/d."
+options = [
+  { text = "To use less concrete" },
+  { text = "To ensure the tension steel yields before the concrete crushes, giving a ductile, warned failure", correct = true },
+  { text = "To make the beam lighter" },
+  { text = "To avoid needing any reinforcement" },
+]
+
+[[lessons.quiz]]
+prompt = "When is a doubly reinforced beam needed?"
+explanation = "Compression steel restores ductility and adds capacity when a single tension layer would over-reinforce the section."
+options = [
+  { text = "Whenever the beam is longer than 5 m" },
+  { text = "When the section is too small to carry the moment ductilely with tension steel alone, so compression steel is added", correct = true },
+  { text = "Only when there is no bending" },
+  { text = "When the concrete is stronger than the steel" },
+]
+
+[[lessons]]
+title = "Shear design and stirrups"
+type = "text"
+duration = "11 min"
+body = "08-shear-design-and-stirrups.md"
+
+[[lessons]]
+title = "Quiz: Shear design and stirrups"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is shear failure treated so cautiously in beam design?"
+explanation = "Diagonal-tension failure can be sudden, so codes design shear with extra conservatism and minimum stirrups."
+options = [
+  { text = "It only affects appearance" },
+  { text = "It is brittle and gives little warning, unlike ductile flexural yielding", correct = true },
+  { text = "It cannot actually cause collapse" },
+  { text = "It happens only in columns" },
+]
+
+[[lessons.quiz]]
+prompt = "What role do stirrups play in shear resistance?"
+explanation = "In the truss analogy the stirrups are vertical ties; they provide the Vs contribution."
+options = [
+  { text = "They increase the bending capacity directly" },
+  { text = "They cross the diagonal cracks and carry tension across them, acting like the tension ties of a truss", correct = true },
+  { text = "They replace the longitudinal reinforcement" },
+  { text = "They only hold the bars in place during pouring" },
+]
+
+[[lessons.quiz]]
+prompt = "If the factored shear exceeds phi*(Vc + Vs), a direct fix is to..."
+explanation = "Vs = Av*fy*d/s, so smaller s means larger Vs; codes also cap the maximum spacing."
+options = [
+  { text = "remove some stirrups" },
+  { text = "increase the stirrup spacing" },
+  { text = "reduce the stirrup spacing s, adding shear capacity", correct = true },
+  { text = "lengthen the beam" },
+]
+
+[[lessons]]
+title = "One-way and two-way slabs"
+type = "text"
+duration = "11 min"
+body = "10-one-way-and-two-way-slabs.md"
+
+[[lessons]]
+title = "Quiz: One-way and two-way slabs"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What determines whether a slab acts one-way or two-way?"
+explanation = "Ly/Lx >= 2 spans mainly the short way (one-way); below 2 it shares load both ways."
+options = [
+  { text = "The concrete strength" },
+  { text = "The aspect ratio of the spans - long span at least about twice the short span acts one-way; otherwise two-way", correct = true },
+  { text = "The colour of the reinforcement" },
+  { text = "Whether it is on the ground floor" },
+]
+
+[[lessons.quiz]]
+prompt = "How is a one-way slab conveniently designed?"
+explanation = "A 1 m strip behaves like a wide, shallow beam, so beam formulas apply directly."
+options = [
+  { text = "As a column under axial load" },
+  { text = "As a beam of a 1 metre wide strip spanning the short direction", correct = true },
+  { text = "Only by finite-element analysis" },
+  { text = "With no reinforcement at all" },
+]
+
+[[lessons.quiz]]
+prompt = "For a flat slab supported directly on columns, which check is critical?"
+explanation = "Flat slabs concentrate shear around columns; punching shear governs there."
+options = [
+  { text = "Wind uplift on the roof" },
+  { text = "Bond of the column bars only" },
+  { text = "Punching shear around each column, where the column can push through the slab", correct = true },
+  { text = "Torsion of the foundation" },
+]
+
+[[lessons]]
+title = "Columns and slenderness effects"
+type = "text"
+duration = "11 min"
+body = "12-columns-and-slenderness-effects.md"
+
+[[lessons]]
+title = "Quiz: Columns and slenderness effects"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Real columns are usually designed against what, rather than pure axial capacity?"
+explanation = "Columns almost always carry moment as well as axial force, so the combination must lie inside the P-M envelope."
+options = [
+  { text = "A single allowable stress" },
+  { text = "An axial-force and moment (P-M) interaction diagram, since they carry combined load and moment", correct = true },
+  { text = "The shear capacity alone" },
+  { text = "Only the deflection limit" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the P-delta (second-order) effect in a slender column?"
+explanation = "The added P-delta moment can cause buckling before the material limit is reached, so slender columns need their design moments magnified or a full second-order analysis."
+options = [
+  { text = "The column heats up under load" },
+  { text = "Lateral deflection under load creates an extra moment (axial force times displacement) that grows the deflection further", correct = true },
+  { text = "The concrete shrinks over time" },
+  { text = "The bars corrode faster" },
+]
+
+[[lessons.quiz]]
+prompt = "A high slenderness ratio lambda = kl/r means the column is..."
+explanation = "High lambda makes slenderness, not crushing, potentially govern the design."
+options = [
+  { text = "short, so second-order effects are negligible" },
+  { text = "slender, so P-delta moments must be magnified and buckling guarded against", correct = true },
+  { text = "stronger than its material capacity" },
+  { text = "free of any axial load" },
+]
+
+[[lessons]]
+title = "Detailing of reinforcement"
+type = "text"
+duration = "11 min"
+body = "14-detailing-of-reinforcement.md"
+
+[[lessons]]
+title = "Quiz: Detailing of reinforcement"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the primary purpose of concrete cover over the reinforcement?"
+explanation = "Cover grows with exposure class precisely because durability (corrosion protection) depends on it."
+options = [
+  { text = "To make the member heavier" },
+  { text = "To protect the steel from corrosion and provide fire resistance and bond", correct = true },
+  { text = "To reduce the amount of steel needed" },
+  { text = "To colour the surface" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are lap splices staggered rather than all placed at one section?"
+explanation = "Lap length follows bond mechanics; staggering avoids a single heavily-spliced cross-section."
+options = [
+  { text = "To use more steel" },
+  { text = "So the splice does not concentrate at a single weak section - spreading them keeps force transfer reliable", correct = true },
+  { text = "Because bars must always be welded" },
+  { text = "Staggering has no engineering purpose" },
+]
+
+[[lessons.quiz]]
+prompt = "Detailing is best described as..."
+explanation = "Good numbers still fail if the bars are badly arranged; detailing is where many real failures originate."
+options = [
+  { text = "an optional finishing step with no structural effect" },
+  { text = "turning the required steel area into buildable, durable, force-transferring reinforcement - cover, spacing, laps, anchorage and stirrups", correct = true },
+  { text = "choosing the concrete colour" },
+  { text = "only relevant for columns" },
+]
+
+[[lessons]]
+title = "Serviceability: cracking and deflection"
+type = "text"
+duration = "11 min"
+body = "16-serviceability-cracking-and-deflection.md"
+
+[[lessons]]
+title = "Quiz: Serviceability: cracking and deflection"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Under what loads are serviceability limit states checked?"
+explanation = "SLS asks how the structure behaves in normal use; ULS is the collapse check with factored loads."
+options = [
+  { text = "Factored (ultimate) loads" },
+  { text = "Service (unfactored) loads, because the question is everyday behaviour, not collapse", correct = true },
+  { text = "Only wind loads" },
+  { text = "No loads at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the correct attitude toward cracking in reinforced concrete?"
+explanation = "Concrete cracks as steel takes up tension; codes limit crack width (e.g. about 0.3 mm) rather than forbid cracks. More, smaller bars at closer spacing and lower service stress keep cracks narrow."
+options = [
+  { text = "Cracks must never occur" },
+  { text = "Cracking is expected - the aim is to control crack width so cracks stay narrow and protect the steel", correct = true },
+  { text = "Cracks improve strength" },
+  { text = "Cracks are irrelevant to durability" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can long-term deflection be much larger than the immediate deflection?"
+explanation = "Creep and shrinkage dominate long-term sag; compression steel helps restrain it."
+options = [
+  { text = "Because the load factors increase over time" },
+  { text = "Creep and shrinkage of concrete grow deflection over years, often by a factor of 2 to 3", correct = true },
+  { text = "Because steel yields under service load" },
+  { text = "Because the span shortens" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "In limit-state design, how is safety distributed?"
+explanation = "Partial factors on actions and resistances create a pessimistic design case; Sd <= Rd for every limit state."
+options = [
+  { text = "A single global safety factor on the whole structure" },
+  { text = "Loads are factored up and material strengths factored down, then demand must stay below capacity for each limit state", correct = true },
+  { text = "Only the steel strength is reduced" },
+  { text = "Only serviceability is checked" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is concrete's tensile strength normally ignored in ULS flexure?"
+explanation = "The cracked tension zone is carried by reinforcement, not the concrete."
+options = [
+  { text = "It is larger than its compressive strength" },
+  { text = "It is small and unreliable, so steel is assigned the tension", correct = true },
+  { text = "Concrete never experiences tension" },
+  { text = "Codes forbid using concrete at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What does an adequate anchorage (development) length ensure?"
+explanation = "Too-short anchorage gives a brittle pull-out failure; hooks and bends shorten the straight length needed."
+options = [
+  { text = "The bar rusts more slowly" },
+  { text = "The bar can develop its yield force through bond without pulling out", correct = true },
+  { text = "The concrete cures faster" },
+  { text = "The beam deflects less" },
+]
+
+[[lessons.quiz]]
+prompt = "Keeping the neutral-axis depth ratio x/d small in a beam ensures..."
+explanation = "A shallow neutral axis gives steel-controlled ductile behaviour instead of sudden concrete crushing."
+options = [
+  { text = "the concrete crushes first" },
+  { text = "the tension steel yields before the concrete crushes - a ductile, warned failure", correct = true },
+  { text = "no reinforcement is needed" },
+  { text = "the beam carries more shear" },
+]
+
+[[lessons.quiz]]
+prompt = "In shear design, what carries the Vs contribution across diagonal cracks?"
+explanation = "Vc is the concrete's share; Vs = Av*fy*d/s is the stirrups' share."
+options = [
+  { text = "The concrete cover" },
+  { text = "The longitudinal tension bars only" },
+  { text = "The stirrups (shear reinforcement) crossing the cracks, like truss tension ties", correct = true },
+  { text = "The concrete compression zone alone" },
+]
+
+[[lessons.quiz]]
+prompt = "A slab with long span at least about twice the short span behaves..."
+explanation = "Ly/Lx >= 2 gives one-way action; below 2 the slab shares load both ways."
+options = [
+  { text = "as a two-way slab" },
+  { text = "as a one-way slab, spanning mainly the short direction and designed as a 1 metre strip", correct = true },
+  { text = "as a column" },
+  { text = "with no bending at all" },
+]
+
+[[lessons.quiz]]
+prompt = "For a flat slab on columns, which failure mode is the critical check?"
+explanation = "Shear concentrates around columns in flat slabs, so punching shear governs there."
+options = [
+  { text = "Torsion of the beams" },
+  { text = "Bond of the slab bars only" },
+  { text = "Punching shear, where a column can push through the slab", correct = true },
+  { text = "Wind uplift" },
+]
+
+[[lessons.quiz]]
+prompt = "How does slenderness affect a column's design?"
+explanation = "High slenderness makes buckling, not material crushing, potentially govern - design moments must be magnified."
+options = [
+  { text = "It has no effect" },
+  { text = "A slender column develops P-delta second-order moments, so moments are magnified and buckling guarded against", correct = true },
+  { text = "It increases the concrete strength" },
+  { text = "It removes the need for ties" },
+]
+
+[[lessons.quiz]]
+prompt = "Which detailing measure most directly protects reinforcement from corrosion?"
+explanation = "Cover grows with NBR 6118 environmental class; it is the front-line durability defence."
+options = [
+  { text = "Larger stirrup spacing" },
+  { text = "Adequate concrete cover, increased for aggressive exposure", correct = true },
+  { text = "Shorter lap lengths" },
+  { text = "Fewer, larger bars" },
+]
+
+[[lessons.quiz]]
+prompt = "Serviceability crack control is best achieved by..."
+explanation = "Concrete is meant to crack; narrow, well-distributed cracks come from smaller bars closer together at lower service stress."
+options = [
+  { text = "using a few very large bars" },
+  { text = "using more, smaller-diameter bars at closer spacing and limiting service steel stress", correct = true },
+  { text = "removing the reinforcement" },
+  { text = "increasing the load factor" },
+]

@@ -1,0 +1,116 @@
+title = "Aerial Robotics / UAVs — Intermediate"
+description = "Making the quadrotor move and stay upright: 6-DOF rigid-body dynamics (Newton–Euler), the full quadrotor equations of motion, numerical integration (explicit Euler and RK4), attitude dynamics, cascaded inner/outer control, and PID attitude stabilization. With runnable Python labs that integrate the equations of motion and stabilize a roll axis, plus an interactive step-response plot."
+level = "Intermediate"
+
+[[lessons]]
+title = "6-DOF rigid-body dynamics (Newton–Euler)"
+type = "text"
+duration = "12 min"
+body = "00-6-dof-rigid-body-dynamics-newton-euler.md"
+
+[[lessons]]
+title = "The full quadrotor equations of motion"
+type = "text"
+duration = "12 min"
+body = "01-the-full-quadrotor-equations-of-motion.md"
+
+[[lessons]]
+title = "Numerical integration: Euler & RK4"
+type = "text"
+duration = "11 min"
+body = "02-numerical-integration-euler-rk4.md"
+
+[[lessons]]
+title = "Integrating the quadrotor vertical (hover) dynamics"
+type = "code"
+duration = "14 min"
+body = "03-integrating-the-quadrotor-vertical-hover-dynamics.md"
+
+[[lessons]]
+title = "Attitude dynamics & the linearized hover model"
+type = "text"
+duration = "11 min"
+body = "04-attitude-dynamics-the-linearized-hover-model.md"
+
+[[lessons]]
+title = "Cascaded control: inner attitude, outer position"
+type = "text"
+duration = "11 min"
+body = "05-cascaded-control-inner-attitude-outer-position.md"
+
+[[lessons]]
+title = "PID attitude stabilization"
+type = "text"
+duration = "12 min"
+body = "06-pid-attitude-stabilization.md"
+
+[[lessons]]
+title = "PID stabilization of a 1-axis (roll) attitude model"
+type = "code"
+duration = "14 min"
+body = "07-pid-stabilization-of-a-1-axis-roll-attitude-model.md"
+
+[[lessons]]
+title = "Quiz: Quadrotor Dynamics & Control"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Newton–Euler equations, what is the ω × (Jω) term in J ω̇ = τ − ω × (Jω)?"
+explanation = "Euler's equation is written in the body frame (so J is constant); the ω×Jω term is the torque-free coupling. Near hover (small rates) it ≈ 0 and the axes decouple."
+options = [
+  { text = "The gyroscopic / Coriolis coupling that arises from writing the rotation in the rotating body frame; it couples the axes and causes precession", correct = true },
+  { text = "The gravitational torque" },
+  { text = "The thrust force" },
+  { text = "A numerical integration error" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are the quadrotor equations of motion underactuated, leading to cascaded control?"
+explanation = "4 inputs for 6 DOF: you can't command ẍ directly, only via tilt (ẍ ≈ −g·θ near hover). Hence an attitude inner loop nested inside a position outer loop."
+options = [
+  { text = "Thrust T and torques τ enter different equations — torques set attitude, and attitude sets the direction of T, so horizontal acceleration is commanded only through attitude", correct = true },
+  { text = "Because there are more motors than states" },
+  { text = "Because gravity is ignored" },
+  { text = "Because the equations are linear and decoupled" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is RK4 usually preferred over explicit Euler for simulating flight dynamics?"
+explanation = "Euler holds the slope flat (global error ∝ dt, can pump energy); RK4 averages four slopes (global error ∝ dt⁴), winning despite 4× per-step cost. Semi-implicit Euler is energy-stable and cheap."
+options = [
+  { text = "RK4 samples the derivative at four points and is 4th-order accurate, so it allows much larger time steps for the same accuracy (Euler is 1st-order and can inject energy)", correct = true },
+  { text = "RK4 needs no time step" },
+  { text = "Euler is always more accurate than RK4" },
+  { text = "RK4 only works for linear systems" },
+]
+
+[[lessons.quiz]]
+prompt = "Near hover, the linearized single-axis attitude dynamics reduce to what, and why must it be actively controlled?"
+explanation = "Linearizing about hover decouples the axes into double integrators (two poles at the origin). With no restoring force, any disturbance drifts away — it must be stabilized by feedback."
+options = [
+  { text = "A double integrator (φ̈ ≈ τ/J) — open-loop unstable with no natural restoring force, so feedback is required to keep it level", correct = true },
+  { text = "A stable first-order lag that self-corrects" },
+  { text = "A constant, needing no control" },
+  { text = "A nonlinear chaotic system that cannot be controlled" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must each loop in a cascaded controller be much faster than the loop outside it?"
+explanation = "The fast inner (rate/attitude) loop rejects disturbances and appears instant to the slow outer (position) loop; violating the separation makes the loops interact and oscillate."
+options = [
+  { text = "Timescale separation (~5–10×) lets the outer loop treat the inner as instantaneous, so the loops can be designed independently and don't fight/oscillate", correct = true },
+  { text = "To save battery power" },
+  { text = "So all loops run at exactly the same rate" },
+  { text = "Faster inner loops are only for cosmetic reasons" },
+]
+
+[[lessons.quiz]]
+prompt = "In PID attitude control of the double-integrator plant, what do the P and D terms each provide?"
+explanation = "On a double integrator, P alone is an undamped spring (rings); adding D (≈ −φ̇, gyro rate feedback) damps it. I removes steady-state bias but risks windup."
+options = [
+  { text = "P provides the restoring 'spring' (stiffness) the plant lacks; D provides 'friction' (damping) that kills the oscillation P alone would cause — D ≈ rate feedback", correct = true },
+  { text = "P provides damping and D provides stiffness" },
+  { text = "Both P and D remove steady-state error" },
+  { text = "Neither affects stability" },
+]

@@ -1,0 +1,467 @@
+title = "GPU Programming with CUDA and OpenCL"
+description = "General-purpose GPU programming from zero: why GPUs are throughput machines, the thread/block/grid execution model, first kernels in both CUDA and OpenCL, the memory hierarchy and coalescing, a tiled matrix-multiply with shared memory, optimization and pitfalls, and choosing between CUDA and OpenCL - with runnable examples and a diagram in every lesson."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What kind of workloads are GPUs designed to accelerate?"
+explanation = "GPUs trade per-item latency for throughput: thousands of threads doing the same work over large data."
+options = [
+  { text = "Single-threaded tasks with unpredictable branching" },
+  { text = "Massively parallel work - the same operation over huge amounts of data (high throughput)", correct = true },
+  { text = "Disk and network input/output" },
+  { text = "Tasks that must finish one item as fast as possible" },
+]
+
+[[lessons.quiz]]
+prompt = "How do CUDA and OpenCL relate in this course?"
+explanation = "Threads/blocks/grids in CUDA map directly to work-items/work-groups/NDRange in OpenCL."
+options = [
+  { text = "They are unrelated and share no concepts" },
+  { text = "OpenCL replaced CUDA years ago" },
+  { text = "They share the same execution model - learn one and the other is mostly new terminology", correct = true },
+  { text = "CUDA runs only on CPUs; OpenCL only on GPUs" },
+]
+
+[[lessons]]
+title = "Why GPUs? Throughput over latency"
+type = "text"
+duration = "9 min"
+body = "02-why-gpus-throughput-over-latency.md"
+
+[[lessons]]
+title = "Quiz: Why GPUs? Throughput over latency"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the core design difference between a CPU and a GPU?"
+explanation = "Few strong cores + big caches (CPU) vs thousands of simple cores (GPU) - a latency-vs-throughput trade."
+options = [
+  { text = "The CPU has more cores than the GPU" },
+  { text = "The CPU optimizes latency (finish one task fast); the GPU optimizes throughput (finish many tasks in parallel)", correct = true },
+  { text = "The GPU runs only integer math" },
+  { text = "The CPU cannot run parallel code at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What does SIMT (Single Instruction, Multiple Threads) mean for how you write GPU code?"
+explanation = "One kernel, many threads - each thread handles its own slice of the data."
+options = [
+  { text = "You write a separate function for every thread" },
+  { text = "You must manually assign work to each core" },
+  { text = "You write one kernel describing one thread's work; the hardware runs it across thousands of threads", correct = true },
+  { text = "You write sequential loops that the compiler parallelizes" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a GPU hide the latency of slow memory accesses?"
+explanation = "Oversubscription: thousands of resident threads mean the scheduler always has ready work to hide memory stalls."
+options = [
+  { text = "With very large caches like a CPU" },
+  { text = "By running at a much higher clock speed" },
+  { text = "By keeping many threads in flight so some are ready to run while others wait on memory", correct = true },
+  { text = "By prefetching the entire dataset into registers" },
+]
+
+[[lessons]]
+title = "The execution model - threads, blocks, grids"
+type = "text"
+duration = "10 min"
+body = "04-the-execution-model-threads-blocks-grids.md"
+
+[[lessons]]
+title = "Quiz: The execution model - threads, blocks, grids"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the correct hierarchy of a GPU kernel launch (CUDA terms)?"
+explanation = "You launch a grid; it contains blocks; each block contains threads. OpenCL: NDRange of work-groups of work-items."
+options = [
+  { text = "A thread of blocks of grids" },
+  { text = "A grid of blocks of threads", correct = true },
+  { text = "A warp of grids of blocks" },
+  { text = "A block of grids of threads" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does almost every kernel start with a bounds check like `if (i < n)`?"
+explanation = "Ceiling-division grid sizing overshoots the data; the guard stops the overhang threads from writing out of bounds."
+options = [
+  { text = "To skip elements that are zero" },
+  { text = "The total thread count is rounded up to a multiple of the block size, so it usually exceeds n - extra threads must do nothing", correct = true },
+  { text = "To make the kernel run faster" },
+  { text = "Because CUDA requires an if statement in every kernel" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must blocks be independent of one another?"
+explanation = "Independent blocks are the scalability guarantee: the hardware runs as many at once as it can fit."
+options = [
+  { text = "Because blocks share all their registers" },
+  { text = "Because the compiler merges them into one block" },
+  { text = "Blocks are scheduled in any order across compute units, so one cannot rely on another - which is what lets the same code scale across GPU sizes", correct = true },
+  { text = "They are not - blocks always run in order" },
+]
+
+[[lessons]]
+title = "Your first CUDA kernel - vector add"
+type = "text"
+duration = "11 min"
+body = "06-your-first-cuda-kernel-vector-add.md"
+
+[[lessons]]
+title = "Quiz: Your first CUDA kernel - vector add"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the `__global__` qualifier mark in CUDA?"
+explanation = "__global__ = kernel (host-launched, device-run). __device__ = device-only helper called from other GPU code."
+options = [
+  { text = "A global variable shared by all threads" },
+  { text = "A kernel: a function launched from the host (CPU) and executed on the device (GPU)", correct = true },
+  { text = "A function that runs on the CPU only" },
+  { text = "A constant stored in global memory" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are `cudaMemcpy` calls needed around the kernel launch?"
+explanation = "The GPU cannot read host RAM directly (without Unified Memory); data crosses the bus explicitly."
+options = [
+  { text = "To convert float to double" },
+  { text = "To synchronize the CPU threads" },
+  { text = "Host and device have separate address spaces, so input data must be copied to the GPU and results copied back", correct = true },
+  { text = "They are optional and only for logging" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `<<<blocks, threads>>>` specify?"
+explanation = "The execution configuration: how many blocks, and how many threads each block has."
+options = [
+  { text = "The number of GPUs to use" },
+  { text = "The input and output array sizes" },
+  { text = "The grid (number of blocks) and block (threads per block) dimensions", correct = true },
+  { text = "The amount of shared memory in bytes" },
+]
+
+[[lessons]]
+title = "Your first OpenCL kernel - the portable twin"
+type = "text"
+duration = "11 min"
+body = "08-your-first-opencl-kernel-the-portable-twin.md"
+
+[[lessons]]
+title = "Quiz: Your first OpenCL kernel - the portable twin"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is OpenCL's main advantage over CUDA?"
+explanation = "OpenCL is an open, cross-vendor standard; CUDA is NVIDIA-only."
+options = [
+  { text = "It is always faster" },
+  { text = "Portability - the same code runs on NVIDIA, AMD and Intel GPUs and CPUs", correct = true },
+  { text = "It needs no host code" },
+  { text = "It compiles kernels ahead of time only" },
+]
+
+[[lessons.quiz]]
+prompt = "In an OpenCL kernel, what does `get_global_id(0)` return?"
+explanation = "OpenCL computes the global index for you; the argument selects the dimension (0 for 1D)."
+options = [
+  { text = "The number of work-groups" },
+  { text = "The device id" },
+  { text = "The work-item's flattened global index - the equivalent of CUDA's blockIdx*blockDim + threadIdx", correct = true },
+  { text = "The size of the global memory" },
+]
+
+[[lessons.quiz]]
+prompt = "Which OpenCL concept corresponds to a CUDA kernel launch `<<<...>>>`?"
+explanation = "EnqueueNDRangeKernel submits the kernel with a global and local size - the OpenCL equivalent of the triple-angle-bracket launch."
+options = [
+  { text = "clCreateContext" },
+  { text = "clCreateBuffer" },
+  { text = "clEnqueueNDRangeKernel", correct = true },
+  { text = "clBuildProgram" },
+]
+
+[[lessons]]
+title = "The memory hierarchy and coalescing"
+type = "text"
+duration = "11 min"
+body = "10-the-memory-hierarchy-and-coalescing.md"
+
+[[lessons]]
+title = "Quiz: The memory hierarchy and coalescing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does shared memory (CUDA) / local memory (OpenCL) compare to global memory?"
+explanation = "Shared/local memory is the fast, cooperative scratchpad a block uses to cache and reuse data."
+options = [
+  { text = "It is larger but slower" },
+  { text = "It is on-chip, per-block, and roughly 100x faster - but small (tens of KB)", correct = true },
+  { text = "It is identical to global memory" },
+  { text = "It is per-thread and cannot be shared" },
+]
+
+[[lessons.quiz]]
+prompt = "What is memory coalescing?"
+explanation = "Adjacent threads touching adjacent addresses = coalesced = full bandwidth. Strided access wastes it."
+options = [
+  { text = "Merging two kernels into one" },
+  { text = "Compressing data before transfer" },
+  { text = "When the threads of a warp access contiguous global addresses, the hardware combines them into few wide transactions", correct = true },
+  { text = "Caching the whole array in registers" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does cooperative use of shared memory require a barrier (__syncthreads / barrier)?"
+explanation = "Without the barrier a thread could read a shared slot before another thread has filled it - a race."
+options = [
+  { text = "To free the shared memory" },
+  { text = "To coalesce the global reads" },
+  { text = "So every thread finishes writing its part of the shared tile before any thread reads what its neighbors wrote", correct = true },
+  { text = "To copy shared memory back to global" },
+]
+
+[[lessons]]
+title = "Worked example - tiled matrix multiply"
+type = "text"
+duration = "13 min"
+body = "12-worked-example-tiled-matrix-multiply.md"
+
+[[lessons]]
+title = "Quiz: Worked example - tiled matrix multiply"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is the naive matrix-multiply kernel slow?"
+explanation = "The arithmetic is fine; the kernel starves waiting on redundant global-memory reads."
+options = [
+  { text = "It uses too many registers" },
+  { text = "It is memory-bound: every thread re-reads full rows/columns from slow global memory", correct = true },
+  { text = "It does not use enough threads" },
+  { text = "Matrix multiply cannot run on a GPU" },
+]
+
+[[lessons.quiz]]
+prompt = "What does tiling change to speed matrix multiply up?"
+explanation = "Read each value from global memory once per tile, then reuse it from fast shared memory - far fewer slow accesses."
+options = [
+  { text = "It reduces the number of output elements" },
+  { text = "It switches to integer math" },
+  { text = "The block loads small tiles of A and B into shared memory once and reuses them, cutting global-memory traffic", correct = true },
+  { text = "It removes the need for a bounds check" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the tiled kernel need two __syncthreads() per tile?"
+explanation = "Both barriers prevent races on the shared tile: read-after-write and write-after-read."
+options = [
+  { text = "To allocate and free the shared tiles" },
+  { text = "One so the tile is fully loaded before multiplying, one so all threads finish multiplying before the tile is overwritten", correct = true },
+  { text = "To copy the result back to the host" },
+  { text = "To coalesce the writes to C" },
+]
+
+[[lessons]]
+title = "Optimization and common pitfalls"
+type = "text"
+duration = "11 min"
+body = "14-optimization-and-common-pitfalls.md"
+
+[[lessons]]
+title = "Quiz: Optimization and common pitfalls"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is warp divergence and why does it hurt performance?"
+explanation = "One instruction pointer per warp: divergent branches serialize the paths. Make whole warps agree."
+options = [
+  { text = "Two kernels running at once - it helps performance" },
+  { text = "Threads in a warp take different branches, so the warp runs both paths (masking threads) - cutting throughput", correct = true },
+  { text = "Threads reading different memory banks" },
+  { text = "The grid being larger than the data" },
+]
+
+[[lessons.quiz]]
+prompt = "What does occupancy refer to?"
+explanation = "Register and shared-memory use bound occupancy; enough occupancy keeps the scheduler busy through stalls."
+options = [
+  { text = "The percentage of the array that is non-zero" },
+  { text = "How full the PCIe bus is" },
+  { text = "How many warps are resident per compute unit - more resident warps means more work to hide memory latency", correct = true },
+  { text = "The number of GPUs in the machine" },
+]
+
+[[lessons.quiz]]
+prompt = "A kernel is faster than the CPU version but the whole program is slower. What is the likely cause?"
+explanation = "Transfers are a classic hidden bottleneck: keep data on the GPU and move only results."
+options = [
+  { text = "The kernel uses too few registers" },
+  { text = "The GPU clock is too low" },
+  { text = "Host-device data transfers over PCIe dominate - copying up and back each call costs more than the compute saved", correct = true },
+  { text = "Warp divergence in the CPU code" },
+]
+
+[[lessons]]
+title = "CUDA vs OpenCL - choosing"
+type = "text"
+duration = "9 min"
+body = "16-cuda-vs-opencl-choosing.md"
+
+[[lessons]]
+title = "Quiz: CUDA vs OpenCL - choosing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "You need maximum performance and the richest library ecosystem on NVIDIA hardware. Which do you pick?"
+explanation = "CUDA's ecosystem (cuBLAS, cuDNN, Nsight) and NVIDIA-first features make it the choice when portability is not required."
+options = [
+  { text = "OpenCL" },
+  { text = "CUDA", correct = true },
+  { text = "Neither works on NVIDIA" },
+  { text = "They perform identically in every case" },
+]
+
+[[lessons.quiz]]
+prompt = "Your code must run on NVIDIA, AMD and Intel GPUs from one source. Which fits best?"
+explanation = "OpenCL is the open, cross-vendor standard; SYCL is a modern higher-level alternative with the same portability goal."
+options = [
+  { text = "CUDA" },
+  { text = "OpenCL (or SYCL)", correct = true },
+  { text = "CUDA compiled three times" },
+  { text = "Neither supports more than one vendor" },
+]
+
+[[lessons.quiz]]
+prompt = "What is true of most people writing new GPU-accelerated code today?"
+explanation = "Raw kernels underpin the tools; knowing them lets you read, debug and extend the libraries most code relies on."
+options = [
+  { text = "Everyone hand-writes CUDA kernels" },
+  { text = "Many use libraries, frameworks (PyTorch), or higher-level models (SYCL, OpenACC) rather than raw kernels", correct = true },
+  { text = "GPUs are no longer used" },
+  { text = "OpenCL is required by law" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "In one sentence, what is a GPU good at?"
+explanation = "Throughput over latency, via SIMT - one kernel replicated across many threads."
+options = [
+  { text = "Finishing a single sequential task with the lowest latency" },
+  { text = "High-throughput data-parallel work: the same operation over huge amounts of data, across thousands of threads", correct = true },
+  { text = "Disk and network input/output" },
+  { text = "Running unpredictable branchy control flow" },
+]
+
+[[lessons.quiz]]
+prompt = "A kernel computes `int i = blockIdx.x * blockDim.x + threadIdx.x;`. What is `i`?"
+explanation = "Block index times block size plus the in-block thread index gives the flattened global index."
+options = [
+  { text = "The block index" },
+  { text = "The number of threads per block" },
+  { text = "This thread's unique global index across the whole grid", correct = true },
+  { text = "The total number of threads" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does nearly every kernel include `if (i < n)`?"
+explanation = "Ceiling-division grid sizing overshoots the data; the bounds check protects the tail."
+options = [
+  { text = "To skip zero elements" },
+  { text = "The launch rounds the thread count up past n, so overhang threads must be guarded from writing out of bounds", correct = true },
+  { text = "To make the kernel asynchronous" },
+  { text = "CUDA syntax requires it" },
+]
+
+[[lessons.quiz]]
+prompt = "Match the pairs: CUDA `__global__`, `<<<...>>>`, `cudaMemcpy`. What are the OpenCL equivalents?"
+explanation = "Kernel qualifier, launch, and the host/device copies map one-to-one between the two APIs."
+options = [
+  { text = "`__kernel`, clEnqueueNDRangeKernel, clEnqueueWrite/ReadBuffer", correct = true },
+  { text = "`__device__`, clCreateContext, clBuildProgram" },
+  { text = "`__local`, clSetKernelArg, clCreateBuffer" },
+  { text = "`__shared__`, clFinish, clReleaseKernel" },
+]
+
+[[lessons.quiz]]
+prompt = "Order the GPU memory spaces from fastest to slowest."
+explanation = "Per-thread registers (fastest), per-block shared/local memory, then large slow global DRAM."
+options = [
+  { text = "Global, shared, registers" },
+  { text = "Registers, shared/local, global", correct = true },
+  { text = "Shared, global, registers" },
+  { text = "They all have the same speed" },
+]
+
+[[lessons.quiz]]
+prompt = "What is memory coalescing and why does it matter?"
+explanation = "Adjacent threads to adjacent addresses = full bandwidth; strided access can be an order of magnitude slower."
+options = [
+  { text = "Merging kernels; it saves launches" },
+  { text = "Contiguous global accesses by a warp combine into few wide transactions - the key to using memory bandwidth", correct = true },
+  { text = "Compressing data in registers" },
+  { text = "Caching the grid configuration" },
+]
+
+[[lessons.quiz]]
+prompt = "In tiled matrix multiply, what does shared memory buy you?"
+explanation = "Load once, synchronize, reuse - the pattern that turns a memory-bound kernel into a fast one."
+options = [
+  { text = "More output elements" },
+  { text = "A smaller grid" },
+  { text = "Each A/B value is read from global memory once per tile and reused many times from fast on-chip memory", correct = true },
+  { text = "Automatic error checking" },
+]
+
+[[lessons.quiz]]
+prompt = "Threads in a warp run `if (threadIdx.x % 2) A(); else B();`. What happens?"
+explanation = "One instruction pointer per warp forces both branch paths to run when threads disagree."
+options = [
+  { text = "Only A() runs" },
+  { text = "The warp is split into two warps" },
+  { text = "Warp divergence: the warp executes both A() and B(), masking the inactive threads on each - reducing throughput", correct = true },
+  { text = "A compile error" },
+]
+
+[[lessons.quiz]]
+prompt = "Your GPU kernel beats the CPU but the program is slower overall. First thing to check?"
+explanation = "Transfers are the classic hidden bottleneck; measure and minimize them before tuning arithmetic."
+options = [
+  { text = "Add more threads per block" },
+  { text = "Switch float to double" },
+  { text = "Host-device transfer cost over PCIe - copy data up once and keep it resident, returning only results", correct = true },
+  { text = "Rewrite in OpenCL" },
+]
+
+[[lessons.quiz]]
+prompt = "When should you reach for CUDA over OpenCL?"
+explanation = "CUDA for NVIDIA performance/ecosystem; OpenCL (or SYCL) when cross-vendor portability is the priority."
+options = [
+  { text = "When the code must run on AMD and Intel too" },
+  { text = "When targeting NVIDIA and you want the richest ecosystem and tooling (cuBLAS, cuDNN, Nsight)", correct = true },
+  { text = "When you want zero host boilerplate" },
+  { text = "CUDA is never preferable" },
+]

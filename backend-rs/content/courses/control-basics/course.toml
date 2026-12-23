@@ -1,0 +1,263 @@
+title = "Control Systems — Basics"
+description = "What control engineering is and where it came from, open vs. closed loop and why feedback works, first- and second-order response, and the PID controller every engineer reaches for first - with side-by-side MATLAB and Python, interactive plots, and a runnable PID lab."
+level = "Beginner"
+
+[[lessons]]
+title = "What is control? A short history"
+type = "text"
+duration = "10 min"
+body = "00-what-is-control-a-short-history.md"
+
+[[lessons]]
+title = "Quiz: What is control? A short history"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In one sentence, what is the core loop of control engineering?"
+explanation = "Control means measuring what a system does and adjusting the input: measure, compare to a goal, correct, repeat."
+options = [
+  { text = "Command an input and never look at the result" },
+  { text = "Measure, compare to a goal, correct, repeat", correct = true },
+  { text = "Solve the plant model once and run it open loop forever" },
+  { text = "Add as much gain as possible until it is fast" },
+]
+
+[[lessons.quiz]]
+prompt = "James Watt's 1788 flyball governor is remembered as what?"
+explanation = "Watt's spinning-ball governor held a steam engine's speed steady and is the first widely-used automatic feedback controller."
+options = [
+  { text = "The first frequency-domain stability tool" },
+  { text = "The first state-space model" },
+  { text = "The first widely-used automatic feedback controller", correct = true },
+  { text = "The first model predictive controller" },
+]
+
+[[lessons.quiz]]
+prompt = "Rudolf Kalman's 1960 contribution split the field by introducing which framework?"
+explanation = "Kalman recast control in state-space and gave the Kalman filter, splitting the field into classic (frequency-domain) and modern (state-space)."
+options = [
+  { text = "State-space and modern control", correct = true },
+  { text = "The root-locus method" },
+  { text = "Proportional-integral-derivative action" },
+  { text = "Active Disturbance Rejection Control" },
+]
+
+[[lessons]]
+title = "Open loop vs. closed loop"
+type = "text"
+duration = "10 min"
+body = "02-open-loop-vs-closed-loop.md"
+
+[[lessons]]
+title = "Quiz: Open loop vs. closed loop"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is the error e defined in a closed-loop system?"
+explanation = "The controller drives the error e = r - y, the setpoint minus the measured output, toward zero."
+options = [
+  { text = "e = y - u, output minus control" },
+  { text = "e = r - y, setpoint minus measurement", correct = true },
+  { text = "e = r + y, setpoint plus measurement" },
+  { text = "e = u - r, control minus setpoint" },
+]
+
+[[lessons.quiz]]
+prompt = "Which benefit does feedback provide that open loop never can?"
+explanation = "Feedback rejects disturbances: when a gust or load pushes the output off, the error grows and the controller pushes back."
+options = [
+  { text = "Zero sensor cost" },
+  { text = "Guaranteed stability with any gain" },
+  { text = "Disturbance rejection", correct = true },
+  { text = "Immunity to measurement noise" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a cost or risk that feedback introduces?"
+explanation = "Feedback needs a sensor and risks instability and sensitivity to measurement noise; managing those trade-offs is control design."
+options = [
+  { text = "It removes the need for any model" },
+  { text = "The risk of instability if you push back too hard", correct = true },
+  { text = "It makes the system slower in every case" },
+  { text = "It eliminates the ability to track a setpoint" },
+]
+
+[[lessons]]
+title = "System response: first & second order"
+type = "text"
+duration = "12 min"
+body = "04-system-response-first-second-order.md"
+
+[[lessons]]
+title = "Quiz: System response: first & second order"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For a first-order system with time constant tau, the output reaches what fraction of its final value in tau seconds?"
+explanation = "A first-order response reaches about 63 percent of its final value in one time constant tau, and about 98 percent in 4 tau."
+options = [
+  { text = "about 37 percent" },
+  { text = "about 50 percent" },
+  { text = "about 63 percent", correct = true },
+  { text = "about 98 percent" },
+]
+
+[[lessons.quiz]]
+prompt = "In a second-order system, which parameter controls how oscillatory the response is?"
+explanation = "The damping ratio zeta sets how oscillatory the response is, while the natural frequency omega_n sets how fast."
+options = [
+  { text = "the damping ratio zeta", correct = true },
+  { text = "the natural frequency omega_n" },
+  { text = "the steady-state gain K" },
+  { text = "the time constant tau" },
+]
+
+[[lessons.quiz]]
+prompt = "Which damping condition gives the fastest response with no overshoot?"
+explanation = "Critically damped (zeta = 1) is the sweet spot: the fastest response with no overshoot; underdamped overshoots and overdamped is sluggish."
+options = [
+  { text = "underdamped, zeta < 1" },
+  { text = "critically damped, zeta = 1", correct = true },
+  { text = "overdamped, zeta > 1" },
+  { text = "undamped, zeta = 0" },
+]
+
+[[lessons]]
+title = "Meet the PID controller"
+type = "text"
+duration = "12 min"
+body = "06-meet-the-pid-controller.md"
+
+[[lessons]]
+title = "Quiz: Meet the PID controller"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which PID term erases the steady-state offset that proportional control alone leaves?"
+explanation = "P alone leaves a steady-state error; the integral term I accumulates past error until the offset is gone."
+options = [
+  { text = "the proportional term P" },
+  { text = "the integral term I", correct = true },
+  { text = "the derivative term D" },
+  { text = "the feedforward term" },
+]
+
+[[lessons.quiz]]
+prompt = "What undesirable side effect does the derivative term D have?"
+explanation = "D reacts to the rate of change and adds damping, but it amplifies noise, so it is almost always filtered."
+options = [
+  { text = "It removes steady-state error" },
+  { text = "It amplifies measurement noise", correct = true },
+  { text = "It causes integral windup" },
+  { text = "It always destabilises the loop" },
+]
+
+[[lessons.quiz]]
+prompt = "Under proportional control of a first-order plant, the step response settles at what value?"
+explanation = "The closed-loop response settles at Kp/(1+Kp), always below 1; that residual gap is the steady-state error the integral term exists to erase."
+options = [
+  { text = "exactly 1, the setpoint" },
+  { text = "Kp / (1 + Kp), just below 1", correct = true },
+  { text = "1 + Kp, above the setpoint" },
+  { text = "zero" },
+]
+
+[[lessons]]
+title = "Lab: simulate a PI controller"
+type = "code"
+duration = "12 min"
+body = "08-lab-simulate-a-pi-controller.md"
+
+[[lessons]]
+title = "Quiz: Lab: simulate a PI controller"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what happens to the steady-state error when you set Ki = 0 (pure P control)?"
+explanation = "With Ki = 0 the loop is pure proportional, so a steady-state offset appears; adding integral action removes it."
+options = [
+  { text = "a steady-state offset appears", correct = true },
+  { text = "the error is driven exactly to zero" },
+  { text = "the output diverges to infinity" },
+  { text = "the controller stops producing any output" },
+]
+
+[[lessons.quiz]]
+prompt = "In the discrete PI loop, how is the integral term updated each step?"
+explanation = "The integral accumulates the error over time: integral += e*dt each step, and the control law is uk = Kp*e + Ki*integral."
+options = [
+  { text = "integral = e / dt" },
+  { text = "integral += e * dt", correct = true },
+  { text = "integral = Kp * e" },
+  { text = "integral -= Kd * e" },
+]
+
+[[lessons.quiz]]
+prompt = "Raising Ki to a large value (e.g. 6) in the lab tends to do what?"
+explanation = "Raising Ki removes the offset faster but the overshoot grows, illustrating the integral term's lag and windup tendency."
+options = [
+  { text = "remove the offset faster but grow the overshoot", correct = true },
+  { text = "eliminate overshoot entirely" },
+  { text = "introduce a permanent steady-state error" },
+  { text = "have no effect on the response" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What single idea unifies every controller from Watt's governor to PID?"
+explanation = "Every feedback loop follows the same idea: measure the output, compare to the goal, and correct."
+options = [
+  { text = "run the input open loop and trust the model" },
+  { text = "measure, compare to a goal, correct", correct = true },
+  { text = "maximise the proportional gain" },
+  { text = "avoid using any sensor" },
+]
+
+[[lessons.quiz]]
+prompt = "A microwave that runs for 30 seconds regardless of food temperature is an example of what?"
+explanation = "Running a fixed time with no measurement and no correction is open-loop control: cheap and simple but helpless against surprises."
+options = [
+  { text = "closed-loop control" },
+  { text = "open-loop control", correct = true },
+  { text = "PID control" },
+  { text = "disturbance rejection" },
+]
+
+[[lessons.quiz]]
+prompt = "Which damping ratio is a common practical target giving about 5 percent overshoot and quick settling?"
+explanation = "A damping ratio of about 0.7 is a common target: roughly 5 percent overshoot with quick settling."
+options = [
+  { text = "zeta = 0.1" },
+  { text = "zeta = 0.7", correct = true },
+  { text = "zeta = 1.5" },
+  { text = "zeta = 0.0" },
+]
+
+[[lessons.quiz]]
+prompt = "Match each PID term to its primary effect."
+explanation = "P pushes proportional to error (faster, stiffer), I removes steady-state offset, and D adds damping to tame overshoot."
+options = [
+  { text = "I adds damping; D removes offset; P amplifies noise" },
+  { text = "P speeds response; I removes offset; D adds damping", correct = true },
+  { text = "P removes offset; I adds damping; D speeds response" },
+  { text = "D removes offset; P adds damping; I amplifies noise" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the recommended practical order for tuning a PID loop?"
+explanation = "Get a reasonable P for speed, add I to remove offset, add a little filtered D to tame overshoot, then stop: simpler loops are more robust."
+options = [
+  { text = "set D first, then I, then P" },
+  { text = "set all three gains as high as possible at once" },
+  { text = "get a reasonable P, add I to remove offset, add a little filtered D", correct = true },
+  { text = "use only I and never P or D" },
+]

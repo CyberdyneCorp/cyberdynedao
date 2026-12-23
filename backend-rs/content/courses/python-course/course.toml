@@ -1,0 +1,263 @@
+title = "Python Course"
+description = "A hands-on introduction to Python: values and types, how the interpreter runs your code, and writing your first runnable script — executed live in a sandboxed interpreter."
+level = "Beginner"
+
+[[lessons]]
+title = "Welcome to Python"
+type = "text"
+duration = "6 min"
+body = "00-welcome-to-python.md"
+
+[[lessons]]
+title = "Quiz: Welcome to Python"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to the lesson, what defines code structure in Python?"
+explanation = "The lesson states that indentation defines structure and there are no curly braces."
+options = [
+  { text = "Curly braces around each block" },
+  { text = "Indentation", correct = true },
+  { text = "Semicolons at the end of lines" },
+  { text = "A separate header file" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the type(x) function tell you?"
+explanation = "The lesson says print() shows a value and type(x) tells you its type."
+options = [
+  { text = "The type of a value", correct = true },
+  { text = "The length of a value" },
+  { text = "Whether a value is true or false" },
+  { text = "The memory address of a value" },
+]
+
+[[lessons.quiz]]
+prompt = "In the example, what do f-strings let you do inside curly braces?"
+explanation = "The comment notes that f-strings drop expressions in { }, as in welcome, {name}."
+options = [
+  { text = "Drop in expressions", correct = true },
+  { text = "Import other modules" },
+  { text = "Define a new function" },
+  { text = "Comment out a line" },
+]
+
+[[lessons]]
+title = "Variables & Types"
+type = "text"
+duration = "9 min"
+body = "02-variables-types.md"
+
+[[lessons]]
+title = "Quiz: Variables & Types"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does the lesson describe Python's typing?"
+explanation = "The lesson says Python is dynamically typed: assign a value and the variable exists, no declaration needed."
+options = [
+  { text = "Statically typed with declarations" },
+  { text = "Dynamically typed", correct = true },
+  { text = "Untyped at runtime" },
+  { text = "Strongly compiled ahead of time" },
+]
+
+[[lessons.quiz]]
+prompt = "Which collection does the lesson recommend when you look things up by name?"
+explanation = "The rule of thumb is a list for an ordered collection and a dict when you look things up by name."
+options = [
+  { text = "A list" },
+  { text = "A dict", correct = true },
+  { text = "A bool" },
+  { text = "A float" },
+]
+
+[[lessons.quiz]]
+prompt = "Given nums = [1, 2, 3], what does nums[-1] return?"
+explanation = "Indexing is 0-based and -1 refers to the last element, which is 3."
+options = [
+  { text = "1" },
+  { text = "3", correct = true },
+  { text = "2" },
+  { text = "An error" },
+]
+
+[[lessons]]
+title = "How Python runs your code"
+type = "text"
+duration = "6 min"
+body = "04-how-python-runs-your-code.md"
+
+[[lessons]]
+title = "Quiz: How Python runs your code"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "When you run a .py file, what does Python compile it to first?"
+explanation = "The lesson explains Python compiles the file to bytecode that a virtual machine then executes."
+options = [
+  { text = "Machine code" },
+  { text = "Bytecode", correct = true },
+  { text = "Assembly" },
+  { text = "HTML" },
+]
+
+[[lessons.quiz]]
+prompt = "How many spaces does the lesson use to group a block via indentation?"
+explanation = "The lesson states indentation of 4 spaces groups a block."
+options = [
+  { text = "2 spaces" },
+  { text = "4 spaces", correct = true },
+  { text = "8 spaces" },
+  { text = "1 tab only" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a comprehension let you do in one expressive line?"
+explanation = "The lesson shows a comprehension that builds a list of squares in one line."
+options = [
+  { text = "Build a list", correct = true },
+  { text = "Compile the file" },
+  { text = "Import a module" },
+  { text = "Define a class" },
+]
+
+[[lessons]]
+title = "Control flow: if, for & while"
+type = "text"
+duration = "11 min"
+body = "06-control-flow-if-for-while.md"
+
+[[lessons]]
+title = "Quiz: Control flow: if, for & while"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In an if / elif / else chain, which branch runs?"
+explanation = "The lesson says branches are tested top to bottom and the first true one runs."
+options = [
+  { text = "The last true one" },
+  { text = "The first true one", correct = true },
+  { text = "All true ones" },
+  { text = "Only the else branch" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the break statement do inside a loop?"
+explanation = "The lesson states break leaves the loop immediately, while continue skips the rest of the current pass."
+options = [
+  { text = "Leaves the loop immediately", correct = true },
+  { text = "Skips the rest of this pass and continues" },
+  { text = "Restarts the loop from the beginning" },
+  { text = "Pauses execution until input" },
+]
+
+[[lessons.quiz]]
+prompt = "When does the lesson suggest reaching for a while loop instead of a for loop?"
+explanation = "The lesson advises using for when you know what you are iterating over and while when you loop until something changes."
+options = [
+  { text = "When you know exactly what you are iterating over" },
+  { text = "When you loop until something changes", correct = true },
+  { text = "When you only need to run the body once" },
+  { text = "When you want to skip even numbers" },
+]
+
+[[lessons]]
+title = "Run your first Python script"
+type = "code"
+duration = "10 min"
+body = "08-run-your-first-python-script.md"
+
+[[lessons]]
+title = "Quiz: Run your first Python script"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the script, how is the average of scores computed?"
+explanation = "The script prints the average as sum(scores) / len(scores) formatted to one decimal place."
+options = [
+  { text = "max(scores) / len(scores)" },
+  { text = "sum(scores) / len(scores)", correct = true },
+  { text = "min(scores) / len(scores)" },
+  { text = "len(scores) / sum(scores)" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the comprehension passed = [s for s in scores if s >= 70] collect?"
+explanation = "The comprehension keeps each score s where s is greater than or equal to 70, the passing threshold."
+options = [
+  { text = "Scores that are at least 70", correct = true },
+  { text = "Scores below 70" },
+  { text = "The highest score only" },
+  { text = "The total of all scores" },
+]
+
+[[lessons.quiz]]
+prompt = "Which function does the script use to get the highest score?"
+explanation = "The script prints the highest value with max(scores)."
+options = [
+  { text = "min(scores)" },
+  { text = "max(scores)", correct = true },
+  { text = "sum(scores)" },
+  { text = "len(scores)" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the defining trait of Python introduced in this course?"
+explanation = "The course opens by stating that in Python indentation defines structure and there are no curly braces."
+options = [
+  { text = "Indentation defines structure", correct = true },
+  { text = "Curly braces define structure" },
+  { text = "Semicolons end every statement" },
+  { text = "Types must be declared before use" },
+]
+
+[[lessons.quiz]]
+prompt = "Which statement about Python's type system is correct?"
+explanation = "Python is dynamically typed: you assign a value and the variable exists without a declaration."
+options = [
+  { text = "It is dynamically typed, so no declaration is needed", correct = true },
+  { text = "Every variable must declare its type first" },
+  { text = "Variables cannot change value once set" },
+  { text = "Only strings and ints are allowed" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Python execute a .py file?"
+explanation = "Python compiles the source to bytecode and a virtual machine executes it line by line."
+options = [
+  { text = "It interprets the raw text with no intermediate step" },
+  { text = "It compiles to bytecode that a virtual machine executes", correct = true },
+  { text = "It translates directly to machine code you manage" },
+  { text = "It requires a manual compile step you run by hand" },
+]
+
+[[lessons.quiz]]
+prompt = "Inside a loop, what is the difference between break and continue?"
+explanation = "break leaves the loop immediately while continue skips the rest of the current pass and moves to the next one."
+options = [
+  { text = "break leaves the loop, continue skips to the next pass", correct = true },
+  { text = "break skips to the next pass, continue leaves the loop" },
+  { text = "Both leave the loop immediately" },
+  { text = "Both skip only even numbers" },
+]
+
+[[lessons.quiz]]
+prompt = "Which collection does the course recommend for looking things up by name?"
+explanation = "The course advises a dict when you look things up by name and a list for an ordered collection."
+options = [
+  { text = "A list" },
+  { text = "A dict", correct = true },
+  { text = "A bool" },
+  { text = "A float" },
+]

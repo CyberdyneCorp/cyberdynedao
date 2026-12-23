@@ -1,0 +1,304 @@
+title = "Analog & Mixed-Signal IC Design -- Intermediate: Op-Amps & Feedback"
+description = "Building blocks into systems: the two-stage op-amp, feedback and stability (loop gain, phase margin, Miller compensation, slew rate), noise (thermal/flicker, input-referred, SNR), bandgap and voltage references, and the OTA and switched-capacitor circuits - with dual SPICE/Python, interactive plots, and a runnable loop-gain / bandgap lab."
+level = "Intermediate"
+
+[[lessons]]
+title = "The two-stage op-amp"
+type = "text"
+duration = "13 min"
+body = "00-the-two-stage-op-amp.md"
+
+[[lessons]]
+title = "Quiz: The two-stage op-amp"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why cascade two gain stages in a precision op-amp?"
+explanation = "A single stage gives g_m r_o (about 30 to 50 dB); cascading two multiplies the gains to about 100 dB."
+options = [
+  { text = "A single stage already gives over 100 dB" },
+  { text = "One stage gives only about 30 to 50 dB, and cascading multiplies the gains", correct = true },
+  { text = "Two stages reduce the input offset to zero" },
+  { text = "It removes the need for any feedback" },
+]
+
+[[lessons.quiz]]
+prompt = "In the two-stage Miller op-amp, what is the role of stage 1?"
+explanation = "Stage 1 is the differential pair with a mirror load: high gain, diff-to-single conversion, sets offset and most noise."
+options = [
+  { text = "A common-source stage that provides the output swing" },
+  { text = "A differential pair with an active mirror load that sets gain, offset, and most noise", correct = true },
+  { text = "A class-AB push-pull output buffer" },
+  { text = "The Miller compensation capacitor" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does an op-amp driving a real resistor or pin add a class-AB output stage?"
+explanation = "The common-source second stage has high output resistance, so a class-AB push-pull buffer is added to drive real loads."
+options = [
+  { text = "To increase the DC gain to (g_m r_o) squared" },
+  { text = "To create the Miller compensation effect" },
+  { text = "The common-source stage has high output resistance, poor for driving resistive loads", correct = true },
+  { text = "To convert the differential signal to single-ended" },
+]
+
+[[lessons]]
+title = "Feedback and stability"
+type = "text"
+duration = "14 min"
+body = "02-feedback-and-stability.md"
+
+[[lessons]]
+title = "Quiz: Feedback and stability"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the loop gain A times beta determine in a feedback amplifier?"
+explanation = "Large loop gain A times beta makes the closed-loop gain depend only on the precise passive feedback network."
+options = [
+  { text = "Only the slew rate" },
+  { text = "Whether closed-loop gain depends on the precise feedback network rather than the transistor", correct = true },
+  { text = "The thermal noise floor" },
+  { text = "The bandgap reference voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "An amplifier oscillates when, at the unity-gain frequency, the phase lag reaches what value?"
+explanation = "If loop gain still exceeds 1 when phase lag reaches -180 degrees, negative feedback becomes positive and it oscillates."
+options = [
+  { text = "-90 degrees" },
+  { text = "-45 degrees" },
+  { text = "-180 degrees, turning negative feedback positive", correct = true },
+  { text = "-60 degrees" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Miller compensation do to the two close poles of a two-stage op-amp?"
+explanation = "Miller compensation splits the poles, pushing the first pole way down so the amp rolls off before the second pole adds phase lag."
+options = [
+  { text = "It removes the second stage entirely" },
+  { text = "Pole splitting: pushes the dominant pole way down so it rolls off before the second pole adds lag", correct = true },
+  { text = "It raises both poles equally" },
+  { text = "It increases the tail current to widen bandwidth" },
+]
+
+[[lessons]]
+title = "Noise in analog circuits"
+type = "text"
+duration = "13 min"
+body = "04-noise-in-analog-circuits.md"
+
+[[lessons]]
+title = "Quiz: Noise in analog circuits"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which noise source is white (flat across frequency)?"
+explanation = "Thermal (Johnson) noise is white, the same at every frequency; flicker noise rises at low frequencies."
+options = [
+  { text = "Flicker (1/f) noise" },
+  { text = "Thermal (Johnson) noise", correct = true },
+  { text = "Quantization noise only" },
+  { text = "Shot noise from the bandgap" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are the input differential-pair transistors made large in a low-noise op-amp?"
+explanation = "Input-referred noise is dominated by the input pair; large devices lower flicker noise and they are biased for low thermal noise."
+options = [
+  { text = "To increase the supply voltage" },
+  { text = "Large W times L lowers flicker noise, and they dominate input-referred noise", correct = true },
+  { text = "To raise the Miller capacitance" },
+  { text = "To reduce the loop gain" },
+]
+
+[[lessons.quiz]]
+prompt = "What technique specifically cancels the flicker noise contributed by the input pair?"
+explanation = "Chopping and correlated double sampling cancel the low-frequency flicker noise the diff pair would otherwise contribute."
+options = [
+  { text = "Miller compensation" },
+  { text = "Pole splitting" },
+  { text = "Chopping and correlated double sampling", correct = true },
+  { text = "Increasing the slew rate" },
+]
+
+[[lessons]]
+title = "Bandgap and voltage references"
+type = "text"
+duration = "13 min"
+body = "06-bandgap-and-voltage-references.md"
+
+[[lessons]]
+title = "Quiz: Bandgap and voltage references"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a bandgap reference achieve a voltage that is flat over temperature?"
+explanation = "A CTAT VBE (falls with T) plus a scaled PTAT delta-VBE (rises with T) cancel slopes to give about 1.2 V flat over temperature."
+options = [
+  { text = "By using a single diode VBE term" },
+  { text = "By adding a scaled PTAT term to a CTAT term so the opposite slopes cancel", correct = true },
+  { text = "By raising the supply voltage" },
+  { text = "By increasing the OSR" },
+]
+
+[[lessons.quiz]]
+prompt = "The PTAT term in a bandgap comes from which quantity?"
+explanation = "delta-VBE = (kT/q) ln N rises with temperature, providing the PTAT term that offsets the falling CTAT VBE."
+options = [
+  { text = "A single base-emitter voltage VBE" },
+  { text = "The difference delta-VBE of two VBE at different current densities, equal to kT/q times ln N", correct = true },
+  { text = "The thermal noise of the load resistor" },
+  { text = "The Miller capacitor charging current" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is PSRR important for a voltage reference?"
+explanation = "PSRR quantifies supply-ripple rejection; without it the supply wiggle would appear directly in Vref and the ADC output."
+options = [
+  { text = "It sets the slew rate of the op-amp" },
+  { text = "Supply ripple must be rejected or it shows up directly in an ADC output", correct = true },
+  { text = "It determines the 1/f corner frequency" },
+  { text = "It fixes the unity-gain bandwidth" },
+]
+
+[[lessons]]
+title = "The OTA and switched-capacitor circuits"
+type = "text"
+duration = "13 min"
+body = "08-the-ota-and-switched-capacitor-circuits.md"
+
+[[lessons]]
+title = "Quiz: The OTA and switched-capacitor circuits"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an Operational Transconductance Amplifier output?"
+explanation = "An OTA outputs a current i_out = g_m times v_id; it drives capacitors, not resistive loads."
+options = [
+  { text = "A voltage proportional to input current" },
+  { text = "A current proportional to its differential input voltage", correct = true },
+  { text = "A fixed 1.2 V reference" },
+  { text = "A square-wave clock" },
+]
+
+[[lessons.quiz]]
+prompt = "A capacitor toggled between two nodes at frequency f_s emulates a resistor of what value?"
+explanation = "Each cycle the switched cap ferries charge C times delta-V; the average current makes R_eq = 1/(C f_s)."
+options = [
+  { text = "R_eq = C times f_s" },
+  { text = "R_eq = 1/(C times f_s)", correct = true },
+  { text = "R_eq = f_s / C" },
+  { text = "R_eq = C / f_s" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are switched-capacitor integrators remarkably precise on silicon?"
+explanation = "Capacitor ratios match to about 0.1% while absolute values vary wildly, so SC time constants (C1/(C2 f_s)) are precise and process-independent."
+options = [
+  { text = "Because absolute capacitor values are very accurate" },
+  { text = "Their time constant is a ratio of capacitors times a clock, and ratios match to about 0.1%", correct = true },
+  { text = "Because on-chip resistors are extremely precise" },
+  { text = "Because the OTA cancels all noise" },
+]
+
+[[lessons]]
+title = "Lab: loop gain, phase margin, and a bandgap curve"
+type = "code"
+duration = "14 min"
+body = "10-lab-loop-gain-phase-margin-and-a-bandgap-curve.md"
+
+[[lessons]]
+title = "Quiz: Lab: loop gain, phase margin, and a bandgap curve"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, why is the feedback factor beta set to 1 for the loop-gain analysis?"
+explanation = "The lab sets beta = 1.0 noting it is unity-gain feedback, the worst case for stability when reading phase margin."
+options = [
+  { text = "To maximize the bandgap accuracy" },
+  { text = "Unity-gain feedback is the worst case for stability", correct = true },
+  { text = "To remove the second pole" },
+  { text = "Because beta = 1 gives the lowest noise" },
+]
+
+[[lessons.quiz]]
+prompt = "What happens in the lab if you move the second pole fp2 down to 5e5?"
+explanation = "The Try it yourself note says moving fp2 down to 5e5 collapses the phase margin so the op-amp rings."
+options = [
+  { text = "The bandgap drift goes to zero" },
+  { text = "The phase margin collapses and the op-amp rings", correct = true },
+  { text = "The loop DC gain doubles" },
+  { text = "The unity-gain crossover disappears" },
+]
+
+[[lessons.quiz]]
+prompt = "How does the lab locate the bandgap flat point over temperature?"
+explanation = "The lab finds flat_T as the temperature where the gradient of Vref vs Tc is minimum (the minimum-slope point)."
+options = [
+  { text = "By taking the maximum of Vref" },
+  { text = "By finding the minimum-slope (minimum gradient) point of Vref vs T", correct = true },
+  { text = "By setting M to zero" },
+  { text = "By integrating the quantization noise" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the total DC gain of an ideal two-stage Miller op-amp?"
+explanation = "Two cascaded stages multiply gains, giving about (g_m r_o) squared, roughly 100 dB."
+options = [
+  { text = "About g_m r_o, roughly 30 to 50 dB" },
+  { text = "Roughly (g_m r_o) squared, about 100 dB", correct = true },
+  { text = "Exactly 1.2 V" },
+  { text = "6.02 N + 1.76 dB" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pair of specifications are independent limits, one small-signal and one large-signal?"
+explanation = "Bandwidth is a small-signal limit; slew rate SR = I_tail/C_c is the large-signal speed limit; both matter independently."
+options = [
+  { text = "PSRR and 1/f corner" },
+  { text = "Bandwidth (small-signal) and slew rate SR = I_tail/C_c (large-signal)", correct = true },
+  { text = "Thermal noise and flicker noise" },
+  { text = "PTAT and CTAT" },
+]
+
+[[lessons.quiz]]
+prompt = "A bandgap reference cancels temperature drift by combining which two terms?"
+explanation = "CTAT (VBE falling at about -2 mV/C) plus a scaled PTAT (delta-VBE rising) cancel to about 1.2 V flat over temperature."
+options = [
+  { text = "Two thermal noise sources" },
+  { text = "A CTAT VBE that falls with T and a scaled PTAT delta-VBE that rises with T", correct = true },
+  { text = "Loop gain and phase margin" },
+  { text = "Two identical VBE terms" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a switched capacitor make an integrator's time constant precise on silicon?"
+explanation = "Replacing the resistor with a switched cap makes the time constant C1/(C2 f_s); capacitor ratios match to about 0.1%."
+options = [
+  { text = "Because absolute capacitance is accurate" },
+  { text = "Because the constant becomes a ratio of capacitors times a clock, and ratios match closely", correct = true },
+  { text = "Because OTAs have infinite output resistance" },
+  { text = "Because thermal noise is white" },
+]
+
+[[lessons.quiz]]
+prompt = "Which quantity is the single most important one in feedback design?"
+explanation = "The loop gain A times beta determines precision, bandwidth, and stability and is the single most important quantity in feedback design."
+options = [
+  { text = "The slew rate" },
+  { text = "The loop gain A times beta", correct = true },
+  { text = "The 1/f corner frequency" },
+  { text = "The PSRR" },
+]

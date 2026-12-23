@@ -1,0 +1,104 @@
+title = "State Estimation & Sensor Fusion — Advanced"
+description = "Nonlinear and modern estimation: the Extended Kalman Filter (Jacobian linearization), the Unscented Kalman Filter (sigma points), the particle filter (importance sampling, weighting, resampling, degeneracy), an intro to factor-graph / MAP smoothing, and multi-sensor fusion with consistency checks (innovations, NEES/NIS). With a runnable EKF range-to-beacon lab, a 1-D particle filter, and an estimation-error plot."
+level = "Advanced"
+
+[[lessons]]
+title = "The Extended Kalman Filter (EKF)"
+type = "text"
+duration = "11 min"
+body = "00-the-extended-kalman-filter-ekf.md"
+
+[[lessons]]
+title = "The Unscented Kalman Filter (UKF)"
+type = "text"
+duration = "10 min"
+body = "01-the-unscented-kalman-filter-ukf.md"
+
+[[lessons]]
+title = "The particle filter"
+type = "text"
+duration = "12 min"
+body = "02-the-particle-filter.md"
+
+[[lessons]]
+title = "EKF: estimating position from range to a beacon"
+type = "code"
+duration = "14 min"
+body = "03-ekf-estimating-position-from-range-to-a-beacon.md"
+
+[[lessons]]
+title = "A 1-D particle filter with low-variance resampling"
+type = "code"
+duration = "14 min"
+body = "04-a-1-d-particle-filter-with-low-variance-resampling.md"
+
+[[lessons]]
+title = "Smoothing (MAP / factor graphs), fusion & consistency"
+type = "text"
+duration = "12 min"
+body = "05-smoothing-map-factor-graphs-fusion-consistency.md"
+
+[[lessons]]
+title = "Quiz: Nonlinear & Modern Estimation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does the Extended Kalman Filter handle nonlinear models?"
+explanation = "The EKF recomputes Jacobians F = ∂f/∂x and H = ∂h/∂x at the latest estimate. It can diverge if the nonlinearity is strong over the uncertainty span."
+options = [
+  { text = "It linearizes f and h via their Jacobians (first-order Taylor) at the current estimate each step, then runs the ordinary Kalman equations", correct = true },
+  { text = "It ignores the nonlinearity entirely" },
+  { text = "It uses sigma points instead of derivatives" },
+  { text = "It only works if the system is already linear" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the core idea of the Unscented Kalman Filter (UKF)?"
+explanation = "The UKF approximates the distribution (sigma points) rather than the function (Jacobian); it's derivative-free and captures more curvature, at similar O(n³) cost."
+options = [
+  { text = "Propagate a deterministic set of sigma points through the EXACT nonlinear function (the unscented transform) — derivative-free, more accurate than the EKF's tangent", correct = true },
+  { text = "Use random particles weighted by likelihood" },
+  { text = "Differentiate the model to second order" },
+  { text = "Assume the system is linear" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the three steps of a particle filter?"
+explanation = "Particles = weighted samples of an arbitrary belief; importance weighting + resampling implement the Bayes filter for non-Gaussian, multi-modal problems."
+options = [
+  { text = "Predict (move particles via the motion model + noise), update (weight by measurement likelihood), and resample (redraw ∝ weight to fight degeneracy)", correct = true },
+  { text = "Linearize, invert, integrate" },
+  { text = "Encode, transmit, decode" },
+  { text = "Sort, filter, average — with no weighting" },
+]
+
+[[lessons.quiz]]
+prompt = "What problem does resampling in a particle filter solve, and what risk does over-resampling create?"
+explanation = "Resample ∝ weight when the effective sample size N_eff ≈ 1/Σwᵢ² drops; low-variance resampling adds less noise, and a little jitter preserves diversity."
+options = [
+  { text = "It fixes degeneracy (a few particles hogging all the weight); resampling too eagerly causes sample impoverishment (loss of diversity). Watch N_eff", correct = true },
+  { text = "It adds new sensors to the system" },
+  { text = "It makes the filter linear" },
+  { text = "It has no downside and should be done every step regardless" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a factor-graph / MAP formulation cast trajectory estimation?"
+explanation = "Gaussian noise turns MAP into least squares; factor nodes are constraints, variable nodes are states, and exploiting sparsity (iSAM) scales modern SLAM."
+options = [
+  { text = "As one big (weighted) nonlinear least-squares problem — minimise the sum of covariance-weighted squared residuals from motion and measurement factors over the whole trajectory", correct = true },
+  { text = "As a single Kalman update with no past states" },
+  { text = "As a linear program with no noise model" },
+  { text = "By ignoring all but the latest measurement" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a NIS/NEES consistency check tell you about a filter?"
+explanation = "Innovations should be zero-mean, white, and consistent with S; NIS = yᵀS⁻¹y and NEES = (x−x̂)ᵀP⁻¹(x−x̂) test that the filter neither over- nor under-states its uncertainty."
+options = [
+  { text = "Whether its reported covariance is honest — NIS/NEES should follow a chi-squared distribution; persistently too high means over-confident, too low means pessimistic", correct = true },
+  { text = "How fast the filter runs" },
+  { text = "The number of sensors used" },
+  { text = "Nothing about uncertainty, only the mean" },
+]

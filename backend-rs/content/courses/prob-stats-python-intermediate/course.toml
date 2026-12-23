@@ -1,0 +1,314 @@
+title = "Probability & Statistics with Python — Intermediate"
+description = "Put statistics to work in Python: the Central Limit Theorem by simulation, confidence intervals with numpy/scipy, hypothesis testing with scipy.stats (t-tests and chi-square), correlation and covariance, simple linear regression, and real-world data wrangling with pandas — with interactive plots and decision diagrams."
+level = "Intermediate"
+
+[[lessons]]
+title = "The Central Limit Theorem by simulation"
+type = "text"
+duration = "11 min"
+body = "00-the-central-limit-theorem-by-simulation.md"
+
+[[lessons]]
+title = "Quiz: The Central Limit Theorem by simulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the Central Limit Theorem say about the mean of many independent samples?"
+explanation = "The CLT says the distribution of the sample mean is approximately Normal even when the source distribution is not."
+options = [
+  { text = "It is approximately Normal regardless of the shape of the original distribution", correct = true },
+  { text = "It always equals the population median" },
+  { text = "It follows the same shape as the original distribution exactly" },
+  { text = "It is uniform between the min and max of the data" },
+]
+
+[[lessons.quiz]]
+prompt = "In the simulation, what is the standard error of the sample mean equal to?"
+explanation = "The standard error is sigma divided by the square root of n, so it shrinks as n grows."
+options = [
+  { text = "The population standard deviation times n" },
+  { text = "The population standard deviation divided by the square root of n", correct = true },
+  { text = "The population variance divided by n squared" },
+  { text = "Always exactly 1.0" },
+]
+
+[[lessons.quiz]]
+prompt = "How do you compute one mean per row from a `(reps, n)` array of draws?"
+explanation = "`axis=1` reduces along the columns, giving one mean per row (one per repetition)."
+options = [
+  { text = "`draws.mean(axis=1)`", correct = true },
+  { text = "`draws.mean(axis=0)`" },
+  { text = "`draws.sum()`" },
+  { text = "`draws.std(ddof=1)`" },
+]
+
+[[lessons]]
+title = "Confidence intervals with numpy & scipy"
+type = "text"
+duration = "11 min"
+body = "02-confidence-intervals-with-numpy-scipy.md"
+
+[[lessons]]
+title = "Quiz: Confidence intervals with numpy & scipy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the standard error of the mean in terms of the sample standard deviation `s`?"
+explanation = "The standard error of the mean is `s / sqrt(n)`."
+options = [
+  { text = "`s` times the square root of n" },
+  { text = "`s` divided by the square root of n", correct = true },
+  { text = "`s` divided by n squared" },
+  { text = "`s` plus n" },
+]
+
+[[lessons.quiz]]
+prompt = "Why use the t-distribution rather than the Normal for small-sample confidence intervals?"
+explanation = "When sigma is estimated from a small sample, the t-distribution's heavier tails give the correct, wider interval."
+options = [
+  { text = "It has heavier tails, accounting for estimating sigma from the data", correct = true },
+  { text = "It is always narrower than the Normal" },
+  { text = "It does not require knowing the sample size" },
+  { text = "It only applies to proportions" },
+]
+
+[[lessons.quiz]]
+prompt = "Which scipy call builds a 95% confidence interval for the mean in one line?"
+explanation = "`stats.t.interval` returns the lower and upper bounds for the given confidence level, df, location and scale."
+options = [
+  { text = "`stats.t.interval(0.95, df=n-1, loc=mean, scale=se)`", correct = true },
+  { text = "`stats.norm.pdf(mean)`" },
+  { text = "`stats.ttest_ind(a, b)`" },
+  { text = "`np.percentile(x, 95)`" },
+]
+
+[[lessons]]
+title = "Hypothesis testing with scipy.stats"
+type = "text"
+duration = "12 min"
+body = "04-hypothesis-testing-with-scipy-stats.md"
+
+[[lessons]]
+title = "Quiz: Hypothesis testing with scipy.stats"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a p-value?"
+explanation = "A p-value is the probability of observing data at least this extreme assuming the null hypothesis holds."
+options = [
+  { text = "The probability of a result at least this extreme if the null hypothesis were true", correct = true },
+  { text = "The probability that the null hypothesis is true" },
+  { text = "The probability that the alternative hypothesis is true" },
+  { text = "The size of the observed effect" },
+]
+
+[[lessons.quiz]]
+prompt = "Which scipy function compares the means of two independent groups without assuming equal variances?"
+explanation = "`ttest_ind` with `equal_var=False` is Welch's t-test, the safer default for two-sample comparisons."
+options = [
+  { text = "`stats.ttest_ind(a, b, equal_var=False)`", correct = true },
+  { text = "`stats.ttest_1samp(a, 0)`" },
+  { text = "`stats.chi2_contingency(a)`" },
+  { text = "`stats.linregress(a, b)`" },
+]
+
+[[lessons.quiz]]
+prompt = "Which test checks whether two categorical variables in a contingency table are independent?"
+explanation = "`chi2_contingency` tests independence of the row and column categories of a contingency table."
+options = [
+  { text = "`stats.ttest_rel`" },
+  { text = "`stats.chi2_contingency`", correct = true },
+  { text = "`stats.norm.cdf`" },
+  { text = "`np.corrcoef`" },
+]
+
+[[lessons]]
+title = "Correlation & covariance"
+type = "text"
+duration = "10 min"
+body = "06-correlation-covariance.md"
+
+[[lessons]]
+title = "Quiz: Correlation & covariance"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the range of the Pearson correlation coefficient r?"
+explanation = "The correlation coefficient is standardised to lie between -1 and 1."
+options = [
+  { text = "From 0 to 1" },
+  { text = "From -1 to 1", correct = true },
+  { text = "From -infinity to infinity" },
+  { text = "From 0 to 100" },
+]
+
+[[lessons.quiz]]
+prompt = "Which NumPy function returns the Pearson correlation matrix of two arrays?"
+explanation = "`np.corrcoef` returns the correlation matrix; `np.cov` returns the (unstandardised) covariance matrix."
+options = [
+  { text = "`np.corrcoef(x, y)`", correct = true },
+  { text = "`np.cov(x, y)`" },
+  { text = "`np.polyfit(x, y, 1)`" },
+  { text = "`np.histogram(x)`" },
+]
+
+[[lessons.quiz]]
+prompt = "Why can a strong relationship still show a correlation r near zero?"
+explanation = "Pearson r captures only linear association, so a strong nonlinear (e.g. parabolic) relationship can give r near zero."
+options = [
+  { text = "Because r only measures linear association, missing curved relationships", correct = true },
+  { text = "Because correlation always equals zero for related variables" },
+  { text = "Because NumPy rounds small correlations to zero" },
+  { text = "Because covariance and correlation are unrelated" },
+]
+
+[[lessons]]
+title = "Simple linear regression"
+type = "text"
+duration = "11 min"
+body = "08-simple-linear-regression.md"
+
+[[lessons]]
+title = "Quiz: Simple linear regression"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does ordinary least-squares regression minimise?"
+explanation = "Least squares fits the line that minimises the sum of squared vertical residuals."
+options = [
+  { text = "The sum of squared vertical residuals between points and the line", correct = true },
+  { text = "The maximum horizontal distance to the line" },
+  { text = "The number of points above the line" },
+  { text = "The correlation between x and y" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `R**2` (the square of `rvalue`) from `stats.linregress` tell you?"
+explanation = "R-squared is the fraction of the variance in y that the fitted line explains."
+options = [
+  { text = "The fraction of variance in y explained by the line", correct = true },
+  { text = "The slope of the regression line" },
+  { text = "The number of data points" },
+  { text = "The p-value for the intercept" },
+]
+
+[[lessons.quiz]]
+prompt = "Which call gives the slope and intercept of a degree-1 fit with NumPy?"
+explanation = "`np.polyfit(x, y, deg=1)` returns the coefficients [slope, intercept] of the best-fit line."
+options = [
+  { text = "`np.polyfit(x, y, deg=1)`", correct = true },
+  { text = "`np.corrcoef(x, y)`" },
+  { text = "`np.histogram(x, y)`" },
+  { text = "`np.percentile(x, 1)`" },
+]
+
+[[lessons]]
+title = "Real-world data wrangling with pandas"
+type = "text"
+duration = "12 min"
+body = "10-real-world-data-wrangling-with-pandas.md"
+
+[[lessons]]
+title = "Quiz: Real-world data wrangling with pandas"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which call counts the missing values in each column of a DataFrame?"
+explanation = "`df.isna()` marks missing cells as True and `.sum()` counts them per column."
+options = [
+  { text = "`df.isna().sum()`", correct = true },
+  { text = "`df.dropna()`" },
+  { text = "`df.describe()`" },
+  { text = "`df.corr()`" },
+]
+
+[[lessons.quiz]]
+prompt = "What does `pivot_table(values='revenue', index='city', columns='quarter', aggfunc='sum')` produce?"
+explanation = "A pivot table reshapes long data into a grid indexed by city with quarter columns, summing revenue in each cell."
+options = [
+  { text = "A grid of summed revenue with cities as rows and quarters as columns", correct = true },
+  { text = "A single total revenue number" },
+  { text = "A correlation matrix of revenue" },
+  { text = "The first rows of the table" },
+]
+
+[[lessons.quiz]]
+prompt = "Which method adds columns from another table by matching on a key, keeping all left rows?"
+explanation = "A left merge on the key column keeps every row of the left table and attaches matching columns from the right."
+options = [
+  { text = "`df.merge(other, on='city', how='left')`", correct = true },
+  { text = "`df.groupby('city')`" },
+  { text = "`df.fillna(0)`" },
+  { text = "`df.sort_values('city')`" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Central Limit Theorem explains why which distribution appears so often in inference?"
+explanation = "The CLT makes the sample mean approximately Normal, which is why Normal-based methods are so widely used."
+options = [
+  { text = "The uniform distribution" },
+  { text = "The Normal distribution", correct = true },
+  { text = "The Poisson distribution" },
+  { text = "The exponential distribution" },
+]
+
+[[lessons.quiz]]
+prompt = "A 95% confidence interval for the mean uses which standard-error expression?"
+explanation = "The CI is the mean plus or minus a critical value times the standard error `s / sqrt(n)`."
+options = [
+  { text = "`s * sqrt(n)`" },
+  { text = "`s / sqrt(n)`", correct = true },
+  { text = "`s / n**2`" },
+  { text = "`s + n`" },
+]
+
+[[lessons.quiz]]
+prompt = "Which scipy function performs a two-sample comparison of means (Welch's t-test)?"
+explanation = "`ttest_ind` with `equal_var=False` compares two independent group means without assuming equal variances."
+options = [
+  { text = "`stats.ttest_ind(a, b, equal_var=False)`", correct = true },
+  { text = "`stats.chi2_contingency(a)`" },
+  { text = "`stats.linregress(a, b)`" },
+  { text = "`np.corrcoef(a, b)`" },
+]
+
+[[lessons.quiz]]
+prompt = "A correlation coefficient of r near -1 indicates what?"
+explanation = "Values of r near -1 indicate a strong negative linear association."
+options = [
+  { text = "A strong positive linear relationship" },
+  { text = "A strong negative linear relationship", correct = true },
+  { text = "No relationship at all" },
+  { text = "A perfectly curved relationship" },
+]
+
+[[lessons.quiz]]
+prompt = "In `stats.linregress`, what does `rvalue**2` represent?"
+explanation = "R-squared, the square of the r value, is the fraction of variance the regression line explains."
+options = [
+  { text = "The slope of the line" },
+  { text = "The fraction of variance in y explained by the model", correct = true },
+  { text = "The residual standard error" },
+  { text = "The number of observations" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pandas operation reshapes long data into a grid of one aggregated statistic?"
+explanation = "`pivot_table` reshapes long rows into a grid indexed by one variable with another as columns, aggregating the values."
+options = [
+  { text = "`df.isna()`" },
+  { text = "`df.pivot_table(...)`", correct = true },
+  { text = "`df.dropna()`" },
+  { text = "`df.head()`" },
+]

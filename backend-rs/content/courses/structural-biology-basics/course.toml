@@ -1,0 +1,314 @@
+title = "Structural Biology — Basics"
+description = "An intuitive introduction to the shapes of life's molecules. We build from amino acids and the peptide bond to the four levels of protein structure, the secondary-structure elements captured by the Ramachandran plot, the double helix of DNA and base pairing, and how the hydrophobic effect and weak forces hold folded molecules together. Interactive plots and pathway diagrams throughout."
+level = "Beginner"
+
+[[lessons]]
+title = "Amino acids and the peptide bond"
+type = "text"
+duration = "10 min"
+body = "00-amino-acids-and-the-peptide-bond.md"
+
+[[lessons]]
+title = "Quiz: Amino acids and the peptide bond"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What distinguishes the 20 standard amino acids from one another?"
+explanation = "All share the same backbone; only the side chain differs."
+options = [
+  { text = "Their side chains (R groups)", correct = true },
+  { text = "Their backbone amino group" },
+  { text = "Their backbone carboxyl group" },
+  { text = "Their alpha-carbon hydrogen" },
+]
+
+[[lessons.quiz]]
+prompt = "The peptide bond is usually planar because:"
+explanation = "Resonance gives the amide bond partial double-bond character, restricting rotation."
+options = [
+  { text = "the amide C-N bond has partial double-bond character", correct = true },
+  { text = "it is a true carbon-carbon double bond" },
+  { text = "the side chains lock it in place" },
+  { text = "it contains a disulfide linkage" },
+]
+
+[[lessons.quiz]]
+prompt = "Which torsion angles set a residue's backbone conformation?"
+explanation = "Because the peptide unit is planar, conformation is captured by phi and psi."
+options = [
+  { text = "phi and psi", correct = true },
+  { text = "alpha and beta" },
+  { text = "the peptide-bond omega angle only" },
+  { text = "the chi side-chain angles only" },
+]
+
+[[lessons]]
+title = "Secondary structure: helices and sheets"
+type = "text"
+duration = "11 min"
+body = "02-secondary-structure-helices-and-sheets.md"
+
+[[lessons]]
+title = "Quiz: Secondary structure: helices and sheets"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Secondary structure is stabilised mainly by:"
+explanation = "Helices and sheets form via backbone C=O to N-H hydrogen bonds."
+options = [
+  { text = "backbone hydrogen bonds (C=O to N-H)", correct = true },
+  { text = "disulfide bonds" },
+  { text = "side-chain salt bridges" },
+  { text = "covalent peptide bonds" },
+]
+
+[[lessons.quiz]]
+prompt = "In a right-handed alpha-helix, each C=O hydrogen-bonds to the N-H of the residue:"
+explanation = "The alpha-helix uses an i to i+4 hydrogen-bond pattern, 3.6 residues per turn."
+options = [
+  { text = "four residues ahead (i to i+4)", correct = true },
+  { text = "in the adjacent strand" },
+  { text = "one residue ahead (i to i+1)" },
+  { text = "at the opposite terminus" },
+]
+
+[[lessons.quiz]]
+prompt = "Which beta-sheet arrangement gives straighter, stronger hydrogen bonds?"
+explanation = "Antiparallel strands form straighter, stronger hydrogen bonds than parallel ones."
+options = [
+  { text = "Antiparallel", correct = true },
+  { text = "Parallel" },
+  { text = "Left-handed" },
+  { text = "Coiled-coil" },
+]
+
+[[lessons]]
+title = "The Ramachandran plot"
+type = "text"
+duration = "10 min"
+body = "04-the-ramachandran-plot.md"
+
+[[lessons]]
+title = "Quiz: The Ramachandran plot"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The Ramachandran plot maps which two variables?"
+explanation = "It plots the two backbone torsion angles, phi and psi."
+options = [
+  { text = "phi versus psi", correct = true },
+  { text = "temperature versus stability" },
+  { text = "resolution versus R-factor" },
+  { text = "ligand concentration versus saturation" },
+]
+
+[[lessons.quiz]]
+prompt = "Which residue can occupy normally disallowed regions because it lacks a side chain?"
+explanation = "Glycine has only a hydrogen side chain, so it tolerates conformations others cannot."
+options = [
+  { text = "Glycine", correct = true },
+  { text = "Tryptophan" },
+  { text = "Phenylalanine" },
+  { text = "Arginine" },
+]
+
+[[lessons.quiz]]
+prompt = "Most (phi, psi) combinations are forbidden because of:"
+explanation = "Disallowed regions correspond to conformations that cause atomic overlap."
+options = [
+  { text = "steric clashes between atoms", correct = true },
+  { text = "lack of hydrogen bonding" },
+  { text = "the loss of disulfide bonds" },
+  { text = "electrostatic repulsion of phosphates" },
+]
+
+[[lessons]]
+title = "Tertiary and quaternary structure"
+type = "text"
+duration = "11 min"
+body = "06-tertiary-and-quaternary-structure.md"
+
+[[lessons]]
+title = "Quiz: Tertiary and quaternary structure"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Tertiary structure refers to:"
+explanation = "Tertiary structure is the complete 3D fold of one chain."
+options = [
+  { text = "the full 3D fold of a single polypeptide chain", correct = true },
+  { text = "the local helices and sheets only" },
+  { text = "the assembly of multiple subunits" },
+  { text = "the linear amino-acid sequence" },
+]
+
+[[lessons.quiz]]
+prompt = "Which covalent bond can staple distant parts of a folded chain together?"
+explanation = "Disulfide bonds are covalent cross-links formed between two cysteine side chains."
+options = [
+  { text = "Disulfide bond between cysteines", correct = true },
+  { text = "Hydrogen bond" },
+  { text = "Van der Waals contact" },
+  { text = "Salt bridge" },
+]
+
+[[lessons.quiz]]
+prompt = "Quaternary structure describes:"
+explanation = "Quaternary structure is how separate subunits associate, as in haemoglobin."
+options = [
+  { text = "the assembly of multiple folded subunits into a complex", correct = true },
+  { text = "the hydrophobic core of one domain" },
+  { text = "a single alpha-helix" },
+  { text = "the sugar-phosphate backbone" },
+]
+
+[[lessons]]
+title = "Nucleic-acid structure and the double helix"
+type = "text"
+duration = "11 min"
+body = "08-nucleic-acid-structure-and-the-double-helix.md"
+
+[[lessons]]
+title = "Quiz: Nucleic-acid structure and the double helix"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In DNA, adenine pairs with which base?"
+explanation = "A pairs with T (two hydrogen bonds); G pairs with C."
+options = [
+  { text = "Thymine", correct = true },
+  { text = "Guanine" },
+  { text = "Cytosine" },
+  { text = "Uracil" },
+]
+
+[[lessons.quiz]]
+prompt = "A G-C base pair is held by how many hydrogen bonds?"
+explanation = "G-C pairs have three hydrogen bonds; A-T pairs have two."
+options = [
+  { text = "Three", correct = true },
+  { text = "Two" },
+  { text = "One" },
+  { text = "Four" },
+]
+
+[[lessons.quiz]]
+prompt = "The two strands of the DNA double helix are:"
+explanation = "The strands run antiparallel (one 5'->3', the other 3'->5')."
+options = [
+  { text = "antiparallel", correct = true },
+  { text = "parallel" },
+  { text = "identical in sequence" },
+  { text = "joined by covalent bonds between bases" },
+]
+
+[[lessons]]
+title = "Forces that fold and stabilise molecules"
+type = "text"
+duration = "10 min"
+body = "10-forces-that-fold-and-stabilise-molecules.md"
+
+[[lessons]]
+title = "Quiz: Forces that fold and stabilise molecules"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "The dominant driving force of protein folding is:"
+explanation = "Burying nonpolar side chains away from water (the hydrophobic effect) drives folding."
+options = [
+  { text = "the hydrophobic effect", correct = true },
+  { text = "covalent peptide-bond formation" },
+  { text = "magnetic attraction" },
+  { text = "gravitational settling" },
+]
+
+[[lessons.quiz]]
+prompt = "Typical net stability of a small folded protein is about:"
+explanation = "Proteins are only marginally stable, by roughly 20-60 kJ/mol."
+options = [
+  { text = "20-60 kJ/mol (marginally stable)", correct = true },
+  { text = "several thousand kJ/mol" },
+  { text = "exactly zero" },
+  { text = "negative infinity" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is NOT a noncovalent force stabilising a fold?"
+explanation = "The peptide bond is covalent; folding stability comes from weak noncovalent forces."
+options = [
+  { text = "Peptide bond", correct = true },
+  { text = "Hydrogen bond" },
+  { text = "Van der Waals contact" },
+  { text = "Salt bridge" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which group makes amino acids chemically distinct from each other?"
+explanation = "Only the side chain varies among the 20 standard amino acids."
+options = [
+  { text = "The side chain", correct = true },
+  { text = "The amino group" },
+  { text = "The carboxyl group" },
+  { text = "The alpha-carbon" },
+]
+
+[[lessons.quiz]]
+prompt = "An alpha-helix has roughly how many residues per turn?"
+explanation = "The alpha-helix has about 3.6 residues per turn."
+options = [
+  { text = "3.6", correct = true },
+  { text = "2.0" },
+  { text = "10.5" },
+  { text = "7.2" },
+]
+
+[[lessons.quiz]]
+prompt = "The Ramachandran plot is primarily used to:"
+explanation = "It shows allowed phi/psi combinations and flags improbable conformations."
+options = [
+  { text = "check whether backbone conformations are sterically allowed", correct = true },
+  { text = "measure X-ray wavelength" },
+  { text = "count subunits in a complex" },
+  { text = "determine GC content" },
+]
+
+[[lessons.quiz]]
+prompt = "Hemoglobin's four-subunit assembly is an example of:"
+explanation = "Multiple subunits assembling into one complex is quaternary structure."
+options = [
+  { text = "quaternary structure", correct = true },
+  { text = "secondary structure" },
+  { text = "primary structure" },
+  { text = "a disulfide bond" },
+]
+
+[[lessons.quiz]]
+prompt = "Which base pair is more stable per pair in DNA?"
+explanation = "G-C pairs have three hydrogen bonds, so higher GC content raises melting temperature."
+options = [
+  { text = "G-C (three hydrogen bonds)", correct = true },
+  { text = "A-T (two hydrogen bonds)" },
+  { text = "A-G" },
+  { text = "C-T" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are proteins described as marginally stable?"
+explanation = "Net stability is a small difference between large opposing terms, around 20-60 kJ/mol."
+options = [
+  { text = "stabilising and destabilising contributions nearly cancel", correct = true },
+  { text = "they are held together by one strong covalent bond" },
+  { text = "they never unfold under any condition" },
+  { text = "they have no hydrophobic core" },
+]

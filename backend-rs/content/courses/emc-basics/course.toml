@@ -1,0 +1,110 @@
+title = "EMC / EMI — Basics"
+description = "Electromagnetic compatibility from the ground up: emissions vs immunity, the decibel units EMC engineers live in, how interference couples (source–path–victim), grounding and return current, shielding, and the regulatory standards. With runnable dB-unit and shielding labs."
+level = "Beginner"
+
+[[lessons]]
+title = "What is EMC?"
+type = "text"
+duration = "10 min"
+body = "00-what-is-emc.md"
+
+[[lessons]]
+title = "Decibels & EMC units"
+type = "text"
+duration = "11 min"
+body = "01-decibels-emc-units.md"
+
+[[lessons]]
+title = "dB & EMC unit calculator"
+type = "code"
+duration = "12 min"
+body = "02-db-emc-unit-calculator.md"
+
+[[lessons]]
+title = "Sources & coupling paths"
+type = "text"
+duration = "11 min"
+body = "03-sources-coupling-paths.md"
+
+[[lessons]]
+title = "Grounding & return current"
+type = "text"
+duration = "11 min"
+body = "04-grounding-return-current.md"
+
+[[lessons]]
+title = "Shielding effectiveness"
+type = "code"
+duration = "12 min"
+body = "05-shielding-effectiveness.md"
+
+[[lessons]]
+title = "Standards & testing"
+type = "text"
+duration = "10 min"
+body = "06-standards-testing.md"
+
+[[lessons]]
+title = "Quiz: EMC Foundations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the two halves of EMC?"
+explanation = "EMC = being electromagnetically polite (emissions under limits) AND robust (immune), each in conducted and radiated forms."
+options = [
+  { text = "Emissions (interference you produce) and immunity/susceptibility (withstanding interference)", correct = true },
+  { text = "Voltage and current" },
+  { text = "Analog and digital" },
+  { text = "AC and DC" },
+]
+
+[[lessons.quiz]]
+prompt = "1 mV expressed in dBµV is…"
+explanation = "dBµV = 20·log10(V/1µV); 1mV/1µV = 1000, and 20·log10(1000) = 60 dBµV. Path effects then add/subtract in dB."
+options = [
+  { text = "60 dBµV (20·log10(1mV/1µV) = 20·log10(1000))", correct = true },
+  { text = "3 dBµV" },
+  { text = "120 dBµV" },
+  { text = "1000 dBµV" },
+]
+
+[[lessons.quiz]]
+prompt = "What are the three links every EMC problem requires?"
+explanation = "Interference needs a source, a path (conducted/radiated, common/differential), and a victim; reduce the source, break the path, or harden the victim."
+options = [
+  { text = "Source, coupling path, and victim — break any one to fix it", correct = true },
+  { text = "Resistor, capacitor, inductor" },
+  { text = "Power, ground, signal" },
+  { text = "Peak, average, quasi-peak" },
+]
+
+[[lessons.quiz]]
+prompt = "At high frequency, where does a signal's return current actually flow?"
+explanation = "HF return current hugs the trace to minimise loop inductance/area; breaking that path (split plane) creates a large radiating/susceptible loop."
+options = [
+  { text = "Along the path of least inductance — directly under the signal trace in the reference plane", correct = true },
+  { text = "Through the path of least DC resistance, anywhere on the plane" },
+  { text = "It does not return" },
+  { text = "Only through the power supply" },
+]
+
+[[lessons.quiz]]
+prompt = "Which noise mode is the main culprit for radiated emissions, especially on cables?"
+explanation = "Common-mode currents turn cables into antennas; they're hardest to control and usually dominate radiated emissions (cured with CM chokes/grounding)."
+options = [
+  { text = "Common-mode — current flowing the same direction on all conductors, returning through ground/parasitics", correct = true },
+  { text = "Differential-mode only" },
+  { text = "DC current" },
+  { text = "There is no difference" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a LISN do in conducted-emissions testing?"
+explanation = "The Line Impedance Stabilisation Network standardises the supply impedance and couples conducted noise (≈150kHz–30MHz) to the analyzer in dBµV."
+options = [
+  { text = "Presents a defined, stable impedance on the power leads and taps off the noise for measurement", correct = true },
+  { text = "Radiates a test field" },
+  { text = "Measures temperature" },
+  { text = "Generates the clock" },
+]

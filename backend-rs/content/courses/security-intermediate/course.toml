@@ -1,0 +1,110 @@
+title = "Cybersecurity — Intermediate"
+description = "Modern cryptography you can reason about: symmetric vs asymmetric, key exchange, signatures and PKI; password storage done right; the OWASP Top 10 in depth; and the auth protocols (OAuth2, JWT) behind real apps."
+level = "Intermediate"
+
+[[lessons]]
+title = "Symmetric vs asymmetric cryptography"
+type = "text"
+duration = "11 min"
+body = "00-symmetric-vs-asymmetric-cryptography.md"
+
+[[lessons]]
+title = "Hashing, salts & password storage"
+type = "text"
+duration = "10 min"
+body = "01-hashing-salts-password-storage.md"
+
+[[lessons]]
+title = "Diffie–Hellman key exchange (toy)"
+type = "code"
+duration = "13 min"
+body = "02-diffie-hellman-key-exchange-toy.md"
+
+[[lessons]]
+title = "Digital signatures & PKI"
+type = "text"
+duration = "9 min"
+body = "03-digital-signatures-pki.md"
+
+[[lessons]]
+title = "The OWASP Top 10"
+type = "text"
+duration = "11 min"
+body = "04-the-owasp-top-10.md"
+
+[[lessons]]
+title = "SQL injection: why parameterisation matters"
+type = "code"
+duration = "11 min"
+body = "05-sql-injection-why-parameterisation-matters.md"
+
+[[lessons]]
+title = "Auth protocols: sessions, OAuth2 & JWT"
+type = "text"
+duration = "10 min"
+body = "06-auth-protocols-sessions-oauth2-jwt.md"
+
+[[lessons]]
+title = "Quiz: Applied Cryptography & Web Security"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why does TLS use both asymmetric and symmetric crypto?"
+explanation = "The hybrid scheme solves key distribution (asymmetric) then encrypts bulk data quickly (symmetric)."
+options = [
+  { text = "Asymmetric to exchange a key safely, then fast symmetric crypto for the data", correct = true },
+  { text = "Asymmetric is used for everything because it's faster" },
+  { text = "Symmetric authenticates the server" },
+  { text = "To avoid needing certificates" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a salt protect against?"
+explanation = "A unique per-password salt makes precomputed tables useless and de-duplicates equal passwords."
+options = [
+  { text = "Precomputed rainbow-table lookups and identical-password collisions", correct = true },
+  { text = "Network eavesdropping" },
+  { text = "Expired certificates" },
+  { text = "Cross-site scripting" },
+]
+
+[[lessons.quiz]]
+prompt = "In Diffie–Hellman, what does an eavesdropper who sees g, p and both public keys still lack?"
+explanation = "The public values are safe to share; deriving a private exponent (discrete log) is computationally hard."
+options = [
+  { text = "The shared secret — recovering it requires the hard discrete-log problem", correct = true },
+  { text = "The prime modulus p" },
+  { text = "The generator g" },
+  { text = "The public keys" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a digital signature prove a message wasn't altered?"
+explanation = "Verifying the signature against the recomputed hash confirms origin and integrity."
+options = [
+  { text = "The signer encrypts the message hash with their private key; verifiers check it against the message", correct = true },
+  { text = "It encrypts the whole message with a shared key" },
+  { text = "It Base64-encodes the message" },
+  { text = "It stores the message in a database" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a parameterised query stop SQL injection?"
+explanation = "With bound parameters, malicious text is treated as data, not executable SQL."
+options = [
+  { text = "Input is bound as a value and can never change the query's structure", correct = true },
+  { text = "It encrypts the user input" },
+  { text = "It hashes the database" },
+  { text = "It runs the query twice" },
+]
+
+[[lessons.quiz]]
+prompt = "What's a key caveat of a JWT's payload?"
+explanation = "JWT claims are readable by anyone; the signature guarantees integrity, not confidentiality."
+options = [
+  { text = "It's only Base64-encoded (signed, not encrypted) — never put secrets in it", correct = true },
+  { text = "It is fully encrypted and safe for secrets" },
+  { text = "It can never expire" },
+  { text = "It must be stored server-side" },
+]

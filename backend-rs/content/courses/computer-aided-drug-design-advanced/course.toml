@@ -1,0 +1,314 @@
+title = "Computer-Aided Drug Design (CADD) — Advanced"
+description = "State-of-the-art and applied CADD. Fragment-based drug design and the efficiency metrics that drive it; de novo molecular design and generative AI (VAEs, reinforcement learning, diffusion models); deep-learning structure prediction (AlphaFold) and structure-based generation; multi-parameter and free-energy-driven lead optimisation; and real case studies from HIV protease inhibitors to modern AI-discovered candidates. Interactive efficiency and learning plots."
+level = "Advanced"
+
+[[lessons]]
+title = "Fragment-based drug design"
+type = "text"
+duration = "12 min"
+body = "00-fragment-based-drug-design.md"
+
+[[lessons]]
+title = "Quiz: Fragment-based drug design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Fragment-based drug design starts from molecules that are:"
+explanation = "Fragments (<300 Da) bind weakly but sample chemical space efficiently."
+options = [
+  { text = "small and weakly binding but cover chemical space efficiently", correct = true },
+  { text = "large and tightly binding drug-sized compounds" },
+  { text = "only natural products over 1000 Da" },
+  { text = "polymers with no binding affinity" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are sensitive biophysical methods (X-ray, NMR, SPR) needed in FBDD?"
+explanation = "Millimolar-range binding requires biophysical techniques to confirm."
+options = [
+  { text = "fragments bind weakly and need sensitive detection", correct = true },
+  { text = "fragments are radioactive" },
+  { text = "fragments cannot be dissolved" },
+  { text = "fragments are too large to detect" },
+]
+
+[[lessons.quiz]]
+prompt = "Ligand efficiency (LE) measures:"
+explanation = "LE normalises binding energy by heavy-atom count; fragments score well."
+options = [
+  { text = "binding free energy per heavy atom", correct = true },
+  { text = "molecular weight per ring" },
+  { text = "solubility per gram" },
+  { text = "number of atoms per dollar" },
+]
+
+[[lessons]]
+title = "De novo molecular design"
+type = "text"
+duration = "12 min"
+body = "02-de-novo-molecular-design.md"
+
+[[lessons]]
+title = "Quiz: De novo molecular design"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "De novo design differs from screening because it:"
+explanation = "De novo generates new structures instead of screening existing ones."
+options = [
+  { text = "builds novel molecules to satisfy a target rather than searching a library", correct = true },
+  { text = "only tests molecules already in a catalogue" },
+  { text = "avoids any scoring" },
+  { text = "ignores the target entirely" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the central challenge of de novo design?"
+explanation = "Drug-like space is about 10^60 molecules; steering toward good, makeable ones is hard."
+options = [
+  { text = "navigating vast chemical space toward potent, synthesisable molecules", correct = true },
+  { text = "running out of element types" },
+  { text = "a lack of any scoring methods" },
+  { text = "molecules being too easy to make" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is synthetic accessibility scoring essential in de novo design?"
+explanation = "SA scoring and retrosynthesis prevent unmakeable designs."
+options = [
+  { text = "so proposed molecules can actually be synthesised", correct = true },
+  { text = "to compute the boiling point" },
+  { text = "to translate SMILES into protein sequences" },
+  { text = "to measure plasma half-life" },
+]
+
+[[lessons]]
+title = "Generative AI for molecule generation"
+type = "text"
+duration = "13 min"
+body = "04-generative-ai-for-molecule-generation.md"
+
+[[lessons]]
+title = "Quiz: Generative AI for molecule generation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "A variational autoencoder (VAE) is useful in molecule generation because it:"
+explanation = "The continuous latent space lets you optimise and interpolate molecules."
+options = [
+  { text = "encodes molecules into a continuous latent space for optimisation", correct = true },
+  { text = "aligns DNA sequences" },
+  { text = "measures crystal diffraction" },
+  { text = "computes molecular weight only" },
+]
+
+[[lessons.quiz]]
+prompt = "Reinforcement learning (e.g. REINVENT) biases generation toward goals by:"
+explanation = "RL rewards desirable predicted properties while a prior keeps outputs realistic."
+options = [
+  { text = "rewarding molecules that score well on affinity, drug-likeness and SA", correct = true },
+  { text = "deleting all generated molecules" },
+  { text = "randomly mutating protein sequences" },
+  { text = "ignoring all scoring signals" },
+]
+
+[[lessons.quiz]]
+prompt = "Structure-based generative models (e.g. Pocket2Mol) condition generation on:"
+explanation = "They place atoms directly into the binding-site geometry."
+options = [
+  { text = "the target binding pocket", correct = true },
+  { text = "the researcher's name" },
+  { text = "the date of synthesis" },
+  { text = "the solvent boiling point" },
+]
+
+[[lessons]]
+title = "AlphaFold and structure prediction"
+type = "text"
+duration = "12 min"
+body = "06-alphafold-and-structure-prediction.md"
+
+[[lessons]]
+title = "Quiz: AlphaFold and structure prediction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "AlphaFold2 predicts protein structure primarily from:"
+explanation = "The Evoformer processes MSAs and a structure module outputs coordinates."
+options = [
+  { text = "sequence using multiple-sequence alignments and a transformer", correct = true },
+  { text = "X-ray diffraction patterns only" },
+  { text = "mass-spectrometry fragment ions" },
+  { text = "the molecule's logP" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the pLDDT score report?"
+explanation = "pLDDT (and PAE) indicate where the prediction can be trusted."
+options = [
+  { text = "per-residue confidence in the predicted structure", correct = true },
+  { text = "the binding affinity of a ligand" },
+  { text = "the molecular weight" },
+  { text = "the synthesis yield" },
+]
+
+[[lessons.quiz]]
+prompt = "A key caveat when docking into AlphaFold structures is that the model:"
+explanation = "Single apo predictions can disappoint for ligand placement."
+options = [
+  { text = "usually gives one apo conformation and is not trained to place ligands", correct = true },
+  { text = "always includes the bound ligand" },
+  { text = "perfectly models all side-chain flexibility" },
+  { text = "guarantees correct docking poses" },
+]
+
+[[lessons]]
+title = "Multi-parameter lead optimisation"
+type = "text"
+duration = "12 min"
+body = "08-multi-parameter-lead-optimisation.md"
+
+[[lessons]]
+title = "Quiz: Multi-parameter lead optimisation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Multi-parameter optimisation (MPO) addresses the fact that drug properties:"
+explanation = "Potency, ADMET and safety frequently trade off against each other."
+options = [
+  { text = "often conflict and must be balanced together", correct = true },
+  { text = "are all perfectly correlated" },
+  { text = "only involve potency" },
+  { text = "never matter after the hit stage" },
+]
+
+[[lessons.quiz]]
+prompt = "Using a geometric-mean desirability means that:"
+explanation = "The geometric mean is small if any component is small."
+options = [
+  { text = "one failing property tanks the overall score", correct = true },
+  { text = "a single property dominates regardless of others" },
+  { text = "scores can exceed one" },
+  { text = "properties are ignored" },
+]
+
+[[lessons.quiz]]
+prompt = "The DMTA cycle stands for:"
+explanation = "DMTA is the iterative loop of lead optimisation."
+options = [
+  { text = "Design, Make, Test, Analyse", correct = true },
+  { text = "Dock, Model, Train, Assay" },
+  { text = "Distribute, Metabolise, Treat, Apply" },
+  { text = "Define, Measure, Adjust, Trial" },
+]
+
+[[lessons]]
+title = "Case studies in CADD"
+type = "text"
+duration = "12 min"
+body = "10-case-studies-in-cadd.md"
+
+[[lessons]]
+title = "Quiz: Case studies in CADD"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "HIV protease inhibitors are a classic example of:"
+explanation = "They were designed exploiting the protease's symmetric active site."
+options = [
+  { text = "structure-based drug design against a crystal structure", correct = true },
+  { text = "pure random screening with no structure" },
+  { text = "ligand-based QSAR only" },
+  { text = "natural-product isolation alone" },
+]
+
+[[lessons.quiz]]
+prompt = "Nirmatrelvir (in Paxlovid) targets which SARS-CoV-2 enzyme?"
+explanation = "It is a structure-based inhibitor of the viral main protease."
+options = [
+  { text = "the main protease (Mpro)", correct = true },
+  { text = "DNA polymerase" },
+  { text = "the spike glycoprotein only" },
+  { text = "human cytochrome P450" },
+]
+
+[[lessons.quiz]]
+prompt = "A recurring lesson across CADD case studies is that success is most likely when:"
+explanation = "Structure plus rigorous prioritisation shortens the path to a lead."
+options = [
+  { text = "a validated, druggable target with structural data meets rigorous computation", correct = true },
+  { text = "no structural data is available" },
+  { text = "the target is undruggable" },
+  { text = "computation is avoided entirely" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Why do fragments cover chemical space more efficiently than drug-sized molecules?"
+explanation = "Lower complexity means a small fragment set probes more interaction space."
+options = [
+  { text = "a small fragment library samples more of chemical space than a huge HTS deck", correct = true },
+  { text = "fragments are always more potent" },
+  { text = "fragments cannot bind any target" },
+  { text = "fragments are larger than leads" },
+]
+
+[[lessons.quiz]]
+prompt = "Roughly how large is estimated drug-like chemical space?"
+explanation = "The vastness of chemical space is why de novo design must be steered."
+options = [
+  { text = "about 10^60 molecules", correct = true },
+  { text = "about 100 molecules" },
+  { text = "about 10^6 molecules total" },
+  { text = "a fixed list of 500" },
+]
+
+[[lessons.quiz]]
+prompt = "Which generative approach increasingly produces 3D molecular structures?"
+explanation = "Diffusion models are a leading method for 3D structure generation."
+options = [
+  { text = "diffusion models", correct = true },
+  { text = "simple linear regression" },
+  { text = "BLAST alignment" },
+  { text = "spreadsheet macros" },
+]
+
+[[lessons.quiz]]
+prompt = "AlphaFold expanded CADD chiefly by:"
+explanation = "Predicted structures unlock structure-based design for more targets."
+options = [
+  { text = "providing 3D structures for targets lacking experimental ones", correct = true },
+  { text = "synthesising molecules automatically" },
+  { text = "replacing all clinical trials" },
+  { text = "measuring binding affinities directly" },
+]
+
+[[lessons.quiz]]
+prompt = "Multi-parameter optimisation matters because optimisation gets harder as:"
+explanation = "Joint desirability falls steeply with more conflicting criteria."
+options = [
+  { text = "the number of independent must-pass objectives grows", correct = true },
+  { text = "molecules get simpler" },
+  { text = "there is only one objective" },
+  { text = "potency becomes irrelevant" },
+]
+
+[[lessons.quiz]]
+prompt = "What common pattern explains CADD's landmark successes?"
+explanation = "Structure-informed, computationally prioritised campaigns shorten discovery."
+options = [
+  { text = "a validated druggable target with structural data plus rigorous computation", correct = true },
+  { text = "avoiding any structural or computational input" },
+  { text = "relying solely on luck" },
+  { text = "targeting only undruggable interfaces" },
+]

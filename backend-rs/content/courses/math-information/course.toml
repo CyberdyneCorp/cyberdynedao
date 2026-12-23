@@ -1,0 +1,263 @@
+title = "Mathematics — Information Theory"
+description = "The mathematics of information itself: self-information and entropy, source coding and compression limits, cross-entropy and KL divergence (the loss that trains classifiers), and mutual information and channel capacity. The theory behind compression, communication and modern ML, with a pure-Python entropy lab."
+level = "Advanced"
+
+[[lessons]]
+title = "Information & entropy"
+type = "text"
+duration = "12 min"
+body = "00-information-entropy.md"
+
+[[lessons]]
+title = "Quiz: Information & entropy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "According to Shannon, what is the information content of an outcome with probability p?"
+explanation = "The information content of an outcome is I = -log2 p bits, so rarer events carry more information."
+options = [
+  { text = "log2 p bits" },
+  { text = "-log2 p bits", correct = true },
+  { text = "p log2 p bits" },
+  { text = "1 - p bits" },
+]
+
+[[lessons.quiz]]
+prompt = "How much information does an event of probability 1 carry?"
+explanation = "A certain event (probability 1) is no surprise, so it carries 0 bits of information."
+options = [
+  { text = "0 bits", correct = true },
+  { text = "1 bit" },
+  { text = "Infinite bits" },
+  { text = "Exactly 2 bits" },
+]
+
+[[lessons.quiz]]
+prompt = "When is entropy H(X) maximised?"
+explanation = "Entropy is maximised when every outcome is equally likely, which is the most uncertain case."
+options = [
+  { text = "When one outcome is certain" },
+  { text = "When every outcome is equally likely", correct = true },
+  { text = "When there are exactly two outcomes" },
+  { text = "When the source is fully predictable" },
+]
+
+[[lessons]]
+title = "Coding & compression"
+type = "text"
+duration = "12 min"
+body = "02-coding-compression.md"
+
+[[lessons]]
+title = "Quiz: Coding & compression"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Shannon's source coding theorem say about the average code length?"
+explanation = "The average code length can approach the entropy H arbitrarily closely but never drop below it."
+options = [
+  { text = "It can get arbitrarily close to the entropy H but never below it", correct = true },
+  { text = "It can always be driven below the entropy H" },
+  { text = "It must equal exactly twice the entropy" },
+  { text = "It is independent of the entropy of the source" },
+]
+
+[[lessons.quiz]]
+prompt = "What property defines a prefix code?"
+explanation = "A prefix code has no codeword that is a prefix of another, which makes it instantly decodable."
+options = [
+  { text = "Every codeword has the same fixed length" },
+  { text = "No codeword is a prefix of another", correct = true },
+  { text = "Every codeword starts with the same bit" },
+  { text = "The shortest codeword is assigned to the rarest symbol" },
+]
+
+[[lessons.quiz]]
+prompt = "How does Huffman coding build the optimal prefix code?"
+explanation = "Huffman coding builds the optimal prefix code by repeatedly merging the two least likely symbols."
+options = [
+  { text = "By repeatedly merging the two least likely symbols", correct = true },
+  { text = "By assigning all symbols a fixed-length code" },
+  { text = "By splitting the most likely symbol in half" },
+  { text = "By randomly shuffling codewords until decodable" },
+]
+
+[[lessons]]
+title = "Cross-entropy & KL divergence"
+type = "text"
+duration = "13 min"
+body = "04-cross-entropy-kl-divergence.md"
+
+[[lessons]]
+title = "Quiz: Cross-entropy & KL divergence"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does cross-entropy H(p, q) represent?"
+explanation = "Cross-entropy is the cost you pay when you compress or predict with model q while the true distribution is p."
+options = [
+  { text = "The cost paid when predicting with a model q while the truth is p", correct = true },
+  { text = "The entropy of the model q alone" },
+  { text = "The information content of a single certain event" },
+  { text = "The capacity of a noisy channel" },
+]
+
+[[lessons.quiz]]
+prompt = "When is the KL divergence D_KL(p || q) equal to zero?"
+explanation = "KL divergence is always at least zero and equals zero only when the model q equals the truth p."
+options = [
+  { text = "When q is uniform" },
+  { text = "Only when q equals p", correct = true },
+  { text = "When p has maximum entropy" },
+  { text = "When the channel is noiseless" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do classifiers minimise cross-entropy loss?"
+explanation = "Minimising cross-entropy over the model q is exactly minimising the KL divergence, pulling the model toward the data distribution."
+options = [
+  { text = "Because minimising H(p, q) over q is exactly minimising D_KL(p || q)", correct = true },
+  { text = "Because cross-entropy is always symmetric in p and q" },
+  { text = "Because it maximises the entropy of the data" },
+  { text = "Because it increases the channel capacity" },
+]
+
+[[lessons]]
+title = "Mutual information & channel capacity"
+type = "text"
+duration = "12 min"
+body = "06-mutual-information-channel-capacity.md"
+
+[[lessons]]
+title = "Quiz: Mutual information & channel capacity"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does mutual information I(X;Y) = H(X) - H(X|Y) measure?"
+explanation = "Mutual information measures how much observing Y reduces your uncertainty about X."
+options = [
+  { text = "How much observing Y reduces uncertainty about X", correct = true },
+  { text = "The total entropy of the combined source X and Y" },
+  { text = "The redundancy removed by Huffman coding" },
+  { text = "The average code length of a prefix code" },
+]
+
+[[lessons.quiz]]
+prompt = "In a binary symmetric channel, what happens to each bit?"
+explanation = "In a binary symmetric channel each bit flips with probability p."
+options = [
+  { text = "It flips with probability p", correct = true },
+  { text = "It is always inverted" },
+  { text = "It is duplicated exactly once" },
+  { text = "It is dropped with probability p" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the capacity of a binary symmetric channel with flip probability p?"
+explanation = "The capacity of a binary symmetric channel is C = 1 - H(p), zero at p = 0.5 and full at p = 0 or p = 1."
+options = [
+  { text = "C = 1 - H(p)", correct = true },
+  { text = "C = H(p)" },
+  { text = "C = 1 + H(p)" },
+  { text = "C = -log2 p" },
+]
+
+[[lessons]]
+title = "Lab: entropy, KL divergence & cross-entropy"
+type = "code"
+duration = "12 min"
+body = "08-lab-entropy-kl-divergence-cross-entropy.md"
+
+[[lessons]]
+title = "Quiz: Lab: entropy, KL divergence & cross-entropy"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "For the source probs [0.5, 0.25, 0.125, 0.125], what entropy does the lab report?"
+explanation = "The lab states this dyadic source has entropy H(p) = 1.75 bits."
+options = [
+  { text = "1.75 bits", correct = true },
+  { text = "2.0 bits" },
+  { text = "1.0 bit" },
+  { text = "4.0 bits" },
+]
+
+[[lessons.quiz]]
+prompt = "Against a uniform model q = 1/4 each, what cross-entropy H(p, q) does the lab use?"
+explanation = "With a uniform model log2(1/4) = -2 exactly, so the cross-entropy H(p, q) is 2 bits."
+options = [
+  { text = "2 bits, since log2(1/4) = -2", correct = true },
+  { text = "1.75 bits, equal to the entropy" },
+  { text = "0 bits, since q is uniform" },
+  { text = "4 bits, one per symbol" },
+]
+
+[[lessons.quiz]]
+prompt = "According to the lab, what happens to KL if you make probs uniform [0.25, 0.25, 0.25, 0.25]?"
+explanation = "Making the source uniform matches the model, so H reaches its maximum of 2 bits and KL goes to 0."
+options = [
+  { text = "H hits its max of 2 bits and KL goes to 0", correct = true },
+  { text = "H drops to 0 and KL grows without bound" },
+  { text = "Both H and KL become negative" },
+  { text = "KL stays at 0.25 bits" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What is the information content of an outcome with probability p?"
+explanation = "Information content is I = -log2 p bits, capturing the surprise of an outcome."
+options = [
+  { text = "-log2 p bits", correct = true },
+  { text = "log2 p bits" },
+  { text = "p log2 p bits" },
+  { text = "1 - p bits" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the hard limit on lossless compression of a source?"
+explanation = "Entropy is the floor on lossless compression; average code length can approach H but never go below it."
+options = [
+  { text = "Its entropy H", correct = true },
+  { text = "Its cross-entropy with a uniform model" },
+  { text = "Its channel capacity" },
+  { text = "Its mutual information with the receiver" },
+]
+
+[[lessons.quiz]]
+prompt = "How is cross-entropy related to entropy and KL divergence?"
+explanation = "Cross-entropy equals the entropy plus the KL divergence, so the extra cost over H(p) is exactly D_KL(p || q)."
+options = [
+  { text = "H(p, q) = H(p) + D_KL(p || q)", correct = true },
+  { text = "H(p, q) = H(p) - D_KL(p || q)" },
+  { text = "H(p, q) = D_KL(p || q) - H(p)" },
+  { text = "H(p, q) = H(p) times D_KL(p || q)" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the capacity of a binary symmetric channel with bit-flip probability p?"
+explanation = "The binary symmetric channel has capacity C = 1 - H(p), which is zero at p = 0.5."
+options = [
+  { text = "C = 1 - H(p)", correct = true },
+  { text = "C = H(p)" },
+  { text = "C = -log2 p" },
+  { text = "C = 1 + H(p)" },
+]
+
+[[lessons.quiz]]
+prompt = "Why do classifiers minimise cross-entropy loss?"
+explanation = "Minimising cross-entropy over the model is exactly minimising D_KL(p || q), pulling the model toward the data distribution."
+options = [
+  { text = "It is equivalent to minimising the KL divergence between the model and the data", correct = true },
+  { text = "It maximises the entropy of the predictions" },
+  { text = "It increases the redundancy of the code" },
+  { text = "It raises the channel capacity toward 1" },
+]

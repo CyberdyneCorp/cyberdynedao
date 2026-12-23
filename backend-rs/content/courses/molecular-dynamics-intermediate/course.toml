@@ -1,0 +1,314 @@
+title = "Molecular Dynamics Simulations — Intermediate"
+description = "The core quantitative machinery of production MD: statistical ensembles and how they are realised, thermostats and barostats for NVT/NPT, periodic boundary conditions and the minimum-image convention, long-range electrostatics with Particle-Mesh Ewald, explicit and implicit solvation, and a practical equilibration-to-production workflow."
+level = "Intermediate"
+
+[[lessons]]
+title = "Statistical ensembles in MD"
+type = "text"
+duration = "11 min"
+body = "00-statistical-ensembles-in-md.md"
+
+[[lessons]]
+title = "Quiz: Statistical ensembles in MD"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Plain Newtonian MD that conserves total energy samples which ensemble?"
+explanation = "Energy-conserving Newtonian dynamics gives the NVE ensemble."
+options = [
+  { text = "microcanonical (NVE)", correct = true },
+  { text = "canonical (NVT)" },
+  { text = "isothermal-isobaric (NPT)" },
+  { text = "grand canonical (muVT)" },
+]
+
+[[lessons.quiz]]
+prompt = "The ergodic hypothesis allows us to replace an ensemble average with:"
+explanation = "Ergodicity equates the long-time average with the ensemble average."
+options = [
+  { text = "a time average over one long trajectory", correct = true },
+  { text = "a single instantaneous snapshot" },
+  { text = "the potential energy alone" },
+  { text = "a random number" },
+]
+
+[[lessons.quiz]]
+prompt = "To simulate at fixed N, P and T you use the:"
+explanation = "NPT fixes N, P, T using both a thermostat and a barostat."
+options = [
+  { text = "NPT ensemble with a thermostat and a barostat", correct = true },
+  { text = "NVE ensemble with no coupling" },
+  { text = "microcanonical ensemble" },
+  { text = "muVT ensemble only" },
+]
+
+[[lessons]]
+title = "Thermostats: controlling temperature"
+type = "text"
+duration = "12 min"
+body = "02-thermostats-controlling-temperature.md"
+
+[[lessons]]
+title = "Quiz: Thermostats: controlling temperature"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is the Berendsen thermostat unsuitable for production sampling?"
+explanation = "Berendsen damps fluctuations, so it is not a correct NVT generator."
+options = [
+  { text = "it suppresses fluctuations and does not give a true canonical ensemble", correct = true },
+  { text = "it makes the system explode immediately" },
+  { text = "it cannot reach the target temperature" },
+  { text = "it requires quantum mechanics" },
+]
+
+[[lessons.quiz]]
+prompt = "Which thermostats DO generate a correct canonical (NVT) ensemble?"
+explanation = "Nose-Hoover and v-rescale reproduce the canonical distribution."
+options = [
+  { text = "Nose-Hoover and velocity-rescale (v-rescale/CSVR)", correct = true },
+  { text = "only simple Berendsen coupling" },
+  { text = "no thermostat can" },
+  { text = "only velocity zeroing" },
+]
+
+[[lessons.quiz]]
+prompt = "Langevin dynamics controls temperature by coupling each atom to:"
+explanation = "Langevin adds friction and random forces representing a heat bath."
+options = [
+  { text = "a friction term plus a random force (a stochastic bath)", correct = true },
+  { text = "a fixed external magnetic field" },
+  { text = "the box volume only" },
+  { text = "the electronic wavefunction" },
+]
+
+[[lessons]]
+title = "Barostats & periodic boundary conditions"
+type = "text"
+duration = "12 min"
+body = "04-barostats-periodic-boundary-conditions.md"
+
+[[lessons]]
+title = "Quiz: Barostats & periodic boundary conditions"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Pressure in MD is computed from the temperature term plus the:"
+explanation = "P combines the ideal-gas (kinetic) term with the force virial."
+options = [
+  { text = "virial of the interatomic forces", correct = true },
+  { text = "total mass of the system" },
+  { text = "number of time steps" },
+  { text = "disk usage" },
+]
+
+[[lessons.quiz]]
+prompt = "Periodic boundary conditions are used in MD primarily to:"
+explanation = "PBC tiles the box infinitely, avoiding edge/surface artifacts."
+options = [
+  { text = "eliminate artificial surfaces by tiling the box", correct = true },
+  { text = "make the simulation run slower" },
+  { text = "remove all electrostatics" },
+  { text = "fix the temperature" },
+]
+
+[[lessons.quiz]]
+prompt = "The minimum-image convention requires the cutoff to be:"
+explanation = "Cutoff < L/2 ensures an atom sees only one image of each neighbour."
+options = [
+  { text = "less than half the box length", correct = true },
+  { text = "greater than the box length" },
+  { text = "exactly equal to the box length" },
+  { text = "zero" },
+]
+
+[[lessons]]
+title = "Long-range electrostatics: Particle-Mesh Ewald"
+type = "text"
+duration = "12 min"
+body = "06-long-range-electrostatics-particle-mesh-ewald.md"
+
+[[lessons]]
+title = "Quiz: Long-range electrostatics: Particle-Mesh Ewald"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Ewald summation splits the Coulomb energy into:"
+explanation = "Ewald separates real-space (screened) and reciprocal-space sums."
+options = [
+  { text = "a short-range real-space part and a long-range reciprocal-space part", correct = true },
+  { text = "a bonded part and an angle part" },
+  { text = "kinetic and potential energy" },
+  { text = "two identical halves" },
+]
+
+[[lessons.quiz]]
+prompt = "Particle-Mesh Ewald reduces the cost of electrostatics from O(N^2) to:"
+explanation = "PME interpolates charges onto a grid and uses the FFT for O(N log N)."
+options = [
+  { text = "O(N log N) using an FFT on a charge grid", correct = true },
+  { text = "O(N^3)" },
+  { text = "O(2^N)" },
+  { text = "O(1) regardless of N" },
+]
+
+[[lessons.quiz]]
+prompt = "The complementary error function erfc(alpha r) in Ewald serves to:"
+explanation = "erfc damps the short-range part so it converges within a cutoff."
+options = [
+  { text = "damp the real-space term so a cutoff can be used", correct = true },
+  { text = "amplify long-range forces" },
+  { text = "remove all charges" },
+  { text = "set the temperature" },
+]
+
+[[lessons]]
+title = "Solvation: explicit & implicit water"
+type = "text"
+duration = "11 min"
+body = "08-solvation-explicit-implicit-water.md"
+
+[[lessons]]
+title = "Quiz: Solvation: explicit & implicit water"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "TIP3P, TIP4P and SPC/E are examples of:"
+explanation = "These are rigid point-charge explicit water models."
+options = [
+  { text = "explicit water models", correct = true },
+  { text = "implicit solvent theories" },
+  { text = "thermostats" },
+  { text = "integrators" },
+]
+
+[[lessons.quiz]]
+prompt = "Implicit solvation (e.g. Generalized Born) represents water as:"
+explanation = "Implicit models use a dielectric continuum plus a surface term."
+options = [
+  { text = "a continuum dielectric, no explicit molecules", correct = true },
+  { text = "thousands of explicit molecules" },
+  { text = "a vacuum with no effect" },
+  { text = "a crystalline solid" },
+]
+
+[[lessons.quiz]]
+prompt = "A drawback of implicit solvation compared with explicit water is that it:"
+explanation = "Implicit water is cheap but misses specific waters and viscosity."
+options = [
+  { text = "loses specific water-mediated contacts and hydrodynamics", correct = true },
+  { text = "is far slower" },
+  { text = "requires more atoms" },
+  { text = "cannot reach equilibrium ever" },
+]
+
+[[lessons]]
+title = "Equilibration & the production workflow"
+type = "text"
+duration = "11 min"
+body = "10-equilibration-the-production-workflow.md"
+
+[[lessons]]
+title = "Quiz: Equilibration & the production workflow"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the purpose of energy minimisation before dynamics?"
+explanation = "Minimisation relaxes clashes so dynamics does not blow up."
+options = [
+  { text = "to remove bad steric contacts before integrating", correct = true },
+  { text = "to set the final production temperature" },
+  { text = "to compute the free energy" },
+  { text = "to delete water molecules" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are position restraints applied during the heating stage?"
+explanation = "Restraints hold the solute while velocities and solvent equilibrate."
+options = [
+  { text = "to keep the solute structure intact while solvent relaxes", correct = true },
+  { text = "to freeze the entire system permanently" },
+  { text = "to increase the temperature faster" },
+  { text = "to remove electrostatics" },
+]
+
+[[lessons.quiz]]
+prompt = "Observables for analysis should be averaged over which segment?"
+explanation = "Only the equilibrated production segment gives valid averages."
+options = [
+  { text = "the production run, after equilibration", correct = true },
+  { text = "the minimisation steps" },
+  { text = "the heating phase only" },
+  { text = "the first picosecond before equilibration" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "Which ensemble fixes the chemical potential and exchanges particles?"
+explanation = "The grand canonical ensemble holds muVT and allows particle exchange."
+options = [
+  { text = "grand canonical (muVT)", correct = true },
+  { text = "microcanonical (NVE)" },
+  { text = "canonical (NVT)" },
+  { text = "isothermal-isobaric (NPT)" },
+]
+
+[[lessons.quiz]]
+prompt = "Which combination correctly produces the NVT ensemble?"
+explanation = "Correct NVT needs a canonical thermostat such as Nose-Hoover/v-rescale."
+options = [
+  { text = "Nose-Hoover or v-rescale thermostat at fixed volume", correct = true },
+  { text = "Berendsen thermostat (true canonical)" },
+  { text = "no thermostat at all" },
+  { text = "a barostat alone" },
+]
+
+[[lessons.quiz]]
+prompt = "Parrinello-Rahman and Monte Carlo barostats are preferred over Berendsen because they:"
+explanation = "They reproduce proper NPT fluctuations; Berendsen damps them."
+options = [
+  { text = "give correct NPT volume fluctuations", correct = true },
+  { text = "are simpler with no parameters" },
+  { text = "remove the need for a thermostat" },
+  { text = "eliminate periodic boundaries" },
+]
+
+[[lessons.quiz]]
+prompt = "Particle-Mesh Ewald is the standard method for handling:"
+explanation = "PME efficiently evaluates periodic Coulomb interactions."
+options = [
+  { text = "long-range electrostatics under periodic boundaries", correct = true },
+  { text = "bond constraints" },
+  { text = "temperature control" },
+  { text = "trajectory storage" },
+]
+
+[[lessons.quiz]]
+prompt = "Counter-ions such as Na+ and Cl- are added to an explicit-solvent box to:"
+explanation = "Ions neutralise charge and reproduce physiological ionic strength."
+options = [
+  { text = "neutralise net charge and set ionic strength", correct = true },
+  { text = "increase the temperature" },
+  { text = "remove water molecules" },
+  { text = "speed up the integrator" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a valid convergence check during equilibration?"
+explanation = "Stable T, energy, density and a plateaued RMSD indicate equilibration."
+options = [
+  { text = "temperature, energy and density stabilising and RMSD plateauing", correct = true },
+  { text = "the file name length" },
+  { text = "the number of CPU cores" },
+  { text = "the color of the rendering" },
+]

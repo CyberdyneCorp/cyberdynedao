@@ -1,0 +1,550 @@
+title = "Electronics & Circuits — Advanced: Semiconductors & Analog Design"
+description = "Active electronics: diodes and the PN junction, BJT and MOSFET transistors, operational amplifiers and active filters, power electronics (rectifiers, regulators, switching converters), and practical design with SPICE - dual MATLAB/Python, interactive plots, and a runnable rectifier/op-amp lab."
+level = "Advanced"
+
+[[lessons]]
+title = "Diodes & the PN junction"
+type = "text"
+duration = "11 min"
+body = "00-diodes-the-pn-junction.md"
+
+[[lessons]]
+title = "Quiz: Diodes & the PN junction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a PN junction (a diode) do to current flow?"
+explanation = "A diode is the electronic one-way valve: it conducts strongly one way and barely the other."
+options = [
+  { text = "Conducts equally well in both directions" },
+  { text = "Conducts strongly one way and barely the other", correct = true },
+  { text = "Blocks current in both directions" },
+  { text = "Stores charge like a capacitor" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Shockley equation I = Is(e^(V/nVT) - 1), how does diode current grow with voltage?"
+explanation = "The Shockley equation shows current grows exponentially with forward voltage, giving the sharp knee."
+options = [
+  { text = "Linearly" },
+  { text = "Exponentially", correct = true },
+  { text = "Logarithmically" },
+  { text = "As the square of voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should you never drive an LED from a voltage source alone?"
+explanation = "Because the exponential curve makes current extremely sensitive to voltage and temperature, set the current with a series resistor."
+options = [
+  { text = "LEDs only work on AC" },
+  { text = "The exponential I-V curve makes current exquisitely sensitive to voltage, so use a series resistor", correct = true },
+  { text = "LEDs need a Zener reference to glow" },
+  { text = "A voltage source cannot forward bias an LED" },
+]
+
+[[lessons]]
+title = "Transistors: BJT & MOSFET"
+type = "text"
+duration = "12 min"
+body = "02-transistors-bjt-mosfet.md"
+
+[[lessons]]
+title = "Quiz: Transistors: BJT & MOSFET"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is a BJT controlled and what is its active-region collector current?"
+explanation = "A BJT is current controlled: a small base current Ib controls a large collector current Ic = beta times Ib."
+options = [
+  { text = "Voltage controlled, Ic = Vgs/Vth" },
+  { text = "Current controlled, Ic = beta times Ib", correct = true },
+  { text = "Charge controlled, Ic = Q/t" },
+  { text = "Power controlled, Ic = P/Vce" },
+]
+
+[[lessons.quiz]]
+prompt = "What controls a MOSFET and turns it on?"
+explanation = "A MOSFET is voltage controlled: the gate voltage Vgs (with near-zero gate current) turns it on above the threshold Vth."
+options = [
+  { text = "A steady gate current above a threshold current" },
+  { text = "The gate voltage Vgs, which turns it on above the threshold Vth", correct = true },
+  { text = "The base current Ib times beta" },
+  { text = "The collector-emitter voltage Vce" },
+]
+
+[[lessons.quiz]]
+prompt = "When is a transistor acting as a switch rather than an amplifier?"
+explanation = "Driven hard between cut-off and saturation it is a switch; biased in the active-region middle it is an amplifier."
+options = [
+  { text = "When biased in the middle of the active region for small wiggles" },
+  { text = "When driven hard between cut-off and saturation", correct = true },
+  { text = "Only when used as a buffer with gain 1" },
+  { text = "Whenever Vgs equals exactly Vth" },
+]
+
+[[lessons]]
+title = "Biasing transistors: linear & switching modes"
+type = "text"
+duration = "13 min"
+body = "04-biasing-transistors-linear-switching-modes.md"
+
+[[lessons]]
+title = "Quiz: Biasing transistors: linear & switching modes"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is special about a JFET compared with an enhancement MOSFET?"
+explanation = "A JFET is a depletion-mode, normally-on FET; making Vgs more negative pinches the channel off at Vp."
+options = [
+  { text = "It is current-controlled like a BJT" },
+  { text = "It is a depletion-mode device that is normally ON and pinches off as Vgs goes negative", correct = true },
+  { text = "It has no gate terminal" },
+  { text = "It only works as a switch, never as an amplifier" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is BJT voltage-divider bias (with an emitter resistor) preferred over fixed-base bias?"
+explanation = "The emitter resistor provides negative feedback so the Q-point resists temperature and beta spread."
+options = [
+  { text = "It uses fewer components" },
+  { text = "The emitter resistor adds negative feedback, giving a stable beta-independent Q-point", correct = true },
+  { text = "It removes the need for a power supply" },
+  { text = "It makes the transistor switch faster" },
+]
+
+[[lessons.quiz]]
+prompt = "For a transistor used as a switch, why drive it hard between cut-off and saturation?"
+explanation = "A switch dissipates least power fully on (low V) or fully off (low I); the linear region in between builds heat."
+options = [
+  { text = "To keep it in the linear region for maximum gain" },
+  { text = "Power P=Vce*Ic is lowest fully off or fully on, and highest in the linear region between", correct = true },
+  { text = "To make it behave like a resistor" },
+  { text = "Because the Q-point must sit mid-load-line" },
+]
+
+[[lessons]]
+title = "Operational amplifiers"
+type = "text"
+duration = "12 min"
+body = "06-operational-amplifiers.md"
+
+[[lessons]]
+title = "Quiz: Operational amplifiers"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the ideal op-amp virtual short rule state under negative feedback?"
+explanation = "With negative feedback the op-amp drives its output until V+ equals V-, the virtual short, and no current flows into the inputs."
+options = [
+  { text = "Large current flows into both inputs" },
+  { text = "The output equals the supply voltage" },
+  { text = "The op-amp drives its output so the two inputs are equal", correct = true },
+  { text = "The two inputs are always shorted to ground" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the gain of a non-inverting amplifier?"
+explanation = "The non-inverting amplifier has gain 1 + Rf/Rin, which is always at least 1."
+options = [
+  { text = "Minus Rf divided by Rin" },
+  { text = "One plus Rf divided by Rin", correct = true },
+  { text = "Rf times Rin" },
+  { text = "Always exactly one" },
+]
+
+[[lessons.quiz]]
+prompt = "For a 1 MHz gain-bandwidth-product op-amp running at a gain of 100, what is the usable bandwidth?"
+explanation = "Bandwidth = GBW / gain = 1 MHz / 100 = about 10 kHz."
+options = [
+  { text = "100 MHz" },
+  { text = "1 MHz" },
+  { text = "About 10 kHz", correct = true },
+  { text = "100 kHz" },
+]
+
+[[lessons]]
+title = "Active filters & analog building blocks"
+type = "text"
+duration = "11 min"
+body = "08-active-filters-analog-building-blocks.md"
+
+[[lessons]]
+title = "Quiz: Active filters & analog building blocks"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What advantage does an active filter have over a passive RC filter?"
+explanation = "Active filters add gain in the passband and a buffered output that does not load the next stage, unlike passive filters that only attenuate."
+options = [
+  { text = "It needs no power supply" },
+  { text = "It can provide gain in the passband and a buffered, non-loading output", correct = true },
+  { text = "It only attenuates, never amplifies" },
+  { text = "It uses no resistors or capacitors" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Sallen-Key stage build from one op-amp and two RC pairs?"
+explanation = "The Sallen-Key stage uses one op-amp and two RC pairs to make a second-order (-40 dB/decade) low- or high-pass filter."
+options = [
+  { text = "A first-order high-pass filter" },
+  { text = "A second-order low- or high-pass filter at -40 dB/decade", correct = true },
+  { text = "A current-controlled switch" },
+  { text = "A bridge rectifier" },
+]
+
+[[lessons.quiz]]
+prompt = "Which block amplifies tiny differential sensor signals and rejects noise?"
+explanation = "The instrumentation amplifier (three op-amps) amplifies tiny differential sensor signals while rejecting noise."
+options = [
+  { text = "The integrator" },
+  { text = "The instrumentation amplifier (three op-amps)", correct = true },
+  { text = "The buffer with gain 1" },
+  { text = "The differentiator" },
+]
+
+[[lessons]]
+title = "Comparators & the Schmitt trigger"
+type = "text"
+duration = "12 min"
+body = "10-comparators-the-schmitt-trigger.md"
+
+[[lessons]]
+title = "Quiz: Comparators & the Schmitt trigger"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What happens to an op-amp's output with no negative feedback (open loop)?"
+explanation = "Without negative feedback the open-loop gain saturates the output to +/-Vsat depending on which input is higher: a comparator."
+options = [
+  { text = "It stays at zero" },
+  { text = "Its huge gain slams the output to a supply rail based on which input is larger", correct = true },
+  { text = "It oscillates at a fixed frequency" },
+  { text = "It acts as a linear amplifier with gain 1" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does adding hysteresis (a Schmitt trigger) prevent chatter on a noisy input?"
+explanation = "Positive feedback gives two thresholds; once flipped, the input must reach the other threshold to flip back, so small noise cannot retrigger it."
+options = [
+  { text = "It lowers the op-amp gain to zero" },
+  { text = "It creates two trip points, so noise smaller than the gap cannot flip the output back", correct = true },
+  { text = "It adds a capacitor that filters all noise" },
+  { text = "It converts the comparator into a linear amplifier" },
+]
+
+[[lessons.quiz]]
+prompt = "A Schmitt trigger plus an RC network is the basis of which circuit?"
+explanation = "Charging an RC between the two hysteresis thresholds produces a square wave: a relaxation oscillator (as in the 555)."
+options = [
+  { text = "A precision rectifier" },
+  { text = "A relaxation (square-wave) oscillator", correct = true },
+  { text = "A low-pass filter" },
+  { text = "A voltage divider" },
+]
+
+[[lessons]]
+title = "Precision & nonlinear op-amp circuits"
+type = "text"
+duration = "12 min"
+body = "12-precision-nonlinear-op-amp-circuits.md"
+
+[[lessons]]
+title = "Quiz: Precision & nonlinear op-amp circuits"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a precision (active) rectifier remove the diode's 0.7 V dead zone?"
+explanation = "Inside the feedback loop the op-amp raises its output by about the diode drop, so the rectified output has effectively no dead zone."
+options = [
+  { text = "It uses a Zener diode instead of a normal one" },
+  { text = "The op-amp's feedback drives its output higher to compensate for the diode drop", correct = true },
+  { text = "It cools the diode to reduce its drop" },
+  { text = "It adds a large series resistor" },
+]
+
+[[lessons.quiz]]
+prompt = "Putting a diode or BJT (with its exponential I-V) in the feedback path gives what function?"
+explanation = "The exponential device in feedback makes Vout proportional to ln(Vin): a log amplifier (antilog if it is in the input path)."
+options = [
+  { text = "A differentiator" },
+  { text = "A logarithmic amplifier (output proportional to ln of the input)", correct = true },
+  { text = "A linear amplifier with high gain" },
+  { text = "A comparator" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are log/antilog amplifiers useful for analog multiplication?"
+explanation = "Adding the logarithms of two signals and taking the antilog multiplies them, which is how analog multipliers and dB/companding circuits work."
+options = [
+  { text = "Logs turn multiplication into addition: log, add, then antilog", correct = true },
+  { text = "They double the supply voltage" },
+  { text = "They remove all noise from the signals" },
+  { text = "They convert AC to DC" },
+]
+
+[[lessons]]
+title = "Oscillators"
+type = "text"
+duration = "12 min"
+body = "14-oscillators.md"
+
+[[lessons]]
+title = "Quiz: Oscillators"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What must the loop gain satisfy for sustained oscillation (Barkhausen criterion)?"
+explanation = "Barkhausen: the signal must return the same size (|A*beta|=1) and in phase (0/360 degrees) once around the loop."
+options = [
+  { text = "|A*beta| = 1 and total phase = 0 (or 360) degrees", correct = true },
+  { text = "|A*beta| = 0 and phase = 90 degrees" },
+  { text = "Infinite gain at all frequencies" },
+  { text = "Negative feedback with unity gain" },
+]
+
+[[lessons.quiz]]
+prompt = "Which oscillator type is the right choice for a very precise, stable clock frequency?"
+explanation = "A quartz crystal's huge Q gives parts-per-million stability, which is why crystals clock digital systems."
+options = [
+  { text = "RC phase-shift oscillator" },
+  { text = "Relaxation (555) oscillator" },
+  { text = "Crystal oscillator", correct = true },
+  { text = "Wien-bridge oscillator" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a harmonic oscillator's output differ from a relaxation (555) oscillator's?"
+explanation = "RC/LC/crystal oscillators produce sines at the 0-degree-phase frequency; relaxation oscillators charge/discharge a cap for square/triangle waves."
+options = [
+  { text = "Harmonic oscillators make square waves; relaxation makes sines" },
+  { text = "Harmonic oscillators make clean sine waves; relaxation oscillators make square/triangle waves", correct = true },
+  { text = "Both produce identical pure sine waves" },
+  { text = "Relaxation oscillators cannot be built below 1 MHz" },
+]
+
+[[lessons]]
+title = "Power supplies: rectification, smoothing & regulation"
+type = "text"
+duration = "13 min"
+body = "16-power-supplies-rectification-smoothing-regulation.md"
+
+[[lessons]]
+title = "Quiz: Power supplies: rectification, smoothing & regulation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are the stages of a classic linear power supply, in order?"
+explanation = "Mains is stepped down and isolated by the transformer, rectified to bumpy DC, smoothed by the reservoir cap, then held steady by the regulator."
+options = [
+  { text = "regulator, rectifier, transformer, capacitor" },
+  { text = "transformer, rectifier, smoothing capacitor, regulator", correct = true },
+  { text = "rectifier, transformer, regulator, load" },
+  { text = "capacitor, transformer, regulator, rectifier" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a full-wave (or bridge) rectifier give less ripple than a half-wave one for the same capacitor?"
+explanation = "Full-wave/bridge use both halves of the cycle, so the ripple frequency is 2*f_mains and the cap discharges over a shorter interval (Vripple = I/(f C))."
+options = [
+  { text = "It uses a bigger capacitor automatically" },
+  { text = "It rectifies both half-cycles, doubling the ripple frequency so the cap sags for less time", correct = true },
+  { text = "It removes the need for a transformer" },
+  { text = "It increases the load current" },
+]
+
+[[lessons.quiz]]
+prompt = "A linear regulator dropping 12 V to 5 V at 0.5 A dissipates how much heat, and why care?"
+explanation = "P_loss = (Vin - Vout)*Iload = 7*0.5 = 3.5 W; linear regulators burn the voltage difference as heat, so headroom and heatsinking matter."
+options = [
+  { text = "0 W - linear regulators are lossless" },
+  { text = "3.5 W = (12-5)*0.5, lost as heat, so it may need a heatsink", correct = true },
+  { text = "6 W, stored in the capacitor" },
+  { text = "2.5 W = 5*0.5, delivered to the load only" },
+]
+
+[[lessons]]
+title = "Power electronics: rectifiers, regulators & converters"
+type = "text"
+duration = "12 min"
+body = "18-power-electronics-rectifiers-regulators-converters.md"
+
+[[lessons]]
+title = "Quiz: Power electronics: rectifiers, regulators & converters"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the role of the reservoir capacitor after a bridge rectifier?"
+explanation = "The reservoir capacitor smooths the bumpy rectified DC; a bigger cap or higher frequency leaves less ripple."
+options = [
+  { text = "It rectifies the AC sine" },
+  { text = "It smooths the bumpy DC, leaving some ripple", correct = true },
+  { text = "It steps the voltage up" },
+  { text = "It generates the PWM signal" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a linear LDO regulator compare to a switching SMPS on efficiency?"
+explanation = "A linear LDO burns the excess voltage as heat (inefficient at large drops) whereas a switching SMPS often reaches 90%+ efficiency."
+options = [
+  { text = "The LDO burns excess voltage as heat and is inefficient at large drops, while an SMPS often hits 90%+", correct = true },
+  { text = "The LDO is always more efficient than an SMPS" },
+  { text = "Both have identical efficiency" },
+  { text = "The SMPS burns the excess voltage as heat" },
+]
+
+[[lessons.quiz]]
+prompt = "For a buck converter with Vin = 12 V and duty cycle D = 0.4, what is Vout?"
+explanation = "A buck converter gives Vout = D times Vin = 0.4 times 12 = 4.8 V."
+options = [
+  { text = "20 V" },
+  { text = "4.8 V", correct = true },
+  { text = "12 V" },
+  { text = "30 V" },
+]
+
+[[lessons]]
+title = "Lab: half-wave rectifier with smoothing"
+type = "code"
+duration = "12 min"
+body = "20-lab-half-wave-rectifier-with-smoothing.md"
+
+[[lessons]]
+title = "Quiz: Lab: half-wave rectifier with smoothing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the lab, what happens to the ripple when you raise the smoothing capacitor C?"
+explanation = "Raising C to 1000e-6 enlarges the reservoir so the ripple shrinks."
+options = [
+  { text = "The ripple grows" },
+  { text = "The ripple shrinks because the reservoir is bigger", correct = true },
+  { text = "The output voltage drops to zero" },
+  { text = "The mains frequency changes" },
+]
+
+[[lessons.quiz]]
+prompt = "In the simulation, when does the capacitor follow the input peak?"
+explanation = "When vin minus Vd is greater than vc the diode conducts and the cap follows the peak; otherwise it discharges into R."
+options = [
+  { text = "When vin minus the diode drop Vd exceeds the cap voltage (diode conducts)", correct = true },
+  { text = "When the diode blocks" },
+  { text = "Only at 50 Hz exactly" },
+  { text = "When R drops to 100 ohms" },
+]
+
+[[lessons.quiz]]
+prompt = "What does dropping the load resistance R to 100 ohms do?"
+explanation = "Lower R means more load current drains the cap faster between peaks, which increases the ripple."
+options = [
+  { text = "It eliminates the ripple" },
+  { text = "More load current drains the cap faster, giving more ripple", correct = true },
+  { text = "It doubles the mains frequency" },
+  { text = "It removes the diode drop" },
+]
+
+[[lessons]]
+title = "Practical design, SPICE & measurement"
+type = "text"
+duration = "10 min"
+body = "22-practical-design-spice-measurement.md"
+
+[[lessons]]
+title = "Quiz: Practical design, SPICE & measurement"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does SPICE do that the Basics lab did, but extended?"
+explanation = "SPICE does nodal analysis like the Basics lab but adds nonlinear device models across DC, AC, and transient analyses."
+options = [
+  { text = "Nodal analysis, but with nonlinear device models across DC, AC, and transient", correct = true },
+  { text = "Only measures voltage on a real bench" },
+  { text = "Generates AC mains power" },
+  { text = "Replaces the need for any resistors" },
+]
+
+[[lessons.quiz]]
+prompt = "Why place decoupling capacitors next to every chip's power pins?"
+explanation = "Decoupling caps next to the power pins let a chip draw fast current locally rather than through inductive traces."
+options = [
+  { text = "To rectify the supply AC" },
+  { text = "So the chip can draw fast current locally instead of through inductive traces", correct = true },
+  { text = "To increase thermal noise" },
+  { text = "To raise the supply voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "Which bench instrument is your window into transients and ripple (voltage vs. time)?"
+explanation = "The oscilloscope shows voltage vs. time, making it your window into transients and ripple."
+options = [
+  { text = "The multimeter" },
+  { text = "The oscilloscope", correct = true },
+  { text = "The function generator" },
+  { text = "The power supply" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which diode conducts in reverse at a precise voltage to make a simple voltage reference?"
+explanation = "A Zener diode conducts in reverse at a precise voltage, making a simple voltage reference or regulator."
+options = [
+  { text = "Schottky" },
+  { text = "Zener", correct = true },
+  { text = "LED" },
+  { text = "Photodiode" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the key control difference between a BJT and a MOSFET?"
+explanation = "A BJT is current controlled with Ic = beta times Ib; a MOSFET is voltage controlled by Vgs relative to the threshold Vth."
+options = [
+  { text = "BJT is voltage controlled, MOSFET is current controlled" },
+  { text = "BJT is current controlled (Ic = beta Ib), MOSFET is voltage controlled (Vgs vs Vth)", correct = true },
+  { text = "Both are controlled by collector-emitter voltage" },
+  { text = "Neither can be used as a switch" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the gain of an inverting amplifier?"
+explanation = "The inverting amplifier has gain minus Rf/Rin and sets a virtual ground at the inverting input."
+options = [
+  { text = "One plus Rf divided by Rin" },
+  { text = "Minus Rf divided by Rin", correct = true },
+  { text = "Rf times Rin" },
+  { text = "Always exactly minus one" },
+]
+
+[[lessons.quiz]]
+prompt = "For a boost converter, how is the output voltage related to Vin and duty cycle D?"
+explanation = "A boost converter steps voltage up: Vout = Vin / (1 - D)."
+options = [
+  { text = "Vout = D times Vin" },
+  { text = "Vout = Vin divided by (1 - D)", correct = true },
+  { text = "Vout = Vin minus D" },
+  { text = "Vout = Vin times (1 - D)" },
+]
+
+[[lessons.quiz]]
+prompt = "What knob does PWM adjust to control a switching converter's output?"
+explanation = "PWM varies the duty cycle D driving the switch, and a feedback loop adjusts D to hold Vout steady."
+options = [
+  { text = "The diode drop Vd" },
+  { text = "The duty cycle D of the switch", correct = true },
+  { text = "The reservoir capacitor value" },
+  { text = "The op-amp gain-bandwidth product" },
+]

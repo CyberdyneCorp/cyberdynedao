@@ -1,0 +1,477 @@
+title = "Climate Change, GHG Inventories & LCA"
+description = "The engineering of decarbonization: the climate system and carbon cycle, greenhouse-gas inventories across scopes 1, 2 and 3, life-cycle assessment, carbon and water footprints, and adaptation and resilience - with worked energy balances, emission-factor calculations and a diagram in every lesson, grounded in IPCC, the GHG Protocol and ISO 14040/14064."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "At its core, how does this course frame climate change?"
+explanation = "The greenhouse effect is an energy balance; decarbonization is the engineering response."
+options = [
+  { text = "As a purely political problem with no measurement" },
+  { text = "As an energy-balance problem with an engineering answer - measure emissions honestly, then remove them", correct = true },
+  { text = "As a software bug in climate models" },
+  { text = "As a problem only for future generations" },
+]
+
+[[lessons.quiz]]
+prompt = "Which standards does the course lean on throughout?"
+explanation = "These are the real reference frameworks for climate science and GHG accounting."
+options = [
+  { text = "Only local building codes" },
+  { text = "IPCC assessment reports, the GHG Protocol, and ISO 14064 and 14040/14044", correct = true },
+  { text = "Only corporate marketing guidelines" },
+  { text = "None - it avoids all standards" },
+]
+
+[[lessons]]
+title = "The climate system and the greenhouse effect"
+type = "text"
+duration = "10 min"
+body = "02-the-climate-system-and-the-greenhouse-effect.md"
+
+[[lessons]]
+title = "Quiz: The climate system and the greenhouse effect"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is Earth's effective temperature (about 255 K) colder than the observed surface average?"
+explanation = "255 K is the no-atmosphere balance; greenhouse gases lift the real surface to about 288 K."
+options = [
+  { text = "Because the solar constant is measured wrong" },
+  { text = "The natural greenhouse effect adds about 33 C - gases absorb and re-emit outgoing infrared, warming the surface", correct = true },
+  { text = "Because the Earth is cooling overall" },
+  { text = "Because albedo is exactly zero" },
+]
+
+[[lessons.quiz]]
+prompt = "In the energy-balance equation, what does the albedo a represent?"
+explanation = "Albedo (about 0.30) is the reflected fraction; only (1 - a) of the incoming flux is absorbed."
+options = [
+  { text = "The fraction of sunlight reflected back to space", correct = true },
+  { text = "The total infrared emitted by the surface" },
+  { text = "The Stefan-Boltzmann constant" },
+  { text = "The mass of the atmosphere" },
+]
+
+[[lessons.quiz]]
+prompt = "Greenhouse gases affect which part of the radiation balance?"
+explanation = "Transparent in, opaque out - that asymmetry is what warms the surface."
+options = [
+  { text = "They reflect incoming sunlight" },
+  { text = "They are largely transparent to incoming sunlight but absorb outgoing infrared", correct = true },
+  { text = "They increase the solar constant" },
+  { text = "They have no effect on radiation" },
+]
+
+[[lessons]]
+title = "The carbon cycle and radiative forcing"
+type = "text"
+duration = "10 min"
+body = "04-the-carbon-cycle-and-radiative-forcing.md"
+
+[[lessons]]
+title = "Quiz: The carbon cycle and radiative forcing"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Radiative forcing from CO2 scales with concentration how?"
+explanation = "The log relationship means the first ppm matter more than the last; each doubling gives roughly equal forcing."
+options = [
+  { text = "Linearly - double CO2, double the forcing" },
+  { text = "Logarithmically - dF = 5.35 * ln(C / C0), so each doubling adds a similar push", correct = true },
+  { text = "As the square of concentration" },
+  { text = "It does not depend on concentration" },
+]
+
+[[lessons.quiz]]
+prompt = "What does Global Warming Potential (GWP) let you do?"
+explanation = "GWP-100 lets methane, N2O and CO2 be summed as CO2e; methane is about 28-30, N2O about 265."
+options = [
+  { text = "Measure the mass of the atmosphere" },
+  { text = "Compare gases on a common CO2-equivalent basis by their integrated forcing over a time horizon", correct = true },
+  { text = "Convert energy into temperature directly" },
+  { text = "Calculate the solar constant" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does atmospheric CO2 keep rising even though the human flux is small against the reservoirs?"
+explanation = "Roughly half the emitted carbon is taken up by ocean and land; the remainder is cumulative in the atmosphere."
+options = [
+  { text = "The reservoirs are actually empty" },
+  { text = "Natural sinks absorb only about half the added carbon, so the rest accumulates year after year", correct = true },
+  { text = "The oceans emit all of it back instantly" },
+  { text = "Because the solar constant is increasing" },
+]
+
+[[lessons]]
+title = "Emission scenarios and climate models"
+type = "text"
+duration = "10 min"
+body = "06-emission-scenarios-and-climate-models.md"
+
+[[lessons]]
+title = "Quiz: Emission scenarios and climate models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the number in a scenario like RCP8.5 refer to?"
+explanation = "RCP8.5 means about +8.5 W/m2 - a high-emissions pathway; RCP2.6 is a strong-mitigation one."
+options = [
+  { text = "The year the world reaches net zero" },
+  { text = "The approximate radiative forcing in W/m2 reached by 2100", correct = true },
+  { text = "The global average temperature in Celsius" },
+  { text = "The number of models used" },
+]
+
+[[lessons.quiz]]
+prompt = "Why are clouds 'parameterized' in a GCM?"
+explanation = "Sub-grid processes must be parameterized, and this is a leading source of model-to-model spread."
+options = [
+  { text = "Because clouds do not affect climate" },
+  { text = "They are smaller than a model grid cell, so their effect is approximated rather than resolved directly", correct = true },
+  { text = "Because they are impossible to observe" },
+  { text = "To make the model run slower on purpose" },
+]
+
+[[lessons.quiz]]
+prompt = "What is equilibrium climate sensitivity?"
+explanation = "ECS captures how strongly temperature responds to a CO2 doubling; it is reported as a range."
+options = [
+  { text = "The solar constant divided by four" },
+  { text = "The eventual global warming for a doubling of CO2 - IPCC likely range about 2.5 to 4 C", correct = true },
+  { text = "The albedo of the ocean" },
+  { text = "The number of ppm added per year" },
+]
+
+[[lessons]]
+title = "GHG inventories (scopes 1, 2 and 3)"
+type = "text"
+duration = "11 min"
+body = "08-ghg-inventories-scopes-1-2-and-3.md"
+
+[[lessons]]
+title = "Quiz: GHG inventories (scopes 1, 2 and 3)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which scope covers emissions from purchased electricity?"
+explanation = "Scope 2 is indirect emissions from generating the energy you buy; Scope 1 is your own combustion."
+options = [
+  { text = "Scope 1" },
+  { text = "Scope 2", correct = true },
+  { text = "Scope 3" },
+  { text = "None - electricity is emission-free" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the core emissions calculation in an inventory?"
+explanation = "For example 100000 kWh of gas x 0.184 kg CO2e/kWh = 18.4 t CO2e."
+options = [
+  { text = "Temperature times albedo" },
+  { text = "Activity data multiplied by an emission factor, expressed in CO2e", correct = true },
+  { text = "Revenue divided by headcount" },
+  { text = "Solar constant times area" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is Scope 3 usually the hardest and most important to address?"
+explanation = "Value-chain emissions (purchased goods, use of products, etc.) often exceed 70 percent of the total."
+options = [
+  { text = "It is always zero" },
+  { text = "It covers the whole value chain and is often the majority of total emissions, yet is indirect and hard to measure", correct = true },
+  { text = "It only counts refrigerant leaks" },
+  { text = "It is banned from inventories" },
+]
+
+[[lessons]]
+title = "Decarbonization pathways"
+type = "text"
+duration = "11 min"
+body = "10-decarbonization-pathways.md"
+
+[[lessons]]
+title = "Quiz: Decarbonization pathways"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does 'net zero' mean?"
+explanation = "Net zero allows unavoidable residual emissions only if matched by genuine removals."
+options = [
+  { text = "No organization emits anything at all" },
+  { text = "Residual emissions are balanced by an equal amount of permanent carbon removal", correct = true },
+  { text = "Emissions are simply not measured" },
+  { text = "The grid runs at zero voltage" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Kaya identity, which two terms must fall to cut CO2 while population and GDP rise?"
+explanation = "Efficiency lowers energy intensity; clean energy lowers carbon intensity - those are the controllable dials."
+options = [
+  { text = "Population and affluence" },
+  { text = "Energy intensity (Energy/GDP) and carbon intensity (CO2/Energy)", correct = true },
+  { text = "The solar constant and albedo" },
+  { text = "Scope 1 and Scope 2 only" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the usual first lever in a decarbonization pathway?"
+explanation = "Efficiency first, then electrification and a clean grid, with removals reserved for the residual."
+options = [
+  { text = "Direct air capture at any cost" },
+  { text = "Efficiency and demand reduction - the cheapest tonne is the one you never emit", correct = true },
+  { text = "Buying unlimited offsets" },
+  { text = "Ignoring the carbon budget" },
+]
+
+[[lessons]]
+title = "Life-cycle assessment"
+type = "text"
+duration = "11 min"
+body = "12-life-cycle-assessment.md"
+
+[[lessons]]
+title = "Quiz: Life-cycle assessment"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a 'functional unit' in LCA?"
+explanation = "All impacts are normalized to the functional unit so products are compared on equal service."
+options = [
+  { text = "The heaviest component of the product" },
+  { text = "The quantified service the study compares against, e.g. '1000 km driven' or '1 serving of coffee'", correct = true },
+  { text = "The factory where the product is made" },
+  { text = "The Stefan-Boltzmann constant" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does LCA look across the whole life cycle rather than one stage?"
+explanation = "Cradle-to-grave thinking catches trade-offs a use-phase-only view would miss."
+options = [
+  { text = "To make the report longer" },
+  { text = "To avoid burden shifting - an improvement in one stage may just move impact to another", correct = true },
+  { text = "Because only manufacturing matters" },
+  { text = "Because ISO forbids single-stage analysis of energy" },
+]
+
+[[lessons.quiz]]
+prompt = "In the coffee-cup example, what determines whether the reusable mug wins?"
+explanation = "Reuse amortizes the higher manufacturing footprint; below the break-even count the single-use cup is lower impact."
+options = [
+  { text = "Its colour" },
+  { text = "The number of uses - it beats single-use only after enough servings pass its break-even point", correct = true },
+  { text = "The price of coffee" },
+  { text = "The grid emission factor only" },
+]
+
+[[lessons]]
+title = "Carbon and water footprints"
+type = "text"
+duration = "10 min"
+body = "14-carbon-and-water-footprints.md"
+
+[[lessons]]
+title = "Quiz: Carbon and water footprints"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How is a carbon footprint aggregated across different gases?"
+explanation = "Each gas is weighted by its GWP; for example 0.05 kg CH4 x 28 = 1.4 kg CO2e."
+options = [
+  { text = "By adding raw masses regardless of gas" },
+  { text = "By multiplying each gas mass by its GWP and summing to CO2e", correct = true },
+  { text = "By taking the largest single gas only" },
+  { text = "By dividing by the water footprint" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the 'grey' water footprint?"
+explanation = "Grey = load / (c_max - c_nat); green is soil rainwater and blue is consumed surface or groundwater."
+options = [
+  { text = "Rainwater stored in soil and used by crops" },
+  { text = "Surface water consumed by irrigation" },
+  { text = "The volume of freshwater needed to dilute pollution back to quality standards", correct = true },
+  { text = "Seawater used for cooling" },
+]
+
+[[lessons.quiz]]
+prompt = "A footprint number is only meaningful if what travels with it?"
+explanation = "Without a stated boundary and functional unit, footprints cannot be compared honestly."
+options = [
+  { text = "The company logo" },
+  { text = "Its system boundary and functional unit", correct = true },
+  { text = "The price of the product" },
+  { text = "The current air temperature" },
+]
+
+[[lessons]]
+title = "Adaptation, resilience and climate justice"
+type = "text"
+duration = "10 min"
+body = "16-adaptation-resilience-and-climate-justice.md"
+
+[[lessons]]
+title = "Quiz: Adaptation, resilience and climate justice"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How do mitigation and adaptation differ?"
+explanation = "They are complements: cut the cause and manage the unavoidable consequences."
+options = [
+  { text = "They are the same thing" },
+  { text = "Mitigation reduces the cause (emissions); adaptation reduces the harm from impacts that arrive anyway", correct = true },
+  { text = "Adaptation increases emissions on purpose" },
+  { text = "Mitigation only applies to water footprints" },
+]
+
+[[lessons.quiz]]
+prompt = "In the climate-risk relationship, which factors can engineers reduce locally?"
+explanation = "Risk = Hazard x Exposure x Vulnerability; local action lowers exposure and vulnerability, while mitigation lowers the hazard globally."
+options = [
+  { text = "Only the hazard" },
+  { text = "Exposure and vulnerability - e.g. move assets out of the floodplain, strengthen buildings and add warning systems", correct = true },
+  { text = "Only the solar constant" },
+  { text = "None of them" },
+]
+
+[[lessons.quiz]]
+prompt = "What does climate justice highlight?"
+explanation = "The asymmetry between who caused warming and who suffers it is central to fair policy."
+options = [
+  { text = "That all countries emit equally" },
+  { text = "That those who emitted least are often the most exposed and least able to adapt, so burdens should be shared fairly", correct = true },
+  { text = "That adaptation is unnecessary" },
+  { text = "That risk cannot be measured" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "Why is Earth's surface warmer than its 255 K effective temperature?"
+explanation = "Greenhouse gases lift the surface from about 255 K to about 288 K."
+options = [
+  { text = "The Sun is getting hotter" },
+  { text = "The natural greenhouse effect - gases absorb and re-emit outgoing infrared, adding about 33 C", correct = true },
+  { text = "The albedo is greater than one" },
+  { text = "The oceans generate their own heat" },
+]
+
+[[lessons.quiz]]
+prompt = "Radiative forcing from CO2 grows with concentration how?"
+explanation = "Each doubling of CO2 adds roughly equal forcing because of the log relationship."
+options = [
+  { text = "Linearly" },
+  { text = "Logarithmically, dF = 5.35 * ln(C / C0)", correct = true },
+  { text = "Exponentially" },
+  { text = "Not at all" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a scenario label like SSP5-8.5 combine?"
+explanation = "SSPs give the storyline; the forcing number gives the radiative endpoint."
+options = [
+  { text = "Two unrelated temperatures" },
+  { text = "A socioeconomic narrative (SSP5) paired with a 2100 forcing level (8.5 W/m2)", correct = true },
+  { text = "A model grid size and a year" },
+  { text = "Two emission factors" },
+]
+
+[[lessons.quiz]]
+prompt = "Which scope covers value-chain emissions such as purchased goods and use of sold products?"
+explanation = "Scope 3 is all other indirect emissions and is usually the largest share."
+options = [
+  { text = "Scope 1" },
+  { text = "Scope 2" },
+  { text = "Scope 3", correct = true },
+  { text = "They are excluded from inventories" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the core emissions calculation in a GHG inventory?"
+explanation = "For instance 250000 kWh x 0.075 kg CO2e/kWh = 18.75 t CO2e."
+options = [
+  { text = "Hazard times exposure" },
+  { text = "Activity data multiplied by an emission factor, in CO2e", correct = true },
+  { text = "GDP divided by population" },
+  { text = "Solar constant times albedo" },
+]
+
+[[lessons.quiz]]
+prompt = "In the Kaya identity, clean energy directly lowers which term?"
+explanation = "Efficiency lowers energy intensity; clean energy lowers carbon intensity."
+options = [
+  { text = "Population" },
+  { text = "Affluence (GDP per person)" },
+  { text = "Carbon intensity (CO2 / Energy)", correct = true },
+  { text = "The functional unit" },
+]
+
+[[lessons.quiz]]
+prompt = "What must be defined first in an ISO 14040 life-cycle assessment?"
+explanation = "Functional unit and boundary decide the answer, so they are set in the goal-and-scope phase."
+options = [
+  { text = "The colour of the packaging" },
+  { text = "The goal, functional unit and system boundary", correct = true },
+  { text = "The stock price of the company" },
+  { text = "The grid frequency" },
+]
+
+[[lessons.quiz]]
+prompt = "How is a product carbon footprint aggregated across gases?"
+explanation = "GWP weights each gas; CH4 and N2O count far more per kilogram than CO2."
+options = [
+  { text = "Sum of raw masses" },
+  { text = "Each gas mass times its GWP, summed to CO2e", correct = true },
+  { text = "Largest single gas only" },
+  { text = "Divide by the water footprint" },
+]
+
+[[lessons.quiz]]
+prompt = "The grey water footprint measures what?"
+explanation = "Grey = pollutant load / (limit - background); blue and green are consumptive uses."
+options = [
+  { text = "Rainwater used by crops" },
+  { text = "The freshwater needed to dilute pollution back to standards", correct = true },
+  { text = "Seawater used for cooling" },
+  { text = "The mass of the atmosphere" },
+]
+
+[[lessons.quiz]]
+prompt = "A '100-year' flood defence has what chance of being overtopped in 30 years?"
+explanation = "Annual 1-in-100 risk compounds to roughly a quarter chance over 30 years - and climate change is raising it."
+options = [
+  { text = "Zero - it is designed to never fail" },
+  { text = "Exactly 100 percent" },
+  { text = "About 26 percent, from 1 - (1 - 0.01)^30", correct = true },
+  { text = "Exactly 1 percent" },
+]
+
+[[lessons.quiz]]
+prompt = "What does climate justice emphasize?"
+explanation = "The gap between who caused warming and who suffers it is central to fair climate policy."
+options = [
+  { text = "That adaptation is unnecessary" },
+  { text = "That those who emitted least are often most exposed and least able to adapt, so burdens should fall fairly", correct = true },
+  { text = "That all footprints are equal" },
+  { text = "That mitigation and adaptation are the same" },
+]

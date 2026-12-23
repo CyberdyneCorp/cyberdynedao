@@ -1,0 +1,463 @@
+title = "AI, Digital Twins & Molecular Discovery for Chemical Engineering"
+description = "How AI is transforming chemical engineering: machine learning for process modeling, soft sensors and optimization; digital twins and Industry 4.0; and AI-driven molecular and drug discovery - cheminformatics, generative models, and AlphaFold-style protein structure prediction. Every lesson pairs a clear explanation with a mermaid diagram and a concrete Python, data-pipeline or formula example."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What two worlds does this course connect?"
+explanation = "AI reshapes both process operations and molecular design - the course spans process ML and molecular AI."
+options = [
+  { text = "Accounting and marketing" },
+  { text = "The process plant (ML for units in real time) and the molecule (AI for discovering drugs, catalysts and materials)", correct = true },
+  { text = "Only web development and databases" },
+  { text = "Mechanical CAD and civil engineering" },
+]
+
+[[lessons.quiz]]
+prompt = "How is each lesson structured?"
+options = [
+  { text = "A long lecture with no examples" },
+  { text = "A direct explanation, a mermaid diagram, and a concrete example (Python, pipeline, or formula), then a quiz", correct = true },
+  { text = "Only multiple-choice questions" },
+  { text = "Video only, no text" },
+]
+
+[[lessons]]
+title = "Data science for process engineering"
+type = "text"
+duration = "10 min"
+body = "02-data-science-for-process-engineering.md"
+
+[[lessons]]
+title = "Quiz: Data science for process engineering"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Where does most process time-series data live in a plant?"
+options = [
+  { text = "In printed logbooks only" },
+  { text = "In the DCS and a historian (for example OSIsoft PI or Aspen IP.21), with lab results in a LIMS", correct = true },
+  { text = "In the operators' memory" },
+  { text = "Nowhere - it is not recorded" },
+]
+
+[[lessons.quiz]]
+prompt = "Why split process data by time rather than randomly?"
+explanation = "Random shuffling mixes future and past; a chronological split tests the model the way it will actually be used."
+options = [
+  { text = "Random splits are illegal" },
+  { text = "A random split leaks future information into training, inflating offline scores and failing online", correct = true },
+  { text = "Time-based splits are faster to compute" },
+  { text = "It makes no difference" },
+]
+
+[[lessons.quiz]]
+prompt = "What is 'data leakage'?"
+options = [
+  { text = "A physical leak of process fluid" },
+  { text = "A feature that secretly contains the answer or future information, inflating offline scores", correct = true },
+  { text = "Losing historian data to disk failure" },
+  { text = "Sharing data between departments" },
+]
+
+[[lessons]]
+title = "Machine learning for process modeling and soft sensors"
+type = "text"
+duration = "11 min"
+body = "04-machine-learning-for-process-modeling-and-soft-sensors.md"
+
+[[lessons]]
+title = "Quiz: Machine learning for process modeling and soft sensors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a soft sensor?"
+explanation = "Inferential sensors infer a slow or expensive quality variable from fast process measurements, enabling second-by-second control."
+options = [
+  { text = "A physically soft, flexible temperature probe" },
+  { text = "A model that predicts a hard-to-measure variable (for example product purity) in real time from easy-to-measure tags", correct = true },
+  { text = "A backup for the historian database" },
+  { text = "A cushioned mounting for a pressure gauge" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a hybrid (grey-box) model?"
+options = [
+  { text = "A model that uses only neural networks" },
+  { text = "A combination of first-principles physics and data-driven ML - physics where trusted, ML for the residual", correct = true },
+  { text = "A model painted grey in the P and ID" },
+  { text = "A model with no equations at all" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must an industrial soft sensor be monitored and retrained?"
+options = [
+  { text = "To use more CPU" },
+  { text = "Fouling, catalyst aging and sensor drift move the process away from the training data over time", correct = true },
+  { text = "Because scikit-learn models expire" },
+  { text = "It never needs retraining once deployed" },
+]
+
+[[lessons]]
+title = "Process optimization and reinforcement learning"
+type = "text"
+duration = "11 min"
+body = "06-process-optimization-and-reinforcement-learning.md"
+
+[[lessons]]
+title = "Quiz: Process optimization and reinforcement learning"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the layered control scheme, what does RTO do?"
+explanation = "RTO sets economic targets; MPC drives to them under constraints; PID acts moment to moment."
+options = [
+  { text = "Acts instant to instant like a PID loop" },
+  { text = "Sets the best steady-state setpoints from an economic model, over minutes to hours", correct = true },
+  { text = "Cleans the historian data" },
+  { text = "Trains the soft sensor" },
+]
+
+[[lessons.quiz]]
+prompt = "In reinforcement learning terms, what is the 'reward'?"
+options = [
+  { text = "The training dataset" },
+  { text = "A scalar signal (for example profit minus constraint penalties) the agent tries to maximize over episodes", correct = true },
+  { text = "The neural network's weights" },
+  { text = "The number of sensors" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is RL usually trained against a simulator, not the live plant?"
+options = [
+  { text = "Simulators are cheaper to license" },
+  { text = "Trial-and-error exploration on a real plant would risk unsafe or off-spec operation", correct = true },
+  { text = "The real plant has no sensors" },
+  { text = "RL cannot read real data" },
+]
+
+[[lessons]]
+title = "Digital twins and Industry 4.0"
+type = "text"
+duration = "11 min"
+body = "08-digital-twins-and-industry-4-0.md"
+
+[[lessons]]
+title = "Quiz: Digital twins and Industry 4.0"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a digital twin differ from a one-off design simulation?"
+explanation = "A twin is a living replica updated by streaming data; a design sim is a static snapshot of the new-equipment case."
+options = [
+  { text = "It runs on paper instead of a computer" },
+  { text = "It stays continuously synced with live sensor data, reflecting the asset's current condition, not the design case", correct = true },
+  { text = "It cannot use first-principles physics" },
+  { text = "It is only a 3D rendering with no data" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a core Industry 4.0 enabler for digital twins?"
+options = [
+  { text = "Fax machines" },
+  { text = "IIoT sensors streaming live data into cloud or edge compute and AI models", correct = true },
+  { text = "Manual daily logbook entries only" },
+  { text = "Disconnecting the plant from any network" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is a classic digital-twin use case?"
+options = [
+  { text = "Predictive maintenance - catch fouling or a bearing degrading before it trips", correct = true },
+  { text = "Printing invoices" },
+  { text = "Replacing the plant's steel with plastic" },
+  { text = "Deleting the historian" },
+]
+
+[[lessons]]
+title = "Cheminformatics and molecular representations"
+type = "text"
+duration = "11 min"
+body = "10-cheminformatics-and-molecular-representations.md"
+
+[[lessons]]
+title = "Quiz: Cheminformatics and molecular representations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is a SMILES string?"
+explanation = "SMILES writes the molecular graph as a line of text; canonical SMILES gives each structure one unique string."
+options = [
+  { text = "A photograph of a molecule" },
+  { text = "A compact ASCII text encoding of a molecule's graph (atoms, bonds, rings, branches)", correct = true },
+  { text = "A 3D crystal structure file" },
+  { text = "A spectroscopy measurement" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Morgan / ECFP fingerprint encode?"
+options = [
+  { text = "The molecule's price" },
+  { text = "A bit vector of which circular substructures are present, used for similarity search", correct = true },
+  { text = "The exact 3D coordinates of every atom" },
+  { text = "The synthesis cost in dollars" },
+]
+
+[[lessons.quiz]]
+prompt = "How is similarity between two fingerprints commonly measured?"
+options = [
+  { text = "Euclidean distance in kilograms" },
+  { text = "The Tanimoto coefficient between the bit vectors", correct = true },
+  { text = "The difference in boiling points" },
+  { text = "Their alphabetical order" },
+]
+
+[[lessons]]
+title = "Machine learning for property and reaction prediction"
+type = "text"
+duration = "11 min"
+body = "12-machine-learning-for-property-and-reaction-prediction.md"
+
+[[lessons]]
+title = "Quiz: Machine learning for property and reaction prediction"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does a QSAR/QSPR model do?"
+explanation = "Quantitative structure-activity/property relationships predict behavior from structure, enabling in-silico triage."
+options = [
+  { text = "Draws the molecule in 3D" },
+  { text = "Maps a molecular structure to a predicted property or activity (for example solubility, toxicity, binding)", correct = true },
+  { text = "Measures the boiling point in a lab" },
+  { text = "Prices the molecule for sale" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a graph neural network learn molecular features?"
+options = [
+  { text = "By reading the SMILES letter by letter as English" },
+  { text = "By message passing - each atom repeatedly aggregates information from its bonded neighbors", correct = true },
+  { text = "By memorizing molecular weights only" },
+  { text = "By random guessing with no training" },
+]
+
+[[lessons.quiz]]
+prompt = "What is retrosynthesis prediction?"
+options = [
+  { text = "Predicting a molecule's color" },
+  { text = "Working backward from a target molecule to reactions that could make it", correct = true },
+  { text = "Predicting the reactor temperature" },
+  { text = "Reversing a distillation column" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the 'applicability domain' caveat mean?"
+options = [
+  { text = "The model can predict any molecule perfectly" },
+  { text = "The model is reliable only for molecules resembling its training set; far outside is extrapolation", correct = true },
+  { text = "The model only works on weekdays" },
+  { text = "The model needs no validation" },
+]
+
+[[lessons]]
+title = "Generative AI for molecular and materials discovery"
+type = "text"
+duration = "11 min"
+body = "14-generative-ai-for-molecular-and-materials-discovery.md"
+
+[[lessons]]
+title = "Quiz: Generative AI for molecular and materials discovery"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is 'inverse design' in generative molecular discovery?"
+explanation = "Instead of searching known molecules, inverse design generates new ones optimized toward target properties."
+options = [
+  { text = "Designing a molecule backward alphabetically" },
+  { text = "Specifying the properties you want and letting a model design molecules to match", correct = true },
+  { text = "Only screening an existing catalogue" },
+  { text = "Reversing a chemical reaction physically" },
+]
+
+[[lessons.quiz]]
+prompt = "Why include a synthesizability (synthetic-accessibility) term in the score?"
+options = [
+  { text = "To make the model run slower" },
+  { text = "A molecule you cannot actually make is useless, however good its predicted properties", correct = true },
+  { text = "Because SMILES require it" },
+  { text = "To increase the molecular weight" },
+]
+
+[[lessons.quiz]]
+prompt = "Beyond drugs, generative models are used for what?"
+options = [
+  { text = "Only for writing marketing copy" },
+  { text = "Materials discovery - polymers, catalysts, battery electrolytes and MOFs with target properties", correct = true },
+  { text = "Predicting the weather" },
+  { text = "Nothing else" },
+]
+
+[[lessons]]
+title = "Protein structure prediction and AI-driven drug discovery"
+type = "text"
+duration = "12 min"
+body = "16-protein-structure-prediction-and-ai-driven-drug-discovery.md"
+
+[[lessons]]
+title = "Quiz: Protein structure prediction and AI-driven drug discovery"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What problem did AlphaFold 2 (2020) largely solve?"
+explanation = "AlphaFold cracked single-chain structure prediction at CASP14 and released structures for over 200 million proteins."
+options = [
+  { text = "Predicting the stock market" },
+  { text = "Predicting a protein's 3D structure from its amino-acid sequence at near-experimental accuracy", correct = true },
+  { text = "Synthesizing proteins in a reactor" },
+  { text = "Measuring reaction kinetics" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does a protein's 3D structure matter for drug discovery?"
+options = [
+  { text = "It sets the drug's price" },
+  { text = "The binding-site shape determines what molecules bind, enabling structure-based drug design and docking", correct = true },
+  { text = "It has no relevance to binding" },
+  { text = "It only matters for cosmetics" },
+]
+
+[[lessons.quiz]]
+prompt = "What does molecular docking do in the pipeline?"
+options = [
+  { text = "Physically synthesizes the molecule" },
+  { text = "Poses each candidate molecule in the target's pocket and scores the fit, ranking many in silico", correct = true },
+  { text = "Measures toxicity in animals" },
+  { text = "Prints the protein on paper" },
+]
+
+[[lessons.quiz]]
+prompt = "What still remains essential despite AI-driven discovery?"
+explanation = "AI compresses and guides discovery, but the design-make-test loop still closes with real synthesis and assay."
+options = [
+  { text = "Nothing - AI removes all experiments" },
+  { text = "Experimental validation in the wet lab - predictions must be synthesized and tested", correct = true },
+  { text = "Ignoring the predictions entirely" },
+  { text = "Only manual literature reading" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "Before any model, what makes process machine learning succeed or fail?"
+explanation = "Garbage in, garbage out: a trustworthy pipeline with time-based splits is the foundation."
+options = [
+  { text = "The color of the dashboard" },
+  { text = "The data pipeline - cleaning, aligning, and splitting historian and lab data honestly by time", correct = true },
+  { text = "The number of monitors in the control room" },
+  { text = "The brand of the sensors only" },
+]
+
+[[lessons.quiz]]
+prompt = "A soft sensor is best described as:"
+options = [
+  { text = "A physically flexible probe" },
+  { text = "A model predicting a hard-to-measure quality variable in real time from easy-to-measure tags", correct = true },
+  { text = "A backup power supply" },
+  { text = "A type of distillation tray" },
+]
+
+[[lessons.quiz]]
+prompt = "In the layered scheme, which layer sets economic steady-state setpoints?"
+explanation = "RTO sets targets, MPC drives to them under constraints, PID acts moment to moment."
+options = [
+  { text = "PID regulatory control" },
+  { text = "RTO real-time optimization", correct = true },
+  { text = "The historian" },
+  { text = "The soft sensor" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes a digital twin from a static design simulation?"
+options = [
+  { text = "It is drawn in 2D" },
+  { text = "It stays continuously synced with live sensor data and reflects the asset's current condition", correct = true },
+  { text = "It uses no physics" },
+  { text = "It runs only once at design time" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a SMILES string represent?"
+options = [
+  { text = "A spectrum" },
+  { text = "A molecule's graph encoded as a compact ASCII text string", correct = true },
+  { text = "A reactor's P and ID" },
+  { text = "A price quote" },
+]
+
+[[lessons.quiz]]
+prompt = "Morgan/ECFP fingerprints plus the Tanimoto coefficient are used to:"
+options = [
+  { text = "Measure temperature" },
+  { text = "Encode substructures as a bit vector and compute molecular similarity", correct = true },
+  { text = "Balance a mass balance" },
+  { text = "Size a pump" },
+]
+
+[[lessons.quiz]]
+prompt = "A graph neural network learns molecular features by:"
+options = [
+  { text = "Reading SMILES as English sentences" },
+  { text = "Message passing - atoms aggregate information from bonded neighbors across layers", correct = true },
+  { text = "Weighing the sample" },
+  { text = "Guessing randomly" },
+]
+
+[[lessons.quiz]]
+prompt = "Generative molecular AI differs from property prediction because it:"
+options = [
+  { text = "Only screens existing molecules" },
+  { text = "Invents novel candidate structures optimized toward target properties (inverse design)", correct = true },
+  { text = "Cannot produce new molecules" },
+  { text = "Measures boiling points" },
+]
+
+[[lessons.quiz]]
+prompt = "What did AlphaFold achieve, and why does it matter for drug discovery?"
+explanation = "A predicted binding-site structure lets you dock, screen and generate molecules for that pocket."
+options = [
+  { text = "It synthesizes drugs automatically in a reactor" },
+  { text = "It predicts protein 3D structure from sequence, unlocking structure-based design and docking against the target", correct = true },
+  { text = "It sets drug prices" },
+  { text = "It has no role in drug discovery" },
+]
+
+[[lessons.quiz]]
+prompt = "Across process AI and molecular AI, what remains essential?"
+explanation = "AI guides and accelerates, but honest validation - online for process models, wet-lab for molecules - closes the loop."
+options = [
+  { text = "Trusting every prediction blindly" },
+  { text = "Validation - monitoring and retraining process models, and synthesizing and testing generated molecules in the lab", correct = true },
+  { text = "Never measuring anything again" },
+  { text = "Removing all human engineers" },
+]

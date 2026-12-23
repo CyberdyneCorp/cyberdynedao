@@ -1,0 +1,116 @@
+title = "Concurrency & Parallelism — Basics"
+description = "The foundations: how concurrency differs from parallelism, processes vs threads, why shared state causes race conditions, synchronization, Python's threading/GIL/asyncio model and modern C++ threads, and data parallelism with numpy. With runnable race-condition and vectorization labs."
+level = "Beginner"
+
+[[lessons]]
+title = "Concurrency vs parallelism"
+type = "text"
+duration = "10 min"
+body = "00-concurrency-vs-parallelism.md"
+
+[[lessons]]
+title = "Processes, threads & the OS"
+type = "text"
+duration = "11 min"
+body = "01-processes-threads-the-os.md"
+
+[[lessons]]
+title = "Race conditions & shared state"
+type = "text"
+duration = "11 min"
+body = "02-race-conditions-shared-state.md"
+
+[[lessons]]
+title = "Simulate a race condition"
+type = "code"
+duration = "12 min"
+body = "03-simulate-a-race-condition.md"
+
+[[lessons]]
+title = "Synchronization: locks, mutexes & atomics"
+type = "text"
+duration = "11 min"
+body = "04-synchronization-locks-mutexes-atomics.md"
+
+[[lessons]]
+title = "Python concurrency: threads, the GIL & asyncio"
+type = "text"
+duration = "12 min"
+body = "05-python-concurrency-threads-the-gil-asyncio.md"
+
+[[lessons]]
+title = "Vectorization = data parallelism"
+type = "code"
+duration = "12 min"
+body = "06-vectorization-data-parallelism.md"
+
+[[lessons]]
+title = "Modern C++ concurrency"
+type = "text"
+duration = "10 min"
+body = "07-modern-c-concurrency.md"
+
+[[lessons]]
+title = "Quiz: Concurrency Foundations"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between concurrency and parallelism?"
+explanation = "Concurrency is about structure (interleaving tasks, even on one core); parallelism is about simultaneous execution on multiple cores/units."
+options = [
+  { text = "Concurrency is structuring work as interleavable tasks (dealing with many things); parallelism is executing them simultaneously (doing many at once)", correct = true },
+  { text = "They are exactly the same thing" },
+  { text = "Concurrency requires multiple cores; parallelism needs only one" },
+  { text = "Parallelism is only about I/O" },
+]
+
+[[lessons.quiz]]
+prompt = "What do threads share that processes do not?"
+explanation = "Threads of one process share memory (fast but race-prone); processes are isolated and communicate via explicit IPC."
+options = [
+  { text = "The same memory space (heap/globals) — cheap communication, but it requires synchronization", correct = true },
+  { text = "Nothing — they are identical" },
+  { text = "Their CPU registers" },
+  { text = "Their program counter" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is 'counter += 1' a race condition without synchronization?"
+explanation = "The three steps (read, modify, write) can interleave so two increments produce only one — a lost update."
+options = [
+  { text = "It's a non-atomic read-modify-write; interleaved threads can both read the old value and one update is lost", correct = true },
+  { text = "It is too slow" },
+  { text = "It uses too much memory" },
+  { text = "Addition is undefined" },
+]
+
+[[lessons.quiz]]
+prompt = "What does CPython's GIL mean for threads?"
+explanation = "The GIL serialises bytecode execution; use multiprocessing (or numpy/C) for CPU parallelism, threads/asyncio for I/O."
+options = [
+  { text = "Only one thread runs Python bytecode at a time, so threads help I/O-bound work but give no CPU speedup", correct = true },
+  { text = "Threads always run fully in parallel on all cores" },
+  { text = "Python cannot use threads at all" },
+  { text = "The GIL makes CPU-bound code faster" },
+]
+
+[[lessons.quiz]]
+prompt = "For CPU-bound numerical work in Python, what's usually the best first move?"
+explanation = "Vectorized numpy applies one op across a whole array on parallel hardware, far beating Python-level threads for numeric work."
+options = [
+  { text = "Vectorize with numpy (data parallelism, GIL released) rather than using threads", correct = true },
+  { text = "Spawn hundreds of threads" },
+  { text = "Use asyncio" },
+  { text = "Add more print statements" },
+]
+
+[[lessons.quiz]]
+prompt = "How does modern C++ concurrency differ fundamentally from Python's?"
+explanation = "C++ threads run truly in parallel; you manage joins, races (UB), and the memory model yourself — full control and full responsibility."
+options = [
+  { text = "C++ has no GIL, so std::thread gives true multi-core parallelism — with the responsibility that data races are undefined behaviour", correct = true },
+  { text = "C++ cannot do concurrency" },
+  { text = "C++ threads are slower than Python threads" },
+  { text = "C++ has a stronger GIL" },
+]

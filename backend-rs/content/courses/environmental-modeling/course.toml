@@ -1,0 +1,467 @@
+title = "Environmental Modeling"
+description = "Predict environmental systems with the standard toolbox: mass balances and reactors, surface-water quality (Streeter-Phelps, QUAL2K), groundwater (MODFLOW), hydrologic and stormwater models (HEC-HMS, SWMM) and atmospheric dispersion (AERMOD) - then calibrate, validate and quantify uncertainty, with worked equations, Python snippets and a diagram in every lesson."
+level = "Advanced"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is an environmental model, fundamentally?"
+explanation = "A model abstracts a system into equations so you can predict behavior before making a change."
+options = [
+  { text = "A physical scale replica of a river or aquifer" },
+  { text = "A simplified mathematical description of a real system that predicts how it responds to change", correct = true },
+  { text = "A monitoring station that records field data" },
+  { text = "A single regulatory limit value" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does this course spend its second half on calibration, validation and uncertainty?"
+explanation = "An uncalibrated, unvalidated model with no uncertainty statement is not trustworthy - regulators and good practice both require it."
+options = [
+  { text = "Those topics are optional extras rarely used in practice" },
+  { text = "A model is only a defensible decision tool once it is calibrated, validated and honest about uncertainty", correct = true },
+  { text = "Regulators never look at model performance" },
+  { text = "They replace the need for a mass balance" },
+]
+
+[[lessons]]
+title = "Mass balances and environmental reactors"
+type = "text"
+duration = "11 min"
+body = "02-mass-balances-and-environmental-reactors.md"
+
+[[lessons]]
+title = "Quiz: Mass balances and environmental reactors"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the general form of a mass balance on a control volume?"
+explanation = "Conservation of mass: what builds up is what enters, minus what leaves, adjusted for what reacts."
+options = [
+  { text = "Inflow equals outflow, always" },
+  { text = "Accumulation equals inflow minus outflow plus or minus reaction", correct = true },
+  { text = "Concentration equals flow times volume" },
+  { text = "Reaction equals accumulation times residence time" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a CSTR differ from a PFR?"
+explanation = "Mixed tank versus plug flow - for the same k and residence time the PFR removes more of a decaying species."
+options = [
+  { text = "A CSTR has no reaction; a PFR always does" },
+  { text = "A CSTR is completely mixed so outflow equals interior concentration; a PFR moves as a plug with concentration changing along the flow path", correct = true },
+  { text = "A PFR is always at steady state; a CSTR never is" },
+  { text = "They give identical results for first-order decay" },
+]
+
+[[lessons.quiz]]
+prompt = "For a steady-state CSTR with first-order decay, C_in = 20 mg/L, k = 1 /h and tau = 1 h, what is the outflow concentration?"
+explanation = "C = C_in / (1 + k*tau) = 20 / (1 + 1*1) = 10 mg/L."
+options = [
+  { text = "20 mg/L" },
+  { text = "10 mg/L", correct = true },
+  { text = "7.4 mg/L" },
+  { text = "0 mg/L" },
+]
+
+[[lessons]]
+title = "Surface water quality modeling (Streeter-Phelps, QUAL2K)"
+type = "text"
+duration = "12 min"
+body = "04-surface-water-quality-modeling-streeter-phelps-qual2k.md"
+
+[[lessons]]
+title = "Quiz: Surface water quality modeling (Streeter-Phelps, QUAL2K)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Streeter-Phelps model, which two competing processes shape the dissolved-oxygen profile?"
+explanation = "BOD decay removes oxygen (deoxygenation); the atmosphere resupplies it (reaeration). Their balance is the oxygen sag."
+options = [
+  { text = "Evaporation and precipitation" },
+  { text = "Deoxygenation from BOD and reaeration from the atmosphere", correct = true },
+  { text = "Sedimentation and resuspension only" },
+  { text = "Photosynthesis and gravity" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the 'critical point' of the oxygen sag curve?"
+explanation = "At t_c the deficit is largest (dD/dt = 0); that lowest-DO point is the design concern."
+options = [
+  { text = "Where the river is deepest" },
+  { text = "Where BOD is highest" },
+  { text = "The location and time of minimum dissolved oxygen, where the DO standard is most at risk", correct = true },
+  { text = "Where reaeration equals zero" },
+]
+
+[[lessons.quiz]]
+prompt = "How does QUAL2K extend Streeter-Phelps?"
+explanation = "Same backbone (transport plus reactions), but multi-constituent and multi-reach - a fuller river water-quality model."
+options = [
+  { text = "It ignores dissolved oxygen entirely" },
+  { text = "It applies the same mass-balance approach to many interacting constituents (nutrients, algae, pH, temperature) across a network of reaches", correct = true },
+  { text = "It only works for groundwater" },
+  { text = "It removes the need for BOD data" },
+]
+
+[[lessons]]
+title = "Groundwater modeling (MODFLOW)"
+type = "text"
+duration = "12 min"
+body = "06-groundwater-modeling-modflow.md"
+
+[[lessons]]
+title = "Quiz: Groundwater modeling (MODFLOW)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does Darcy's law relate?"
+explanation = "q = -K dh/dx: flow through porous media is proportional to conductivity times the head gradient."
+options = [
+  { text = "Rainfall to runoff" },
+  { text = "Groundwater flux to hydraulic conductivity and the hydraulic gradient", correct = true },
+  { text = "Oxygen deficit to BOD" },
+  { text = "Wind speed to plume rise" },
+]
+
+[[lessons.quiz]]
+prompt = "What numerical method does MODFLOW use to solve the groundwater flow equation?"
+explanation = "MODFLOW discretizes the aquifer into cells and solves the coupled head equations - a finite-difference solver."
+options = [
+  { text = "Gaussian plume superposition" },
+  { text = "The unit hydrograph" },
+  { text = "Finite differences on a grid of cells, solving for head in each cell", correct = true },
+  { text = "Streeter-Phelps integration" },
+]
+
+[[lessons.quiz]]
+prompt = "Why does the seepage velocity exceed the Darcy flux?"
+explanation = "v = q / n_e: only the pores carry flow, so the actual water velocity is faster than the bulk Darcy flux."
+options = [
+  { text = "Because conductivity increases with depth" },
+  { text = "The Darcy flux is divided by effective porosity, since water actually moves only through the pore space", correct = true },
+  { text = "Because dispersion adds velocity" },
+  { text = "They are always equal" },
+]
+
+[[lessons]]
+title = "Hydrologic and stormwater modeling (HEC-HMS, SWMM)"
+type = "text"
+duration = "12 min"
+body = "08-hydrologic-and-stormwater-modeling-hec-hms-swmm.md"
+
+[[lessons]]
+title = "Quiz: Hydrologic and stormwater modeling (HEC-HMS, SWMM)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is 'effective precipitation' in a rainfall-runoff model?"
+explanation = "Only the rain left after losses (infiltration, interception) runs off - that effective rainfall drives the hydrograph."
+options = [
+  { text = "The total rainfall depth measured at a gauge" },
+  { text = "The portion of rainfall that becomes runoff after infiltration and other losses are removed", correct = true },
+  { text = "Rain that evaporates before reaching the ground" },
+  { text = "The peak flow rate in the channel" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the SCS Curve Number represent?"
+explanation = "Higher CN (paved, poor soils) means more runoff; lower CN (permeable) means more infiltration."
+options = [
+  { text = "The number of storms per year" },
+  { text = "A lumped index of land use and soil type that sets how much rainfall becomes runoff", correct = true },
+  { text = "The channel Manning roughness" },
+  { text = "The reaeration rate of a stream" },
+]
+
+[[lessons.quiz]]
+prompt = "How do HEC-HMS and SWMM differ in typical use?"
+explanation = "Watershed and flood studies use HEC-HMS; urban pipe/channel drainage and green infrastructure use SWMM."
+options = [
+  { text = "HEC-HMS models air quality; SWMM models groundwater" },
+  { text = "HEC-HMS focuses on watershed hydrology and flood hydrographs; SWMM focuses on urban drainage networks and stormwater hydraulics", correct = true },
+  { text = "They are identical tools with different names" },
+  { text = "SWMM cannot handle rainfall input" },
+]
+
+[[lessons]]
+title = "Atmospheric dispersion modeling (AERMOD)"
+type = "text"
+duration = "12 min"
+body = "10-atmospheric-dispersion-modeling-aermod.md"
+
+[[lessons]]
+title = "Quiz: Atmospheric dispersion modeling (AERMOD)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "In the Gaussian plume model, what do the coefficients sy and sz represent?"
+explanation = "sy and sz are the dispersion (spread) coefficients; a wider plume means lower peak concentration."
+options = [
+  { text = "The emission rate and stack height" },
+  { text = "The horizontal and vertical spread of the plume, which grow with downwind distance", correct = true },
+  { text = "The wind speed and direction" },
+  { text = "The deposition and washout rates" },
+]
+
+[[lessons.quiz]]
+prompt = "How does atmospheric stability affect a plume?"
+explanation = "Turbulence drives dispersion - unstable air spreads a plume, stable air confines it."
+options = [
+  { text = "Stability has no effect on dispersion" },
+  { text = "Unstable, turbulent air disperses a plume quickly; stable, calm air keeps it tight and can give high concentrations far downwind", correct = true },
+  { text = "Stable air always disperses plumes fastest" },
+  { text = "Stability only changes wind direction" },
+]
+
+[[lessons.quiz]]
+prompt = "What distinguishes AERMOD from the older Gaussian-class approach?"
+explanation = "AERMOD keeps a steady-state Gaussian core but parameterizes turbulence from real boundary-layer meteorology - the EPA regulatory standard."
+options = [
+  { text = "It abandons the Gaussian form entirely" },
+  { text = "It replaces crude Pasquill-Gifford stability classes with modern boundary-layer physics and handles terrain and building downwash", correct = true },
+  { text = "It only works for groundwater plumes" },
+  { text = "It ignores meteorology" },
+]
+
+[[lessons]]
+title = "Calibration and validation"
+type = "text"
+duration = "11 min"
+body = "12-calibration-and-validation.md"
+
+[[lessons]]
+title = "Quiz: Calibration and validation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the difference between calibration and validation?"
+explanation = "Fit on the calibration set, then prove generalization on held-out validation data - like train/test."
+options = [
+  { text = "They are two names for the same step" },
+  { text = "Calibration adjusts parameters to fit observed data; validation tests the calibrated model against different data it never saw", correct = true },
+  { text = "Validation adjusts parameters; calibration only reports results" },
+  { text = "Calibration uses the future; validation uses the past" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Nash-Sutcliffe efficiency (NSE) of 0 mean?"
+explanation = "NSE = 1 is perfect, NSE = 0 matches the mean, NSE < 0 is worse than the mean."
+options = [
+  { text = "The model is perfect" },
+  { text = "The model is no better than simply predicting the mean of the observations", correct = true },
+  { text = "The model has zero bias" },
+  { text = "The observations are all zero" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must you avoid overfitting during calibration?"
+explanation = "Keep parameters physically plausible; a perfect fit with nonsense parameters does not generalize."
+options = [
+  { text = "Overfitting makes the model run too slowly" },
+  { text = "A model tuned to match one dataset with physically absurd parameters will fail under new conditions", correct = true },
+  { text = "Overfitting only matters for air-quality models" },
+  { text = "It has no effect on predictions" },
+]
+
+[[lessons]]
+title = "Sensitivity and uncertainty analysis"
+type = "text"
+duration = "12 min"
+body = "14-sensitivity-and-uncertainty-analysis.md"
+
+[[lessons]]
+title = "Quiz: Sensitivity and uncertainty analysis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What question does sensitivity analysis answer?"
+explanation = "Sensitivity ranks inputs by influence; uncertainty analysis is the separate question of output spread."
+options = [
+  { text = "How uncertain is the final prediction?" },
+  { text = "Which inputs most influence the output, and by how much", correct = true },
+  { text = "What the true value of every parameter is" },
+  { text = "Whether the model compiles" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the Monte Carlo approach to uncertainty analysis?"
+explanation = "Sample inputs, run repeatedly, and the spread of outputs gives the prediction uncertainty."
+options = [
+  { text = "Run the model once with best-guess inputs" },
+  { text = "Draw each uncertain input from its distribution and run the model many times to build the output distribution", correct = true },
+  { text = "Adjust parameters until the fit is perfect" },
+  { text = "Solve the governing equation analytically" },
+]
+
+[[lessons.quiz]]
+prompt = "Why report a prediction with a confidence interval rather than a single number?"
+explanation = "An interval communicates how sure you are - a single deceptively precise value does not."
+options = [
+  { text = "To make the report longer" },
+  { text = "A single number hides the uncertainty; decision makers and regulators need the plausible range", correct = true },
+  { text = "Intervals are required by the mermaid syntax" },
+  { text = "Because Monte Carlo cannot produce a mean" },
+]
+
+[[lessons]]
+title = "Scenario analysis with Python"
+type = "text"
+duration = "12 min"
+body = "16-scenario-analysis-with-python.md"
+
+[[lessons]]
+title = "Quiz: Scenario analysis with Python"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is scenario analysis?"
+explanation = "Scenarios explore what-if conditions - a new discharge, climate change, an upgrade - and compare results."
+options = [
+  { text = "Calibrating the model to a single dataset" },
+  { text = "Running a validated model under different assumptions and comparing the outcomes to support a decision", correct = true },
+  { text = "Measuring field data at one location" },
+  { text = "Deriving the governing equation by hand" },
+]
+
+[[lessons.quiz]]
+prompt = "Why script a scenario workflow end to end in version-controlled code?"
+explanation = "Reproducibility is the point - scripted runs let anyone verify the analysis."
+options = [
+  { text = "To make it impossible to reproduce" },
+  { text = "So inputs, runs, metrics and plots are reproducible and a reviewer can regenerate every figure", correct = true },
+  { text = "Because regulators forbid spreadsheets only" },
+  { text = "To hide the assumptions from reviewers" },
+]
+
+[[lessons.quiz]]
+prompt = "What do you gain by combining scenario analysis with Monte Carlo uncertainty?"
+explanation = "Each scenario yields a distribution, so you can state the risk of breaching a limit - what a TMDL or impact study needs."
+options = [
+  { text = "A faster single deterministic run" },
+  { text = "For each scenario, a distribution of outcomes - for example the probability that a standard is met", correct = true },
+  { text = "The exact true parameter values" },
+  { text = "A guarantee the model is perfectly calibrated" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What conservation principle underlies almost every environmental model?"
+explanation = "Every model in this course is a mass balance at heart - reactors, rivers, aquifers, watersheds and plumes alike."
+options = [
+  { text = "Conservation of momentum only" },
+  { text = "A mass balance on a control volume: accumulation equals inflow minus outflow plus or minus reaction", correct = true },
+  { text = "Conservation of curve numbers" },
+  { text = "The Gaussian distribution" },
+]
+
+[[lessons.quiz]]
+prompt = "In a steady-state CSTR with first-order decay, how does outflow concentration relate to inflow?"
+explanation = "Setting accumulation to zero gives C = C_in / (1 + k*tau); the PFR form is C_in*exp(-k*tau)."
+options = [
+  { text = "C = C_in always" },
+  { text = "C = C_in / (1 + k*tau), where tau is the hydraulic residence time", correct = true },
+  { text = "C = C_in * exp(k*tau)" },
+  { text = "C = C_in * k * tau" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the Streeter-Phelps oxygen sag curve describe?"
+explanation = "BOD decay draws DO down, reaeration brings it back; the deepest point (critical) is where the DO standard is at risk."
+options = [
+  { text = "Groundwater head along a flow path" },
+  { text = "The dissolved-oxygen deficit downstream of a waste load, set by deoxygenation versus reaeration", correct = true },
+  { text = "The plume rise above a stack" },
+  { text = "The runoff hydrograph of a watershed" },
+]
+
+[[lessons.quiz]]
+prompt = "MODFLOW solves the groundwater flow equation using which method?"
+explanation = "MODFLOW discretizes the aquifer into cells and solves the coupled head equations - Darcy's law plus a cell mass balance."
+options = [
+  { text = "Gaussian plume superposition" },
+  { text = "The SCS curve number" },
+  { text = "Finite differences on a grid of cells, solving for hydraulic head in each cell", correct = true },
+  { text = "Monte Carlo sampling of heads" },
+]
+
+[[lessons.quiz]]
+prompt = "Which tool pair matches its domain correctly?"
+explanation = "HEC-HMS does rainfall-runoff and flood hydrographs; SWMM does urban stormwater pipe and channel hydraulics."
+options = [
+  { text = "AERMOD for groundwater, MODFLOW for air" },
+  { text = "HEC-HMS for watershed hydrology and floods, SWMM for urban drainage networks", correct = true },
+  { text = "QUAL2K for aquifers, MODFLOW for rivers" },
+  { text = "SWMM for atmospheric dispersion" },
+]
+
+[[lessons.quiz]]
+prompt = "What does AERMOD improve over the older Gaussian stability-class approach?"
+explanation = "AERMOD keeps a steady-state Gaussian core but grounds turbulence in real boundary-layer physics - the EPA regulatory model."
+options = [
+  { text = "It removes the wind entirely" },
+  { text = "It parameterizes dispersion from modern boundary-layer meteorology and handles terrain and building downwash", correct = true },
+  { text = "It switches from air to water quality" },
+  { text = "It eliminates the need for an emission rate" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must calibration and validation use different data?"
+explanation = "Split the record: fit on the calibration set, prove it on held-out validation data - the environmental train/test split."
+options = [
+  { text = "To double the amount of computation" },
+  { text = "So validation genuinely tests generalization on data the model never saw, rather than the data it was tuned to", correct = true },
+  { text = "Because regulators forbid reusing data" },
+  { text = "It makes the NSE automatically equal to 1" },
+]
+
+[[lessons.quiz]]
+prompt = "What does a Nash-Sutcliffe efficiency less than 0 indicate?"
+explanation = "NSE = 1 perfect, 0 matches the mean, negative is worse than the mean."
+options = [
+  { text = "A perfect model" },
+  { text = "Zero bias" },
+  { text = "The model performs worse than simply predicting the mean of the observations", correct = true },
+  { text = "The data are missing" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between sensitivity analysis and uncertainty analysis?"
+explanation = "Sensitivity ranks inputs by influence; uncertainty (often via Monte Carlo) reports the output distribution."
+options = [
+  { text = "They are the same procedure" },
+  { text = "Sensitivity identifies which inputs most affect the output; uncertainty quantifies the spread of the output given uncertain inputs", correct = true },
+  { text = "Sensitivity produces a confidence interval; uncertainty ranks inputs" },
+  { text = "Both require a groundwater model" },
+]
+
+[[lessons.quiz]]
+prompt = "Why combine scenario analysis with Monte Carlo uncertainty in a study like a TMDL?"
+explanation = "Carrying uncertainty through each scenario gives the risk of breaching a limit, which is what the decision needs."
+options = [
+  { text = "To make the model deterministic" },
+  { text = "It yields, per scenario, a distribution of outcomes - for example the probability a standard is met - not just a single number", correct = true },
+  { text = "It removes the need for calibration" },
+  { text = "It converts the model into a Gaussian plume" },
+]

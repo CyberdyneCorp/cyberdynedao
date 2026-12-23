@@ -1,0 +1,467 @@
+title = "Environmental Impact Assessment & Licensing"
+description = "The process that decides whether and how projects proceed: screening and scoping, baseline diagnosis, impact matrices, significance, mitigation, and public participation. Each lesson pairs a direct explanation grounded in real practice (CONAMA, ABNT NBR, EPA NEPA, ISO 14001) with a mermaid diagram and a worked matrix, checklist or calculation."
+level = "Intermediate"
+
+[[lessons]]
+title = "Welcome - how this course works"
+type = "text"
+duration = "5 min"
+body = "00-welcome-how-this-course-works.md"
+
+[[lessons]]
+title = "Quiz: Welcome - how this course works"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is Environmental Impact Assessment, fundamentally?"
+explanation = "EIA is a decision-support process carried out before approval, not an after-the-fact formality."
+options = [
+  { text = "A report filed after a project is finished" },
+  { text = "A tax paid on industrial emissions" },
+  { text = "A structured process that evaluates a project's likely environmental consequences before it is approved, to inform whether and how it proceeds", correct = true },
+  { text = "A software package for drawing maps" },
+]
+
+[[lessons.quiz]]
+prompt = "How is this course structured?"
+explanation = "Explanation plus a concrete example plus a diagram plus a checkpoint quiz per lesson, then a final quiz."
+options = [
+  { text = "Only theory, with no examples" },
+  { text = "Each stage is explained directly, with a matrix, checklist or calculation and a diagram, followed by a short quiz", correct = true },
+  { text = "It only covers legal citations" },
+  { text = "It is a single long lecture with no quizzes" },
+]
+
+[[lessons]]
+title = "The EIA process and licensing stages"
+type = "text"
+duration = "10 min"
+body = "02-the-eia-process-and-licensing-stages.md"
+
+[[lessons]]
+title = "Quiz: The EIA process and licensing stages"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Under CONAMA 237/1997, what are the three environmental licenses, in order?"
+explanation = "LP approves viability, LI authorizes construction, LO permits operation - each gates the next phase."
+options = [
+  { text = "Draft, Final, Renewal" },
+  { text = "Preliminary License (LP), Installation License (LI), Operation License (LO)", correct = true },
+  { text = "Federal, State, Municipal" },
+  { text = "Screening, Scoping, Monitoring" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the difference between the EIA and the RIMA?"
+explanation = "RIMA (Environmental Impact Report) exists so the public can understand the technical EIA."
+options = [
+  { text = "They are two names for the same document" },
+  { text = "The EIA is the full technical assessment; the RIMA is its plain-language public summary", correct = true },
+  { text = "The RIMA is written before the EIA" },
+  { text = "The EIA is only for federal projects" },
+]
+
+[[lessons.quiz]]
+prompt = "At which phase is the Preliminary License (LP) granted?"
+explanation = "The LP is the earliest license; it approves the concept and location before detailed design."
+options = [
+  { text = "After the project is already operating" },
+  { text = "Midway through construction" },
+  { text = "At the planning phase, based on the EIA, to confirm the project is viable in principle and set conditions", correct = true },
+  { text = "Only after monitoring data is collected" },
+]
+
+[[lessons]]
+title = "Screening and scoping"
+type = "text"
+duration = "10 min"
+body = "04-screening-and-scoping.md"
+
+[[lessons]]
+title = "Quiz: Screening and scoping"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What question does screening answer?"
+explanation = "Screening is the gate that decides if a full EIA is needed, often via a mandatory-activity list or case-by-case check."
+options = [
+  { text = "Which mitigation measures to apply" },
+  { text = "Whether the project requires a full EIA at all", correct = true },
+  { text = "How large the public hearing should be" },
+  { text = "What the baseline water quality is" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the purpose of scoping?"
+explanation = "Scoping bounds the study: it flags the valued components and study area and excludes the trivial."
+options = [
+  { text = "To grant the Operation License" },
+  { text = "To identify the significant issues and the spatial and temporal boundaries of study, so effort focuses where impacts matter", correct = true },
+  { text = "To collect ten years of monitoring data" },
+  { text = "To write the plain-language public summary" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the 'area of influence' defined during scoping?"
+explanation = "Direct area (impacts felt directly) plus indirect area (wider secondary effects) bound the assessment spatially."
+options = [
+  { text = "The office where the study is written" },
+  { text = "The budget available for the assessment" },
+  { text = "The direct and indirect geographic zones where the project's impacts are expected to be felt", correct = true },
+  { text = "The list of team members" },
+]
+
+[[lessons]]
+title = "Baseline environmental diagnosis"
+type = "text"
+duration = "10 min"
+body = "06-baseline-environmental-diagnosis.md"
+
+[[lessons]]
+title = "Quiz: Baseline environmental diagnosis"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the baseline environmental diagnosis characterize?"
+explanation = "The baseline is the 'before' picture; every predicted impact is measured relative to it."
+options = [
+  { text = "The environment after the project is complete" },
+  { text = "The environment as it is without the project - the reference condition against which impacts are judged", correct = true },
+  { text = "Only the project's financial cost" },
+  { text = "The list of required licenses" },
+]
+
+[[lessons.quiz]]
+prompt = "The three environments of a baseline diagnosis are:"
+explanation = "Physical (climate, water, soil), biotic (flora, fauna, ecosystems), socioeconomic (people, land use, heritage)."
+options = [
+  { text = "Federal, state, and municipal" },
+  { text = "Air, land, and sea" },
+  { text = "Physical, biotic, and socioeconomic", correct = true },
+  { text = "Past, present, and future" },
+]
+
+[[lessons.quiz]]
+prompt = "Why should baseline sampling cover both a wet and a dry season?"
+explanation = "Many indicators vary strongly by season; capturing that variability makes later change attribution reliable."
+options = [
+  { text = "To make the report longer" },
+  { text = "To represent natural variability, so a single measurement at one time does not mislead the assessment", correct = true },
+  { text = "Because licenses are issued only in the dry season" },
+  { text = "To avoid taking any measurements at all" },
+]
+
+[[lessons]]
+title = "Impact identification and matrices"
+type = "text"
+duration = "11 min"
+body = "08-impact-identification-and-matrices.md"
+
+[[lessons]]
+title = "Quiz: Impact identification and matrices"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does an interaction matrix such as the Leopold matrix do?"
+explanation = "Actions on one axis, factors on the other; a marked cell is an interaction to assess."
+options = [
+  { text = "Sets the project budget" },
+  { text = "Systematically crosses each project action against each environmental component to identify interactions, so none are forgotten", correct = true },
+  { text = "Grants the Operation License" },
+  { text = "Measures air quality directly" },
+]
+
+[[lessons.quiz]]
+prompt = "An impact described as 'irreversible' means:"
+explanation = "Reversibility asks whether the environment can recover; some impacts, like extinction, cannot be undone."
+options = [
+  { text = "It only lasts during construction" },
+  { text = "It is always positive" },
+  { text = "The affected system cannot recover to its prior state, such as the extinction of a species", correct = true },
+  { text = "It affects only water quality" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a cumulative impact?"
+explanation = "Cumulative impacts accumulate across multiple projects or over time and are easily missed if each project is viewed alone."
+options = [
+  { text = "An impact that disappears immediately" },
+  { text = "An impact that adds to the effects of other projects or activities in the same region", correct = true },
+  { text = "An impact caused only by noise" },
+  { text = "A benefit that offsets a cost" },
+]
+
+[[lessons]]
+title = "Significance evaluation"
+type = "text"
+duration = "11 min"
+body = "10-significance-evaluation.md"
+
+[[lessons]]
+title = "Quiz: Significance evaluation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Why is significance evaluation necessary after impacts are identified?"
+explanation = "A study can list dozens of impacts; significance turns the list into a priority order."
+options = [
+  { text = "To make the report look scientific" },
+  { text = "To rank the many identified impacts so that decisions and mitigation focus on the ones that genuinely matter", correct = true },
+  { text = "To collect the baseline data again" },
+  { text = "To schedule the public hearing" },
+]
+
+[[lessons.quiz]]
+prompt = "Significance typically depends on which two factors?"
+explanation = "A large change to a highly sensitive receptor is far more significant than the same change to a robust one."
+options = [
+  { text = "Project cost and construction time" },
+  { text = "The magnitude of the change and the sensitivity or importance of the affected receptor", correct = true },
+  { text = "The number of pages in the report" },
+  { text = "The weather on the sampling day" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the precautionary principle imply for uncertain but severe impacts?"
+explanation = "Under uncertainty, the precautionary principle errs on the side of caution for plausible serious harm."
+options = [
+  { text = "Assume the best case and proceed" },
+  { text = "Ignore the impact until it happens" },
+  { text = "Take plausible severe impacts seriously despite uncertainty, rather than assuming they will not occur", correct = true },
+  { text = "Cancel every project automatically" },
+]
+
+[[lessons]]
+title = "Mitigation and compensation measures"
+type = "text"
+duration = "11 min"
+body = "12-mitigation-and-compensation-measures.md"
+
+[[lessons]]
+title = "Quiz: Mitigation and compensation measures"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the correct order of the mitigation hierarchy?"
+explanation = "Prevent first (avoid), then shrink (minimize), then repair (restore), and only offset what remains (compensate)."
+options = [
+  { text = "Compensate, restore, minimize, avoid" },
+  { text = "Avoid, minimize, restore, then compensate for the residual", correct = true },
+  { text = "Minimize, avoid, compensate, restore" },
+  { text = "Restore, compensate, avoid, minimize" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a 'residual impact'?"
+explanation = "Compensation and offsets target the residual - what is left once the higher tiers of the hierarchy have done their work."
+options = [
+  { text = "An impact that was never identified" },
+  { text = "The impact that remains after avoidance, minimization and restoration have been applied", correct = true },
+  { text = "An impact that only affects noise" },
+  { text = "A positive impact of the project" },
+]
+
+[[lessons.quiz]]
+prompt = "Why might an offset use a ratio like 2:1 (protect 24 ha for 12 ha lost)?"
+explanation = "Offset ratios above 1:1 account for differences in habitat quality and the risk that restoration or protection under-delivers."
+options = [
+  { text = "To make the project cheaper" },
+  { text = "Because ratios are legally forbidden" },
+  { text = "Because protected replacement land is not identical in quality or certainty to what was lost, so more is required to achieve equivalent value", correct = true },
+  { text = "To speed up the public hearing" },
+]
+
+[[lessons]]
+title = "Environmental programs and monitoring"
+type = "text"
+duration = "10 min"
+body = "14-environmental-programs-and-monitoring.md"
+
+[[lessons]]
+title = "Quiz: Environmental programs and monitoring"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the role of environmental programs (the PBA)?"
+explanation = "The PBA operationalizes the study's promises; delivering it underpins the Installation and Operation licenses."
+options = [
+  { text = "To replace the need for any licenses" },
+  { text = "To turn the EIA's commitments and mitigation measures into concrete, deliverable programs for the construction and operation phases", correct = true },
+  { text = "To calculate the project's profit" },
+  { text = "To decide whether an EIA is needed" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes a monitoring plan actually useful?"
+explanation = "Monitoring must detect change against thresholds and trigger action, not just accumulate numbers."
+options = [
+  { text = "Collecting data with no limits or actions defined" },
+  { text = "Each indicator has a threshold, a sampling frequency, and a defined trigger for corrective action when it is exceeded", correct = true },
+  { text = "Measuring only once at the end of the project" },
+  { text = "Reporting only positive results" },
+]
+
+[[lessons.quiz]]
+prompt = "How does ISO 14001 relate to environmental monitoring?"
+explanation = "ISO 14001 provides the environmental management system whose PDCA loop the monitoring program feeds."
+options = [
+  { text = "It forbids monitoring" },
+  { text = "It is a water-quality limit" },
+  { text = "Its Plan-Do-Check-Act cycle mirrors monitoring: set objectives, operate, measure against them, and correct", correct = true },
+  { text = "It replaces the Operation License" },
+]
+
+[[lessons]]
+title = "Public participation and hearings"
+type = "text"
+duration = "10 min"
+body = "16-public-participation-and-hearings.md"
+
+[[lessons]]
+title = "Quiz: Public participation and hearings"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "Which document is published so the public can understand a project's impacts?"
+explanation = "The RIMA exists specifically to make the technical EIA accessible to non-specialists."
+options = [
+  { text = "The full technical EIA only" },
+  { text = "The RIMA - the plain-language environmental impact report summarizing the EIA", correct = true },
+  { text = "The Operation License" },
+  { text = "The monitoring database" },
+]
+
+[[lessons.quiz]]
+prompt = "When is public participation most meaningful?"
+explanation = "Comment after the decision is theatre; early engagement lets the community shape what is studied and decided."
+options = [
+  { text = "After the Preliminary License is already granted" },
+  { text = "Only during operation, years later" },
+  { text = "Early enough to actually influence the decision, ideally from scoping onward", correct = true },
+  { text = "Never - it does not affect anything" },
+]
+
+[[lessons.quiz]]
+prompt = "What obligation does a licensing agency have toward public comments?"
+explanation = "Comments do not bind the decision, but the agency must consider and respond; concerns can become license conditions or grounds for challenge."
+options = [
+  { text = "To ignore them, since they are not binding" },
+  { text = "To consider and respond to them, and reflect unresolved concerns in license conditions where warranted", correct = true },
+  { text = "To automatically cancel the project" },
+  { text = "To forward them only to the developer" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "10 min"
+
+[[lessons.quiz]]
+prompt = "What is the purpose of Environmental Impact Assessment?"
+explanation = "EIA is a pre-decision process that makes consequences visible and shapes the approval."
+options = [
+  { text = "To generate paperwork after construction" },
+  { text = "To evaluate a project's likely environmental consequences before approval, informing whether and how it proceeds", correct = true },
+  { text = "To market the project to investors" },
+  { text = "To replace the need for engineering design" },
+]
+
+[[lessons.quiz]]
+prompt = "Which is the correct order of the three CONAMA 237/1997 licenses?"
+explanation = "LP (viability) then LI (construction) then LO (operation) - each gates the next phase."
+options = [
+  { text = "Operation, Installation, Preliminary" },
+  { text = "Preliminary License, Installation License, Operation License", correct = true },
+  { text = "Installation, Preliminary, Operation" },
+  { text = "Preliminary, Operation, Installation" },
+]
+
+[[lessons.quiz]]
+prompt = "Screening decides ___, while scoping decides ___."
+explanation = "Screening is the whether-gate; scoping is the what-and-where focusing step."
+options = [
+  { text = "the budget; the schedule" },
+  { text = "whether a full EIA is needed; what the EIA should focus on and its boundaries", correct = true },
+  { text = "the mitigation; the compensation" },
+  { text = "the hearing date; the report length" },
+]
+
+[[lessons.quiz]]
+prompt = "Why must a baseline diagnosis capture natural variability (e.g. wet and dry seasons)?"
+explanation = "Without the natural range, you cannot tell a project impact from ordinary variation."
+options = [
+  { text = "To lengthen the study" },
+  { text = "So later changes can be reliably attributed to the project rather than to normal seasonal fluctuation", correct = true },
+  { text = "Because licenses expire in the dry season" },
+  { text = "To avoid measuring water quality" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the main value of an interaction (Leopold) matrix?"
+explanation = "The matrix is a completeness tool - actions by components, cell by cell."
+options = [
+  { text = "It grants the license automatically" },
+  { text = "It systematically crosses every action against every component so no interaction is overlooked", correct = true },
+  { text = "It measures noise in decibels" },
+  { text = "It sets the offset ratio" },
+]
+
+[[lessons.quiz]]
+prompt = "Significance evaluation ranks impacts primarily by combining:"
+explanation = "Magnitude times receptor importance, scored transparently, yields a priority order."
+options = [
+  { text = "cost and schedule" },
+  { text = "the magnitude of the change and the importance or sensitivity of the affected receptor", correct = true },
+  { text = "the number of comments received" },
+  { text = "the color of the map" },
+]
+
+[[lessons.quiz]]
+prompt = "In the mitigation hierarchy, which option is always preferred first?"
+explanation = "Avoid, then minimize, then restore, and only offset the residual - prevention beats repair."
+options = [
+  { text = "Compensate with an offset" },
+  { text = "Restore the area afterward" },
+  { text = "Avoid the impact entirely through design, routing or timing", correct = true },
+  { text = "Minimize it slightly" },
+]
+
+[[lessons.quiz]]
+prompt = "What should be offset by compensation measures?"
+explanation = "Offsets are the last resort, targeting only what survives the higher tiers of the hierarchy."
+options = [
+  { text = "Every impact, before trying to avoid it" },
+  { text = "Only positive impacts" },
+  { text = "The residual impact that remains after avoidance, minimization and restoration", correct = true },
+  { text = "Nothing - offsets are illegal" },
+]
+
+[[lessons.quiz]]
+prompt = "What makes a monitoring program effective during operation?"
+explanation = "Thresholds plus triggers let monitoring detect and correct deviations, and support license renewal."
+options = [
+  { text = "Collecting data with no thresholds" },
+  { text = "Indicators tied to limits, sampling frequencies and triggers for corrective action when exceeded", correct = true },
+  { text = "Reporting once at project close" },
+  { text = "Measuring only profit" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is public participation essential to EIA?"
+explanation = "Participation converts an expert study into a legitimate public decision; it must be early, accessible and genuinely considered."
+options = [
+  { text = "It speeds up construction" },
+  { text = "It lowers the project cost" },
+  { text = "It gives affected communities information and a voice, lending the decision legitimacy - and must happen early enough to influence it", correct = true },
+  { text = "It replaces the technical study" },
+]

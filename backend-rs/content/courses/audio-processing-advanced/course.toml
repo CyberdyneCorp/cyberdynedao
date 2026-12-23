@@ -1,0 +1,314 @@
+title = "Speech, Audio & Acoustics — Advanced"
+description = "The modern speech & audio stack: linear predictive coding and vocoders; perceptual audio coding and masking (MP3/AAC); the speech-recognition pipeline from MFCC features to models; text-to-speech synthesis; room acoustics, beamforming and noise/echo cancellation; and an introduction to deep-learning audio — with masking curves and codec/ASR block diagrams."
+level = "Advanced"
+
+[[lessons]]
+title = "Linear predictive coding (LPC) & vocoders"
+type = "text"
+duration = "13 min"
+body = "00-linear-predictive-coding-lpc-vocoders.md"
+
+[[lessons]]
+title = "Quiz: Linear predictive coding (LPC) & vocoders"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does linear predictive coding (LPC) model?"
+explanation = "LPC predicts each sample from past samples; its coefficients model the vocal-tract (all-pole) filter."
+options = [
+  { text = "The loudness contour of a recording" },
+  { text = "Each sample as a weighted sum of previous samples, capturing the vocal-tract filter", correct = true },
+  { text = "The room reverberation time" },
+  { text = "The bit allocation of an MP3" },
+]
+
+[[lessons.quiz]]
+prompt = "In LPC, what does the residual (prediction error) represent?"
+explanation = "The LPC coefficients are the filter; the leftover residual is the source excitation."
+options = [
+  { text = "The vocal-tract filter" },
+  { text = "The source excitation (pitch pulses or noise)", correct = true },
+  { text = "The masking threshold" },
+  { text = "The sample rate" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a vocoder reconstruct speech at the decoder?"
+explanation = "A vocoder excites the reconstructed LPC filter with pulses or noise to regenerate speech."
+options = [
+  { text = "By replaying the original waveform unchanged" },
+  { text = "By driving the LPC filter with a pitch-pulse train (voiced) or noise (unvoiced)", correct = true },
+  { text = "By applying a reverb tail" },
+  { text = "By raising the bit depth" },
+]
+
+[[lessons]]
+title = "Perceptual audio coding & masking (MP3/AAC)"
+type = "text"
+duration = "13 min"
+body = "02-perceptual-audio-coding-masking-mp3-aac.md"
+
+[[lessons]]
+title = "Quiz: Perceptual audio coding & masking (MP3/AAC)"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What is the central trick of MP3/AAC perceptual coding?"
+explanation = "Perceptual codecs discard or coarsely code masked, inaudible content."
+options = [
+  { text = "Doubling the sample rate" },
+  { text = "Not coding what the listener cannot hear (masked sounds)", correct = true },
+  { text = "Storing only the loudest channel" },
+  { text = "Adding reverb to hide artifacts" },
+]
+
+[[lessons.quiz]]
+prompt = "What is auditory masking?"
+explanation = "Masking is when a strong tone hides quieter sounds nearby in frequency (or time)."
+options = [
+  { text = "Muting a track during silence" },
+  { text = "A loud tone raising the hearing threshold so quieter nearby sounds become inaudible", correct = true },
+  { text = "Reversing the phase of a signal" },
+  { text = "Adding a notch filter at 60 Hz" },
+]
+
+[[lessons.quiz]]
+prompt = "Where does the psychoacoustic model send quantization noise in a perceptual encoder?"
+explanation = "Bits are allocated so quantization noise stays below the masking threshold and is inaudible."
+options = [
+  { text = "Above the masking threshold so it is clearly audible" },
+  { text = "Below the masking threshold in each band so it stays inaudible", correct = true },
+  { text = "Into the highest-energy band regardless of hearing" },
+  { text = "Into a separate uncompressed file" },
+]
+
+[[lessons]]
+title = "The speech-recognition pipeline: MFCC features to models"
+type = "text"
+duration = "13 min"
+body = "04-the-speech-recognition-pipeline-mfcc-features-to-models.md"
+
+[[lessons]]
+title = "Quiz: The speech-recognition pipeline: MFCC features to models"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What are MFCCs?"
+explanation = "MFCCs are mel-frequency cepstral coefficients, the classic compact ASR feature."
+options = [
+  { text = "The room impulse response coefficients" },
+  { text = "Mel-frequency cepstral coefficients, a compact spectral-envelope feature", correct = true },
+  { text = "The LPC residual samples" },
+  { text = "The masking thresholds per band" },
+]
+
+[[lessons.quiz]]
+prompt = "Why is the mel filter bank used in MFCC extraction?"
+explanation = "The mel scale groups frequencies perceptually, mimicking the ear's resolution."
+options = [
+  { text = "To increase the sample rate" },
+  { text = "To space frequency bands like the ear: fine at low frequency, coarse at high", correct = true },
+  { text = "To remove all formants" },
+  { text = "To convert text to phonemes" },
+]
+
+[[lessons.quiz]]
+prompt = "What does the language model contribute to an ASR system?"
+explanation = "The language model scores plausible word sequences, complementing the acoustic model."
+options = [
+  { text = "It samples the microphone" },
+  { text = "It scores how likely word sequences are, guiding the decoder", correct = true },
+  { text = "It computes the FFT" },
+  { text = "It cancels acoustic echo" },
+]
+
+[[lessons]]
+title = "Speech synthesis (TTS) overview"
+type = "text"
+duration = "11 min"
+body = "06-speech-synthesis-tts-overview.md"
+
+[[lessons]]
+title = "Quiz: Speech synthesis (TTS) overview"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What does the TTS front end do?"
+explanation = "The front end handles text normalisation, grapheme-to-phoneme and prosody prediction."
+options = [
+  { text = "Generates the final audio waveform" },
+  { text = "Normalises text, converts graphemes to phonemes, and predicts prosody", correct = true },
+  { text = "Cancels room reverberation" },
+  { text = "Quantizes the spectrum for an MP3" },
+]
+
+[[lessons.quiz]]
+prompt = "In a modern neural TTS system, what does a neural vocoder do?"
+explanation = "A neural vocoder (WaveNet, HiFi-GAN) converts the predicted mel-spectrogram into audio."
+options = [
+  { text = "Recognises words from audio" },
+  { text = "Turns a predicted mel-spectrogram into a waveform", correct = true },
+  { text = "Splits a song into stems" },
+  { text = "Estimates the room RT60" },
+]
+
+[[lessons.quiz]]
+prompt = "What is a drawback of concatenative TTS?"
+explanation = "Concatenative TTS stitches recorded units and can sound brittle at the joins."
+options = [
+  { text = "It cannot produce any intelligible speech" },
+  { text = "It can be brittle at the joins between recorded units", correct = true },
+  { text = "It requires no recorded data at all" },
+  { text = "It only works for music, not speech" },
+]
+
+[[lessons]]
+title = "Room acoustics, beamforming & noise/echo cancellation"
+type = "text"
+duration = "12 min"
+body = "08-room-acoustics-beamforming-noise-echo-cancellation.md"
+
+[[lessons]]
+title = "Quiz: Room acoustics, beamforming & noise/echo cancellation"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "How does a room change the speech reaching a microphone?"
+explanation = "Room reflections convolve the speech with the room's impulse response, adding reverberation."
+options = [
+  { text = "It convolves the speech with the room impulse response (reverberation)", correct = true },
+  { text = "It increases the sample rate" },
+  { text = "It removes the fundamental frequency" },
+  { text = "It raises the bit depth" },
+]
+
+[[lessons.quiz]]
+prompt = "How does a delay-and-sum beamformer favour a target direction?"
+explanation = "Aligning the per-mic delays for one direction makes that target add coherently while off-axis noise partly cancels."
+options = [
+  { text = "By amplifying every microphone equally" },
+  { text = "By delaying each mic to realign the target direction so its signals add up", correct = true },
+  { text = "By notching out 60 Hz hum" },
+  { text = "By raising the compression ratio" },
+]
+
+[[lessons.quiz]]
+prompt = "What does acoustic echo cancellation (AEC) exploit?"
+explanation = "AEC uses an adaptive filter on the known played-back reference to predict and subtract the echo."
+options = [
+  { text = "The unknown noise in the room" },
+  { text = "The known far-end reference signal, modelled by an adaptive filter and subtracted", correct = true },
+  { text = "The masking threshold of the ear" },
+  { text = "The mel scale" },
+]
+
+[[lessons]]
+title = "Modern deep-learning audio & applications"
+type = "text"
+duration = "12 min"
+body = "10-modern-deep-learning-audio-applications.md"
+
+[[lessons]]
+title = "Quiz: Modern deep-learning audio & applications"
+type = "quiz"
+duration = "2 min"
+
+[[lessons.quiz]]
+prompt = "What do self-supervised models like wav2vec 2.0 and HuBERT do?"
+explanation = "Self-supervised models learn representations from unlabelled audio and are then fine-tuned per task."
+options = [
+  { text = "Require fully labelled data for every task" },
+  { text = "Learn powerful audio representations from largely unlabelled audio, then fine-tune", correct = true },
+  { text = "Only work on text, not audio" },
+  { text = "Replace the loudspeaker" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the 'cocktail-party' source-separation problem?"
+explanation = "Source separation isolates one source (e.g. a speaker or instrument) from a mixture."
+options = [
+  { text = "Removing 60 Hz mains hum" },
+  { text = "Isolating one speaker or stem from a mixture of sounds", correct = true },
+  { text = "Increasing the dynamic range" },
+  { text = "Converting text to phonemes" },
+]
+
+[[lessons.quiz]]
+prompt = "Which classical concept remains the backbone even in deep-learning audio?"
+explanation = "Spectrograms, source-filter thinking and perceptual weighting still underpin neural audio systems."
+options = [
+  { text = "The decibel reference pressure only" },
+  { text = "Time-frequency analysis, the source-filter model and perceptual weighting", correct = true },
+  { text = "The serial bitstream format of MP3" },
+  { text = "The exact RT60 of a specific room" },
+]
+
+[[lessons]]
+title = "Check your knowledge"
+type = "quiz"
+duration = "4 min"
+
+[[lessons.quiz]]
+prompt = "What does LPC capture, and what is the residual?"
+explanation = "LPC coefficients model the vocal-tract filter; the prediction residual is the excitation source."
+options = [
+  { text = "LPC captures loudness; the residual is the noise floor" },
+  { text = "LPC captures the vocal-tract filter; the residual is the source excitation", correct = true },
+  { text = "LPC captures pitch; the residual is the room" },
+  { text = "LPC captures the masking curve; the residual is the bit rate" },
+]
+
+[[lessons.quiz]]
+prompt = "Perceptual codecs such as MP3 keep bits where the ear can tell. What enables this?"
+explanation = "A psychoacoustic masking model lets the encoder keep quantization noise below the audible threshold."
+options = [
+  { text = "Doubling the sample rate" },
+  { text = "A psychoacoustic model of masking that hides quantization noise", correct = true },
+  { text = "Adding reverberation" },
+  { text = "Storing the LPC residual losslessly" },
+]
+
+[[lessons.quiz]]
+prompt = "Which sequence describes the ASR front end correctly?"
+explanation = "MFCC extraction frames and windows, takes the spectrum, applies the mel bank, then log and DCT."
+options = [
+  { text = "Waveform -> reverb -> compression -> text" },
+  { text = "Frame/window -> power spectrum -> mel filter bank -> log/DCT -> MFCCs", correct = true },
+  { text = "Text -> phonemes -> prosody -> waveform" },
+  { text = "Microphone array -> beamform -> echo cancel -> MP3" },
+]
+
+[[lessons.quiz]]
+prompt = "Modern neural TTS predicts what intermediate representation before the vocoder?"
+explanation = "Neural TTS predicts a mel-spectrogram from text, which a neural vocoder turns into a waveform."
+options = [
+  { text = "An MP3 bitstream" },
+  { text = "A mel-spectrogram", correct = true },
+  { text = "A room impulse response" },
+  { text = "A set of LPC reflection coefficients only" },
+]
+
+[[lessons.quiz]]
+prompt = "Which pair of techniques cleans up far-field, noisy capture?"
+explanation = "Beamforming steers toward the talker; adaptive filters cancel echo and correlated noise."
+options = [
+  { text = "Bit-depth reduction and dithering" },
+  { text = "Beamforming with a mic array and adaptive echo/noise cancellation", correct = true },
+  { text = "Huffman coding and MDCT" },
+  { text = "Grapheme-to-phoneme and prosody prediction" },
+]
+
+[[lessons.quiz]]
+prompt = "What is the throughline connecting classical and deep-learning audio?"
+explanation = "Spectrograms, source-filter reasoning and perceptual weighting underpin both classical and neural audio."
+options = [
+  { text = "Both ignore the human ear entirely" },
+  { text = "Time-frequency analysis, the source-filter model and perceptual weighting remain central", correct = true },
+  { text = "Both rely solely on rectangular windows" },
+  { text = "Both avoid spectrograms" },
+]
