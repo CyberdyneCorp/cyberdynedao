@@ -367,6 +367,8 @@ class ChatHistoryPage:
 @dataclass(slots=True)
 class GetChatHistory:
     repo: ChatRepository
+    # The signed-in user, or None: anonymous callers can't open owned sessions.
+    caller_id: UUID | None = None
 
     async def execute(
         self,
@@ -375,8 +377,9 @@ class GetChatHistory:
         limit: int | None = None,
         before: str | None = None,
     ) -> ChatHistoryPage:
-        # Raises ChatSessionNotFoundError if missing.
-        await self.repo.get_session(session_id)
+        # Raises ChatSessionNotFoundError if missing or someone else's.
+        chat = await self.repo.get_session(session_id)
+        chat.assert_accessible_by(self.caller_id)
         if limit is None:
             # Backward-compatible default: the whole history, unpaged.
             messages = await self.repo.list_messages(session_id)
@@ -406,6 +409,7 @@ class RunChatTurn:
     user: UserProfile | None = None
     max_tool_rounds: int = MAX_TOOL_ROUNDS
     ingestor: AttachmentIngestorPort | None = None
+    caller_id: UUID | None = None
 
     async def execute(
         self,
@@ -415,8 +419,9 @@ class RunChatTurn:
         interpreter_session_id: str | None = None,
         attachments: tuple[str, ...] = (),
     ) -> ChatMessage:
-        # Raises ChatSessionNotFoundError if missing.
-        await self.repo.get_session(session_id)
+        # Raises ChatSessionNotFoundError if missing or someone else's.
+        chat = await self.repo.get_session(session_id)
+        chat.assert_accessible_by(self.caller_id)
 
         # Attachments are either interpreter filenames (read in the python_exec
         # workspace) or upload UUIDs (text-extracted / vision-described and
@@ -491,6 +496,7 @@ class StreamChatTurn:
     user: UserProfile | None = None
     max_tool_rounds: int = MAX_TOOL_ROUNDS
     ingestor: AttachmentIngestorPort | None = None
+    caller_id: UUID | None = None
 
     async def execute(
         self,
@@ -500,7 +506,9 @@ class StreamChatTurn:
         interpreter_session_id: str | None = None,
         attachments: tuple[str, ...] = (),
     ) -> AsyncIterator[StreamEvent]:
-        await self.repo.get_session(session_id)  # raises ChatSessionNotFoundError
+        # Raises ChatSessionNotFoundError if missing or someone else's.
+        chat = await self.repo.get_session(session_id)
+        chat.assert_accessible_by(self.caller_id)
 
         attach_suffix, refs = await _resolve_attachments(
             attachments=attachments, ingestor=self.ingestor

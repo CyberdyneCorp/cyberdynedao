@@ -324,6 +324,10 @@ export interface AgentViewModel {
 // fast to fetch and render, with "load older" paging the rest.
 const HISTORY_PAGE = 30;
 
+function isMissingSession(err: unknown): boolean {
+	return err instanceof AgentApiError && err.status === 404;
+}
+
 export function createAgentVM(): AgentViewModel {
 	let sessionId = $state<string | null>(null);
 	let bubbles = $state<AgentBubble[]>([]);
@@ -361,6 +365,25 @@ export function createAgentVM(): AgentViewModel {
 		return sessionId;
 	}
 
+	/** Forgets a conversation this visitor can no longer open. */
+	function dropConversation(): void {
+		sessionId = null;
+		bubbles = [];
+		historyMessages = [];
+		historyCursor = null;
+		wipe();
+	}
+
+	/** Stream errors carry no status, so ask whether the session still opens. */
+	async function isSessionLost(sid: string): Promise<boolean> {
+		try {
+			await getHistory(sid, { limit: 1 });
+			return false;
+		} catch (err) {
+			return isMissingSession(err);
+		}
+	}
+
 	async function bootstrap(): Promise<void> {
 		if (bootstrapped) return;
 		try {
@@ -377,8 +400,10 @@ export function createAgentVM(): AgentViewModel {
 					historyCursor = remote.nextCursor;
 					bubbles = bubblesFromMessages(historyMessages);
 					persist();
-				} catch {
-					/* offline / 404 — keep local cache */
+				} catch (err) {
+					// The conversation belongs to another sign-in, or is gone.
+					if (isMissingSession(err)) dropConversation();
+					/* offline — keep local cache */
 				}
 			}
 		} finally {
@@ -469,8 +494,8 @@ export function createAgentVM(): AgentViewModel {
 		bubbles = [...bubbles, userBubble, assistantBubble];
 		persist();
 
-		try {
-			const sid = await ensureSession();
+		// Streams the reply into its bubble. Returns the in-band error, if any.
+		async function streamReply(sid: string): Promise<string | null> {
 			let acc = '';
 			let streamError: string | null = null;
 			await streamMessage(
@@ -507,6 +532,19 @@ export function createAgentVM(): AgentViewModel {
 						}
 					: undefined
 			);
+			return streamError;
+		}
+
+		try {
+			let sid = await ensureSession();
+			let streamError = await streamReply(sid);
+			if (streamError && (await isSessionLost(sid))) {
+				// Signed in or out since the conversation began: start a new one.
+				dropConversation();
+				bubbles = [userBubble, assistantBubble];
+				sid = await ensureSession();
+				streamError = await streamReply(sid);
+			}
 			if (streamError) throw new AgentApiError(0, streamError);
 			// The streamed text is already shown. Re-read history so figures /
 			// downloadable files produced by tool calls attach to their bubble.

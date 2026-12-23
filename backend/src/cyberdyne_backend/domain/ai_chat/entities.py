@@ -8,6 +8,8 @@ from datetime import UTC, datetime
 from enum import StrEnum
 from uuid import UUID
 
+from cyberdyne_backend.domain.ai_chat.errors import ChatSessionNotFoundError
+
 
 class ChatRole(StrEnum):
     SYSTEM = "system"
@@ -58,6 +60,13 @@ class ChatSession:
     user_id: UUID | None  # anonymous chats allowed
     created_at: datetime
     last_message_at: datetime | None = None
+
+    def assert_accessible_by(self, caller_id: UUID | None) -> None:
+        """A learner's session is theirs alone. An anonymous one has no owner,
+        so its unguessable id is the key. Refusals read like a missing session,
+        so an id's existence is not confirmed."""
+        if self.user_id is not None and self.user_id != caller_id:
+            raise ChatSessionNotFoundError(f"no chat session with id={self.id}")
 
 
 def new_session(*, user_id: UUID | None = None, now: datetime | None = None) -> ChatSession:
