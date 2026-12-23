@@ -12,21 +12,20 @@ use crate::settings::{CaptchaProvider, Environment, Secret, Settings};
 
 pub const SITEVERIFY_URL: &str = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
-/// Turnstile when it is chosen and its secret is set, even to an empty value, which then
-/// rejects everyone.
+/// Turnstile when it is chosen. Without a secret it refuses everyone.
 pub fn from_settings(
     settings: &Settings,
     http: reqwest::Client,
     siteverify_url: &str,
 ) -> Arc<dyn Captcha> {
-    match (settings.captcha_provider, &settings.captcha_secret) {
-        (CaptchaProvider::Turnstile, Some(secret)) => Arc::new(Turnstile {
+    match settings.captcha_provider {
+        CaptchaProvider::Turnstile => Arc::new(Turnstile {
             http,
             url: siteverify_url.to_owned(),
-            secret: secret.clone(),
+            secret: settings.captcha_secret.clone(),
             timeout: Duration::from_secs_f64(settings.cyberdyne_auth_request_timeout_s),
         }),
-        _ => Arc::new(AnyToken(settings.environment)),
+        CaptchaProvider::Mock => Arc::new(AnyToken(settings.environment)),
     }
 }
 
@@ -56,7 +55,7 @@ impl Captcha for AnyToken {
 struct Turnstile {
     http: reqwest::Client,
     url: String,
-    secret: Secret,
+    secret: Option<Secret>,
     timeout: Duration,
 }
 
@@ -64,13 +63,20 @@ struct Turnstile {
 impl Captcha for Turnstile {
     async fn verify(&self, token: &str, remote_ip: Option<&str>) -> Result<(), CaptchaError> {
         require(token)?;
+        let secret = self.secret.as_ref().map_or("", |secret| secret.expose());
+        if secret.is_empty() {
+            tracing::error!(
+                "CAPTCHA_PROVIDER=turnstile needs CAPTCHA_SECRET; refusing every token"
+            );
+            return Err(CaptchaError("captcha is not configured".to_owned()));
+        }
         let unreachable = |error: reqwest::Error| {
             CaptchaError(format!(
                 "transport error verifying captcha: {}",
                 error.without_url()
             ))
         };
-        let mut form = vec![("secret", self.secret.expose()), ("response", token)];
+        let mut form = vec![("secret", secret), ("response", token)];
         form.extend(remote_ip.map(|ip| ("remoteip", ip)));
         let response = self
             .http

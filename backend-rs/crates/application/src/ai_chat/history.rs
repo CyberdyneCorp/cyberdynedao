@@ -20,10 +20,12 @@ pub struct HistoryPage {
 pub async fn history(
     repository: &dyn ChatRepository,
     session_id: Uuid,
+    caller: Option<Uuid>,
     limit: Option<i64>,
     before: Option<&str>,
 ) -> Result<HistoryPage, ChatError> {
-    repository.get_session(session_id).await?;
+    let session = repository.get_session(session_id).await?;
+    session.ensure_opens_for(caller)?;
     let Some(limit) = limit else {
         let messages = repository.list_messages(session_id, None, None).await?;
         return Ok(HistoryPage {

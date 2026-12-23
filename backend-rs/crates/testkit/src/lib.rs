@@ -32,7 +32,9 @@ use cyberdyne_domain::auth_identity::{
 };
 use cyberdyne_domain::leads::{Ask, Captcha, CaptchaError};
 use cyberdyne_domain::meetings::{MeetingDetail, MeetingSummary, Meetings, MeetingsError};
-use cyberdyne_domain::notifications::{AskNotifier, LicenseDelivery, LicenseNotifier};
+use cyberdyne_domain::notifications::{
+    AskNotifier, LicenseDelivery, LicenseNotifier, UndeliveredLicense,
+};
 use cyberdyne_domain::storage::StorageError;
 use cyberdyne_domain::uploads::{FileStorage, UploadError};
 use cyberdyne_http::AppState;
@@ -107,7 +109,9 @@ impl AskNotifier for Offline {
 
 #[async_trait]
 impl LicenseNotifier for Offline {
-    async fn license_issued(&self, _: &LicenseDelivery) {}
+    async fn license_issued(&self, _: &LicenseDelivery) -> Result<(), UndeliveredLicense> {
+        Ok(())
+    }
 }
 
 #[async_trait]

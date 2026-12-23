@@ -229,10 +229,9 @@ async fn list(
 ) -> Result<Json<ListResponse>, ApiError> {
     let user = caller.into_user()?;
     let query = input.query;
-    // The contract does not restrict the type, and Python fails on one it does not know.
-    let kind = query.kind.map(|kind| kind.parse::<NoteKind>()).transpose();
+    let kind = query.kind.map(|kind| NoteKind::known(&kind)).transpose()?;
     let filter = NoteFilter {
-        kind: kind.map_err(|error| ApiError::Internal(format!("note type: {error}")))?,
+        kind,
         query: query.q,
         due_by: query.due.then(Utc::now),
         cursor: query.cursor,

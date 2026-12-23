@@ -413,3 +413,28 @@ async fn translations_replace_the_text_field_by_field() {
     })
     .await;
 }
+
+#[tokio::test]
+#[ignore = "needs TEST_DATABASE_URL"]
+async fn blank_titles_are_refused() {
+    with_service(|client, _| async move {
+        create(&client, "Course", "Beginner").await;
+        let lesson = add_text(&client, "course", "Lesson", "text", 0).await;
+        let editor = client.editor();
+        let (course, lessons) = (format!("{ADMIN}/course"), format!("{ADMIN}/course/lessons"));
+        let lesson = format!("{lessons}/{}", lesson["id"].as_str().unwrap());
+        let untitled = json!({ "title": "  " });
+        let new_course = json!({ "title": "  ", "level": "Beginner" });
+        let new_lesson = json!({ "title": "  ", "lessonType": "text", "textBody": "b" });
+        for refused in [
+            editor.post(ADMIN, new_course).await,
+            editor.patch(&course, untitled.clone()).await,
+            editor.post(&lessons, new_lesson).await,
+            editor.patch(&lesson, untitled).await,
+        ] {
+            assert_eq!(refused.status, StatusCode::UNPROCESSABLE_ENTITY);
+            assert_eq!(refused.json(), json!({ "detail": "title cannot be empty" }));
+        }
+    })
+    .await;
+}

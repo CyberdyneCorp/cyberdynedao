@@ -64,11 +64,11 @@ impl From<CourseError> for ApiError {
             CourseError::DuplicateSlug(_)
             | CourseError::DuplicateCategorySlug
             | CourseError::CertificateNotEligible { .. } => Self::conflict(detail),
-            CourseError::InvalidLevel(_)
+            CourseError::Invalid(_)
+            | CourseError::InvalidLevel(_)
             | CourseError::InvalidLessonContent(_)
             | CourseError::ProgressOutOfRange(_) => Self::unprocessable(detail),
-            // A blank title passes the contract. Clients have always received a 500 for it.
-            CourseError::Invalid(_) | CourseError::Signer(_) => Self::Internal(detail),
+            CourseError::Signer(_) => Self::Internal(detail),
             CourseError::Storage(error) => error.into(),
         }
     }

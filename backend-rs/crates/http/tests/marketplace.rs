@@ -10,7 +10,7 @@ use chrono::Utc;
 use cyberdyne_adapters::settings::Secret;
 use cyberdyne_adapters::stripe::SignatureVerifier;
 use cyberdyne_domain::marketplace::{CheckoutError, CheckoutGateway, CheckoutSession, Product};
-use cyberdyne_domain::notifications::{LicenseDelivery, LicenseNotifier};
+use cyberdyne_domain::notifications::{LicenseDelivery, LicenseNotifier, UndeliveredLicense};
 use cyberdyne_http::AppState;
 use cyberdyne_testkit::{Client, Reply, with_service, with_state};
 use hmac::{Hmac, Mac};
@@ -30,8 +30,9 @@ struct Outbox(Arc<Mutex<Vec<LicenseDelivery>>>);
 
 #[async_trait]
 impl LicenseNotifier for Outbox {
-    async fn license_issued(&self, delivery: &LicenseDelivery) {
+    async fn license_issued(&self, delivery: &LicenseDelivery) -> Result<(), UndeliveredLicense> {
         self.0.lock().unwrap().push(delivery.clone());
+        Ok(())
     }
 }
 
@@ -335,12 +336,9 @@ async fn concurrent_events_about_one_order_fulfil_it_once() {
             .map(|n| completed(&format!("evt_{n}"), &session))
             .collect();
         let replies = deliver_together(&client, events).await;
-        let handled = replies.iter().filter(|r| r.status == StatusCode::OK);
-        assert_eq!(handled.count(), 1);
+        assert!(replies.iter().all(|reply| reply.status == StatusCode::OK));
         assert_eq!(count(&pool, "marketplace_licenses").await, 1);
         assert_eq!(outbox.sent().len(), 1);
-        // The failed ones were not remembered, so Stripe's retries are not skipped.
-        assert_eq!(count(&pool, "stripe_webhook_events").await, 1);
     })
     .await;
 }
@@ -370,6 +368,48 @@ async fn an_event_that_fails_is_handled_when_retried() {
             .unwrap();
         assert_eq!(deliver(&client, &event).await.json()["status"], "ok");
         assert_eq!(outbox.sent().len(), 1);
+    })
+    .await;
+}
+
+/// A relay that is down for the first message.
+#[derive(Clone, Default)]
+struct Recovering(Arc<Mutex<Vec<LicenseDelivery>>>);
+
+#[async_trait]
+impl LicenseNotifier for Recovering {
+    async fn license_issued(&self, delivery: &LicenseDelivery) -> Result<(), UndeliveredLicense> {
+        let mut attempts = self.0.lock().unwrap();
+        attempts.push(delivery.clone());
+        match attempts.len() {
+            1 => Err(UndeliveredLicense),
+            _ => Ok(()),
+        }
+    }
+}
+
+#[tokio::test]
+#[ignore = "needs TEST_DATABASE_URL"]
+async fn a_license_that_cannot_be_emailed_is_issued_when_stripe_retries() {
+    let relay = Recovering::default();
+    let notifier = Arc::new(relay.clone());
+    let setup = |state: &mut AppState| {
+        state.webhooks = Arc::new(SignatureVerifier::new(Secret::new(SECRET)));
+        state.license_notifier = notifier;
+    };
+    with_state(setup, |client, pool| async move {
+        let session = order(&client, LICENSE).await;
+        let event = completed("evt_1", &session);
+        let failed = deliver(&client, &event).await;
+        assert_eq!(failed.status, StatusCode::INTERNAL_SERVER_ERROR);
+        assert_eq!(my(&client, "orders").await[0]["status"], "pending");
+        for table in ["marketplace_licenses", "stripe_webhook_events"] {
+            assert_eq!(count(&pool, table).await, 0, "{table}");
+        }
+
+        assert_eq!(deliver(&client, &event).await.json()["status"], "ok");
+        assert_eq!(my(&client, "licenses").await.len(), 1);
+        assert_eq!(relay.0.lock().unwrap().len(), 2);
     })
     .await;
 }
@@ -412,7 +452,11 @@ async fn an_empty_webhook_secret_never_fulfils_an_order() {
         let body = completed("evt_1", &session).to_string();
         let signature = sign("", &body);
         let reply = client.send(webhook(body, Some(&signature))).await;
-        assert_eq!(reply.status, StatusCode::INTERNAL_SERVER_ERROR);
+        assert_detail(
+            &reply,
+            StatusCode::BAD_REQUEST,
+            "stripe webhook is not configured",
+        );
         assert_eq!(count(&pool, "stripe_webhook_events").await, 0);
         assert_eq!(my(&client, "orders").await[0]["status"], "pending");
     })
@@ -484,6 +528,11 @@ async fn editors_revoke_licenses_once() {
         let again = client.editor().post(&path, json!(null)).await;
         let detail = format!("license {id} already revoked");
         assert_detail(&again, StatusCode::CONFLICT, &detail);
+
+        let unknown = path.replace(id, &Uuid::nil().to_string());
+        let unknown = client.editor().post(&unknown, json!(null)).await;
+        let detail = format!("no license with id={}", Uuid::nil());
+        assert_detail(&unknown, StatusCode::NOT_FOUND, &detail);
     })
     .await;
 }

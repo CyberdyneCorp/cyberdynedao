@@ -7,16 +7,19 @@ use async_trait::async_trait;
 use chrono::{DateTime, TimeDelta, Utc};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use strum::{Display, EnumString};
+use strum::{Display, EnumIter, EnumString, IntoEnumIterator};
 use uuid::Uuid;
 
 use crate::storage::StorageError;
+use crate::text::quoted;
 
 const MAX_TITLE: usize = 200;
 const MAX_FLASHCARD: usize = 2000;
 const MAX_INTERVAL_DAYS: i32 = 365;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Display, EnumString, Serialize, Deserialize)]
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, Display, EnumIter, EnumString, Serialize, Deserialize,
+)]
 #[strum(serialize_all = "lowercase")]
 #[serde(rename_all = "lowercase")]
 pub enum NoteKind {
@@ -26,6 +29,19 @@ pub enum NoteKind {
     Simulation,
     Theory,
     Problem,
+}
+
+impl NoteKind {
+    /// Reads a type a client named.
+    pub fn known(name: &str) -> Result<Self, NotebookError> {
+        name.parse().map_err(|_| {
+            let known: Vec<String> = Self::iter().map(|kind| kind.to_string()).collect();
+            let (name, known) = (quoted(name), known.join(", "));
+            NotebookError::Invalid(format!(
+                "unknown note type {name}; expected one of: {known}"
+            ))
+        })
+    }
 }
 
 /// What the learner writes, or saves from the Lab.

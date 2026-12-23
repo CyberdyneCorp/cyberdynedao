@@ -14,6 +14,7 @@ pub mod documents;
 pub mod email;
 pub mod llm;
 pub mod persistence;
+pub mod proxies;
 pub mod settings;
 pub mod storage;
 pub mod stripe;

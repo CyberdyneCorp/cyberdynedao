@@ -123,5 +123,31 @@
     {"post": "/api/v1/admin/quota/reset", "as": "editor", "json": {"userId": "33333333-3333-3333-3333-333333333333", "meter": ""}},
     {"post": "/api/v1/admin/quota/reset", "as": "editor", "json": {"userId": "x", "meter": 1}},
     {"post": "/api/v1/admin/quota/reset", "as": "editor", "json": {}}
+  ],
+  "a delayed payment arrives, and is refunded in two parts": [
+    {"post": "/api/v1/marketplace/checkout", "as": "user2", "json": {"productSlug": "license-study4me"}, "save": {"session": "/sessionId"}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_d1", "type": "checkout.session.completed", "data": {"object": {"id": "{session}", "payment_intent": "pi_d", "customer_details": {"email": "buyer@example.com"}, "payment_status": "unpaid"}}}},
+    {"get": "/api/v1/me/orders", "as": "user2"},
+    {"get": "/api/v1/me/licenses", "as": "user2"},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_d2", "type": "checkout.session.async_payment_succeeded", "data": {"object": {"id": "{session}", "payment_intent": "pi_d", "customer_details": {"email": "buyer@example.com"}, "payment_status": "paid"}}}},
+    {"get": "/api/v1/me/orders", "as": "user2"},
+    {"get": "/api/v1/me/licenses", "as": "user2"},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_d3", "type": "checkout.session.async_payment_failed", "data": {"object": {"id": "{session}", "payment_intent": "pi_d", "customer_details": {"email": "buyer@example.com"}}}}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_d4", "type": "charge.refunded", "data": {"object": {"id": "ch_d", "payment_intent": "pi_d", "refunded": false}}}},
+    {"get": "/api/v1/me/orders", "as": "user2"},
+    {"get": "/api/v1/me/licenses", "as": "user2"},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_d5", "type": "charge.refunded", "data": {"object": {"id": "ch_d", "payment_intent": "pi_d", "refunded": true}}}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_d6", "type": "charge.refunded", "data": {"object": {"id": "ch_d", "payment_intent": "pi_d", "refunded": true}}}},
+    {"get": "/api/v1/me/orders", "as": "user2"},
+    {"get": "/api/v1/me/licenses", "as": "user2"}
+  ],
+  "a delayed payment fails": [
+    {"post": "/api/v1/marketplace/checkout", "as": "editor", "json": {"productSlug": "license-study4me"}, "save": {"session": "/sessionId"}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_f1", "type": "checkout.session.completed", "data": {"object": {"id": "{session}", "payment_intent": "pi_f", "customer_details": {"email": "buyer@example.com"}, "payment_status": "unpaid"}}}},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_f2", "type": "checkout.session.async_payment_failed", "data": {"object": {"id": "{session}", "payment_intent": "pi_f", "customer_details": {"email": "buyer@example.com"}, "payment_status": "unpaid"}}}},
+    {"get": "/api/v1/me/orders", "as": "editor"},
+    {"post": "/api/v1/stripe/webhook", "stripe": {"id": "evt_f3", "type": "checkout.session.async_payment_succeeded", "data": {"object": {"id": "{session}", "payment_intent": "pi_f", "customer_details": {"email": "buyer@example.com"}, "payment_status": "paid"}}}},
+    {"get": "/api/v1/me/orders", "as": "editor"},
+    {"get": "/api/v1/me/licenses", "as": "editor"}
   ]
 }

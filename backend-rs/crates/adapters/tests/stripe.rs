@@ -153,6 +153,17 @@ fn a_configured_secret_checks_signatures() {
 }
 
 #[test]
+fn shared_environments_never_trust_unsigned_events() {
+    for environment in ["staging", "production"] {
+        let verifier = stripe::webhook_verifier(&settings(&[("ENVIRONMENT", environment)]));
+        for header in ["ignored", &sign("", NOW, EVENT)] {
+            let error = verifier.verify(EVENT, header, at(NOW)).unwrap_err();
+            assert_eq!(error, WebhookError::Unconfigured);
+        }
+    }
+}
+
+#[test]
 fn only_an_absent_webhook_secret_trusts_every_event() {
     let verifier = stripe::webhook_verifier(&settings(&[]));
     let event = verifier.verify(EVENT, "ignored", at(NOW)).unwrap();

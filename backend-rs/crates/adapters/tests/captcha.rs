@@ -66,10 +66,20 @@ async fn turnstile_decides() {
 }
 
 #[tokio::test]
-async fn an_empty_secret_rejects_everyone() {
-    let captcha = configured(&[("CAPTCHA_PROVIDER", "turnstile"), ("CAPTCHA_SECRET", "")]).await;
+async fn a_wrong_secret_is_reported() {
+    let captcha = configured(&[("CAPTCHA_PROVIDER", "turnstile"), ("CAPTCHA_SECRET", "x")]).await;
     let expected = "turnstile rejected token: ['invalid-input-secret', 'other']";
     assert_eq!(verdict(captcha.as_ref(), "good").await, expected);
+}
+
+#[tokio::test]
+async fn turnstile_without_a_secret_refuses_everyone() {
+    let provider = ("CAPTCHA_PROVIDER", "turnstile");
+    for vars in [vec![provider], vec![provider, ("CAPTCHA_SECRET", "")]] {
+        let captcha = configured(&vars).await;
+        let expected = "captcha is not configured";
+        assert_eq!(verdict(captcha.as_ref(), "good").await, expected);
+    }
 }
 
 #[tokio::test]

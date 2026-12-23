@@ -5,7 +5,9 @@ use std::time::Duration;
 
 use async_trait::async_trait;
 use cyberdyne_domain::leads::Ask;
-use cyberdyne_domain::notifications::{AskNotifier, LicenseDelivery, LicenseNotifier};
+use cyberdyne_domain::notifications::{
+    AskNotifier, LicenseDelivery, LicenseNotifier, UndeliveredLicense,
+};
 use lettre::message::header::{ContentType, To};
 use lettre::message::{Mailbox, Mailboxes};
 use lettre::transport::smtp::authentication::Credentials;
@@ -88,8 +90,9 @@ impl AskNotifier for Log {
 
 #[async_trait]
 impl LicenseNotifier for Log {
-    async fn license_issued(&self, delivery: &LicenseDelivery) {
+    async fn license_issued(&self, delivery: &LicenseDelivery) -> Result<(), UndeliveredLicense> {
         tracing::info!("{}", license_line(delivery));
+        Ok(())
     }
 }
 
@@ -175,7 +178,7 @@ impl AskNotifier for TeamInbox {
 
 #[async_trait]
 impl LicenseNotifier for Mailer {
-    async fn license_issued(&self, delivery: &LicenseDelivery) {
+    async fn license_issued(&self, delivery: &LicenseDelivery) -> Result<(), UndeliveredLicense> {
         let title = &delivery.product_title;
         let expiry = match &delivery.expires_at {
             Some(at) => format!("Expires: {at}\n"),
@@ -189,14 +192,16 @@ impl LicenseNotifier for Mailer {
             delivery.plaintext_key,
         );
         let subject = format!("Your {title} license key");
-        if let Err(error) = self.send(&delivery.to_email, subject, body).await {
+        let sent = self.send(&delivery.to_email, subject, body).await;
+        sent.map_err(|error| {
             tracing::warn!(
                 to = redact_email(&delivery.to_email),
                 product = title,
                 error,
                 "failed to email license key"
             );
-        }
+            UndeliveredLicense
+        })
     }
 }
 

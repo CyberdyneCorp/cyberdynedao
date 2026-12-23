@@ -276,3 +276,4 @@ tests/unit/test_courses_seed.py::TestSeedCourses::test_csharp_track_runs_basics_
 tests/unit/test_courses_seed.py::TestSeedCourses::test_physics_track_reaches_quadrotor_via_three_methods	adapters::academy_content::commissioned_topics
 tests/unit/test_courses_seed.py::TestSeedCourses::test_blockchain_course_covers_idea_pow_and_bitcoin	adapters::academy_content::runnable_lessons_stay_within_the_sandbox
 tests/unit/test_courses_seed.py::TestSeedCourses::test_advanced_blockchain_course_covers_requested_topics	adapters::academy_content::runnable_lessons_stay_within_the_sandbox
+tests/integration/test_invalid_input_is_not_a_500.py::test_blank_course_and_lesson_titles	http::courses::blank_titles_are_refused

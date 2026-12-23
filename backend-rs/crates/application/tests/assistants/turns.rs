@@ -6,7 +6,7 @@ use cyberdyne_application::ai_chat::turn::{Question, TurnEvent};
 use cyberdyne_application::ai_chat::{TUTOR_PROMPT, prompt};
 use cyberdyne_domain::ai_chat::attachments::{AttachmentRef, StoredFile};
 use cyberdyne_domain::ai_chat::llm::ProviderError;
-use cyberdyne_domain::ai_chat::{ChatError, ChatMessage, ChatRepository, ChatRole};
+use cyberdyne_domain::ai_chat::{ChatError, ChatMessage, ChatRepository, ChatRole, ChatSession};
 use futures_util::StreamExt;
 use serde_json::json;
 use uuid::Uuid;
@@ -15,6 +15,7 @@ use crate::world::*;
 
 fn question(session_id: Uuid, content: &str) -> Question {
     Question {
+        asked_by: Some(USER),
         session_id,
         content: content.to_owned(),
         ..Question::default()
@@ -240,7 +241,9 @@ async fn page(
     limit: Option<i64>,
     before: Option<&str>,
 ) -> (String, Option<String>) {
-    let page = history(world, *session, limit, before).await.unwrap();
+    let page = history(world, *session, Some(USER), limit, before)
+        .await
+        .unwrap();
     let texts: String = page.messages.iter().map(|m| m.content.as_str()).collect();
     (texts, page.next_cursor)
 }
@@ -264,6 +267,39 @@ async fn history_is_whole_or_paged_backwards() {
 
 #[tokio::test]
 async fn an_unknown_session_has_no_history() {
-    let missing = history(&World::default(), Uuid::nil(), None, None).await;
+    let missing = history(&World::default(), Uuid::nil(), None, None, None).await;
     assert!(matches!(missing, Err(ChatError::SessionNotFound(_))));
+}
+
+#[tokio::test]
+async fn a_session_opens_only_for_the_user_who_started_it() {
+    let world = Arc::new(World::default());
+    let session = world.session();
+    for stranger in [None, Some(Uuid::from_u128(99))] {
+        let read = history(world.as_ref(), session, stranger, None, None).await;
+        assert!(matches!(read, Err(ChatError::SessionNotFound(_))));
+        let asked = || Question {
+            asked_by: stranger,
+            ..question(session, "hi")
+        };
+        let answered = answer(&world, asked()).await;
+        assert!(matches!(answered, Err(ChatError::SessionNotFound(_))));
+        let streamed = events(&world, asked()).await;
+        assert!(matches!(streamed[..], [Err(ChatError::SessionNotFound(_))]));
+    }
+    assert!(world.messages.lock().unwrap().is_empty());
+}
+
+#[tokio::test]
+async fn an_anonymous_session_opens_for_whoever_knows_its_id() {
+    let world = World::default();
+    let session = ChatSession::new(None, chrono::Utc::now());
+    world.save_session(&session).await.unwrap();
+    for caller in [None, Some(USER)] {
+        assert!(
+            history(&world, session.id, caller, None, None)
+                .await
+                .is_ok()
+        );
+    }
 }

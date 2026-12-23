@@ -8,6 +8,8 @@ use std::collections::HashMap;
 use std::fmt;
 use std::str::FromStr;
 
+use crate::proxies::TrustedProxies;
+
 #[derive(Debug, thiserror::Error)]
 pub enum SettingsError {
     #[error("{name}: invalid value ({reason})")]
@@ -82,6 +84,7 @@ pub struct Settings {
     pub environment: Environment,
     pub log_level: String,
     pub port: u16,
+    pub trusted_proxies: TrustedProxies,
     pub seed_academy_on_boot: bool,
     pub translation_worker_count: u32,
     pub enforce_production_adapters: bool,
@@ -252,6 +255,7 @@ impl Settings {
             environment: env.or("ENVIRONMENT", Environment::Local)?,
             log_level: env.text("LOG_LEVEL", "INFO").to_uppercase(),
             port: env.or("PORT", 8000)?,
+            trusted_proxies: env.or("FORWARDED_ALLOW_IPS", TrustedProxies::default())?,
             seed_academy_on_boot: env.flag("SEED_ACADEMY_ON_BOOT", true)?,
             translation_worker_count: env.or("TRANSLATION_WORKER_COUNT", 4)?,
             enforce_production_adapters: env.flag("ENFORCE_PRODUCTION_ADAPTERS", false)?,
@@ -408,7 +412,7 @@ impl Settings {
             ),
             (
                 self.stripe_webhook_secret.is_none(),
-                "STRIPE_WEBHOOK_SECRET is unset (mock verifier trusts every payload)",
+                "STRIPE_WEBHOOK_SECRET is unset (every Stripe event is refused)",
             ),
             (
                 self.openai_api_key.is_none(),

@@ -34,7 +34,7 @@ pub async fn author(
     draft: QuizDraft,
 ) -> Result<Quiz, QuizError> {
     let quiz = Quiz::new(lesson_id, draft)?;
-    Ok(repository.save(quiz).await?)
+    repository.save(quiz).await
 }
 
 pub struct Submission {

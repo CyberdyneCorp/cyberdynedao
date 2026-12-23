@@ -145,9 +145,9 @@ async fn missing_notes_and_bad_input_are_refused() {
         assert_eq!(unknown.status, StatusCode::NOT_FOUND);
         let detail = format!("flashcard {} not found", Uuid::nil());
         assert_eq!(unknown.json(), json!({ "detail": detail }));
-        // Python does not handle an unknown type here either.
         let unknown = me.get(&format!("{NOTES}?type=bogus")).await;
-        assert_eq!(unknown.status, StatusCode::INTERNAL_SERVER_ERROR);
+        let detail = "unknown note type 'bogus'; expected one of: lesson, lab, code, simulation, theory, problem";
+        assert_eq!(refused(unknown), detail);
     })
     .await;
 }

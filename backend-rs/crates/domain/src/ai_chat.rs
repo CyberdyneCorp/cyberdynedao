@@ -69,6 +69,15 @@ impl ChatSession {
             created_at: to_microseconds(now),
         }
     }
+
+    /// A user's session is theirs alone. An anonymous one has no owner, so its unguessable id
+    /// is the key. A refusal reads like a missing session, so it does not confirm the id.
+    pub fn ensure_opens_for(&self, caller: Option<Uuid>) -> Result<(), ChatError> {
+        if self.user_id.is_some() && self.user_id != caller {
+            return Err(ChatError::SessionNotFound(self.id));
+        }
+        Ok(())
+    }
 }
 
 impl ChatMessage {

@@ -141,3 +141,23 @@ async fn lists_filter_and_page() {
     })
     .await;
 }
+
+#[tokio::test]
+#[ignore = "needs TEST_DATABASE_URL"]
+async fn blank_posts_are_refused() {
+    with_service(|client, _| async move {
+        for (title, more, detail) in [
+            ("  ", json!({}), "title cannot be empty"),
+            (
+                "Title",
+                json!({ "bodyMd": "  " }),
+                "body_md cannot be empty",
+            ),
+        ] {
+            let refused = write(&client, title, more).await;
+            assert_eq!(refused.status, StatusCode::UNPROCESSABLE_ENTITY);
+            assert_eq!(refused.json(), json!({ "detail": detail }));
+        }
+    })
+    .await;
+}

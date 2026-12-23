@@ -169,11 +169,12 @@ pub async fn open_session(
 pub async fn read_history(
     state: &AppState,
     session_id: Uuid,
+    caller: Option<Uuid>,
     paging: Paging,
 ) -> Result<HistoryResponse, ApiError> {
     let repository = PgChatRepository(state.pool.clone());
     let before = paging.before.as_deref();
-    let page = history(&repository, session_id, paging.limit, before).await?;
+    let page = history(&repository, session_id, caller, paging.limit, before).await?;
     let HistoryPage {
         messages,
         next_cursor,

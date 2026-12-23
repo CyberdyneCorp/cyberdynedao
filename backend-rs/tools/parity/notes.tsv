@@ -59,3 +59,5 @@ tests/integration/test_bookmarks_api.py::test_invalid_favorite_type_rejected	htt
 tests/integration/test_bookmarks_api.py::test_record_and_list_recent	http::bookmarks::viewing_again_moves_an_item_to_the_front
 tests/integration/test_bookmarks_api.py::test_recent_limit_is_enforced	http::bookmarks::recent_views_are_limited
 tests/integration/test_bookmarks_api.py::test_favorites_are_user_scoped	http::bookmarks::bookmarks_are_private
+tests/integration/test_lesson_notes_api.py::test_another_users_note_id_conflicts	http::lesson_notes::lesson_notes_are_private
+tests/integration/test_invalid_input_is_not_a_500.py::test_unknown_notebook_type_filter	http::notebook::missing_notes_and_bad_input_are_refused

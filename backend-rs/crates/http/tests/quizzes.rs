@@ -243,6 +243,12 @@ async fn invalid_quizzes_and_attempts_are_refused() {
         assert_eq!(refused.status, StatusCode::UNPROCESSABLE_ENTITY);
         assert_eq!(count(&pool, "quizzes").await, 0);
 
+        let unknown = json!({ "questions": [question("q", "", [("a", true), ("b", false)])] });
+        let missing = client.editor().put(&admin(Uuid::nil()), unknown).await;
+        assert_eq!(missing.status, StatusCode::NOT_FOUND);
+        let detail = format!("no lesson with id={}", Uuid::nil());
+        assert_eq!(missing.json(), json!({ "detail": detail }));
+
         author(&client, lesson).await;
         let stranger = json!({ "answers": { Uuid::nil().to_string(): Uuid::nil() } });
         let refused = submit(&learner(&client), lesson, stranger).await;

@@ -102,8 +102,9 @@ async fn read(
     Authenticated(principal): Authenticated,
     input: Input<BySession, Paging>,
 ) -> Result<Json<HistoryResponse>, ApiError> {
-    require_user(principal)?;
-    let page = read_history(&state, input.path.session_id, input.query).await?;
+    let user = require_user(principal)?;
+    let caller = Some(user.user_id);
+    let page = read_history(&state, input.path.session_id, caller, input.query).await?;
     Ok(Json(page))
 }
 
@@ -127,6 +128,7 @@ async fn answer(
         Input::from_request(request, &state).await?;
     let user = require_user(principal)?;
     let question = Question {
+        asked_by: Some(user.user_id),
         session_id: input.path.session_id,
         content: input.body.content,
         interpreter_session_id: None,
