@@ -11,6 +11,7 @@ workspace = true
 [dependencies]
 cyberdyne-application.workspace = true
 regex.workspace = true
+ipnet.workspace = true
 zip.workspace = true
 quick-xml.workspace = true
 lopdf.workspace = true

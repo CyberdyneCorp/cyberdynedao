@@ -156,7 +156,7 @@ async fn buyers_get_their_key_and_its_expiry_if_any() {
     let credentials = [("SMTP_USERNAME", "user"), ("SMTP_PASSWORD", "secret")];
     let notifiers = email::from_settings(&relay.settings(&credentials)).unwrap();
     let expiring = license(Some("2027-01-01T00:00:00Z"));
-    notifiers.licenses.license_issued(&expiring).await;
+    notifiers.licenses.license_issued(&expiring).await.unwrap();
     assert_contains(
         &relay.heard(),
         &[
@@ -168,14 +168,18 @@ async fn buyers_get_their_key_and_its_expiry_if_any() {
             "Expires: 2027-01-01T00:00:00Z\r\n",
         ],
     );
-    notifiers.licenses.license_issued(&license(None)).await;
+    notifiers
+        .licenses
+        .license_issued(&license(None))
+        .await
+        .unwrap();
     let perpetual = relay.heard();
     assert_contains(&perpetual, &["CYBR-1234-ABCD"]);
     assert!(!perpetual.contains("Expires:"), "{perpetual}");
 }
 
 #[tokio::test]
-async fn delivery_failures_are_not_raised() {
+async fn only_a_lost_license_is_raised() {
     let unreachable = [
         ("EMAIL_PROVIDER", "smtp"),
         ("SMTP_HOST", "127.0.0.1"),
@@ -184,7 +188,9 @@ async fn delivery_failures_are_not_raised() {
     ];
     let notifiers = email::from_settings(&settings(&unreachable)).unwrap();
     notifiers.asks.ask_received(&ask()).await;
-    notifiers.licenses.license_issued(&license(None)).await;
+    // The message is the only copy of the key.
+    let lost = notifiers.licenses.license_issued(&license(None)).await;
+    assert!(lost.is_err());
 }
 
 #[tokio::test]
@@ -196,7 +202,8 @@ async fn nothing_is_sent_in_the_clear_when_tls_is_on() {
         ("SMTP_PASSWORD", "secret"),
     ]);
     let notifiers = email::from_settings(&settings).unwrap();
-    notifiers.licenses.license_issued(&license(None)).await;
+    let sent = notifiers.licenses.license_issued(&license(None)).await;
+    assert!(sent.is_err());
     let heard = relay.heard();
     assert!(heard.starts_with("EHLO"), "{heard}");
     assert!(
@@ -212,7 +219,11 @@ async fn asks_need_a_team_inbox_but_licenses_do_not() {
         let notifiers = email::from_settings(&relay.settings(inbox)).unwrap();
         notifiers.asks.ask_received(&ask()).await;
         assert_eq!(relay.heard(), "");
-        notifiers.licenses.license_issued(&license(None)).await;
+        notifiers
+            .licenses
+            .license_issued(&license(None))
+            .await
+            .unwrap();
         assert_contains(&relay.heard(), &["CYBR-1234-ABCD"]);
     }
 }
@@ -224,7 +235,11 @@ async fn without_smtp_or_a_host_nothing_is_sent() {
         let settings = relay.settings(&[("EMAIL_ADMIN_RECIPIENT", "ops@x.io"), change]);
         let notifiers = email::from_settings(&settings).unwrap();
         notifiers.asks.ask_received(&ask()).await;
-        notifiers.licenses.license_issued(&license(None)).await;
+        notifiers
+            .licenses
+            .license_issued(&license(None))
+            .await
+            .unwrap();
         assert_eq!(relay.heard(), "");
     }
 }

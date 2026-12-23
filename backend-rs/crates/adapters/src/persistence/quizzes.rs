@@ -78,7 +78,7 @@ impl QuizRepository for PgQuizRepository {
         })
     }
 
-    async fn save(&self, mut quiz: Quiz) -> Result<Quiz, StorageError> {
+    async fn save(&self, mut quiz: Quiz) -> Result<Quiz, QuizError> {
         let query = sqlx::query_scalar(
             "INSERT INTO quizzes (id, lesson_id, passing_score, created_at, updated_at)
              VALUES ($1, $2, $3, now(), now())
@@ -89,7 +89,14 @@ impl QuizRepository for PgQuizRepository {
         .bind(quiz.id)
         .bind(quiz.lesson_id)
         .bind(quiz.passing_score);
-        quiz.id = self.0.run(async |db| query.fetch_one(db).await).await?;
+        let saved = self
+            .0
+            .run(async |db| match query.fetch_one(db).await {
+                Err(sqlx::Error::Database(error)) if error.is_foreign_key_violation() => Ok(None),
+                saved => saved.map(Some),
+            })
+            .await?;
+        quiz.id = saved.ok_or(QuizError::LessonNotFound(quiz.lesson_id))?;
         self.adopt_stored_ids(&mut quiz).await?;
         self.save_questions(&quiz).await?;
         self.save_options(&quiz).await?;

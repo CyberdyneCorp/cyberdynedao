@@ -181,10 +181,10 @@ async fn lesson_notes_are_private() {
             (deleted.status, deleted.json()),
             (StatusCode::NOT_FOUND, missing)
         );
-        // Python fails on the primary key here.
         let taken = other.post(LESSON, with_id("overwritten", id)).await;
-        assert_eq!(taken.status, StatusCode::INTERNAL_SERVER_ERROR);
-        assert_eq!(taken.bytes, b"Internal Server Error");
+        assert_eq!(taken.status, StatusCode::CONFLICT);
+        let detail = format!("note id {id} is already in use");
+        assert_eq!(taken.json(), json!({ "detail": detail }));
 
         assert_eq!(me.get(LESSON).await.json(), json!([mine]));
         assert_eq!(other.get(LESSON).await.json(), json!([]));

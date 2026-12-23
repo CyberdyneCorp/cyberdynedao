@@ -48,16 +48,40 @@ tests import Python internals, so they cannot run against another implementation
 - Simultaneous requests cannot pass a quota together, lose a quiz attempt or award one
   certificate twice.
 - A refused upload batch leaves no files behind.
-- Licence e-mails are sent after the order is committed, and payment payloads are not logged.
+- Payment payloads are not logged.
+- A malformed `FORWARDED_ALLOW_IPS` stops the start. Uvicorn silently trusts no one it cannot read.
 - On shutdown, unfinished translation jobs return to the queue.
-- `academy-backup restore` gives each quiz to its own lesson. Python shifts quizzes when a quiz
-  lesson has none.
 
-## Defects kept, to fix after cutover
+## Measurements
 
-Kept so that both services can be compared. Each fix needs a regression test. Some requests that
-deserve a 4xx answer 500: an unknown notebook `type`, a blank course, lesson or post title, a quiz
-for an unknown lesson.
+23 December 2026: both production images from the same commit, one at a time on a shared, busy
+24-core machine, with their own Postgres 17 and the full Academy seed (586 courses). Python ran its
+default two workers. Load: 16 connections, 4 seconds per route. Ranges span two rounds.
+
+| | Python | Rust |
+|---|---|---|
+| Image | 565 MB | 131 MB |
+| Private memory, idle | 345 MB | 6 MB |
+| Private memory, after load | 381 MB | 27–30 MB |
+| First start, empty database | 16 s | 18 s |
+| Restart, nothing to seed | 16–23 s | 0.8–1.0 s |
+
+| Route | Python median | Rust median | Python CPU | Rust CPU |
+|---|---|---|---|---|
+| `/api/v1/courses` | 197–238 ms | 12–16 ms | 28–32 ms | 3.1–4.1 ms |
+| `/api/v1/courses/{slug}` | 20–38 ms | 2–5 ms | 2.7–5.2 ms | 0.25–0.37 ms |
+| `/api/v1/marketplace/products` | 13–22 ms | ≤ 1 ms | 1.8–3.0 ms | 0.20–0.24 ms |
+
+CPU is per request, from the container's own counter. Chat, uploads and PDF routes were not
+measured, and the latencies include waiting for a CPU on the busy machine.
+
+## Switching and rolling back
+
+Rehearsed with the production images on one seeded database: Python, then Rust, then Python again.
+Public answers were byte-identical at each step, and the only schema change is the table
+`_sqlx_migrations`, which Python ignores. Rolling back therefore needs only the old image, as long
+as no later Rust migration has run. It does not work on a database that Rust created, because
+Alembic then finds tables it has no record of.
 
 ## Risks
 

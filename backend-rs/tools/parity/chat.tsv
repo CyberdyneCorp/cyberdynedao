@@ -269,3 +269,7 @@ tests/integration/test_youtube_api.py::TestPlaylistEndpoint::test_requires_authe
 tests/integration/test_youtube_api.py::TestPlaylistEndpoint::test_returns_listing	cyberdyne_http::assistants::sources::reads_transcripts_and_playlists
 tests/integration/test_youtube_api.py::TestPlaylistEndpoint::test_invalid_reference_is_422	cyberdyne_http::assistants::sources::youtube_failures_have_their_own_statuses
 tests/integration/test_youtube_api.py::TestPlaylistEndpoint::test_missing_playlist_is_404	cyberdyne_http::assistants::sources::youtube_failures_have_their_own_statuses
+tests/integration/test_chat_session_ownership.py::test_tutor_session_is_closed_to_others	http::assistants::ai_chat::sessions_are_closed_to_other_callers, application::assistants::turns::a_session_opens_only_for_the_user_who_started_it
+tests/integration/test_chat_session_ownership.py::test_agent_session_is_closed_to_others	http::assistants::ai_chat::sessions_are_closed_to_other_callers, application::assistants::agent::another_learners_session_is_missing
+tests/integration/test_chat_session_ownership.py::test_owner_reads_and_continues	http::assistants::ai_chat::sessions_are_closed_to_other_callers
+tests/integration/test_chat_session_ownership.py::test_anonymous_session_opens_by_its_id	application::assistants::turns::an_anonymous_session_opens_for_whoever_knows_its_id

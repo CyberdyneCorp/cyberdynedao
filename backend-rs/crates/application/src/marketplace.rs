@@ -2,8 +2,8 @@
 
 use chrono::{DateTime, Duration, SecondsFormat, Utc};
 use cyberdyne_domain::marketplace::{
-    License, MarketplaceError, MarketplaceRepository, Order, PathEnroller, PaymentEvent, Product,
-    ProductType,
+    License, MarketplaceError, MarketplaceRepository, Order, OrderStatus, PathEnroller,
+    PaymentEvent, Product, ProductType,
 };
 use cyberdyne_domain::notifications::LicenseDelivery;
 use rand::Rng;
@@ -37,7 +37,8 @@ pub async fn revoke_license(
 }
 
 pub enum EventOutcome {
-    /// Commit, then send the license, if one was issued.
+    /// Send the license, if one was issued, then commit: the key exists nowhere else, so an
+    /// event whose license could not be sent must be handled again.
     Handled(Option<LicenseDelivery>),
     /// Stripe delivers events more than once. Nothing was done.
     Duplicate,
@@ -67,7 +68,7 @@ async fn apply_event(
 ) -> Result<Option<LicenseDelivery>, MarketplaceError> {
     let object = || object(object(&event.payload, "data")?, "object");
     match event.kind.as_str() {
-        "checkout.session.completed" => {
+        "checkout.session.completed" | "checkout.session.async_payment_succeeded" => {
             return complete_order(repository, enroller, object()?, now).await;
         }
         "charge.refunded" => refund_order(repository, object()?, now).await?,
@@ -77,20 +78,41 @@ async fn apply_event(
     Ok(None)
 }
 
+/// The order a checkout event is about, unless it was settled before.
+async fn pending_order(
+    repository: &dyn MarketplaceRepository,
+    session: &Value,
+) -> Result<Option<Order>, MarketplaceError> {
+    let Some(session_id) = text(session, "id")? else {
+        tracing::warn!("a checkout event has no session id");
+        return Ok(None);
+    };
+    let Some(order) = repository.lock_order_by_session(session_id).await? else {
+        tracing::warn!(session_id, "checkout event for an unknown session");
+        return Ok(None);
+    };
+    if order.status != OrderStatus::Pending {
+        tracing::info!(order = %order.id, status = order.status.as_str(), "already settled");
+        return Ok(None);
+    }
+    Ok(Some(order))
+}
+
+/// Delayed payment methods complete the checkout unpaid. The order then waits for the event
+/// that tells whether the payment arrived.
 async fn complete_order(
     repository: &dyn MarketplaceRepository,
     enroller: &dyn PathEnroller,
     session: &Value,
     now: DateTime<Utc>,
 ) -> Result<Option<LicenseDelivery>, MarketplaceError> {
-    let Some(session_id) = text(session, "id")? else {
-        tracing::warn!("completed checkout has no session id");
+    let Some(mut order) = pending_order(repository, session).await? else {
         return Ok(None);
     };
-    let Some(mut order) = repository.lock_order_by_session(session_id).await? else {
-        tracing::warn!(session_id, "completed checkout for an unknown session");
+    if session["payment_status"] == "unpaid" {
+        tracing::info!(order = %order.id, "checkout completed, payment still to come");
         return Ok(None);
-    };
+    }
     order.mark_paid(text(session, "payment_intent")?.unwrap_or_default(), now)?;
     repository.update_order(&order).await?;
     let product = repository.get_product(&order.product_slug).await?;
@@ -153,9 +175,18 @@ async fn refund_order(
     charge: &Value,
     now: DateTime<Utc>,
 ) -> Result<(), MarketplaceError> {
-    let Some(mut order) = order_of_payment(repository, charge).await? else {
+    let Some(payment) = text(charge, "payment_intent")? else {
         return Ok(());
     };
+    let Some(mut order) = repository.lock_order_by_payment_intent(payment).await? else {
+        tracing::warn!(payment_intent = payment, "refund of an unknown payment");
+        return Ok(());
+    };
+    // Stripe sets `refunded` only once the whole charge has been returned.
+    if charge["refunded"] == false || order.status != OrderStatus::Paid {
+        tracing::info!(order = %order.id, status = order.status.as_str(), "refund changes nothing");
+        return Ok(());
+    }
     order.mark_refunded()?;
     for mut license in repository.list_licenses(order.user_id).await? {
         if license.order_id == order.id && license.revoked_at.is_none() {
@@ -170,27 +201,11 @@ async fn fail_order(
     repository: &dyn MarketplaceRepository,
     session: &Value,
 ) -> Result<(), MarketplaceError> {
-    let Some(mut order) = order_of_payment(repository, session).await? else {
+    let Some(mut order) = pending_order(repository, session).await? else {
         return Ok(());
     };
     order.mark_failed()?;
     repository.update_order(&order).await
-}
-
-async fn order_of_payment(
-    repository: &dyn MarketplaceRepository,
-    object: &Value,
-) -> Result<Option<Order>, MarketplaceError> {
-    let id = match text(object, "payment_intent")? {
-        Some(id) => Some(id),
-        None => text(object, "id")?,
-    };
-    let Some(id) = id else { return Ok(None) };
-    let order = repository.lock_order_by_payment_intent(id).await?;
-    if order.is_none() {
-        tracing::warn!(payment_intent = id, "payment event for an unknown payment");
-    }
-    Ok(order)
 }
 
 /// Five groups of five characters: 125 random bits.

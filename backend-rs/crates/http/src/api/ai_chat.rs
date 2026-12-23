@@ -13,6 +13,7 @@ use axum::routing::{get, post};
 use axum::{Extension, Json, Router};
 use cyberdyne_application::ai_chat::turn::{Question, TurnEvent};
 use cyberdyne_domain::ai_chat::ChatError;
+use cyberdyne_domain::auth_identity::UserPrincipal;
 use cyberdyne_domain::python_json;
 use cyberdyne_domain::quota::QuotaMeter;
 use futures_util::StreamExt;
@@ -60,14 +61,13 @@ struct SendRequest {
 
 type SendInput = Input<BySession, Nothing, SendRequest>;
 
-impl From<SendInput> for Question {
-    fn from(input: SendInput) -> Self {
-        Self {
-            session_id: input.path.session_id,
-            content: input.body.content,
-            interpreter_session_id: input.body.interpreter_session_id,
-            attachments: input.body.attachments,
-        }
+fn question(input: SendInput, asked_by: Option<&UserPrincipal>) -> Question {
+    Question {
+        asked_by: asked_by.map(|user| user.user_id),
+        session_id: input.path.session_id,
+        content: input.body.content,
+        interpreter_session_id: input.body.interpreter_session_id,
+        attachments: input.body.attachments,
     }
 }
 
@@ -81,9 +81,11 @@ async fn start(
 
 async fn read(
     State(state): State<AppState>,
+    OptionalUser(user): OptionalUser,
     input: Input<BySession, Paging>,
 ) -> Result<Json<HistoryResponse>, ApiError> {
-    let page = read_history(&state, input.path.session_id, input.query).await?;
+    let caller = user.map(|user| user.user_id);
+    let page = read_history(&state, input.path.session_id, caller, input.query).await?;
     Ok(Json(page))
 }
 
@@ -98,7 +100,10 @@ async fn send(
     let (service, caller) = (state.clone(), user.clone());
     let turn = async move {
         let headers = request.headers().clone();
-        let question = Question::from(SendInput::from_request(request, &state).await?);
+        let question = question(
+            SendInput::from_request(request, &state).await?,
+            user.as_ref(),
+        );
         let assistant = tutor(&state, question.session_id, user.as_ref(), &headers).await;
         let message = assistant.answer(question).await?;
         Ok(Json(MessageResponse::from(message)))
@@ -119,7 +124,7 @@ async fn send_streaming(
     let charge = charge(&state, user.as_ref(), QuotaMeter::TutorMessages).await?;
     let headers = request.headers().clone();
     let question = match SendInput::from_request(request, &state).await {
-        Ok(input) => Question::from(input),
+        Ok(input) => question(input, user.as_ref()),
         Err(error) => {
             if let Some(charge) = charge {
                 charge.give_back().await;

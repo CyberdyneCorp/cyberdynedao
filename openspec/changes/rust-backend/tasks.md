@@ -19,12 +19,12 @@
 ## 3. Operations
 - [x] 3.1 Sentry, structured logs, production adapter guardrail
 - [x] 3.2 Dockerfile, CI, local tasks
-- [ ] 3.3 Rehearse the container with the seed on boot
+- [x] 3.3 Rehearse the container with the seed on boot
 
 ## 4. Cutover
 - [x] 4.1 All 141 operations match in the differential harness
-- [ ] 4.2 Memory and latency measured against the Python baseline
+- [x] 4.2 Memory and latency measured against the Python baseline
 - [ ] 4.3 Rehearse migration on a copy of the production database
 - [ ] 4.4 Switch compose, docs and authoring skills; remove `backend/`
 - [ ] 4.5 Compare live YouTube answers from the production network (`tools/youtube_expected.py`)
-- [ ] 4.6 Fix the defects kept for comparison
+- [x] 4.6 Fix the defects kept for comparison, as in `session-and-payment-guards`

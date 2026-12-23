@@ -273,7 +273,7 @@ pub enum WebhookError {
     /// Not proven to come from Stripe, or not an event.
     #[error("{0}")]
     Rejected(&'static str),
-    #[error("STRIPE_WEBHOOK_SECRET is set but empty")]
+    #[error("stripe webhook is not configured")]
     Unconfigured,
     /// Correctly signed, yet unreadable.
     #[error("unreadable stripe event: {0}")]

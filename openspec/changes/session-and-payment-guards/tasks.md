@@ -15,3 +15,7 @@
 
 - [x] 3.1 `FORWARDED_ALLOW_IPS` in Compose, docs
 - [ ] 3.2 Subscribe the Stripe endpoint to the `async_payment_*` events
+
+## 4. Rust port
+
+- [x] 4.1 The same behaviour in `backend-rs`, proven by the differential harness

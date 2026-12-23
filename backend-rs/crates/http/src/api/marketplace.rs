@@ -13,6 +13,7 @@ use cyberdyne_domain::marketplace::{
     CheckoutError, License, MarketplaceError, MarketplaceRepository, Order, PaymentEvent, Product,
     WebhookError,
 };
+use cyberdyne_domain::notifications::UndeliveredLicense;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use uuid::Uuid;
@@ -164,13 +165,14 @@ impl From<MarketplaceError> for ApiError {
     fn from(error: MarketplaceError) -> Self {
         let detail = error.to_string();
         match error {
-            MarketplaceError::ProductNotFound(_) => Self::not_found(detail),
+            MarketplaceError::ProductNotFound(_) | MarketplaceError::LicenseNotFound(_) => {
+                Self::not_found(detail)
+            }
             MarketplaceError::NotForSale(_) | MarketplaceError::AlreadyRevoked(_) => {
                 Self::conflict(detail)
             }
-            // An unknown license has always answered 500. For events, 500 makes Stripe retry.
-            MarketplaceError::LicenseNotFound(_)
-            | MarketplaceError::InvalidProduct(_)
+            // For events, 500 makes Stripe retry.
+            MarketplaceError::InvalidProduct(_)
             | MarketplaceError::InvalidTransition { .. }
             | MarketplaceError::MalformedEvent(_) => Self::Internal(detail),
             MarketplaceError::Storage(error) => error.into(),
@@ -184,6 +186,12 @@ impl From<CheckoutError> for ApiError {
     }
 }
 
+impl From<UndeliveredLicense> for ApiError {
+    fn from(error: UndeliveredLicense) -> Self {
+        Self::Internal(error.to_string())
+    }
+}
+
 impl From<WebhookError> for ApiError {
     fn from(error: WebhookError) -> Self {
         match error {
@@ -191,9 +199,11 @@ impl From<WebhookError> for ApiError {
                 tracing::warn!(reason, "stripe webhook rejected");
                 Self::new(StatusCode::BAD_REQUEST, reason)
             }
-            WebhookError::Unconfigured | WebhookError::Unreadable(_) => {
-                Self::Internal(error.to_string())
+            WebhookError::Unconfigured => {
+                tracing::error!("STRIPE_WEBHOOK_SECRET is not set; refusing the event");
+                Self::new(StatusCode::BAD_REQUEST, error.to_string())
             }
+            WebhookError::Unreadable(_) => Self::Internal(error.to_string()),
         }
     }
 }
@@ -301,8 +311,8 @@ async fn webhook(State(state): State<AppState>, request: Request) -> Result<Json
         .filter(|signature| !signature.is_empty())
         .ok_or_else(|| ApiError::new(StatusCode::BAD_REQUEST, "missing Stripe-Signature header"))?;
     let event = state.webhooks.verify(&body, &signature, Utc::now())?;
-    // A task of its own: if Stripe hangs up after the commit, the key must still be emailed,
-    // because a retry would be skipped as a duplicate.
+    // A task of its own: if Stripe hangs up once the key was emailed, the license must still be
+    // saved, or the buyer would hold a key that is not valid.
     let status = tokio::spawn(process(state, event))
         .await
         .map_err(|error| ApiError::Internal(error.to_string()))??;
@@ -323,14 +333,15 @@ async fn process(state: AppState, event: PaymentEvent) -> Result<&'static str, A
     let repository = PgMarketplaceRepository(work.clone());
     let enroller = PgLearnerRepository(work.clone());
     let outcome = use_cases::handle_event(&repository, &enroller, &event, Utc::now()).await?;
-    work.commit().await?;
-    match outcome {
-        EventOutcome::Duplicate => Ok("duplicate"),
+    let status = match outcome {
+        EventOutcome::Duplicate => "duplicate",
         EventOutcome::Handled(delivery) => {
             if let Some(delivery) = delivery {
-                state.license_notifier.license_issued(&delivery).await;
+                state.license_notifier.license_issued(&delivery).await?;
             }
-            Ok("ok")
+            "ok"
         }
-    }
+    };
+    work.commit().await?;
+    Ok(status)
 }

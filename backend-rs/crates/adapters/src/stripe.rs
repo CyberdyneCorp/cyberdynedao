@@ -1,7 +1,8 @@
 //! Stripe: hosted checkout, and proof that webhook events come from Stripe.
 //!
 //! The mocks are for development, and only an *absent* secret selects them. An empty secret
-//! selects the real adapter, which then refuses everything.
+//! selects the real adapter, which then refuses everything. Events are trusted unsigned only in
+//! the local and CI environments.
 
 use std::sync::Arc;
 use std::time::Duration;
@@ -19,7 +20,7 @@ use sha2::Sha256;
 use subtle::ConstantTimeEq;
 use uuid::Uuid;
 
-use crate::settings::{Secret, Settings};
+use crate::settings::{Environment, Secret, Settings};
 
 const API_BASE: &str = "https://api.stripe.com/v1";
 const TIMEOUT: Duration = Duration::from_secs(10);
@@ -34,9 +35,10 @@ pub fn checkout_gateway(settings: &Settings, http: reqwest::Client) -> Arc<dyn C
 }
 
 pub fn webhook_verifier(settings: &Settings) -> Arc<dyn WebhookVerifier> {
-    match &settings.stripe_webhook_secret {
-        Some(secret) => Arc::new(SignatureVerifier::new(secret.clone())),
-        None => Arc::new(TrustingVerifier),
+    match (&settings.stripe_webhook_secret, settings.environment) {
+        (Some(secret), _) => Arc::new(SignatureVerifier::new(secret.clone())),
+        (None, Environment::Local | Environment::Ci) => Arc::new(TrustingVerifier),
+        (None, _) => Arc::new(SignatureVerifier::new(Secret::new(""))),
     }
 }
 

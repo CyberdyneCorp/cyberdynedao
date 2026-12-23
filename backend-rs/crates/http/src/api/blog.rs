@@ -116,8 +116,7 @@ impl From<BlogError> for ApiError {
         match error {
             BlogError::NotFound => Self::not_found(detail),
             BlogError::DuplicateSlug(_) | BlogError::AlreadyPublished(_) => Self::conflict(detail),
-            // Blank text that passes the contract has always been answered with a 500.
-            BlogError::Invalid(_) => Self::Internal(detail),
+            BlogError::Invalid(_) => Self::unprocessable(detail),
             BlogError::Storage(error) => error.into(),
         }
     }

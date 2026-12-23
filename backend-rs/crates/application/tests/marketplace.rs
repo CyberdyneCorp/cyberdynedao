@@ -298,15 +298,64 @@ async fn a_repeated_event_does_nothing() {
 }
 
 #[tokio::test]
-async fn a_second_payment_event_for_an_order_fails_without_a_second_license() {
+async fn a_second_payment_event_for_an_order_changes_nothing() {
     let shop = ordered(ProductType::License).await;
     shop.deliver(&completed("evt_1", "cs_1")).await;
-    let result = shop.handle(&completed("evt_2", "cs_1")).await;
-    assert!(matches!(
-        result,
-        Err(MarketplaceError::InvalidTransition { .. })
-    ));
+    assert!(shop.deliver(&completed("evt_2", "cs_1")).await.is_none());
+    assert_eq!(shop.order().status, OrderStatus::Paid);
     assert_eq!(shop.licenses().len(), 1);
+}
+
+fn checkout(id: &str, outcome: &str, payment_status: &str) -> PaymentEvent {
+    let object = json!({
+        "id": "cs_1", "payment_status": payment_status, "payment_intent": "pi_1",
+        "customer_email": "a@x.io",
+    });
+    event(id, &format!("checkout.session.{outcome}"), object)
+}
+
+#[tokio::test]
+async fn an_unpaid_checkout_waits_for_the_payment() {
+    let shop = ordered(ProductType::License).await;
+    let unpaid = checkout("evt_1", "completed", "unpaid");
+    assert!(shop.deliver(&unpaid).await.is_none());
+    assert_eq!(shop.order().status, OrderStatus::Pending);
+    assert!(shop.licenses().is_empty());
+
+    let arrived = checkout("evt_2", "async_payment_succeeded", "paid");
+    assert!(shop.deliver(&arrived).await.is_some());
+    assert_eq!(shop.order().status, OrderStatus::Paid);
+    assert_eq!(shop.licenses().len(), 1);
+}
+
+#[tokio::test]
+async fn a_failed_delayed_payment_fails_the_order() {
+    // Regression: the order was looked up by a payment it did not know yet.
+    let shop = ordered(ProductType::License).await;
+    shop.deliver(&checkout("evt_1", "completed", "unpaid"))
+        .await;
+    let failed = checkout("evt_2", "async_payment_failed", "unpaid");
+    shop.deliver(&failed).await;
+    assert_eq!(shop.order().status, OrderStatus::Failed);
+    assert!(shop.licenses().is_empty());
+}
+
+#[tokio::test]
+async fn a_partial_refund_keeps_the_license_and_a_repeated_one_changes_nothing() {
+    let shop = ordered(ProductType::License).await;
+    shop.deliver(&completed("evt_1", "cs_1")).await;
+    let refund = |id, whole: bool| {
+        let charge = json!({ "id": "ch_1", "payment_intent": "pi_1", "refunded": whole });
+        event(id, "charge.refunded", charge)
+    };
+    shop.deliver(&refund("evt_2", false)).await;
+    assert_eq!(shop.order().status, OrderStatus::Paid);
+    assert_eq!(shop.licenses()[0].revoked_at, None);
+    for id in ["evt_3", "evt_4"] {
+        shop.deliver(&refund(id, true)).await;
+        assert_eq!(shop.order().status, OrderStatus::Refunded);
+        assert!(shop.licenses()[0].revoked_at.is_some());
+    }
 }
 
 #[tokio::test]

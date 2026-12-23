@@ -108,6 +108,7 @@ impl From<LessonNoteError> for ApiError {
         let detail = error.to_string();
         match error {
             LessonNoteError::NotFound(_) => Self::not_found(detail),
+            LessonNoteError::IdTaken(_) => Self::conflict(detail),
             LessonNoteError::Invalid(_) => Self::unprocessable(detail),
             LessonNoteError::Storage(error) => error.into(),
         }

@@ -43,6 +43,8 @@ impl<T> Assistant<T> {
 
 #[derive(Debug, Clone, Default)]
 pub struct Question {
+    /// `None` for anonymous visitors.
+    pub asked_by: Option<Uuid>,
     pub session_id: Uuid,
     pub content: String,
     /// The Python workspace the user uploaded files to.
@@ -158,7 +160,8 @@ impl Assistant<TutorTools> {
         &mut self,
         question: &Question,
     ) -> Result<(String, Vec<AttachmentRef>), ChatError> {
-        self.repository.get_session(question.session_id).await?;
+        let session = self.repository.get_session(question.session_id).await?;
+        session.ensure_opens_for(question.asked_by)?;
         let (uploads, filenames) = split_attachments(&question.attachments);
         let files = self.ingestor.ingest(&uploads).await?;
         if let Some(session) = &question.interpreter_session_id {

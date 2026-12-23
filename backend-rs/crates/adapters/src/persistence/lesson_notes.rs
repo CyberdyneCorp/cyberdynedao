@@ -3,7 +3,6 @@ use chrono::{DateTime, Utc};
 use cyberdyne_domain::lesson_notes::{
     LessonNote, LessonNoteError, LessonNoteFilter, LessonNotePage, LessonNoteRepository, Synced,
 };
-use cyberdyne_domain::storage::StorageError;
 use sqlx::FromRow;
 use uuid::Uuid;
 
@@ -67,7 +66,7 @@ impl LessonNoteRepository for PgLessonNoteRepository {
         {
             Some(true) => Ok(Synced::Created),
             Some(false) => Ok(Synced::Updated),
-            None => Err(StorageError::new("the lesson note's id belongs to another user").into()),
+            None => Err(LessonNoteError::IdTaken(note.id)),
         }
     }
 

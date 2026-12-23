@@ -63,7 +63,8 @@ impl Assistant<AgentTools> {
         routing: Routing<'_>,
     ) -> Result<AgentAnswer, ChatError> {
         let repository = self.repository.as_ref();
-        repository.get_session(question.session_id).await?;
+        let session = repository.get_session(question.session_id).await?;
+        session.ensure_opens_for(question.asked_by)?;
         // This agent has no workspace, so names of workspace files mean nothing to it.
         let (uploads, _) = split_attachments(&question.attachments);
         let files = self.ingestor.ingest(&uploads).await?;

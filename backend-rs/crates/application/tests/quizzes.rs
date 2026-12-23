@@ -32,7 +32,7 @@ impl QuizRepository for InMemory {
         found.cloned().ok_or(QuizError::NotFound)
     }
 
-    async fn save(&self, quiz: Quiz) -> Result<Quiz, StorageError> {
+    async fn save(&self, quiz: Quiz) -> Result<Quiz, QuizError> {
         self.quizzes.lock().unwrap().push(quiz.clone());
         Ok(quiz)
     }

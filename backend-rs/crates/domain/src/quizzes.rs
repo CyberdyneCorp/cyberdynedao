@@ -100,6 +100,8 @@ pub struct QuizAttempt {
 pub enum QuizError {
     #[error("quiz not found")]
     NotFound,
+    #[error("no lesson with id={0}")]
+    LessonNotFound(Uuid),
     #[error("{0}")]
     Invalid(String),
     #[error("unknown question {0}")]
@@ -267,7 +269,8 @@ pub trait QuizRepository: Send + Sync {
     /// Creates or replaces the lesson's quiz, and returns it with the ids it was stored under.
     /// Questions and options keep the ids of those at the same position, because translations
     /// and learners' answers refer to them.
-    async fn save(&self, quiz: Quiz) -> Result<Quiz, StorageError>;
+    /// Fails with [`QuizError::LessonNotFound`].
+    async fn save(&self, quiz: Quiz) -> Result<Quiz, QuizError>;
     /// Also deletes the attempts.
     async fn delete(&self, lesson_id: Uuid) -> Result<(), QuizError>;
     async fn add_attempt(&self, attempt: &QuizAttempt) -> Result<(), StorageError>;

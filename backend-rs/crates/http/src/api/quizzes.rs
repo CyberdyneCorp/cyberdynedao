@@ -363,7 +363,7 @@ impl From<QuizError> for ApiError {
     fn from(error: QuizError) -> Self {
         let detail = error.to_string();
         match error {
-            QuizError::NotFound => Self::not_found(detail),
+            QuizError::NotFound | QuizError::LessonNotFound(_) => Self::not_found(detail),
             QuizError::Invalid(_)
             | QuizError::UnknownQuestion(_)
             | QuizError::ForeignOption { .. } => Self::unprocessable(detail),

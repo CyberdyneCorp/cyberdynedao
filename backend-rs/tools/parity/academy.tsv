@@ -37,3 +37,4 @@ tests/unit/test_academy_backup.py::test_serialize_course_captures_all_lessons_an
 tests/unit/test_academy_backup.py::test_quiz_lesson_without_authored_quiz_is_tolerated	server::academy_backup::tests::what_is_restored_can_be_backed_up_again
 tests/unit/test_academy_backup.py::test_restore_bodies_round_trip_the_backup	server::academy_backup::tests::bodies_carry_only_what_was_saved
 tests/unit/test_academy_backup.py::test_content_count_matches_source	server::academy_backup::tests::bodies_carry_only_what_was_saved
+tests/unit/test_academy_backup.py::test_restore_gives_each_quiz_to_its_own_lesson	server::academy_backup::tests::what_is_restored_can_be_backed_up_again

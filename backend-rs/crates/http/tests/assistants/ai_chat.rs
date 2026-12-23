@@ -410,3 +410,28 @@ async fn tool_calls_are_stored_as_the_model_wrote_them() {
     )
     .await;
 }
+
+#[tokio::test]
+#[ignore = "needs TEST_DATABASE_URL"]
+async fn sessions_are_closed_to_other_callers() {
+    with_state(
+        |_| {},
+        |client, pool| async move {
+            let other = client.with_token(format!("user:{}", Uuid::from_u128(5)));
+            for prefix in ["chat", "agent"] {
+                let sessions = format!("/api/v1/{prefix}/sessions");
+                let started = learner(&client).post(&sessions, json!({})).await.json();
+                let session = format!("{sessions}/{}", started["sessionId"].as_str().unwrap());
+                assert_eq!(learner(&client).get(&session).await.status, StatusCode::OK);
+                assert_eq!(other.get(&session).await.status, StatusCode::NOT_FOUND);
+                let hello = json!({"content": "hi"});
+                let sent = other.post(&format!("{session}/messages"), hello).await;
+                assert_eq!(sent.status, StatusCode::NOT_FOUND, "{prefix}");
+            }
+            let stored = sqlx::query_scalar("SELECT count(*) FROM chat_messages");
+            let stored: i64 = stored.fetch_one(&pool).await.unwrap();
+            assert_eq!(stored, 0);
+        },
+    )
+    .await;
+}

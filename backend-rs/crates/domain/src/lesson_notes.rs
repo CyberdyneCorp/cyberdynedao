@@ -68,6 +68,9 @@ pub enum Synced {
 pub enum LessonNoteError {
     #[error("note {0} not found")]
     NotFound(Uuid),
+    /// The id a client chose belongs to another user's note.
+    #[error("note id {0} is already in use")]
+    IdTaken(Uuid),
     #[error("{0}")]
     Invalid(String),
     #[error(transparent)]

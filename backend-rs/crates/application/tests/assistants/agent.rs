@@ -41,6 +41,7 @@ async fn ask(world: &Arc<World>, question: Question) -> Result<AgentAnswer, Chat
 
 fn question(world: &World, content: &str) -> Question {
     Question {
+        asked_by: Some(USER),
         session_id: world.session(),
         content: content.to_owned(),
         ..Question::default()
@@ -231,4 +232,15 @@ fn both_assistants_have_the_outside_tools() {
             );
         }
     }
+}
+
+#[tokio::test]
+async fn another_learners_session_is_missing() {
+    let world = Arc::default();
+    let asked = Question {
+        asked_by: Some(Uuid::from_u128(99)),
+        ..question(&world, "hi")
+    };
+    let answer = ask(&world, asked).await;
+    assert!(matches!(answer, Err(ChatError::SessionNotFound(_))));
 }

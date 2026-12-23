@@ -1,11 +1,11 @@
-//! Messages sent to people. Delivery is best effort: adapters log failures and never return
-//! them, so no request fails because a relay is down.
+//! Messages sent to people.
 
 use async_trait::async_trait;
 
 use crate::leads::Ask;
 
-/// Tells the team about a new ask.
+/// Tells the team about a new ask. Best effort: failures are only logged, so that no ask is
+/// refused because a relay is down.
 #[async_trait]
 pub trait AskNotifier: Send + Sync {
     async fn ask_received(&self, ask: &Ask);
@@ -21,8 +21,13 @@ pub struct LicenseDelivery {
     pub expires_at: Option<String>,
 }
 
-/// Gives a buyer the license key they paid for.
+#[derive(Debug, thiserror::Error)]
+#[error("the license email could not be sent")]
+pub struct UndeliveredLicense;
+
+/// Gives a buyer the license key they paid for. The message is the key's only copy, so its loss
+/// must be noticed.
 #[async_trait]
 pub trait LicenseNotifier: Send + Sync {
-    async fn license_issued(&self, delivery: &LicenseDelivery);
+    async fn license_issued(&self, delivery: &LicenseDelivery) -> Result<(), UndeliveredLicense>;
 }
