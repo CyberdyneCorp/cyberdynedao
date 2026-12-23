@@ -460,6 +460,48 @@ describe('agentViewModel', () => {
 		expect(vm.error).toMatch(/Sign in required/);
 	});
 
+	it('forgets a stored conversation it can no longer open', async () => {
+		sessionStorage.setItem(
+			'cyberdyne.agent.v1',
+			JSON.stringify({ sessionId: 's-old', bubbles: [{ id: 'b', role: 'user', content: 'x' }] })
+		);
+		vi.spyOn(agentApi, 'getHistory').mockRejectedValue(new agentApi.AgentApiError(404, 'gone'));
+		const vm = createAgentVM();
+		await vm.bootstrap();
+		expect(vm.sessionId).toBe(null);
+		expect(vm.bubbles).toEqual([]);
+	});
+
+	it('keeps the stored conversation when history fails for another reason', async () => {
+		sessionStorage.setItem('cyberdyne.agent.v1', JSON.stringify({ sessionId: 's-1', bubbles: [] }));
+		vi.spyOn(agentApi, 'getHistory').mockRejectedValue(new agentApi.AgentApiError(503, 'down'));
+		const vm = createAgentVM();
+		await vm.bootstrap();
+		expect(vm.sessionId).toBe('s-1');
+	});
+
+	it('resends in a new session when the current one stops opening', async () => {
+		const start = vi
+			.spyOn(agentApi, 'startSession')
+			.mockResolvedValueOnce({ sessionId: 's-old', createdAt: '' })
+			.mockResolvedValueOnce({ sessionId: 's-new', createdAt: '' });
+		vi.spyOn(agentApi, 'getHistory').mockRejectedValue(new agentApi.AgentApiError(404, 'gone'));
+		const stream = vi
+			.spyOn(agentApi, 'streamMessage')
+			.mockImplementation(async (sid, _content, handlers) => {
+				if (sid === 's-old') handlers.onError('no chat session');
+				else handlers.onDelta('hello again');
+			});
+		const vm = createAgentVM();
+		vm.setInput('hi');
+		await vm.send();
+		expect(start).toHaveBeenCalledTimes(2);
+		expect(stream.mock.calls.map((call) => call[0])).toEqual(['s-old', 's-new']);
+		expect(vm.sessionId).toBe('s-new');
+		expect(vm.bubbles.map((b) => b.content)).toEqual(['hi', 'hello again']);
+		expect(vm.bubbles[1].error).toBe(null);
+	});
+
 	it('surfaces an in-band stream error event', async () => {
 		vi.spyOn(agentApi, 'startSession').mockResolvedValue({ sessionId: 's', createdAt: '' });
 		vi.spyOn(agentApi, 'streamMessage').mockImplementation(async (_s, _c, handlers) => {

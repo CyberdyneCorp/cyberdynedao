@@ -230,11 +230,12 @@ def _create_course(client: ApiClient, course: dict[str, Any]) -> None:
     # quizzes must be authored AFTER publish (publish re-issues lesson ids)
     detail = client.get(f"/api/v1/courses/{course['slug']}")
     quiz_lessons = [le for le in detail.get("lessons", []) if le["lessonType"] == "quiz"]
-    backup_quizzes = [
-        le for le in course["lessons"] if le["lessonType"] == "quiz" and le.get("quiz")
-    ]
-    for live, src in zip(quiz_lessons, backup_quizzes, strict=False):
-        client.put(f"/api/v1/admin/lessons/{live['id']}/quiz", quiz_upsert_body(src["quiz"]))
+    # Pair before skipping lessons without a quiz, or later quizzes shift onto
+    # the wrong lessons.
+    backup_quiz_lessons = [le for le in course["lessons"] if le["lessonType"] == "quiz"]
+    for live, src in zip(quiz_lessons, backup_quiz_lessons, strict=False):
+        if src.get("quiz"):
+            client.put(f"/api/v1/admin/lessons/{live['id']}/quiz", quiz_upsert_body(src["quiz"]))
 
 
 def run_restore(client: ApiClient, data: dict[str, Any], *, replace: bool) -> int:

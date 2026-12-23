@@ -58,6 +58,9 @@ class CloudflareTurnstileProvider:
     async def verify(self, token: str, remote_ip: str | None) -> None:
         if not token:
             raise CaptchaVerificationError("captcha token missing")
+        if not self._secret:
+            logger.error("CAPTCHA_PROVIDER=turnstile needs CAPTCHA_SECRET; refusing every token")
+            raise CaptchaVerificationError("captcha is not configured")
         data = {"secret": self._secret, "response": token}
         if remote_ip:
             data["remoteip"] = remote_ip

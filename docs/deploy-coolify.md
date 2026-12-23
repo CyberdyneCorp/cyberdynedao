@@ -80,7 +80,7 @@ Set these in **Application → Environment Variables**. The compose references e
 | Key | Notes |
 | --- | --- |
 | `STRIPE_SECRET_KEY` | **Is secret?** on. Without it, the Mock checkout client runs. |
-| `STRIPE_WEBHOOK_SECRET` | **Is secret?** on. Without it, the Mock verifier trusts every payload. |
+| `STRIPE_WEBHOOK_SECRET` | **Is secret?** on. Without it, every event is refused. Subscribe the endpoint to `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed` and `charge.refunded`. |
 | `STRIPE_SUCCESS_URL` / `STRIPE_CANCEL_URL` | Frontend URLs. |
 
 ### AI chat (Phase 6)

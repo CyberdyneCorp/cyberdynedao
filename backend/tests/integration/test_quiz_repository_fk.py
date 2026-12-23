@@ -38,6 +38,7 @@ from cyberdyne_backend.application.quizzes.use_cases import (
     UpsertQuiz,
     UpsertQuizCommand,
 )
+from cyberdyne_backend.domain.quizzes import QuizLessonNotFoundError
 from cyberdyne_backend.infrastructure.database.base import Base
 
 pytestmark = pytest.mark.integration
@@ -206,3 +207,22 @@ async def test_re_upsert_preserves_quiz_translations(fk_session: AsyncSession) -
     assert localized.questions[0].prompt == "O que faz o apóstrofo?"
     assert localized.questions[0].explanation == "Transpõe."
     assert localized.questions[0].options[0].text == "Transpõe a matriz"
+
+
+async def test_quiz_for_an_unknown_lesson_is_not_found(fk_session: AsyncSession) -> None:
+    command = UpsertQuizCommand(
+        passing_score=70,
+        questions=[
+            QuestionInput(
+                prompt="?",
+                explanation="",
+                options=[
+                    OptionInput(text="a", is_correct=True),
+                    OptionInput(text="b", is_correct=False),
+                ],
+            )
+        ],
+    )
+    use_case = UpsertQuiz(repo=SqlAlchemyQuizRepository(fk_session))
+    with pytest.raises(QuizLessonNotFoundError):
+        await use_case.execute(uuid.uuid4(), command)

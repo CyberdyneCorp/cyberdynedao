@@ -130,12 +130,14 @@ class SmtpLicenseEmailNotifier:
         try:
             await self._mailer.send(to=to_email, subject=subject, body=body)
         except Exception:
+            # Raised on purpose: only the key's hash is stored, so this message
+            # is its one copy. The webhook fails and Stripe delivers it again.
             logger.warning(
                 "failed to email license key | to=%s product=%r",
                 redact_email(to_email),
                 product_title,
-                exc_info=True,
             )
+            raise
 
 
 __all__ = [

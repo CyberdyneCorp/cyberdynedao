@@ -5,6 +5,7 @@ from __future__ import annotations
 from uuid import UUID
 
 from sqlalchemy import delete, func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from cyberdyne_backend.adapters.outbound.persistence.quizzes.models import (
@@ -20,6 +21,7 @@ from cyberdyne_backend.domain.quizzes import (
     QuestionOption,
     Quiz,
     QuizAttempt,
+    QuizLessonNotFoundError,
     QuizNotFoundError,
 )
 
@@ -102,7 +104,12 @@ class SqlAlchemyQuizRepository:
                     updated_at=quiz.updated_at,
                 )
             )
-            await self._session.flush()
+            try:
+                await self._session.flush()
+            except IntegrityError as exc:
+                if "foreign key" not in str(exc.orig).lower():
+                    raise
+                raise QuizLessonNotFoundError(f"no lesson with id={quiz.lesson_id}") from exc
             await self._insert_questions(quiz.id, quiz.questions)
             return
         # Update in place. We deliberately do NOT delete + re-insert the

@@ -180,6 +180,8 @@ async def create_blog_post(
         )
     except DuplicateSlugError as exc:
         raise HTTPException(status_code=409, detail=f"slug already exists: {exc}") from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     return _detail(post)
 
 

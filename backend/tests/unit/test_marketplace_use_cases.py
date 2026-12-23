@@ -261,6 +261,32 @@ def _checkout_completed_event(
     )
 
 
+def _session_event(
+    event_type: str, session_id: str, payment_status: str, *, suffix: str = ""
+) -> StripeWebhookEvent:
+    event = _checkout_completed_event(
+        event_id=f"evt_{event_type}_{session_id}{suffix}", session_id=session_id
+    )
+    event.payload["data"]["object"]["payment_status"] = payment_status
+    return StripeWebhookEvent(
+        stripe_event_id=event.stripe_event_id, type=event_type, payload=event.payload
+    )
+
+
+def _license_order(
+    session_id: str,
+) -> tuple[_FakeMarketplaceRepo, _RecordingNotifier, HandleStripeWebhook, Order]:
+    """A pending license order, and what handles its events."""
+    market, notifier = _FakeMarketplaceRepo(), _RecordingNotifier()
+    product = market.products["lic"] = _license_product()
+    order = new_order(user_id=uuid.uuid4(), product=product, stripe_checkout_session_id=session_id)
+    market.orders[order.id] = order
+    uc = HandleStripeWebhook(
+        marketplace=market, learning=_FakeLearningRepo(), email_notifier=notifier
+    )
+    return market, notifier, uc, order
+
+
 def _refund_event(*, event_id: str, payment_intent: str) -> StripeWebhookEvent:
     return StripeWebhookEvent(
         stripe_event_id=event_id,
@@ -365,6 +391,70 @@ class TestHandleStripeWebhook:
         assert order.status is OrderStatus.REFUNDED
         lic = next(iter(market.licenses.values()))
         assert lic.revoked_at is not None
+
+    async def test_partial_refund_keeps_the_license(self) -> None:
+        market, _notifier, uc, order = _license_order("cs_partial")
+        await uc.execute(
+            _checkout_completed_event(
+                event_id="evt_pay", session_id="cs_partial", payment_intent="pi_partial"
+            )
+        )
+        refund = _refund_event(event_id="evt_part", payment_intent="pi_partial")
+        refund.payload["data"]["object"]["refunded"] = False
+        await uc.execute(refund)
+        assert order.status is OrderStatus.PAID
+        assert next(iter(market.licenses.values())).revoked_at is None
+
+    async def test_second_refund_event_is_a_no_op(self) -> None:
+        # Regression: REFUNDED → REFUNDED raised, so Stripe retried for days.
+        _market, _notifier, uc, order = _license_order("cs_twice")
+        await uc.execute(
+            _checkout_completed_event(
+                event_id="evt_pay", session_id="cs_twice", payment_intent="pi_twice"
+            )
+        )
+        await uc.execute(_refund_event(event_id="evt_r1", payment_intent="pi_twice"))
+        await uc.execute(_refund_event(event_id="evt_r2", payment_intent="pi_twice"))
+        assert order.status is OrderStatus.REFUNDED
+
+    async def test_unpaid_checkout_waits_for_the_payment(self) -> None:
+        market, notifier, uc, order = _license_order("cs_delayed")
+        await uc.execute(_session_event("checkout.session.completed", "cs_delayed", "unpaid"))
+        assert order.status is OrderStatus.PENDING
+        assert market.licenses == {}
+        assert notifier.sent == []
+
+        await uc.execute(
+            _session_event("checkout.session.async_payment_succeeded", "cs_delayed", "paid")
+        )
+        assert order.status is OrderStatus.PAID
+        assert len(market.licenses) == len(notifier.sent) == 1
+
+        # Another event about the settled order issues nothing more.
+        again = _session_event("checkout.session.completed", "cs_delayed", "paid", suffix="again")
+        await uc.execute(again)
+        assert len(market.licenses) == len(notifier.sent) == 1
+
+    async def test_failed_delayed_payment_fails_the_order(self) -> None:
+        # Regression: the order was looked up by a payment intent it did not have yet.
+        market, _notifier, uc, order = _license_order("cs_failed")
+        await uc.execute(_session_event("checkout.session.completed", "cs_failed", "unpaid"))
+        await uc.execute(
+            _session_event("checkout.session.async_payment_failed", "cs_failed", "unpaid")
+        )
+        assert order.status is OrderStatus.FAILED
+        assert market.licenses == {}
+
+    async def test_failed_license_email_fails_the_webhook(self) -> None:
+        # The key exists only in that e-mail, so Stripe has to deliver the event again.
+        class _BrokenNotifier:
+            async def send_license_email(self, **_: object) -> None:
+                raise ConnectionError("smtp down")
+
+        _market, _notifier, uc, _order = _license_order("cs_mail")
+        uc.email_notifier = _BrokenNotifier()
+        with pytest.raises(ConnectionError):
+            await uc.execute(_checkout_completed_event(event_id="evt_m", session_id="cs_mail"))
 
     async def test_unknown_session_logged_and_no_op(self) -> None:
         market = _FakeMarketplaceRepo()

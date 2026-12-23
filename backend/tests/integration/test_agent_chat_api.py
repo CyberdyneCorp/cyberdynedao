@@ -132,7 +132,7 @@ async def _start_session_dep() -> AsyncIterator[StartChatSession]:
 
 async def _history_dep() -> AsyncIterator[GetChatHistory]:
     async with session_scope() as session:
-        yield GetChatHistory(repo=SqlAlchemyChatRepository(session))
+        yield GetChatHistory(repo=SqlAlchemyChatRepository(session), caller_id=_LEARNER.user_id)
 
 
 def _learner_tools(session, user_id):  # type: ignore[no-untyped-def]

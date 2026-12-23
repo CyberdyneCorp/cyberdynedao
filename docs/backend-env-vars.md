@@ -18,6 +18,7 @@ dev-only adapters** that must be replaced before a real go-live (see
 | `LOG_LEVEL` | `INFO` | DEBUG / INFO / WARNING / ERROR (upper-cased). |
 | `PORT` | `8000` | |
 | `ENFORCE_PRODUCTION_ADAPTERS` | `false` | When `true`, app startup **hard-fails** in staging/production if any dev-default mock adapter is still active. Default warns + boots. Flip on once everything below is provisioned. |
+| `FORWARDED_ALLOW_IPS` | private ranges (Compose) | Peers whose `X-Forwarded-For` uvicorn believes. It must cover the reverse proxy, or all visitors share one address and one rate limit. Never `*`: callers could then choose their address. |
 | `WEB_CONCURRENCY` | `2` (Docker) | uvicorn worker processes (uvicorn reads it as the `--workers` fallback). Default >=2 so one slow request can't head-of-line-block the launch burst (issue #259). The FastAPI lifespan runs in **each** worker — background tasks are safe at N× (see below). |
 | `SEED_ACADEMY_ON_BOOT` | `true` | Whether the container-boot seed (`seed_academy --on-boot`) reconciles the full catalogue on start. Set `false` and run the seed as a release step to take it off the blocking boot path. A manual `python -m cyberdyne_backend.cli.seed_academy` (no `--on-boot`) always seeds. |
 | `TRANSLATION_WORKER_COUNT` | `4` | Per-worker translation-worker pool size. Effective LLM concurrency is `WEB_CONCURRENCY × TRANSLATION_WORKER_COUNT`; lower it to cap upstream load. |
@@ -67,7 +68,7 @@ python -m cyberdyne_backend.cli.seed_academy   # no --on-boot → always seeds
 | Env var | Default | Notes |
 |---------|---------|-------|
 | `CAPTCHA_PROVIDER` | `mock` ⚠️ | `mock` (always-pass) \| `turnstile` (Cloudflare). |
-| `CAPTCHA_SECRET` | _(unset)_ | 🔒 required when provider is `turnstile`. |
+| `CAPTCHA_SECRET` | _(unset)_ | 🔒 required when provider is `turnstile`; without it every token is refused. |
 
 ## Certificates (learning)
 
@@ -102,7 +103,7 @@ python -m cyberdyne_backend.cli.seed_academy   # no --on-boot → always seeds
 | Env var | Default | Notes |
 |---------|---------|-------|
 | `STRIPE_SECRET_KEY` | _(unset)_ ⚠️ | 🔒 unset → `MockStripeCheckoutClient`. |
-| `STRIPE_WEBHOOK_SECRET` | _(unset)_ ⚠️ | 🔒 unset → `MockStripeWebhookVerifier` (trusts every payload). |
+| `STRIPE_WEBHOOK_SECRET` | _(unset)_ ⚠️ | 🔒 unset → every event is refused, except with `ENVIRONMENT` `local` or `ci`, where `MockStripeWebhookVerifier` trusts every payload. The Stripe endpoint must send `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed` and `charge.refunded`. |
 | `STRIPE_SUCCESS_URL` | `http://localhost:5173/marketplace?session={CHECKOUT_SESSION_ID}` | |
 | `STRIPE_CANCEL_URL` | `http://localhost:5173/marketplace?cancelled=1` | |
 

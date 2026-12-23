@@ -24,7 +24,8 @@ permissions:
 jobs:
   responsive:
     name: Responsive E2E (iOS phones & iPads)
-    runs-on: ubuntu-latest
+    # Playwright 1.60 has no WebKit build for newer Ubuntu releases.
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: frontend

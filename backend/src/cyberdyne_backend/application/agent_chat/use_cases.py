@@ -142,8 +142,9 @@ class AnswerAgentTurn:
         user_content: str,
         attachments: tuple[str, ...] = (),
     ) -> AnswerTurnResult:
-        # Raises ChatSessionNotFoundError if missing.
-        await self.repo.get_session(session_id)
+        # Raises ChatSessionNotFoundError if missing or someone else's.
+        chat = await self.repo.get_session(session_id)
+        chat.assert_accessible_by(self.user_id)
 
         attach_suffix, refs = await self._resolve_attachments(attachments)
         await self.repo.append_message(

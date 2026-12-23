@@ -92,7 +92,6 @@ from cyberdyne_backend.domain.courses import (
     DuplicateCategorySlugError,
     DuplicateCourseSlugError,
     InvalidCourseLevelError,
-    InvalidLessonContentError,
     Lesson,
     LessonNotFoundError,
     parse_level,
@@ -692,6 +691,8 @@ async def create_course(
         )
     except DuplicateCourseSlugError as exc:
         raise HTTPException(status_code=409, detail=f"slug already exists: {exc}") from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     return _detail(course)
 
 
@@ -718,6 +719,8 @@ async def update_course(
         )
     except CourseNotFoundError as exc:
         raise HTTPException(status_code=404, detail="course not found") from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     return _detail(course)
 
 
@@ -927,7 +930,7 @@ async def add_lesson(
         )
     except CourseNotFoundError as exc:
         raise HTTPException(status_code=404, detail="course not found") from exc
-    except InvalidLessonContentError as exc:
+    except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     return _lesson_response(lesson)
 
@@ -960,7 +963,7 @@ async def update_lesson(
         raise HTTPException(status_code=404, detail="course not found") from exc
     except LessonNotFoundError as exc:
         raise HTTPException(status_code=404, detail="lesson not found") from exc
-    except InvalidLessonContentError as exc:
+    except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     return _lesson_response(lesson)
 

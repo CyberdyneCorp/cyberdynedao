@@ -13,6 +13,7 @@ from cyberdyne_backend.domain.lesson_notes.entities import (
 )
 from cyberdyne_backend.domain.lesson_notes.errors import (
     InvalidLessonNoteError,
+    LessonNoteIdTakenError,
     LessonNoteNotFoundError,
 )
 from cyberdyne_backend.domain.lesson_notes.ports import LessonNoteRepository
@@ -20,6 +21,7 @@ from cyberdyne_backend.domain.lesson_notes.ports import LessonNoteRepository
 __all__ = [
     "InvalidLessonNoteError",
     "LessonNote",
+    "LessonNoteIdTakenError",
     "LessonNoteNotFoundError",
     "LessonNotePage",
     "LessonNoteRepository",

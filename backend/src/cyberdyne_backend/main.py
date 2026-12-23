@@ -1541,9 +1541,15 @@ def create_app() -> FastAPI:
         async with session_scope() as session:
             yield StartChatSession(repo=SqlAlchemyChatRepository(session))
 
-    async def _chat_history_dep() -> AsyncIterator[GetChatHistory]:
+    def _caller_id(request: Request) -> UUID | None:
+        principal = getattr(request.state, "principal", None)
+        return principal.user_id if isinstance(principal, UserPrincipal) else None
+
+    async def _chat_history_dep(request: Request) -> AsyncIterator[GetChatHistory]:
         async with session_scope() as session:
-            yield GetChatHistory(repo=SqlAlchemyChatRepository(session))
+            yield GetChatHistory(
+                repo=SqlAlchemyChatRepository(session), caller_id=_caller_id(request)
+            )
 
     async def _chat_profile(request: Request) -> UserProfile | None:
         # Best-effort profile enrichment: if the caller is a signed-in
@@ -1634,6 +1640,7 @@ def create_app() -> FastAPI:
                 dispatcher=ToolDispatcher(_chat_tools_ctx(request, session, profile)),
                 user=profile,
                 ingestor=_attachment_ingestor(session),
+                caller_id=_caller_id(request),
             )
 
     async def _stream_turn_dep(request: Request) -> AsyncIterator[StreamChatTurn]:
@@ -1648,6 +1655,7 @@ def create_app() -> FastAPI:
                 dispatcher=ToolDispatcher(_chat_tools_ctx(request, session, profile)),
                 user=profile,
                 ingestor=_attachment_ingestor(session),
+                caller_id=_caller_id(request),
             )
 
     # ── Global Agent Chat (issue #234) ───────────────────────────────
@@ -1661,9 +1669,11 @@ def create_app() -> FastAPI:
         async with session_scope() as session:
             yield StartChatSession(repo=SqlAlchemyChatRepository(session))
 
-    async def _agent_history_dep() -> AsyncIterator[GetChatHistory]:
+    async def _agent_history_dep(request: Request) -> AsyncIterator[GetChatHistory]:
         async with session_scope() as session:
-            yield GetChatHistory(repo=SqlAlchemyChatRepository(session))
+            yield GetChatHistory(
+                repo=SqlAlchemyChatRepository(session), caller_id=_caller_id(request)
+            )
 
     def _learner_tools(session: AsyncSession, user_id: UUID) -> LearnerContextDispatcher:
         course_repo = SqlAlchemyCourseRepository(session)

@@ -10,7 +10,7 @@ HMAC-SHA256 with the secret, then constant-time compared against the
 ``v1`` values. Reject if no ``v1`` matches; reject if ``t`` is too old.
 
 Mock variant always returns the parsed event without verification —
-used in tests and dev.
+used in tests and dev. The unconfigured variant refuses every event.
 """
 
 from __future__ import annotations
@@ -18,10 +18,13 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import logging
 import time
 from typing import cast
 
 from cyberdyne_backend.domain.marketplace import StripeSignatureError, StripeWebhookEvent
+
+logger = logging.getLogger("cyberdyne_backend.stripe")
 
 DEFAULT_TOLERANCE_SECONDS = 300
 
@@ -92,8 +95,8 @@ class StripeWebhookVerifier:
 class MockStripeWebhookVerifier:
     """No-op verifier — used when ``STRIPE_WEBHOOK_SECRET`` is unset.
 
-    Trusts whatever the caller sends. Local dev only; will refuse to
-    initialise in staging/production via a settings-side guard.
+    Trusts whatever the caller sends, so the container only picks it when
+    ``ENVIRONMENT`` is ``local`` or ``ci``.
     """
 
     def verify(
@@ -108,3 +111,17 @@ class MockStripeWebhookVerifier:
             type=cast(str, body.get("type", "")),
             payload=body,
         )
+
+
+class UnconfiguredStripeWebhookVerifier:
+    """Refuses every event — used where the signing secret is missing and
+    trusting unsigned payloads would let anyone mark an order as paid."""
+
+    def verify(
+        self,
+        *,
+        raw_body: bytes,
+        signature_header: str,
+    ) -> StripeWebhookEvent:
+        logger.error("STRIPE_WEBHOOK_SECRET is not set; refusing the event")
+        raise StripeSignatureError("stripe webhook is not configured")
