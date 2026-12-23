@@ -1,7 +1,7 @@
 """Unit tests for the SMTP email adapters (issue #7).
 
 The network send is injected, so these exercise message construction and
-the never-raise port contract without opening a socket.
+each notifier's failure contract without opening a socket.
 """
 
 from __future__ import annotations
@@ -120,11 +120,13 @@ class TestSmtpLicenseEmailNotifier:
         )
         assert "Expires:" not in sent[0].get_content()
 
-    async def test_never_raises_on_send_failure(self) -> None:
+    async def test_raises_on_send_failure(self) -> None:
+        # The message is the only copy of the key, so its loss must be noticed.
         notifier = SmtpLicenseEmailNotifier(_exploding_mailer())
-        await notifier.send_license_email(
-            to_email="buyer@example.com",
-            product_title="X",
-            plaintext_key="K",
-            expires_at_iso=None,
-        )  # must not raise
+        with pytest.raises(OSError):
+            await notifier.send_license_email(
+                to_email="buyer@example.com",
+                product_title="X",
+                plaintext_key="K",
+                expires_at_iso=None,
+            )

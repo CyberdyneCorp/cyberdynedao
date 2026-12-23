@@ -24,6 +24,7 @@ from cyberdyne_backend.domain.marketplace import (
     LicenseKey,
     MarketplaceRepository,
     Order,
+    OrderStatus,
     Product,
     ProductType,
     StripeCheckoutPort,
@@ -122,6 +123,11 @@ def _gen_license_plaintext() -> str:
     return "-".join(groups)
 
 
+def _event_object(payload: dict[str, object]) -> dict[str, object]:
+    data = cast(dict[str, object], payload.get("data") or {})
+    return cast(dict[str, object], data.get("object") or {})
+
+
 def _hash_license(plaintext: str) -> str:
     return sha256(plaintext.encode("utf-8")).hexdigest()
 
@@ -139,8 +145,14 @@ class HandleStripeWebhook:
       auto-enrolls the user via ``LearningRepository``.
     - ``checkout.session.completed`` on a license product → issues a
       ``LicenseKey`` and emails it.
-    - ``charge.refunded`` → marks the order refunded and revokes any
-      attached license.
+    - A full ``charge.refunded`` → marks the order refunded and revokes any
+      attached license. A partial refund changes nothing.
+
+    Delayed payment methods complete the checkout ``unpaid``. The order then
+    waits for ``checkout.session.async_payment_succeeded`` or ``…_failed``.
+
+    A failed license e-mail raises: the transaction rolls back and Stripe
+    delivers the event again, since the plaintext key exists nowhere else.
     """
 
     marketplace: MarketplaceRepository
@@ -164,29 +176,49 @@ class HandleStripeWebhook:
             )
             raise DuplicateWebhookError(event.stripe_event_id)
 
-        if event.type == "checkout.session.completed":
-            await self._handle_checkout_completed(event.payload)
-        elif event.type in ("charge.refunded", "checkout.session.async_payment_failed"):
-            await self._handle_refund_or_failure(event.payload, event.type)
+        obj = _event_object(event.payload)
+        if event.type in (
+            "checkout.session.completed",
+            "checkout.session.async_payment_succeeded",
+        ):
+            await self._handle_checkout_paid(obj, event.type)
+        elif event.type == "checkout.session.async_payment_failed":
+            await self._handle_payment_failed(obj)
+        elif event.type == "charge.refunded":
+            await self._handle_refund(obj)
         else:
             logger.info("stripe webhook %s ignored (type=%s)", event.stripe_event_id, event.type)
 
-    async def _handle_checkout_completed(self, payload: dict[str, object]) -> None:
-        data = cast(dict[str, object], payload.get("data") or {})
-        session = cast(dict[str, object], data.get("object") or {})
+    async def _pending_order(self, session: dict[str, object], event_type: str) -> Order | None:
+        """The order a checkout event is about, unless it was settled before."""
         session_id = cast(str | None, session.get("id"))
-        payment_intent_id = cast(str | None, session.get("payment_intent"))
-        if not session_id:
-            logger.warning("checkout.session.completed missing session id; payload=%r", payload)
-            return
-        order = await self.marketplace.get_order_by_session_id(session_id)
+        order = await self.marketplace.get_order_by_session_id(session_id) if session_id else None
         if order is None:
-            logger.warning("checkout.session.completed for unknown session %s", session_id)
+            logger.warning("%s for unknown session %s", event_type, session_id)
+            return None
+        if order.status is not OrderStatus.PENDING:
+            logger.info("%s for order %s, already %s", event_type, order.id, order.status.value)
+            return None
+        return order
+
+    async def _handle_checkout_paid(self, session: dict[str, object], event_type: str) -> None:
+        order = await self._pending_order(session, event_type)
+        if order is None:
             return
+        if session.get("payment_status") == "unpaid":
+            logger.info("order %s completed checkout and awaits its payment", order.id)
+            return
+        payment_intent_id = cast(str | None, session.get("payment_intent"))
         order.mark_paid(payment_intent_id=payment_intent_id or "")
         await self.marketplace.save_order(order)
         product = await self.marketplace.get_product(order.product_slug)
         await self._fulfill(order=order, product=product, session=session)
+
+    async def _handle_payment_failed(self, session: dict[str, object]) -> None:
+        order = await self._pending_order(session, "checkout.session.async_payment_failed")
+        if order is not None:
+            order.mark_failed()
+            await self.marketplace.save_order(order)
 
     async def _fulfill(
         self,
@@ -242,26 +274,24 @@ class HandleStripeWebhook:
                     order.id,
                 )
 
-    async def _handle_refund_or_failure(self, payload: dict[str, object], event_type: str) -> None:
-        data = cast(dict[str, object], payload.get("data") or {})
-        obj = cast(dict[str, object], data.get("object") or {})
-        payment_intent_id = cast(str | None, obj.get("payment_intent") or obj.get("id"))
+    async def _handle_refund(self, charge: dict[str, object]) -> None:
+        payment_intent_id = cast(str | None, charge.get("payment_intent"))
         if not payment_intent_id:
             return
-        # Best-effort lookup: orders keyed by session_id; refunds give us
-        # the payment_intent. We need a small detour through orders to find
-        # the right one — the repository helper handles that lookup.
         order = await self.marketplace.get_order_by_payment_intent(payment_intent_id)
         if order is None:
-            logger.warning("%s for unknown payment_intent %s", event_type, payment_intent_id)
+            logger.warning("charge.refunded for unknown payment_intent %s", payment_intent_id)
             return
-        if event_type == "charge.refunded":
-            order.mark_refunded()
-            # Revoke any license attached to the same order.
-            for lic in await self.marketplace.list_licenses_for_user(order.user_id):
-                if lic.order_id == order.id and lic.revoked_at is None:
-                    lic.revoke()
-                    await self.marketplace.save_license(lic)
-        else:
-            order.mark_failed()
+        # Stripe sets `refunded` only once the whole charge has been returned.
+        if charge.get("refunded") is False:
+            logger.info("order %s was partially refunded; it stays paid", order.id)
+            return
+        if order.status is not OrderStatus.PAID:
+            logger.info("charge.refunded for order %s, already %s", order.id, order.status.value)
+            return
+        order.mark_refunded()
+        for lic in await self.marketplace.list_licenses_for_user(order.user_id):
+            if lic.order_id == order.id and lic.revoked_at is None:
+                lic.revoke()
+                await self.marketplace.save_license(lic)
         await self.marketplace.save_order(order)
