@@ -1,0 +1,84 @@
+[workspace]
+resolver = "3"
+members = ["crates/domain", "crates/application", "crates/adapters", "crates/http", "crates/server", "crates/testkit"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[workspace.dependencies]
+cyberdyne-domain = { path = "crates/domain" }
+cyberdyne-application = { path = "crates/application" }
+cyberdyne-adapters = { path = "crates/adapters" }
+cyberdyne-http = { path = "crates/http" }
+cyberdyne-testkit = { path = "crates/testkit" }
+anyhow = "1"
+async-trait = "0.1"
+caseless = "0.2"
+axum = { version = "0.8", features = ["multipart"] }
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive", "env"] }
+dotenvy = "0.15"
+futures-core = "0.3"
+futures-util = "0.3"
+async-stream = "0.3"
+hex = "0.4"
+hmac = "0.12"
+ed25519-dalek = "2"
+indexmap = { version = "2", features = ["serde"] }
+pdf-writer = "0.14"
+quick-xml = { version = "0.41", features = ["escape-html"] }
+calamine = { version = "0.36", features = ["chrono"] }
+lopdf = { version = "0.44", default-features = false }
+zip = { version = "8.6", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+regex = "1"
+rand = "0.8"
+rust_decimal = { version = "1", default-features = false, features = ["std", "macros"] }
+sha1 = "0.10"
+speedate = "0.17"
+strum = { version = "0.27", features = ["derive"] }
+subtle = "2"
+base64 = "0.22"
+jsonwebtoken = { version = "10", default-features = false, features = ["rust_crypto", "use_pem"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "stream", "form", "query", "multipart"] }
+lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "hostname", "tokio1-rustls", "aws-lc-rs", "rustls-native-certs"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls-ring-native-roots", "postgres", "chrono", "uuid", "json", "migrate", "macros"] }
+thiserror = "2"
+toml = "0.9"
+tikv-jemallocator = "0.6"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal", "time", "sync", "fs"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["catch-panic", "fs"] }
+sentry = { version = "0.49", default-features = false, features = ["backtrace", "contexts", "panic", "reqwest", "rustls", "tracing", "logs", "tower-http", "tower-axum-matched-path"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+uuid = { version = "1", features = ["v4", "v5", "serde"] }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+cognitive_complexity = "warn"
+unwrap_used = "warn"
+dbg_macro = "warn"
+
+[profile.dev]
+debug = "line-tables-only"
+
+# Tests generate RSA keys; unoptimized, that arithmetic dominates the suite.
+[profile.dev.package.rsa]
+opt-level = 3
+
+[profile.dev.package.num-bigint-dig]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = "debuginfo"

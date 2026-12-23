@@ -1,0 +1,25 @@
+{
+  "author, browse and delete": [
+    {"post": "/api/v1/admin/concepts", "as": "editor", "json": {"slug": "ohms-law", "title": " Ohm's Law ", "domain": "Electronics", "summary": "V = I·R", "formula": " V=IR ", "related_courses": ["dsp-basics"], "relatedLessons": ["550E8400E29B41D4A716446655440000"]}},
+    {"post": "/api/v1/admin/concepts", "as": "editor", "json": {"slug": "fourier", "title": "Fourier", "domain": "Math", "summary": "Sums of sines", "formula": ""}},
+    {"post": "/api/v1/admin/concepts", "as": "editor", "json": {"slug": "fourier", "title": "Again", "domain": "Math", "summary": "s"}},
+    {"post": "/api/v1/admin/concepts", "as": "editor", "json": {"slug": "It's Bad", "title": "t", "domain": "d", "summary": "s"}},
+    {"post": "/api/v1/admin/concepts", "as": "editor", "json": {"slug": "x", "title": "  ", "domain": "d", "summary": "s"}},
+    {"post": "/api/v1/admin/concepts", "as": "editor", "json": {"title": 5, "extra": 1}},
+    {"post": "/api/v1/admin/concepts", "as": "user", "json": {}},
+    {"post": "/api/v1/admin/concepts", "json": {}},
+    {"get": "/api/v1/concepts/ohms-law"},
+    {"get": "/api/v1/concepts/it's-missing"},
+    {"get": "/api/v1/concepts?limit=1", "save": {"cursor": "/nextCursor"}},
+    {"get": "/api/v1/concepts?limit=1&cursor={cursor}"},
+    {"get": "/api/v1/concepts?cursor=@@@"},
+    {"get": "/api/v1/concepts?q=SINES&domain=Math"},
+    {"get": "/api/v1/concepts?limit=0"},
+    {"get": "/api/v1/concepts?limit=abc&q="},
+    {"put": "/api/v1/admin/concepts/ohms-law", "as": "editor", "json": {"slug": "ignored", "title": "Ohm", "domain": "EE", "summary": "s"}},
+    {"get": "/api/v1/concepts/ohms-law"},
+    {"put": "/api/v1/admin/concepts/ghost", "as": "editor", "json": {"slug": "ghost", "title": "t", "domain": "d", "summary": "s"}},
+    {"delete": "/api/v1/admin/concepts/ohms-law", "as": "editor"},
+    {"delete": "/api/v1/admin/concepts/ohms-law", "as": "editor"}
+  ]
+}

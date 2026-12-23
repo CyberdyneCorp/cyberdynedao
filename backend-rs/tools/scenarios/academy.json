@@ -1,0 +1,20 @@
+{
+  "a failed translation job is shown and restarted": [
+    {"sql": "INSERT INTO translation_jobs (id, course_slug, language, status, attempts, error, created_at, updated_at) VALUES (gen_random_uuid(), 'react-basics', 'fr', 'failed', 5, '1 field(s) failed to translate: lesson \"é\" (x): …', '2026-01-02T03:04:05Z', '2026-01-02T03:04:05.120000Z'), (gen_random_uuid(), 'react-basics', 'es', 'done', 0, NULL, now(), now()), (gen_random_uuid(), 'react-basics', 'pt-BR', 'running', 1, 'boom', now(), now())"},
+    {"get": "/api/v1/admin/courses/react-basics/translations", "as": "editor"},
+    {"get": "/api/v1/admin/courses/react-basics/translations", "as": "admin"},
+    {"post": "/api/v1/admin/courses/react-basics/translations/fr", "as": "editor"},
+    {"post": "/api/v1/admin/courses/react-basics/translations/pt-BR", "as": "admin"},
+    {"post": "/api/v1/admin/courses/react-basics/translations/es", "as": "service"},
+    {"get": "/api/v1/admin/courses/react-basics/translations", "as": "editor"},
+    {"sql": "SELECT course_slug, language, status, attempts, error, created_at = '2026-01-02T03:04:05Z' AS keeps_its_place, updated_at > now() - interval '1 minute' AS touched FROM translation_jobs WHERE course_slug = 'react-basics' ORDER BY language"}
+  ],
+  "a language is available once every lesson and question has it": [
+    {"sql": "INSERT INTO course_translations (id, course_id, language, title, description, source_hash) SELECT gen_random_uuid(), id, l, 'T', '', 'h' FROM courses, unnest(ARRAY['es', 'fr', 'pt-BR']) l WHERE slug = 'matlab-basics'"},
+    {"get": "/api/v1/admin/courses/matlab-basics/translations", "as": "editor"},
+    {"sql": "INSERT INTO lesson_translations (id, lesson_id, language, title, text_body, source_hash) SELECT gen_random_uuid(), l.id, t, 'L', '', 'h' FROM lessons l JOIN courses c ON c.id = l.course_id, unnest(ARRAY['es', 'fr']) t WHERE c.slug = 'matlab-basics'"},
+    {"get": "/api/v1/admin/courses/matlab-basics/translations", "as": "editor"},
+    {"sql": "INSERT INTO quiz_question_translations (id, question_id, language, prompt, explanation, source_hash) SELECT gen_random_uuid(), q.id, 'es', 'Q', '', 'h' FROM quiz_questions q JOIN quizzes z ON z.id = q.quiz_id JOIN lessons l ON l.id = z.lesson_id JOIN courses c ON c.id = l.course_id WHERE c.slug = 'matlab-basics'"},
+    {"get": "/api/v1/admin/courses/matlab-basics/translations", "as": "editor"}
+  ]
+}

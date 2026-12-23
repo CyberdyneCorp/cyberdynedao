@@ -1,0 +1,78 @@
+{
+ "version": 1,
+ "createdAt": "2026-01-02T03:04:05.123456-03:00",
+ "courses": [
+  {
+   "slug": "demo-course",
+   "title": "Demo Course",
+   "description": "A demo.",
+   "level": "Intermediate",
+   "status": "published",
+   "mandatory": false,
+   "sortOrder": 3,
+   "lessons": [
+    {
+     "title": "Intro",
+     "lessonType": "text",
+     "textBody": "# Hello\n\n$$x=1$$\n\t\"é😀\" \\ \u0001 /",
+     "contentUrl": null,
+     "duration": "5 min",
+     "sortOrder": 0
+    },
+    {
+     "title": "Watch",
+     "lessonType": "video",
+     "textBody": null,
+     "contentUrl": "https://youtu.be/abc",
+     "duration": null,
+     "sortOrder": 1
+    },
+    {
+     "title": "Unwritten",
+     "lessonType": "quiz",
+     "textBody": null,
+     "contentUrl": null,
+     "duration": null,
+     "sortOrder": 2
+    },
+    {
+     "title": "Check",
+     "lessonType": "quiz",
+     "textBody": null,
+     "contentUrl": null,
+     "duration": null,
+     "sortOrder": 3,
+     "quiz": {
+      "passingScore": 80,
+      "questions": [
+       {
+        "prompt": "2 + 2 = ?",
+        "explanation": "basic",
+        "options": [
+         {
+          "text": "4",
+          "isCorrect": true
+         },
+         {
+          "text": "5",
+          "isCorrect": false
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "draft",
+   "title": "Draft",
+   "description": "",
+   "level": "Beginner",
+   "status": "draft",
+   "mandatory": false,
+   "sortOrder": 0,
+   "lessons": []
+  }
+ ]
+}

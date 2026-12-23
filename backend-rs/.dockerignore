@@ -1,0 +1,10 @@
+target
+tools
+Dockerfile
+.dockerignore
+.gitignore
+Justfile
+*.md
+!content/**/*.md
+.env
+.env.local
