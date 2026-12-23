@@ -68,6 +68,7 @@ from cyberdyne_backend.adapters.outbound.stripe.checkout_client import (
 from cyberdyne_backend.adapters.outbound.stripe.webhook_verifier import (
     MockStripeWebhookVerifier,
     StripeWebhookVerifier,
+    UnconfiguredStripeWebhookVerifier,
 )
 from cyberdyne_backend.adapters.outbound.websearch.serpapi_client import SerpApiClient
 from cyberdyne_backend.adapters.outbound.youtube.client import YouTubeContentClient
@@ -227,10 +228,11 @@ class Container:
     def captcha_port(self) -> CaptchaPort:
         if self._captcha_port is not None:
             return self._captcha_port
-        provider = self._settings.captcha_provider
-        if provider == "turnstile" and self._settings.captcha_secret is not None:
+        if self._settings.captcha_provider == "turnstile":
+            # Without a secret it refuses every token rather than pass them all.
+            secret = self._settings.captcha_secret
             self._captcha_port = CloudflareTurnstileProvider(
-                secret=self._settings.captcha_secret.get_secret_value(),
+                secret=secret.get_secret_value() if secret is not None else "",
                 http_client=self.http_client,
                 timeout_s=self._settings.cyberdyne_auth_request_timeout_s,
             )
@@ -368,12 +370,14 @@ class Container:
         if self._stripe_webhook_verifier is not None:
             return self._stripe_webhook_verifier
         secret = self._settings.stripe_webhook_secret
-        if secret is not None:
+        if secret is not None and secret.get_secret_value():
             self._stripe_webhook_verifier = StripeWebhookVerifier(
                 signing_secret=secret.get_secret_value()
             )
-        else:
+        elif secret is None and self._settings.environment in ("local", "ci"):
             self._stripe_webhook_verifier = MockStripeWebhookVerifier()
+        else:
+            self._stripe_webhook_verifier = UnconfiguredStripeWebhookVerifier()
         return self._stripe_webhook_verifier
 
     @property

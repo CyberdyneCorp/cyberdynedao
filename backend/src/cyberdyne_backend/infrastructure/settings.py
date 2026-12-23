@@ -326,9 +326,7 @@ class Settings(BaseSettings):
         if self.stripe_secret_key is None:
             problems.append("STRIPE_SECRET_KEY is unset (MockStripeCheckoutClient)")
         if self.stripe_webhook_secret is None:
-            problems.append(
-                "STRIPE_WEBHOOK_SECRET is unset (MockStripeWebhookVerifier trusts every payload)"
-            )
+            problems.append("STRIPE_WEBHOOK_SECRET is unset (every Stripe event is refused)")
         if self.openai_api_key is None:
             problems.append("OPENAI_API_KEY is unset (StaticChatClient offline mode)")
         return problems
