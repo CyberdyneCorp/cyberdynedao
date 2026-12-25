@@ -39,6 +39,7 @@ from cyberdyne_backend.application.ai_chat import (
     StreamChatTurn,
 )
 from cyberdyne_backend.domain.ai_chat import (
+    CHAT_UNAVAILABLE,
     ChatMessage,
     ChatProviderError,
     ChatSessionNotFoundError,
@@ -149,7 +150,8 @@ async def send_message(
     except ChatSessionNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ChatProviderError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
+        logger.exception("the model failed in session %s", session_id)
+        raise HTTPException(status_code=502, detail=CHAT_UNAVAILABLE) from exc
     return _message_response(message)
 
 
@@ -245,8 +247,9 @@ async def stream_message(
                     yield _sse({"type": "error", "detail": ev.text})
         except ChatSessionNotFoundError as exc:
             yield _sse({"type": "error", "detail": str(exc)})
-        except ChatProviderError as exc:
-            yield _sse({"type": "error", "detail": str(exc)})
+        except ChatProviderError:
+            logger.exception("the model failed in session %s", session_id)
+            yield _sse({"type": "error", "detail": CHAT_UNAVAILABLE})
         except Exception:  # never break the SSE contract mid-stream
             logger.exception("stream turn failed for session %s", session_id)
             yield _sse({"type": "error", "detail": "internal error"})

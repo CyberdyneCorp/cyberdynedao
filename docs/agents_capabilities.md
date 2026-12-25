@@ -7,7 +7,7 @@ the same application services the REST API uses.
 
 - **Source of truth:** `backend-rs/crates/application/src/ai_chat/tools/`.
 - **System prompt / behavior:** `backend-rs/crates/application/src/ai_chat/`.
-- **Model:** `gpt-4o-mini` (configurable via `OPENAI_MODEL`).
+- **Model:** `gpt-6.1-terra` (configurable via `OPENAI_MODEL`).
 - **Turn shape:** one POST runs the full tool loop (max 4 tool rounds).
   Two transports: `POST .../messages` returns the final assistant message
   as JSON; `POST .../messages/stream` is an SSE twin that relays answer

@@ -17,8 +17,12 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from cyberdyne_backend.adapters.inbound.api.ai_chat.router import get_stream_turn_uc
+from cyberdyne_backend.adapters.inbound.api.ai_chat.router import (
+    get_run_turn_uc,
+    get_stream_turn_uc,
+)
 from cyberdyne_backend.application.ai_chat.use_cases import StreamEvent
+from cyberdyne_backend.domain.ai_chat import CHAT_UNAVAILABLE, ChatProviderError
 from cyberdyne_backend.domain.ai_chat.entities import ChatMessage, ChatRole
 
 pytestmark = pytest.mark.integration
@@ -100,3 +104,27 @@ def test_stream_error_is_delivered_in_band_with_200(app: FastAPI) -> None:
     assert resp.status_code == 200
     chunks = _data_chunks(resp.text)
     assert chunks == [{"type": "error", "detail": "provider down"}]
+
+
+class _FailingUC:
+    async def execute(self, **_kwargs) -> AsyncIterator[StreamEvent]:
+        raise ChatProviderError("openai error 404: model_not_found")
+        yield  # makes this a generator
+
+
+class _FailingTurn:
+    async def execute(self, **_kwargs) -> ChatMessage:
+        raise ChatProviderError("openai error 404: model_not_found")
+
+
+def test_the_providers_own_error_is_not_shown(app: FastAPI) -> None:
+    # Visitors read OpenAI's raw JSON when the configured model was retired.
+    app.dependency_overrides[get_stream_turn_uc] = _FailingUC
+    app.dependency_overrides[get_run_turn_uc] = _FailingTurn
+    client = TestClient(app)
+    path = f"/api/v1/chat/sessions/{_SESSION}/messages"
+    streamed = client.post(f"{path}/stream", json={"content": "hi"})
+    assert _data_chunks(streamed.text) == [{"type": "error", "detail": CHAT_UNAVAILABLE}]
+    whole = client.post(path, json={"content": "hi"})
+    assert whole.status_code == 502
+    assert whole.json() == {"detail": CHAT_UNAVAILABLE}

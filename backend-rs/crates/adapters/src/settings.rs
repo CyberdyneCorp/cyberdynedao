@@ -328,9 +328,9 @@ impl Settings {
 
             openai_api_key: env.secret("OPENAI_API_KEY"),
             openai_base_url: env.text("OPENAI_BASE_URL", "https://api.openai.com/v1"),
-            openai_model: env.text("OPENAI_MODEL", "gpt-4o-mini"),
-            openai_reasoning_effort: env.text("OPENAI_REASONING_EFFORT", "minimal"),
-            openai_vision_model: env.text("OPENAI_VISION_MODEL", "gpt-4o-mini"),
+            openai_model: env.text("OPENAI_MODEL", "gpt-6.1-terra"),
+            openai_reasoning_effort: env.text("OPENAI_REASONING_EFFORT", "low"),
+            openai_vision_model: env.text("OPENAI_VISION_MODEL", "gpt-6.1-terra"),
             openai_embedding_model: env.text("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small"),
             cyberrag_mcp_url: env.optional("CYBERRAG_MCP_URL"),
 

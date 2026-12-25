@@ -87,7 +87,9 @@ Set these in **Application → Environment Variables**. The compose references e
 | Key | Notes |
 | --- | --- |
 | `OPENAI_API_KEY` | **Is secret?** on. Without it, every chat call returns the offline-mode reply. |
-| `OPENAI_MODEL` | Default `gpt-4o-mini`. |
+| `OPENAI_MODEL` | Default `gpt-6.1-terra`. |
+| `OPENAI_VISION_MODEL` | Default `gpt-6.1-terra`. |
+| `OPENAI_REASONING_EFFORT` | Default `low`. |
 | `CYBERRAG_MCP_URL` | Optional. CyberRAG MCP endpoint; stub runs when unset. |
 
 ### Error monitoring — Sentry (backend)

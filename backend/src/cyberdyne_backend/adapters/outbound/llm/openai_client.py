@@ -1,4 +1,4 @@
-"""OpenAI Chat Completions adapter — ``httpx``-only (no ``openai`` dep).
+"""OpenAI Responses API adapter — ``httpx``-only (no ``openai`` dep).
 
 Translates Cyberdyne ``ChatMessage``s into OpenAI's wire format and
 back. Two call paths share the same translation:
@@ -6,10 +6,9 @@ back. Two call paths share the same translation:
   - ``complete`` — a single non-streaming POST returning the full
     ``LLMResponse`` (used by the JSON ``send_message`` endpoint and the
     notebook AI use cases).
-  - ``stream`` — a streamed POST (``stream=True``) whose SSE chunks are
-    folded by ``_StreamAccumulator`` into per-token ``content_delta``
-    events plus a final chunk carrying the complete ``LLMResponse``
-    (content + reassembled tool calls + usage). Drives the SSE
+  - ``stream`` — a streamed POST (``stream=True``) yielding a
+    ``content_delta`` per text event, then a final chunk with the whole
+    ``LLMResponse``, which the last event carries. Drives the SSE
     ``messages/stream`` endpoint.
 """
 
@@ -18,7 +17,7 @@ from __future__ import annotations
 import json
 import logging
 from collections.abc import AsyncIterator
-from typing import cast
+from typing import Any
 
 import httpx
 
@@ -35,21 +34,15 @@ from cyberdyne_backend.domain.ai_chat.ports import ToolSchema
 logger = logging.getLogger("cyberdyne_backend.openai")
 
 _DEFAULT_BASE_URL = "https://api.openai.com/v1"
+_DELTAS = ("response.output_text.delta", "response.refusal.delta")
+_ENDINGS = ("response.completed", "response.incomplete", "response.failed")
 
 
 def supports_reasoning_effort(model: str) -> bool:
-    """Whether ``model`` accepts the ``reasoning_effort`` request field.
-
-    The gpt-5 reasoning family and the o-series accept it; gpt-4o (and
-    the non-reasoning ``gpt-5-chat`` variant) reject it with a 400. This
-    keeps a model switch self-adjusting: the field is sent only when the
-    configured model understands it, so flipping ``OPENAI_MODEL`` between
-    gpt-4o-mini and gpt-5-mini needs no other change.
-    """
+    """Whether ``model`` accepts a reasoning effort; the others reject a
+    request that has it with a 400."""
     name = model.lower()
-    if name.startswith("gpt-5") and "chat" not in name:
-        return True
-    return name.startswith(("o1", "o3", "o4"))
+    return not name.startswith(("gpt-3", "gpt-4")) and "chat" not in name
 
 
 class OpenAIChatClient:
@@ -58,7 +51,7 @@ class OpenAIChatClient:
         *,
         api_key: str,
         http_client: httpx.AsyncClient,
-        model: str = "gpt-4o-mini",
+        model: str = "gpt-6.1-terra",
         reasoning_effort: str | None = None,
         base_url: str = _DEFAULT_BASE_URL,
         timeout_s: float = 30.0,
@@ -68,20 +61,19 @@ class OpenAIChatClient:
         self._api_key = api_key
         self._http = http_client
         self._model = model
-        # Sent only for reasoning models (gpt-5/o-series). On those, the
-        # default effort makes the model spend hidden reasoning tokens
-        # (billed as output) even on trivial calls — a ~10x cost inflation
-        # on our short translation calls — so callers pass "minimal" to
-        # suppress it. Omitted entirely for gpt-4o, which rejects the field.
-        self._reasoning_effort = (
-            reasoning_effort if reasoning_effort and supports_reasoning_effort(model) else None
-        )
+        self._reasoning_effort = reasoning_effort
         self._base_url = base_url.rstrip("/")
         self._timeout_s = timeout_s
 
-    def _apply_reasoning_effort(self, body: dict[str, object]) -> None:
-        if self._reasoning_effort is not None:
-            body["reasoning_effort"] = self._reasoning_effort
+    def _body(
+        self, messages: list[ChatMessage], tools: list[ToolSchema], system_prompt: str
+    ) -> dict[str, object]:
+        items = [item for message in messages for item in _message_to_openai(message)]
+        body = request_body(self._model, self._reasoning_effort, items)
+        body["instructions"] = system_prompt
+        if tools:
+            body["tools"] = [_tool_to_openai(t) for t in tools]
+        return body
 
     async def complete(
         self,
@@ -90,16 +82,7 @@ class OpenAIChatClient:
         tools: list[ToolSchema],
         system_prompt: str,
     ) -> LLMResponse:
-        wire_messages: list[dict[str, object]] = [{"role": "system", "content": system_prompt}]
-        for m in messages:
-            wire_messages.append(_message_to_openai(m))
-        body: dict[str, object] = {
-            "model": self._model,
-            "messages": wire_messages,
-        }
-        self._apply_reasoning_effort(body)
-        if tools:
-            body["tools"] = [_tool_to_openai(t) for t in tools]
+        body = self._body(messages, tools, system_prompt)
         # Transient transport hiccups (a dropped keep-alive on the shared
         # httpx pool, a brief network blip) surface as httpx.HTTPError
         # with an often-empty message. One quick retry turns those from a
@@ -108,7 +91,7 @@ class OpenAIChatClient:
         for attempt in range(2):
             try:
                 response = await self._http.post(
-                    f"{self._base_url}/chat/completions",
+                    f"{self._base_url}/responses",
                     json=body,
                     headers={
                         "Authorization": f"Bearer {self._api_key}",
@@ -124,7 +107,7 @@ class OpenAIChatClient:
                 raise ChatProviderError(
                     f"openai error {response.status_code}: {response.text[:500]}"
                 )
-            return _parse_openai_response(response.json(), default_model=self._model)
+            return parse_response("openai", response.json(), default_model=self._model)
         raise ChatProviderError(f"openai transport error: {last_exc!r}")
 
     async def stream(
@@ -134,25 +117,11 @@ class OpenAIChatClient:
         tools: list[ToolSchema],
         system_prompt: str,
     ) -> AsyncIterator[LLMStreamChunk]:
-        wire_messages: list[dict[str, object]] = [{"role": "system", "content": system_prompt}]
-        for m in messages:
-            wire_messages.append(_message_to_openai(m))
-        body: dict[str, object] = {
-            "model": self._model,
-            "messages": wire_messages,
-            "stream": True,
-            # Usage is omitted from streamed responses unless we ask for it.
-            "stream_options": {"include_usage": True},
-        }
-        self._apply_reasoning_effort(body)
-        if tools:
-            body["tools"] = [_tool_to_openai(t) for t in tools]
-
-        acc = _StreamAccumulator(default_model=self._model)
+        body = {**self._body(messages, tools, system_prompt), "stream": True}
         try:
             async with self._http.stream(
                 "POST",
-                f"{self._base_url}/chat/completions",
+                f"{self._base_url}/responses",
                 json=body,
                 headers={
                     "Authorization": f"Bearer {self._api_key}",
@@ -164,153 +133,112 @@ class OpenAIChatClient:
                     text = (await response.aread()).decode("utf-8", "replace")
                     raise ChatProviderError(f"openai error {response.status_code}: {text[:500]}")
                 async for line in response.aiter_lines():
-                    if not line.startswith("data:"):
+                    chunk = _read_line(line, default_model=self._model)
+                    if chunk is None:
                         continue
-                    data = line[len("data:") :].strip()
-                    if not data or data == "[DONE]":
-                        continue
-                    delta = acc.feed(json.loads(data))
-                    if delta:
-                        yield LLMStreamChunk(content_delta=delta)
+                    yield chunk
+                    if chunk.response is not None:
+                        return
         except httpx.HTTPError as exc:
             raise ChatProviderError(f"openai transport error: {exc!r}") from exc
-        yield LLMStreamChunk(response=acc.finish())
+        raise ChatProviderError("openai cut the answer short")
 
 
-class _StreamAccumulator:
-    """Folds OpenAI streaming chunks into a final LLMResponse. Content arrives
-    as deltas; tool calls arrive fragmented and keyed by ``index`` (the first
-    fragment carries id + name, later ones append argument text)."""
-
-    def __init__(self, *, default_model: str) -> None:
-        self._content: list[str] = []
-        self._tool_calls: dict[int, dict[str, str]] = {}
-        self._model = default_model
-        self._finish_reason = ""
-        self._tokens_in = 0
-        self._tokens_out = 0
-
-    def feed(self, chunk: dict[str, object]) -> str:
-        model = chunk.get("model")
-        if isinstance(model, str) and model:
-            self._model = model
-        usage = chunk.get("usage")
-        if isinstance(usage, dict):
-            self._tokens_in = cast(int, usage.get("prompt_tokens", self._tokens_in))
-            self._tokens_out = cast(int, usage.get("completion_tokens", self._tokens_out))
-        choices = chunk.get("choices")
-        if not isinstance(choices, list) or not choices:
-            return ""
-        choice = cast(dict[str, object], choices[0])
-        finish = choice.get("finish_reason")
-        if isinstance(finish, str) and finish:
-            self._finish_reason = finish
-        delta = cast(dict[str, object], choice.get("delta") or {})
-        for raw in cast(list[dict[str, object]], delta.get("tool_calls") or []):
-            self._feed_tool_call(raw)
-        content = delta.get("content")
-        if isinstance(content, str) and content:
-            self._content.append(content)
-            return content
-        return ""
-
-    def _feed_tool_call(self, raw: dict[str, object]) -> None:
-        index = cast(int, raw.get("index", 0))
-        slot = self._tool_calls.setdefault(index, {"id": "", "name": "", "arguments": ""})
-        if raw.get("id"):
-            slot["id"] = cast(str, raw["id"])
-        fn = cast(dict[str, object], raw.get("function") or {})
-        if fn.get("name"):
-            slot["name"] = cast(str, fn["name"])
-        if fn.get("arguments"):
-            slot["arguments"] += cast(str, fn["arguments"])
-
-    def finish(self) -> LLMResponse:
-        tool_calls = tuple(
-            ToolCall(
-                id=slot["id"],
-                name=slot["name"],
-                arguments_json=slot["arguments"] or "{}",
-            )
-            for _, slot in sorted(self._tool_calls.items())
-        )
-        return LLMResponse(
-            content="".join(self._content),
-            tool_calls=tool_calls,
-            tokens_in=self._tokens_in,
-            tokens_out=self._tokens_out,
-            model=self._model,
-            finish_reason=self._finish_reason,
-        )
+def request_body(
+    model: str, reasoning_effort: str | None, items: list[dict[str, object]]
+) -> dict[str, object]:
+    """Nothing is kept at the provider, so every request has the whole conversation."""
+    body: dict[str, object] = {"model": model, "input": items, "store": False}
+    if reasoning_effort and supports_reasoning_effort(model):
+        body["reasoning"] = {"effort": reasoning_effort}
+    return body
 
 
-def _message_to_openai(m: ChatMessage) -> dict[str, object]:
-    if m.role is ChatRole.USER:
-        return {"role": "user", "content": m.content}
-    if m.role is ChatRole.ASSISTANT:
-        payload: dict[str, object] = {"role": "assistant", "content": m.content}
-        if m.tool_calls:
-            payload["tool_calls"] = [
-                {
-                    "id": tc.id,
-                    "type": "function",
-                    "function": {"name": tc.name, "arguments": tc.arguments_json},
-                }
-                for tc in m.tool_calls
-            ]
-        return payload
+def _read_line(line: str, *, default_model: str) -> LLMStreamChunk | None:
+    """Reads one line of a stream; most events only repeat what others tell."""
+    data = line.removeprefix("data:").strip() if line.startswith("data:") else ""
+    if not data or data == "[DONE]":
+        return None
+    event = json.loads(data)
+    kind = event.get("type")
+    if kind in _DELTAS:
+        delta = event.get("delta")
+        return LLMStreamChunk(content_delta=delta) if delta else None
+    if kind in _ENDINGS:
+        answer = parse_response("openai", event["response"], default_model=default_model)
+        return LLMStreamChunk(response=answer)
+    if kind == "error":
+        raise _broken_off("openai", event.get("error") or event)
+    return None
+
+
+def _message_to_openai(m: ChatMessage) -> list[dict[str, object]]:
+    """An answer of this turn goes back as it came: the model needs its own reasoning to go
+    on after a tool. Older ones are told by their text and calls."""
     if m.role is ChatRole.TOOL:
-        return {
-            "role": "tool",
-            "tool_call_id": m.tool_call_id or "",
-            "content": m.content,
+        call_id = m.tool_call_id or ""
+        return [{"type": "function_call_output", "call_id": call_id, "output": m.content}]
+    if m.provider_output:
+        return list(m.provider_output)
+    items: list[dict[str, object]] = []
+    if m.content or not m.tool_calls:
+        items.append({"role": m.role.value, "content": m.content})
+    items += [
+        {
+            "type": "function_call",
+            "call_id": call.id,
+            "name": call.name,
+            "arguments": call.arguments_json,
         }
-    # SYSTEM messages from the transcript get suppressed — we send our
-    # own system prompt up front instead.
-    return {"role": "system", "content": m.content}
+        for call in m.tool_calls
+    ]
+    return items
 
 
 def _tool_to_openai(t: ToolSchema) -> dict[str, object]:
+    """Strict tools have no optional arguments: the model would fill them with empty texts."""
     return {
         "type": "function",
-        "function": {
-            "name": t.name,
-            "description": t.description,
-            "parameters": t.parameters,
-        },
+        "name": t.name,
+        "description": t.description,
+        "parameters": t.parameters,
+        "strict": False,
     }
 
 
-def _parse_openai_response(payload: object, *, default_model: str) -> LLMResponse:
-    body = cast(dict[str, object], payload)
-    choices = cast(list[dict[str, object]], body.get("choices") or [])
-    if not choices:
-        return LLMResponse(content="", model=default_model, finish_reason="empty")
-    choice = choices[0]
-    message = cast(dict[str, object], choice.get("message") or {})
-    content = cast(str | None, message.get("content")) or ""
-    raw_tool_calls = cast(list[dict[str, object]] | None, message.get("tool_calls"))
-    tool_calls: tuple[ToolCall, ...] = ()
-    if raw_tool_calls:
-        parsed: list[ToolCall] = []
-        for tc in raw_tool_calls:
-            fn = cast(dict[str, object], tc.get("function") or {})
-            parsed.append(
-                ToolCall(
-                    id=cast(str, tc.get("id", "")),
-                    name=cast(str, fn.get("name", "")),
-                    arguments_json=cast(str, fn.get("arguments", "{}")),
-                )
-            )
-        tool_calls = tuple(parsed)
-    usage = cast(dict[str, object], body.get("usage") or {})
+def _broken_off(service: str, error: dict[str, Any] | None) -> ChatProviderError:
+    """The provider accepted the request, but gave up on the answer."""
+    reason = (error or {}).get("message") or "no reason given"
+    return ChatProviderError(f"{service} gave up: {reason[:500]}")
+
+
+def parse_response(service: str, body: dict[str, Any], *, default_model: str) -> LLMResponse:
+    if body.get("status") == "failed":
+        raise _broken_off(service, body.get("error"))
+    output: list[dict[str, Any]] = body.get("output") or []
+    parts = [
+        part
+        for item in output
+        if item.get("type") == "message"
+        for part in item.get("content") or []
+    ]
+    usage = body.get("usage") or {}
     return LLMResponse(
-        content=content,
-        tool_calls=tool_calls,
-        tokens_in=cast(int, usage.get("prompt_tokens", 0)),
-        tokens_out=cast(int, usage.get("completion_tokens", 0)),
-        model=cast(str, body.get("model", default_model)),
-        finish_reason=cast(str, choice.get("finish_reason", "")),
+        content="".join(part.get("text") or part.get("refusal") or "" for part in parts),
+        tool_calls=tuple(
+            ToolCall(
+                id=item.get("call_id") or "",
+                name=item.get("name") or "",
+                arguments_json=item.get("arguments") or "{}",
+            )
+            for item in output
+            if item.get("type") == "function_call"
+        ),
+        tokens_in=usage.get("input_tokens") or 0,
+        tokens_out=usage.get("output_tokens") or 0,
+        model=body.get("model") or default_model,
+        finish_reason=body.get("status") or "",
+        provider_output=tuple(output),
     )
 
 

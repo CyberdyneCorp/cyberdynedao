@@ -13,6 +13,7 @@ use cyberdyne_domain::ai_chat::llm::{
 use cyberdyne_domain::course_finder::{CatalogEntry, CatalogTexts, cosine};
 use cyberdyne_domain::storage::StorageError;
 use futures_util::StreamExt;
+use futures_util::stream::BoxStream;
 use serde_json::{Value, json};
 use uuid::Uuid;
 
@@ -30,14 +31,32 @@ fn openai(base_url: &str) -> OpenAi {
     OpenAi::new(http(), base_url, Secret::new("sk-test"))
 }
 
-fn events(chunks: &[Value]) -> String {
-    let lines = chunks.iter().map(|chunk| format!("data: {chunk}\n\n"));
-    lines.chain(["data: [DONE]\n\n".to_owned()]).collect()
+fn events(events: &[Value]) -> String {
+    let lines = events.iter().map(|event| format!("data: {event}\n\n"));
+    lines.collect()
+}
+
+fn delta(text: &str) -> Value {
+    json!({"type": "response.output_text.delta", "delta": text})
+}
+
+fn said(text: &str) -> Value {
+    let part = json!({"type": "output_text", "text": text});
+    json!({"type": "message", "role": "assistant", "content": [part]})
+}
+
+fn called(id: &str, name: &str, arguments: &str) -> Value {
+    json!({"type": "function_call", "call_id": id, "name": name, "arguments": arguments})
 }
 
 async fn streamed(model: &dyn ChatModel) -> (Vec<String>, Result<LlmResponse, ProviderError>) {
+    collected(model.stream(NOTHING)).await
+}
+
+async fn collected(
+    mut chunks: BoxStream<'_, Result<LlmChunk, ProviderError>>,
+) -> (Vec<String>, Result<LlmResponse, ProviderError>) {
     let mut deltas = Vec::new();
-    let mut chunks = model.stream(NOTHING);
     while let Some(chunk) = chunks.next().await {
         match chunk {
             Ok(LlmChunk::Delta(text)) => deltas.push(text),
@@ -54,17 +73,24 @@ fn failure(text: &str) -> ProviderError {
 
 #[tokio::test]
 async fn streams_deltas_then_the_whole_answer() {
+    let whole = json!({
+        "status": "completed",
+        "model": "gpt-6.1-terra-1",
+        "output": [said("Hello")],
+        "usage": {"input_tokens": 11, "output_tokens": 2},
+    });
     let upstream = Upstream::answering(
         200,
         events(&[
-            json!({"model": "gpt-4o-mini-1", "choices": [{"delta": {"content": "Hel"}}]}),
-            json!({"choices": [{"delta": {"content": "lo"}}]}),
-            json!({"choices": [{"delta": {}, "finish_reason": "stop"}]}),
-            json!({"choices": [], "usage": {"prompt_tokens": 11, "completion_tokens": 2}}),
+            json!({"type": "response.created", "response": {"output": []}}),
+            delta("Hel"),
+            delta("lo"),
+            json!({"type": "response.output_text.done", "text": "Hello"}),
+            json!({"type": "response.completed", "response": whole}),
         ]),
     )
     .await;
-    let model = openai(&upstream.url).chat("gpt-4o-mini", "minimal");
+    let model = openai(&upstream.url).chat("gpt-6.1-terra", "low");
     let (deltas, answer) = streamed(&model).await;
     assert_eq!(deltas, ["Hel", "lo"]);
     let expected = LlmResponse {
@@ -72,37 +98,41 @@ async fn streams_deltas_then_the_whole_answer() {
         tool_calls: vec![],
         tokens_in: 11,
         tokens_out: 2,
-        model: "gpt-4o-mini-1".to_owned(),
+        model: "gpt-6.1-terra-1".to_owned(),
+        provider_output: vec![said("Hello")],
     };
     assert_eq!(answer, Ok(expected));
     let asked = upstream.only();
-    assert_eq!(asked.path_and_query(), "/chat/completions");
+    assert_eq!(asked.path_and_query(), "/responses");
     assert_eq!(asked.header("authorization"), "Bearer sk-test");
     assert_eq!(
         asked.json(),
         json!({
-            "model": "gpt-4o-mini",
-            "messages": [{"role": "system", "content": "sys"}],
+            "model": "gpt-6.1-terra",
+            "instructions": "sys",
+            "input": [],
+            "reasoning": {"effort": "low"},
+            "store": false,
             "stream": true,
-            "stream_options": {"include_usage": true},
         })
     );
 }
 
 #[tokio::test]
-async fn fragmented_tool_calls_are_joined() {
-    let fragment = |call: Value| json!({"choices": [{"delta": {"tool_calls": [call]}}]});
+async fn streamed_tool_calls_come_with_the_last_event() {
+    let output = [
+        called("call_1", "get_meeting", r#"{"meeting_id":"rec-1"}"#),
+        called("call_2", "list_meetings", ""),
+    ];
     let upstream = Upstream::answering(
         200,
         events(&[
-            fragment(json!({"index": 1, "id": "call_2", "function": {"name": "list_meetings"}})),
-            fragment(json!({"index": 0, "id": "call_1", "function": {"name": "get_meeting"}})),
-            fragment(json!({"index": 0, "function": {"arguments": "{\"meeting_id\":"}})),
-            fragment(json!({"index": 0, "function": {"arguments": "\"rec-1\"}"}})),
+            json!({"type": "response.function_call_arguments.delta", "delta": "{\"meeting"}),
+            json!({"type": "response.completed", "response": {"output": output}}),
         ]),
     )
     .await;
-    let model = openai(&upstream.url).chat("gpt-4o-mini", "");
+    let model = openai(&upstream.url).chat("gpt-6.1-terra", "");
     let (deltas, answer) = streamed(&model).await;
     assert!(deltas.is_empty());
     let call = |id: &str, name: &str, arguments: &str| ToolCall {
@@ -120,14 +150,60 @@ async fn fragmented_tool_calls_are_joined() {
 }
 
 #[tokio::test]
+async fn answers_the_provider_gives_up_on_are_failures() {
+    let given_up = json!({"status": "failed", "error": {"message": "overloaded"}});
+    let endings = [
+        (vec![], "openai cut the answer short"),
+        (
+            vec![json!({"type": "error", "message": "overloaded"})],
+            "openai gave up: overloaded",
+        ),
+        (
+            vec![json!({"type": "response.failed", "response": given_up})],
+            "openai gave up: overloaded",
+        ),
+    ];
+    for (ending, reason) in endings {
+        let sent: Vec<Value> = std::iter::once(delta("Half")).chain(ending).collect();
+        let upstream = Upstream::answering(200, events(&sent)).await;
+        let model = openai(&upstream.url).chat("gpt-6.1-terra", "");
+        let (deltas, answer) = streamed(&model).await;
+        assert_eq!(deltas, ["Half"]);
+        assert_eq!(answer, Err(failure(reason)));
+    }
+    let upstream = Upstream::answering(200, given_up).await;
+    let model = openai(&upstream.url).chat("gpt-6.1-terra", "");
+    let refused = Err(failure("openai gave up: overloaded"));
+    assert_eq!(model.complete(NOTHING).await, refused);
+}
+
+#[tokio::test]
+async fn refusals_of_the_model_are_answers() {
+    let part = json!({"type": "refusal", "refusal": "No."});
+    let whole = json!({"status": "incomplete", "output": [{"type": "message", "content": [part]}]});
+    let upstream = Upstream::answering(
+        200,
+        events(&[
+            json!({"type": "response.refusal.delta", "delta": "No."}),
+            json!({"type": "response.incomplete", "response": whole}),
+        ]),
+    )
+    .await;
+    let model = openai(&upstream.url).chat("gpt-6.1-terra", "");
+    let (deltas, answer) = streamed(&model).await;
+    assert_eq!(deltas, ["No."]);
+    assert_eq!(answer.unwrap().content, "No.");
+}
+
+#[tokio::test]
 async fn refusals_and_failures_are_provider_errors() {
     let upstream = Upstream::answering(429, r#"{"error": "bad"}"#).await;
-    let model = openai(&upstream.url).chat("gpt-4o-mini", "");
+    let model = openai(&upstream.url).chat("gpt-6.1-terra", "");
     let refused = failure(r#"openai error 429: {"error": "bad"}"#);
     assert_eq!(streamed(&model).await.1, Err(refused.clone()));
     assert_eq!(model.complete(NOTHING).await, Err(refused));
 
-    let model = openai(NOWHERE).chat("gpt-4o-mini", "");
+    let model = openai(NOWHERE).chat("gpt-6.1-terra", "");
     let lost = "openai transport error: ConnectError('All connection attempts failed')";
     assert_eq!(streamed(&model).await.1, Err(failure(lost)));
     assert_eq!(model.complete(NOTHING).await, Err(failure(lost)));
@@ -139,114 +215,130 @@ async fn refusals_and_failures_are_provider_errors() {
 
 #[tokio::test]
 async fn conversations_are_translated() {
-    let upstream = Upstream::answering(
-        200,
-        json!({
-            "choices": [{"message": {"content": null, "tool_calls": [
-                {"id": "c2", "function": {"name": "again", "arguments": "{}"}},
-            ]}}],
-            "usage": {"prompt_tokens": 3, "completion_tokens": 4},
-        }),
-    )
-    .await;
+    let answer = json!({
+        "output": [called("c3", "again", "{}")],
+        "usage": {"input_tokens": 3, "output_tokens": 4},
+    });
+    let upstream = Upstream::answering(200, answer).await;
     let session = Uuid::new_v4();
-    let call = ToolCall {
-        id: "c1".to_owned(),
-        name: "list_paths".to_owned(),
-        arguments_json: "{}".to_owned(),
+    let calling = |id: &str, provider_output: Vec<Value>| {
+        let call = ToolCall {
+            id: id.to_owned(),
+            name: "list_paths".to_owned(),
+            arguments_json: "{}".to_owned(),
+        };
+        let response = LlmResponse {
+            tool_calls: vec![call],
+            provider_output,
+            ..LlmResponse::default()
+        };
+        ChatMessage::assistant(session, response)
     };
-    let asked_for_tool = LlmResponse {
-        tool_calls: vec![call],
-        ..LlmResponse::default()
-    };
+    // The model must get its own reasoning back while the turn lasts.
+    let thought = json!({"type": "reasoning", "encrypted_content": "x", "summary": []});
     let messages = [
         ChatMessage::user(session, "hi", vec![]),
-        ChatMessage::assistant(session, asked_for_tool),
+        calling("c1", vec![]),
         ChatMessage::tool(session, "c1", "[]".to_owned()),
+        calling(
+            "c2",
+            vec![thought.clone(), called("c2", "list_paths", "{}")],
+        ),
+        ChatMessage::tool(session, "c2", "[1]".to_owned()),
     ];
+    let optional = json!({"type": "object", "properties": {"level": {"type": "string"}}});
     let tools = [ToolSchema {
         name: "list_paths".to_owned(),
         description: "Lists.".to_owned(),
-        parameters: json!({"type": "object"}),
+        parameters: optional.clone(),
     }];
     let request = LlmRequest {
         system_prompt: "sys",
         messages: &messages,
         tools: &tools,
     };
-    let model = openai(&upstream.url).chat("gpt-5-mini", "minimal");
+    let model = openai(&upstream.url).chat("gpt-6.1-terra", "low");
     let answer = model.complete(request).await.unwrap();
     assert_eq!((answer.tokens_in, answer.tokens_out), (3, 4));
     assert_eq!(
         (answer.content.as_str(), answer.model.as_str()),
-        ("", "gpt-5-mini")
+        ("", "gpt-6.1-terra")
     );
     assert_eq!(answer.tool_calls[0].name, "again");
+    let result = |id: &str, output: &str| json!({"type": "function_call_output", "call_id": id, "output": output});
     assert_eq!(
         upstream.only().json(),
         json!({
-            "model": "gpt-5-mini",
-            "messages": [
-                {"role": "system", "content": "sys"},
+            "model": "gpt-6.1-terra",
+            "instructions": "sys",
+            "input": [
                 {"role": "user", "content": "hi"},
-                {"role": "assistant", "content": "", "tool_calls": [{
-                    "id": "c1",
-                    "type": "function",
-                    "function": {"name": "list_paths", "arguments": "{}"},
-                }]},
-                {"role": "tool", "content": "[]", "tool_call_id": "c1"},
+                called("c1", "list_paths", "{}"),
+                result("c1", "[]"),
+                thought,
+                called("c2", "list_paths", "{}"),
+                result("c2", "[1]"),
             ],
-            "reasoning_effort": "minimal",
-            "tools": [{"type": "function", "function": {
+            "reasoning": {"effort": "low"},
+            "store": false,
+            // Unless told otherwise, the provider makes every argument required.
+            "tools": [{
+                "type": "function",
                 "name": "list_paths",
                 "description": "Lists.",
-                "parameters": {"type": "object"},
-            }}],
+                "parameters": optional,
+                "strict": false,
+            }],
         })
     );
 }
 
 #[test]
 fn only_reasoning_models_take_an_effort() {
-    for model in ["gpt-5-mini", "gpt-5", "gpt-5.4-nano", "o3-mini"] {
+    for model in ["gpt-6.1-terra", "gpt-6-luna", "gpt-5.4-nano", "o3-mini"] {
         assert!(supports_reasoning_effort(model), "{model}");
     }
-    for model in ["gpt-4o-mini", "gpt-5-chat-latest"] {
+    for model in ["gpt-4o-mini", "gpt-4.1-mini", "gpt-5-chat-latest"] {
         assert!(!supports_reasoning_effort(model), "{model}");
     }
 }
 
 #[tokio::test]
 async fn the_effort_is_sent_only_where_it_is_understood() {
-    let upstream = Upstream::answering(200, json!({"choices": []})).await;
+    let upstream = Upstream::answering(200, json!({"output": []})).await;
     let api = openai(&upstream.url);
     for (model, effort, sent) in [
-        ("gpt-5-mini", "minimal", json!("minimal")),
-        ("gpt-4o-mini", "minimal", Value::Null),
-        ("gpt-5-mini", "", Value::Null),
+        ("gpt-6.1-terra", "low", json!({"effort": "low"})),
+        ("gpt-4o-mini", "low", Value::Null),
+        ("gpt-6.1-terra", "", Value::Null),
     ] {
         api.chat(model, effort).complete(NOTHING).await.unwrap();
         let body = upstream.asked().last().unwrap().json();
-        assert_eq!(body["reasoning_effort"], sent, "{model} {effort}");
+        assert_eq!(body["reasoning"], sent, "{model} {effort}");
     }
 }
 
 #[tokio::test]
 async fn images_are_sent_inline() {
-    let described = json!({"choices": [{"message": {"content": "a cat"}}]});
+    let described = json!({"output": [said("a cat")]});
     let upstream = Upstream::answering(200, described).await;
-    let vision = openai(&upstream.url).vision("gpt-4o-mini", "minimal");
+    let vision = openai(&upstream.url).vision("gpt-6.1-terra", "low");
     let text = vision.describe_image(b"abc", "image/png", "What?").await;
     assert_eq!(text.as_deref(), Ok("a cat"));
     assert_eq!(
         upstream.only().json(),
-        json!({"model": "gpt-4o-mini", "messages": [{"role": "user", "content": [
-            {"type": "text", "text": "What?"},
-            {"type": "image_url", "image_url": {"url": "data:image/png;base64,YWJj"}},
-        ]}]})
+        json!({
+            "model": "gpt-6.1-terra",
+            "input": [{"role": "user", "content": [
+                {"type": "input_text", "text": "What?"},
+                {"type": "input_image", "image_url": "data:image/png;base64,YWJj"},
+            ]}],
+            "reasoning": {"effort": "low"},
+            "store": false,
+        })
     );
     let broken = Upstream::answering(500, "down").await;
-    let vision = openai(&broken.url).vision("gpt-4o-mini", "");
+    let vision = openai(&broken.url).vision("gpt-6.1-terra", "");
     let text = vision.describe_image(b"", "image/png", "").await;
     assert_eq!(text, Err(failure("openai vision error 500: down")));
 }
@@ -307,6 +399,56 @@ async fn embedding_refusals_are_provider_errors() {
         embedder.embed(&numbered(1)).await,
         Err(failure("openai embeddings error 400: boom"))
     );
+}
+
+fn about<'a>(messages: &'a [ChatMessage], tools: &'a [ToolSchema]) -> LlmRequest<'a> {
+    LlmRequest {
+        system_prompt: "Answer from the tools.",
+        messages,
+        tools,
+    }
+}
+
+/// Calls OpenAI: `OPENAI_API_KEY=… cargo test -p cyberdyne-adapters live_openai -- --ignored`.
+#[tokio::test]
+#[ignore = "calls OpenAI"]
+async fn live_openai_uses_a_tool_then_answers() {
+    let key = std::env::var("OPENAI_API_KEY").unwrap();
+    let api = OpenAi::new(http(), "https://api.openai.com/v1", Secret::new(&key));
+    let model = api.chat("gpt-6.1-terra", "low");
+    let session = Uuid::new_v4();
+    let level = json!({"type": "string", "description": "Only paths of this level."});
+    let tools = [ToolSchema {
+        name: "list_paths".to_owned(),
+        description: "Lists the learning paths.".to_owned(),
+        parameters: json!({"type": "object", "properties": {"level": level}, "required": []}),
+    }];
+    let question = "Which learning paths are there? Look them up.";
+    let mut messages = vec![ChatMessage::user(session, question, vec![])];
+    let (_, asked) = collected(model.stream(about(&messages, &tools))).await;
+    let asked = asked.unwrap();
+    assert_eq!(asked.tool_calls[0].name, "list_paths");
+    assert_eq!(asked.tool_calls[0].arguments_json, "{}");
+    let call = asked.tool_calls[0].id.clone();
+    messages.push(ChatMessage::assistant(session, asked));
+    messages.push(ChatMessage::tool(
+        session,
+        &call,
+        r#"["Orbital Basketry"]"#.to_owned(),
+    ));
+    let (deltas, answer) = collected(model.stream(about(&messages, &tools))).await;
+    let answer = answer.unwrap();
+    assert!(answer.content.contains("Orbital Basketry"), "{answer:?}");
+    assert_eq!(deltas.concat(), answer.content);
+
+    // A later turn has only what was stored.
+    for message in &mut messages {
+        message.provider_output.clear();
+    }
+    messages.push(ChatMessage::assistant(session, answer));
+    messages.push(ChatMessage::user(session, "Repeat its name.", vec![]));
+    let answer = model.complete(about(&messages, &tools)).await.unwrap();
+    assert!(answer.content.contains("Orbital Basketry"), "{answer:?}");
 }
 
 struct BigCatalog;

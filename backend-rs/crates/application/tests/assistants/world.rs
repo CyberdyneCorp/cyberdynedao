@@ -83,6 +83,8 @@ pub struct World {
     pub sessions: Mutex<Vec<ChatSession>>,
     pub messages: Mutex<Vec<ChatMessage>>,
     pub replies: Mutex<VecDeque<Result<LlmResponse, ProviderError>>>,
+    /// The provider's own output in each request.
+    pub given_back: Mutex<Vec<Value>>,
     pub prompts: Mutex<Vec<String>>,
     pub files: Vec<StoredFile>,
     pub sight: &'static str,
@@ -134,6 +136,9 @@ impl World {
             .lock()
             .unwrap()
             .push(request.system_prompt.to_owned());
+        let given_back = request.messages.iter();
+        let given_back = given_back.flat_map(|message| message.provider_output.clone());
+        self.given_back.lock().unwrap().push(given_back.collect());
         self.replies.lock().unwrap().pop_front().unwrap()
     }
 }

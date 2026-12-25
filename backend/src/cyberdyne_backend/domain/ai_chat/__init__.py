@@ -20,8 +20,10 @@ from cyberdyne_backend.domain.ai_chat.entities import (
     new_session,
     new_tool_message,
     new_user_message,
+    with_provider_outputs,
 )
 from cyberdyne_backend.domain.ai_chat.errors import (
+    CHAT_UNAVAILABLE,
     ChatProviderError,
     ChatSessionNotFoundError,
 )
@@ -54,6 +56,7 @@ from cyberdyne_backend.domain.ai_chat.ports import (
 )
 
 __all__ = [
+    "CHAT_UNAVAILABLE",
     "AttachmentIngestorPort",
     "AttachmentRef",
     "ChatLLMPort",
@@ -90,4 +93,5 @@ __all__ = [
     "new_session",
     "new_tool_message",
     "new_user_message",
+    "with_provider_outputs",
 ]

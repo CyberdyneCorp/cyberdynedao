@@ -29,11 +29,11 @@ from urllib.parse import urlsplit, urlunsplit
 import asyncpg
 import httpx
 from differential import ROOT, AuthServer, free_port, inherited_environment
-from stubs import StubServer
+from stubs import StubServer, message
 
 TOOLS = Path(__file__).resolve().parent
 PYTHON = str(ROOT / "backend/.venv/bin/python")
-CHAT = "/openai/chat/completions"
+CHAT = "/openai/responses"
 ECHO = {"path": CHAT, "always": True, "echo": "[T] "}
 # The rest of the catalogue only costs time.
 COURSES = ("mongodb", "matlab-basics", "react-basics", "git-basics")
@@ -208,7 +208,7 @@ async def translate(side: Side) -> dict[str, Any]:
                     "(gen_random_uuid(), 'deleted', 'es', 'running', 2, 'old', now(), now())")
     side.stub.script([
         {"path": CHAT, "always": True, "containing": "GARBLE",
-         "json": {"choices": [{"message": {"content": "lost"}}]}},
+         "json": {"output": [message("lost")]}},
         {"path": CHAT, "always": True, "containing": "REFUSE", "status": 429, "text": "slow down"},
         ECHO,
     ])

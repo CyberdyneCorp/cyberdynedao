@@ -21,8 +21,8 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 
 use super::assistants::{
-    BySession, HistoryResponse, MessageResponse, Paging, SessionResponse, metered_to_the_end,
-    open_session, read_history, tutor,
+    BySession, HistoryResponse, MessageResponse, Paging, SessionResponse, UNAVAILABLE,
+    metered_to_the_end, open_session, read_history, tutor,
 };
 use crate::auth::OptionalUser;
 use crate::input::{Input, Nothing};
@@ -165,7 +165,11 @@ fn view(event: TurnEvent) -> Value {
 fn failure(error: &ChatError) -> Value {
     use cyberdyne_domain::ai_chat::llm::ProviderError::Failed;
     let detail = match error {
-        ChatError::SessionNotFound(_) | ChatError::Provider(Failed(_)) => error.to_string(),
+        ChatError::SessionNotFound(_) => error.to_string(),
+        ChatError::Provider(Failed(_)) => {
+            tracing::error!(%error, "the model failed");
+            UNAVAILABLE.to_owned()
+        }
         _ => {
             tracing::error!(%error, "a streamed turn failed");
             "internal error".to_owned()

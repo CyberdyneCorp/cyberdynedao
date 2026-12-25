@@ -14,6 +14,7 @@ A top-level assistant for signed-in learners, reachable with NO course open:
 
 from __future__ import annotations
 
+import logging
 from typing import Annotated
 from uuid import UUID
 
@@ -37,9 +38,15 @@ from cyberdyne_backend.application.ai_chat import (
     GetChatHistory,
     StartChatSession,
 )
-from cyberdyne_backend.domain.ai_chat import ChatProviderError, ChatSessionNotFoundError
+from cyberdyne_backend.domain.ai_chat import (
+    CHAT_UNAVAILABLE,
+    ChatProviderError,
+    ChatSessionNotFoundError,
+)
 from cyberdyne_backend.domain.auth_identity import UserPrincipal
 from cyberdyne_backend.domain.quota import QuotaMeter
+
+logger = logging.getLogger("cyberdyne_backend.agent_chat.api")
 
 router = APIRouter(prefix="/api/v1/agent", tags=["agent"])
 
@@ -136,7 +143,8 @@ async def send_message(
     except ChatSessionNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ChatProviderError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
+        logger.exception("the model failed in session %s", session_id)
+        raise HTTPException(status_code=502, detail=CHAT_UNAVAILABLE) from exc
     return _turn_response(result)
 
 

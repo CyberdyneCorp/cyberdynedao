@@ -41,6 +41,8 @@ pub struct LlmResponse {
     pub tokens_in: i64,
     pub tokens_out: i64,
     pub model: String,
+    /// The answer in the provider's own format, to give back while its turn lasts.
+    pub provider_output: Vec<Value>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]

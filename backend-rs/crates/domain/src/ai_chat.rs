@@ -6,6 +6,7 @@ pub mod toolbox;
 
 use async_trait::async_trait;
 use chrono::{DateTime, DurationRound, TimeDelta, Utc};
+use serde_json::Value;
 use strum::{Display, EnumString};
 use uuid::Uuid;
 
@@ -35,6 +36,8 @@ pub struct ChatMessage {
     pub tokens_out: i64,
     pub model: Option<String>,
     pub attachments: Vec<AttachmentRef>,
+    /// See [`LlmResponse::provider_output`]. Never stored.
+    pub provider_output: Vec<Value>,
     pub created_at: DateTime<Utc>,
 }
 
@@ -93,6 +96,7 @@ impl ChatMessage {
             tokens_out: 0,
             model: None,
             attachments: Vec::new(),
+            provider_output: Vec::new(),
             created_at: to_microseconds(Utc::now()),
         }
     }
@@ -110,6 +114,7 @@ impl ChatMessage {
             tokens_in: response.tokens_in,
             tokens_out: response.tokens_out,
             model: Some(response.model),
+            provider_output: response.provider_output,
             ..Self::new(session_id, ChatRole::Assistant, response.content)
         }
     }

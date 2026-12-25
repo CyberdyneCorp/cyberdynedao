@@ -40,6 +40,7 @@ from cyberdyne_backend.domain.ai_chat import (
     new_assistant_message,
     new_tool_message,
     new_user_message,
+    with_provider_outputs,
 )
 from cyberdyne_backend.domain.auth_identity import UserProfile
 from cyberdyne_backend.domain.course_demand import RequestSource
@@ -188,8 +189,10 @@ class AnswerAgentTurn:
         return suffix, tuple(item.ref for item in ingested)
 
     async def _run_loop(self, *, session_id: UUID, system_prompt: str) -> ChatMessage:
+        outputs: dict[UUID, tuple[dict[str, object], ...]] = {}
         for _ in range(self.max_tool_rounds):
-            transcript = await self.repo.list_messages(session_id)
+            stored = await self.repo.list_messages(session_id)
+            transcript = with_provider_outputs(stored, outputs)
             response = await self.llm.complete(
                 messages=transcript,
                 tools=AGENT_TOOLS,
@@ -203,6 +206,7 @@ class AnswerAgentTurn:
                 tokens_out=response.tokens_out,
                 model=response.model,
             )
+            outputs[assistant_msg.id] = response.provider_output
             await self.repo.append_message(assistant_msg)
             if not response.tool_calls:
                 return assistant_msg

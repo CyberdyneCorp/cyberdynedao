@@ -1,11 +1,9 @@
-//! Reads the server-sent events of a streamed completion.
+//! Reads the server-sent events of a streamed answer.
 
-use std::collections::BTreeMap;
+use cyberdyne_domain::ai_chat::llm::{LlmChunk, ProviderError};
 
-use cyberdyne_domain::ai_chat::llm::{LlmResponse, ProviderError, ToolCall};
-use serde_json::Value;
-
-use crate::web::{self, items, text};
+use super::{broken_off, response_from_wire};
+use crate::web::{self, text};
 
 /// Splits a byte stream into lines, wherever its chunks were cut.
 #[derive(Default)]
@@ -29,83 +27,28 @@ impl Lines {
     }
 }
 
-/// Folds chunks into the whole answer.
-pub struct Accumulator {
-    answer: LlmResponse,
-    /// Calls come in fragments: the first has the id and name, the others more arguments.
-    calls: BTreeMap<i64, ToolCall>,
-}
-
-impl Accumulator {
-    pub fn new(default_model: &str) -> Self {
-        Self {
-            answer: LlmResponse {
-                model: default_model.to_owned(),
-                ..LlmResponse::default()
-            },
-            calls: BTreeMap::new(),
+/// Reads one line; most events only repeat what others tell.
+pub fn read_line(line: &str, default_model: &str) -> Result<Option<LlmChunk>, ProviderError> {
+    let data = line.strip_prefix("data:").map(str::trim);
+    let Some(data) = data.filter(|data| !data.is_empty() && *data != "[DONE]") else {
+        return Ok(None);
+    };
+    let event = web::parse(data).map_err(ProviderError::Unreadable)?;
+    match event["type"].as_str().unwrap_or("") {
+        "response.output_text.delta" | "response.refusal.delta" => {
+            let delta = text(&event, "delta");
+            Ok((!delta.is_empty()).then_some(LlmChunk::Delta(delta)))
         }
-    }
-
-    /// Returns the visible text the line adds, if any.
-    pub fn feed_line(&mut self, line: &str) -> Result<Option<String>, ProviderError> {
-        let data = line.strip_prefix("data:").map(str::trim);
-        let Some(data) = data.filter(|data| !data.is_empty() && *data != "[DONE]") else {
-            return Ok(None);
-        };
-        let chunk = web::parse(data).map_err(ProviderError::Unreadable)?;
-        Ok(self.feed(&chunk))
-    }
-
-    fn feed(&mut self, chunk: &Value) -> Option<String> {
-        if let Some(model) = chunk["model"].as_str().filter(|model| !model.is_empty()) {
-            self.answer.model = model.to_owned();
+        "response.completed" | "response.incomplete" | "response.failed" => {
+            response_from_wire("openai", &event["response"], default_model)
+                .map(|answer| Some(LlmChunk::Complete(answer)))
         }
-        if let Some(tokens) = chunk["usage"]["prompt_tokens"].as_i64() {
-            self.answer.tokens_in = tokens;
+        "error" => {
+            let nested = &event["error"];
+            let error = if nested.is_object() { nested } else { &event };
+            Err(broken_off("openai", error))
         }
-        if let Some(tokens) = chunk["usage"]["completion_tokens"].as_i64() {
-            self.answer.tokens_out = tokens;
-        }
-        let delta = &items(&chunk["choices"]).first()?["delta"];
-        for fragment in items(&delta["tool_calls"]) {
-            self.feed_call(fragment);
-        }
-        let content = delta["content"].as_str().filter(|text| !text.is_empty())?;
-        self.answer.content.push_str(content);
-        Some(content.to_owned())
-    }
-
-    fn feed_call(&mut self, fragment: &Value) {
-        let index = fragment["index"].as_i64().unwrap_or(0);
-        let call = self.calls.entry(index).or_insert_with(|| ToolCall {
-            id: String::new(),
-            name: String::new(),
-            arguments_json: String::new(),
-        });
-        let function = &fragment["function"];
-        let (id, name) = (text(fragment, "id"), text(function, "name"));
-        if !id.is_empty() {
-            call.id = id;
-        }
-        if !name.is_empty() {
-            call.name = name;
-        }
-        call.arguments_json.push_str(&text(function, "arguments"));
-    }
-
-    pub fn finish(mut self) -> LlmResponse {
-        self.answer.tool_calls = self
-            .calls
-            .into_values()
-            .map(|mut call| {
-                if call.arguments_json.is_empty() {
-                    call.arguments_json.push_str("{}");
-                }
-                call
-            })
-            .collect();
-        self.answer
+        _ => Ok(None),
     }
 }
 
