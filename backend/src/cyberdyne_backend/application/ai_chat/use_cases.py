@@ -26,6 +26,7 @@ from cyberdyne_backend.domain.ai_chat import (
     new_session,
     new_tool_message,
     new_user_message,
+    with_provider_outputs,
 )
 from cyberdyne_backend.domain.auth_identity import UserProfile
 
@@ -436,8 +437,10 @@ class RunChatTurn:
             self.dispatcher.use_python_session(interpreter_session_id)
         effective_prompt = self.system_prompt + build_user_context_block(self.user)
         effective_prompt += attach_suffix
+        outputs: dict[UUID, tuple[dict[str, object], ...]] = {}
         for _ in range(self.max_tool_rounds):
-            transcript = await self.repo.list_messages(session_id)
+            stored = await self.repo.list_messages(session_id)
+            transcript = with_provider_outputs(stored, outputs)
             response = await self.llm.complete(
                 messages=transcript,
                 tools=CYBERDYNE_TOOLS,
@@ -451,6 +454,7 @@ class RunChatTurn:
                 tokens_out=response.tokens_out,
                 model=response.model,
             )
+            outputs[assistant_msg.id] = response.provider_output
             await self.repo.append_message(assistant_msg)
             if not response.tool_calls:
                 return assistant_msg
@@ -522,8 +526,10 @@ class StreamChatTurn:
         effective_prompt = self.system_prompt + build_user_context_block(self.user)
         effective_prompt += attach_suffix
 
+        outputs: dict[UUID, tuple[dict[str, object], ...]] = {}
         for _ in range(self.max_tool_rounds):
-            transcript = await self.repo.list_messages(session_id)
+            stored = await self.repo.list_messages(session_id)
+            transcript = with_provider_outputs(stored, outputs)
             content_parts: list[str] = []
             final: LLMResponse | None = None
             async for chunk in self.llm.stream(
@@ -547,6 +553,7 @@ class StreamChatTurn:
                 tokens_out=final.tokens_out,
                 model=final.model,
             )
+            outputs[assistant_msg.id] = final.provider_output
             await self.repo.append_message(assistant_msg)
             if not final.tool_calls:
                 yield StreamEvent(kind="done", message=assistant_msg)

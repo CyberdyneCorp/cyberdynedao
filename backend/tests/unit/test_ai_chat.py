@@ -91,10 +91,12 @@ class _ScriptedLLM:
         self._replies = list(replies)
         self.calls = 0
         self.last_system_prompt = ""
+        self.given_back: list[list[dict]] = []
 
     async def complete(self, *, messages, tools, system_prompt):
         self.calls += 1
         self.last_system_prompt = system_prompt
+        self.given_back.append([item for m in messages for item in m.provider_output])
         if not self._replies:
             return LLMResponse(content="(no more scripted replies)")
         return self._replies.pop(0)
@@ -104,6 +106,7 @@ class _ScriptedLLM:
 
         self.calls += 1
         self.last_system_prompt = system_prompt
+        self.given_back.append([item for m in messages for item in m.provider_output])
         reply = self._replies.pop(0) if self._replies else LLMResponse(content="(no more replies)")
         if reply.content:
             yield LLMStreamChunk(content_delta=reply.content)
@@ -853,6 +856,26 @@ class TestRunChatTurn:
             ChatRole.TOOL,
             ChatRole.ASSISTANT,
         ]
+
+    @pytest.mark.parametrize("streamed", [False, True])
+    async def test_the_model_gets_its_own_output_back_after_a_tool(self, streamed: bool) -> None:
+        repo = _FakeChatRepo()
+        session = await StartChatSession(repo=repo).execute()
+        thought = {"type": "reasoning", "encrypted_content": "x"}
+        call = ToolCall(id="call_1", name="list_projects", arguments_json="{}")
+        llm = _ScriptedLLM(
+            [
+                LLMResponse(content="", tool_calls=(call,), provider_output=(thought,)),
+                LLMResponse(content="CyberSTAC."),
+            ]
+        )
+        parts = {"repo": repo, "llm": llm, "dispatcher": ToolDispatcher(_build_ctx())}
+        if streamed:
+            turn = StreamChatTurn(**parts).execute(session_id=session.id, user_content="hi")
+            _ = [event async for event in turn]
+        else:
+            await RunChatTurn(**parts).execute(session_id=session.id, user_content="hi")
+        assert llm.given_back == [[], [thought]]
 
     async def test_stops_at_max_tool_rounds(self) -> None:
         repo = _FakeChatRepo()

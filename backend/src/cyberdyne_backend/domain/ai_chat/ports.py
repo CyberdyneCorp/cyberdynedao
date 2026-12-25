@@ -27,6 +27,8 @@ class LLMResponse:
     tokens_out: int = 0
     model: str = ""
     finish_reason: str = ""
+    # The answer in the provider's own format, to give back while its turn lasts.
+    provider_output: tuple[dict[str, object], ...] = ()
 
 
 @dataclass(frozen=True, slots=True)

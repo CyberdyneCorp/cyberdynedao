@@ -21,21 +21,19 @@ use serde_json::{Value, json};
 
 use crate::settings::Secret;
 use crate::web::{self, TransportError, items, text};
-use stream::{Accumulator, Lines};
+use stream::{Lines, read_line};
 
 /// The endpoint accepts at most 2048 texts in one request.
 const EMBEDDING_BATCH: usize = 1000;
 const REFUSAL_CHARS: usize = 500;
 
-/// Whether the model takes `reasoning_effort`; the others refuse a request that has it.
+/// Whether the model takes a reasoning effort; the others refuse a request that has it.
 pub fn supports_reasoning_effort(model: &str) -> bool {
     let model = model.to_lowercase();
-    if model.starts_with("gpt-5") && !model.contains("chat") {
-        return true;
-    }
-    ["o1", "o3", "o4"]
+    let answers_at_once = ["gpt-3", "gpt-4"]
         .iter()
-        .any(|family| model.starts_with(family))
+        .any(|family| model.starts_with(family));
+    !answers_at_once && !model.contains("chat")
 }
 
 /// An account of an OpenAI-compatible API.
@@ -99,10 +97,11 @@ impl ModelChoice {
         }
     }
 
-    fn body(&self, messages: Vec<Value>) -> Value {
-        let mut body = json!({"model": self.name, "messages": messages});
+    /// Nothing is kept at the provider, so every request has the whole conversation.
+    fn body(&self, input: Vec<Value>) -> Value {
+        let mut body = json!({"model": self.name, "input": input, "store": false});
         if let Some(effort) = &self.reasoning_effort {
-            body["reasoning_effort"] = json!(effort);
+            body["reasoning"] = json!({"effort": effort});
         }
         body
     }
@@ -136,11 +135,9 @@ pub struct OpenAiChat {
 
 impl OpenAiChat {
     fn body(&self, request: LlmRequest<'_>) -> Value {
-        let system = json!({"role": "system", "content": request.system_prompt});
-        let messages = std::iter::once(system)
-            .chain(request.messages.iter().map(message_to_wire))
-            .collect();
-        let mut body = self.model.body(messages);
+        let input = request.messages.iter().flat_map(message_to_wire).collect();
+        let mut body = self.model.body(input);
+        body["instructions"] = json!(request.system_prompt);
         if !request.tools.is_empty() {
             body["tools"] = request.tools.iter().map(tool_to_wire).collect();
         }
@@ -148,63 +145,91 @@ impl OpenAiChat {
     }
 }
 
-fn message_to_wire(message: &ChatMessage) -> Value {
+/// An answer of this turn goes back as it came: the model needs its own reasoning to go on
+/// after a tool. Older ones are told by their text and calls.
+fn message_to_wire(message: &ChatMessage) -> Vec<Value> {
     if message.role == ChatRole::Tool {
         let call = message.tool_call_id.as_deref().unwrap_or("");
-        return json!({"role": "tool", "tool_call_id": call, "content": message.content});
+        return vec![json!({
+            "type": "function_call_output",
+            "call_id": call,
+            "output": message.content,
+        })];
     }
-    let mut wire = json!({"role": message.role.to_string(), "content": message.content});
-    if message.role == ChatRole::Assistant && !message.tool_calls.is_empty() {
-        wire["tool_calls"] = message.tool_calls.iter().map(call_to_wire).collect();
+    if !message.provider_output.is_empty() {
+        return message.provider_output.clone();
     }
-    wire
+    let calls = message.tool_calls.iter().map(call_to_wire);
+    let text = json!({"role": message.role.to_string(), "content": message.content});
+    let has_text = !message.content.is_empty() || message.tool_calls.is_empty();
+    has_text.then_some(text).into_iter().chain(calls).collect()
 }
 
 fn call_to_wire(call: &ToolCall) -> Value {
     json!({
-        "id": call.id,
-        "type": "function",
-        "function": {"name": call.name, "arguments": call.arguments_json},
+        "type": "function_call",
+        "call_id": call.id,
+        "name": call.name,
+        "arguments": call.arguments_json,
     })
 }
 
+/// Strict tools have no optional arguments: the model would fill them with empty texts.
 fn tool_to_wire(tool: &ToolSchema) -> Value {
     json!({
         "type": "function",
-        "function": {
-            "name": tool.name,
-            "description": tool.description,
-            "parameters": tool.parameters,
-        },
+        "name": tool.name,
+        "description": tool.description,
+        "parameters": tool.parameters,
+        "strict": false,
     })
 }
 
-fn response_from_wire(body: &Value, default_model: &str) -> LlmResponse {
-    let Some(choice) = items(&body["choices"]).first() else {
-        return LlmResponse {
-            model: default_model.to_owned(),
-            ..LlmResponse::default()
-        };
-    };
-    let message = &choice["message"];
-    let tool_calls = items(&message["tool_calls"])
-        .iter()
+fn response_from_wire(
+    service: &str,
+    body: &Value,
+    default_model: &str,
+) -> Result<LlmResponse, ProviderError> {
+    if body["status"] == "failed" {
+        return Err(broken_off(service, &body["error"]));
+    }
+    let output = items(&body["output"]);
+    let of_type = |kind: &'static str| output.iter().filter(move |item| item["type"] == kind);
+    let content = of_type("message")
+        .flat_map(|message| items(&message["content"]))
+        .map(|part| match part["type"].as_str() {
+            Some("refusal") => text(part, "refusal"),
+            _ => text(part, "text"),
+        })
+        .collect();
+    let tool_calls = of_type("function_call")
         .map(|call| ToolCall {
-            id: text(call, "id"),
-            name: text(&call["function"], "name"),
-            arguments_json: call["function"]["arguments"]
+            id: text(call, "call_id"),
+            name: text(call, "name"),
+            arguments_json: call["arguments"]
                 .as_str()
+                .filter(|arguments| !arguments.is_empty())
                 .unwrap_or("{}")
                 .to_owned(),
         })
         .collect();
-    LlmResponse {
-        content: text(message, "content"),
+    Ok(LlmResponse {
+        content,
         tool_calls,
-        tokens_in: body["usage"]["prompt_tokens"].as_i64().unwrap_or(0),
-        tokens_out: body["usage"]["completion_tokens"].as_i64().unwrap_or(0),
+        tokens_in: body["usage"]["input_tokens"].as_i64().unwrap_or(0),
+        tokens_out: body["usage"]["output_tokens"].as_i64().unwrap_or(0),
         model: body["model"].as_str().unwrap_or(default_model).to_owned(),
-    }
+        provider_output: output.to_vec(),
+    })
+}
+
+/// The provider accepted the request, but gave up on the answer.
+fn broken_off(service: &str, error: &Value) -> ProviderError {
+    let reason = error["message"].as_str().unwrap_or("no reason given");
+    ProviderError::Failed(format!(
+        "{service} gave up: {}",
+        head(reason, REFUSAL_CHARS)
+    ))
 }
 
 #[async_trait]
@@ -212,7 +237,7 @@ impl ChatModel for OpenAiChat {
     /// Tries a second time when the connection fails, which a dropped idle connection does.
     async fn complete(&self, request: LlmRequest<'_>) -> Result<LlmResponse, ProviderError> {
         let body = self.body(request);
-        let call = || web::send(self.api.post("/chat/completions", &body));
+        let call = || web::send(self.api.post("/responses", &body));
         let answer = match call().await {
             Ok(answer) => answer,
             Err(_) => call().await.map_err(|error| unreached("openai", &error))?,
@@ -221,7 +246,7 @@ impl ChatModel for OpenAiChat {
             return Err(refused("openai", answer.status.as_u16(), &answer.text));
         }
         let body = answer.json().map_err(ProviderError::Unreadable)?;
-        Ok(response_from_wire(&body, &self.model.name))
+        response_from_wire("openai", &body, &self.model.name)
     }
 
     fn stream<'a>(
@@ -230,11 +255,9 @@ impl ChatModel for OpenAiChat {
     ) -> BoxStream<'a, Result<LlmChunk, ProviderError>> {
         let mut body = self.body(request);
         body["stream"] = json!(true);
-        // Without this, streams do not tell the tokens used.
-        body["stream_options"] = json!({"include_usage": true});
         let lost = |error: reqwest::Error| unreached("openai", &error.into());
         try_stream! {
-            let request = self.api.post("/chat/completions", &body);
+            let request = self.api.post("/responses", &body);
             let response = request.send().await.map_err(lost)?;
             let status = response.status().as_u16();
             if status >= 400 {
@@ -242,22 +265,26 @@ impl ChatModel for OpenAiChat {
                 Err(refused("openai", status, &reason))?;
                 return;
             }
-            let mut accumulator = Accumulator::new(&self.model.name);
             let mut lines = Lines::default();
             let mut bytes = response.bytes_stream();
             loop {
                 let received = bytes.next().await.transpose().map_err(lost)?;
                 let ended = received.is_none();
                 for line in lines.push(received.as_deref()) {
-                    if let Some(delta) = accumulator.feed_line(&line)? {
-                        yield LlmChunk::Delta(delta);
+                    match read_line(&line, &self.model.name)? {
+                        Some(LlmChunk::Complete(answer)) => {
+                            yield LlmChunk::Complete(answer);
+                            return;
+                        }
+                        Some(delta) => yield delta,
+                        None => {}
                     }
                 }
                 if ended {
                     break;
                 }
             }
-            yield LlmChunk::Complete(accumulator.finish());
+            Err(ProviderError::Failed("openai cut the answer short".to_owned()))?;
         }
         .boxed()
     }
@@ -276,17 +303,18 @@ impl VisionModel for OpenAiVision {
         content_type: &str,
         prompt: &str,
     ) -> Result<String, ProviderError> {
+        const SERVICE: &str = "openai vision";
         let url = format!("data:{content_type};base64,{}", STANDARD.encode(image));
         let body = self.model.body(vec![json!({
             "role": "user",
             "content": [
-                {"type": "text", "text": prompt},
-                {"type": "image_url", "image_url": {"url": url}},
+                {"type": "input_text", "text": prompt},
+                {"type": "input_image", "image_url": url},
             ],
         })]);
-        let request = self.api.post("/chat/completions", &body);
-        let answer = ask("openai vision", request).await?;
-        Ok(text(&answer["choices"][0]["message"], "content"))
+        let request = self.api.post("/responses", &body);
+        let answer = ask(SERVICE, request).await?;
+        Ok(response_from_wire(SERVICE, &answer, &self.model.name)?.content)
     }
 }
 

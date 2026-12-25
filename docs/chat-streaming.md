@@ -110,7 +110,7 @@ data: {"type": "done", "message": {"id": "7d22...", "sessionId": "9ab2...", "rol
 **Error mid-stream:**
 
 ```
-data: {"type": "error", "detail": "chat provider unavailable"}
+data: {"type": "error", "detail": "The assistant is unavailable right now. Please try again later."}
 
 ```
 

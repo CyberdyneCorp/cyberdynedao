@@ -109,7 +109,9 @@ cyberdyne-server seed   # no --on-boot → always seeds
 | Env var | Default | Notes |
 |---------|---------|-------|
 | `OPENAI_API_KEY` | _(unset)_ ⚠️ | 🔒 unset → `StaticChatClient` (fixed offline reply). |
-| `OPENAI_MODEL` | `gpt-4o-mini` | |
+| `OPENAI_MODEL` | `gpt-6.1-terra` | Every text feature: chat, agent, translations, notes, quizzes. Called through the Responses API. OpenAI [retires models](https://developers.openai.com/api/docs/deprecations); a retired one answers `404 model_not_found`. |
+| `OPENAI_VISION_MODEL` | `gpt-6.1-terra` | Describes image attachments and scans. |
+| `OPENAI_REASONING_EFFORT` | `low` | Reasoning is billed as output. `gpt-6.1-terra` takes `none`, `low`, `medium`, `high`, `xhigh`, `max`. Not sent to `gpt-4*` models, which refuse it. |
 | `CYBERRAG_MCP_URL` | _(unset)_ | Unset → stub knowledge search ("no semantic index"). |
 | `MATLAB_BACKEND_URL` | `https://matlab-backend.coolify.cyberdynecorp.ai` | `matlab_*` tools proxy here. |
 | `PYTHON_INTERPRETER_URL` | `https://interpreter.backend.coolify.cyberdynecorp.ai` | `python_exec` + code-run lessons. |

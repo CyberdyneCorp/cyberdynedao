@@ -1,7 +1,7 @@
 """A local stand-in for every outside HTTP service, scripted by the scenarios.
 
 Each side under test gets its own instance, so the requests both services send can be compared.
-A reply is ``{"path": "/openai/chat/completions", "status": 200, "json": ... | "text": ... |
+A reply is ``{"path": "/openai/responses", "status": 200, "json": ... | "text": ... |
 "sse": [...]}`` and answers the next request whose path starts with ``path``. ``{base}`` in a
 reply is the instance's own address. ``{"says": "text"}`` and ``{"calls": [[tool, arguments]]}``
 are answers of the chat model, streamed when the request asks for it. With ``"always": true`` a
@@ -24,8 +24,12 @@ COMPARED_HEADERS = ("authorization", "content-type", "accept", "accept-language"
 
 
 def echo(prefix: str, body: bytes) -> dict[str, Any]:
-    text = json.loads(body)["messages"][-1]["content"]
-    return {"choices": [{"message": {"content": prefix + text}}]}
+    text = json.loads(body)["input"][-1]["content"]
+    return {"output": [message(prefix + text)]}
+
+
+def message(text: str) -> dict[str, Any]:
+    return {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": text}]}
 
 
 def embedding(text: str) -> list[float]:
@@ -36,27 +40,27 @@ def embedding(text: str) -> list[float]:
     return vector
 
 
-COMPLETIONS = "/openai/chat/completions"
+RESPONSES = "/openai/responses"
 
 
 def model_answer(reply: dict[str, Any], streamed: bool) -> dict[str, Any]:
     """The full reply for the ``says`` and ``calls`` shorthands."""
     calls = [
-        {"index": index, "id": f"call_{index}", "type": "function", "function": {
-            "name": name, "arguments": arguments if isinstance(arguments, str)
-            else json.dumps(arguments)}}
+        {"type": "function_call", "call_id": f"call_{index}", "name": name,
+         "arguments": arguments if isinstance(arguments, str) else json.dumps(arguments)}
         for index, (name, arguments) in enumerate(reply.get("calls", []))
     ]
-    usage, model = {"prompt_tokens": 7, "completion_tokens": 3}, "stub-model"
-    text = reply.get("says")
+    text = reply.get("says") or ""
+    # The reasoning must come back with the results of the calls.
+    output = [{"type": "reasoning", "summary": [], "encrypted_content": "thought"},
+              *([message(text)] if text else []), *calls]
+    body = {"status": "completed", "model": "stub-model", "output": output,
+            "usage": {"input_tokens": 7, "output_tokens": 3}}
     if not streamed:
-        message = {"role": "assistant", "content": text, **({"tool_calls": calls} if calls else {})}
-        body = {"model": model, "choices": [{"index": 0, "message": message}], "usage": usage}
         return {**reply, "json": body}
-    deltas: list[dict[str, Any]] = [{"content": word} for word in re.findall(r"\S+\s*", text or "")]
-    deltas += [{"tool_calls": [call]} for call in calls]
-    events: list[Any] = [{"model": model, "choices": [{"index": 0, "delta": d}]} for d in deltas]
-    return {**reply, "sse": [*events, {"model": model, "choices": [], "usage": usage}, "[DONE]"]}
+    deltas = [{"type": "response.output_text.delta", "delta": word}
+              for word in re.findall(r"\S+\s*", text)]
+    return {**reply, "sse": [*deltas, {"type": "response.completed", "response": body}]}
 
 
 class StubServer:
@@ -136,7 +140,7 @@ class StubServer:
         for index, reply in enumerate(self.replies):
             shorthand = "says" in reply or "calls" in reply
             said = reply.get("containing", "").encode()
-            wanted = COMPLETIONS if shorthand else reply["path"]
+            wanted = RESPONSES if shorthand else reply["path"]
             if not path.startswith(wanted) or said not in body:
                 continue
             if not reply.get("always"):

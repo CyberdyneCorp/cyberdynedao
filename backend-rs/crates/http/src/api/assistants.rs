@@ -116,13 +116,17 @@ impl From<ChatMessage> for MessageResponse {
     }
 }
 
+/// What callers are told when a model fails; the real reason is only logged.
+pub const UNAVAILABLE: &str = "The assistant is unavailable right now. Please try again later.";
+
 impl From<ChatError> for ApiError {
     fn from(error: ChatError) -> Self {
         let detail = error.to_string();
         match error {
             ChatError::SessionNotFound(_) => Self::not_found(detail),
             ChatError::Provider(ProviderError::Failed(_)) => {
-                Self::new(axum::http::StatusCode::BAD_GATEWAY, detail)
+                tracing::error!(cause = detail, "the model failed");
+                Self::new(axum::http::StatusCode::BAD_GATEWAY, UNAVAILABLE)
             }
             ChatError::Provider(ProviderError::Unreadable(_))
             | ChatError::Extraction(_)

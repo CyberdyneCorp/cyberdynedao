@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from enum import StrEnum
 from uuid import UUID
@@ -51,6 +51,8 @@ class ChatMessage:
     # Files the learner attached to this (user) turn — echoed back in
     # history so the frontend can render them (issue #220).
     attachments: tuple[AttachmentRef, ...] = ()
+    # See ``LLMResponse.provider_output``. Never stored.
+    provider_output: tuple[dict[str, object], ...] = ()
     created_at: datetime = field(default_factory=lambda: datetime.now(tz=UTC))
 
 
@@ -143,3 +145,10 @@ def new_tool_message(*, session_id: UUID, tool_call_id: str, content: str) -> Ch
         content=content,
         tool_call_id=tool_call_id,
     )
+
+
+def with_provider_outputs(
+    transcript: list[ChatMessage], outputs: dict[UUID, tuple[dict[str, object], ...]]
+) -> list[ChatMessage]:
+    """The stored transcript, with this turn's answers as the provider sent them."""
+    return [replace(m, provider_output=outputs.get(m.id, ())) for m in transcript]

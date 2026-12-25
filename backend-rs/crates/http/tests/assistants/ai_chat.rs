@@ -175,7 +175,7 @@ async fn failures_of_a_stream_are_events() {
             };
             let error = |detail: &str| vec![json!({"type": "error", "detail": detail})];
             let path = format!("{session}/messages/stream");
-            assert_eq!(stream(&path).await, error("provider down"));
+            assert_eq!(stream(&path).await, error(UNAVAILABLE));
             assert_eq!(stream(&path).await, error("internal error"));
             // What the user said is kept, unlike when the answer is not streamed.
             assert_eq!(roles(&client, &session).await, ["user", "user"]);
@@ -205,7 +205,7 @@ async fn a_failed_turn_leaves_no_trace_and_is_not_counted() {
             let hi = json!({"content": "hi"});
             let reply = client.post(&path, hi.clone()).await;
             assert_eq!(reply.status, StatusCode::BAD_GATEWAY);
-            assert_eq!(reply.json(), json!({"detail": "down"}));
+            assert_eq!(reply.json(), json!({ "detail": UNAVAILABLE }));
             let reply = client.post(&path, hi.clone()).await;
             assert_eq!(reply.status, StatusCode::INTERNAL_SERVER_ERROR);
             let reply = client.post(&path, json!({"content": ""})).await;
@@ -227,6 +227,9 @@ async fn a_failed_turn_leaves_no_trace_and_is_not_counted() {
     )
     .await;
 }
+
+/// Visitors were shown the provider's own error.
+const UNAVAILABLE: &str = "The assistant is unavailable right now. Please try again later.";
 
 /// Says one word, then thinks for ever.
 struct Endless(Arc<AtomicBool>);

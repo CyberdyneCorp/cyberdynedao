@@ -152,7 +152,7 @@ This doc is the plan, not a spec. Anything declared here is the default; anythin
 | Auth | CyberdyneAuth (RFC 7662 introspection + OAuth 2.0 client-credentials) | Verify via `/api/v1/auth/introspect`; never mint locally. This backend is itself an OAuth client for outbound service-to-service calls. |
 | Payments | Stripe (single-account) | Test mode → live mode; webhook handler with idempotency keys |
 | Web3 RPC | `web3.py` 6.x | Read-only path against Base mainnet; signer wiring deferred to Phase 5 |
-| LLM | OpenAI (gpt-4o-mini default, gpt-4o for tool-heavy) | Tool-calling is mature; swap-by-port if needed |
+| LLM | OpenAI Responses API (`gpt-6.1-terra`) | Tool-calling is mature; swap-by-port if needed |
 | MCP client | FastMCP 3 client (streamable-http) | Talk to CyberRAG/MCP using the same transport CyberRAG already exposes |
 | Arch enforcement | `import-linter` | Same contracts file shape as CyberdyneAuth — enforced on every PR |
 | Coverage | `pytest-cov` with `fail_under = 90` on `domain` + `application` packages | Hard gate; integration adapters excluded |
@@ -855,8 +855,7 @@ Follow the OrgPilot recipe — **anything baked into the build is `is_build = tr
 | `STRIPE_WEBHOOK_SECRET` | unique per environment |
 | `STRIPE_SUCCESS_URL`, `STRIPE_CANCEL_URL` | full URLs |
 | `OPENAI_API_KEY` | scoped key, monthly cap |
-| `OPENAI_MODEL_DEFAULT` | `gpt-4o-mini` |
-| `OPENAI_MODEL_TOOL` | `gpt-4o` |
+| `OPENAI_MODEL` | `gpt-6.1-terra` |
 | `CYBERRAG_BASE_URL` | internal Coolify URL preferred |
 | `CYBERRAG_BEARER_TOKEN` | *not used* — outbound CyberRAG calls authenticate with this backend's service token, minted at startup via the client-credentials flow (see §5.1); kept in the table only as a placeholder if CyberRAG ever requires a separate side-channel key |
 | `BASE_RPC_URL_PRIMARY` | Alchemy or self-hosted |

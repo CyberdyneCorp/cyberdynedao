@@ -203,15 +203,12 @@ class Settings(BaseSettings):
     # ── AI chat (Phase 6) ─────────────────────────────────────────────
     # Unset = StaticChatClient mock — local dev only.
     openai_api_key: SecretStr | None = None
-    openai_model: str = "gpt-4o-mini"
-    # Reasoning effort for gpt-5/o-series models. Defaults to "minimal" so a
-    # switch to gpt-5-mini does not silently inflate cost with hidden
-    # reasoning tokens on our short chat/translation calls. Ignored (field
-    # not sent) for gpt-4o, which rejects it.
-    openai_reasoning_effort: str = "minimal"
+    openai_model: str = "gpt-6.1-terra"
+    # Reasoning is billed as output although nobody sees it, so little of it is
+    # asked for. Not sent to gpt-4 models, which reject it.
+    openai_reasoning_effort: str = "low"
     # Vision model for describing / OCR-ing image attachments (issue #220).
-    # Defaults to the cheap vision-capable chat model.
-    openai_vision_model: str = "gpt-4o-mini"
+    openai_vision_model: str = "gpt-6.1-terra"
     # Embedding model for Scan-to-Learn catalog matching (issue #231).
     # Falls back to a deterministic local embedder when no key is set.
     openai_embedding_model: str = "text-embedding-3-small"

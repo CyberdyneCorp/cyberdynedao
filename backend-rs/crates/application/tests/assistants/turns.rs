@@ -5,7 +5,7 @@ use cyberdyne_application::ai_chat::history::history;
 use cyberdyne_application::ai_chat::turn::{Question, TurnEvent};
 use cyberdyne_application::ai_chat::{TUTOR_PROMPT, prompt};
 use cyberdyne_domain::ai_chat::attachments::{AttachmentRef, StoredFile};
-use cyberdyne_domain::ai_chat::llm::ProviderError;
+use cyberdyne_domain::ai_chat::llm::{LlmResponse, ProviderError};
 use cyberdyne_domain::ai_chat::{ChatError, ChatMessage, ChatRepository, ChatRole, ChatSession};
 use futures_util::StreamExt;
 use serde_json::json;
@@ -83,6 +83,29 @@ async fn tool_results_are_fed_back() {
     );
     assert!(messages[2].content.contains("CyberSTAC"));
     assert!(messages.is_sorted_by(|a, b| a.created_at < b.created_at));
+}
+
+#[tokio::test]
+async fn the_model_gets_its_own_output_back_after_a_tool() {
+    let thought = json!({"type": "reasoning", "encrypted_content": "x"});
+    let calling = || LlmResponse {
+        provider_output: vec![thought.clone()],
+        ..calls("list_projects", json!({}))
+    };
+    let world = Arc::new(World::scripted([
+        calling(),
+        says("A."),
+        calling(),
+        says("B."),
+    ]));
+    let session = world.session();
+    answer(&world, question(session, "Projects?"))
+        .await
+        .unwrap();
+    events(&world, question(session, "Again?")).await;
+    let given_back = world.given_back.lock().unwrap();
+    assert_eq!(given_back[..2], [json!([]), json!([thought])]);
+    assert_eq!(given_back[3].as_array().unwrap().last(), Some(&thought));
 }
 
 #[tokio::test]

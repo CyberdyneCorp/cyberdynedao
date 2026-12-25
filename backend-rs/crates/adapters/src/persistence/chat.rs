@@ -75,6 +75,7 @@ impl TryFrom<Row> for ChatMessage {
             model: row.model,
             attachments: attachments.collect(),
             created_at: row.created_at,
+            provider_output: Vec::new(),
         })
     }
 }

@@ -1,7 +1,7 @@
 """OpenAI vision adapter — describe / OCR image attachments (issue #220).
 
 ``httpx``-only, mirroring ``OpenAIChatClient``: one non-streaming POST to
-chat-completions with a user message carrying the prompt plus the image as
+the Responses API with a user message carrying the prompt plus the image as
 a base64 ``data:`` URL, returning the model's text. ``StaticVisionClient``
 is the offline fallback used when no OpenAI key is configured.
 """
@@ -10,11 +10,10 @@ from __future__ import annotations
 
 import base64
 import logging
-from typing import cast
 
 import httpx
 
-from cyberdyne_backend.adapters.outbound.llm.openai_client import supports_reasoning_effort
+from cyberdyne_backend.adapters.outbound.llm.openai_client import parse_response, request_body
 from cyberdyne_backend.domain.ai_chat import ChatProviderError
 
 logger = logging.getLogger("cyberdyne_backend.openai.vision")
@@ -29,7 +28,7 @@ class OpenAIVisionClient:
         *,
         api_key: str,
         http_client: httpx.AsyncClient,
-        model: str = "gpt-4o-mini",
+        model: str = "gpt-6.1-terra",
         reasoning_effort: str | None = None,
         base_url: str = _DEFAULT_BASE_URL,
         timeout_s: float = 30.0,
@@ -39,33 +38,22 @@ class OpenAIVisionClient:
         self._api_key = api_key
         self._http = http_client
         self._model = model
-        # See OpenAIChatClient: sent only for reasoning models that accept it.
-        self._reasoning_effort = (
-            reasoning_effort if reasoning_effort and supports_reasoning_effort(model) else None
-        )
+        self._reasoning_effort = reasoning_effort
         self._base_url = base_url.rstrip("/")
         self._timeout_s = timeout_s
 
     async def describe_image(self, *, image_bytes: bytes, content_type: str, prompt: str) -> str:
         encoded = base64.b64encode(image_bytes).decode("ascii")
         data_url = f"data:{content_type};base64,{encoded}"
-        body: dict[str, object] = {
-            "model": self._model,
-            "messages": [
-                {
-                    "role": "user",
-                    "content": [
-                        {"type": "text", "text": prompt},
-                        {"type": "image_url", "image_url": {"url": data_url}},
-                    ],
-                }
-            ],
-        }
-        if self._reasoning_effort is not None:
-            body["reasoning_effort"] = self._reasoning_effort
+        content = [
+            {"type": "input_text", "text": prompt},
+            {"type": "input_image", "image_url": data_url},
+        ]
+        message: dict[str, object] = {"role": "user", "content": content}
+        body = request_body(self._model, self._reasoning_effort, [message])
         try:
             response = await self._http.post(
-                f"{self._base_url}/chat/completions",
+                f"{self._base_url}/responses",
                 json=body,
                 headers={
                     "Authorization": f"Bearer {self._api_key}",
@@ -79,16 +67,8 @@ class OpenAIVisionClient:
             raise ChatProviderError(
                 f"openai vision error {response.status_code}: {response.text[:500]}"
             )
-        return _content_from(response.json())
-
-
-def _content_from(payload: object) -> str:
-    body = cast(dict[str, object], payload)
-    choices = cast(list[dict[str, object]], body.get("choices") or [])
-    if not choices:
-        return ""
-    message = cast(dict[str, object], choices[0].get("message") or {})
-    return cast(str | None, message.get("content")) or ""
+        answer = parse_response("openai vision", response.json(), default_model=self._model)
+        return answer.content
 
 
 class StaticVisionClient:
